@@ -10,7 +10,7 @@ export async function GET(req:Request){try{
  if(new URL(req.url).searchParams.get('export')!=='1')return response({choice:cookieValue(req,'kk_consent')==='v1-yes'?'yes':cookieValue(req,'kk_consent')==='v1-no'?'no':null});
  const id=browserId(req,'sv_player'),visitor=browserId(req,'kk_visitor');
  const data:Record<string,unknown>={generatedAt:new Date().toISOString(),consent:statsAllowed(req),daily:[],sessions:[],visits:[],events:[],rooms:[]};
- if(id){const hash=await playerHash(id);
+ if(id){const hash=await playerHash(id);data.personal={events:(await env.DB!.prepare('SELECT id,day,room,kind,value,at,source FROM personal_events WHERE player=?').bind(hash).all()).results,sessions:(await env.DB!.prepare('SELECT id,room,started,last_seen,active_ms,source FROM personal_sessions WHERE player=?').bind(hash).all()).results,daily:(await env.DB!.prepare('SELECT id,day,tries,solved_at,at,source FROM personal_daily WHERE player=?').bind(hash).all()).results};
  data.daily=(await env.DB!.prepare('SELECT day,name,avatar,state,tries,solved_at,started_at,last_seen FROM daily_players WHERE player=?').bind(id).all()).results;
  data.sessions=(await env.DB!.prepare('SELECT room,started,last_seen,active_ms,ended,reason FROM analytics_sessions WHERE player=?').bind(hash).all()).results;
  data.events=(await env.DB!.prepare("SELECT e.value AS event FROM analytics_commits c,json_each(c.events) e WHERE json_extract(e.value,'$.player')=?").bind(hash).all()).results;

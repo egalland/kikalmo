@@ -19,3 +19,11 @@
 6. Vérifier les mécanismes de sauvegarde prestataires et leurs délais d’effacement ; le bouton n’efface que la base applicative active et le stockage local concerné.
 
 Cette passe technique n’est pas une certification juridique RGPD. Sources : https://www.cnil.fr/fr/mesurer-la-frequentation-de-vos-sites-web-et-de-vos-applications et https://www.cnil.fr/fr/rgpd-exemples-de-mentions-dinformation
+
+## Statistiques personnelles et synchronisation
+- `/statistiques` : page publique, accès aux données du navigateur courant et du compte connecté seulement ; aucun identifiant propriétaire n’est accepté en paramètre.
+- Connexion via ChatGPT Sites ; pas d’authentification e-mail autonome ni de fournisseur SMTP ajouté. Associer chaque navigateur après consentement pour collecter sur plusieurs appareils.
+- Résumés personnels retenus 395 jours ; références de comptes sans activité expirées au même horizon lors d’une consultation. Les purges fonctionnent au trafic, sans garantie de purge sans requêtes.
+- Archive JSON versionnée sans cookies, session d’authentification ou e-mail. Import borné à 3 Mo / 20 000 entrées, validation serveur, idempotence par identifiant d’événement ; import déclaré personnel non certifié, sans modification des classements ni des agrégats administrateur.
+- Effacement personnel du compte inclut les détails statistiques liés ; les classements nécessaires au jeu et les agrégats non individuels sont conservés. Le consentement des autres appareils reste indépendant.
+- Pour un hébergement différent, remplacer l’adaptateur d’identité de plateforme ; la sauvegarde JSON reste portable. La connexion multiplateforme doit être testée en session utilisateur réelle après publication ; les tests locaux simulent les en-têtes d’identité fiables du fournisseur.
