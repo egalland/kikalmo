@@ -20,10 +20,10 @@
 
 Cette passe technique n’est pas une certification juridique RGPD. Sources : https://www.cnil.fr/fr/mesurer-la-frequentation-de-vos-sites-web-et-de-vos-applications et https://www.cnil.fr/fr/rgpd-exemples-de-mentions-dinformation
 
-## Statistiques personnelles et synchronisation
-- `/statistiques` : page publique, accès aux données du navigateur courant et du compte connecté seulement ; aucun identifiant propriétaire n’est accepté en paramètre.
-- Connexion via ChatGPT Sites ; pas d’authentification e-mail autonome ni de fournisseur SMTP ajouté. Associer chaque navigateur après consentement pour collecter sur plusieurs appareils.
-- Résumés personnels retenus 395 jours ; références de comptes sans activité expirées au même horizon lors d’une consultation. Les purges fonctionnent au trafic, sans garantie de purge sans requêtes.
-- Archive JSON versionnée sans cookies, session d’authentification ou e-mail. Import borné à 3 Mo / 20 000 entrées, validation serveur, idempotence par identifiant d’événement ; import déclaré personnel non certifié, sans modification des classements ni des agrégats administrateur.
-- Effacement personnel du compte inclut les détails statistiques liés ; les classements nécessaires au jeu et les agrégats non individuels sont conservés. Le consentement des autres appareils reste indépendant.
-- Pour un hébergement différent, remplacer l’adaptateur d’identité de plateforme ; la sauvegarde JSON reste portable. La connexion multiplateforme doit être testée en session utilisateur réelle après publication ; les tests locaux simulent les en-têtes d’identité fiables du fournisseur.
+## Statistiques personnelles sans compte
+- `/statistiques` : données du navigateur et d’une clé privée explicitement créée/importée uniquement. Aucun compte ni identité de plateforme utilisé.
+- Clé aléatoire de 256 bits, empreinte SHA-256 conservée en base. La valeur lisible n’apparaît ni dans les URL ni dans les journaux ni dans les exports JSON de statistiques ; cookie HttpOnly Secure SameSite=Strict. Export de clé sur demande explicite.
+- Import de clé : association du navigateur courant, confirmation explicite dans le formulaire ; la clé est un secret donnant accès et effacement à l’historique associé. 100 navigateurs maximum par clé.
+- Statistiques retenues 395 jours ; clé inactive expirée au même horizon. Purges au trafic. Le navigateur lié au jeu est identifié par son cookie ; la clé permet de retrouver l’historique partagé sur un autre appareil.
+- Archive JSON versionnée sans cookie, e-mail ou clé de connexion. Import limité à 3 Mo / 20 000 entrées, validé côté serveur et idempotent ; ne modifie ni classements ni agrégats administrateur.
+- Retrait de consentement : supprime les statistiques et l’association de ce navigateur. Effacement par clé : supprime les détails liés et invalide la clé. Les autres appareils conservent leur propre choix de consentement.
