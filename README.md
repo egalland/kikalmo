@@ -2,6 +2,10 @@
 
 Jeu de mots sans voyelles avec salons multijoueurs, avatars en feutre et défi quotidien.
 
+## Tenues fantaisie
+
+Huit casques et combinaisons en laine et feutre : cosmonaute, scaphandrier, dragon, robot, chevalier, axolotl, champignon et pilote. Les visages gardent leurs expressions animées. [Assets, prompts et intégration](docs/costume-assets.md).
+
 ## Progression et boutique
 
 - 24 nouveaux cosmétiques, à essayer dans **Avatar & boutique**. Les éléments de base restent gratuits.
