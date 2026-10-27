@@ -46,3 +46,20 @@ for(let game=0;game<13;game++){
 }
 assert.ok(rotation.recentQuestions.length<=100);
 console.log('Passed room rotation: last ten decks excluded, unique answers, empty-room persistence, bounded private history and legacy state compatibility.');
+
+// Shorter reviewed pools must never run dry or fall back to obscure words.
+const policy=JSON.parse(readFileSync('data/accessible-selection.json','utf8')),allowed=new Set(policy.indexes);
+for(const theme of Object.keys(policy.counts)){
+ let state=fresh();let last=[];
+ for(let match=0;match<20;match++){
+  state.players=[player('reader',now)];begin(state,theme,now);
+  assert.equal(state.deck.length,10,theme+' must always have a full match');
+  assert.equal(new Set(state.deck.map(i=>normalize(QUESTIONS[i].answer))).size,10);
+  assert.ok(state.deck.every(i=>allowed.has(i)&&(theme==='general'||QUESTIONS[i].theme===theme)));
+  assert.ok(state.deck.every(i=>!last.includes(normalize(QUESTIONS[i].answer))),'Never repeat the immediately previous match');
+  last=state.deck.map(i=>normalize(QUESTIONS[i].answer));
+  if(match%3===2){state.players=[];state=advance(state,now);}
+ }
+}
+for(const obscure of ['Zeuzère du poirier','Levana','Collège des Quatre-Nations','Final Fantasy VII Snowboarding'])assert.ok(!policy.indexes.some(i=>QUESTIONS[i].answer===obscure));
+console.log('Passed accessible bank: all 13 rooms, 20 consecutive matches each, no obscure fallback, unique words and no immediate repeats.');

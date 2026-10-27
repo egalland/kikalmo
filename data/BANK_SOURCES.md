@@ -114,3 +114,13 @@ Le mot du jour utilise une réserve serveur séparée de 100 expressions : les 4
 Chaque salon conserve en privé les indices des 100 dernières questions et évite également leurs réponses normalisées lors du tirage suivant. Cette mémoire survit au retour à vide du salon. Le quotidien évite toutes les expressions présentes dans ses 100 derniers défis ; à épuisement il reprend la moins récemment utilisée. Un défi déjà enregistré pour une date ne change pas. Le contenu anonyme des défis est conservé 366 jours pour cette rotation ; la rétention des participations personnelles reste inchangée.
 
 Reconstruction idempotente : `node scripts/expand-bank-1000.mjs` et `node scripts/expand-daily-bank.mjs`. Le constructeur d’indices `scripts/build-clues.py` intègre aussi cette nouvelle sélection.
+
+## Sélection grand public — 27 octobre 2026
+
+Le tirage des nouvelles parties utilise désormais une sélection éditoriale de **1 430 références familières**, réparties dans les douze salons. Il ne s’agit pas d’un classement mesuré de popularité. La liste relue est conservée dans `accessible-answers.txt` et les indices correspondants dans `accessible-selection.json`. Les espèces confidentielles, personnages secondaires et références très spécialisées restent dans la banque historique mais ne sont plus tirés.
+
+Les 12 000 anciennes entrées gardent leur position et leur contenu : les parties commencées, leurs images et leurs réponses ne changent pas. Si un petit salon a épuisé ses mots accessibles, la rotation libère les exclusions les plus anciennes plutôt que de réintroduire les références difficiles ; les dix mots d’une partie restent distincts.
+
+Le mot du jour utilise 100 expressions familières avec des indices explicites, générées depuis cette sélection et les définitions déjà vérifiées. Les défis déjà publiés restent stockés tels quels en base ; la sélection s’applique aux prochains défis.
+
+Reproduction : `node scripts/curate-accessible-bank.mjs`, puis `node scripts/curate-daily-bank.mjs`. Les compteurs de la banque historique et de la sélection active sont distingués dans `lib/bank-info.ts`.

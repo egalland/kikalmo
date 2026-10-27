@@ -50,7 +50,7 @@ const stats=dailyReport(sql.prepare('SELECT * FROM daily_players').all());assert
 
 const {DAILY_QUESTIONS:dailyBank}=await import(dailyBankURI);
 assert.equal(dailyBank.length,100);
-assert.ok(dailyBank.every(q=>q.theme==='daily')&&dailyBank.slice(48).every(q=>q.answer.split(/\s+/).length>=6));
+assert.ok(dailyBank.every(q=>q.theme==='daily'&&q.answer.length<=65&&q.hint.trim()&&q.dailyHint.trim()),'Daily challenges use familiar, readable expressions with clues');
 const oldQuestion=sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get(day).question;
 const used=[];
 const firstReserved=JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get('2026-10-18').question).answer;used.push(firstReserved);
