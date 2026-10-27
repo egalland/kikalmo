@@ -1,5 +1,5 @@
 import ts from 'typescript';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import sharp from 'sharp';
@@ -23,7 +23,8 @@ const v2={};for(const name of ['heads','outfits','noses','neck','hair','tuft'])v
 const costumeImages={};for(const a of JSON.parse(readFileSync('lib/costume-assets.json','utf8')))costumeImages[a.key]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
 const accessoryImages={};for(const a of JSON.parse(readFileSync('lib/accessory-assets.json','utf8')))accessoryImages[a.key]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
 const hairImages={};for(const a of JSON.parse(readFileSync('lib/hair-assets.json','utf8')))hairImages[a.key]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
+const strips={};for(const name of readdirSync('public/puppets/strips-v1').filter(n=>n.endsWith('.webp')))strips[name.slice(0,-5)]=(await sharp('public/puppets/strips-v1/'+name).png().toBuffer()).toString('base64');
 export function renderPuppet(value,frame,id='qa',expression='idle',size=256){
  let svg=renderToStaticMarkup(createElement(PuppetArt,{value,frame,id,expression,label:'Avatar de contrôle'}));
- return svg.replaceAll(/href="\/puppets\/hair-shop\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+hairImages[name]+'"').replaceAll(/href="\/puppets\/accessories-v2\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+accessoryImages[name]+'"').replaceAll(/href="\/puppets\/costumes\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+costumeImages[name]+'"').replaceAll(/href="\/puppets\/v2\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+v2[name]+'"').replace('width="256" height="256"',`width="${size}" height="${size}"`).replaceAll(/href="\/puppets\/([a-z]+)\.webp\?v=\d+"/g,(_,name)=>'href="data:image/png;base64,'+assets[name]+'"');
+ return svg.replaceAll(/href="\/puppets\/strips-v1\/([a-z0-9-]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+strips[name]+'"').replaceAll(/href="\/puppets\/hair-shop\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+hairImages[name]+'"').replaceAll(/href="\/puppets\/accessories-v2\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+accessoryImages[name]+'"').replaceAll(/href="\/puppets\/costumes\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+costumeImages[name]+'"').replaceAll(/href="\/puppets\/v2\/([a-z]+)\.webp"/g,(_,name)=>'href="data:image/png;base64,'+v2[name]+'"').replace('width="256" height="256"',`width="${size}" height="${size}"`).replaceAll(/href="\/puppets\/([a-z]+)\.webp\?v=\d+"/g,(_,name)=>'href="data:image/png;base64,'+assets[name]+'"');
 }

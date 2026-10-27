@@ -1,0 +1,542 @@
+[
+  {
+    "file": "heads-0.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 0,
+    "width": 768,
+    "height": 256,
+    "bytes": 98076,
+    "sha256": "069744e61f029b2f64522b5df4bd533cefc0d887d19a6150a9bc1bc2207838ef"
+  },
+  {
+    "file": "hair-0-0.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 67726,
+    "sha256": "26ca53e35b87692c87fe707dd5144ec93f8d0d29c7d2e5aecdad6121e253815a"
+  },
+  {
+    "file": "hair-1-0.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 70560,
+    "sha256": "4e780b974b87d4163f98382ce589767c88cb59cfab663d9d75051419f540c7bc"
+  },
+  {
+    "file": "hair-2-0.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 71816,
+    "sha256": "4edcff94f6a2c51c451e56e04a821622d14933fdd49c366e5441c63a163d20b1"
+  },
+  {
+    "file": "hair-3-0.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 74000,
+    "sha256": "19f262f9f023136406a7a7b09ff5757ea0e68575d0e87a207d25c11588ddfc72"
+  },
+  {
+    "file": "hair-4-0.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 56850,
+    "sha256": "ebcd74c83b710b6033ca3fc33e4cfde918583a85740473833036208b6f800a05"
+  },
+  {
+    "file": "hair-5-0.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 0,
+    "width": 256,
+    "height": 768,
+    "bytes": 70604,
+    "sha256": "50ace572850928628eaca7d45c83579519fe2ad09efdc174b080e5bb5141cccf"
+  },
+  {
+    "file": "tuft-0.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 0,
+    "width": 768,
+    "height": 384,
+    "bytes": 40842,
+    "sha256": "79cfb894ffef692cfd773c9eb3cd75b7df03043223e47904b8d631c88647c14f"
+  },
+  {
+    "file": "heads-1.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 256,
+    "width": 768,
+    "height": 256,
+    "bytes": 106976,
+    "sha256": "69baf2dd12a095b3fca8779befaf84b433bb35957622c3e62fb1432af7f38b35"
+  },
+  {
+    "file": "hair-0-1.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 39106,
+    "sha256": "5bfb621e04cb1f7dac7074517f73abc83864348cda4e42e6d53ea2eb7d9b15d9"
+  },
+  {
+    "file": "hair-1-1.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 39912,
+    "sha256": "540e67d124fe641b9ac65039a16d7167054bdf3958f8b494905d90e462e04a11"
+  },
+  {
+    "file": "hair-2-1.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 45910,
+    "sha256": "ea6cba94441646a5e1dfb5ed0a73eb91d0692526a711e3ae36db3d0167ca780f"
+  },
+  {
+    "file": "hair-3-1.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 48224,
+    "sha256": "f2495e828475b144f3e69f63c40c031d43382ca28fa428cc6a2e10a3f3d41f2c"
+  },
+  {
+    "file": "hair-4-1.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 32654,
+    "sha256": "282be4e895a7b64e31510808d5a06c8b190ab7ba973d7da19ab24c83eeee4da2"
+  },
+  {
+    "file": "hair-5-1.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 768,
+    "width": 256,
+    "height": 768,
+    "bytes": 47916,
+    "sha256": "422e514097a9a141b04897356a07b7fa0fa84a1b33281a5af1a4f566ba6405dd"
+  },
+  {
+    "file": "tuft-1.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 384,
+    "width": 768,
+    "height": 384,
+    "bytes": 40742,
+    "sha256": "d0b3f33540582e824018162b15132d4fcfe231573d4c1dec2b44697d813348d0"
+  },
+  {
+    "file": "heads-2.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 512,
+    "width": 768,
+    "height": 256,
+    "bytes": 88578,
+    "sha256": "e9a84888349f9da0877f631253dfd895072f2251ecda8dcfa5fc12104fba434f"
+  },
+  {
+    "file": "hair-0-2.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 50786,
+    "sha256": "18b6fa6451d5c29ab3aef617893aa4a73a45170cc64fd66c0406e2e9a6a87b10"
+  },
+  {
+    "file": "hair-1-2.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 52392,
+    "sha256": "04ecefba04010b7aa8d5424f2655d264dfc3d8db6782b6353cb7b92caa608922"
+  },
+  {
+    "file": "hair-2-2.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 53682,
+    "sha256": "da380193aae0c8ce20f453f196418ca64d91d06469d4b600833355485930b3ab"
+  },
+  {
+    "file": "hair-3-2.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 55230,
+    "sha256": "92f209480803293e25fb12dbfd70f89898cf486c4b2efbf652ca289b5ade07ae"
+  },
+  {
+    "file": "hair-4-2.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 41732,
+    "sha256": "ce581c45f9035d6461944a5713b16cee3ccd29095e95769b26e19ac6dcb6c26a"
+  },
+  {
+    "file": "hair-5-2.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 1536,
+    "width": 256,
+    "height": 768,
+    "bytes": 52554,
+    "sha256": "c8922c15d8ace6561319272359161128078b4330e57886854bb646ee34e21128"
+  },
+  {
+    "file": "tuft-2.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 768,
+    "width": 768,
+    "height": 384,
+    "bytes": 40928,
+    "sha256": "0d9a97159288dcad7c5bb003d036551cddeb65deeb1a7e9563f123953ccd0e9d"
+  },
+  {
+    "file": "heads-3.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 768,
+    "width": 768,
+    "height": 256,
+    "bytes": 103090,
+    "sha256": "7d7af6cc5a24aea32988d5d420ef1835b726875f0908ee77faf8189d74d0d9ee"
+  },
+  {
+    "file": "hair-0-3.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 41904,
+    "sha256": "6e304355a1976ab7a4d3d8e81fc66765e9f9a4524fbe6ea17b58d7d72150866c"
+  },
+  {
+    "file": "hair-1-3.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 41862,
+    "sha256": "24e8c4f182ee69f3e9d06d8229019247f6b951bce9a38ff1c59bcfaa4234effe"
+  },
+  {
+    "file": "hair-2-3.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 46866,
+    "sha256": "6f19ec4091767a770e23c6726e2d03bdab2dddf4eedd3c8fc6425f3c94230ca7"
+  },
+  {
+    "file": "hair-3-3.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 47974,
+    "sha256": "2c3da8f2586b38d9763723f2b7388738b032b7f7ee75260a9d2961933b6c6cd5"
+  },
+  {
+    "file": "hair-4-3.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 33116,
+    "sha256": "d43e1a337933b077ca45b7e33fa46b58c6090b42dce71c5676a4bd8b8c200b08"
+  },
+  {
+    "file": "hair-5-3.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 2304,
+    "width": 256,
+    "height": 768,
+    "bytes": 44804,
+    "sha256": "349dee9ae5855c93aefbf902a925f1a1aadc435a9bf14bd554b0c4614ffad87d"
+  },
+  {
+    "file": "tuft-3.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 1152,
+    "width": 768,
+    "height": 384,
+    "bytes": 40718,
+    "sha256": "36d1813d2d46bdd59d528f46c2781a4d23ee0bb60d5487d9a4317cfe7203c0cc"
+  },
+  {
+    "file": "heads-4.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 1024,
+    "width": 768,
+    "height": 256,
+    "bytes": 110150,
+    "sha256": "150aebe8a787729bb2213698971daa08c96c2ff60a56838b33d5c588009645ff"
+  },
+  {
+    "file": "hair-0-4.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 68802,
+    "sha256": "465b4c5178cb6ef4f1ff035ac8d0f083e22db70a97f77ee43136cecedea4a597"
+  },
+  {
+    "file": "hair-1-4.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 71744,
+    "sha256": "ac5eeecc5fc25767ef7ffeb6e71899eeb279dc61f236f610716adee70246bffb"
+  },
+  {
+    "file": "hair-2-4.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 72964,
+    "sha256": "1be336e2d184bf74ab44ebb3fcb80afcec924a5b1a4e7888186ad8e810c591af"
+  },
+  {
+    "file": "hair-3-4.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 75154,
+    "sha256": "84b0251653b2c5e38ca3ade8d7229217d37a2d25c414511682eee8795846177e"
+  },
+  {
+    "file": "hair-4-4.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 57798,
+    "sha256": "8c89326ed3d58a706d1a063c5833fedfc09e7f4919bf8a388b3769ebb6c00b25"
+  },
+  {
+    "file": "hair-5-4.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 3072,
+    "width": 256,
+    "height": 768,
+    "bytes": 71898,
+    "sha256": "7bd0c778081ecbe3d2a576d030c8e1720b7130cf44c282b41b5f4aa71ce052af"
+  },
+  {
+    "file": "tuft-4.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 1536,
+    "width": 768,
+    "height": 384,
+    "bytes": 40982,
+    "sha256": "9431b3e0c3e1012c0df17f3bb613500debaac286f7ba04c8307a00a4bd8c98a9"
+  },
+  {
+    "file": "heads-5.webp",
+    "source": "heads.webp",
+    "left": 0,
+    "top": 1280,
+    "width": 768,
+    "height": 256,
+    "bytes": 103954,
+    "sha256": "49f53cbb9f88b4ac3cf977e3097b47547d44f1f0f4e8814f6e13b2bbdd27b91d"
+  },
+  {
+    "file": "hair-0-5.webp",
+    "source": "hair.webp",
+    "left": 0,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 43210,
+    "sha256": "80404797d52c1eace7faaaf7f12fea10d74079b6ba0bd8b3165fa073fedfcd7d"
+  },
+  {
+    "file": "hair-1-5.webp",
+    "source": "hair.webp",
+    "left": 256,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 40948,
+    "sha256": "481e27de095bfb281bdf8c2039adfbc91cd9d1f7dd129adb6b1c63ffb9e716f6"
+  },
+  {
+    "file": "hair-2-5.webp",
+    "source": "hair.webp",
+    "left": 512,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 44676,
+    "sha256": "f1509db13d36bdcef4616efb3817bb0df0a4765eb610f8e6c155a48c92ae780d"
+  },
+  {
+    "file": "hair-3-5.webp",
+    "source": "hair.webp",
+    "left": 768,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 42118,
+    "sha256": "93bcb8c5ca17fd084218d08f2b275429dfbc77616079b32dbad85c86dd5e7da8"
+  },
+  {
+    "file": "hair-4-5.webp",
+    "source": "hair.webp",
+    "left": 1024,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 33032,
+    "sha256": "61afb53ad81dfbad58d40256f0c2ac4179aecc712dbbf7d387dce3de26c526e1"
+  },
+  {
+    "file": "hair-5-5.webp",
+    "source": "hair.webp",
+    "left": 1280,
+    "top": 3840,
+    "width": 256,
+    "height": 768,
+    "bytes": 47308,
+    "sha256": "18419b491e35211469906ce996a415ab36a75723f327439cc2c31c144e2f0645"
+  },
+  {
+    "file": "tuft-5.webp",
+    "source": "tuft.webp",
+    "left": 0,
+    "top": 1920,
+    "width": 768,
+    "height": 384,
+    "bytes": 44550,
+    "sha256": "196ee85e89cbdd400a92906fdff5d572c7b756d39392fa76acac5f19cd3db147"
+  },
+  {
+    "file": "outfits-0.webp",
+    "source": "outfits.webp",
+    "left": 0,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 39724,
+    "sha256": "03021238703842bd2fe3aa49cd8f7cd7887e221bae6bd456ecebececb93e461a"
+  },
+  {
+    "file": "outfits-1.webp",
+    "source": "outfits.webp",
+    "left": 256,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 36206,
+    "sha256": "a7b0af4ac87b3febd3abc1676f5eae32686e7d90e7ae7e37ed72e33a0919ca05"
+  },
+  {
+    "file": "outfits-2.webp",
+    "source": "outfits.webp",
+    "left": 512,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 40272,
+    "sha256": "332f4f76870ef85ffe342593ba834f45fecd12d01365e2f6ad238cc0d3c1de85"
+  },
+  {
+    "file": "outfits-3.webp",
+    "source": "outfits.webp",
+    "left": 768,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 34452,
+    "sha256": "fcb06afbc74fc0ae89734e9c8d206c9d09844f357461ea1a2623b2faf8ec8f6e"
+  },
+  {
+    "file": "outfits-4.webp",
+    "source": "outfits.webp",
+    "left": 1024,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 39700,
+    "sha256": "a3bb20c585f64baf231211244166d2fab2119a66477b820474fb33a115525d14"
+  },
+  {
+    "file": "outfits-5.webp",
+    "source": "outfits.webp",
+    "left": 1280,
+    "top": 0,
+    "width": 256,
+    "height": 256,
+    "bytes": 42784,
+    "sha256": "9005b152542b2026ae7ea0614829060b28ada56c833ea55c9af45f7713649340"
+  }
+]
