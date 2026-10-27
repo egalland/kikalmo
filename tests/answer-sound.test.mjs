@@ -1,0 +1,13 @@
+import ts from 'typescript';import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';
+const source=ts.transpileModule(readFileSync('lib/answer-sound.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const {playAnswerCue}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const voices=[],levels=[];
+const ac={state:'running',currentTime:0,destination:{},createOscillator(){const voice={frequency:{value:0},connect(){},disconnect(){this.disconnected=true},start(){},stop(){}};voices.push(voice);return voice;},createGain(){const level={gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){this.disconnected=true}};levels.push(level);return level;}};
+playAnswerCue(ac,'incorrect',false);assert.equal(voices.length,0,'Mute must prevent all audio');
+playAnswerCue(ac,'incorrect');assert.deepEqual(voices.map(v=>v.frequency.value),[220,196]);
+playAnswerCue(ac,'incorrect');assert.equal(voices.length,2,'Rapid repeated errors must stay quiet');
+ac.currentTime=1;playAnswerCue(ac,'close');assert.deepEqual(voices.slice(2).map(v=>v.frequency.value),[440,554]);
+ac.currentTime=2;playAnswerCue(ac,'reveal');assert.equal(voices.length,8);
+voices.forEach(v=>v.onended());assert.ok(voices.every(v=>v.disconnected));assert.ok(levels.every(v=>v.disconnected));
+ac.state='suspended';playAnswerCue(ac,'reveal');assert.equal(voices.length,8);
+console.log('Passed sound guidance: distinct cues, mute, throttling, suspended context and audio-node cleanup.');

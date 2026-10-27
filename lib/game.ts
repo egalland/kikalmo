@@ -8,7 +8,7 @@ export type Question={answer:string;theme:string;wiki:string;hint:string;aliases
 export const QUESTIONS:Question[]=questionBank;
 export type Player={tracking?:import('./analytics').Tracking;id:string;name:string;avatar?:Avatar;score:number;seen:number;solved:boolean;solveRank?:number;gain:number;tries:number;reaction?:{id:string;text:string;at:number}};
 export const EMOTES=['👏','😂','🤔','🔥','🎉','❤️','👍','👎','🦆','🐶'] as const;
-export type Message={id:string;player:string;name:string;text:string;kind:'guess'|'correct'|'chat'|'emote';game:string;round:number;private:boolean;at?:number;solveRank?:number;result?:'incorrect'|'close'};
+export type Message={id:string;player:string;name:string;text:string;kind:'guess'|'correct'|'chat'|'emote'|'reveal';game:string;round:number;private:boolean;at?:number;solveRank?:number;result?:'incorrect'|'close'};
 export type CoinProgress={attempts:number[];solo:number[];first:number[];completed?:boolean};
 export type CoinAward={kind:'round'|'solo'|'completion';player:string;game:string;index:number;amount:number};
 export type State={recentQuestions?:number[];coinProgress?:Record<string,CoinProgress>;vacancy?:{since:number;until:number;players:Player[]};telemetryCommit?:string;telemetryMatchStarted?:number;players:Player[];phase:'empty'|'countdown'|'guess'|'reveal'|'podium';deadline:number;started:number;round:number;deck:number[];game:string;solveCount?:number;champion?:string;messages?:Message[]};
@@ -60,12 +60,17 @@ export function advance(s:State,now:number){
   s.deadline+=pause;if(s.started)s.started+=pause;
   delete s.vacancy;
  }
+ const previousPhase=s.phase;
  if(s.champion&&!s.players.some(p=>p.id===s.champion))s.champion=undefined;
  if(s.phase==='guess'&&s.players.every(p=>p.solved)){s.phase='reveal';s.deadline=now+5000;}
  else if(now>=s.deadline){
   if(s.phase==='countdown'||s.phase==='reveal'&&s.round<10){s.round++;s.phase='guess';s.solveCount=0;s.started=now;s.deadline=now+20000;s.players.forEach(p=>{p.solved=false;p.solveRank=undefined;p.gain=0;p.tries=0;});}
   else if(s.phase==='guess'){s.phase='reveal';s.deadline=now+5000;}
   else if(s.phase==='reveal'){s.phase='podium';s.deadline=now+60000;const winner=[...s.players].sort((a,b)=>b.score-a.score||b.gain-a.gain)[0];s.champion=winner?.score?winner.id:undefined;}
+ }
+ if(previousPhase==='guess'&&s.phase==='reveal'){
+  const question=QUESTIONS[s.deck[s.round-1]];
+  if(question)s.messages=[...(s.messages||[]),{id:`reveal:${s.game}:${s.round}`,player:'system',name:'La réponse',text:question.answer,kind:'reveal' as const,game:s.game,round:s.round,private:false,at:now}].slice(-100);
  }
  return s;
 }
