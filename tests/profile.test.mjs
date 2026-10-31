@@ -20,7 +20,9 @@ assert.deepEqual(SHOP_SLOTS.map(s=>layered[s]),[1,15,25,34,37,undefined]);assert
 const naked=removeItem(layered,'costume');assert.equal(naked.costume,undefined);assert.equal(naked.headwear,1);assert.equal(naked.adornment,15);assert.equal(layered.costume,25);
 const preview=previewItem(layered,33);assert.equal(preview.costume,undefined);assert.equal(preview.headwear,undefined);assert.equal(preview.premiumHair,33);assert.equal(layered.costume,25);assert.equal(layered.premiumHair,34);
 assert.equal(cleanAvatar({...DEFAULT_AVATAR,headwear:25,costume:1,premiumEyes:34,premiumHair:38,adornment:999}).costume,undefined);
-assert.equal(shopSlot(1.5),undefined);assert.equal(shopSlot(50),undefined);assert.equal(shufflePart(layered,'hair').premiumHair,undefined);assert.equal(shufflePart(layered,'eyes').premiumEyes,undefined);
+assert.equal(shopSlot(1.5),undefined);assert.equal(shopSlot(80),undefined);assert.equal(shufflePart(layered,'hair').premiumHair,undefined);assert.equal(shufflePart(layered,'eyes').premiumEyes,undefined);
 console.log('Passed independent wardrobe slots, legacy migration, isolated previews, category validation and removal preserving identity.');
 
 const patterned=equipItem(layered,48);assert.equal(patterned.fabric,48);assert.equal(removeItem(patterned,'fabric').headwear,1);assert.equal(cleanAvatar({...DEFAULT_AVATAR,fabric:39}).fabric,undefined);
+
+for(let id=50;id<=79;id++){const slot=shopSlot(id);assert.ok(slot);assert.equal(cleanAvatar(equipItem(DEFAULT_AVATAR,id))[slot],id);}

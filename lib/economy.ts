@@ -1,6 +1,6 @@
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,HALLOWEEN,isSeasonal,type Wallet} from './cosmetics';
+import {COSMETICS,SEASONAL_IDS,itemSeason,type Wallet} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -15,7 +15,7 @@ export function settleDailyStatement(db:D1Database,day:string,now=Date.now()){
 const LEGACY_HALLOWEEN_REBATE_BEFORE=Date.parse('2026-10-24T11:22:00Z');
 export function seasonalPriceAdjustment(db:D1Database,player:string){
  // Refund only the actual excess charged for owned Halloween pieces, exactly once per purchase.
- const seasonal=COSMETICS.filter(item=>isSeasonal(item.id));
+ const seasonal=COSMETICS.filter(item=>(SEASONAL_IDS as readonly number[]).includes(item.id));
  // Freeze the previous rebate promise independently of later catalogue increases.
  const rebatePrices:Record<number,number>={39:18,40:24,41:8,42:5,43:3,44:2,45:3,46:1,47:2,48:6,49:2};
  const cases=seasonal.map(item=>`WHEN ${item.id} THEN ${rebatePrices[item.id]}`).join(' ');
@@ -48,10 +48,11 @@ export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  return owned?id:undefined;
 }
 export function purchaseStatement(db:D1Database,player:string,item:typeof COSMETICS[number]){
+ const season=itemSeason(item.id),now=Date.now(),starts=season&&'startsAt' in season?season.startsAt:0,ends=season?.endsAt??Number.MAX_SAFE_INTEGER;
  // One atomic statement, authoritative price, unique purchase ID, no negative wallet on concurrent buys.
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
- SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND (? IS NULL OR ? < ?)`)
- .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,Date.now(),player,item.currency,item.price,isSeasonal(item.id)?HALLOWEEN.endsAt:null,Date.now(),HALLOWEEN.endsAt);
+ SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND ? >= ? AND ? < ?`)
+ .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,Date.now(),player,item.currency,item.price,now,starts,now,ends);
 }
 
 export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar):Promise<Avatar>{

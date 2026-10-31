@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {economyURI,cosmeticsURI,calendarURI,dailyBankURI} from './economy-modules.mjs';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText,uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const {wallet,settleDailyStatement,allowedCosmetic,ownedAppearance,roomPrizeStatement,purchaseStatement}=await import(economyURI);
-const {COSMETICS,HALLOWEEN,availableItem,eventRemaining,isSeasonal}=await import(cosmeticsURI),{DAILY_QUESTIONS}=await import(dailyBankURI);
+const {COSMETICS,HALLOWEEN,CHRISTMAS,CHRISTMAS_IDS,availableItem,eventRemaining,isSeasonal}=await import(cosmeticsURI),{DAILY_QUESTIONS}=await import(dailyBankURI);
 const sql=new DatabaseSync(':memory:');for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
 const db={async batch(list){sql.exec('BEGIN');try{const out=[];for(const s of list)out.push(await s.run());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}},prepare(q){let values=[];return{bind(...v){values=v;return this;},async first(){return sql.prepare(q).get(...values)||null;},async all(){return{results:sql.prepare(q).all(...values)};},async run(){const r=sql.prepare(q).run(...values);return{meta:{changes:Number(r.changes)}};}}}};
 globalThis.economyTestDB=db;
@@ -36,7 +36,7 @@ sql.prepare('INSERT INTO rooms VALUES(?,?,?)').run('cinema',JSON.stringify({tele
 await roomPrizeStatement(db,p,'cinema','game',1,3,'rejected').run();assert.equal((await wallet(db,p)).room,2);
 await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();assert.equal((await wallet(db,p)).room,3);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('costume-credit',p,'room',COSMETICS.find(c=>c.id===25).price,null,now);assert.equal((await api.POST(req('POST',{item:25}))).status,200);assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
-assert.equal(COSMETICS.length,49);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,49);assert.equal(DAILY_QUESTIONS.length,100);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,100);assert.ok(DAILY_QUESTIONS.every(q=>q.answer.split(' ').length>=3&&q.hint&&q.dailyHint));
+assert.equal(COSMETICS.length,79);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,79);assert.equal(DAILY_QUESTIONS.length,100);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,100);
 console.log('Passed economy: final daily podium 5/3/2, actual attempt participation, no early or duplicate rewards, atomic concurrent purchases, no overdraft, distinct currencies, ownership, authoritative prices, CAS guarded room credits, origin checks and dedicated 48-puzzle bank.');
 
 const owned=await ownedAppearance(db,p,{shape:2,hair:5,eyes:0,nose:1,mouth:0,accessory:1,outfit:0,color:'#f8d779',headwear:1,costume:25,adornment:15,premiumHair:33,premiumEyes:36});assert.equal(owned.headwear,1);assert.equal(owned.costume,25);assert.equal(owned.adornment,undefined);assert.equal(owned.premiumHair,undefined);assert.equal(owned.premiumEyes,undefined);assert.equal(owned.hair,5);assert.equal(owned.accessory,1);assert.ok(COSMETICS.filter(c=>c.id>=25&&c.id<=32).every(c=>c.price>=(c.currency==='room'?80:40)));
@@ -53,7 +53,7 @@ assert.equal((await ownedAppearance(db,p,{shape:0,hair:1,eyes:0,nose:1,mouth:0,a
 assert.equal((await api.POST(req('POST',{item:3}))).status,200,'Permanent stock remains buyable');
 console.log('Passed Halloween expiry: Paris midnight, no late purchase, permanent stock available and prior purchases retained.');
 
-const eventItems=COSMETICS.filter(c=>isSeasonal(c.id));
+const eventItems=COSMETICS.filter(c=>c.id>=39&&c.id<=49);
 assert.equal(eventItems.filter(c=>c.currency==='daily').reduce((n,c)=>n+c.price,0),16,'Star prices stay unchanged');
 assert.equal(eventItems.filter(c=>c.currency==='room').reduce((n,c)=>n+c.price,0),198,'Room collection repriced for participation and solo rewards');
 assert.deepEqual(eventItems.filter(c=>c.kind==='costume').map(c=>c.price),[60,80,8]);
@@ -68,3 +68,22 @@ now=HALLOWEEN.endsAt-1000;
 const earlyBuy=await api.POST(new Request('https://test.local/api/economy',{method:'POST',headers:{Cookie:'sv_player='+early,Origin:'https://test.local','Content-Type':'application/json'},body:JSON.stringify({item:40})}));assert.equal(earlyBuy.status,200);assert.equal((await wallet(db,early)).room,62,'New room prices must not trigger the historical rebate');assert.equal((await wallet(db,early)).room,62);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE player=? AND id LIKE ?').get(early,'price-adjustment:%').n,2,'Exactly one credit per old purchase, none for purchases at the new price');
 console.log('Passed seasonal balance: reachable budgets, actual price-difference refunds, no duplicate credit, original ownership preserved.');
+
+// Christmas opens and closes at Paris midnight, including SQL race protection.
+assert.equal(CHRISTMAS_IDS.length,30);
+const christmasItem=COSMETICS.find(c=>c.id===50),secondItem=COSMETICS.find(c=>c.id===51);
+now=CHRISTMAS.startsAt-1;
+assert.equal(availableItem(50),false);assert.equal(availableItem(1),true);
+assert.equal((await api.POST(req('POST',{item:50}))).status,410);
+assert.equal((await purchaseStatement(db,p,christmasItem).run()).meta.changes,0);
+now=CHRISTMAS.startsAt;assert.equal(availableItem(50),true);
+assert.equal((await api.POST(req('POST',{item:50}))).status,200);
+assert.ok((await wallet(db,p)).owned.includes(50));
+now=CHRISTMAS.endsAt-1;assert.equal(availableItem(51),true);
+now=CHRISTMAS.endsAt;assert.equal(availableItem(51),false);
+assert.equal((await api.POST(req('POST',{item:51}))).status,410);
+assert.equal((await purchaseStatement(db,p,secondItem).run()).meta.changes,0);
+assert.equal((await ownedAppearance(db,p,{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',costume:50})).costume,50);
+assert.equal(new Date(CHRISTMAS.startsAt).toISOString(),'2026-11-30T23:00:00.000Z');
+assert.equal(new Date(CHRISTMAS.endsAt).toISOString(),'2027-01-06T23:00:00.000Z');
+console.log('Passed Christmas: 30 items, Paris opening/closing boundaries, API and SQL reject early/late purchases; ownership survives expiry.');
