@@ -15,7 +15,7 @@ export const EMOTES=['👏','😂','🤔','🔥','🎉','❤️','👍','👎','
 export type Message={id:string;player:string;name:string;text:string;kind:'guess'|'correct'|'chat'|'emote'|'reveal';game:string;round:number;private:boolean;at?:number;solveRank?:number;result?:'incorrect'|'close'};
 export type CoinProgress={attempts:number[];solo:number[];first:number[];completed?:boolean};
 export type CoinAward={kind:'round'|'solo'|'completion';player:string;game:string;index:number;amount:number};
-export type State={recentQuestions?:number[];coinProgress?:Record<string,CoinProgress>;vacancy?:{since:number;until:number;players:Player[]};telemetryCommit?:string;telemetryMatchStarted?:number;players:Player[];phase:'empty'|'countdown'|'guess'|'reveal'|'podium';deadline:number;started:number;round:number;deck:number[];game:string;solveCount?:number;champion?:string;messages?:Message[]};
+export type State={skipVotes?:string[];recentQuestions?:number[];coinProgress?:Record<string,CoinProgress>;vacancy?:{since:number;until:number;players:Player[]};telemetryCommit?:string;telemetryMatchStarted?:number;players:Player[];phase:'empty'|'countdown'|'guess'|'reveal'|'podium';deadline:number;started:number;round:number;deck:number[];game:string;solveCount?:number;champion?:string;messages?:Message[]};
 // Kept with the match, rather than the player object, so reconnecting cannot reset rewards.
 export function roomCoinAwards(before:State,after:State):CoinAward[]{
  if(!after.game||before.game!==after.game)return [];
@@ -31,7 +31,7 @@ export function roomCoinAwards(before:State,after:State):CoinAward[]{
 }
 export const fresh=():State=>({players:[],phase:'empty',deadline:0,started:0,round:0,deck:[],game:''});
 export function begin(s:State,room:string,now:number){
- delete s.vacancy;delete s.coinProgress;
+ delete s.vacancy;delete s.coinProgress;delete s.skipVotes;
  const recent=[...new Set([...(s.recentQuestions||[]),...s.deck].reverse())].reverse().filter(i=>Number.isInteger(i)&&!!QUESTIONS[i]).slice(-100);
  // Preserve legacy question indices for active matches; new matches use the reviewed pool.
  const pool=ACCESSIBLE_QUESTION_INDEXES.filter(i=>room==='general'||QUESTIONS[i].theme===room);
@@ -45,11 +45,24 @@ export function begin(s:State,room:string,now:number){
  for(const i of candidates){const key=normalize(QUESTIONS[i].answer);if(!chosen.has(key)){chosen.add(key);s.deck.push(i);if(s.deck.length===10)break;}}
  s.recentQuestions=recent;s.game=crypto.randomUUID();s.telemetryMatchStarted=now;s.round=0;s.phase='countdown';s.deadline=now+10000;s.solveCount=0;s.players.forEach(p=>{p.score=0;p.solved=false;p.solveRank=undefined;p.gain=0;p.tries=0;});
 }
+/** Strict majority among connected players; raw voter identities stay on the server. */
+export function skipVoteStatus(s:State,id:string,now:number){
+ const players=s.players.filter(p=>now-p.seen<12000),eligible=new Set(players.map(p=>p.id));
+ const voters=[...new Set(s.skipVotes||[])].filter(voter=>eligible.has(voter));
+ return {votes:voters.length,required:Math.floor(players.length/2)+1,total:players.length,voted:voters.includes(id)};
+}
+export function voteSkip(s:State,id:string,now:number){
+ if(s.phase!=='podium'||now>=s.deadline||!s.players.some(p=>p.id===id&&now-p.seen<12000))return 'wait';
+ if(s.skipVotes?.includes(id))return 'already_voted';
+ s.skipVotes=[...(s.skipVotes||[]),id];return 'voted';
+}
+export function hasSkipMajority(s:State,now:number){const vote=skipVoteStatus(s,'',now);return s.phase==='podium'&&vote.total>0&&vote.votes>=vote.required;}
 export const EMPTY_ROOM_GRACE_MS=10000;
 // Keep a private snapshot of the last participants while the empty room is paused.
 export function depart(s:State,id:string,now:number){
  const departing=s.players.filter(p=>p.id===id);
  s.players=s.players.filter(p=>p.id!==id);
+ if(s.skipVotes)s.skipVotes=s.skipVotes.filter(voter=>voter!==id);
  if(departing.length&&!s.players.length&&s.phase!=='empty'&&!s.vacancy)
   s.vacancy={since:now,until:now+EMPTY_ROOM_GRACE_MS,players:departing};
  return s;
@@ -57,6 +70,7 @@ export function depart(s:State,id:string,now:number){
 export function advance(s:State,now:number){
  const previous=s.players;
  s.players=s.players.filter(p=>now-p.seen<12000);
+ if(s.skipVotes)s.skipVotes=[...new Set(s.skipVotes)].filter(voter=>s.players.some(p=>p.id===voter));
  if(!s.players.length){
   if(!s.vacancy&&previous.length&&s.phase!=='empty'){
    const since=Math.max(...previous.map(p=>p.seen))+12000;
@@ -75,7 +89,7 @@ export function advance(s:State,now:number){
  else if(now>=s.deadline){
   if(s.phase==='countdown'||s.phase==='reveal'&&s.round<10){s.round++;s.phase='guess';s.solveCount=0;s.started=now;s.deadline=now+20000;s.players.forEach(p=>{p.solved=false;p.solveRank=undefined;p.gain=0;p.tries=0;});}
   else if(s.phase==='guess'){s.phase='reveal';s.deadline=now+5000;}
-  else if(s.phase==='reveal'){s.phase='podium';s.deadline=now+60000;const winner=[...s.players].sort((a,b)=>b.score-a.score||b.gain-a.gain)[0];s.champion=winner?.score?winner.id:undefined;}
+  else if(s.phase==='reveal'){s.phase='podium';s.skipVotes=[];s.deadline=now+60000;const winner=[...s.players].sort((a,b)=>b.score-a.score||b.gain-a.gain)[0];s.champion=winner?.score?winner.id:undefined;}
  }
  if(previousPhase==='guess'&&s.phase==='reveal'){
   const question=QUESTIONS[s.deck[s.round-1]];
@@ -101,4 +115,4 @@ export function roundHint(q:Question){
  return (safe(description)?description+' ':'')+'Le mot principal commence par « '+prefix+' ».';
 }
 export function roundHintSource(q:Question){return (clueSources as Record<string,string>)[clueKey(q)];}
-export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const solved=s.players.find(p=>p.id===id)?.solved;const messages=(s.messages||[]).filter(m=>m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{masked:mask(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(s.phase==='guess'&&s.deadline-now<=10000?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:roundHint(q),...(roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
+export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const solved=s.players.find(p=>p.id===id)?.solved;const messages=(s.messages||[]).filter(m=>m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{masked:mask(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(s.phase==='guess'&&s.deadline-now<=10000?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:roundHint(q),...(roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
