@@ -1,7 +1,7 @@
 export type Currency='room'|'daily';
 export const CURRENCY_LABELS={room:'Pièces de laine',daily:'Étoiles de laine'};
-export const HALLOWEEN={id:'halloween-2026',name:'Les mailles d’Halloween',endsAt:Date.parse('2026-11-10T00:00:00+01:00'),endLabel:'10 novembre à 00 h · heure de Paris'} as const;
-export const CHRISTMAS={id:'christmas-2026',name:'Noël au coin du fil',startsAt:Date.parse('2026-12-01T00:00:00+01:00'),endsAt:Date.parse('2027-01-07T00:00:00+01:00'),endLabel:'6 janvier inclus · heure de Paris'} as const;
+export const HALLOWEEN={id:'halloween-2026',name:'Les mailles d’Halloween',startsAt:Date.parse('2026-10-23T00:00:00+02:00'),endsAt:Date.parse('2026-11-08T00:00:00+01:00'),endLabel:'7 novembre inclus · heure de Paris'} as const;
+export const CHRISTMAS={id:'christmas-2026',name:'Noël',startsAt:Date.parse('2026-11-15T00:00:00+01:00'),endsAt:Date.parse('2027-01-07T00:00:00+01:00'),endLabel:'6 janvier inclus · heure de Paris'} as const;
 export const CHRISTMAS_IDS=Array.from({length:30},(_,i)=>50+i);
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
 export function isSeasonal(id:number){return (SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}

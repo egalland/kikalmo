@@ -31,8 +31,13 @@ try{
  flatten(tree).find(n=>n.type==='button'&&text(n).includes('Retour à Mon personnage')).props.onClick();assert.equal(returned,1);
  button('Costumes prestige').props.onClick();render();const examine=flatten(tree).find(n=>n.props?.['aria-label']==='Examiner Cosmonaute rétro');assert.ok(examine);examine.props.onClick();render();assert.equal(JSON.stringify(avatar),original);
  const rayon=flatten(tree).find(n=>n.type==='select');rayon.props.onChange({target:{value:'premiumEyes'}});render();assert.ok(text(tree).includes('Regards lagon'));assert.equal(JSON.stringify(avatar),original,'Mobile category picker changes only the shop preview');
- props.focusId=39;render();render();assert.ok(text(tree).includes('Encore 18 jours'));assert.ok(text(tree).includes('Citrouille des veillées'));assert.equal(JSON.stringify(avatar),original);
- Date.now=()=>Date.parse('2026-11-10T00:00:00+01:00');values.length=0;deps.length=0;props.focusId=undefined;render();render();assert.ok(text(tree).includes('Un Noël tout en laine'));assert.ok(!flatten(tree).some(n=>n.props?.['aria-label']==='Examiner Citrouille des veillées'));
- button('Découvrir Noël et son ambiance').props.onClick();render();render();assert.equal(catalog().length,30,'Christmas previews all 30 seasonal items before opening');assert.equal(globalThis.noelPreview,true);assert.ok(flatten(tree).filter(n=>n.props?.className==='shop-action').every(n=>n.props.disabled),'Preview cannot purchase any future item');assert.equal(JSON.stringify(avatar),original);assert.equal(requests.length,1,'Preview never sends a purchase');
+ props.focusId=39;render();render();assert.ok(text(tree).includes('Encore 16 jours'));assert.ok(text(tree).includes('Citrouille des veillées'));assert.equal(JSON.stringify(avatar),original);
+ const resetAt=instant=>{Date.now=()=>Date.parse(instant);values.length=0;deps.length=0;props.focusId=undefined;render();render();};
+ resetAt('2026-11-07T23:59:59+01:00');assert.ok(button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));
+ resetAt('2026-11-08T00:00:00+01:00');assert.ok(!button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,38);
+ resetAt('2026-11-14T23:59:59+01:00');assert.ok(!text(tree).includes('Noël'),'No Christmas promotion before season');assert.equal(catalog().length,38);
+ props.focusId=50;render();render();assert.equal(catalog().length,38,'Future item deep link does not reveal or promote collection');
+ resetAt('2026-11-15T00:00:00+01:00');assert.ok(button('Noël · éphémère'));assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Noël'),'Normal collection title');button('Noël · éphémère').props.onClick();render();assert.equal(catalog().length,30);assert.equal(JSON.stringify(avatar),original);assert.equal(requests.length,1);
+ resetAt('2027-01-07T00:00:00+01:00');assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,38);
  console.log('Passed shop UI: all items by default, two independent currency checkboxes, empty filters, correct currency balances,  locked-item deep link, purchase-only request, wallet unlock, no automatic equip, independent preview and return to character.');
 }finally{globalThis.fetch=oldFetch;Date.now=oldNow;delete globalThis.wardrobeHooks;delete globalThis.noelPreview;}
