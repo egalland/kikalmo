@@ -20,9 +20,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "8f46f0793a6019e5893546f341fa6e6869be7d5c6066092079cc59d4159c4eb1"
   },
@@ -47,9 +47,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "ae1bfa09f64152cece97fe1196f768951afd656f285264d4b5e26cfa76829a79"
   },
@@ -74,9 +74,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "3e115308c98a777795375a0fb99cfac56bfc16618268fb295b830eff3d4df46c"
   },
@@ -101,9 +101,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "6400b3a5d0752f5ef7169f5c0e30fbe78a7050efc3c2485a044c33286e48617a"
   },
@@ -128,9 +128,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "6924a13ad6ffd1fc22952833bee400abeb5ce5ae92ba1a20435dbbfc47e4aa64"
   },
@@ -155,9 +155,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "b7ad7e45c3554002dc290da5c21087e7465bbce04f6c1476495e86e1f7e459ff"
   },
@@ -182,9 +182,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "173b019dd238b0cdd73537451ae8cba51cd06d1c8f45a8ed4d178f5408a2431e"
   },
@@ -209,9 +209,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "f6d72343cb124f4f06a7f2a86b736694275979195df41435898cebf6c82ed12f"
   },
@@ -236,9 +236,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "1b3aba09d0b432c68af8fd34e90d4d06509b5ca0a0abf0cd56e1c1903d400ffb"
   },
@@ -263,9 +263,9 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "cc5a3587e781794184a70cc6775414d3012b8115bd53644d606a00d63a9fd3f6"
   },
@@ -290,226 +290,226 @@
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
     "sourceSha256": "d3164826a3aa10985b745a92e25f2f78fde8e2952a020041cbfe8e3376143d67"
   },
   {
     "id": 50,
-    "key": "santa",
-    "url": "/puppets/costumes/santa.webp",
+    "key": "santabust",
+    "url": "/puppets/costumes/santabust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 348,
-      "y": 207,
-      "width": 326,
-      "height": 233,
-      "pixels": 56729
+      "x": 308,
+      "y": 269,
+      "width": 392,
+      "height": 328,
+      "pixels": 96196
     },
     "bounds": {
-      "x": 135,
-      "y": 17,
-      "width": 825,
-      "height": 988
+      "x": 130,
+      "y": 25,
+      "width": 845,
+      "height": 977
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "e69e7ed14d61e00dacac764bb62797f7c0a759a49c572c41a5a10f4ed8fce4cb"
+    "sourceSha256": "68aeae48f6fbc731fdc29a149094c72571f569e79bdea1280d618f3c72b995e9"
   },
   {
     "id": 51,
-    "key": "elf",
-    "url": "/puppets/costumes/elf.webp",
+    "key": "elfbust",
+    "url": "/puppets/costumes/elfbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 349,
-      "y": 239,
-      "width": 326,
-      "height": 259,
-      "pixels": 65816
+      "x": 325,
+      "y": 296,
+      "width": 366,
+      "height": 318,
+      "pixels": 90698
     },
     "bounds": {
-      "x": 147,
-      "y": 5,
-      "width": 757,
-      "height": 1008
+      "x": 127,
+      "y": 21,
+      "width": 809,
+      "height": 971
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "a60821f9af1ad05c761f1ac16091a961bf606bb5101f9c5656c88e967bdea24d"
+    "sourceSha256": "ef1305c9acf04a5b8518e69cbb1b456746069a6ea50a06075db58e88e102b9e2"
   },
   {
     "id": 52,
-    "key": "reindeer",
-    "url": "/puppets/costumes/reindeer.webp",
+    "key": "reindeerbust",
+    "url": "/puppets/costumes/reindeerbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 371,
-      "y": 235,
-      "width": 280,
-      "height": 224,
-      "pixels": 51140
+      "x": 312,
+      "y": 323,
+      "width": 393,
+      "height": 334,
+      "pixels": 103087
     },
     "bounds": {
-      "x": 191,
-      "y": 15,
-      "width": 642,
-      "height": 982
+      "x": 135,
+      "y": 19,
+      "width": 755,
+      "height": 981
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "e81620b5dd6eeb7e1b079e479c5ac74547512a6efef13786e59fe1ae9cf37502"
+    "sourceSha256": "038c2a5d858bfe552997b8cf9dff91c2a648b71536911f3a92ce17821d1abd0e"
   },
   {
     "id": 53,
-    "key": "snowman",
-    "url": "/puppets/costumes/snowman.webp",
+    "key": "snowmanbust",
+    "url": "/puppets/costumes/snowmanbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 350,
-      "y": 213,
-      "width": 325,
-      "height": 240,
-      "pixels": 63041
+      "x": 299,
+      "y": 268,
+      "width": 407,
+      "height": 345,
+      "pixels": 110702
     },
     "bounds": {
-      "x": 128,
-      "y": 8,
-      "width": 767,
-      "height": 1008
+      "x": 148,
+      "y": 16,
+      "width": 725,
+      "height": 985
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "b09428cb2bd9c59bd0d8e871789464b32608240e6796bb507033325eaec4e5de"
+    "sourceSha256": "7f68e07e37a6d08c6e14682b6fd74b88477dc00b9eb3840c4769a67df2622c01"
   },
   {
     "id": 54,
-    "key": "gingerbread",
-    "url": "/puppets/costumes/gingerbread.webp",
+    "key": "gingerbreadbust",
+    "url": "/puppets/costumes/gingerbreadbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 363,
-      "y": 156,
-      "width": 298,
-      "height": 232,
-      "pixels": 56154
+      "x": 301,
+      "y": 224,
+      "width": 415,
+      "height": 368,
+      "pixels": 120540
     },
     "bounds": {
-      "x": 141,
-      "y": 14,
-      "width": 742,
-      "height": 997
+      "x": 114,
+      "y": 25,
+      "width": 795,
+      "height": 970
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "6787d689fc721d29b10966b9a66358188add5e3c09c05c24288e50f5b51e8bf6"
+    "sourceSha256": "22237f9bfda0d15584b7aec143dd4465f6a8161043139ef694014f7cfe5884e4"
   },
   {
     "id": 55,
-    "key": "fir",
-    "url": "/puppets/costumes/fir.webp",
+    "key": "firbust",
+    "url": "/puppets/costumes/firbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 391,
-      "y": 248,
-      "width": 243,
-      "height": 199,
-      "pixels": 39388
+      "x": 333,
+      "y": 318,
+      "width": 350,
+      "height": 299,
+      "pixels": 81828
     },
     "bounds": {
-      "x": 147,
-      "y": 4,
-      "width": 731,
-      "height": 1013
+      "x": 155,
+      "y": 15,
+      "width": 714,
+      "height": 983
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "ae09d722f450d709dba454fb11241db5e9b0948d184552ca34f618d2ccda96db"
+    "sourceSha256": "f9b2cc1cd2c7967de1b91ebfc7522c03678b89ae570e9be26b3fa7e4162bbe52"
   },
   {
     "id": 56,
-    "key": "penguin",
-    "url": "/puppets/costumes/penguin.webp",
+    "key": "penguinbust",
+    "url": "/puppets/costumes/penguinbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 362,
-      "y": 152,
-      "width": 307,
-      "height": 245,
-      "pixels": 60973
+      "x": 299,
+      "y": 233,
+      "width": 421,
+      "height": 344,
+      "pixels": 114772
     },
     "bounds": {
-      "x": 121,
-      "y": 9,
-      "width": 784,
-      "height": 1003
+      "x": 126,
+      "y": 27,
+      "width": 772,
+      "height": 972
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "ac6b5e1f981904134a2e1976335d2a11b70356d4a73549c3ff8d4337a4ee3c21"
+    "sourceSha256": "bf804455b8bd8e485e315d90e7853a3a4a7bcd4b3eba3be959f81e1ed5833f0c"
   },
   {
     "id": 57,
-    "key": "nutcracker",
-    "url": "/puppets/costumes/nutcracker.webp",
+    "key": "nutcrackerbust",
+    "url": "/puppets/costumes/nutcrackerbust.webp",
     "width": 1024,
     "height": 1024,
     "face": {
-      "x": 389,
-      "y": 241,
-      "width": 247,
-      "height": 217,
-      "pixels": 43546
+      "x": 332,
+      "y": 317,
+      "width": 355,
+      "height": 320,
+      "pixels": 89584
     },
     "bounds": {
-      "x": 194,
-      "y": 6,
-      "width": 636,
-      "height": 1008
+      "x": 133,
+      "y": 12,
+      "width": 758,
+      "height": 996
     },
     "stage": {
       "x": -81,
-      "y": -95,
-      "width": 426,
-      "height": 565
+      "y": -107,
+      "width": 438,
+      "height": 577
     },
-    "sourceSha256": "4a0f1a556ff7c3d7369e06681decce02791d6c1663e7fa127332fc2eed8cec8a"
+    "sourceSha256": "2f4cd03c1d18c6b5a551682d4f42720f62d9ad77f392f78070386e3de9b57ed1"
   }
 ]

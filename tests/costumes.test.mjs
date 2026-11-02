@@ -7,6 +7,7 @@ assert.equal(assets.length,19);
 let rendered=0;
 for(const asset of assets){
  const {data,info}=await sharp('public'+asset.url).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+ if(asset.id>=50&&asset.id<=57)assert.ok(asset.face.height/asset.bounds.height>=.27,asset.key+' must retain the autumn bust face-to-torso proportion');
  assert.equal(info.width,asset.width);assert.equal(info.height,asset.height);
  const cx=Math.round(asset.face.x+asset.face.width/2),cy=Math.round(asset.face.y+asset.face.height/2);
  assert.ok(data[(cy*info.width+cx)*4+3]<16,asset.key+' must preserve a truly transparent face opening');
