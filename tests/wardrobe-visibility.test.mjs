@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+import {cosmeticsURI} from './economy-modules.mjs';
+const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
+const profileURI=uri(compile(readFileSync('lib/profile.ts','utf8')));
+let source=compile(readFileSync('app/components/ProfileEditor.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const useState=(v)=>globalThis.wardrobeTest.state(v),useRef=v=>({current:v}),useEffect=()=>{};").replace("'../../lib/profile'",JSON.stringify(profileURI)).replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("import Avatar from './Avatar';","const Avatar='avatar';").replace("import CosmeticShop from './CosmeticShop';","const CosmeticShop='shop';").replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency';").replace(/import \{[^}]+\} from 'lucide-react';/,"const ArrowRight='icon',Check='icon',LockKeyhole='icon',Shuffle='icon',X='icon';");
+const {default:Editor}=await import(uri(source)),{DEFAULT_AVATAR}=await import(profileURI);
+const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
+const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
+const values=[],oldNow=Date.now;let cursor=0,tree;
+try{
+ Date.now=()=>Date.parse('2026-11-02T12:00:00+01:00');
+ globalThis.wardrobeTest={state(init){const i=cursor++;if(!(i in values))values[i]=init;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];}};
+ const render=()=>{cursor=0;tree=Editor({initial:{version:1,name:'Test',avatar:DEFAULT_AVATAR},inRoom:false,onSave:async()=>{}});return flatten(tree);};
+ render();values[1]={room:100,daily:10,owned:[11,39]};render();
+ const cards=()=>flatten(tree).filter(n=>n.type==='button'&&n.props['aria-label']?.includes(' : '));
+ const button=label=>flatten(tree).find(n=>n.type==='button'&&text(n)===label);
+ const future=()=>cards().find(n=>n.props['aria-label'].startsWith('Père Noël en cachemire :'));
+ assert.equal(cards().length,79,'Entire catalogue is visible in character editor');assert.equal(future().props.disabled,true);assert.ok(text(future()).includes('15 novembre'));
+ const original=JSON.stringify(values[5]);future().props.onClick();assert.equal(JSON.stringify(values[5]),original);assert.equal(values[2],'avatar','Future lock never opens shop');
+ button('Possédés').props.onClick();render();assert.equal(cards().length,2);assert.ok(cards().every(n=>!n.props.disabled));
+ button('Non possédés').props.onClick();render();assert.equal(cards().length,77);assert.ok(cards().every(n=>n.props.className.includes('locked')));assert.equal(future().props.disabled,true);
+ button('Tous').props.onClick();render();assert.equal(cards().length,79);
+ Date.now=()=>Date.parse('2027-01-20T12:00:00+01:00');render();assert.ok(text(future()).includes('Hors saison'));assert.equal(future().props.disabled,true);
+ const ownedPumpkin=cards().find(n=>n.props['aria-label'].startsWith('Citrouille des veillées :'));assert.equal(ownedPumpkin.props.disabled,false);ownedPumpkin.props.onClick();assert.equal(values[5].costume,39,'Previously purchased costume remains equipable outside the season');
+ values[1]={room:0,daily:0,owned:[]};button('Possédés').props.onClick();render();assert.equal(cards().length,0);assert.ok(text(tree).includes('Aucun article possédé'));
+ console.log('Passed full wardrobe catalogue, upcoming/expired locks, three ownership filters, empty collections, no future purchase/equip and retained seasonal ownership.');
+}finally{Date.now=oldNow;delete globalThis.wardrobeTest;}
