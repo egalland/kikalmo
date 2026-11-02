@@ -56,7 +56,7 @@ export function purchaseStatement(db:D1Database,player:string,item:typeof COSMET
 }
 
 export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar):Promise<Avatar>{
- const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','fabric'] as const;
+ const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric'] as const;
  if(!slots.some(slot=>next[slot]))return next;
  const rows=await db.prepare('SELECT item FROM economy_ledger WHERE player=? AND item IS NOT NULL AND delta<0').bind(player).all<{item:number}>();
  const owned=new Set(rows.results.map(r=>r.item));for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
