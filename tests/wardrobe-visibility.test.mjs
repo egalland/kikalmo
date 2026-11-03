@@ -27,5 +27,6 @@ try{
  Date.now=()=>Date.parse('2027-01-20T12:00:00+01:00');render();assert.ok(text(future()).includes('Hors saison'));assert.equal(future().props.disabled,true);
  const ownedPumpkin=cards().find(n=>n.props['aria-label'].startsWith('Citrouille des veillées :'));assert.equal(ownedPumpkin.props.disabled,false);ownedPumpkin.props.onClick();assert.equal(values[5].costume,39,'Previously purchased costume remains equipable outside the season');
  values[1]={room:0,daily:0,owned:[]};button('Possédés').props.onClick();render();assert.equal(cards().length,0);assert.ok(text(tree).includes('Aucun article possédé'));
+ button('Tous').props.onClick();values[1]={room:0,daily:0,owned:[],catalogue:{90:{price:1,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};render();const giftSkin=()=>cards().find(n=>n.props['aria-label'].startsWith('Phénix solaire :'));assert.equal(giftSkin().props.disabled,true);assert.ok(text(giftSkin()).includes('À gagner au tournoi.'));values[1].owned=[90];render();assert.equal(giftSkin().props.disabled,false);giftSkin().props.onClick();assert.equal(values[5].costume,90);
  console.log('Passed full wardrobe catalogue, upcoming/expired locks, three ownership filters, empty collections, no future purchase/equip and retained seasonal ownership.');
 }finally{Date.now=oldNow;delete globalThis.wardrobeTest;}
