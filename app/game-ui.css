@@ -40,3 +40,19 @@
 .chat-result-icon{display:inline-block;vertical-align:-2px;margin-right:5px;flex-shrink:0}
 
 .skip-wait{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 4px;max-width:360px;padding:14px 18px;border-top:1px dashed #c6b493}.skip-wait button{min-height:44px;padding:12px 22px;max-width:100%;font-size:14px}.skip-wait p{margin:0!important;font-size:12px!important;line-height:1.5}.skip-wait small{font-size:11px;color:#63764e}.skip-wait .error{color:#9c3f4e}
+
+/* Desktop rooms: give the puppets enough space to show costumes and expressions. */
+@media(min-width:901px){
+ .game-layout{grid-template-columns:300px minmax(0,1fr) 340px}
+ .game-layout .leaderboard li{grid-template-columns:16px 88px minmax(0,1fr) auto;min-height:124px;padding:12px 7px;column-gap:9px}
+ .game-layout .leaderboard li>.avatar{width:88px;height:96px}
+ .game-layout .leaderboard .player-name strong{font-size:13px}
+ .game-layout .arena .podium-bars .felt-avatar{width:112px;height:120px}
+ .game-layout .leaderboard .champion-crown{font-size:28px;top:-15px}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .game-layout{grid-template-columns:260px minmax(0,1fr) 270px}
+ .game-layout .leaderboard li{grid-template-columns:14px 72px minmax(0,1fr) auto;min-height:112px;padding:10px 4px;column-gap:7px}
+ .game-layout .leaderboard li>.avatar{width:72px;height:84px}
+ .game-layout .arena .podium-bars .felt-avatar{width:96px;height:104px}
+}
