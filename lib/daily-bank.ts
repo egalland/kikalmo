@@ -1,705 +1,384 @@
 import type {Question} from './game';
-// Familiar expressions, reviewed for an accessible daily challenge.
-// Existing published days are stored in daily_challenges and remain unchanged.
-export const DAILY_QUESTIONS:(Question&{dailyHint:string})[]=[
+// Daily-only long phrases. Published days are immutable in daily_challenges.
+// Poems, classic quotations and traditional songs are public-domain texts.
+export type DailyQuestion=Question&{dailyHint:string;category:string;attribution:string};
+export const DAILY_QUESTIONS:DailyQuestion[]=[
   {
-    "answer": "Poser un lapin",
+    "answer": "Demain, dès l’aube, à l’heure où blanchit la campagne, je partirai.",
     "theme": "daily",
-    "hint": "Ne pas venir à un rendez-vous sans prévenir.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « P ».",
+    "category": "Poésie",
+    "attribution": "Victor Hugo — Les Contemplations",
+    "hint": "Un départ très matinal pour rejoindre un être aimé.",
+    "dailyHint": "11 mots. Victor Hugo — Les Contemplations.",
+    "wiki": "https://fr.wikisource.org/wiki/Les_Contemplations/Demain,_dès_l’aube"
+  },
+  {
+    "answer": "C’est un trou de verdure où chante une rivière, accrochant follement aux herbes des haillons d’argent.",
+    "theme": "daily",
+    "category": "Poésie",
+    "attribution": "Arthur Rimbaud — Le Dormeur du val",
+    "hint": "Un paysage paisible au début d’un poème qui se termine tragiquement.",
+    "dailyHint": "16 mots. Arthur Rimbaud — Le Dormeur du val.",
+    "wiki": "https://fr.wikisource.org/wiki/Poésies_(Rimbaud)/éd._Vanier,_1895/Le_Dormeur_du_val"
+  },
+  {
+    "answer": "Les sanglots longs des violons de l’automne blessent mon cœur d’une langueur monotone.",
+    "theme": "daily",
+    "category": "Poésie",
+    "attribution": "Paul Verlaine — Chanson d’automne",
+    "hint": "Des instruments à cordes évoquent la mélancolie d’une saison.",
+    "dailyHint": "13 mots. Paul Verlaine — Chanson d’automne.",
+    "wiki": "https://fr.wikisource.org/wiki/Poèmes_saturniens/Chanson_d’automne"
+  },
+  {
+    "answer": "Le Poète est semblable au prince des nuées qui hante la tempête et se rit de l’archer.",
+    "theme": "daily",
+    "category": "Poésie",
+    "attribution": "Charles Baudelaire — L’Albatros",
+    "hint": "L’auteur compare l’artiste à un grand oiseau marin.",
+    "dailyHint": "17 mots. Charles Baudelaire — L’Albatros.",
     "wiki": ""
   },
   {
-    "answer": "Donner sa langue au chat",
+    "answer": "Heureux qui, comme Ulysse, a fait un beau voyage, ou comme cestuy-là qui conquit la toison.",
     "theme": "daily",
-    "hint": "Renoncer à deviner et demander la solution.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « D ».",
+    "category": "Poésie",
+    "attribution": "Joachim du Bellay — Les Regrets",
+    "hint": "Un voyageur de la mythologie ouvre ce sonnet nostalgique.",
+    "dailyHint": "16 mots. Joachim du Bellay — Les Regrets.",
+    "wiki": "",
+    "aliases": [
+      "Heureux qui comme Ulysse a fait un beau voyage ou comme celui-là qui conquit la toison"
+    ]
+  },
+  {
+    "answer": "Mignonne, allons voir si la rose qui ce matin avait déclose sa robe de pourpre au soleil.",
+    "theme": "daily",
+    "category": "Poésie",
+    "attribution": "Pierre de Ronsard — Ode à Cassandre",
+    "hint": "Une fleur devient une invitation à profiter de sa jeunesse.",
+    "dailyHint": "17 mots. Pierre de Ronsard — Ode à Cassandre.",
     "wiki": ""
   },
   {
-    "answer": "Avoir le cafard",
+    "answer": "Ô temps ! suspends ton vol, et vous, heures propices ! Suspendez votre cours.",
     "theme": "daily",
-    "hint": "Se sentir triste et déprimé.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « A ».",
+    "category": "Poésie",
+    "attribution": "Alphonse de Lamartine — Le Lac",
+    "hint": "Le poète demande aux instants heureux de ne pas s’enfuir.",
+    "dailyHint": "14 mots. Alphonse de Lamartine — Le Lac.",
     "wiki": ""
   },
   {
-    "answer": "Tomber dans les pommes",
+    "answer": "Sous le pont Mirabeau coule la Seine et nos amours faut-il qu’il m’en souvienne.",
     "theme": "daily",
-    "hint": "S’évanouir, perdre connaissance.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « T ».",
+    "category": "Poésie",
+    "attribution": "Guillaume Apollinaire — Le Pont Mirabeau",
+    "hint": "Un fleuve parisien emporte le souvenir d’un amour.",
+    "dailyHint": "14 mots. Guillaume Apollinaire — Le Pont Mirabeau.",
+    "wiki": "https://fr.wikisource.org/wiki/Alcools/Le_Pont_Mirabeau"
+  },
+  {
+    "answer": "Rien ne sert de courir ; il faut partir à point.",
+    "theme": "daily",
+    "category": "Poésie",
+    "attribution": "Jean de La Fontaine — Le Lièvre et la Tortue",
+    "hint": "La morale d’une course remportée par le concurrent le plus lent.",
+    "dailyHint": "11 mots. Jean de La Fontaine — Le Lièvre et la Tortue.",
     "wiki": ""
   },
   {
-    "answer": "Mettre les pieds dans le plat",
+    "answer": "La raison du plus fort est toujours la meilleure : nous l’allons montrer tout à l’heure.",
     "theme": "daily",
-    "hint": "Aborder maladroitement un sujet gênant.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
+    "category": "Poésie",
+    "attribution": "Jean de La Fontaine — Le Loup et l’Agneau",
+    "hint": "Une fable sur l’injustice et la puissance commence par sa morale.",
+    "dailyHint": "16 mots. Jean de La Fontaine — Le Loup et l’Agneau.",
     "wiki": ""
   },
   {
-    "answer": "Avoir la tête dans les nuages",
+    "answer": "Le bon sens est la chose du monde la mieux partagée.",
     "theme": "daily",
-    "hint": "Rêvasser au lieu de suivre ce qui se passe.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
+    "category": "Citation",
+    "attribution": "René Descartes — Discours de la méthode",
+    "hint": "Le philosophe ouvre son ouvrage en parlant de la raison de chacun.",
+    "dailyHint": "11 mots. René Descartes — Discours de la méthode.",
+    "wiki": "https://fr.wikisource.org/wiki/Discours_de_la_méthode_(éd._Cousin)/Première_partie"
+  },
+  {
+    "answer": "Le cœur a ses raisons que la raison ne connaît point.",
+    "theme": "daily",
+    "category": "Citation",
+    "attribution": "Blaise Pascal — Pensées",
+    "hint": "La logique ne suffit pas à expliquer tous les sentiments.",
+    "dailyHint": "11 mots. Blaise Pascal — Pensées.",
     "wiki": ""
   },
   {
-    "answer": "Coûter les yeux de la tête",
+    "answer": "Parce que c’était lui, parce que c’était moi.",
     "theme": "daily",
-    "hint": "Se vendre à un prix exorbitant.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « C ».",
+    "category": "Citation",
+    "attribution": "Michel de Montaigne — Essais, De l’amitié",
+    "hint": "Une réponse célèbre pour expliquer une amitié exceptionnelle.",
+    "dailyHint": "8 mots. Michel de Montaigne — Essais, De l’amitié.",
     "wiki": ""
   },
   {
-    "answer": "Prendre la mouche",
+    "answer": "Science sans conscience n’est que ruine de l’âme.",
     "theme": "daily",
-    "hint": "Se vexer brusquement pour peu de chose.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « P ».",
+    "category": "Citation",
+    "attribution": "François Rabelais — Pantagruel",
+    "hint": "Le savoir doit aller de pair avec une responsabilité morale.",
+    "dailyHint": "8 mots. François Rabelais — Pantagruel.",
     "wiki": ""
   },
   {
-    "answer": "Raconter des salades",
+    "answer": "Sans la liberté de blâmer, il n’est point d’éloge flatteur.",
     "theme": "daily",
-    "hint": "Inventer des histoires pour tromper quelqu’un.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « R ».",
+    "category": "Citation",
+    "attribution": "Beaumarchais — Le Mariage de Figaro",
+    "hint": "Un compliment n’a de valeur que si la critique est permise.",
+    "dailyHint": "10 mots. Beaumarchais — Le Mariage de Figaro.",
+    "wiki": "https://fr.wikisource.org/wiki/Le_Mariage_de_Figaro/Acte_V"
+  },
+  {
+    "answer": "Cela est bien dit, répondit Candide, mais il faut cultiver notre jardin.",
+    "theme": "daily",
+    "category": "Citation",
+    "attribution": "Voltaire — Candide",
+    "hint": "La dernière réponse du héros invite à agir concrètement.",
+    "dailyHint": "12 mots. Voltaire — Candide.",
     "wiki": ""
   },
   {
-    "answer": "Casser les pieds",
+    "answer": "La beauté n’est que la promesse du bonheur.",
     "theme": "daily",
-    "hint": "Agacer fortement par son comportement.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « C ».",
+    "category": "Citation",
+    "attribution": "Stendhal — De l’amour",
+    "hint": "Une définition célèbre de ce qui nous attire.",
+    "dailyHint": "8 mots. Stendhal — De l’amour.",
     "wiki": ""
   },
   {
-    "answer": "Avoir un poil dans la main",
+    "answer": "Nous avons tous assez de force pour supporter les maux d’autrui.",
     "theme": "daily",
-    "hint": "Être particulièrement paresseux.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
+    "category": "Citation",
+    "attribution": "François de La Rochefoucauld — Maximes",
+    "hint": "Une remarque ironique sur notre courage face aux malheurs des autres.",
+    "dailyHint": "11 mots. François de La Rochefoucauld — Maximes.",
     "wiki": ""
   },
   {
-    "answer": "Mettre la main à la pâte",
+    "answer": "Il faut manger pour vivre, et non pas vivre pour manger.",
     "theme": "daily",
-    "hint": "Participer concrètement au travail collectif.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
+    "category": "Citation",
+    "attribution": "Molière — L’Avare",
+    "hint": "Une maxime de table reprise par un personnage très avare.",
+    "dailyHint": "11 mots. Molière — L’Avare.",
     "wiki": ""
   },
   {
-    "answer": "Se mettre le doigt dans l'œil",
+    "answer": "Aux âmes bien nées, la valeur n’attend point le nombre des années.",
     "theme": "daily",
-    "hint": "Se tromper complètement dans son jugement.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « S ».",
+    "category": "Citation",
+    "attribution": "Pierre Corneille — Le Cid",
+    "hint": "Un jeune héros défend son courage malgré son âge.",
+    "dailyHint": "12 mots. Pierre Corneille — Le Cid.",
     "wiki": ""
   },
   {
-    "answer": "Avoir le cœur sur la main",
+    "answer": "Au clair de la lune, mon ami Pierrot, prête-moi ta plume pour écrire un mot.",
     "theme": "daily",
-    "hint": "Être généreux et toujours prêt à aider.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
+    "category": "Chanson",
+    "attribution": "Traditionnel — Au clair de la lune",
+    "hint": "On demande de quoi écrire à un ami dans la nuit.",
+    "dailyHint": "15 mots. Traditionnel — Au clair de la lune.",
+    "wiki": "https://fr.wikisource.org/wiki/Chansons_populaires_de_France_(1865)/Au_clair_de_la_lune"
+  },
+  {
+    "answer": "À la claire fontaine, m’en allant promener, j’ai trouvé l’eau si belle que je m’y suis baigné.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Traditionnel — À la claire fontaine",
+    "hint": "Une promenade et une baignade ouvrent cette chanson ancienne.",
+    "dailyHint": "17 mots. Traditionnel — À la claire fontaine.",
+    "wiki": "https://fr.wikisource.org/wiki/Répertoire_national/Vol_1/Mélodie_Canadienne"
+  },
+  {
+    "answer": "Frère Jacques, frère Jacques, dormez-vous ? Dormez-vous ? Sonnez les matines ! Sonnez les matines !",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Traditionnel — Frère Jacques",
+    "hint": "Un religieux endormi doit sonner les cloches du matin.",
+    "dailyHint": "16 mots. Traditionnel — Frère Jacques.",
     "wiki": ""
+  },
+  {
+    "answer": "Sur le pont d’Avignon, on y danse, on y danse, sur le pont d’Avignon, on y danse tous en rond.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Traditionnel — Sur le pont d’Avignon",
+    "hint": "Une ronde sur un célèbre ouvrage au-dessus du Rhône.",
+    "dailyHint": "20 mots. Traditionnel — Sur le pont d’Avignon.",
+    "wiki": ""
+  },
+  {
+    "answer": "Il pleut, il pleut, bergère, rentre tes blancs moutons.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Fabre d’Églantine — Il pleut, il pleut, bergère",
+    "hint": "Le mauvais temps oblige à mettre le troupeau à l’abri.",
+    "dailyHint": "9 mots. Fabre d’Églantine — Il pleut, il pleut, bergère.",
+    "wiki": ""
+  },
+  {
+    "answer": "Cadet Rousselle a trois maisons qui n’ont ni poutres ni chevrons.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Gaspard de Chenu — Cadet Rousselle",
+    "hint": "Des logements à la construction étonnante ouvrent une chanson de 1792.",
+    "dailyHint": "11 mots. Gaspard de Chenu — Cadet Rousselle.",
+    "wiki": ""
+  },
+  {
+    "answer": "Malbrough s’en va-t-en guerre, mironton, mironton, mirontaine, ne sait quand reviendra.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Traditionnel — Malbrough s’en va-t-en guerre",
+    "hint": "Un soldat part au combat sans connaître la date de son retour.",
+    "dailyHint": "11 mots. Traditionnel — Malbrough s’en va-t-en guerre.",
+    "wiki": "",
+    "aliases": [
+      "Marlborough s’en va-t-en guerre mironton mironton mirontaine ne sait quand reviendra"
+    ]
+  },
+  {
+    "answer": "Plaisir d’amour ne dure qu’un moment, chagrin d’amour dure toute la vie.",
+    "theme": "daily",
+    "category": "Chanson",
+    "attribution": "Jean-Pierre Claris de Florian — Plaisir d’amour",
+    "hint": "Une chanson du XVIIIe siècle oppose la joie amoureuse à la peine durable.",
+    "dailyHint": "12 mots. Jean-Pierre Claris de Florian — Plaisir d’amour.",
+    "wiki": "https://fr.wikisource.org/wiki/Plaisir_d’amour"
+  },
+  {
+    "answer": "La vie, c’est comme une boîte de chocolats : on ne sait jamais sur quoi on va tomber.",
+    "theme": "daily",
+    "category": "Cinéma",
+    "attribution": "Forrest Gump — Robert Zemeckis, 1994",
+    "hint": "Le héros compare les surprises de l’existence à une friandise.",
+    "dailyHint": "18 mots. Forrest Gump — Robert Zemeckis, 1994.",
+    "wiki": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000062566.html"
+  },
+  {
+    "answer": "Atmosphère ! Atmosphère ! Est-ce que j’ai une gueule d’atmosphère ?",
+    "theme": "daily",
+    "category": "Cinéma",
+    "attribution": "Arletty — Hôtel du Nord, Marcel Carné, 1938",
+    "hint": "Une réplique parisienne célèbre au bord du canal Saint-Martin.",
+    "dailyHint": "11 mots. Arletty — Hôtel du Nord, Marcel Carné, 1938.",
+    "wiki": "https://www.marcel-carne.com/carne-et-la-presse/entretiens-de-marcel-carne/1994-entretien-avec-gerard-leclerc-plon/"
+  },
+  {
+    "answer": "Ohana signifie famille. Famille signifie que personne ne doit être abandonné ni oublié.",
+    "theme": "daily",
+    "category": "Cinéma",
+    "attribution": "Lilo et Stitch — Disney, 2002",
+    "hint": "Une notion hawaïenne rappelle qu’on ne laisse personne derrière soi.",
+    "dailyHint": "13 mots. Lilo et Stitch — Disney, 2002.",
+    "wiki": "https://tonies.com/fr-fr/tonies/disney-lilo-stitch/lilo-et-stitch/",
+    "aliases": [
+      "Ohana veut dire famille famille veut dire que personne ne doit être abandonné ni oublié"
+    ]
+  },
+  {
+    "answer": "Un grand pouvoir implique de grandes responsabilités.",
+    "theme": "daily",
+    "category": "Cinéma",
+    "attribution": "Spider-Man — Sam Raimi, 2002",
+    "hint": "Le conseil de l’oncle d’un jeune super-héros tisseur de toiles.",
+    "dailyHint": "7 mots. Spider-Man — Sam Raimi, 2002.",
+    "wiki": "https://blog.fr.playstation.com/2018/09/13/les-sept-histoires-qui-ont-inspir-marvels-spider-man/"
   },
   {
     "answer": "Avoir les yeux plus gros que le ventre",
     "theme": "daily",
     "hint": "Se servir davantage de nourriture qu’on ne peut en manger.",
     "dailyHint": "Expression de 8 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir un chat dans la gorge",
-    "theme": "daily",
-    "hint": "Être enroué, devoir s’éclaircir la voix.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être dans la lune",
-    "theme": "daily",
-    "hint": "Être distrait et peu attentif.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la puce à l'oreille",
-    "theme": "daily",
-    "hint": "Commencer à soupçonner quelque chose.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Chercher midi à quatorze heures",
-    "theme": "daily",
-    "hint": "Compliquer inutilement une situation simple.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « C ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Couper les cheveux en quatre",
-    "theme": "daily",
-    "hint": "S’attarder sur des détails excessivement subtils.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « C ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Jeter l'éponge",
-    "theme": "daily",
-    "hint": "Abandonner après avoir essayé de résister.",
-    "dailyHint": "Expression de 2 mots. Le premier mot commence par « J ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Tourner autour du pot",
-    "theme": "daily",
-    "hint": "Éviter d’aborder directement le vrai sujet.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « T ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre la charrue avant les bœufs",
-    "theme": "daily",
-    "hint": "Faire les étapes dans le mauvais ordre.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
-    "wiki": ""
+    "wiki": "",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Vendre la peau de l'ours avant de l'avoir tué",
     "theme": "daily",
     "hint": "Se réjouir d’un succès encore incertain.",
     "dailyHint": "Expression de 9 mots. Le premier mot commence par « V ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Il pleut des cordes",
-    "theme": "daily",
-    "hint": "Une averse particulièrement intense.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « I ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Quand les poules auront des dents",
-    "theme": "daily",
-    "hint": "Une façon imagée de dire : jamais.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « Q ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Les doigts dans le nez",
-    "theme": "daily",
-    "hint": "Avec une facilité déconcertante.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « L ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Se creuser la tête",
-    "theme": "daily",
-    "hint": "Réfléchir intensément pour trouver une solution.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « S ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Briser la glace",
-    "theme": "daily",
-    "hint": "Détendre l’atmosphère lors d’une première rencontre.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « B ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Faire d'une pierre deux coups",
-    "theme": "daily",
-    "hint": "Atteindre deux objectifs avec une seule action.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « F ».",
-    "wiki": ""
-  },
-  {
-    "answer": "En faire tout un fromage",
-    "theme": "daily",
-    "hint": "Accorder une importance excessive à une petite affaire.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « E ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre de l'eau dans son vin",
-    "theme": "daily",
-    "hint": "Modérer ses exigences pour trouver un compromis.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir d'autres chats à fouetter",
-    "theme": "daily",
-    "hint": "Être occupé par des affaires plus importantes.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être haut comme trois pommes",
-    "theme": "daily",
-    "hint": "Être encore tout petit, comme un jeune enfant.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la grosse tête",
-    "theme": "daily",
-    "hint": "Devenir prétentieux à cause de sa réussite.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Faire la sourde oreille",
-    "theme": "daily",
-    "hint": "Refuser volontairement d’écouter une demande.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « F ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Prendre ses jambes à son cou",
-    "theme": "daily",
-    "hint": "S’enfuir à toute vitesse.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « P ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Se jeter dans la gueule du loup",
-    "theme": "daily",
-    "hint": "S’exposer soi-même à un danger évident.",
-    "dailyHint": "Expression de 7 mots. Le premier mot commence par « S ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Donner du fil à retordre",
-    "theme": "daily",
-    "hint": "Causer beaucoup de difficultés à son adversaire.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « D ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Manger sur le pouce",
-    "theme": "daily",
-    "hint": "Avaler rapidement un repas, sans s’attabler longtemps.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre du beurre dans les épinards",
-    "theme": "daily",
-    "hint": "Améliorer ses revenus et son confort matériel.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir du pain sur la planche",
-    "theme": "daily",
-    "hint": "Être face à une grande quantité de travail.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Ne pas être dans son assiette",
-    "theme": "daily",
-    "hint": "Se sentir mal physiquement ou moralement.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « N ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Ramener sa fraise",
-    "theme": "daily",
-    "hint": "Intervenir sans avoir été sollicité.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « R ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Appuyer sur le champignon",
-    "theme": "daily",
-    "hint": "Accélérer au volant.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Rester sur sa faim",
-    "theme": "daily",
-    "hint": "Être déçu de ne pas en avoir eu davantage.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « R ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre son grain de sel",
-    "theme": "daily",
-    "hint": "Donner son avis alors qu’on ne l’a pas demandé.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Noyer le poisson",
-    "theme": "daily",
-    "hint": "Embrouiller une discussion pour esquiver le sujet.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « N ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Se faire rouler dans la farine",
-    "theme": "daily",
-    "hint": "Être dupé par une ruse.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « S ».",
-    "wiki": ""
+    "wiki": "",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Mettre tous ses œufs dans le même panier",
     "theme": "daily",
     "hint": "Concentrer tous ses espoirs sur une seule possibilité.",
     "dailyHint": "Expression de 8 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Marcher sur des œufs",
-    "theme": "daily",
-    "hint": "Agir avec une extrême prudence dans une situation délicate.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la frite",
-    "theme": "daily",
-    "hint": "Déborder d’énergie, dans une formule qui évoque la pomme de terre.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la pêche",
-    "theme": "daily",
-    "hint": "Être en pleine forme, avec une image fruitée.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la banane",
-    "theme": "daily",
-    "hint": "Afficher un grand sourire, avec une image de fruit courbé.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être rouge comme une tomate",
-    "theme": "daily",
-    "hint": "Rougir vivement de gêne ou d’émotion.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être blanc comme un linge",
-    "theme": "daily",
-    "hint": "Devenir extrêmement pâle.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être vert de rage",
-    "theme": "daily",
-    "hint": "Éprouver une très forte colère.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Voir la vie en rose",
-    "theme": "daily",
-    "hint": "Considérer le monde avec optimisme.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « V ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Broyer du noir",
-    "theme": "daily",
-    "hint": "Entretenir des pensées sombres et pessimistes.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « B ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Donner carte blanche",
-    "theme": "daily",
-    "hint": "Laisser une totale liberté d’action.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « D ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Voir rouge",
-    "theme": "daily",
-    "hint": "Se mettre soudainement dans une colère violente.",
-    "dailyHint": "Expression de 2 mots. Le premier mot commence par « V ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir une peur bleue",
-    "theme": "daily",
-    "hint": "Éprouver une immense frayeur.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Rire jaune",
-    "theme": "daily",
-    "hint": "Afficher un amusement forcé qui cache le malaise.",
-    "dailyHint": "Expression de 2 mots. Le premier mot commence par « R ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Montrer patte blanche",
-    "theme": "daily",
-    "hint": "Prouver qu’on remplit les conditions pour être admis.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Passer une nuit blanche",
-    "theme": "daily",
-    "hint": "Ne pas dormir du tout jusqu’au matin.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « P ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être connu comme le loup blanc",
-    "theme": "daily",
-    "hint": "Être une personne que tout le monde reconnaît.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Donner le feu vert",
-    "theme": "daily",
-    "hint": "Autoriser officiellement le démarrage d’une action.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « D ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être au pied du mur",
-    "theme": "daily",
-    "hint": "Ne plus pouvoir reculer devant une décision.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Faire le mur",
-    "theme": "daily",
-    "hint": "Sortir en cachette malgré une interdiction.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « F ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre la clé sous la porte",
-    "theme": "daily",
-    "hint": "Fermer définitivement son entreprise.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Prendre la porte",
-    "theme": "daily",
-    "hint": "Quitter un lieu, souvent après avoir été renvoyé.",
-    "dailyHint": "Expression de 3 mots. Le premier mot commence par « P ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Trouver chaussure à son pied",
-    "theme": "daily",
-    "hint": "Rencontrer la personne ou la solution qui convient parfaitement.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « T ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir un coup de foudre",
-    "theme": "daily",
-    "hint": "Tomber amoureux dès la première rencontre.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « A ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Jouer avec le feu",
-    "theme": "daily",
-    "hint": "Prendre des risques en connaissant le danger.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « J ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre le feu aux poudres",
-    "theme": "daily",
-    "hint": "Déclencher brusquement un conflit latent.",
-    "dailyHint": "Expression de 5 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Jeter de l'huile sur le feu",
-    "theme": "daily",
-    "hint": "Aggraver volontairement une dispute déjà commencée.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « J ».",
-    "wiki": ""
+    "wiki": "",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Il n'y a pas de fumée sans feu",
     "theme": "daily",
     "hint": "Une rumeur peut avoir une cause réelle.",
     "dailyHint": "Expression de 8 mots. Le premier mot commence par « I ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Se brûler les ailes",
-    "theme": "daily",
-    "hint": "Échouer après avoir pris des risques trop ambitieux.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « S ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Être à côté de la plaque",
-    "theme": "daily",
-    "hint": "Ne pas comprendre le sujet ou répondre complètement à côté.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « Ê ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Se serrer les coudes",
-    "theme": "daily",
-    "hint": "S’entraider dans une période difficile.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « S ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Mettre les bouchées doubles",
-    "theme": "daily",
-    "hint": "Intensifier ses efforts pour avancer plus vite.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « M ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Prendre le taureau par les cornes",
-    "theme": "daily",
-    "hint": "Affronter directement une difficulté.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « P ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Avoir la main verte",
-    "theme": "daily",
-    "hint": "Réussir facilement à faire pousser les plantes.",
-    "dailyHint": "Expression de 4 mots. Le premier mot commence par « A ».",
-    "wiki": ""
+    "wiki": "",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Ne pas avoir sa langue dans sa poche",
     "theme": "daily",
     "hint": "Savoir répondre avec franchise et répartie.",
     "dailyHint": "Expression de 8 mots. Le premier mot commence par « N ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Ne pas avoir froid aux yeux",
-    "theme": "daily",
-    "hint": "Faire preuve de courage et d’audace.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « N ».",
-    "wiki": ""
-  },
-  {
-    "answer": "Arriver comme un cheveu sur la soupe",
-    "theme": "daily",
-    "hint": "Arriver de façon soudaine, par hasard.",
-    "dailyHint": "Expression de 7 mots. Le premier mot commence par « A ».",
-    "wiki": "https://fr.wiktionary.org/wiki/arriver_comme_un_cheveu_sur_la_soupe"
-  },
-  {
-    "answer": "Avoir le rythme dans la peau",
-    "theme": "daily",
-    "hint": "Être naturellement doué pour la musique et pour la danse.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
-    "wiki": "https://fr.wiktionary.org/wiki/avoir_le_rythme_dans_la_peau"
-  },
-  {
-    "answer": "Avoir les yeux en face des trous",
-    "theme": "daily",
-    "hint": "Comprendre normalement.",
-    "dailyHint": "Expression de 7 mots. Le premier mot commence par « A ».",
-    "wiki": "https://fr.wiktionary.org/wiki/avoir_les_yeux_en_face_des_trous"
-  },
-  {
-    "answer": "Avoir le moral dans les chaussettes",
-    "theme": "daily",
-    "hint": "Ne plus avoir le moral.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
-    "wiki": "https://fr.wiktionary.org/wiki/avoir_le_moral_dans_les_chaussettes"
-  },
-  {
-    "answer": "Brosser dans le sens du poil",
-    "theme": "daily",
-    "hint": "Flatter une personne dans le but d’obtenir sa confiance.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « B ».",
-    "wiki": "https://fr.wiktionary.org/wiki/brosser_dans_le_sens_du_poil"
-  },
-  {
-    "answer": "Brûler la chandelle par les deux bouts",
-    "theme": "daily",
-    "hint": "User son corps par un mode de vie frénétique ; vivre de manière trop intense.",
-    "dailyHint": "Expression de 7 mots. Le premier mot commence par « B ».",
-    "wiki": "https://fr.wiktionary.org/wiki/brûler_la_chandelle_par_les_deux_bouts"
+    "wiki": "",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Il n’y a pas de quoi fouetter un chat",
     "theme": "daily",
     "hint": "Cela n’est pas si grave, il n'y a pas lieu de s’alarmer.",
     "dailyHint": "Expression de 9 mots. Le premier mot commence par « I ».",
-    "wiki": "https://fr.wiktionary.org/wiki/il_n’y_a_pas_de_quoi_fouetter_un_chat"
-  },
-  {
-    "answer": "Jeter le bébé avec l’eau du bain",
-    "theme": "daily",
-    "hint": "Ne pas prendre la peine de séparer le bon du mauvais et tout jeter.",
-    "dailyHint": "Expression de 7 mots. Le premier mot commence par « J ».",
-    "wiki": "https://fr.wiktionary.org/wiki/jeter_le_bébé_avec_l’eau_du_bain"
+    "wiki": "https://fr.wiktionary.org/wiki/il_n’y_a_pas_de_quoi_fouetter_un_chat",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "La vie n’est pas un long fleuve tranquille",
     "theme": "daily",
     "hint": "La vie n’est pas toujours une partie de plaisir.",
     "dailyHint": "Expression de 8 mots. Le premier mot commence par « L ».",
-    "wiki": "https://fr.wiktionary.org/wiki/la_vie_n’est_pas_un_long_fleuve_tranquille"
-  },
-  {
-    "answer": "Les paroles s’envolent, les écrits restent",
-    "theme": "daily",
-    "hint": "Proverbe qui invite à la prudence, en rappelant que, contrairement aux paroles, les écrits ne s’évanouissent pas dans l’air et laissent des traces qui peuvent être compromettantes.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « L ».",
-    "wiki": "https://fr.wiktionary.org/wiki/les_paroles_s’envolent,_les_écrits_restent"
-  },
-  {
-    "answer": "L’argent ne tombe pas du ciel",
-    "theme": "daily",
-    "hint": "Il faut travailler dur pour gagner de l’argent.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « L ».",
-    "wiki": "https://fr.wiktionary.org/wiki/l’argent_ne_tombe_pas_du_ciel"
-  },
-  {
-    "answer": "Ne pas avoir inventé la poudre",
-    "theme": "daily",
-    "hint": "Ne pas être très intelligent ; être simple d'esprit, simplet.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « N ».",
-    "wiki": "https://fr.wiktionary.org/wiki/ne_pas_avoir_inventé_la_poudre"
+    "wiki": "https://fr.wiktionary.org/wiki/la_vie_n’est_pas_un_long_fleuve_tranquille",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "La parole est d’argent et le silence est d’or",
     "theme": "daily",
     "hint": "Mieux vaut parfois se taire plutôt que parler.",
     "dailyHint": "Expression de 9 mots. Le premier mot commence par « L ».",
-    "wiki": "https://fr.wiktionary.org/wiki/la_parole_est_d’argent_et_le_silence_est_d’or"
+    "wiki": "https://fr.wiktionary.org/wiki/la_parole_est_d’argent_et_le_silence_est_d’or",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   },
   {
     "answer": "Fais ce que je dis, pas ce que je fais",
     "theme": "daily",
     "hint": "Se dit à une personne dont le comportement n’est pas conforme à ses conseils.",
     "dailyHint": "Expression de 10 mots. Le premier mot commence par « F ».",
-    "wiki": "https://fr.wiktionary.org/wiki/fais_ce_que_je_dis,_pas_ce_que_je_fais"
-  },
-  {
-    "answer": "Avoir le fin mot de l’histoire",
-    "theme": "daily",
-    "hint": "Obtenir une explication, la clé d’un mystère, la révélation d’un secret.",
-    "dailyHint": "Expression de 6 mots. Le premier mot commence par « A ».",
-    "wiki": "https://fr.wiktionary.org/wiki/avoir_le_fin_mot_de_l’histoire"
+    "wiki": "https://fr.wiktionary.org/wiki/fais_ce_que_je_dis,_pas_ce_que_je_fais",
+    "category": "Expression ou proverbe",
+    "attribution": "Expression française"
   }
 ];

@@ -29,14 +29,16 @@ const compile=source=>ts.transpileModule(source,{compilerOptions:{module:ts.Modu
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 let keyboardSource=compile(readFileSync('app/components/MobileKeyboard.tsx','utf8'));
 keyboardSource=keyboardSource.replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))).replace("'react'",JSON.stringify(import.meta.resolve('react'))).replace("'../../lib/mobile-keyboard.mjs'",JSON.stringify(new URL('../lib/mobile-keyboard.mjs',import.meta.url).href));
-const {default:Keyboard}=await import(uri(keyboardSource));
+const {default:Keyboard,applyKeyboardKey}=await import(uri(keyboardSource));
+const savedRAF=globalThis.requestAnimationFrame;globalThis.requestAnimationFrame=fn=>fn();
+let longInput='a'.repeat(200);applyKeyboardKey('b'.repeat(400),longInput,v=>longInput=v,{current:{maxLength:500,selectionStart:200,selectionEnd:200,focus(){},setSelectionRange(){}}});assert.equal(longInput.length,500,'Daily keyboard respects the field’s longer limit');globalThis.requestAnimationFrame=savedRAF;
 const props={mobile:true,custom:true,value:'band',onChange(){},onSubmit(){},onNative(){},input:{current:null}};
 const html=renderToStaticMarkup(createElement(Keyboard,props));
 for(const label of ['Clavier Kikalmo','Clavier téléphone','Espace','Valider','Effacer le caractère précédent'])assert.ok(html.includes(label));
 assert.equal((html.match(/type="button"/g)||[]).length,31,'26 letters, backspace, three bottom keys and native switch');
 const native=renderToStaticMarkup(createElement(Keyboard,{...props,custom:false}));assert.ok(native.includes('Utiliser le clavier Kikalmo'));assert.ok(!native.includes('keyboard-keys'));
 assert.equal(renderToStaticMarkup(createElement(Keyboard,{...props,mobile:false})),'');
-let feedbackSource=compile(readFileSync('app/components/GuessFeedback.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime')));
+let feedbackSource=compile(readFileSync('app/components/GuessFeedback.tsx','utf8')).replace("'lucide-react'",JSON.stringify(import.meta.resolve('lucide-react'))).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime')));
 const {default:Feedback}=await import(uri(feedbackSource));
 const card=renderToStaticMarkup(createElement(Feedback,{feedback:answerFeedback('incorrect',{answer:'band of bro'})}));
 assert.ok(card.includes('role="status"'));assert.ok(card.includes('aria-atomic="true"'));assert.ok(card.includes('Incorrect'));assert.ok(card.includes('band of bro'));
@@ -45,12 +47,12 @@ console.log('Passed: AZERTY and digits, cursor edits, selected retries, erase/sp
 // Exercise the real room submit handler: polling must not erase verdicts or replay old ones.
 const home=readFileSync('app/page.tsx','utf8');
 const handler=home.slice(home.indexOf('async function converse('),home.indexOf('async function leave('));
-const names=['answerFeedback','answer','snapshot','sendLock','setSending','lastMessage','setVerdict','setError','input','session','call','room','receive','setAnswer','setFeedback','setBurst'];
+const names=['answerCue','answerFeedback','answer','snapshot','sendLock','setSending','lastMessage','setVerdict','setError','input','session','call','room','receive','setAnswer','setFeedback','setBurst'];
 const make=new Function('ctx',compile('const {'+names.join(',')+'}=ctx;'+handler+';return converse;'));
 const previousRAF=globalThis.requestAnimationFrame;globalThis.requestAnimationFrame=fn=>{fn();return 1;};
 function fixture(){
  let resolve,requests=0;const verdicts=[],edits=[];
- const ctx={answerFeedback,answer:'band of bro',snapshot:{current:{game:'test',round:1,phase:'guess',players:[]}},sendLock:{current:false},setSending(){},lastMessage:{current:''},setVerdict:v=>verdicts.push(v),setError(){},input:{current:{focus(){},setSelectionRange(){}}},session:{current:1},call:()=>{requests++;return new Promise(r=>resolve=r);},room:'series',receive:d=>{ctx.snapshot.current=d},setAnswer:s=>edits.push(s),setFeedback(){},setBurst(){}};
+ const ctx={answerCue(){},answerFeedback,answer:'band of bro',snapshot:{current:{game:'test',round:1,phase:'guess',players:[]}},sendLock:{current:false},setSending(){},lastMessage:{current:''},setVerdict:v=>verdicts.push(v),setError(){},input:{current:{focus(){},setSelectionRange(){}}},session:{current:1},call:()=>{requests++;return new Promise(r=>resolve=r);},room:'series',receive:d=>{ctx.snapshot.current=d},setAnswer:s=>edits.push(s),setFeedback(){},setBurst(){}};
  return {ctx,verdicts,edits,submit:make(ctx),reply:()=>resolve({game:'test',round:1,phase:'guess',players:[],result:'incorrect'}),requests:()=>requests};
 }
 const f=fixture(),first=f.submit(),second=f.submit();assert.equal(f.requests(),1,'Double validation must send one request');f.reply();await Promise.all([first,second]);

@@ -1,3 +1,4 @@
+import {rankingURI} from './economy-modules.mjs';
 import ts from 'typescript';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
@@ -6,7 +7,7 @@ const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
 const calendar=`const calendar=at=>({day:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(at)});`;
-const statsURI=uri(compile(readFileSync('lib/stats.ts','utf8').replace("import {calendar} from './analytics';",calendar)));
+const statsURI=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./daily-ranking'",JSON.stringify(rankingURI)).replace("import {calendar} from './analytics';",calendar)));
 const logo=JSON.parse(readFileSync('lib/stats-logo.json','utf8'));
 const pdfURI=uri(compile(readFileSync('lib/stats-pdf.ts','utf8').replace("import {THEMES} from './themes';",'const THEMES=[];').replace("import logo from './stats-logo.json';",'const logo='+JSON.stringify(logo)+';')));
 const {period,readStats,parisMidnight}=await import(statsURI);

@@ -1,3 +1,4 @@
+import {DAILY_RANK_ORDER} from './daily-ranking';
 import {calendar} from './analytics';
 export type Metric={day:string;room:string;metric:string;count:number;total:number;maximum:number};
 export type DailyResult={day:string;name:string;tries:number;solvedAt:number|null};
@@ -23,7 +24,7 @@ export async function readStats(db:D1Database,from:string,to:string){
   db.prepare('SELECT min(at) AS since FROM analytics_commits'),
   db.prepare('SELECT min(first_seen) AS since FROM site_visitor_days'),
   db.prepare('SELECT day,count(*) AS participants,sum(CASE WHEN tries>0 THEN 1 ELSE 0 END) AS tried,sum(CASE WHEN solved_at IS NOT NULL AND tries>0 THEN 1 ELSE 0 END) AS solved,coalesce(sum(tries),0) AS tries,coalesce(sum(CASE WHEN solved_at IS NOT NULL AND tries>0 THEN tries-1 ELSE tries END),0) AS errors FROM daily_players WHERE day BETWEEN ? AND ? GROUP BY day ORDER BY day DESC').bind(from,to),
-  db.prepare('SELECT day,name,tries,solved_at AS solvedAt FROM daily_players WHERE day BETWEEN ? AND ? AND tries>0 AND solved_at IS NOT NULL ORDER BY day DESC,tries,solved_at LIMIT 200').bind(from,to),
+  db.prepare(`SELECT day,name,tries,solved_at AS solvedAt FROM daily_players WHERE day BETWEEN ? AND ? AND tries>0 AND solved_at IS NOT NULL ORDER BY day DESC,${DAILY_RANK_ORDER} LIMIT 200`).bind(from,to),
   db.prepare('SELECT count(DISTINCT player) AS players FROM daily_players WHERE day BETWEEN ? AND ?').bind(from,to),
  ];
  const r=await db.batch(statements);const metrics=r[0].results as Metric[];const aggregate=(items:Metric[])=>{const out:Record<string,{count:number;total:number;max:number}>={};for(const m of items){const a=out[m.metric]??={count:0,total:0,max:0};a.count+=m.count;a.total+=m.total;a.max=Math.max(a.max,m.maximum);}return out;};
