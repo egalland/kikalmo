@@ -23,3 +23,7 @@ La même expression SQL ordonne le classement public, les résultats administrat
 - daily.test.mjs : API réelle sur SQLite, stabilité du puzzle, départ immuable, absence, reprises, doubles envois, indices, gel à la réussite, champs temporels clients ignorés, dépassement dans les deux sens (rapidité / précision), égalités, récompenses identiques au classement et idempotence.
 - daily-ui.test.mjs : accueil sans départ ni aperçu, ouverture automatique, progression, fermeture, reprise incluant l’absence, arrêt après réussite.
 - economy/account/admin-stats/player-stats/mobile-keyboard : non-régression des comptes, anciens prix et récompenses, statistiques et saisie.
+
+## Vérification du changement de jour
+
+Le client programme le prochain minuit de Paris (y compris changements d’heure), rafraîchit au retour au premier plan et efface brouillon, requête en attente et pagination. Le défi précédent se ferme : le chrono de la nouvelle journée attend l’ouverture volontaire. Une réponse réseau de la veille ne peut plus restaurer l’ancien écran. Les temps finaux affichés sont arrondis comme le score.
