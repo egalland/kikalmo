@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {readFileSync} from 'node:fs';
 import {renderPuppet,puppetPose} from '../scripts/puppet-render.mjs';
-for(const costume of [90,91,92]){
+for(const costume of [90,91,92,93]){
  const avatar={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',costume};
  const svg=renderPuppet(avatar,puppetPose(0,0,'idle',0,0,false),'surface-'+costume,'idle',200);
  assert.doesNotMatch(svg,/ultimate-(aura|orbit|ember|veil|crystal|heart)/);

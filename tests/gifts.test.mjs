@@ -8,7 +8,7 @@ const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8')).replace("'./cosmetics'",JSON.stringify(cosmeticsURI)));
 const authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
-const {redeemGift,newCoupon,itemSettings,normalizedCode,catalogueSettings}=await import(giftsURI);
+const {redeemGift,newCoupon,itemSettings,normalizedCode,catalogueSettings,ensureReservedGift,PRIVATE_FOX_GIFT}=await import(giftsURI);
 const {wallet,allowedCosmetic,ownedAppearance,purchaseStatement}=await import(economyURI);
 const {catalogue}=await import(cosmeticsURI),{issueSession}=await import(authURI);
 const sql=new DatabaseSync(':memory:');for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
@@ -25,6 +25,8 @@ await purchaseStatement(db,owner,{id:90,currency:'room',price:1}).run();assert.d
 const unlimited=add('FOREVER-ONE');assert.ok((await Promise.all(Array.from({length:6},(_,i)=>redeemGift(db,'unlimited-'+i,unlimited.code)))).every(r=>r.ok));assert.equal(sql.prepare('SELECT used FROM gift_codes WHERE id=?').get(unlimited.id).used,6);
 const inactive=add('PAUSED-ONE');sql.prepare('UPDATE gift_codes SET enabled=0 WHERE id=?').run(inactive.id);assert.equal((await redeemGift(db,'new-account',inactive.code)).ok,false);
 const rollback=add('ROLLBACK-ONE');const broken={...db,batch:list=>db.batch([...list.slice(0,2),db.prepare('INSERT INTO missing_table VALUES(1)'),...list.slice(2)])};await assert.rejects(redeemGift(broken,'rollback-account',rollback.code));assert.equal(sql.prepare('SELECT used FROM gift_codes WHERE id=?').get(rollback.id).used,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM gift_redemptions WHERE account=?').get('rollback-account').n,0);
+const hashed=add('HASHED-ONE',{maxUses:1});const testCode='SECRET-LOCAL-TEST';const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(testCode))),b=>b.toString(16).padStart(2,'0')).join('');sql.prepare('UPDATE gift_codes SET code=? WHERE id=?').run('SHA256:'+digest,hashed.id);assert.equal((await redeemGift(db,'hashed-owner',testCode)).ok,true);assert.equal((await redeemGift(db,'another-owner',testCode)).ok,false);
+await ensureReservedGift(db);await ensureReservedGift(db);const reserved=sql.prepare('SELECT * FROM gift_codes WHERE id=?').get(PRIVATE_FOX_GIFT.id);assert.equal(reserved.max_uses,1);assert.equal(reserved.used,0);assert.equal(reserved.code,'SHA256:'+PRIVATE_FOX_GIFT.hash);assert.equal(reserved.skins,'[93]');assert.equal(sql.prepare('SELECT mode FROM cosmetic_settings WHERE item=93').get().mode,'coupon');assert.throws(()=>newCoupon({label:'x',room:0,daily:0,skins:[93],maxUses:1}));assert.throws(()=>itemSettings({item:93,price:100,currency:'room',mode:'shop',message:''}));
 // Route authorization, canonical account identity, catalogue settings and authoritative prices.
 globalThis.giftEnv={DB:db,KIKALMO_ADMIN_SESSION_SECRET:'test-secret'};
 function route(path,extra={}){let src=compile(readFileSync(path,'utf8')).replace("import { env } from 'cloudflare:workers';","const env=globalThis.giftEnv;");for(const [key,value] of Object.entries({...extra,"../../../lib/gifts":giftsURI,"../../../../lib/gifts":giftsURI,"../../../lib/account-identity":identityURI,"../../../lib/economy":economyURI,"../../../lib/admin-auth":authURI,"../../../../lib/admin-auth":authURI,"../../../lib/cosmetics":cosmeticsURI,"../../../../lib/cosmetics":cosmeticsURI}))src=src.replace(JSON.stringify(key),JSON.stringify(value)).replace("'"+key+"'",JSON.stringify(value));return import(uri(src));}
@@ -39,6 +41,7 @@ assert.equal((await admin.POST(req('/api/admin/economy',{action:'create',label:'
 assert.equal((await admin.POST(req('/api/admin/economy',{action:'create',label:'Duplicate',code:'COMMUNITY-2026',room:5,daily:0,skins:[],maxUses:null},adminCookie))).status,409);
 const dashboard=await (await admin.GET(new Request('https://game.test/api/admin/economy',{headers:{cookie:adminCookie}}))).json();assert.ok(dashboard.coupons.some(c=>c.code==='COMMUNITY-2026'&&c.maxUses===2&&c.used===0));
 assert.equal((await admin.POST(req('/api/admin/economy',{action:'item',item:91,price:123,currency:'room',mode:'coupon',message:'À gagner pendant le tournoi.'},adminCookie))).status,200);
+assert.equal((await admin.POST(req('/api/admin/economy',{action:'update',id:PRIVATE_FOX_GIFT.id,maxUses:null,enabled:true},adminCookie))).status,400);
 const settings=await catalogueSettings(db);assert.equal(catalogue({catalogue:settings}).find(c=>c.id===91).message,'À gagner pendant le tournoi.');
 const dailyURI=uri("export const dailyDate=()=> '2026-11-03';");const shop=await route('app/api/economy/route.ts',{"../../../lib/daily":dailyURI});
 assert.equal((await shop.POST(req('/api/economy',{item:91},'sv_player='+token))).status,403,'Coupon-only item cannot be bought through a direct request');

@@ -96,16 +96,18 @@ export const COSMETICS=[
  {id:83,name:'Visage carré sculpté',kind:'premiumFace',color:'#d0a5c0',currency:'daily',price:35},
  {id:90,name:'Phénix solaire',kind:'costume',asset:'phoenix',color:'#e39738',currency:'room',price:3600},
  {id:91,name:'Dragon astral',kind:'costume',asset:'astral',color:'#8074d9',currency:'daily',price:480},
+ {id:93,name:'Rune, renard mage malicieux',kind:'costume',asset:'foxmage',color:'#2daeb9',currency:'room',price:0},
  {id:92,name:'Souverain des aurores',kind:'costume',asset:'aurora',color:'#6ccab7',currency:'daily',price:650},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
-export const ULTIMATE_IDS:number[]=[90,91,92];
+export const ULTIMATE_IDS:number[]=[90,91,92,93];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
  80:{title:'Forme de collection',description:'Joues très rondes et silhouette douce, plus large et plus courte.'},
  81:{title:'Forme de collection',description:'Profil étiré, joues fines et grand front. Une silhouette élancée.'},
  82:{title:'Forme de collection',description:'Joues généreuses et menton en poire, avec une base plus ample.'},
  83:{title:'Forme de collection',description:'Mâchoire large, visage compact et angles arrondis bien marqués.'},
+ 93:{title:'Personnel · Renard mage',description:'Capuche de renard roux, chapeau turquoise, broderies dorées et petit grimoire en laine.',effect:'Léger balancement de la cape, reflets turquoise et éclats sur les gemmes du chapeau et du col.'},
  90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Reflets dorés sur les plumes et broderies, éclats sur les ornements et mouvement de respiration. La brillance s’intensifie à la victoire.'},
  91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Reflets violets sur les écailles, cristaux scintillants et léger balancement de la tenue. La brillance s’intensifie à la victoire.'},
  92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Reflets nacrés sur le manteau, éclats menthe sur les broderies et mouvement souple du drapé. La brillance s’intensifie à la victoire.'},
@@ -113,4 +115,4 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
 
 export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};
 export type CatalogueSettings=Record<number,ItemSettings>;
-export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null){return COSMETICS.map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??''}));}
+export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null){return COSMETICS.map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:item.id===93?'coupon' as const:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??(item.id===93?'Création personnelle réservée à son propriétaire. Aucun code public.':'')}));}
