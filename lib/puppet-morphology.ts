@@ -1,6 +1,26 @@
 import morphologies from './puppet-morphologies.json';
 export const PUPPET_STAGE=morphologies.stage;
 export function morphology(shape:number,body:number){return morphologies.shapes[shape*3+body];}
+/** Width of the scalp at the contact line, excluding the lower, wider ears/jaw. */
+export function scalpWidth(shape:number,body:number,y:number){
+ const m=morphology(shape,body);let left=128,right=128;
+ while(left>0&&(m.tops[left-1]??Infinity)<=y)left--;
+ while(right<255&&(m.tops[right+1]??Infinity)<=y)right++;
+ return right-left+1;
+}
+/** Register the inner hairline, rather than the edge of the transparent canvas. */
+export function premiumHairPlacement(shape:number,body:number,asset:{key:string;width:number;height:number;hairline:number}){
+ const m=morphology(shape,body),line=Math.min(m.forehead+23,76),scalp=scalpWidth(shape,body,line+20);
+ const width=asset.key==='braids'?Math.max(scalp*1.15+30,m.cheek.width*1.36):scalp*1.35+12,scale=width/asset.width;
+ // Keep braid tips at the collar even on a long, narrow face.
+ const scaleY=asset.key==='braids'?(m.chin+24-line)/(asset.height-asset.hairline):scale;
+ return {x:128-width/2,y:line-asset.hairline*scaleY,width,height:asset.height*scaleY};
+}
+/** Fit the opening/band of each hat to the scalp, not its brim or pompom. */
+export function headwearPlacement(shape:number,body:number,asset:{width:number;height:number},anchor:{width:number;y:number;depth:number}){
+ const m=morphology(shape,body),line=Math.min(m.forehead+anchor.depth,80),scale=(scalpWidth(shape,body,line)+22)/anchor.width,width=asset.width*scale;
+ return {x:128-width/2,y:line-anchor.y*scale,width,height:asset.height*scale};
+}
 export function outfitPlacement(shape:number,body:number){const m=morphology(shape,body);const scaleX=Math.max(190,Math.min(242,m.cheek.width*1.65))/232;return {x:128-128*scaleX,y:m.chin-5-82,scaleX,scaleY:1};}
 /** Position identity accessories on face/neck landmarks instead of arbitrary offsets. */
 export function accessoryTarget(col:number,shape:number,body:number){

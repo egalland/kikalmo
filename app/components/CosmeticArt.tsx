@@ -1,16 +1,20 @@
 import {COSMETICS} from '../../lib/cosmetics';
-import {morphology} from '../../lib/puppet-morphology';
+import {morphology,headwearPlacement} from '../../lib/puppet-morphology';
 import assets from '../../lib/accessory-assets.json';
 
 const variants:Record<number,string>={2:'hue-rotate(210deg)',4:'hue-rotate(180deg)',6:'sepia(1) saturate(2) brightness(1.8)',8:'sepia(1) saturate(2) hue-rotate(300deg) brightness(.9)',10:'hue-rotate(245deg)',12:'hue-rotate(210deg)',16:'hue-rotate(186deg)',18:'grayscale(.7) sepia(.3) hue-rotate(160deg) brightness(1.18)',20:'hue-rotate(135deg) saturate(.65) brightness(1.05)',22:'hue-rotate(300deg)',24:'hue-rotate(225deg)',45:'hue-rotate(120deg)',46:'hue-rotate(245deg)',47:'sepia(.8) saturate(2)',59:'hue-rotate(320deg) saturate(.65)',62:'sepia(.9) saturate(2.2) brightness(.85)',63:'hue-rotate(140deg) saturate(.5) brightness(1.4)',65:'grayscale(.7) brightness(1.4)',69:'hue-rotate(125deg)',70:'hue-rotate(345deg)',73:'sepia(.6) saturate(1.5)'};
+// Source-pixel landmarks of the opening: brim/pompom dimensions are not head sizes.
+const headFits:Record<string,{width:number;y:number;depth:number}>={
+ beanie:{width:420,y:500,depth:38},beret:{width:380,y:292,depth:28},
+ top:{width:320,y:380,depth:28},pirate:{width:370,y:260,depth:28},
+ wizard:{width:310,y:425,depth:28},witch:{width:300,y:360,depth:30},
+ santahat:{width:320,y:340,depth:38},elfhat:{width:330,y:355,depth:36},
+ crown:{width:445,y:335,depth:26},
+};
 const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number}>={
- santahat:{width:190,height:160,bottom:22},elfhat:{width:180,height:175,bottom:22},antlers:{width:220,height:170,bottom:85},snowflake:{width:48,height:48},candycane:{width:44,height:65},gift:{width:50,height:50},
- witch:{width:210,height:175,bottom:25},batbow:{width:105,height:58},pumpkinpin:{width:46,height:46},
- beret:{width:180,height:85,bottom:14},beanie:{width:165,height:150,bottom:18},
- top:{width:185,height:145,bottom:18},pirate:{width:210,height:120,bottom:18},
- antenna:{width:210,height:190,top:-110},headphones:{width:235,height:220,top:-80},
- crown:{width:170,height:125,bottom:18},halo:{width:165,height:65,bottom:-44},
- wizard:{width:190,height:175,bottom:18},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
+ antlers:{width:220,height:170,bottom:85},snowflake:{width:48,height:48},candycane:{width:44,height:65},gift:{width:50,height:50},
+ batbow:{width:105,height:58},pumpkinpin:{width:46,height:46},antenna:{width:210,height:190,top:-110},
+ halo:{width:165,height:65,bottom:-44},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
 };
 export default function CosmeticArt({id,shape,body,offsetY=0,layer='all'}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front'}){
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
@@ -25,11 +29,14 @@ export default function CosmeticArt({id,shape,body,offsetY=0,layer='all'}:{id?:n
   </g>;
  }
  const image=(cx:number,cy:number,width:number,height:number,key?:number)=><image key={key} href={asset.url} x={cx-width/2} y={cy-height/2} width={width} height={height} preserveAspectRatio="xMidYMid meet"/>;
- const box=boxes[kind],scale=Math.min(box.width/asset.width,box.height/asset.height),headScale=['bow','star','heart','batbow','pumpkinpin','snowflake','candycane','gift'].includes(kind)?1:Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale*headScale,height=asset.height*scale*headScale;
  let content;
- if(item.kind==='sparkles'||item.kind==='snowfall')content=[[-94,8,40],[96,46,34],[-99,128,26],[68,-44,28]].map(([x,y,size],i)=>image(128+x,m.forehead+y,size,size,i));
- else if((item.kind==='bow'||item.kind==='batbow'))content=image(128,m.chin+18,width,height);
- else if(item.kind==='star'||item.kind==='heart'||item.kind==='pumpkinpin'||['snowflake','candycane','gift'].includes(item.kind))content=image(182,m.chin+61,width,height);
- else {const top=Math.max(-120,box.top!==undefined?m.forehead+box.top:m.forehead+(box.bottom||0)-height);content=image(128,top+height/2,width,height);}
+ if(headFits[kind]){const fit=headwearPlacement(shape,body,asset,headFits[kind]);content=<image href={asset.url} {...fit} preserveAspectRatio="xMidYMid meet"/>;}
+ else {
+  const box=boxes[kind],scale=Math.min(box.width/asset.width,box.height/asset.height),headScale=['bow','star','heart','batbow','pumpkinpin','snowflake','candycane','gift'].includes(kind)?1:Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale*headScale,height=asset.height*scale*headScale;
+  if(item.kind==='sparkles'||item.kind==='snowfall')content=[[-94,8,40],[96,46,34],[-99,128,26],[68,-44,28]].map(([x,y,size],i)=>image(128+x,m.forehead+y,size,size,i));
+  else if((item.kind==='bow'||item.kind==='batbow'))content=image(128,m.chin+18,width,height);
+  else if(item.kind==='star'||item.kind==='heart'||item.kind==='pumpkinpin'||['snowflake','candycane','gift'].includes(item.kind))content=image(182,m.chin+61,width,height);
+  else {const top=Math.max(-120,box.top!==undefined?m.forehead+box.top:m.forehead+(box.bottom||0)-height);content=image(128,top+height/2,width,height);}
+ }
  return <g className="puppet-cosmetic" data-cosmetic={item.id} data-material="felt-raster" transform={offsetY?`translate(0 ${offsetY})`:undefined} aria-hidden="true" style={{filter:variants[item.id]||undefined}}>{content}</g>;
 }
