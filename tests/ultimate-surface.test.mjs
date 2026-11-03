@@ -6,6 +6,7 @@ for(const costume of [90,91,92,93]){
  const avatar={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',costume};
  const svg=renderPuppet(avatar,puppetPose(0,0,'idle',0,0,false),'surface-'+costume,'idle',200);
  assert.doesNotMatch(svg,/ultimate-(aura|orbit|ember|veil|crystal|heart)/);
+ if(costume===93){assert.doesNotMatch(svg,/class="ultimate-sheen"/);assert.equal((svg.match(/class="foxmage-rune"/g)||[]).length,12);assert.equal((svg.match(/class="ultimate-glint"/g)||[]).length,5);}
  assert.match(svg,/ultimate-costume-motion/);assert.match(svg,/data-ultimate-layer="surface"/);
  const plain=svg.replace(/<g class="ultimate-surface-effects"[\s\S]*?<\/g>/,'');
  const garment=svg.match(/<image class="puppet-costume"[^>]+>(?:<\/image>)?/)[0];
