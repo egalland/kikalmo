@@ -22,6 +22,7 @@ import './social-chat.css';
 import './lobby-refresh.css';
 import './game-ui.css';
 import './avatar-catalog.css';
+import './room-layout.css';
 export const metadata: Metadata = {
   ...publicMetadata('Kikalmo — Jeu de mots sans voyelles gratuit et multijoueur', SITE_DESCRIPTION),
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
