@@ -47,12 +47,12 @@
  .game-layout .leaderboard li{grid-template-columns:16px 88px minmax(0,1fr) auto;min-height:124px;padding:12px 7px;column-gap:9px}
  .game-layout .leaderboard li>.avatar{width:88px;height:96px}
  .game-layout .leaderboard .player-name strong{font-size:13px}
- .game-layout .arena .podium-bars .felt-avatar{width:112px;height:120px}
+ .game-layout .arena .podium-bars .felt-avatar{width:112px;max-width:100%;height:auto;aspect-ratio:14/15}
  .game-layout .leaderboard .champion-crown{font-size:28px;top:-15px}
 }
 @media(min-width:901px) and (max-width:1100px){
  .game-layout{grid-template-columns:260px minmax(0,1fr) 270px}
  .game-layout .leaderboard li{grid-template-columns:14px 72px minmax(0,1fr) auto;min-height:112px;padding:10px 4px;column-gap:7px}
  .game-layout .leaderboard li>.avatar{width:72px;height:84px}
- .game-layout .arena .podium-bars .felt-avatar{width:96px;height:104px}
+ .game-layout .arena .podium-bars .felt-avatar{width:96px;max-width:100%;height:auto;aspect-ratio:12/13}
 }
