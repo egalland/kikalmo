@@ -1,16 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {quickRoom} from '../lib/lobby.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {economyURI} from './economy-modules.mjs';
 const {progressionPriceAdjustment}=await import(economyURI);
-test('quick play groups players, skips full rooms and retains stable ties',()=>{
- assert.equal(quickRoom([{id:'general',count:0},{id:'cinema',count:2}]),'cinema');
- assert.equal(quickRoom([{id:'full',count:30},{id:'general',count:0}]),'general');
- assert.equal(quickRoom([{id:'full',count:30}]),null);
- assert.equal(quickRoom([{id:'a',count:2},{id:'b',count:2}]),'a');
- assert.equal(quickRoom([]),null);
-});
 test('price adjustment credits only actual excess once, preserves gifted items',async()=>{
  const sql=new DatabaseSync(':memory:');sql.exec('CREATE TABLE economy_ledger(id TEXT PRIMARY KEY,player TEXT,currency TEXT,delta INTEGER,item INTEGER,created_at INTEGER)');
  const db={prepare(q){return {bind(...v){return {run(){return sql.prepare(q).run(...v)}}}}}};

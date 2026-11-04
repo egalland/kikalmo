@@ -212,3 +212,9 @@ L’accueil privilégie Jouer maintenant : le salon occupé le plus fréquenté 
 Les boutons du menu, Code cadeau, les actions principales, fermetures et contrôles d’aperçu partagent une cible de 44 px. Les signalements précisent « Trop obscur », « Indice peu utile » et « Autre réponse possible ». La sélection éditoriale accessible existante est conservée.
 
 Prix permanents : costumes 25–28 à 60/100/160/240 pièces, 29–32 à 15/25/35/45 étoiles ; ultimes 90 à 900 pièces, 91–92 à 90/120 étoiles. Le portefeuille crédite une seule fois l’excédent réellement payé sur ces achats, dans la monnaie d’origine. Les cadeaux n’ouvrent aucun crédit et les objets acquis restent possédés. Une barre montre la progression vers l’article consulté.
+
+## Accueil élargi et priorité au quotidien — 4 novembre 2026
+
+Le module Mot du jour retrouve la première place. Le bandeau promotionnel, l’exemple Bonjour, Jouer maintenant et le lien Choisir un thème ont été retirés. La navigation passe directement par des cartes dont le thème est le titre principal et l’action Entrer explicite. Les parties actives sont séparées, sans encart vide quand aucun joueur n’est connecté.
+
+Sur PC, accueil et en-tête utilisent jusqu’à 1 800 px, avec des marges latérales réduites et une grille adaptative. Code cadeau devient une action secondaire à côté de Boutique dans le menu et près du titre de la boutique ; le formulaire apparaît seulement dans sa fenêtre dédiée.
