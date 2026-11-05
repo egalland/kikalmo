@@ -2,6 +2,8 @@
 .game-layout>.arena.revealing{display:flex;flex-direction:column;min-height:0}
 .answer-reveal{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px 0;overflow:hidden}
 .answer-reveal>.category-chip{align-self:center;flex:none}
+.answer-reveal-meta,.answer-round-result,.timer-context{display:none}
+.reveal-footer{flex:0 0 auto}
 .answer-reveal-layout{flex:1 1 0;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:24px;align-items:stretch}
 .answer-media-slot{position:relative;min-height:0;min-width:0;height:100%}
 .answer-media-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:12px;background:transparent;display:block;cursor:zoom-in}

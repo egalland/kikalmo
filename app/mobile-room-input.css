@@ -38,7 +38,7 @@
  body.textile-ui.game-session.native-keyboard .keyboard-toolbar button{min-height:22px;font-size:9px}
  body.textile-ui.game-session.native-keyboard .game-layout>.arena .masked{font-size:23px}
 }
-@media(max-width:900px) and (orientation:landscape) and (max-height:500px){
+@media(min-width:600px) and (max-width:900px) and (orientation:landscape) and (max-height:500px){
  body.textile-ui.game-session.native-keyboard .game-layout{display:flex;flex-direction:row;align-items:stretch}
  body.textile-ui.game-session.native-keyboard .game-layout>.arena{flex:1 1 0;width:0;min-width:0;height:auto}
  body.textile-ui.game-session.native-keyboard .game-layout>.room-chat{flex:1.15 1 0;width:0;min-width:0;justify-content:flex-end;overflow-y:auto}
