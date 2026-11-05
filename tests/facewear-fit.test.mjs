@@ -48,6 +48,11 @@ for(const asset of costumes){
  assert.ok(core.length>300,'A real visible face opening is required');
  for(const facewear of [94,95,96]){
   const svg=renderPuppet({...base,facewear,costume:asset.id},frame,'hood-fit','idle',256,'uniform');
+  if(costumePlacement(asset.id,facewear)?.integratedFacewear){
+   assert.match(svg,/data-integrated-facewear="96"/);
+   assert.ok(!svg.includes('class="puppet-cosmetic puppet-facewear"')&&!svg.includes('class="puppet-hood-lining"'),'Approved composition must not receive another mask or padding ring');
+   continue;
+  }
   originalRatio(svg,facewear);
   assert.match(svg,/class="puppet-hood-lining"/,'Space around a portrait mask belongs to the hood lining');
   assert.ok(ancestors(svg).some(t=>/\smask="url\(#[^"]+-face-window\)"/.test(t)),'Mask must remain under the hood');

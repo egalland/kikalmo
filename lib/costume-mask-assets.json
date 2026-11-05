@@ -1,0 +1,30 @@
+[
+  {
+    "id": 93,
+    "key": "foxmageoni",
+    "url": "/puppets/costumes/foxmageoni.webp",
+    "width": 749,
+    "height": 1024,
+    "face": {
+      "x": 225,
+      "y": 328,
+      "width": 300,
+      "height": 266,
+      "pixels": 0
+    },
+    "bounds": {
+      "x": 11,
+      "y": 35,
+      "width": 730,
+      "height": 968
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "6931d7109f1de6b7bcc4288b9ea9af7093dbb468ae32f3d0fd23db623fd64ef8",
+    "integratedFacewear": 96
+  }
+]
