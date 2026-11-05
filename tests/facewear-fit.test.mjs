@@ -1,43 +1,64 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
-import {renderPuppet,puppetPose} from '../scripts/puppet-render.mjs';
-
+import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
+const costumes=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
 const frame=puppetPose(0,0,'idle',0,0,false);
-const base={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#8fe1dd'};
-// Extract the rendered mask, including its dark interior, without its ancestors.
-function maskLayer(svg){
- const start=svg.indexOf('<g class="puppet-cosmetic puppet-facewear"');
- assert.ok(start>=0,'An equipped mask must render');
- return svg.slice(start,svg.indexOf('</g>',start)+4);
-}
-function maskAncestors(svg){
+const base={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#80baff'};
+function ancestors(svg){
  const tags=/<\/?([\w:-]+)\b[^>]*>/g,stack=[];let tag;
  while((tag=tags.exec(svg))){
   if(tag[0][1]==='/'){stack.pop();continue;}
   if(tag[0].includes('class="puppet-cosmetic puppet-facewear"'))return stack;
   if(!tag[0].endsWith('/>'))stack.push(tag[0]);
  }
- throw new Error('Mask layer missing');
+ throw new Error('Mask missing');
 }
-for(const facewear of [94,95,96])for(const costume of [25,39,50,93]){
- const svg=renderPuppet({...base,facewear,costume},frame,'under-costume','idle',256,'uniform');
- const ancestors=maskAncestors(svg);
- assert.ok(ancestors.some(t=>/\smask="url\(#[^"]+-face-window\)"/.test(t)),'Mask must stay inside the hood opening: '+facewear+'/'+costume);
- assert.ok(svg.indexOf('class="puppet-cosmetic puppet-facewear"')<svg.indexOf('class="puppet-costume"'),'Hood, fur and hat must be drawn over the mask');
- const root=svg.match(/^<svg[^>]*>/)[0],layer=maskLayer(svg);
- const reference=await sharp(Buffer.from(root+layer+'</svg>')).ensureAlpha().raw().toBuffer();
- const actual=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer();
- const bare=await sharp(Buffer.from(renderPuppet({...base,costume},frame,'under-costume','idle',256,'uniform'))).ensureAlpha().raw().toBuffer();
- const costumeImage=svg.match(/<image class="puppet-costume"[^>]*>(?:<\/image>)?/)[0];
- const surface=await sharp(Buffer.from(root+costumeImage+'</svg>')).ensureAlpha().raw().toBuffer();
- let opaque=0,covered=0,surfaceChanges=0;
- for(let i=0;i<reference.length;i+=4){
-  if(surface[i+3]===255&&[0,1,2].some(c=>Math.abs(actual[i+c]-bare[i+c])>1))surfaceChanges++;
-  if(reference[i+3]!==255)continue;opaque++;
-  if(Math.max(...[0,1,2].map(c=>Math.abs(reference[i+c]-actual[i+c])))>3)covered++;
+// A solid test head makes skin leakage measurable even in SVG renderers that
+// do not implement the CSS colour filter used by the browser's felt avatars.
+function testHead(svg,color,costume){
+ const tags=/<\/?g\b[^>]*>/g;let tag,start,end,depth=0;
+ while((tag=tags.exec(svg))){
+  if(start===undefined){if(!tag[0].includes('data-costume-face-fit='))continue;start=tag.index;depth=1;continue;}
+  depth+=tag[0][1]==='/'?-1:1;
+  if(!depth){end=tags.lastIndex;break;}
  }
- assert.ok(opaque>400,'Mask must remain visible at avatar scale');
- assert.equal(surfaceChanges,0,'Mask must not overwrite the costume, hat or fur: '+facewear+'/'+costume);
- assert.ok(covered/opaque<.05,'Mask is too large for the hood opening: '+facewear+'/'+costume+' ('+covered+'/'+opaque+')');
+ assert.ok(start!==undefined&&end!==undefined,'Costumed head group missing');
+ const rect=`<rect x="${128-costume.faceWidth/2-2}" y="${122-costume.faceHeight/2-2}" width="${costume.faceWidth+4}" height="${costume.faceHeight+4}" fill="${color}"/>`;
+ return svg.slice(0,start)+rect+svg.slice(end);
 }
-console.log('Passed facewear layering: all three masks fit inside four hoods, including the fox mage; costume surfaces stay intact and at least 95% of each mask remains visible.');
+const raster=svg=>sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer();
+let worstLeak=0;
+for(const asset of costumes){
+ const costume=costumePlacement(asset.id),bareSvg=renderPuppet({...base,costume:asset.id},frame,'hood-fit','idle',256,'uniform');
+ const root=bareSvg.match(/^<svg[^>]*>/)[0],viewport=root.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+ const scale=Math.min(256/viewport[2],256/viewport[3]),dx=(256-viewport[2]*scale)/2,dy=(256-viewport[3]*scale)/2;
+ const px=x=>Math.round(dx+(x-viewport[0])*scale),py=y=>Math.round(dy+(y-viewport[1])*scale);
+ const surface=await raster(root+bareSvg.match(/<image class="puppet-costume"[^>]*>(?:<\/image>)?/)[0]+'</svg>');
+ const bare=await raster(bareSvg),core=[];
+ for(let y=py(122-costume.faceHeight/2)+2;y<py(122+costume.faceHeight/2)-2;y++)for(let x=px(128-costume.faceWidth/2)+2;x<px(128+costume.faceWidth/2)-2;x++){
+  let inside=true;
+  for(let sy=-2;sy<=2&&inside;sy++)for(let sx=-2;sx<=2;sx++)if(surface[((y+sy)*256+x+sx)*4+3]>8){inside=false;break;}
+  if(inside)core.push(y*256+x);
+ }
+ assert.ok(core.length>300,'A real visible face opening is required');
+ for(const facewear of [94,95,96]){
+  const svg=renderPuppet({...base,facewear,costume:asset.id},frame,'hood-fit','idle',256,'uniform');
+  assert.ok(ancestors(svg).some(t=>/\smask="url\(#[^"]+-face-window\)"/.test(t)),'Mask must remain under the hood');
+  assert.ok(svg.indexOf('class="puppet-cosmetic puppet-facewear"')<svg.indexOf('class="puppet-costume"'),'Hood must be drawn over the mask');
+  const actual=await raster(svg);
+  let surfaceChanges=0;
+  for(let i=0;i<surface.length;i+=4)if(surface[i+3]===255&&[0,1,2].some(c=>Math.abs(actual[i+c]-bare[i+c])>1))surfaceChanges++;
+  assert.equal(surfaceChanges,0,'Mask paints over the costume: '+facewear+'/'+asset.id);
+  const blue=await raster(testHead(svg,'#00aaff',costume)),pink=await raster(testHead(svg,'#ff00aa',costume));
+  const leak=core.filter(i=>[0,1,2].some(c=>Math.abs(blue[i*4+c]-pink[i*4+c])>4)).length/core.length;
+  worstLeak=Math.max(worstLeak,leak);
+  assert.ok(leak<.001,'Skin halo in the hood: '+facewear+'/'+asset.id+' ('+(leak*100).toFixed(3)+'%)');
+  const image=svg.slice(svg.indexOf('class="puppet-cosmetic puppet-facewear"')).match(/<image [^>]*x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);
+  for(const [x,y] of [[.30,.37],[.70,.37],[.50,.70]]){
+   const i=(py(image[1]+y*image[3])*256+px(image[0]+x*image[2]))*4;
+   assert.ok(surface[i+3]<32,'Hood hides an eye or the mouth: '+facewear+'/'+asset.id);
+  }
+ }
+}
+console.log('Passed '+costumes.length*3+' mask/costume fits: intact costume surfaces, visible eyes and mouth, and no skin halo (worst '+(worstLeak*100).toFixed(3)+'%).');
