@@ -36,7 +36,7 @@ const props={mobile:true,custom:true,value:'band',onChange(){},onSubmit(){},onNa
 const html=renderToStaticMarkup(createElement(Keyboard,props));
 for(const label of ['Clavier Kikalmo','Clavier téléphone','Espace','Valider','Effacer le caractère précédent'])assert.ok(html.includes(label));
 assert.equal((html.match(/type="button"/g)||[]).length,31,'26 letters, backspace, three bottom keys and native switch');
-const native=renderToStaticMarkup(createElement(Keyboard,{...props,custom:false}));assert.ok(native.includes('Utiliser le clavier Kikalmo'));assert.ok(!native.includes('keyboard-keys'));
+const native=renderToStaticMarkup(createElement(Keyboard,{...props,custom:false}));assert.equal(native,'','Native mode contains no site keyboard or switch');assert.ok(!native.includes('keyboard-keys'));
 assert.equal(renderToStaticMarkup(createElement(Keyboard,{...props,mobile:false})),'');
 let feedbackSource=compile(readFileSync('app/components/GuessFeedback.tsx','utf8')).replace("'lucide-react'",JSON.stringify(import.meta.resolve('lucide-react'))).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime')));
 const {default:Feedback}=await import(uri(feedbackSource));
@@ -60,3 +60,7 @@ assert.equal(f.verdicts.at(-1).kind,'incorrect');assert.equal(f.edits.at(-1),'ba
 const old=fixture(),pending=old.submit();old.ctx.snapshot.current={game:'test',round:2,phase:'guess',players:[]};old.verdicts.length=0;old.reply();await pending;assert.equal(old.verdicts.length,0,'A late result must not overwrite the next round');
 globalThis.requestAnimationFrame=previousRAF;
 console.log('Passed: actual submit handler double-tap lock, incorrect verdict, selected retry and stale-round protection.');
+
+// Typing continues during network requests: a late reply must not erase the new draft.
+const ahead=fixture();ahead.ctx.input.current.value='band of bro';const flight=ahead.submit();ahead.ctx.input.current.value='band of brothers';ahead.reply();await flight;assert.equal(ahead.edits.length,0,'Wrong-answer reply preserves a newer draft');
+console.log('Passed native typing continuity: new draft survives a delayed response.');

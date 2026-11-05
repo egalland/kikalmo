@@ -218,3 +218,7 @@ Prix permanents : costumes 25–28 à 60/100/160/240 pièces, 29–32 à 15/25/3
 Le module Mot du jour retrouve la première place. Le bandeau promotionnel, l’exemple Bonjour, Jouer maintenant et le lien Choisir un thème ont été retirés. La navigation passe directement par des cartes dont le thème est le titre principal et l’action Entrer explicite. Les parties actives sont séparées, sans encart vide quand aucun joueur n’est connecté.
 
 Sur PC, accueil et en-tête utilisent jusqu’à 1 800 px, avec des marges latérales réduites et une grille adaptative. Code cadeau devient une action secondaire à côté de Boutique dans le menu et près du titre de la boutique ; le formulaire apparaît seulement dans sa fenêtre dédiée.
+
+## Clavier natif mobile
+
+Le clavier du téléphone remplace le clavier Kikalmo, y compris pour les anciens navigateurs ayant mémorisé le clavier du site. Le champ reste éditable pendant les requêtes et conserve le focus ; les réponses serveur ne remplacent pas un nouveau brouillon commencé pendant l’envoi. Un appui sur la zone du mot réactive la saisie. Le cadre du salon suit VisualViewport pour garder le champ au-dessus du clavier système.
