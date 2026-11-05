@@ -3,6 +3,10 @@ import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
 const costumes=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
+const assets=JSON.parse(readFileSync('lib/accessory-assets.json','utf8'));
+const maskAsset=id=>assets.find(a=>a.key===({94:'anonymous',95:'fsociety',96:'darkarmy'}[id]));
+function maskImage(svg){return svg.slice(svg.indexOf('class="puppet-cosmetic puppet-facewear"')).match(/<image [^>]*x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);}
+function originalRatio(svg,id){const image=maskImage(svg),asset=maskAsset(id);assert.ok(Math.abs(image[2]/image[3]-asset.width/asset.height)<1e-10,'Mask stretched: '+id);assert.ok(svg.slice(svg.indexOf('class="puppet-cosmetic puppet-facewear"')).includes('preserveAspectRatio="xMidYMid meet"'),'Native mask proportions must be preserved');}
 const frame=puppetPose(0,0,'idle',0,0,false);
 const base={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#80baff'};
 function ancestors(svg){
@@ -44,6 +48,8 @@ for(const asset of costumes){
  assert.ok(core.length>300,'A real visible face opening is required');
  for(const facewear of [94,95,96]){
   const svg=renderPuppet({...base,facewear,costume:asset.id},frame,'hood-fit','idle',256,'uniform');
+  originalRatio(svg,facewear);
+  assert.match(svg,/class="puppet-hood-lining"/,'Space around a portrait mask belongs to the hood lining');
   assert.ok(ancestors(svg).some(t=>/\smask="url\(#[^"]+-face-window\)"/.test(t)),'Mask must remain under the hood');
   assert.ok(svg.indexOf('class="puppet-cosmetic puppet-facewear"')<svg.indexOf('class="puppet-costume"'),'Hood must be drawn over the mask');
   const actual=await raster(svg);
@@ -54,11 +60,17 @@ for(const asset of costumes){
   const leak=core.filter(i=>[0,1,2].some(c=>Math.abs(blue[i*4+c]-pink[i*4+c])>4)).length/core.length;
   worstLeak=Math.max(worstLeak,leak);
   assert.ok(leak<.001,'Skin halo in the hood: '+facewear+'/'+asset.id+' ('+(leak*100).toFixed(3)+'%)');
-  const image=svg.slice(svg.indexOf('class="puppet-cosmetic puppet-facewear"')).match(/<image [^>]*x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);
+  const image=maskImage(svg);
   for(const [x,y] of [[.30,.37],[.70,.37],[.50,.70]]){
    const i=(py(image[1]+y*image[3])*256+px(image[0]+x*image[2]))*4;
    assert.ok(surface[i+3]<32,'Hood hides an eye or the mouth: '+facewear+'/'+asset.id);
   }
  }
 }
-console.log('Passed '+costumes.length*3+' mask/costume fits: intact costume surfaces, visible eyes and mouth, and no skin halo (worst '+(worstLeak*100).toFixed(3)+'%).');
+for(const facewear of [94,95,96])for(const extra of [...Array.from({length:6},(_,shape)=>({shape})),...[80,81,82,83].map(premiumFace=>({premiumFace}))]){
+ const svg=renderPuppet({...base,...extra,facewear},frame,'mask-proportions','idle',256,'uniform');
+ originalRatio(svg,facewear);
+ assert.ok(!ancestors(svg).some(tag=>{const scale=tag.match(/scale\(([\d.]+) ([\d.]+)\)/);return scale&&scale[1]!==scale[2];}),'A head-form transform must not stretch the mask');
+ assert.ok(!svg.includes('class="puppet-hood-lining"'),'Lining is reserved for costumes');
+}
+console.log('Passed original mask proportions on 69 costumes and 30 bare/premium heads, visible features, intact hoods and no skin halo (worst '+(worstLeak*100).toFixed(3)+'%).');

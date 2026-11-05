@@ -4,6 +4,7 @@ import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt from './CosmeticArt';
 import {COSMETICS} from '../../lib/cosmetics';
 import {costumePlacement,costumeIdentityFit} from '../../lib/costumes';
+import {facewearPlacement} from '../../lib/facewear';
 import {useId,useSyncExternalStore} from 'react';
 import {cleanAvatar,PREMIUM_FACE_FORMS,type Avatar as AvatarData} from '../../lib/profile';
 import {feltColor,puppetPose,EXPRESSION_LABELS} from '../../lib/puppet';
@@ -38,12 +39,13 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
  const hair=()=>a.premiumHair&&hairAsset&&hairFit?<svg className="puppet-layer puppet-hair premium-hair" {...hairFit} viewBox={`0 0 ${hairAsset.width} ${hairAsset.height}`} preserveAspectRatio="none" style={a.premiumHair===35?{filter:'grayscale(1) brightness(2.2) contrast(.6)'}:undefined}><image href={hairAsset.url} width={hairAsset.width} height={hairAsset.height}/></svg>:a.hair===7?<svg className="puppet-layer puppet-hair" aria-hidden="true" x="0" y="-128" width="256" height="384" viewBox={`${frame.body*256} ${a.shape*384} 256 384`} overflow="hidden"><image href={"/puppets/strips-v1/tuft-"+a.shape+".webp"} x="0" y={a.shape*384} width="768" height="384"/></svg>:a.hair>0?art('hair','hair',a.hair-1,a.shape*3+frame.body,6,18,0,-48):null;
  const iris=a.premiumEyes===36?[.08,.43,.52]:a.premiumEyes===37?[.43,.16,.56]:[.1,.4,.23];
  const premiumFace=a.premiumFace?PREMIUM_FACE_FORMS[a.premiumFace]:undefined;
+ const headTransform=premiumFace&&!costume?`translate(128 ${m.chin}) scale(${premiumFace.scaleX} ${premiumFace.scaleY}) translate(-128 ${-m.chin})`:undefined;
  const featuresTransform=costume?'translate(128 128) scale(.80) translate(-128 -128)':undefined;
  const identity=<g className="puppet-identity" data-face-shape={a.shape}>
   {art('neck','neck',0,0,1,1,0,m.chin-10-198,1,1,true)}
   {art('outfit','outfits',a.outfit,0,6,1,outfit.x,outfit.y,outfit.scaleX)}
   {a.accessory===6&&accessory()}
-  <g data-premium-face={a.premiumFace} transform={premiumFace&&!costume?`translate(128 ${m.chin}) scale(${premiumFace.scaleX} ${premiumFace.scaleY}) translate(-128 ${-m.chin})`:undefined}>
+  <g data-premium-face={a.premiumFace} transform={headTransform}>
   {headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} layer="rear"/>}
   {rear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {art('body','heads',frame.body,a.shape,3,6,0,0,1,1,true)}
@@ -55,14 +57,17 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
   {a.nose>0&&art('nose','noses',a.nose-1,0,6,1)}
   </g>
   <g mask={shortHairUnderCap?'url(#'+id+'-hat-hair-shape)':undefined}><g transform={cap?`translate(128 ${m.forehead+16}) scale(.88 .86) translate(-128 ${-m.forehead-16})`:undefined} clipPath={cap&&!shortHairUnderCap?'url(#'+id+'-hat-hair)':undefined}>{hair()}</g></g>
-  {!costume&&<CosmeticArt id={a.facewear} shape={a.shape} body={frame.body}/>}
+  </g>
+  {!costume&&<CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} faceForm={premiumFace}/>}
+  <g transform={headTransform}>
   {headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} layer="front"/>}
   {!rear&&!headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {a.accessory===3&&accessory()}
   </g>
  </g>;
  const adornmentOffset=costume&&a.adornment&&[13,14,15,16,43,44,46,66,67,68,69,70,71].includes(a.adornment)?([15,16,43,69].includes(a.adornment)?122+costume.faceHeight/2+28-(m.chin+18):costume.y+(costume.bounds.y+costume.bounds.height*.79)*costume.scale-(m.chin+61)):0;
- const viewport=sizing==='uniform'?uniformAvatarStage(a,costume,adornmentOffset):stage;
+ const maskBounds=!costume?facewearPlacement(a.facewear,a.shape,frame.body,undefined,premiumFace):undefined;
+ const viewport=sizing==='uniform'?uniformAvatarStage(a,costume,adornmentOffset,maskBounds):stage;
  return <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${viewport.x} ${viewport.y} ${viewport.width} ${viewport.height}`} data-sizing={sizing} width="256" height="256" preserveAspectRatio="xMidYMid meet" className={'cartoon-avatar felt-avatar '+className} role={label?'img':undefined} aria-label={label?(label+(EXPRESSION_LABELS[expression]?' — '+EXPRESSION_LABELS[expression]:'')):undefined} aria-hidden={label?undefined:true} data-puppet="felt" data-expression={expression} data-frames={`${frame.body},${frame.eyes},${frame.mouth}`} data-nose={a.nose} data-costume-slot={a.costume} data-premium-eyes={a.premiumEyes} data-ultimate={ultimate?a.costume:undefined} data-effects-motion={effectsMotion}>
   <defs>
    {a.fabric&&<><mask id={id+'-fabric-face'} maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" style={{maskType:'alpha'}}>{art('fabric-mask','heads',frame.body,a.shape,3,6)}</mask><pattern id={id+'-fabric-knit'} width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 10l4 3 4-3m14 22l4 3 4-3" fill="none" stroke={a.fabric>=74?'#fff3da':a.fabric===48?'#f8cf80':'#c3b0d4'} strokeWidth="1.1"/><image href={a.fabric>=74?(['candycane','star','candycane','snowflake','gift','snowflake'][a.fabric-74]==='star'?'/puppets/accessories-v2/star.webp':'/puppets/christmas/'+['candycane','star','candycane','snowflake','gift','snowflake'][a.fabric-74]+'.webp'):a.fabric===48?'/puppets/accessories-v2/pumpkinpin.webp':'/puppets/accessories-v2/star.webp'} x="17" y="4" width="14" height="14"/></pattern></>}
@@ -71,13 +76,14 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
   {costume?<g className={ultimate?"ultimate-costume-motion":undefined}>
-   <defs><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
+   <defs><radialGradient id={id+'-hood-lining'} cx="50%" cy="58%" r="65%"><stop offset="0" stopColor="#49352a"/><stop offset=".65" stopColor="#30231c"/><stop offset="1" stopColor="#100d0b"/></radialGradient><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
     <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><image href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} filter={'url(#'+id+'-face-alpha)'}/></mask></defs>
    <defs><clipPath id={id+'-hood-face'}><rect x={fit!.clipX} y={fit!.clipY} width={fit!.clipWidth} height={fit!.clipHeight}/></clipPath></defs>
    <g mask={'url(#'+id+'-face-window)'}><g data-costume-face-fit={a.shape} transform={`translate(128 122) scale(${fit!.scale}) translate(${-fit!.centerX} ${-fit!.centerY})`}><g clipPath={'url(#'+id+'-hood-face)'}>
 
     {identity}
    </g></g>
+    {a.facewear&&<rect className="puppet-hood-lining" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} fill={'url(#'+id+'-hood-lining)'}/>}
     <CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} costumeFace={costume}/>
    </g>
    <image className="puppet-costume" data-costume={costume.id} href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/>

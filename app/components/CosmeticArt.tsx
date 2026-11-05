@@ -1,6 +1,6 @@
 import {COSMETICS} from '../../lib/cosmetics';
 import {morphology,headwearPlacement} from '../../lib/puppet-morphology';
-import {facewearPlacement} from '../../lib/facewear';
+import {facewearPlacement,type FaceForm} from '../../lib/facewear';
 import assets from '../../lib/accessory-assets.json';
 
 const variants:Record<number,string>={2:'hue-rotate(210deg)',4:'hue-rotate(180deg)',6:'sepia(1) saturate(2) brightness(1.8)',8:'sepia(1) saturate(2) hue-rotate(300deg) brightness(.9)',10:'hue-rotate(245deg)',12:'hue-rotate(210deg)',16:'hue-rotate(186deg)',18:'grayscale(.7) sepia(.3) hue-rotate(160deg) brightness(1.18)',20:'hue-rotate(135deg) saturate(.65) brightness(1.05)',22:'hue-rotate(300deg)',24:'hue-rotate(225deg)',45:'hue-rotate(120deg)',46:'hue-rotate(245deg)',47:'sepia(.8) saturate(2)',59:'hue-rotate(320deg) saturate(.65)',62:'sepia(.9) saturate(2.2) brightness(.85)',63:'hue-rotate(140deg) saturate(.5) brightness(1.4)',65:'grayscale(.7) brightness(1.4)',69:'hue-rotate(125deg)',70:'hue-rotate(345deg)',73:'sepia(.6) saturate(1.5)'};
@@ -17,14 +17,14 @@ const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number
  batbow:{width:105,height:58},pumpkinpin:{width:46,height:46},antenna:{width:210,height:190,top:-110},
  halo:{width:165,height:65,bottom:-44},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
 };
-export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number}}){
+export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace,faceForm}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number};faceForm?:FaceForm}){
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
  const m=morphology(shape,body),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;
  if(['anonymous','fsociety','darkarmy'].includes(kind)){
-  const {url,x,y,width,height}=facewearPlacement(id,shape,body,costumeFace)!;
+  const {url,x,y,width,height}=facewearPlacement(id,shape,body,costumeFace,faceForm)!;
   // The dark interior sits behind the approved transparent eye/mouth openings.
-  return <g className="puppet-cosmetic puppet-facewear" data-cosmetic={item.id} data-material="felt-raster" data-facewear-fit={costumeFace?'costume':'head'} aria-hidden="true"><ellipse cx={x+width/2} cy={y+height*.54} rx={width*.33} ry={height*.36} fill="#171411"/><image href={url} x={x} y={y} width={width} height={height} preserveAspectRatio="none"/></g>;
+  return <g className="puppet-cosmetic puppet-facewear" data-cosmetic={item.id} data-material="felt-raster" data-facewear-fit={costumeFace?'costume':'head'} aria-hidden="true"><ellipse cx={x+width/2} cy={y+height*.54} rx={width*.33} ry={height*.36} fill="#171411"/><image href={url} x={x} y={y} width={width} height={height} preserveAspectRatio="xMidYMid meet"/></g>;
  }
  if(kind==='headphones'){
   const archWidth=m.bounds.width+38,earY=m.forehead+(m.chin-m.forehead)*.61;
