@@ -21,8 +21,8 @@ for(const q of QUESTIONS){
 const checks=[['expressions','Poser un lapin',/rendez-vous/],['food','Raclette',/fromage/],['videogames','Minecraft',/blocs/],['series','Breaking Bad',/chimie/],['characters','Dark Vador',/Sith/],['myths','Zeus',/foudre/],['objects','Aspirateur',/appareil|poussière|aspir/i]];
 for(const [theme,answer,pattern] of checks)assert.match(roundHint(QUESTIONS.find(q=>q.theme===theme&&q.answer===answer)),pattern);
 const question=QUESTIONS.findIndex(q=>q.theme==='objects'&&q.answer==='Aspirateur');
-const state={players:[{id:'p',name:'p',score:0,seen:0,solved:false,gain:0,tries:0}],phase:'guess',deadline:20000,started:0,round:1,deck:[question],game:'test'};
+const state={players:[{id:'p',name:'p',score:0,seen:0,solved:false,gain:0,tries:0}],phase:'guess',deadline:25000,started:0,round:1,deck:[question],game:'test'};
 assert.equal(view(state,'p',9999).question.clue,undefined);
-for(const now of [10000,19999]){const q=view(state,'p',now).question;assert.ok(q.clue);assert.equal(q.hintSource,undefined);assert.equal(q.wiki,undefined);assert.equal(q.answer,undefined);}
-state.phase='reveal';const revealed=view(state,'p',20000).question;assert.ok(revealed.hintSource?.startsWith('https://fr.wikipedia.org/wiki/'));assert.equal(revealed.hint,roundHint(QUESTIONS[question]));
+for(const now of [10000,14999,24999]){const q=view(state,'p',now).question;assert.ok(q.clue);assert.equal(q.hintSource,undefined);assert.equal(q.wiki,undefined);assert.equal(q.answer,undefined);}
+state.phase='reveal';const revealed=view(state,'p',25000).question;assert.ok(revealed.hintSource?.startsWith('https://fr.wikipedia.org/wiki/'));assert.equal(revealed.hint,roundHint(QUESTIONS[question]));
 console.log(`Passed: ${QUESTIONS.length} answer-safe clues, every added-room entry covered, specific semantic fixtures, ten-second server gating and source URL hidden until reveal.`);

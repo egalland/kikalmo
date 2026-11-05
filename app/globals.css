@@ -49,3 +49,6 @@ body{background-color:var(--bg);background-image:radial-gradient(#b5aa8910 .6px,
 .daily-section .primary{width:auto;margin-top:0;min-height:44px}.daily-form>div{display:grid;grid-template-columns:minmax(0,1fr) auto}.daily-section h2,.daily-section h3{color:#403a30}@media(max-width:900px){.daily-layout{grid-template-columns:1fr}}@media(max-width:700px){.daily-form>div{grid-template-columns:1fr}.daily-form .primary{width:100%}}
 
 .site-footer .admin-footer-link{color:#8b7a5e;font-size:9px;text-decoration:none;opacity:.6}.site-footer .admin-footer-link:hover,.site-footer .admin-footer-link:focus-visible{opacity:1;text-decoration:underline}.site-footer .admin-footer-link:focus-visible{outline:2px solid #657c62;outline-offset:4px}
+
+/* Visible connectors keep compound answers readable at every screen size. */
+.masked>span.masked-guide{align-self:center;font-family:inherit;font-size:.62em;line-height:1.3;letter-spacing:.06em;color:#65785a;font-weight:500}

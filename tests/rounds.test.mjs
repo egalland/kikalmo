@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-bank.json';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const {fresh,begin,advance,view,roundHint,communicate,submit,QUESTIONS,EMOTES}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const player=(id,now)=>({id,name:id,score:0,seen:now,solved:false,gain:0,tries:0});
-const now=100000;let s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);s=advance(s,now+10000);assert.equal(s.deadline,now+30000);
+const now=100000;let s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);s=advance(s,now+10000);assert.equal(s.deadline,now+35000);
 assert.equal(view(s,'alice',now+19999).question.clue,undefined);
 assert.ok(view(s,'alice',now+20000).question.clue);
 assert.equal(view(s,'alice',now+20000).question.answer,undefined);
 const answer=QUESTIONS[s.deck[0]].answer;
-assert.equal(submit(s,'alice',answer,now+20000),'correct');assert.equal(s.players[0].gain,550);assert.equal(s.players[0].solveRank,1);
+assert.equal(submit(s,'alice',answer,now+20000),'correct');assert.equal(s.players[0].gain,640);assert.equal(s.players[0].solveRank,1);
 assert.equal(submit(s,'bob',answer,now+20100),'correct');assert.equal(s.players[1].solveRank,2);
 assert.equal(submit(s,'alice',answer,now+20200),'wait');assert.equal(s.solveCount,2);
 assert.equal(roundHint({answer:'Cœur',aliases:['coeur'],hint:'Le cœur est un organe',theme:'x',wiki:'x'}),'Le mot principal commence par « C ».');
@@ -26,7 +26,7 @@ s.players=s.players.filter(p=>p.id!=='alice');assert.equal(advance(s,now+85001).
 s.players=[];assert.equal(advance(s,now+85002).champion,undefined);
 // Compatibility: pre-update emoji messages never return as chat history.
 s=fresh();s.players=[player('old',now)];s.messages=[{id:'legacy',name:'old',player:'old',text:'👏',kind:'emote',game:'old',round:1,private:false}];assert.deepEqual(view(s,'old',now).messages,[]);
-console.log('Passed: 20-second round, server-gated clue at 10 seconds, scaled score, answer-safe clue, unlimited messages/reactions, no emote history, expiry, one-minute podium, persistent champion and departure cleanup.');
+console.log('Passed: 25-second round, server-gated clue after 10 seconds with 15 remaining, scaled score, answer-safe clue, unlimited messages/reactions, no emote history, expiry, one-minute podium, persistent champion and departure cleanup.');
 
 // Removing the first solver cannot turn the next correct answer into another first place.
 s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);s=advance(s,now+10000);

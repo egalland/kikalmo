@@ -2,6 +2,14 @@
 
 Jeu de mots sans voyelles avec salons multijoueurs, avatars en feutre et défi quotidien.
 
+## Manches et guidage des mots composés
+
+Chaque manche dure 25 secondes. L’indice est transmis par le serveur après 10 secondes de recherche, avec 15 secondes restantes. Les points décroissent de 1 000 à 100 sur la durée de la manche ; une manche de l’ancienne version déjà commencée conserve son échéance et son barème.
+
+Les petits mots de liaison restent visibles dès le départ dans l’ensemble de la banque et dans le mot du jour : `CLLR À CF` (Cuillère à café), `MSS AU CHCLT` (Mousse au chocolat), `TRT AUX PMMS` (Tarte aux pommes). Ils sont affichés plus petits dans les salons. Le traitement porte sur les mots entiers, conserve apostrophes et traits d’union, et ne révèle pas une liaison à l’intérieur d’un autre mot. Un mot composé seulement de voyelles conserve un point par lettre (`Eau` → `···`). Le troisième indice quotidien révèle une voyelle d’un mot encore masqué.
+
+La vérification `tests/word-guides.test.mjs` parcourt les 12 000 questions et contrôle les séparateurs, les mots entièrement vocaliques, les exemples composés, l’indice, les dernières secondes et la compatibilité des manches en cours. Les données et les indices historiques gardent leurs positions dans la banque.
+
 ## Amis et navigation commune
 
 Le menu burger est disponible sur PC et mobile, dans le jeu, la boutique et les statistiques. Les salons y sont triés par fréquentation. Le salon le plus actif est signalé dans le lobby ; les cartes et le menu affichent les avatars des amis présents.
