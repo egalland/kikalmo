@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {renderPuppet,puppetPose} from '../scripts/puppet-render.mjs';
 const assets=JSON.parse(readFileSync('lib/accessory-assets.json','utf8'));
-assert.equal(assets.length,24);
+assert.equal(assets.length,21);
 for(const asset of assets){
  const {data,info}=await sharp('public'+asset.url).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  assert.equal(info.width,asset.width);assert.equal(info.height,asset.height);
@@ -30,4 +30,4 @@ for(const id of [9,10,11,12])for(let shape=0;shape<6;shape++){
  // Subtle alpha fibres in the native face can show a few background RGB levels; no opaque headgear may cross the eyes.
  assert.ok(difference/actual.length<1&&maximum<12,'Headgear obscures the eyes: '+id+'/'+shape+' mean='+difference/actual.length+' max='+maximum);
 }
-console.log('Passed accessories: 24 real textured/alpha assets, 24 complete raster appearances and 24 unobstructed eye-region comparisons across all six head shapes.');
+console.log('Passed accessories: 21 real textured/alpha assets, 24 complete raster appearances and 24 unobstructed eye-region comparisons across all six head shapes.');

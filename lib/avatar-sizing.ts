@@ -16,7 +16,6 @@ export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:nu
   const cap=[1,2,3,4,5,6,7,8,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
   if(!cap||a.hair===5||a.premiumHair===34)addHead(table.hair[a.shape+':'+(a.premiumHair?'p'+a.premiumHair:a.hair)]);
   if(a.headwear)addHead(table.shop[a.shape+':'+a.headwear]);
-  if(a.facewear)addHead(table.shop[a.shape+':'+a.facewear]);
  }
  if(a.adornment)add(table.shop[a.shape+':'+a.adornment],adornmentOffset);
  const left=Math.min(...boxes.map(b=>b[0])),top=Math.min(...boxes.map(b=>b[1])),right=Math.max(...boxes.map(b=>b[0]+b[2])),bottom=Math.max(...boxes.map(b=>b[1]+b[3]));

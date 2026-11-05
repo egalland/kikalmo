@@ -19,11 +19,11 @@ try{
  const cards=()=>flatten(tree).filter(n=>n.type==='button'&&n.props['aria-label']?.includes(' : '));
  const button=label=>flatten(tree).find(n=>n.type==='button'&&text(n)===label);
  const future=()=>cards().find(n=>n.props['aria-label'].startsWith('Père Noël en cachemire :'));
- assert.equal(cards().length,90,'Entire catalogue is visible in character editor');assert.equal(future().props.disabled,true);assert.ok(text(future()).includes('15 novembre'));
+ assert.equal(cards().length,87,'Entire catalogue is visible in character editor');assert.equal(future().props.disabled,true);assert.ok(text(future()).includes('15 novembre'));
  const original=JSON.stringify(values[5]);future().props.onClick();assert.equal(JSON.stringify(values[5]),original);assert.equal(values[2],'avatar','Future lock never opens shop');
  button('Possédés').props.onClick();render();assert.equal(cards().length,2);assert.ok(cards().every(n=>!n.props.disabled));
- button('Non possédés').props.onClick();render();assert.equal(cards().length,88);assert.ok(cards().every(n=>n.props.className.includes('locked')));assert.equal(future().props.disabled,true);
- button('Tous').props.onClick();render();assert.equal(cards().length,90);
+ button('Non possédés').props.onClick();render();assert.equal(cards().length,85);assert.ok(cards().every(n=>n.props.className.includes('locked')));assert.equal(future().props.disabled,true);
+ button('Tous').props.onClick();render();assert.equal(cards().length,87);
  Date.now=()=>Date.parse('2027-01-20T12:00:00+01:00');render();assert.ok(text(future()).includes('Hors saison'));assert.equal(future().props.disabled,true);
  const ownedPumpkin=cards().find(n=>n.props['aria-label'].startsWith('Citrouille des veillées :'));assert.equal(ownedPumpkin.props.disabled,false);ownedPumpkin.props.onClick();assert.equal(values[5].costume,39,'Previously purchased costume remains equipable outside the season');
  values[1]={room:0,daily:0,owned:[]};button('Possédés').props.onClick();render();assert.equal(cards().length,0);assert.ok(text(tree).includes('Aucun article possédé'));

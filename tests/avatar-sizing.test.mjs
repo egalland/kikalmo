@@ -3,7 +3,6 @@ import sharp from 'sharp';
 import {renderPuppet,puppetPose} from '../scripts/puppet-render.mjs';
 const base={shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#8fe1dd'};
 const cases=[{},...Array.from({length:6},(_,shape)=>({shape})),...Array.from({length:8},(_,hair)=>({hair})),...[1,3,5,7,9,11,17,19,21,42,58,61].map(headwear=>({headwear})),...[33,34,35].map(premiumHair=>({premiumHair})),...[80,81,82,83].map(premiumFace=>({premiumFace})),...[25,26,27,28,29,30,31,32,39,40,41,50,51,52,53,54,55,56,57,90,91,92,93].map(costume=>({costume})),{headwear:11,adornment:23,hair:7,accessory:6},{costume:93,adornment:15}];
-cases.push(...[94,95,96].flatMap(facewear=>Array.from({length:6},(_,shape)=>({facewear,shape}))),{facewear:96,headwear:11},{facewear:94,costume:25},{facewear:95,costume:93});
 const measures=[];let tile=[];
 for(const [i,extra] of cases.entries()){
  const svg=renderPuppet({...base,...extra},puppetPose(0,0,'idle',0,0,false),'uniform-'+i,'idle',180,'uniform');
