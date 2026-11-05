@@ -10,6 +10,10 @@ Les petits mots de liaison restent visibles dès le départ dans l’ensemble de
 
 La vérification `tests/word-guides.test.mjs` parcourt les 12 000 questions et contrôle les séparateurs, les mots entièrement vocaliques, les exemples composés, l’indice, les dernières secondes et la compatibilité des manches en cours. Les données et les indices historiques gardent leurs positions dans la banque.
 
+## Joueurs du salon sur mobile
+
+Une ligne compacte affiche les avatars, les premiers pseudos, le nombre de joueurs et votre score, y compris pendant la saisie au clavier natif. Un appui ouvre la liste complète avec le classement, les scores et les joueurs ayant trouvé la réponse ; elle suit les arrivées, départs et mises à jour de la partie. La réponse en cours reste conservée à la fermeture. Le panneau utilise un dialogue natif et sa liste défile sur les petits écrans.
+
 ## Amis et navigation commune
 
 Le menu burger est disponible sur PC et mobile, dans le jeu, la boutique et les statistiques. Les salons y sont triés par fréquentation. Le salon le plus actif est signalé dans le lobby ; les cartes et le menu affichent les avatars des amis présents.
