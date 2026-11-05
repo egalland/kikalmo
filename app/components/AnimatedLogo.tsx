@@ -1,19 +1,18 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
-import {useSeason} from './SeasonTheme';
-import {HALLOWEEN} from '../../lib/cosmetics';
+import {logoSeason} from '../../lib/cosmetics';
 
 // Keep the approved lettering intact at rest; each region moves independently.
 const edges=[0,258,339,518,679,777,1003,1200];
 const vowels=new Set([1,3,6]);
 export default function AnimatedLogo(){
- const {christmas}=useSeason();
  const id=useId().replace(/:/g,'');
- const [halloween,setHalloween]=useState(()=>Date.now()>=Date.parse('2026-10-23T00:00:00+02:00')&&Date.now()<HALLOWEEN.endsAt);
- useEffect(()=>{const update=()=>setHalloween(Date.now()>=Date.parse('2026-10-23T00:00:00+02:00')&&Date.now()<HALLOWEEN.endsAt);update();const timer=setInterval(update,60000);return()=>clearInterval(timer);},[]);
+ const [season,setSeason]=useState(()=>logoSeason());
+ const halloween=season==='halloween',christmas=season==='christmas',anonymous=season==='anonymous';
+ useEffect(()=>{const update=()=>setSeason(logoSeason());update();const timer=setInterval(update,1000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update);};},[]);
  const letters=useRef<(SVGGElement|null)[]>([]);
  useEffect(()=>{
-  if(halloween&&!christmas)return;
+  if(halloween||anonymous)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let timer:ReturnType<typeof setTimeout>|undefined;
   let animation:Animation|null=null;
@@ -45,9 +44,10 @@ export default function AnimatedLogo(){
   reduced.addEventListener('change',resume);
   schedule();
   return()=>{disposed=true;pause();document.removeEventListener('visibilitychange',resume);reduced.removeEventListener('change',resume);};
- },[halloween,christmas]);
+ },[halloween,christmas,anonymous]);
+ if(anonymous)return <img className="brand-logo brand-logo-halloween brand-logo-anonymous" fetchPriority="high" decoding="async" src="/branding/kikalmo-halloween-anonymous.webp" width="1200" height="371" alt="Kikalmo · Halloween masqué · 5 novembre" data-brand-season="anonymous"/>;
  if(halloween&&!christmas)return <img className="brand-logo brand-logo-halloween" fetchPriority="high" decoding="async" src="/branding/kikalmo-halloween.webp" width="1200" height="345" alt="Kikalmo · Halloween"/>;
- return <svg className={'brand-logo'+(christmas?' brand-logo-christmas':'')} viewBox="0 0 1200 307" width="1200" height="307" role="img" aria-label="Kikalmo" style={{overflow:'visible'}}>
+ return <svg className={'brand-logo'+(christmas?' brand-logo-christmas':'')} viewBox="0 0 1200 307" width="1200" height="307" role="img" aria-label="Kikalmo" data-brand-season={season} style={{overflow:'visible'}}>
   {christmas&&<image href="/puppets/christmas/santahat.webp" x="10" y="-65" width="160" height="145" aria-hidden="true"/>}
   <defs>{edges.slice(0,-1).map((left,index)=><clipPath key={index} id={`${id}-letter-${index}`}><rect x={left} y="0" width={edges[index+1]-left} height="307"/></clipPath>)}</defs>
   {edges.slice(0,-1).map((left,index)=><g key={index} ref={element=>{letters.current[index]=element;}} style={{transformOrigin:`${(left+edges[index+1])/2}px 285px`}} aria-hidden="true"><image href="/branding/kikalmo-stitched.webp" width="1200" height="307" clipPath={`url(#${id}-letter-${index})`}/></g>)}
