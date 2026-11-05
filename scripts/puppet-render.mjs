@@ -16,7 +16,6 @@ const costumes=uri(compile(readFileSync('lib/costumes.ts','utf8').replace("impor
 const sizing=uri(compile(readFileSync('lib/avatar-sizing.ts','utf8').replace("'./profile'",JSON.stringify(profile)).replace("import framing from './avatar-framing.json';",'const framing='+readFileSync('lib/avatar-framing.json','utf8')+';')));
 let source=compile(readFileSync('app/components/Avatar.tsx','utf8').replace("import hairstyles from '../../lib/hair-assets.json';",'const hairstyles='+readFileSync('lib/hair-assets.json','utf8')+';')).replace("'../../lib/costumes'",JSON.stringify(costumes)).replace("'./CosmeticArt'",JSON.stringify(cosmeticArt));
 source=source.replace("'../../lib/avatar-sizing'",JSON.stringify(sizing));
-source=source.replace("'../../lib/facewear'",JSON.stringify(facewear));
 source=source.replace("'../../lib/cosmetics'",JSON.stringify(cosmetics));
 source=source.replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))).replace("'react'",JSON.stringify(import.meta.resolve('react'))).replace("'../../lib/profile'",JSON.stringify(profile)).replace("'../../lib/puppet'",JSON.stringify(puppet)).replace("'../../lib/puppet-registration'",JSON.stringify(geometry)).replace("'../../lib/puppet-morphology'",JSON.stringify(morph));
 const {PuppetArt,default:Avatar}=await import(uri(source));

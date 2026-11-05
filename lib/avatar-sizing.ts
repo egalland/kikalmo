@@ -3,12 +3,9 @@ import {PREMIUM_FACE_FORMS,type Avatar} from './profile';
 type Box=[number,number,number,number];
 const table=framing as unknown as Record<string,Record<string,Box|null>>;
 /** Same visible silhouette height, independently of transparent canvas or rarity. */
-export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0,facewear?:{x:number;y:number;width:number;height:number}){
+export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0){
  const boxes:Box[]=[];const add=(box:Box|null|undefined,dy=0)=>{if(box)boxes.push([box[0],box[1]+dy,box[2],box[3]]);};
- if(costume){
-  add([costume.x+costume.bounds.x*costume.scale,costume.y+costume.bounds.y*costume.scale,costume.bounds.width*costume.scale,costume.bounds.height*costume.scale]);
-  if(facewear)add([facewear.x,facewear.y,facewear.width,facewear.height]);
- }
+ if(costume)add([costume.x+costume.bounds.x*costume.scale,costume.y+costume.bounds.y*costume.scale,costume.bounds.width*costume.scale,costume.bounds.height*costume.scale]);
  else {
   add(table.body[a.shape+':'+a.outfit]);
   const form=a.premiumFace?PREMIUM_FACE_FORMS[a.premiumFace]:undefined,head=table.head[String(a.shape)]!;
