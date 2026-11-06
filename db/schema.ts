@@ -77,7 +77,16 @@ export const playerReports=sqliteTable('player_reports',{
  room:text('room').notNull(),itemKey:text('item_key').notNull(),reason:text('reason').notNull(),
  detail:text('detail').notNull(),context:text('context').notNull(),createdAt:integer('created_at').notNull(),
  status:text('status').notNull().default('open'),
+ targetPlayer:text('target_player'),
 },t=>[index('player_reports_created').on(t.createdAt)]);
+
+// Publisher decisions, tied to the server identity and retained for 90 days.
+export const moderationActions=sqliteTable('moderation_actions',{
+ id:text('id').primaryKey(),reportId:text('report_id').notNull(),player:text('player').notNull(),
+ kind:text('kind').notNull(),reason:text('reason').notNull(),createdAt:integer('created_at').notNull(),
+ expiresAt:integer('expires_at'),revokedAt:integer('revoked_at'),acknowledgedAt:integer('acknowledged_at'),
+ revokeReason:text('revoke_reason').notNull().default(''),
+},t=>[index('moderation_actions_player').on(t.player,t.createdAt),index('moderation_actions_report').on(t.reportId)]);
 
 // Functional accounts and independently revocable browser sessions. Recovery secrets are hashed.
 export const playerAccounts=sqliteTable('player_accounts',{

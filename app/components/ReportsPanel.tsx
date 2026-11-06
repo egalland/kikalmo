@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import {Check,Flag,RefreshCw,Search} from 'lucide-react';
 import {REPORT_LABELS,type AdminReport} from '../../lib/reporting';
 import {THEMES} from '../../lib/themes';
+import ReportModeration from './ReportModeration';
 const date=(at:number)=>new Date(at).toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
 const clock=(at?:number)=>at===undefined?'Heure non conservée':new Date(at).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 export default function ReportsPanel(){
@@ -28,6 +29,7 @@ export default function ReportsPanel(){
     {r.detail&&<p className="report-detail"><strong>Précision du joueur</strong>{r.detail}</p>}
     <footer><button type="button" className="stats-btn quiet" aria-expanded={opened} aria-controls={contextId} onClick={()=>setExpanded(opened?null:r.id)}>{opened?'Masquer le contexte':`Voir le contexte (${r.messages.length} message${r.messages.length>1?'s':''})`}</button><button type="button" className="stats-btn" disabled={busy} onClick={()=>void review(r.id,r.status==='open'?'reviewed':'open')}>{r.status==='open'?'Marquer examiné':'Rouvrir'}</button></footer>
     {opened&&<section id={contextId} className="report-history" aria-label="Contexte du signalement"><h2>Messages autour du signalement</h2><p className="report-context-note">{r.capture==='snapshot'?'Échanges visibles par le joueur, conservés au moment du signalement.':r.capture==='partial'?'Contexte ancien partiel : seuls les messages conservés dans les signalements ont pu être retrouvés.':'Ancien signalement : les échanges autour du message n’avaient pas été conservés.'}</p>{r.messages.length?<ol>{r.messages.map((m,i)=><li key={m.id||i} className={m.id===r.subject?.id?'is-target':m.player===r.reporter.key?'is-reporter':undefined}><div><strong>{m.name}</strong>{m.id===r.subject?.id?<b>Message signalé</b>:m.player===r.reporter.key?<small>Auteur du signalement</small>:null}<time dateTime={m.at?new Date(m.at).toISOString():undefined}>{clock(m.at)}</time>{m.round&&<small>M{m.round}</small>}{m.private&&<small>Entre gagnants</small>}</div><p>{m.text}</p></li>)}</ol>:<p>Aucun échange conservé pour ce signalement.</p>}</section>}
+    {r.subject&&<ReportModeration reportId={r.id} name={r.subject.name} available={!!r.moderation?.available} actions={r.moderation?.actions||[]} onSaved={load}/>}
    </article>;
   })}</div>
   <p className="reports-retention">200 signalements les plus récents · conservation de 90 jours · aucune sanction automatique.</p>

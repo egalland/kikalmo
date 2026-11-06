@@ -1,6 +1,7 @@
 import {resolvePlayer,accountSession} from '../../../lib/account-identity';
 import {env} from 'cloudflare:workers';
 import {friendCode} from '../../../lib/friends';
+import {playerModeration,moderationError} from '../../../lib/moderation';
 export const dynamic='force-dynamic';
 const RETENTION=90*86400000;
 const identity=(req:Request)=>resolvePlayer(env.DB!,req);
@@ -45,6 +46,7 @@ export async function POST(req:Request){try{
   if(body.ids.length)await db.prepare(`UPDATE direct_messages SET read_at=? WHERE recipient=? AND sender=? AND read_at IS NULL AND id IN (${body.ids.map(()=>'?').join(',')}) AND ${permission}`).bind(Date.now(),player,peer.player,...body.ids,...pair(player,peer.player)).run();
   return response({read:true});
  }
+ const moderation=await playerModeration(db,player),restriction=moderationError(moderation,'chat');if(restriction)return response({error:restriction},403);
  if(body.action!=='send'||typeof body.text!=='string'||!body.text.trim()||body.text.trim().length>1000||typeof body.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(body.requestId))return response({error:'Un message doit contenir de 1 à 1 000 caractères.'},400);
  const text=body.text.trim(),existing=await db.prepare('SELECT sender,recipient,text FROM direct_messages WHERE id=?').bind(body.requestId).first<{sender:string;recipient:string;text:string}>();
  if(existing)return existing.sender===player&&existing.recipient===peer.player&&existing.text===text?response({sent:true,id:body.requestId}):response({error:'Cet envoi ne correspond pas au message initial.'},409);
