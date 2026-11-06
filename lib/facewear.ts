@@ -21,7 +21,9 @@ export function facewearPlacement(id:number|undefined,shape:number,body:number,c
  const faceHeight=(m.chin-m.forehead+8)*(form?.scaleY??1);
  const cx=128+(m.cheek.left+(m.cheek.width-1)/2-128)*(form?.scaleX??1);
  const centerY=m.chin+((m.forehead+m.chin)/2-m.chin)*(form?.scaleY??1);
- const scale=Math.max(faceWidth/(asset.width*plate.width),faceHeight/(asset.height*plate.height));
+ // Bare heads have no hood to clip the mask. Fit its whole silhouette, including
+ // horns, ears and chin, in the face box instead of enlarging a cropped plate.
+ const scale=Math.min(faceWidth/asset.width,faceHeight/asset.height);
  const width=asset.width*scale,height=asset.height*scale;
- return {url:asset.url,x:cx-(plate.x+plate.width/2)*width,y:centerY-(plate.y+plate.height/2)*height,width,height};
+ return {url:asset.url,x:cx-width/2,y:centerY-height/2,width,height};
 }
