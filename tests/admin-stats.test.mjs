@@ -51,3 +51,18 @@ function todayParis(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/P
 console.log('Admin stats: authentication, origin, expiry, dates/DST, deduplication, filters, PDF, empty period and visits passed.');
 
 for(let i=0;i<5;i++)await auth.POST(req('/api/admin/auth','POST',{username:'admin',password:'wrong'}));assert.equal((await auth.POST(req('/api/admin/auth','POST',{username:'admin',password:'test-robust-password-2026'}))).status,429);
+
+// Read existing quiz rows without a migration or recounting a player who also played words.
+for(const [id,room,metric,count,total] of [['quiz-starts','quiz-music','match_started',2,2],['quiz-correct','quiz-music','guess_correct',3,3],['quiz-legacy-hints','quiz-music','solve_after_hint',2,2],['quiz-anonymous-game','quiz-science','match_started',1,1]])sql.prepare('INSERT INTO analytics_daily VALUES (?,?,?,?,?,?,?)').run(id,'2026-10-18',room,metric,count,total,total);
+sql.prepare('INSERT INTO analytics_player_days VALUES (?,?,?,?,?,?)').run('quiz-player','2026-10-18','same-browser','quiz-music',1,2);
+sql.prepare('INSERT INTO analytics_sessions(id,player,room,started,last_seen,active_ms) VALUES (?,?,?,?,?,?)').run('quiz-session','same-browser','quiz-music',Date.parse('2026-10-18T10:00:00Z'),Date.parse('2026-10-18T10:01:00Z'),9000);
+const allModes=await readStats(db,'2026-10-17','2026-10-18'),wordMode=await readStats(db,'2026-10-17','2026-10-18','words'),quizMode=await readStats(db,'2026-10-17','2026-10-18','quiz');
+assert.equal(allModes.players,1,'Cross-mode totals deduplicate the same browser');assert.equal(allModes.totals.match_started.count,7);assert.equal(allModes.sessions.sessions,2);
+assert.equal(wordMode.players,1);assert.equal(wordMode.totals.match_started.count,4);assert.equal(wordMode.sessions.activeMs,60000);
+assert.equal(quizMode.players,1);assert.equal(quizMode.totals.match_started.count,3);assert.equal(quizMode.sessions.sessions,1);assert.equal(quizMode.sessions.activeMs,9000);assert.equal(quizMode.totals.guess_correct.count,3);
+assert.equal(quizMode.daily.length,0);assert.equal(quizMode.leaders.length,0);assert.equal(quizMode.visitors.visitors,0);assert.equal(quizMode.totals.solve_after_hint,undefined);assert.equal(allModes.totals.solve_after_hint,undefined);
+assert.equal(quizMode.rooms.find(r=>r.room==='quiz-science').players,0,'Anonymous global games remain visible without a tracked session');
+const quizResponse=await stats.GET(req('/api/admin/stats?from=2026-10-17&to=2026-10-18&mode=quiz','GET',null,{Cookie:cookie}));assert.equal(quizResponse.status,200);assert.equal((await quizResponse.json()).totals.match_started.count,3);
+assert.equal((await stats.GET(req('/api/admin/stats?mode=bad','GET',null,{Cookie:cookie}))).status,400);
+const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');writeFileSync('/tmp/kikalmo-quiz-stats.pdf',quizPdf);
+console.log('Passed global quiz stats: old rows, unique players across modes, sessions/time, anonymous games, legacy hint correction, visitors/daily scope, authenticated API and paginated quiz PDFs.');
