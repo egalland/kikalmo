@@ -90817,5 +90817,7562 @@
       "page": null,
       "credit": ""
     }
+  },
+  {
+    "answer": "Steven Spielberg",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Spielberg"
+    ],
+    "quiz": {
+      "id": "cinema-0-qcm",
+      "family": "cinema-0",
+      "category": "cinema",
+      "prompt": "Qui a réalisé « Les Dents de la mer » ?",
+      "answer": "Steven Spielberg",
+      "explain": "Réponse : Steven Spielberg.",
+      "aliases": [
+        "Spielberg"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Steven Spielberg",
+        "James Cameron",
+        "George Lucas",
+        "Ridley Scott"
+      ]
+    }
+  },
+  {
+    "answer": "Steven Spielberg",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Spielberg"
+    ],
+    "quiz": {
+      "id": "cinema-0-write",
+      "family": "cinema-0",
+      "category": "cinema",
+      "prompt": "Qui a réalisé « Les Dents de la mer » ?",
+      "answer": "Steven Spielberg",
+      "explain": "Réponse : Steven Spielberg.",
+      "aliases": [
+        "Spielberg"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Titanic",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-1-qcm",
+      "family": "cinema-1",
+      "category": "cinema",
+      "prompt": "Quel film met en scène le paquebot et le couple Jack et Rose ?",
+      "answer": "Titanic",
+      "explain": "Réponse : Titanic.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Titanic",
+        "Avatar",
+        "Pearl Harbor",
+        "Le Grand Bleu"
+      ]
+    }
+  },
+  {
+    "answer": "Titanic",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-1-write",
+      "family": "cinema-1",
+      "category": "cinema",
+      "prompt": "Quel film met en scène le paquebot et le couple Jack et Rose ?",
+      "answer": "Titanic",
+      "explain": "Réponse : Titanic.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Stanley Kubrick",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Kubrick"
+    ],
+    "quiz": {
+      "id": "cinema-2-qcm",
+      "family": "cinema-2",
+      "category": "cinema",
+      "prompt": "Quel réalisateur a signé « 2001 : L’Odyssée de l’espace » ?",
+      "answer": "Stanley Kubrick",
+      "explain": "Réponse : Stanley Kubrick.",
+      "aliases": [
+        "Kubrick"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Stanley Kubrick",
+        "Martin Scorsese",
+        "David Lynch",
+        "Francis Ford Coppola"
+      ]
+    }
+  },
+  {
+    "answer": "Stanley Kubrick",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Kubrick"
+    ],
+    "quiz": {
+      "id": "cinema-2-write",
+      "family": "cinema-2",
+      "category": "cinema",
+      "prompt": "Quel réalisateur a signé « 2001 : L’Odyssée de l’espace » ?",
+      "answer": "Stanley Kubrick",
+      "explain": "Réponse : Stanley Kubrick.",
+      "aliases": [
+        "Kubrick"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Johnny Depp",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-3-qcm",
+      "family": "cinema-3",
+      "category": "cinema",
+      "prompt": "Quel acteur incarne Jack Sparrow au cinéma ?",
+      "answer": "Johnny Depp",
+      "explain": "Réponse : Johnny Depp.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "qcm",
+      "options": [
+        "Johnny Depp",
+        "Orlando Bloom",
+        "Brad Pitt",
+        "Jude Law"
+      ]
+    }
+  },
+  {
+    "answer": "Johnny Depp",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-3-write",
+      "family": "cinema-3",
+      "category": "cinema",
+      "prompt": "Quel acteur incarne Jack Sparrow au cinéma ?",
+      "answer": "Johnny Depp",
+      "explain": "Réponse : Johnny Depp.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Shrek",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-4-qcm",
+      "family": "cinema-4",
+      "category": "cinema",
+      "prompt": "Dans quel film un ogre vert rencontre-t-il un âne très bavard ?",
+      "answer": "Shrek",
+      "explain": "Réponse : Shrek.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Shrek",
+        "Monstres et Cie",
+        "Ratatouille",
+        "L’Âge de glace"
+      ]
+    }
+  },
+  {
+    "answer": "Shrek",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-4-write",
+      "family": "cinema-4",
+      "category": "cinema",
+      "prompt": "Dans quel film un ogre vert rencontre-t-il un âne très bavard ?",
+      "answer": "Shrek",
+      "explain": "Réponse : Shrek.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La Palme d’or",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "Palme d’or"
+    ],
+    "quiz": {
+      "id": "cinema-5-qcm",
+      "family": "cinema-5",
+      "category": "cinema",
+      "prompt": "Quelle récompense porte le nom d’une branche dorée au Festival de Cannes ?",
+      "answer": "La Palme d’or",
+      "explain": "Réponse : La Palme d’or.",
+      "aliases": [
+        "Palme d’or"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "La Palme d’or",
+        "Le Lion d’or",
+        "L’Ours d’or",
+        "Le César"
+      ]
+    }
+  },
+  {
+    "answer": "La Palme d’or",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "Palme d’or"
+    ],
+    "quiz": {
+      "id": "cinema-5-write",
+      "family": "cinema-5",
+      "category": "cinema",
+      "prompt": "Quelle récompense porte le nom d’une branche dorée au Festival de Cannes ?",
+      "answer": "La Palme d’or",
+      "explain": "Réponse : La Palme d’or.",
+      "aliases": [
+        "Palme d’or"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Corleone",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-6-qcm",
+      "family": "cinema-6",
+      "category": "cinema",
+      "prompt": "Quelle famille est au centre de la saga « Le Parrain » ?",
+      "answer": "Corleone",
+      "explain": "Réponse : Corleone.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Corleone",
+        "Soprano",
+        "Shelby",
+        "Montana"
+      ]
+    }
+  },
+  {
+    "answer": "Corleone",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-6-write",
+      "family": "cinema-6",
+      "category": "cinema",
+      "prompt": "Quelle famille est au centre de la saga « Le Parrain » ?",
+      "answer": "Corleone",
+      "explain": "Réponse : Corleone.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Studio Ghibli",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-7-qcm",
+      "family": "cinema-7",
+      "category": "cinema",
+      "prompt": "Quel studio a créé « Le Voyage de Chihiro » ?",
+      "answer": "Studio Ghibli",
+      "explain": "Réponse : Studio Ghibli.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Studio Ghibli",
+        "Pixar",
+        "DreamWorks",
+        "Illumination"
+      ]
+    }
+  },
+  {
+    "answer": "Studio Ghibli",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-7-write",
+      "family": "cinema-7",
+      "category": "cinema",
+      "prompt": "Quel studio a créé « Le Voyage de Chihiro » ?",
+      "answer": "Studio Ghibli",
+      "explain": "Réponse : Studio Ghibli.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Christopher Nolan",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "Nolan"
+    ],
+    "quiz": {
+      "id": "cinema-8-qcm",
+      "family": "cinema-8",
+      "category": "cinema",
+      "prompt": "Qui a réalisé « Inception » ?",
+      "answer": "Christopher Nolan",
+      "explain": "Réponse : Christopher Nolan.",
+      "aliases": [
+        "Nolan"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Christopher Nolan",
+        "Denis Villeneuve",
+        "David Fincher",
+        "Wes Anderson"
+      ]
+    }
+  },
+  {
+    "answer": "Christopher Nolan",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "Nolan"
+    ],
+    "quiz": {
+      "id": "cinema-8-write",
+      "family": "cinema-8",
+      "category": "cinema",
+      "prompt": "Qui a réalisé « Inception » ?",
+      "answer": "Christopher Nolan",
+      "explain": "Réponse : Christopher Nolan.",
+      "aliases": [
+        "Nolan"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Toy Story",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-9-qcm",
+      "family": "cinema-9",
+      "category": "cinema",
+      "prompt": "Quel film d’animation suit les jouets Woody et Buzz ?",
+      "answer": "Toy Story",
+      "explain": "Réponse : Toy Story.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Toy Story",
+        "Cars",
+        "Vice-versa",
+        "Là-haut"
+      ]
+    }
+  },
+  {
+    "answer": "Toy Story",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "cinema-9-write",
+      "family": "cinema-9",
+      "category": "cinema",
+      "prompt": "Quel film d’animation suit les jouets Woody et Buzz ?",
+      "answer": "Toy Story",
+      "explain": "Réponse : Toy Story.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Léonard de Vinci",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « L ».",
+    "aliases": [
+      "Vinci"
+    ],
+    "quiz": {
+      "id": "people-0-qcm",
+      "family": "people-0",
+      "category": "people",
+      "prompt": "Qui a peint « La Joconde » ?",
+      "answer": "Léonard de Vinci",
+      "explain": "Réponse : Léonard de Vinci.",
+      "aliases": [
+        "Vinci"
+      ],
+      "hint": "La réponse commence par « L ».",
+      "type": "qcm",
+      "options": [
+        "Léonard de Vinci",
+        "Claude Monet",
+        "Vincent van Gogh",
+        "Pablo Picasso"
+      ]
+    }
+  },
+  {
+    "answer": "Léonard de Vinci",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « L ».",
+    "aliases": [
+      "Vinci"
+    ],
+    "quiz": {
+      "id": "people-0-write",
+      "family": "people-0",
+      "category": "people",
+      "prompt": "Qui a peint « La Joconde » ?",
+      "answer": "Léonard de Vinci",
+      "explain": "Réponse : Léonard de Vinci.",
+      "aliases": [
+        "Vinci"
+      ],
+      "hint": "La réponse commence par « L ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Marie Curie",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "Curie"
+    ],
+    "quiz": {
+      "id": "people-1-qcm",
+      "family": "people-1",
+      "category": "people",
+      "prompt": "Quelle scientifique a reçu deux prix Nobel dans deux disciplines scientifiques différentes ?",
+      "answer": "Marie Curie",
+      "explain": "Réponse : Marie Curie.",
+      "aliases": [
+        "Curie"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Marie Curie",
+        "Rosalind Franklin",
+        "Ada Lovelace",
+        "Jane Goodall"
+      ]
+    }
+  },
+  {
+    "answer": "Marie Curie",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "Curie"
+    ],
+    "quiz": {
+      "id": "people-1-write",
+      "family": "people-1",
+      "category": "people",
+      "prompt": "Quelle scientifique a reçu deux prix Nobel dans deux disciplines scientifiques différentes ?",
+      "answer": "Marie Curie",
+      "explain": "Réponse : Marie Curie.",
+      "aliases": [
+        "Curie"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Victor Hugo",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Hugo"
+    ],
+    "quiz": {
+      "id": "people-2-qcm",
+      "family": "people-2",
+      "category": "people",
+      "prompt": "Qui a écrit « Les Misérables » ?",
+      "answer": "Victor Hugo",
+      "explain": "Réponse : Victor Hugo.",
+      "aliases": [
+        "Hugo"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "qcm",
+      "options": [
+        "Victor Hugo",
+        "Émile Zola",
+        "Molière",
+        "Jules Verne"
+      ]
+    }
+  },
+  {
+    "answer": "Victor Hugo",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Hugo"
+    ],
+    "quiz": {
+      "id": "people-2-write",
+      "family": "people-2",
+      "category": "people",
+      "prompt": "Qui a écrit « Les Misérables » ?",
+      "answer": "Victor Hugo",
+      "explain": "Réponse : Victor Hugo.",
+      "aliases": [
+        "Hugo"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Neil Armstrong",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [
+      "Armstrong"
+    ],
+    "quiz": {
+      "id": "people-3-qcm",
+      "family": "people-3",
+      "category": "people",
+      "prompt": "Quel astronaute a été le premier à marcher sur la Lune ?",
+      "answer": "Neil Armstrong",
+      "explain": "Réponse : Neil Armstrong.",
+      "aliases": [
+        "Armstrong"
+      ],
+      "hint": "La réponse commence par « N ».",
+      "type": "qcm",
+      "options": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Youri Gagarine",
+        "Michael Collins"
+      ]
+    }
+  },
+  {
+    "answer": "Neil Armstrong",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [
+      "Armstrong"
+    ],
+    "quiz": {
+      "id": "people-3-write",
+      "family": "people-3",
+      "category": "people",
+      "prompt": "Quel astronaute a été le premier à marcher sur la Lune ?",
+      "answer": "Neil Armstrong",
+      "explain": "Réponse : Neil Armstrong.",
+      "aliases": [
+        "Armstrong"
+      ],
+      "hint": "La réponse commence par « N ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Vincent van Gogh",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Gogh"
+    ],
+    "quiz": {
+      "id": "people-4-qcm",
+      "family": "people-4",
+      "category": "people",
+      "prompt": "Quel artiste néerlandais a peint « La Nuit étoilée » ?",
+      "answer": "Vincent van Gogh",
+      "explain": "Réponse : Vincent van Gogh.",
+      "aliases": [
+        "Gogh"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "qcm",
+      "options": [
+        "Vincent van Gogh",
+        "Rembrandt",
+        "Johannes Vermeer",
+        "Piet Mondrian"
+      ]
+    }
+  },
+  {
+    "answer": "Vincent van Gogh",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Gogh"
+    ],
+    "quiz": {
+      "id": "people-4-write",
+      "family": "people-4",
+      "category": "people",
+      "prompt": "Quel artiste néerlandais a peint « La Nuit étoilée » ?",
+      "answer": "Vincent van Gogh",
+      "explain": "Réponse : Vincent van Gogh.",
+      "aliases": [
+        "Gogh"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Albert Einstein",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Einstein"
+    ],
+    "quiz": {
+      "id": "people-5-qcm",
+      "family": "people-5",
+      "category": "people",
+      "prompt": "Quel physicien est associé à la formule E = mc² ?",
+      "answer": "Albert Einstein",
+      "explain": "Réponse : Albert Einstein.",
+      "aliases": [
+        "Einstein"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Galilée",
+        "Niels Bohr"
+      ]
+    }
+  },
+  {
+    "answer": "Albert Einstein",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Einstein"
+    ],
+    "quiz": {
+      "id": "people-5-write",
+      "family": "people-5",
+      "category": "people",
+      "prompt": "Quel physicien est associé à la formule E = mc² ?",
+      "answer": "Albert Einstein",
+      "explain": "Réponse : Albert Einstein.",
+      "aliases": [
+        "Einstein"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Maurice Leblanc",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "Leblanc"
+    ],
+    "quiz": {
+      "id": "people-6-qcm",
+      "family": "people-6",
+      "category": "people",
+      "prompt": "Qui a écrit les aventures d’Arsène Lupin ?",
+      "answer": "Maurice Leblanc",
+      "explain": "Réponse : Maurice Leblanc.",
+      "aliases": [
+        "Leblanc"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Maurice Leblanc",
+        "Arthur Conan Doyle",
+        "Agatha Christie",
+        "Gaston Leroux"
+      ]
+    }
+  },
+  {
+    "answer": "Maurice Leblanc",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "Leblanc"
+    ],
+    "quiz": {
+      "id": "people-6-write",
+      "family": "people-6",
+      "category": "people",
+      "prompt": "Qui a écrit les aventures d’Arsène Lupin ?",
+      "answer": "Maurice Leblanc",
+      "explain": "Réponse : Maurice Leblanc.",
+      "aliases": [
+        "Leblanc"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Gabrielle Chanel",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "Chanel"
+    ],
+    "quiz": {
+      "id": "people-7-qcm",
+      "family": "people-7",
+      "category": "people",
+      "prompt": "Quelle couturière est surnommée « Coco » ?",
+      "answer": "Gabrielle Chanel",
+      "explain": "Réponse : Gabrielle Chanel.",
+      "aliases": [
+        "Chanel"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "Gabrielle Chanel",
+        "Jeanne Lanvin",
+        "Madeleine Vionnet",
+        "Elsa Schiaparelli"
+      ]
+    }
+  },
+  {
+    "answer": "Gabrielle Chanel",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "Chanel"
+    ],
+    "quiz": {
+      "id": "people-7-write",
+      "family": "people-7",
+      "category": "people",
+      "prompt": "Quelle couturière est surnommée « Coco » ?",
+      "answer": "Gabrielle Chanel",
+      "explain": "Réponse : Gabrielle Chanel.",
+      "aliases": [
+        "Chanel"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Wolfgang Amadeus Mozart",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « W ».",
+    "aliases": [
+      "Mozart"
+    ],
+    "quiz": {
+      "id": "people-8-qcm",
+      "family": "people-8",
+      "category": "people",
+      "prompt": "Quel compositeur a écrit « La Flûte enchantée » ?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "explain": "Réponse : Wolfgang Amadeus Mozart.",
+      "aliases": [
+        "Mozart"
+      ],
+      "hint": "La réponse commence par « W ».",
+      "type": "qcm",
+      "options": [
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Frédéric Chopin",
+        "Antonio Vivaldi"
+      ]
+    }
+  },
+  {
+    "answer": "Wolfgang Amadeus Mozart",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « W ».",
+    "aliases": [
+      "Mozart"
+    ],
+    "quiz": {
+      "id": "people-8-write",
+      "family": "people-8",
+      "category": "people",
+      "prompt": "Quel compositeur a écrit « La Flûte enchantée » ?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "explain": "Réponse : Wolfgang Amadeus Mozart.",
+      "aliases": [
+        "Mozart"
+      ],
+      "hint": "La réponse commence par « W ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Antoine de Saint-Exupéry",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Saint-Exupéry"
+    ],
+    "quiz": {
+      "id": "people-9-qcm",
+      "family": "people-9",
+      "category": "people",
+      "prompt": "Qui est l’auteur du « Petit Prince » ?",
+      "answer": "Antoine de Saint-Exupéry",
+      "explain": "Réponse : Antoine de Saint-Exupéry.",
+      "aliases": [
+        "Saint-Exupéry"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Antoine de Saint-Exupéry",
+        "Marcel Pagnol",
+        "Albert Camus",
+        "Jacques Prévert"
+      ]
+    }
+  },
+  {
+    "answer": "Antoine de Saint-Exupéry",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Saint-Exupéry"
+    ],
+    "quiz": {
+      "id": "people-9-write",
+      "family": "people-9",
+      "category": "people",
+      "prompt": "Qui est l’auteur du « Petit Prince » ?",
+      "answer": "Antoine de Saint-Exupéry",
+      "explain": "Réponse : Antoine de Saint-Exupéry.",
+      "aliases": [
+        "Saint-Exupéry"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Tokyo",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-0-qcm",
+      "family": "world-0",
+      "category": "world",
+      "prompt": "Quelle est la capitale du Japon ?",
+      "answer": "Tokyo",
+      "explain": "Réponse : Tokyo.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Tokyo",
+        "Kyoto",
+        "Osaka",
+        "Séoul"
+      ]
+    }
+  },
+  {
+    "answer": "Tokyo",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-0-write",
+      "family": "world-0",
+      "category": "world",
+      "prompt": "Quelle est la capitale du Japon ?",
+      "answer": "Tokyo",
+      "explain": "Réponse : Tokyo.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Maroc",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-1-qcm",
+      "family": "world-1",
+      "category": "world",
+      "prompt": "Dans quel pays se trouve la ville de Marrakech ?",
+      "answer": "Maroc",
+      "explain": "Réponse : Maroc.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Maroc",
+        "Tunisie",
+        "Algérie",
+        "Égypte"
+      ]
+    }
+  },
+  {
+    "answer": "Maroc",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-1-write",
+      "family": "world-1",
+      "category": "world",
+      "prompt": "Dans quel pays se trouve la ville de Marrakech ?",
+      "answer": "Maroc",
+      "explain": "Réponse : Maroc.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pacifique",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-2-qcm",
+      "family": "world-2",
+      "category": "world",
+      "prompt": "Quel océan borde la côte ouest des États-Unis ?",
+      "answer": "Pacifique",
+      "explain": "Réponse : Pacifique.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pacifique",
+        "Atlantique",
+        "Indien",
+        "Arctique"
+      ]
+    }
+  },
+  {
+    "answer": "Pacifique",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-2-write",
+      "family": "world-2",
+      "category": "world",
+      "prompt": "Quel océan borde la côte ouest des États-Unis ?",
+      "answer": "Pacifique",
+      "explain": "Réponse : Pacifique.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pérou",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-3-qcm",
+      "family": "world-3",
+      "category": "world",
+      "prompt": "Dans quel pays peut-on visiter le Machu Picchu ?",
+      "answer": "Pérou",
+      "explain": "Réponse : Pérou.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pérou",
+        "Chili",
+        "Mexique",
+        "Bolivie"
+      ]
+    }
+  },
+  {
+    "answer": "Pérou",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-3-write",
+      "family": "world-3",
+      "category": "world",
+      "prompt": "Dans quel pays peut-on visiter le Machu Picchu ?",
+      "answer": "Pérou",
+      "explain": "Réponse : Pérou.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Venise",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-4-qcm",
+      "family": "world-4",
+      "category": "world",
+      "prompt": "Quelle ville est surnommée « la Sérénissime » ?",
+      "answer": "Venise",
+      "explain": "Réponse : Venise.",
+      "aliases": [],
+      "hint": "La réponse commence par « V ».",
+      "type": "qcm",
+      "options": [
+        "Venise",
+        "Rome",
+        "Florence",
+        "Naples"
+      ]
+    }
+  },
+  {
+    "answer": "Venise",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-4-write",
+      "family": "world-4",
+      "category": "world",
+      "prompt": "Quelle ville est surnommée « la Sérénissime » ?",
+      "answer": "Venise",
+      "explain": "Réponse : Venise.",
+      "aliases": [],
+      "hint": "La réponse commence par « V ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La Seine",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Seine"
+    ],
+    "quiz": {
+      "id": "world-5-qcm",
+      "family": "world-5",
+      "category": "world",
+      "prompt": "Quel fleuve traverse Paris ?",
+      "answer": "La Seine",
+      "explain": "Réponse : La Seine.",
+      "aliases": [
+        "Seine"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "La Seine",
+        "La Loire",
+        "Le Rhône",
+        "La Garonne"
+      ]
+    }
+  },
+  {
+    "answer": "La Seine",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Seine"
+    ],
+    "quiz": {
+      "id": "world-5-write",
+      "family": "world-5",
+      "category": "world",
+      "prompt": "Quel fleuve traverse Paris ?",
+      "answer": "La Seine",
+      "explain": "Réponse : La Seine.",
+      "aliases": [
+        "Seine"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Japon",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-6-qcm",
+      "family": "world-6",
+      "category": "world",
+      "prompt": "Dans quel pays se trouve le mont Fuji ?",
+      "answer": "Japon",
+      "explain": "Réponse : Japon.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "qcm",
+      "options": [
+        "Japon",
+        "Chine",
+        "Corée du Sud",
+        "Népal"
+      ]
+    }
+  },
+  {
+    "answer": "Japon",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-6-write",
+      "family": "world-6",
+      "category": "world",
+      "prompt": "Dans quel pays se trouve le mont Fuji ?",
+      "answer": "Japon",
+      "explain": "Réponse : Japon.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Australie",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-7-qcm",
+      "family": "world-7",
+      "category": "world",
+      "prompt": "Quel pays a pour capitale Canberra ?",
+      "answer": "Australie",
+      "explain": "Réponse : Australie.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Australie",
+        "Nouvelle-Zélande",
+        "Canada",
+        "Afrique du Sud"
+      ]
+    }
+  },
+  {
+    "answer": "Australie",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-7-write",
+      "family": "world-7",
+      "category": "world",
+      "prompt": "Quel pays a pour capitale Canberra ?",
+      "answer": "Australie",
+      "explain": "Réponse : Australie.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La tour Eiffel",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tour Eiffel"
+    ],
+    "quiz": {
+      "id": "world-8-qcm",
+      "family": "world-8",
+      "category": "world",
+      "prompt": "Quel monument se trouve sur le Champ-de-Mars à Paris ?",
+      "answer": "La tour Eiffel",
+      "explain": "Réponse : La tour Eiffel.",
+      "aliases": [
+        "tour Eiffel"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "La tour Eiffel",
+        "L’Arc de triomphe",
+        "Le Panthéon",
+        "Le Sacré-Cœur"
+      ]
+    }
+  },
+  {
+    "answer": "La tour Eiffel",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tour Eiffel"
+    ],
+    "quiz": {
+      "id": "world-8-write",
+      "family": "world-8",
+      "category": "world",
+      "prompt": "Quel monument se trouve sur le Champ-de-Mars à Paris ?",
+      "answer": "La tour Eiffel",
+      "explain": "Réponse : La tour Eiffel.",
+      "aliases": [
+        "tour Eiffel"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Afrique",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-9-qcm",
+      "family": "world-9",
+      "category": "world",
+      "prompt": "Sur quel continent se trouve le désert du Sahara ?",
+      "answer": "Afrique",
+      "explain": "Réponse : Afrique.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Afrique",
+        "Asie",
+        "Amérique du Sud",
+        "Océanie"
+      ]
+    }
+  },
+  {
+    "answer": "Afrique",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "world-9-write",
+      "family": "world-9",
+      "category": "world",
+      "prompt": "Sur quel continent se trouve le désert du Sahara ?",
+      "answer": "Afrique",
+      "explain": "Réponse : Afrique.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La girafe",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "girafe"
+    ],
+    "quiz": {
+      "id": "animals-0-qcm",
+      "family": "animals-0",
+      "category": "animals",
+      "prompt": "Quel animal terrestre est le plus grand en hauteur ?",
+      "answer": "La girafe",
+      "explain": "Réponse : La girafe.",
+      "aliases": [
+        "girafe"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "La girafe",
+        "L’éléphant",
+        "L’autruche",
+        "Le chameau"
+      ]
+    }
+  },
+  {
+    "answer": "La girafe",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "girafe"
+    ],
+    "quiz": {
+      "id": "animals-0-write",
+      "family": "animals-0",
+      "category": "animals",
+      "prompt": "Quel animal terrestre est le plus grand en hauteur ?",
+      "answer": "La girafe",
+      "explain": "Réponse : La girafe.",
+      "aliases": [
+        "girafe"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "L’ornithorynque",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « O ».",
+    "aliases": [
+      "ornithorynque"
+    ],
+    "quiz": {
+      "id": "animals-1-qcm",
+      "family": "animals-1",
+      "category": "animals",
+      "prompt": "Quel mammifère pond des œufs et possède un bec ?",
+      "answer": "L’ornithorynque",
+      "explain": "Réponse : L’ornithorynque.",
+      "aliases": [
+        "ornithorynque"
+      ],
+      "hint": "La réponse commence par « O ».",
+      "type": "qcm",
+      "options": [
+        "L’ornithorynque",
+        "Le castor",
+        "La loutre",
+        "Le dauphin"
+      ]
+    }
+  },
+  {
+    "answer": "L’ornithorynque",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « O ».",
+    "aliases": [
+      "ornithorynque"
+    ],
+    "quiz": {
+      "id": "animals-1-write",
+      "family": "animals-1",
+      "category": "animals",
+      "prompt": "Quel mammifère pond des œufs et possède un bec ?",
+      "answer": "L’ornithorynque",
+      "explain": "Réponse : L’ornithorynque.",
+      "aliases": [
+        "ornithorynque"
+      ],
+      "hint": "La réponse commence par « O ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le poulain",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "poulain"
+    ],
+    "quiz": {
+      "id": "animals-2-qcm",
+      "family": "animals-2",
+      "category": "animals",
+      "prompt": "Comment appelle-t-on le petit du cheval ?",
+      "answer": "Le poulain",
+      "explain": "Réponse : Le poulain.",
+      "aliases": [
+        "poulain"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Le poulain",
+        "Le veau",
+        "Le faon",
+        "Le chevreau"
+      ]
+    }
+  },
+  {
+    "answer": "Le poulain",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "poulain"
+    ],
+    "quiz": {
+      "id": "animals-2-write",
+      "family": "animals-2",
+      "category": "animals",
+      "prompt": "Comment appelle-t-on le petit du cheval ?",
+      "answer": "Le poulain",
+      "explain": "Réponse : Le poulain.",
+      "aliases": [
+        "poulain"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Huit",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « H ».",
+    "aliases": [
+      "8"
+    ],
+    "quiz": {
+      "id": "animals-3-qcm",
+      "family": "animals-3",
+      "category": "animals",
+      "prompt": "Combien de bras une pieuvre possède-t-elle ?",
+      "answer": "Huit",
+      "explain": "Réponse : Huit.",
+      "aliases": [
+        "8"
+      ],
+      "hint": "La réponse commence par « H ».",
+      "type": "qcm",
+      "options": [
+        "Huit",
+        "Six",
+        "Dix",
+        "Douze"
+      ]
+    }
+  },
+  {
+    "answer": "Huit",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « H ».",
+    "aliases": [
+      "8"
+    ],
+    "quiz": {
+      "id": "animals-3-write",
+      "family": "animals-3",
+      "category": "animals",
+      "prompt": "Combien de bras une pieuvre possède-t-elle ?",
+      "answer": "Huit",
+      "explain": "Réponse : Huit.",
+      "aliases": [
+        "8"
+      ],
+      "hint": "La réponse commence par « H ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "L’abeille",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "abeille"
+    ],
+    "quiz": {
+      "id": "animals-4-qcm",
+      "family": "animals-4",
+      "category": "animals",
+      "prompt": "Quel insecte élève-t-on dans des ruches pour récolter son miel ?",
+      "answer": "L’abeille",
+      "explain": "Réponse : L’abeille.",
+      "aliases": [
+        "abeille"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "L’abeille",
+        "La guêpe",
+        "Le frelon",
+        "Le bourdon"
+      ]
+    }
+  },
+  {
+    "answer": "L’abeille",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "abeille"
+    ],
+    "quiz": {
+      "id": "animals-4-write",
+      "family": "animals-4",
+      "category": "animals",
+      "prompt": "Quel insecte élève-t-on dans des ruches pour récolter son miel ?",
+      "answer": "L’abeille",
+      "explain": "Réponse : L’abeille.",
+      "aliases": [
+        "abeille"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le colibri",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "colibri"
+    ],
+    "quiz": {
+      "id": "animals-5-qcm",
+      "family": "animals-5",
+      "category": "animals",
+      "prompt": "Quel oiseau est connu pour pouvoir voler sur place et à reculons ?",
+      "answer": "Le colibri",
+      "explain": "Réponse : Le colibri.",
+      "aliases": [
+        "colibri"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Le colibri",
+        "Le corbeau",
+        "La cigogne",
+        "L’hirondelle"
+      ]
+    }
+  },
+  {
+    "answer": "Le colibri",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "colibri"
+    ],
+    "quiz": {
+      "id": "animals-5-write",
+      "family": "animals-5",
+      "category": "animals",
+      "prompt": "Quel oiseau est connu pour pouvoir voler sur place et à reculons ?",
+      "answer": "Le colibri",
+      "explain": "Réponse : Le colibri.",
+      "aliases": [
+        "colibri"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le panda géant",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "panda géant"
+    ],
+    "quiz": {
+      "id": "animals-6-qcm",
+      "family": "animals-6",
+      "category": "animals",
+      "prompt": "Quel animal est le symbole du WWF ?",
+      "answer": "Le panda géant",
+      "explain": "Réponse : Le panda géant.",
+      "aliases": [
+        "panda géant"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Le panda géant",
+        "Le tigre",
+        "L’ours polaire",
+        "Le koala"
+      ]
+    }
+  },
+  {
+    "answer": "Le panda géant",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "panda géant"
+    ],
+    "quiz": {
+      "id": "animals-6-write",
+      "family": "animals-6",
+      "category": "animals",
+      "prompt": "Quel animal est le symbole du WWF ?",
+      "answer": "Le panda géant",
+      "explain": "Réponse : Le panda géant.",
+      "aliases": [
+        "panda géant"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La métamorphose",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "métamorphose"
+    ],
+    "quiz": {
+      "id": "animals-7-qcm",
+      "family": "animals-7",
+      "category": "animals",
+      "prompt": "Comment s’appelle la transformation d’une chenille en papillon ?",
+      "answer": "La métamorphose",
+      "explain": "Réponse : La métamorphose.",
+      "aliases": [
+        "métamorphose"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "La métamorphose",
+        "La migration",
+        "L’hibernation",
+        "La pollinisation"
+      ]
+    }
+  },
+  {
+    "answer": "La métamorphose",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [
+      "métamorphose"
+    ],
+    "quiz": {
+      "id": "animals-7-write",
+      "family": "animals-7",
+      "category": "animals",
+      "prompt": "Comment s’appelle la transformation d’une chenille en papillon ?",
+      "answer": "La métamorphose",
+      "explain": "Réponse : La métamorphose.",
+      "aliases": [
+        "métamorphose"
+      ],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La baleine bleue",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "baleine bleue"
+    ],
+    "quiz": {
+      "id": "animals-8-qcm",
+      "family": "animals-8",
+      "category": "animals",
+      "prompt": "Quel mammifère marin est le plus grand animal connu ?",
+      "answer": "La baleine bleue",
+      "explain": "Réponse : La baleine bleue.",
+      "aliases": [
+        "baleine bleue"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "La baleine bleue",
+        "L’orque",
+        "Le cachalot",
+        "Le requin-baleine"
+      ]
+    }
+  },
+  {
+    "answer": "La baleine bleue",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "baleine bleue"
+    ],
+    "quiz": {
+      "id": "animals-8-write",
+      "family": "animals-8",
+      "category": "animals",
+      "prompt": "Quel mammifère marin est le plus grand animal connu ?",
+      "answer": "La baleine bleue",
+      "explain": "Réponse : La baleine bleue.",
+      "aliases": [
+        "baleine bleue"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le castor",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "castor"
+    ],
+    "quiz": {
+      "id": "animals-9-qcm",
+      "family": "animals-9",
+      "category": "animals",
+      "prompt": "Quel animal rongeur construit des barrages ?",
+      "answer": "Le castor",
+      "explain": "Réponse : Le castor.",
+      "aliases": [
+        "castor"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Le castor",
+        "Le ragondin",
+        "La marmotte",
+        "L’écureuil"
+      ]
+    }
+  },
+  {
+    "answer": "Le castor",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "castor"
+    ],
+    "quiz": {
+      "id": "animals-9-write",
+      "family": "animals-9",
+      "category": "animals",
+      "prompt": "Quel animal rongeur construit des barrages ?",
+      "answer": "Le castor",
+      "explain": "Réponse : Le castor.",
+      "aliases": [
+        "castor"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Mario",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-0-qcm",
+      "family": "videogames-0",
+      "category": "videogames",
+      "prompt": "Quel plombier de Nintendo porte une casquette rouge ?",
+      "answer": "Mario",
+      "explain": "Réponse : Mario.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Mario",
+        "Luigi",
+        "Wario",
+        "Toad"
+      ]
+    }
+  },
+  {
+    "answer": "Mario",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-0-write",
+      "family": "videogames-0",
+      "category": "videogames",
+      "prompt": "Quel plombier de Nintendo porte une casquette rouge ?",
+      "answer": "Mario",
+      "explain": "Réponse : Mario.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "The Legend of Zelda",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-1-qcm",
+      "family": "videogames-1",
+      "category": "videogames",
+      "prompt": "Dans quelle série incarne-t-on généralement Link ?",
+      "answer": "The Legend of Zelda",
+      "explain": "Réponse : The Legend of Zelda.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "The Legend of Zelda",
+        "Final Fantasy",
+        "Dragon Quest",
+        "Kingdom Hearts"
+      ]
+    }
+  },
+  {
+    "answer": "The Legend of Zelda",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-1-write",
+      "family": "videogames-1",
+      "category": "videogames",
+      "prompt": "Dans quelle série incarne-t-on généralement Link ?",
+      "answer": "The Legend of Zelda",
+      "explain": "Réponse : The Legend of Zelda.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Minecraft",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-2-qcm",
+      "family": "videogames-2",
+      "category": "videogames",
+      "prompt": "Quel jeu consiste notamment à miner et à assembler des cubes ?",
+      "answer": "Minecraft",
+      "explain": "Réponse : Minecraft.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Minecraft",
+        "Terraria",
+        "Roblox",
+        "Stardew Valley"
+      ]
+    }
+  },
+  {
+    "answer": "Minecraft",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-2-write",
+      "family": "videogames-2",
+      "category": "videogames",
+      "prompt": "Quel jeu consiste notamment à miner et à assembler des cubes ?",
+      "answer": "Minecraft",
+      "explain": "Réponse : Minecraft.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pikachu",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-3-qcm",
+      "family": "videogames-3",
+      "category": "videogames",
+      "prompt": "Quel Pokémon jaune est associé à l’électricité ?",
+      "answer": "Pikachu",
+      "explain": "Réponse : Pikachu.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pikachu",
+        "Salamèche",
+        "Carapuce",
+        "Rondoudou"
+      ]
+    }
+  },
+  {
+    "answer": "Pikachu",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-3-write",
+      "family": "videogames-3",
+      "category": "videogames",
+      "prompt": "Quel Pokémon jaune est associé à l’électricité ?",
+      "answer": "Pikachu",
+      "explain": "Réponse : Pikachu.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Ankama",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-4-qcm",
+      "family": "videogames-4",
+      "category": "videogames",
+      "prompt": "Quel studio a créé « Dofus » ?",
+      "answer": "Ankama",
+      "explain": "Réponse : Ankama.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Ankama",
+        "Ubisoft",
+        "Blizzard",
+        "Bethesda"
+      ]
+    }
+  },
+  {
+    "answer": "Ankama",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-4-write",
+      "family": "videogames-4",
+      "category": "videogames",
+      "prompt": "Quel studio a créé « Dofus » ?",
+      "answer": "Ankama",
+      "explain": "Réponse : Ankama.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Sonic",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-5-qcm",
+      "family": "videogames-5",
+      "category": "videogames",
+      "prompt": "Quel hérisson bleu est la mascotte de Sega ?",
+      "answer": "Sonic",
+      "explain": "Réponse : Sonic.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Sonic",
+        "Kirby",
+        "Crash Bandicoot",
+        "Spyro"
+      ]
+    }
+  },
+  {
+    "answer": "Sonic",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-5-write",
+      "family": "videogames-5",
+      "category": "videogames",
+      "prompt": "Quel hérisson bleu est la mascotte de Sega ?",
+      "answer": "Sonic",
+      "explain": "Réponse : Sonic.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Nintendo Switch",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-6-qcm",
+      "family": "videogames-6",
+      "category": "videogames",
+      "prompt": "Quelle console de Nintendo se transporte et se branche à un téléviseur dès son modèle original de 2017 ?",
+      "answer": "Nintendo Switch",
+      "explain": "Réponse : Nintendo Switch.",
+      "aliases": [],
+      "hint": "La réponse commence par « N ».",
+      "type": "qcm",
+      "options": [
+        "Nintendo Switch",
+        "Nintendo Wii",
+        "Nintendo GameCube",
+        "Nintendo 64"
+      ]
+    }
+  },
+  {
+    "answer": "Nintendo Switch",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-6-write",
+      "family": "videogames-6",
+      "category": "videogames",
+      "prompt": "Quelle console de Nintendo se transporte et se branche à un téléviseur dès son modèle original de 2017 ?",
+      "answer": "Nintendo Switch",
+      "explain": "Réponse : Nintendo Switch.",
+      "aliases": [],
+      "hint": "La réponse commence par « N ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le générateur de portails",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "générateur de portails"
+    ],
+    "quiz": {
+      "id": "videogames-7-qcm",
+      "family": "videogames-7",
+      "category": "videogames",
+      "prompt": "Dans « Portal », quel outil permet de créer deux passages reliés ?",
+      "answer": "Le générateur de portails",
+      "explain": "Réponse : Le générateur de portails.",
+      "aliases": [
+        "générateur de portails"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "Le générateur de portails",
+        "Le pistolet à gravité",
+        "Le grappin",
+        "Le jetpack"
+      ]
+    }
+  },
+  {
+    "answer": "Le générateur de portails",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "générateur de portails"
+    ],
+    "quiz": {
+      "id": "videogames-7-write",
+      "family": "videogames-7",
+      "category": "videogames",
+      "prompt": "Dans « Portal », quel outil permet de créer deux passages reliés ?",
+      "answer": "Le générateur de portails",
+      "explain": "Réponse : Le générateur de portails.",
+      "aliases": [
+        "générateur de portails"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Stardew Valley",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-8-qcm",
+      "family": "videogames-8",
+      "category": "videogames",
+      "prompt": "Quel jeu de ferme se déroule notamment à Pelican Town ?",
+      "answer": "Stardew Valley",
+      "explain": "Réponse : Stardew Valley.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Stardew Valley",
+        "Animal Crossing",
+        "Harvestella",
+        "My Time at Portia"
+      ]
+    }
+  },
+  {
+    "answer": "Stardew Valley",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-8-write",
+      "family": "videogames-8",
+      "category": "videogames",
+      "prompt": "Quel jeu de ferme se déroule notamment à Pelican Town ?",
+      "answer": "Stardew Valley",
+      "explain": "Réponse : Stardew Valley.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "The Witcher",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-9-qcm",
+      "family": "videogames-9",
+      "category": "videogames",
+      "prompt": "Quel jeu met en scène le chasseur de monstres Geralt de Riv ?",
+      "answer": "The Witcher",
+      "explain": "Réponse : The Witcher.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "The Witcher",
+        "Dark Souls",
+        "Skyrim",
+        "Fable"
+      ]
+    }
+  },
+  {
+    "answer": "The Witcher",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "videogames-9-write",
+      "family": "videogames-9",
+      "category": "videogames",
+      "prompt": "Quel jeu met en scène le chasseur de monstres Geralt de Riv ?",
+      "answer": "The Witcher",
+      "explain": "Réponse : The Witcher.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Les Simpson",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Simpson"
+    ],
+    "quiz": {
+      "id": "series-0-qcm",
+      "family": "series-0",
+      "category": "series",
+      "prompt": "Dans quelle série trouve-t-on la ville de Springfield et Homer ?",
+      "answer": "Les Simpson",
+      "explain": "Réponse : Les Simpson.",
+      "aliases": [
+        "Simpson"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Les Simpson",
+        "South Park",
+        "Futurama",
+        "Les Griffin"
+      ]
+    }
+  },
+  {
+    "answer": "Les Simpson",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "Simpson"
+    ],
+    "quiz": {
+      "id": "series-0-write",
+      "family": "series-0",
+      "category": "series",
+      "prompt": "Dans quelle série trouve-t-on la ville de Springfield et Homer ?",
+      "answer": "Les Simpson",
+      "explain": "Réponse : Les Simpson.",
+      "aliases": [
+        "Simpson"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Breaking Bad",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-1-qcm",
+      "family": "series-1",
+      "category": "series",
+      "prompt": "Quelle série suit le professeur de chimie Walter White ?",
+      "answer": "Breaking Bad",
+      "explain": "Réponse : Breaking Bad.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Breaking Bad",
+        "Dexter",
+        "Prison Break",
+        "Lost"
+      ]
+    }
+  },
+  {
+    "answer": "Breaking Bad",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-1-write",
+      "family": "series-1",
+      "category": "series",
+      "prompt": "Quelle série suit le professeur de chimie Walter White ?",
+      "answer": "Breaking Bad",
+      "explain": "Réponse : Breaking Bad.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Game of Thrones",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-2-qcm",
+      "family": "series-2",
+      "category": "series",
+      "prompt": "Dans quelle série les maisons Stark et Lannister s’affrontent-elles ?",
+      "answer": "Game of Thrones",
+      "explain": "Réponse : Game of Thrones.",
+      "aliases": [],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "Game of Thrones",
+        "Vikings",
+        "The Last Kingdom",
+        "The Witcher"
+      ]
+    }
+  },
+  {
+    "answer": "Game of Thrones",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-2-write",
+      "family": "series-2",
+      "category": "series",
+      "prompt": "Dans quelle série les maisons Stark et Lannister s’affrontent-elles ?",
+      "answer": "Game of Thrones",
+      "explain": "Réponse : Game of Thrones.",
+      "aliases": [],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pokémon",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-3-qcm",
+      "family": "series-3",
+      "category": "series",
+      "prompt": "Quel dessin animé met en scène un écolier nommé Sacha et son Pikachu ?",
+      "answer": "Pokémon",
+      "explain": "Réponse : Pokémon.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pokémon",
+        "Digimon",
+        "Yu-Gi-Oh!",
+        "Dragon Ball"
+      ]
+    }
+  },
+  {
+    "answer": "Pokémon",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-3-write",
+      "family": "series-3",
+      "category": "series",
+      "prompt": "Quel dessin animé met en scène un écolier nommé Sacha et son Pikachu ?",
+      "answer": "Pokémon",
+      "explain": "Réponse : Pokémon.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Bob",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-4-qcm",
+      "family": "series-4",
+      "category": "series",
+      "prompt": "Quel est le prénom de l’éponge qui vit dans un ananas sous la mer ?",
+      "answer": "Bob",
+      "explain": "Réponse : Bob.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Bob",
+        "Patrick",
+        "Carlo",
+        "Gary"
+      ]
+    }
+  },
+  {
+    "answer": "Bob",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-4-write",
+      "family": "series-4",
+      "category": "series",
+      "prompt": "Quel est le prénom de l’éponge qui vit dans un ananas sous la mer ?",
+      "answer": "Bob",
+      "explain": "Réponse : Bob.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Friends",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-5-qcm",
+      "family": "series-5",
+      "category": "series",
+      "prompt": "Quelle série suit six amis qui se retrouvent au Central Perk ?",
+      "answer": "Friends",
+      "explain": "Réponse : Friends.",
+      "aliases": [],
+      "hint": "La réponse commence par « F ».",
+      "type": "qcm",
+      "options": [
+        "Friends",
+        "How I Met Your Mother",
+        "Seinfeld",
+        "New Girl"
+      ]
+    }
+  },
+  {
+    "answer": "Friends",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-5-write",
+      "family": "series-5",
+      "category": "series",
+      "prompt": "Quelle série suit six amis qui se retrouvent au Central Perk ?",
+      "answer": "Friends",
+      "explain": "Réponse : Friends.",
+      "aliases": [],
+      "hint": "La réponse commence par « F ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Stranger Things",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-6-qcm",
+      "family": "series-6",
+      "category": "series",
+      "prompt": "Quelle série fantastique se déroule notamment dans la ville de Hawkins ?",
+      "answer": "Stranger Things",
+      "explain": "Réponse : Stranger Things.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Stranger Things",
+        "Dark",
+        "Buffy",
+        "Supernatural"
+      ]
+    }
+  },
+  {
+    "answer": "Stranger Things",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-6-write",
+      "family": "series-6",
+      "category": "series",
+      "prompt": "Quelle série fantastique se déroule notamment dans la ville de Hawkins ?",
+      "answer": "Stranger Things",
+      "explain": "Réponse : Stranger Things.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "One Piece",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « O ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-7-qcm",
+      "family": "series-7",
+      "category": "series",
+      "prompt": "Dans quel anime trouve-t-on le pirate Monkey D. Luffy ?",
+      "answer": "One Piece",
+      "explain": "Réponse : One Piece.",
+      "aliases": [],
+      "hint": "La réponse commence par « O ».",
+      "type": "qcm",
+      "options": [
+        "One Piece",
+        "Naruto",
+        "Bleach",
+        "Fairy Tail"
+      ]
+    }
+  },
+  {
+    "answer": "One Piece",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « O ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-7-write",
+      "family": "series-7",
+      "category": "series",
+      "prompt": "Dans quel anime trouve-t-on le pirate Monkey D. Luffy ?",
+      "answer": "One Piece",
+      "explain": "Réponse : One Piece.",
+      "aliases": [],
+      "hint": "La réponse commence par « O ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Son Goku",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-8-qcm",
+      "family": "series-8",
+      "category": "series",
+      "prompt": "Quel personnage de « Dragon Ball » est un Saiyan élevé sur Terre ?",
+      "answer": "Son Goku",
+      "explain": "Réponse : Son Goku.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Son Goku",
+        "Krillin",
+        "Piccolo",
+        "Yamcha"
+      ]
+    }
+  },
+  {
+    "answer": "Son Goku",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-8-write",
+      "family": "series-8",
+      "category": "series",
+      "prompt": "Quel personnage de « Dragon Ball » est un Saiyan élevé sur Terre ?",
+      "answer": "Son Goku",
+      "explain": "Réponse : Son Goku.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Tulsa King",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-9-qcm",
+      "family": "series-9",
+      "category": "series",
+      "prompt": "Dans quelle série un ancien détenu nommé Dwight Manfredi s’installe-t-il en Oklahoma ?",
+      "answer": "Tulsa King",
+      "explain": "Réponse : Tulsa King.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Tulsa King",
+        "The Sopranos",
+        "Boardwalk Empire",
+        "Peaky Blinders"
+      ]
+    }
+  },
+  {
+    "answer": "Tulsa King",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "series-9-write",
+      "family": "series-9",
+      "category": "series",
+      "prompt": "Dans quelle série un ancien détenu nommé Dwight Manfredi s’installe-t-il en Oklahoma ?",
+      "answer": "Tulsa King",
+      "explain": "Réponse : Tulsa King.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Japon",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "food-0-qcm",
+      "family": "food-0",
+      "category": "food",
+      "prompt": "Quel pays est associé aux sushis ?",
+      "answer": "Japon",
+      "explain": "Réponse : Japon.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "qcm",
+      "options": [
+        "Japon",
+        "Thaïlande",
+        "Chine",
+        "Vietnam"
+      ]
+    }
+  },
+  {
+    "answer": "Japon",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "food-0-write",
+      "family": "food-0",
+      "category": "food",
+      "prompt": "Quel pays est associé aux sushis ?",
+      "answer": "Japon",
+      "explain": "Réponse : Japon.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "L’avocat",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "avocat"
+    ],
+    "quiz": {
+      "id": "food-1-qcm",
+      "family": "food-1",
+      "category": "food",
+      "prompt": "Quel ingrédient est indispensable à un guacamole classique ?",
+      "answer": "L’avocat",
+      "explain": "Réponse : L’avocat.",
+      "aliases": [
+        "avocat"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "L’avocat",
+        "La courgette",
+        "Le concombre",
+        "Le petit pois"
+      ]
+    }
+  },
+  {
+    "answer": "L’avocat",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "avocat"
+    ],
+    "quiz": {
+      "id": "food-1-write",
+      "family": "food-1",
+      "category": "food",
+      "prompt": "Quel ingrédient est indispensable à un guacamole classique ?",
+      "answer": "L’avocat",
+      "explain": "Réponse : L’avocat.",
+      "aliases": [
+        "avocat"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La feta",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [
+      "feta"
+    ],
+    "quiz": {
+      "id": "food-2-qcm",
+      "family": "food-2",
+      "category": "food",
+      "prompt": "Quel fromage entre traditionnellement dans une salade grecque ?",
+      "answer": "La feta",
+      "explain": "Réponse : La feta.",
+      "aliases": [
+        "feta"
+      ],
+      "hint": "La réponse commence par « F ».",
+      "type": "qcm",
+      "options": [
+        "La feta",
+        "Le parmesan",
+        "Le roquefort",
+        "Le cheddar"
+      ]
+    }
+  },
+  {
+    "answer": "La feta",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [
+      "feta"
+    ],
+    "quiz": {
+      "id": "food-2-write",
+      "family": "food-2",
+      "category": "food",
+      "prompt": "Quel fromage entre traditionnellement dans une salade grecque ?",
+      "answer": "La feta",
+      "explain": "Réponse : La feta.",
+      "aliases": [
+        "feta"
+      ],
+      "hint": "La réponse commence par « F ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La pâte à choux",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pâte à choux"
+    ],
+    "quiz": {
+      "id": "food-3-qcm",
+      "family": "food-3",
+      "category": "food",
+      "prompt": "Quelle pâte utilise-t-on habituellement pour les profiteroles ?",
+      "answer": "La pâte à choux",
+      "explain": "Réponse : La pâte à choux.",
+      "aliases": [
+        "pâte à choux"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "La pâte à choux",
+        "La pâte feuilletée",
+        "La pâte brisée",
+        "La pâte sablée"
+      ]
+    }
+  },
+  {
+    "answer": "La pâte à choux",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pâte à choux"
+    ],
+    "quiz": {
+      "id": "food-3-write",
+      "family": "food-3",
+      "category": "food",
+      "prompt": "Quelle pâte utilise-t-on habituellement pour les profiteroles ?",
+      "answer": "La pâte à choux",
+      "explain": "Réponse : La pâte à choux.",
+      "aliases": [
+        "pâte à choux"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le curcuma",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "curcuma"
+    ],
+    "quiz": {
+      "id": "food-4-qcm",
+      "family": "food-4",
+      "category": "food",
+      "prompt": "Quelle épice donne sa couleur jaune à de nombreux currys ?",
+      "answer": "Le curcuma",
+      "explain": "Réponse : Le curcuma.",
+      "aliases": [
+        "curcuma"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Le curcuma",
+        "Le paprika",
+        "Le cumin",
+        "La cannelle"
+      ]
+    }
+  },
+  {
+    "answer": "Le curcuma",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "curcuma"
+    ],
+    "quiz": {
+      "id": "food-4-write",
+      "family": "food-4",
+      "category": "food",
+      "prompt": "Quelle épice donne sa couleur jaune à de nombreux currys ?",
+      "answer": "Le curcuma",
+      "explain": "Réponse : Le curcuma.",
+      "aliases": [
+        "curcuma"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le tiramisu",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tiramisu"
+    ],
+    "quiz": {
+      "id": "food-5-qcm",
+      "family": "food-5",
+      "category": "food",
+      "prompt": "Quelle spécialité italienne alterne café, biscuits et mascarpone ?",
+      "answer": "Le tiramisu",
+      "explain": "Réponse : Le tiramisu.",
+      "aliases": [
+        "tiramisu"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Le tiramisu",
+        "La panna cotta",
+        "Le panettone",
+        "Le cannolo"
+      ]
+    }
+  },
+  {
+    "answer": "Le tiramisu",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tiramisu"
+    ],
+    "quiz": {
+      "id": "food-5-write",
+      "family": "food-5",
+      "category": "food",
+      "prompt": "Quelle spécialité italienne alterne café, biscuits et mascarpone ?",
+      "answer": "Le tiramisu",
+      "explain": "Réponse : Le tiramisu.",
+      "aliases": [
+        "tiramisu"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La pomme",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pomme"
+    ],
+    "quiz": {
+      "id": "food-6-qcm",
+      "family": "food-6",
+      "category": "food",
+      "prompt": "Quel fruit est traditionnellement utilisé dans une tarte Tatin ?",
+      "answer": "La pomme",
+      "explain": "Réponse : La pomme.",
+      "aliases": [
+        "pomme"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "La pomme",
+        "La poire",
+        "La prune",
+        "L’abricot"
+      ]
+    }
+  },
+  {
+    "answer": "La pomme",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pomme"
+    ],
+    "quiz": {
+      "id": "food-6-write",
+      "family": "food-6",
+      "category": "food",
+      "prompt": "Quel fruit est traditionnellement utilisé dans une tarte Tatin ?",
+      "answer": "La pomme",
+      "explain": "Réponse : La pomme.",
+      "aliases": [
+        "pomme"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le riz",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « R ».",
+    "aliases": [
+      "riz"
+    ],
+    "quiz": {
+      "id": "food-7-qcm",
+      "family": "food-7",
+      "category": "food",
+      "prompt": "Quel féculent est à la base d’un risotto ?",
+      "answer": "Le riz",
+      "explain": "Réponse : Le riz.",
+      "aliases": [
+        "riz"
+      ],
+      "hint": "La réponse commence par « R ».",
+      "type": "qcm",
+      "options": [
+        "Le riz",
+        "La semoule",
+        "Le boulgour",
+        "L’orge"
+      ]
+    }
+  },
+  {
+    "answer": "Le riz",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « R ».",
+    "aliases": [
+      "riz"
+    ],
+    "quiz": {
+      "id": "food-7-write",
+      "family": "food-7",
+      "category": "food",
+      "prompt": "Quel féculent est à la base d’un risotto ?",
+      "answer": "Le riz",
+      "explain": "Réponse : Le riz.",
+      "aliases": [
+        "riz"
+      ],
+      "hint": "La réponse commence par « R ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le pois chiche",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pois chiche"
+    ],
+    "quiz": {
+      "id": "food-8-qcm",
+      "family": "food-8",
+      "category": "food",
+      "prompt": "Quelle légumineuse est à la base du houmous classique ?",
+      "answer": "Le pois chiche",
+      "explain": "Réponse : Le pois chiche.",
+      "aliases": [
+        "pois chiche"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Le pois chiche",
+        "La lentille",
+        "Le haricot rouge",
+        "La fève"
+      ]
+    }
+  },
+  {
+    "answer": "Le pois chiche",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "pois chiche"
+    ],
+    "quiz": {
+      "id": "food-8-write",
+      "family": "food-8",
+      "category": "food",
+      "prompt": "Quelle légumineuse est à la base du houmous classique ?",
+      "answer": "Le pois chiche",
+      "explain": "Réponse : Le pois chiche.",
+      "aliases": [
+        "pois chiche"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Une passoire",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "passoire"
+    ],
+    "quiz": {
+      "id": "food-9-qcm",
+      "family": "food-9",
+      "category": "food",
+      "prompt": "Quel ustensile utilise-t-on pour égoutter des pâtes ?",
+      "answer": "Une passoire",
+      "explain": "Réponse : Une passoire.",
+      "aliases": [
+        "passoire"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Une passoire",
+        "Une louche",
+        "Un fouet",
+        "Une maryse"
+      ]
+    }
+  },
+  {
+    "answer": "Une passoire",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "passoire"
+    ],
+    "quiz": {
+      "id": "food-9-write",
+      "family": "food-9",
+      "category": "food",
+      "prompt": "Quel ustensile utilise-t-on pour égoutter des pâtes ?",
+      "answer": "Une passoire",
+      "explain": "Réponse : Une passoire.",
+      "aliases": [
+        "passoire"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Queen",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-0-qcm",
+      "family": "music-0",
+      "category": "music",
+      "prompt": "Quel groupe a enregistré « Bohemian Rhapsody » ?",
+      "answer": "Queen",
+      "explain": "Réponse : Queen.",
+      "aliases": [],
+      "hint": "La réponse commence par « Q ».",
+      "type": "qcm",
+      "options": [
+        "Queen",
+        "The Beatles",
+        "Pink Floyd",
+        "ABBA"
+      ]
+    }
+  },
+  {
+    "answer": "Queen",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-0-write",
+      "family": "music-0",
+      "category": "music",
+      "prompt": "Quel groupe a enregistré « Bohemian Rhapsody » ?",
+      "answer": "Queen",
+      "explain": "Réponse : Queen.",
+      "aliases": [],
+      "hint": "La réponse commence par « Q ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le piano",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "piano"
+    ],
+    "quiz": {
+      "id": "music-1-qcm",
+      "family": "music-1",
+      "category": "music",
+      "prompt": "Quel instrument possède généralement 88 touches ?",
+      "answer": "Le piano",
+      "explain": "Réponse : Le piano.",
+      "aliases": [
+        "piano"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Le piano",
+        "L’accordéon",
+        "Le clavecin",
+        "L’orgue de Barbarie"
+      ]
+    }
+  },
+  {
+    "answer": "Le piano",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "piano"
+    ],
+    "quiz": {
+      "id": "music-1-write",
+      "family": "music-1",
+      "category": "music",
+      "prompt": "Quel instrument possède généralement 88 touches ?",
+      "answer": "Le piano",
+      "explain": "Réponse : Le piano.",
+      "aliases": [
+        "piano"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Elvis Presley",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « E ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-2-qcm",
+      "family": "music-2",
+      "category": "music",
+      "prompt": "Quel chanteur est surnommé « The King » dans le rock ?",
+      "answer": "Elvis Presley",
+      "explain": "Réponse : Elvis Presley.",
+      "aliases": [],
+      "hint": "La réponse commence par « E ».",
+      "type": "qcm",
+      "options": [
+        "Elvis Presley",
+        "David Bowie",
+        "Freddie Mercury",
+        "Prince"
+      ]
+    }
+  },
+  {
+    "answer": "Elvis Presley",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « E ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-2-write",
+      "family": "music-2",
+      "category": "music",
+      "prompt": "Quel chanteur est surnommé « The King » dans le rock ?",
+      "answer": "Elvis Presley",
+      "explain": "Réponse : Elvis Presley.",
+      "aliases": [],
+      "hint": "La réponse commence par « E ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Quatre",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [
+      "4"
+    ],
+    "quiz": {
+      "id": "music-3-qcm",
+      "family": "music-3",
+      "category": "music",
+      "prompt": "Combien de cordes possède habituellement un violon ?",
+      "answer": "Quatre",
+      "explain": "Réponse : Quatre.",
+      "aliases": [
+        "4"
+      ],
+      "hint": "La réponse commence par « Q ».",
+      "type": "qcm",
+      "options": [
+        "Quatre",
+        "Cinq",
+        "Six",
+        "Huit"
+      ]
+    }
+  },
+  {
+    "answer": "Quatre",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [
+      "4"
+    ],
+    "quiz": {
+      "id": "music-3-write",
+      "family": "music-3",
+      "category": "music",
+      "prompt": "Combien de cordes possède habituellement un violon ?",
+      "answer": "Quatre",
+      "explain": "Réponse : Quatre.",
+      "aliases": [
+        "4"
+      ],
+      "hint": "La réponse commence par « Q ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Daft Punk",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-4-qcm",
+      "family": "music-4",
+      "category": "music",
+      "prompt": "Quel duo français a réalisé l’album « Discovery » ?",
+      "answer": "Daft Punk",
+      "explain": "Réponse : Daft Punk.",
+      "aliases": [],
+      "hint": "La réponse commence par « D ».",
+      "type": "qcm",
+      "options": [
+        "Daft Punk",
+        "Air",
+        "Justice",
+        "Cassius"
+      ]
+    }
+  },
+  {
+    "answer": "Daft Punk",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-4-write",
+      "family": "music-4",
+      "category": "music",
+      "prompt": "Quel duo français a réalisé l’album « Discovery » ?",
+      "answer": "Daft Punk",
+      "explain": "Réponse : Daft Punk.",
+      "aliases": [],
+      "hint": "La réponse commence par « D ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Antonio Vivaldi",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Vivaldi"
+    ],
+    "quiz": {
+      "id": "music-5-qcm",
+      "family": "music-5",
+      "category": "music",
+      "prompt": "Quel compositeur a écrit « Les Quatre Saisons » ?",
+      "answer": "Antonio Vivaldi",
+      "explain": "Réponse : Antonio Vivaldi.",
+      "aliases": [
+        "Vivaldi"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Antonio Vivaldi",
+        "Jean-Sébastien Bach",
+        "Franz Schubert",
+        "Georges Bizet"
+      ]
+    }
+  },
+  {
+    "answer": "Antonio Vivaldi",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "Vivaldi"
+    ],
+    "quiz": {
+      "id": "music-5-write",
+      "family": "music-5",
+      "category": "music",
+      "prompt": "Quel compositeur a écrit « Les Quatre Saisons » ?",
+      "answer": "Antonio Vivaldi",
+      "explain": "Réponse : Antonio Vivaldi.",
+      "aliases": [
+        "Vivaldi"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "The Beatles",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-6-qcm",
+      "family": "music-6",
+      "category": "music",
+      "prompt": "Quel groupe britannique a sorti « Abbey Road » ?",
+      "answer": "The Beatles",
+      "explain": "Réponse : The Beatles.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "The Beatles",
+        "The Rolling Stones",
+        "The Kinks",
+        "The Who"
+      ]
+    }
+  },
+  {
+    "answer": "The Beatles",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-6-write",
+      "family": "music-6",
+      "category": "music",
+      "prompt": "Quel groupe britannique a sorti « Abbey Road » ?",
+      "answer": "The Beatles",
+      "explain": "Réponse : The Beatles.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La batterie",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "batterie"
+    ],
+    "quiz": {
+      "id": "music-7-qcm",
+      "family": "music-7",
+      "category": "music",
+      "prompt": "Quel instrument se joue avec des baguettes et des cymbales ?",
+      "answer": "La batterie",
+      "explain": "Réponse : La batterie.",
+      "aliases": [
+        "batterie"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "La batterie",
+        "Le violoncelle",
+        "La harpe",
+        "La trompette"
+      ]
+    }
+  },
+  {
+    "answer": "La batterie",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "batterie"
+    ],
+    "quiz": {
+      "id": "music-7-write",
+      "family": "music-7",
+      "category": "music",
+      "prompt": "Quel instrument se joue avec des baguettes et des cymbales ?",
+      "answer": "La batterie",
+      "explain": "Réponse : La batterie.",
+      "aliases": [
+        "batterie"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Charles Aznavour",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-8-qcm",
+      "family": "music-8",
+      "category": "music",
+      "prompt": "Quel chanteur français a popularisé « La Bohème » ?",
+      "answer": "Charles Aznavour",
+      "explain": "Réponse : Charles Aznavour.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Charles Aznavour",
+        "Jacques Brel",
+        "Serge Gainsbourg",
+        "Claude François"
+      ]
+    }
+  },
+  {
+    "answer": "Charles Aznavour",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-8-write",
+      "family": "music-8",
+      "category": "music",
+      "prompt": "Quel chanteur français a popularisé « La Bohème » ?",
+      "answer": "Charles Aznavour",
+      "explain": "Réponse : Charles Aznavour.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Piano",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-9-qcm",
+      "family": "music-9",
+      "category": "music",
+      "prompt": "Quel terme signifie jouer doucement en musique ?",
+      "answer": "Piano",
+      "explain": "Réponse : Piano.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Piano",
+        "Forte",
+        "Presto",
+        "Allegro"
+      ]
+    }
+  },
+  {
+    "answer": "Piano",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "music-9-write",
+      "family": "music-9",
+      "category": "music",
+      "prompt": "Quel terme signifie jouer doucement en musique ?",
+      "answer": "Piano",
+      "explain": "Réponse : Piano.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Sherlock Holmes",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-0-qcm",
+      "family": "characters-0",
+      "category": "characters",
+      "prompt": "Quel détective habite au 221B Baker Street ?",
+      "answer": "Sherlock Holmes",
+      "explain": "Réponse : Sherlock Holmes.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Arsène Lupin",
+        "Philip Marlowe"
+      ]
+    }
+  },
+  {
+    "answer": "Sherlock Holmes",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-0-write",
+      "family": "characters-0",
+      "category": "characters",
+      "prompt": "Quel détective habite au 221B Baker Street ?",
+      "answer": "Sherlock Holmes",
+      "explain": "Réponse : Sherlock Holmes.",
+      "aliases": [],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Captain America",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-1-qcm",
+      "family": "characters-1",
+      "category": "characters",
+      "prompt": "Quel héros porte un bouclier rond aux couleurs américaines ?",
+      "answer": "Captain America",
+      "explain": "Réponse : Captain America.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Captain America",
+        "Superman",
+        "Iron Man",
+        "Batman"
+      ]
+    }
+  },
+  {
+    "answer": "Captain America",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-1-write",
+      "family": "characters-1",
+      "category": "characters",
+      "prompt": "Quel héros porte un bouclier rond aux couleurs américaines ?",
+      "answer": "Captain America",
+      "explain": "Réponse : Captain America.",
+      "aliases": [],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Frodon",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-2-qcm",
+      "family": "characters-2",
+      "category": "characters",
+      "prompt": "Quel personnage de Tolkien doit détruire l’Anneau unique ?",
+      "answer": "Frodon",
+      "explain": "Réponse : Frodon.",
+      "aliases": [],
+      "hint": "La réponse commence par « F ».",
+      "type": "qcm",
+      "options": [
+        "Frodon",
+        "Aragorn",
+        "Gimli",
+        "Legolas"
+      ]
+    }
+  },
+  {
+    "answer": "Frodon",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « F ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-2-write",
+      "family": "characters-2",
+      "category": "characters",
+      "prompt": "Quel personnage de Tolkien doit détruire l’Anneau unique ?",
+      "answer": "Frodon",
+      "explain": "Réponse : Frodon.",
+      "aliases": [],
+      "hint": "La réponse commence par « F ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Astérix",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-3-qcm",
+      "family": "characters-3",
+      "category": "characters",
+      "prompt": "Quel héros de bande dessinée gaulois est l’ami d’Obélix ?",
+      "answer": "Astérix",
+      "explain": "Réponse : Astérix.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Astérix",
+        "Lucky Luke",
+        "Tintin",
+        "Spirou"
+      ]
+    }
+  },
+  {
+    "answer": "Astérix",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-3-write",
+      "family": "characters-3",
+      "category": "characters",
+      "prompt": "Quel héros de bande dessinée gaulois est l’ami d’Obélix ?",
+      "answer": "Astérix",
+      "explain": "Réponse : Astérix.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le capitaine Crochet",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "capitaine Crochet"
+    ],
+    "quiz": {
+      "id": "characters-4-qcm",
+      "family": "characters-4",
+      "category": "characters",
+      "prompt": "Quel pirate est l’ennemi de Peter Pan ?",
+      "answer": "Le capitaine Crochet",
+      "explain": "Réponse : Le capitaine Crochet.",
+      "aliases": [
+        "capitaine Crochet"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Le capitaine Crochet",
+        "Barbe Noire",
+        "Long John Silver",
+        "Jack Sparrow"
+      ]
+    }
+  },
+  {
+    "answer": "Le capitaine Crochet",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "capitaine Crochet"
+    ],
+    "quiz": {
+      "id": "characters-4-write",
+      "family": "characters-4",
+      "category": "characters",
+      "prompt": "Quel pirate est l’ennemi de Peter Pan ?",
+      "answer": "Le capitaine Crochet",
+      "explain": "Réponse : Le capitaine Crochet.",
+      "aliases": [
+        "capitaine Crochet"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Voldemort",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-5-qcm",
+      "family": "characters-5",
+      "category": "characters",
+      "prompt": "Quel sorcier est surnommé « celui dont on ne doit pas prononcer le nom » ?",
+      "answer": "Voldemort",
+      "explain": "Réponse : Voldemort.",
+      "aliases": [],
+      "hint": "La réponse commence par « V ».",
+      "type": "qcm",
+      "options": [
+        "Voldemort",
+        "Saroumane",
+        "Gargamel",
+        "Jafar"
+      ]
+    }
+  },
+  {
+    "answer": "Voldemort",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-5-write",
+      "family": "characters-5",
+      "category": "characters",
+      "prompt": "Quel sorcier est surnommé « celui dont on ne doit pas prononcer le nom » ?",
+      "answer": "Voldemort",
+      "explain": "Réponse : Voldemort.",
+      "aliases": [],
+      "hint": "La réponse commence par « V ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Batman",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-6-qcm",
+      "family": "characters-6",
+      "category": "characters",
+      "prompt": "Quel héros de DC protège Gotham City ?",
+      "answer": "Batman",
+      "explain": "Réponse : Batman.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Batman",
+        "Flash",
+        "Aquaman",
+        "Green Lantern"
+      ]
+    }
+  },
+  {
+    "answer": "Batman",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-6-write",
+      "family": "characters-6",
+      "category": "characters",
+      "prompt": "Quel héros de DC protège Gotham City ?",
+      "answer": "Batman",
+      "explain": "Réponse : Batman.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Kirby",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « K ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-7-qcm",
+      "family": "characters-7",
+      "category": "characters",
+      "prompt": "Quel personnage de Nintendo avale ses ennemis pour copier leurs pouvoirs ?",
+      "answer": "Kirby",
+      "explain": "Réponse : Kirby.",
+      "aliases": [],
+      "hint": "La réponse commence par « K ».",
+      "type": "qcm",
+      "options": [
+        "Kirby",
+        "Yoshi",
+        "Donkey Kong",
+        "Bowser"
+      ]
+    }
+  },
+  {
+    "answer": "Kirby",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « K ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-7-write",
+      "family": "characters-7",
+      "category": "characters",
+      "prompt": "Quel personnage de Nintendo avale ses ennemis pour copier leurs pouvoirs ?",
+      "answer": "Kirby",
+      "explain": "Réponse : Kirby.",
+      "aliases": [],
+      "hint": "La réponse commence par « K ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pinocchio",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-8-qcm",
+      "family": "characters-8",
+      "category": "characters",
+      "prompt": "Quel pantin de bois voit son nez s’allonger lorsqu’il ment ?",
+      "answer": "Pinocchio",
+      "explain": "Réponse : Pinocchio.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pinocchio",
+        "Gepetto",
+        "Aladdin",
+        "Peter Pan"
+      ]
+    }
+  },
+  {
+    "answer": "Pinocchio",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-8-write",
+      "family": "characters-8",
+      "category": "characters",
+      "prompt": "Quel pantin de bois voit son nez s’allonger lorsqu’il ment ?",
+      "answer": "Pinocchio",
+      "explain": "Réponse : Pinocchio.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Indiana Jones",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « I ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-9-qcm",
+      "family": "characters-9",
+      "category": "characters",
+      "prompt": "Quel explorateur de cinéma manie un fouet et porte un fedora ?",
+      "answer": "Indiana Jones",
+      "explain": "Réponse : Indiana Jones.",
+      "aliases": [],
+      "hint": "La réponse commence par « I ».",
+      "type": "qcm",
+      "options": [
+        "Indiana Jones",
+        "Nathan Drake",
+        "Rick O’Connell",
+        "Allan Quatermain"
+      ]
+    }
+  },
+  {
+    "answer": "Indiana Jones",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "La réponse commence par « I ».",
+    "aliases": [],
+    "quiz": {
+      "id": "characters-9-write",
+      "family": "characters-9",
+      "category": "characters",
+      "prompt": "Quel explorateur de cinéma manie un fouet et porte un fedora ?",
+      "answer": "Indiana Jones",
+      "explain": "Réponse : Indiana Jones.",
+      "aliases": [],
+      "hint": "La réponse commence par « I ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Dents",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-0-qcm",
+      "family": "expressions-0",
+      "category": "expressions",
+      "prompt": "Complète : « Quand les poules auront des… »",
+      "answer": "Dents",
+      "explain": "Réponse : Dents.",
+      "aliases": [],
+      "hint": "La réponse commence par « D ».",
+      "type": "qcm",
+      "options": [
+        "Dents",
+        "Ailes",
+        "Plumes",
+        "Pattes"
+      ]
+    }
+  },
+  {
+    "answer": "Dents",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-0-write",
+      "family": "expressions-0",
+      "category": "expressions",
+      "prompt": "Complète : « Quand les poules auront des… »",
+      "answer": "Dents",
+      "explain": "Réponse : Dents.",
+      "aliases": [],
+      "hint": "La réponse commence par « D ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Bœufs",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-1-qcm",
+      "family": "expressions-1",
+      "category": "expressions",
+      "prompt": "Complète : « Mettre la charrue avant les… »",
+      "answer": "Bœufs",
+      "explain": "Réponse : Bœufs.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Bœufs",
+        "Chevaux",
+        "Moutons",
+        "Ânes"
+      ]
+    }
+  },
+  {
+    "answer": "Bœufs",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-1-write",
+      "family": "expressions-1",
+      "category": "expressions",
+      "prompt": "Complète : « Mettre la charrue avant les… »",
+      "answer": "Bœufs",
+      "explain": "Réponse : Bœufs.",
+      "aliases": [],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Renoncer à deviner",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « R ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-2-qcm",
+      "family": "expressions-2",
+      "category": "expressions",
+      "prompt": "Que signifie « donner sa langue au chat » ?",
+      "answer": "Renoncer à deviner",
+      "explain": "Réponse : Renoncer à deviner.",
+      "aliases": [],
+      "hint": "La réponse commence par « R ».",
+      "type": "qcm",
+      "options": [
+        "Renoncer à deviner",
+        "Parler trop vite",
+        "Mentir à quelqu’un",
+        "Changer de sujet"
+      ]
+    }
+  },
+  {
+    "answer": "Renoncer à deviner",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « R ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-2-write",
+      "family": "expressions-2",
+      "category": "expressions",
+      "prompt": "Que signifie « donner sa langue au chat » ?",
+      "answer": "Renoncer à deviner",
+      "explain": "Réponse : Renoncer à deviner.",
+      "aliases": [],
+      "hint": "La réponse commence par « R ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Tué",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-3-qcm",
+      "family": "expressions-3",
+      "category": "expressions",
+      "prompt": "Complète : « Il ne faut pas vendre la peau de l’ours avant de l’avoir… »",
+      "answer": "Tué",
+      "explain": "Réponse : Tué.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Tué",
+        "Vu",
+        "Suivi",
+        "Nourri"
+      ]
+    }
+  },
+  {
+    "answer": "Tué",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-3-write",
+      "family": "expressions-3",
+      "category": "expressions",
+      "prompt": "Complète : « Il ne faut pas vendre la peau de l’ours avant de l’avoir… »",
+      "answer": "Tué",
+      "explain": "Réponse : Tué.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Gorge",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-4-qcm",
+      "family": "expressions-4",
+      "category": "expressions",
+      "prompt": "Complète : « Avoir un chat dans la… »",
+      "answer": "Gorge",
+      "explain": "Réponse : Gorge.",
+      "aliases": [],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "Gorge",
+        "Poche",
+        "Main",
+        "Tête"
+      ]
+    }
+  },
+  {
+    "answer": "Gorge",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-4-write",
+      "family": "expressions-4",
+      "category": "expressions",
+      "prompt": "Complète : « Avoir un chat dans la… »",
+      "answer": "Gorge",
+      "explain": "Réponse : Gorge.",
+      "aliases": [],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Ne pas venir à un rendez-vous",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-5-qcm",
+      "family": "expressions-5",
+      "category": "expressions",
+      "prompt": "Que signifie « poser un lapin » ?",
+      "answer": "Ne pas venir à un rendez-vous",
+      "explain": "Réponse : Ne pas venir à un rendez-vous.",
+      "aliases": [],
+      "hint": "La réponse commence par « N ».",
+      "type": "qcm",
+      "options": [
+        "Ne pas venir à un rendez-vous",
+        "Faire un cadeau",
+        "Raconter une blague",
+        "Partir très vite"
+      ]
+    }
+  },
+  {
+    "answer": "Ne pas venir à un rendez-vous",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « N ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-5-write",
+      "family": "expressions-5",
+      "category": "expressions",
+      "prompt": "Que signifie « poser un lapin » ?",
+      "answer": "Ne pas venir à un rendez-vous",
+      "explain": "Réponse : Ne pas venir à un rendez-vous.",
+      "aliases": [],
+      "hint": "La réponse commence par « N ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Quatorze heures",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-6-qcm",
+      "family": "expressions-6",
+      "category": "expressions",
+      "prompt": "Complète : « Chercher midi à… »",
+      "answer": "Quatorze heures",
+      "explain": "Réponse : Quatorze heures.",
+      "aliases": [],
+      "hint": "La réponse commence par « Q ».",
+      "type": "qcm",
+      "options": [
+        "Quatorze heures",
+        "Dix heures",
+        "Minuit",
+        "Seize heures"
+      ]
+    }
+  },
+  {
+    "answer": "Quatorze heures",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « Q ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-6-write",
+      "family": "expressions-6",
+      "category": "expressions",
+      "prompt": "Complète : « Chercher midi à… »",
+      "answer": "Quatorze heures",
+      "explain": "Réponse : Quatorze heures.",
+      "aliases": [],
+      "hint": "La réponse commence par « Q ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pommes",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-7-qcm",
+      "family": "expressions-7",
+      "category": "expressions",
+      "prompt": "Complète : « Tomber dans les… »",
+      "answer": "Pommes",
+      "explain": "Réponse : Pommes.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pommes",
+        "Poires",
+        "Prunes",
+        "Cerises"
+      ]
+    }
+  },
+  {
+    "answer": "Pommes",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-7-write",
+      "family": "expressions-7",
+      "category": "expressions",
+      "prompt": "Complète : « Tomber dans les… »",
+      "answer": "Pommes",
+      "explain": "Réponse : Pommes.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Temps",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-8-qcm",
+      "family": "expressions-8",
+      "category": "expressions",
+      "prompt": "Complète : « Après la pluie, le beau… »",
+      "answer": "Temps",
+      "explain": "Réponse : Temps.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Temps",
+        "Jour",
+        "Ciel",
+        "Soleil"
+      ]
+    }
+  },
+  {
+    "answer": "Temps",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-8-write",
+      "family": "expressions-8",
+      "category": "expressions",
+      "prompt": "Complète : « Après la pluie, le beau… »",
+      "answer": "Temps",
+      "explain": "Réponse : Temps.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Aucun objet : on détend l’atmosphère",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-9-qcm",
+      "family": "expressions-9",
+      "category": "expressions",
+      "prompt": "Quel objet casse-t-on en voulant « briser la glace » au figuré ?",
+      "answer": "Aucun objet : on détend l’atmosphère",
+      "explain": "Réponse : Aucun objet : on détend l’atmosphère.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Aucun objet : on détend l’atmosphère",
+        "Un miroir",
+        "Une fenêtre",
+        "Un glaçon"
+      ]
+    }
+  },
+  {
+    "answer": "Aucun objet : on détend l’atmosphère",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "expressions-9-write",
+      "family": "expressions-9",
+      "category": "expressions",
+      "prompt": "Quel objet casse-t-on en voulant « briser la glace » au figuré ?",
+      "answer": "Aucun objet : on détend l’atmosphère",
+      "explain": "Réponse : Aucun objet : on détend l’atmosphère.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un thermomètre",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "thermomètre"
+    ],
+    "quiz": {
+      "id": "objects-0-qcm",
+      "family": "objects-0",
+      "category": "objects",
+      "prompt": "Quel instrument sert à mesurer la température ?",
+      "answer": "Un thermomètre",
+      "explain": "Réponse : Un thermomètre.",
+      "aliases": [
+        "thermomètre"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Un thermomètre",
+        "Un baromètre",
+        "Un hygromètre",
+        "Un anémomètre"
+      ]
+    }
+  },
+  {
+    "answer": "Un thermomètre",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "thermomètre"
+    ],
+    "quiz": {
+      "id": "objects-0-write",
+      "family": "objects-0",
+      "category": "objects",
+      "prompt": "Quel instrument sert à mesurer la température ?",
+      "answer": "Un thermomètre",
+      "explain": "Réponse : Un thermomètre.",
+      "aliases": [
+        "thermomètre"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Une boussole",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "boussole"
+    ],
+    "quiz": {
+      "id": "objects-1-qcm",
+      "family": "objects-1",
+      "category": "objects",
+      "prompt": "Quel objet permet de se repérer grâce au nord magnétique ?",
+      "answer": "Une boussole",
+      "explain": "Réponse : Une boussole.",
+      "aliases": [
+        "boussole"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Une boussole",
+        "Un sextant",
+        "Une règle",
+        "Un sablier"
+      ]
+    }
+  },
+  {
+    "answer": "Une boussole",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "boussole"
+    ],
+    "quiz": {
+      "id": "objects-1-write",
+      "family": "objects-1",
+      "category": "objects",
+      "prompt": "Quel objet permet de se repérer grâce au nord magnétique ?",
+      "answer": "Une boussole",
+      "explain": "Réponse : Une boussole.",
+      "aliases": [
+        "boussole"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un tournevis",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tournevis"
+    ],
+    "quiz": {
+      "id": "objects-2-qcm",
+      "family": "objects-2",
+      "category": "objects",
+      "prompt": "Quel outil sert à serrer ou desserrer une vis ?",
+      "answer": "Un tournevis",
+      "explain": "Réponse : Un tournevis.",
+      "aliases": [
+        "tournevis"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Un tournevis",
+        "Un marteau",
+        "Un rabot",
+        "Une lime"
+      ]
+    }
+  },
+  {
+    "answer": "Un tournevis",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tournevis"
+    ],
+    "quiz": {
+      "id": "objects-2-write",
+      "family": "objects-2",
+      "category": "objects",
+      "prompt": "Quel outil sert à serrer ou desserrer une vis ?",
+      "answer": "Un tournevis",
+      "explain": "Réponse : Un tournevis.",
+      "aliases": [
+        "tournevis"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un baromètre",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "baromètre"
+    ],
+    "quiz": {
+      "id": "objects-3-qcm",
+      "family": "objects-3",
+      "category": "objects",
+      "prompt": "Quel instrument mesure la pression atmosphérique ?",
+      "answer": "Un baromètre",
+      "explain": "Réponse : Un baromètre.",
+      "aliases": [
+        "baromètre"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "qcm",
+      "options": [
+        "Un baromètre",
+        "Un thermomètre",
+        "Un chronomètre",
+        "Un voltmètre"
+      ]
+    }
+  },
+  {
+    "answer": "Un baromètre",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « B ».",
+    "aliases": [
+      "baromètre"
+    ],
+    "quiz": {
+      "id": "objects-3-write",
+      "family": "objects-3",
+      "category": "objects",
+      "prompt": "Quel instrument mesure la pression atmosphérique ?",
+      "answer": "Un baromètre",
+      "explain": "Réponse : Un baromètre.",
+      "aliases": [
+        "baromètre"
+      ],
+      "hint": "La réponse commence par « B ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un parapluie",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "parapluie"
+    ],
+    "quiz": {
+      "id": "objects-4-qcm",
+      "family": "objects-4",
+      "category": "objects",
+      "prompt": "Quel objet protège de la pluie lorsqu’on marche dehors ?",
+      "answer": "Un parapluie",
+      "explain": "Réponse : Un parapluie.",
+      "aliases": [
+        "parapluie"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Un parapluie",
+        "Un parasol",
+        "Un éventail",
+        "Une moustiquaire"
+      ]
+    }
+  },
+  {
+    "answer": "Un parapluie",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "parapluie"
+    ],
+    "quiz": {
+      "id": "objects-4-write",
+      "family": "objects-4",
+      "category": "objects",
+      "prompt": "Quel objet protège de la pluie lorsqu’on marche dehors ?",
+      "answer": "Un parapluie",
+      "explain": "Réponse : Un parapluie.",
+      "aliases": [
+        "parapluie"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Une aiguille",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "aiguille"
+    ],
+    "quiz": {
+      "id": "objects-5-qcm",
+      "family": "objects-5",
+      "category": "objects",
+      "prompt": "Quel outil textile assemble du tissu avec du fil ?",
+      "answer": "Une aiguille",
+      "explain": "Réponse : Une aiguille.",
+      "aliases": [
+        "aiguille"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Une aiguille",
+        "Une navette de badminton",
+        "Une spatule",
+        "Un compas"
+      ]
+    }
+  },
+  {
+    "answer": "Une aiguille",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [
+      "aiguille"
+    ],
+    "quiz": {
+      "id": "objects-5-write",
+      "family": "objects-5",
+      "category": "objects",
+      "prompt": "Quel outil textile assemble du tissu avec du fil ?",
+      "answer": "Une aiguille",
+      "explain": "Réponse : Une aiguille.",
+      "aliases": [
+        "aiguille"
+      ],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Des ciseaux",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "ciseaux"
+    ],
+    "quiz": {
+      "id": "objects-6-qcm",
+      "family": "objects-6",
+      "category": "objects",
+      "prompt": "Quel objet est composé de deux lames articulées pour couper ?",
+      "answer": "Des ciseaux",
+      "explain": "Réponse : Des ciseaux.",
+      "aliases": [
+        "ciseaux"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Des ciseaux",
+        "Une pince",
+        "Une agrafeuse",
+        "Un sécateur à enclume"
+      ]
+    }
+  },
+  {
+    "answer": "Des ciseaux",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "ciseaux"
+    ],
+    "quiz": {
+      "id": "objects-6-write",
+      "family": "objects-6",
+      "category": "objects",
+      "prompt": "Quel objet est composé de deux lames articulées pour couper ?",
+      "answer": "Des ciseaux",
+      "explain": "Réponse : Des ciseaux.",
+      "aliases": [
+        "ciseaux"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un tire-bouchon",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tire-bouchon"
+    ],
+    "quiz": {
+      "id": "objects-7-qcm",
+      "family": "objects-7",
+      "category": "objects",
+      "prompt": "Quel objet utilise-t-on pour ouvrir une bouteille à bouchon de liège ?",
+      "answer": "Un tire-bouchon",
+      "explain": "Réponse : Un tire-bouchon.",
+      "aliases": [
+        "tire-bouchon"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Un tire-bouchon",
+        "Un décapsuleur",
+        "Un ouvre-boîte",
+        "Un économe"
+      ]
+    }
+  },
+  {
+    "answer": "Un tire-bouchon",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "tire-bouchon"
+    ],
+    "quiz": {
+      "id": "objects-7-write",
+      "family": "objects-7",
+      "category": "objects",
+      "prompt": "Quel objet utilise-t-on pour ouvrir une bouteille à bouchon de liège ?",
+      "answer": "Un tire-bouchon",
+      "explain": "Réponse : Un tire-bouchon.",
+      "aliases": [
+        "tire-bouchon"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un compas",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "compas"
+    ],
+    "quiz": {
+      "id": "objects-8-qcm",
+      "family": "objects-8",
+      "category": "objects",
+      "prompt": "Quel instrument sert à tracer des cercles ?",
+      "answer": "Un compas",
+      "explain": "Réponse : Un compas.",
+      "aliases": [
+        "compas"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Un compas",
+        "Un rapporteur",
+        "Une équerre",
+        "Un pied à coulisse"
+      ]
+    }
+  },
+  {
+    "answer": "Un compas",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "compas"
+    ],
+    "quiz": {
+      "id": "objects-8-write",
+      "family": "objects-8",
+      "category": "objects",
+      "prompt": "Quel instrument sert à tracer des cercles ?",
+      "answer": "Un compas",
+      "explain": "Réponse : Un compas.",
+      "aliases": [
+        "compas"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un sablier",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "sablier"
+    ],
+    "quiz": {
+      "id": "objects-9-qcm",
+      "family": "objects-9",
+      "category": "objects",
+      "prompt": "Quel objet décompte le temps avec du sable ?",
+      "answer": "Un sablier",
+      "explain": "Réponse : Un sablier.",
+      "aliases": [
+        "sablier"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Un sablier",
+        "Une clepsydre",
+        "Un cadran solaire",
+        "Un métronome"
+      ]
+    }
+  },
+  {
+    "answer": "Un sablier",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "sablier"
+    ],
+    "quiz": {
+      "id": "objects-9-write",
+      "family": "objects-9",
+      "category": "objects",
+      "prompt": "Quel objet décompte le temps avec du sable ?",
+      "answer": "Un sablier",
+      "explain": "Réponse : Un sablier.",
+      "aliases": [
+        "sablier"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Zeus",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « Z ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-0-qcm",
+      "family": "myths-0",
+      "category": "myths",
+      "prompt": "Quel dieu grec est associé à la foudre ?",
+      "answer": "Zeus",
+      "explain": "Réponse : Zeus.",
+      "aliases": [],
+      "hint": "La réponse commence par « Z ».",
+      "type": "qcm",
+      "options": [
+        "Zeus",
+        "Poséidon",
+        "Hadès",
+        "Hermès"
+      ]
+    }
+  },
+  {
+    "answer": "Zeus",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « Z ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-0-write",
+      "family": "myths-0",
+      "category": "myths",
+      "prompt": "Quel dieu grec est associé à la foudre ?",
+      "answer": "Zeus",
+      "explain": "Réponse : Zeus.",
+      "aliases": [],
+      "hint": "La réponse commence par « Z ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Héraclès",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « H ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-1-qcm",
+      "family": "myths-1",
+      "category": "myths",
+      "prompt": "Quel héros grec a accompli douze travaux ?",
+      "answer": "Héraclès",
+      "explain": "Réponse : Héraclès.",
+      "aliases": [],
+      "hint": "La réponse commence par « H ».",
+      "type": "qcm",
+      "options": [
+        "Héraclès",
+        "Persée",
+        "Thésée",
+        "Achille"
+      ]
+    }
+  },
+  {
+    "answer": "Héraclès",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « H ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-1-write",
+      "family": "myths-1",
+      "category": "myths",
+      "prompt": "Quel héros grec a accompli douze travaux ?",
+      "answer": "Héraclès",
+      "explain": "Réponse : Héraclès.",
+      "aliases": [],
+      "hint": "La réponse commence par « H ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Thor",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-2-qcm",
+      "family": "myths-2",
+      "category": "myths",
+      "prompt": "Quel dieu nordique manie le marteau Mjöllnir ?",
+      "answer": "Thor",
+      "explain": "Réponse : Thor.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Thor",
+        "Odin",
+        "Loki",
+        "Týr"
+      ]
+    }
+  },
+  {
+    "answer": "Thor",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-2-write",
+      "family": "myths-2",
+      "category": "myths",
+      "prompt": "Quel dieu nordique manie le marteau Mjöllnir ?",
+      "answer": "Thor",
+      "explain": "Réponse : Thor.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le phénix",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "phénix"
+    ],
+    "quiz": {
+      "id": "myths-3-qcm",
+      "family": "myths-3",
+      "category": "myths",
+      "prompt": "Quelle créature renaît de ses cendres ?",
+      "answer": "Le phénix",
+      "explain": "Réponse : Le phénix.",
+      "aliases": [
+        "phénix"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Le phénix",
+        "Le griffon",
+        "Le dragon",
+        "Le basilic"
+      ]
+    }
+  },
+  {
+    "answer": "Le phénix",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [
+      "phénix"
+    ],
+    "quiz": {
+      "id": "myths-3-write",
+      "family": "myths-3",
+      "category": "myths",
+      "prompt": "Quelle créature renaît de ses cendres ?",
+      "answer": "Le phénix",
+      "explain": "Réponse : Le phénix.",
+      "aliases": [
+        "phénix"
+      ],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La licorne",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « L ».",
+    "aliases": [
+      "licorne"
+    ],
+    "quiz": {
+      "id": "myths-4-qcm",
+      "family": "myths-4",
+      "category": "myths",
+      "prompt": "Quelle créature possède un corps de cheval et une corne unique ?",
+      "answer": "La licorne",
+      "explain": "Réponse : La licorne.",
+      "aliases": [
+        "licorne"
+      ],
+      "hint": "La réponse commence par « L ».",
+      "type": "qcm",
+      "options": [
+        "La licorne",
+        "Le centaure",
+        "Pégase",
+        "L’hippogriffe"
+      ]
+    }
+  },
+  {
+    "answer": "La licorne",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « L ».",
+    "aliases": [
+      "licorne"
+    ],
+    "quiz": {
+      "id": "myths-4-write",
+      "family": "myths-4",
+      "category": "myths",
+      "prompt": "Quelle créature possède un corps de cheval et une corne unique ?",
+      "answer": "La licorne",
+      "explain": "Réponse : La licorne.",
+      "aliases": [
+        "licorne"
+      ],
+      "hint": "La réponse commence par « L ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Thésée",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-5-qcm",
+      "family": "myths-5",
+      "category": "myths",
+      "prompt": "Quel héros est aidé par le fil d’Ariane dans le labyrinthe ?",
+      "answer": "Thésée",
+      "explain": "Réponse : Thésée.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Thésée",
+        "Ulysse",
+        "Héraclès",
+        "Jason"
+      ]
+    }
+  },
+  {
+    "answer": "Thésée",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-5-write",
+      "family": "myths-5",
+      "category": "myths",
+      "prompt": "Quel héros est aidé par le fil d’Ariane dans le labyrinthe ?",
+      "answer": "Thésée",
+      "explain": "Réponse : Thésée.",
+      "aliases": [],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Anubis",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-6-qcm",
+      "family": "myths-6",
+      "category": "myths",
+      "prompt": "Quel dieu égyptien à tête de chacal est associé aux rites funéraires ?",
+      "answer": "Anubis",
+      "explain": "Réponse : Anubis.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Anubis",
+        "Horus",
+        "Rê",
+        "Thot"
+      ]
+    }
+  },
+  {
+    "answer": "Anubis",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-6-write",
+      "family": "myths-6",
+      "category": "myths",
+      "prompt": "Quel dieu égyptien à tête de chacal est associé aux rites funéraires ?",
+      "answer": "Anubis",
+      "explain": "Réponse : Anubis.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Pégase",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-7-qcm",
+      "family": "myths-7",
+      "category": "myths",
+      "prompt": "Quel cheval ailé appartient à la mythologie grecque ?",
+      "answer": "Pégase",
+      "explain": "Réponse : Pégase.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "qcm",
+      "options": [
+        "Pégase",
+        "Sleipnir",
+        "Bucéphale",
+        "Bayard"
+      ]
+    }
+  },
+  {
+    "answer": "Pégase",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « P ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-7-write",
+      "family": "myths-7",
+      "category": "myths",
+      "prompt": "Quel cheval ailé appartient à la mythologie grecque ?",
+      "answer": "Pégase",
+      "explain": "Réponse : Pégase.",
+      "aliases": [],
+      "hint": "La réponse commence par « P ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Merlin",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-8-qcm",
+      "family": "myths-8",
+      "category": "myths",
+      "prompt": "Quel enchanteur est associé à la légende du roi Arthur ?",
+      "answer": "Merlin",
+      "explain": "Réponse : Merlin.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Merlin",
+        "Gandalf",
+        "Dumbledore",
+        "Prospero"
+      ]
+    }
+  },
+  {
+    "answer": "Merlin",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-8-write",
+      "family": "myths-8",
+      "category": "myths",
+      "prompt": "Quel enchanteur est associé à la légende du roi Arthur ?",
+      "answer": "Merlin",
+      "explain": "Réponse : Merlin.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Méduse",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-9-qcm",
+      "family": "myths-9",
+      "category": "myths",
+      "prompt": "Quelle créature grecque a des serpents en guise de cheveux ?",
+      "answer": "Méduse",
+      "explain": "Réponse : Méduse.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Méduse",
+        "La Chimère",
+        "Le Sphinx",
+        "L’Hydre"
+      ]
+    }
+  },
+  {
+    "answer": "Méduse",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "myths-9-write",
+      "family": "myths-9",
+      "category": "myths",
+      "prompt": "Quelle créature grecque a des serpents en guise de cheveux ?",
+      "answer": "Méduse",
+      "explain": "Réponse : Méduse.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Jupiter",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-0-qcm",
+      "family": "science-0",
+      "category": "science",
+      "prompt": "Quelle est la plus grande planète du Système solaire ?",
+      "answer": "Jupiter",
+      "explain": "Réponse : Jupiter.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "qcm",
+      "options": [
+        "Jupiter",
+        "Saturne",
+        "Neptune",
+        "La Terre"
+      ]
+    }
+  },
+  {
+    "answer": "Jupiter",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « J ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-0-write",
+      "family": "science-0",
+      "category": "science",
+      "prompt": "Quelle est la plus grande planète du Système solaire ?",
+      "answer": "Jupiter",
+      "explain": "Réponse : Jupiter.",
+      "aliases": [],
+      "hint": "La réponse commence par « J ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Au",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-1-qcm",
+      "family": "science-1",
+      "category": "science",
+      "prompt": "Quel est le symbole chimique de l’or ?",
+      "answer": "Au",
+      "explain": "Réponse : Au.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "qcm",
+      "options": [
+        "Au",
+        "Ag",
+        "Fe",
+        "Cu"
+      ]
+    }
+  },
+  {
+    "answer": "Au",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « A ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-1-write",
+      "family": "science-1",
+      "category": "science",
+      "prompt": "Quel est le symbole chimique de l’or ?",
+      "answer": "Au",
+      "explain": "Réponse : Au.",
+      "aliases": [],
+      "hint": "La réponse commence par « A ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Mars",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-2-qcm",
+      "family": "science-2",
+      "category": "science",
+      "prompt": "Quelle planète est surnommée la planète rouge ?",
+      "answer": "Mars",
+      "explain": "Réponse : Mars.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "qcm",
+      "options": [
+        "Mars",
+        "Vénus",
+        "Mercure",
+        "Uranus"
+      ]
+    }
+  },
+  {
+    "answer": "Mars",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « M ».",
+    "aliases": [],
+    "quiz": {
+      "id": "science-2-write",
+      "family": "science-2",
+      "category": "science",
+      "prompt": "Quelle planète est surnommée la planète rouge ?",
+      "answer": "Mars",
+      "explain": "Réponse : Mars.",
+      "aliases": [],
+      "hint": "La réponse commence par « M ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le dioxyde de carbone",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [
+      "dioxyde de carbone"
+    ],
+    "quiz": {
+      "id": "science-3-qcm",
+      "family": "science-3",
+      "category": "science",
+      "prompt": "Quel gaz les plantes absorbent-elles pour réaliser la photosynthèse ?",
+      "answer": "Le dioxyde de carbone",
+      "explain": "Réponse : Le dioxyde de carbone.",
+      "aliases": [
+        "dioxyde de carbone"
+      ],
+      "hint": "La réponse commence par « D ».",
+      "type": "qcm",
+      "options": [
+        "Le dioxyde de carbone",
+        "L’oxygène",
+        "L’hélium",
+        "Le méthane"
+      ]
+    }
+  },
+  {
+    "answer": "Le dioxyde de carbone",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « D ».",
+    "aliases": [
+      "dioxyde de carbone"
+    ],
+    "quiz": {
+      "id": "science-3-write",
+      "family": "science-3",
+      "category": "science",
+      "prompt": "Quel gaz les plantes absorbent-elles pour réaliser la photosynthèse ?",
+      "answer": "Le dioxyde de carbone",
+      "explain": "Réponse : Le dioxyde de carbone.",
+      "aliases": [
+        "dioxyde de carbone"
+      ],
+      "hint": "La réponse commence par « D ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Six",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "6"
+    ],
+    "quiz": {
+      "id": "science-4-qcm",
+      "family": "science-4",
+      "category": "science",
+      "prompt": "Combien de côtés possède un hexagone ?",
+      "answer": "Six",
+      "explain": "Réponse : Six.",
+      "aliases": [
+        "6"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "qcm",
+      "options": [
+        "Six",
+        "Cinq",
+        "Sept",
+        "Huit"
+      ]
+    }
+  },
+  {
+    "answer": "Six",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « S ».",
+    "aliases": [
+      "6"
+    ],
+    "quiz": {
+      "id": "science-4-write",
+      "family": "science-4",
+      "category": "science",
+      "prompt": "Combien de côtés possède un hexagone ?",
+      "answer": "Six",
+      "explain": "Réponse : Six.",
+      "aliases": [
+        "6"
+      ],
+      "hint": "La réponse commence par « S ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La gravitation",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "gravitation"
+    ],
+    "quiz": {
+      "id": "science-5-qcm",
+      "family": "science-5",
+      "category": "science",
+      "prompt": "Quelle force attire les objets vers le centre de la Terre ?",
+      "answer": "La gravitation",
+      "explain": "Réponse : La gravitation.",
+      "aliases": [
+        "gravitation"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "qcm",
+      "options": [
+        "La gravitation",
+        "Le magnétisme",
+        "La friction",
+        "La poussée d’Archimède"
+      ]
+    }
+  },
+  {
+    "answer": "La gravitation",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « G ».",
+    "aliases": [
+      "gravitation"
+    ],
+    "quiz": {
+      "id": "science-5-write",
+      "family": "science-5",
+      "category": "science",
+      "prompt": "Quelle force attire les objets vers le centre de la Terre ?",
+      "answer": "La gravitation",
+      "explain": "Réponse : La gravitation.",
+      "aliases": [
+        "gravitation"
+      ],
+      "hint": "La réponse commence par « G ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Le cœur",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "cœur"
+    ],
+    "quiz": {
+      "id": "science-6-qcm",
+      "family": "science-6",
+      "category": "science",
+      "prompt": "Quel organe pompe le sang dans le corps humain ?",
+      "answer": "Le cœur",
+      "explain": "Réponse : Le cœur.",
+      "aliases": [
+        "cœur"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "qcm",
+      "options": [
+        "Le cœur",
+        "Le foie",
+        "Le poumon",
+        "Le rein"
+      ]
+    }
+  },
+  {
+    "answer": "Le cœur",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « C ».",
+    "aliases": [
+      "cœur"
+    ],
+    "quiz": {
+      "id": "science-6-write",
+      "family": "science-6",
+      "category": "science",
+      "prompt": "Quel organe pompe le sang dans le corps humain ?",
+      "answer": "Le cœur",
+      "explain": "Réponse : Le cœur.",
+      "aliases": [
+        "cœur"
+      ],
+      "hint": "La réponse commence par « C ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "La Voie lactée",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Voie lactée"
+    ],
+    "quiz": {
+      "id": "science-7-qcm",
+      "family": "science-7",
+      "category": "science",
+      "prompt": "Quel est le nom de notre galaxie ?",
+      "answer": "La Voie lactée",
+      "explain": "Réponse : La Voie lactée.",
+      "aliases": [
+        "Voie lactée"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "qcm",
+      "options": [
+        "La Voie lactée",
+        "Andromède",
+        "Le Grand Nuage de Magellan",
+        "La galaxie du Sombrero"
+      ]
+    }
+  },
+  {
+    "answer": "La Voie lactée",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « V ».",
+    "aliases": [
+      "Voie lactée"
+    ],
+    "quiz": {
+      "id": "science-7-write",
+      "family": "science-7",
+      "category": "science",
+      "prompt": "Quel est le nom de notre galaxie ?",
+      "answer": "La Voie lactée",
+      "explain": "Réponse : La Voie lactée.",
+      "aliases": [
+        "Voie lactée"
+      ],
+      "hint": "La réponse commence par « V ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "L’électron",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « É ».",
+    "aliases": [
+      "électron"
+    ],
+    "quiz": {
+      "id": "science-8-qcm",
+      "family": "science-8",
+      "category": "science",
+      "prompt": "Quelle particule porte une charge électrique négative ?",
+      "answer": "L’électron",
+      "explain": "Réponse : L’électron.",
+      "aliases": [
+        "électron"
+      ],
+      "hint": "La réponse commence par « É ».",
+      "type": "qcm",
+      "options": [
+        "L’électron",
+        "Le proton",
+        "Le neutron",
+        "Le photon"
+      ]
+    }
+  },
+  {
+    "answer": "L’électron",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « É ».",
+    "aliases": [
+      "électron"
+    ],
+    "quiz": {
+      "id": "science-8-write",
+      "family": "science-8",
+      "category": "science",
+      "prompt": "Quelle particule porte une charge électrique négative ?",
+      "answer": "L’électron",
+      "explain": "Réponse : L’électron.",
+      "aliases": [
+        "électron"
+      ],
+      "hint": "La réponse commence par « É ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "Un télescope",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "télescope"
+    ],
+    "quiz": {
+      "id": "science-9-qcm",
+      "family": "science-9",
+      "category": "science",
+      "prompt": "Quel instrument permet d’observer les astres lointains ?",
+      "answer": "Un télescope",
+      "explain": "Réponse : Un télescope.",
+      "aliases": [
+        "télescope"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "qcm",
+      "options": [
+        "Un télescope",
+        "Un microscope",
+        "Un périscope",
+        "Un stéthoscope"
+      ]
+    }
+  },
+  {
+    "answer": "Un télescope",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "La réponse commence par « T ».",
+    "aliases": [
+      "télescope"
+    ],
+    "quiz": {
+      "id": "science-9-write",
+      "family": "science-9",
+      "category": "science",
+      "prompt": "Quel instrument permet d’observer les astres lointains ?",
+      "answer": "Un télescope",
+      "explain": "Réponse : Un télescope.",
+      "aliases": [
+        "télescope"
+      ],
+      "hint": "La réponse commence par « T ».",
+      "type": "write"
+    }
+  },
+  {
+    "answer": "chapeau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "chat + pot",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-0",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "chapeau",
+      "tiles": [
+        [
+          "🐈",
+          "chat"
+        ],
+        [
+          "🫙",
+          "pot"
+        ]
+      ],
+      "explain": "Chat + pot → chapeau.",
+      "aliases": [],
+      "hint": "chat + pot",
+      "family": "rebus-0"
+    }
+  },
+  {
+    "answer": "chameau",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "chat + mot",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-1",
+      "type": "rebus",
+      "category": "animals",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "chameau",
+      "tiles": [
+        [
+          "🐈",
+          "chat"
+        ],
+        [
+          "MOT",
+          "mot"
+        ]
+      ],
+      "explain": "Chat + mot → chameau.",
+      "aliases": [],
+      "hint": "chat + mot",
+      "family": "rebus-1"
+    }
+  },
+  {
+    "answer": "pinceau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "pain + seau",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-2",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "pinceau",
+      "tiles": [
+        [
+          "🥖",
+          "pain"
+        ],
+        [
+          "🪣",
+          "seau"
+        ]
+      ],
+      "explain": "Pain + seau → pinceau.",
+      "aliases": [],
+      "hint": "pain + seau",
+      "family": "rebus-2"
+    }
+  },
+  {
+    "answer": "citron",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "scie + tronc",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-3",
+      "type": "rebus",
+      "category": "food",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "citron",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "🪵",
+          "tronc"
+        ]
+      ],
+      "explain": "Scie + tronc → citron.",
+      "aliases": [],
+      "hint": "scie + tronc",
+      "family": "rebus-3"
+    }
+  },
+  {
+    "answer": "sirène",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "scie + reine",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-4",
+      "type": "rebus",
+      "category": "myths",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "sirène",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "👑",
+          "reine"
+        ]
+      ],
+      "explain": "Scie + reine → sirène.",
+      "aliases": [],
+      "hint": "scie + reine",
+      "family": "rebus-4"
+    }
+  },
+  {
+    "answer": "radeau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "rat + dos",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-5",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "radeau",
+      "tiles": [
+        [
+          "🐀",
+          "rat"
+        ],
+        [
+          "DOS",
+          "dos"
+        ]
+      ],
+      "explain": "Rat + dos → radeau.",
+      "aliases": [],
+      "hint": "rat + dos",
+      "family": "rebus-5"
+    }
+  },
+  {
+    "answer": "rideau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "riz + dos",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-6",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "rideau",
+      "tiles": [
+        [
+          "🍚",
+          "riz"
+        ],
+        [
+          "DOS",
+          "dos"
+        ]
+      ],
+      "explain": "Riz + dos → rideau.",
+      "aliases": [],
+      "hint": "riz + dos",
+      "family": "rebus-6"
+    }
+  },
+  {
+    "answer": "ciseau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "scie + zoo",
+    "aliases": [
+      "ciseaux"
+    ],
+    "quiz": {
+      "id": "rebus-7",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "ciseau",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "ZOO",
+          "zoo"
+        ]
+      ],
+      "explain": "Scie + zoo → ciseau.",
+      "aliases": [
+        "ciseaux"
+      ],
+      "hint": "scie + zoo",
+      "family": "rebus-7"
+    }
+  },
+  {
+    "answer": "cadeau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "la lettre K + dos",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-8",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "cadeau",
+      "tiles": [
+        [
+          "K",
+          "la lettre K"
+        ],
+        [
+          "DOS",
+          "dos"
+        ]
+      ],
+      "explain": "K + dos → cadeau.",
+      "aliases": [],
+      "hint": "la lettre K + dos",
+      "family": "rebus-8"
+    }
+  },
+  {
+    "answer": "cacao",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "la lettre K + la lettre K + eau",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-9",
+      "type": "rebus",
+      "category": "food",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "cacao",
+      "tiles": [
+        [
+          "K",
+          "la lettre K"
+        ],
+        [
+          "K",
+          "la lettre K"
+        ],
+        [
+          "💧",
+          "eau"
+        ]
+      ],
+      "explain": "K + K + eau → cacao.",
+      "aliases": [],
+      "hint": "la lettre K + la lettre K + eau",
+      "family": "rebus-9"
+    }
+  },
+  {
+    "answer": "café",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "la lettre K + fée",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-10",
+      "type": "rebus",
+      "category": "food",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "café",
+      "tiles": [
+        [
+          "K",
+          "la lettre K"
+        ],
+        [
+          "🧚",
+          "fée"
+        ]
+      ],
+      "explain": "K + fée → café.",
+      "aliases": [],
+      "hint": "la lettre K + fée",
+      "family": "rebus-10"
+    }
+  },
+  {
+    "answer": "poteau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "pot + eau",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-11",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "poteau",
+      "tiles": [
+        [
+          "🫙",
+          "pot"
+        ],
+        [
+          "💧",
+          "eau"
+        ]
+      ],
+      "explain": "Pot + eau → poteau.",
+      "aliases": [],
+      "hint": "pot + eau",
+      "family": "rebus-11"
+    }
+  },
+  {
+    "answer": "bougie",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "bout + la lettre J",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-12",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "bougie",
+      "tiles": [
+        [
+          "BOUT",
+          "bout"
+        ],
+        [
+          "J",
+          "la lettre J"
+        ]
+      ],
+      "explain": "Bout + J → bougie.",
+      "aliases": [],
+      "hint": "bout + la lettre J",
+      "family": "rebus-12"
+    }
+  },
+  {
+    "answer": "bouquet",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "bouc + haie",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-13",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "bouquet",
+      "tiles": [
+        [
+          "🐐",
+          "bouc"
+        ],
+        [
+          "HAIE",
+          "haie"
+        ]
+      ],
+      "explain": "Bouc + haie → bouquet.",
+      "aliases": [],
+      "hint": "bouc + haie",
+      "family": "rebus-13"
+    }
+  },
+  {
+    "answer": "drapeau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "drap + pot",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-14",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "drapeau",
+      "tiles": [
+        [
+          "DRAP",
+          "drap"
+        ],
+        [
+          "🫙",
+          "pot"
+        ]
+      ],
+      "explain": "Drap + pot → drapeau.",
+      "aliases": [],
+      "hint": "drap + pot",
+      "family": "rebus-14"
+    }
+  },
+  {
+    "answer": "carreau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "car + eau",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-15",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "carreau",
+      "tiles": [
+        [
+          "CAR",
+          "car"
+        ],
+        [
+          "💧",
+          "eau"
+        ]
+      ],
+      "explain": "Car + eau → carreau.",
+      "aliases": [],
+      "hint": "car + eau",
+      "family": "rebus-15"
+    }
+  },
+  {
+    "answer": "vermicelle",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "ver + mie + sel",
+    "aliases": [
+      "vermicelles"
+    ],
+    "quiz": {
+      "id": "rebus-16",
+      "type": "rebus",
+      "category": "food",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "vermicelle",
+      "tiles": [
+        [
+          "🪱",
+          "ver"
+        ],
+        [
+          "MIE",
+          "mie"
+        ],
+        [
+          "🧂",
+          "sel"
+        ]
+      ],
+      "explain": "Ver + mie + sel → vermicelle.",
+      "aliases": [
+        "vermicelles"
+      ],
+      "hint": "ver + mie + sel",
+      "family": "rebus-16"
+    }
+  },
+  {
+    "answer": "cinéma",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "scie + né + ma",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-17",
+      "type": "rebus",
+      "category": "cinema",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "cinéma",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "NÉ",
+          "né"
+        ],
+        [
+          "MA",
+          "ma"
+        ]
+      ],
+      "explain": "Scie + né + ma → cinéma.",
+      "aliases": [],
+      "hint": "scie + né + ma",
+      "family": "rebus-17"
+    }
+  },
+  {
+    "answer": "bateau",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "bas + tôt",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-18",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "bateau",
+      "tiles": [
+        [
+          "BAS",
+          "bas"
+        ],
+        [
+          "TÔT",
+          "tôt"
+        ]
+      ],
+      "explain": "Bas + tôt → bateau.",
+      "aliases": [],
+      "hint": "bas + tôt",
+      "family": "rebus-18"
+    }
+  },
+  {
+    "answer": "châtain",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "chat + thym",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-19",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "châtain",
+      "tiles": [
+        [
+          "🐈",
+          "chat"
+        ],
+        [
+          "THYM",
+          "thym"
+        ]
+      ],
+      "explain": "Chat + thym → châtain.",
+      "aliases": [],
+      "hint": "chat + thym",
+      "family": "rebus-19"
+    }
+  },
+  {
+    "answer": "Titanic",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "Un paquebot, un iceberg, une histoire d’amour.",
+    "aliases": [],
+    "quiz": {
+      "id": "emoji-titanic",
+      "category": "cinema",
+      "type": "emoji",
+      "prompt": "Quel film se cache ici ?",
+      "visual": "🚢  🧊  💔",
+      "answer": "Titanic",
+      "hint": "Un paquebot, un iceberg, une histoire d’amour.",
+      "explain": "Le paquebot, l’iceberg et l’histoire d’amour évoquent Titanic.",
+      "family": "emoji-titanic",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Le Roi Lion",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "Un jeune lion doit trouver sa place.",
+    "aliases": [
+      "Roi Lion",
+      "The Lion King"
+    ],
+    "quiz": {
+      "id": "emoji-lion",
+      "category": "cinema",
+      "type": "emoji",
+      "prompt": "Quel film d’animation se cache ici ?",
+      "visual": "🦁  👑  🌅",
+      "answer": "Le Roi Lion",
+      "aliases": [
+        "Roi Lion",
+        "The Lion King"
+      ],
+      "hint": "Un jeune lion doit trouver sa place.",
+      "explain": "Simba est le héros du Roi Lion.",
+      "family": "emoji-lion"
+    }
+  },
+  {
+    "answer": "Harry Potter",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "Un élève de Poudlard.",
+    "aliases": [
+      "Harry"
+    ],
+    "quiz": {
+      "id": "emoji-potter",
+      "category": "characters",
+      "type": "emoji",
+      "prompt": "Quel personnage se cache ici ?",
+      "visual": "⚡  👓  🪄  🦉",
+      "answer": "Harry Potter",
+      "aliases": [
+        "Harry"
+      ],
+      "hint": "Un élève de Poudlard.",
+      "explain": "La cicatrice, les lunettes, la baguette et la chouette renvoient à Harry Potter.",
+      "family": "emoji-potter"
+    }
+  },
+  {
+    "answer": "Mario",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "Un plombier à casquette rouge.",
+    "aliases": [
+      "Super Mario"
+    ],
+    "quiz": {
+      "id": "emoji-mario",
+      "category": "videogames",
+      "type": "emoji",
+      "prompt": "Quel personnage de jeu vidéo se cache ici ?",
+      "visual": "🍄  👨🏻‍🔧  ⭐",
+      "answer": "Mario",
+      "aliases": [
+        "Super Mario"
+      ],
+      "hint": "Un plombier à casquette rouge.",
+      "explain": "Champignons et étoiles sont des bonus emblématiques de Mario.",
+      "family": "emoji-mario"
+    }
+  },
+  {
+    "answer": "Stranger Things",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "Hawkins, Eleven et le Monde à l’envers.",
+    "aliases": [],
+    "quiz": {
+      "id": "emoji-stranger",
+      "category": "series",
+      "type": "emoji",
+      "prompt": "Quelle série se cache ici ?",
+      "visual": "🚲  🔦  🧇  🙃",
+      "answer": "Stranger Things",
+      "hint": "Hawkins, Eleven et le Monde à l’envers.",
+      "explain": "Les vélos, les gaufres d’Eleven et le Monde à l’envers évoquent Stranger Things.",
+      "family": "emoji-stranger",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Avoir un chat dans la gorge",
+    "theme": "quiz-expressions",
+    "wiki": "",
+    "hint": "On l’emploie lorsque la voix est enrouée.",
+    "aliases": [
+      "Un chat dans la gorge",
+      "Chat dans la gorge"
+    ],
+    "quiz": {
+      "id": "emoji-expression",
+      "category": "expressions",
+      "type": "emoji",
+      "prompt": "Retrouve cette expression française.",
+      "visual": "🐈  ➡️  👄",
+      "answer": "Avoir un chat dans la gorge",
+      "aliases": [
+        "Un chat dans la gorge",
+        "Chat dans la gorge"
+      ],
+      "hint": "On l’emploie lorsque la voix est enrouée.",
+      "explain": "Avoir un chat dans la gorge signifie avoir la voix gênée ou enrouée.",
+      "family": "emoji-expression"
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "tf-dolphin",
+      "category": "animals",
+      "type": "tf",
+      "prompt": "Le dauphin est un poisson.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le dauphin est un mammifère : il respire de l’air avec des poumons.",
+      "family": "tf-dolphin",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "tf-venus",
+      "category": "science",
+      "type": "tf",
+      "prompt": "Vénus est plus proche du Soleil que la Terre.",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "L’ordre est Mercure, Vénus, puis la Terre.",
+      "family": "tf-venus",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "tf-sushi",
+      "category": "food",
+      "type": "tf",
+      "prompt": "Tous les sushis contiennent du poisson cru.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Il existe notamment des sushis végétariens ou avec des ingrédients cuits.",
+      "family": "tf-sushi",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "tf-mozart",
+      "category": "music",
+      "type": "tf",
+      "prompt": "Mozart a composé « La Flûte enchantée ».",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "La Flûte enchantée est un opéra de Mozart créé en 1791.",
+      "family": "tf-mozart",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "tf-earth",
+      "category": "world",
+      "type": "tf",
+      "prompt": "L’équateur traverse le Brésil.",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le nord du Brésil est traversé par l’équateur.",
+      "family": "tf-earth",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Sirius",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "intruder-planet",
+      "category": "science",
+      "type": "intruder",
+      "prompt": "Quel nom ne désigne pas une planète du Système solaire ?",
+      "answer": "Sirius",
+      "options": [
+        "Vénus",
+        "Mars",
+        "Neptune",
+        "Sirius"
+      ],
+      "explain": "Sirius est une étoile. Les trois autres sont des planètes.",
+      "family": "intruder-planet",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Sonic",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "intruder-console",
+      "category": "videogames",
+      "type": "intruder",
+      "prompt": "Quel personnage n’est pas issu d’un jeu Nintendo ?",
+      "answer": "Sonic",
+      "options": [
+        "Mario",
+        "Link",
+        "Kirby",
+        "Sonic"
+      ],
+      "explain": "Sonic a été créé pour Sega.",
+      "family": "intruder-console",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Taxi Driver",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "intruder-cinema",
+      "category": "cinema",
+      "type": "intruder",
+      "prompt": "Quel titre n’est pas un film réalisé par Stanley Kubrick ?",
+      "answer": "Taxi Driver",
+      "options": [
+        "Shining",
+        "Barry Lyndon",
+        "Full Metal Jacket",
+        "Taxi Driver"
+      ],
+      "explain": "Taxi Driver a été réalisé par Martin Scorsese.",
+      "family": "intruder-cinema",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "La poire",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "intruder-fruit",
+      "category": "food",
+      "type": "intruder",
+      "prompt": "Lequel de ces aliments n’est pas un agrume ?",
+      "answer": "La poire",
+      "options": [
+        "Le citron",
+        "L’orange",
+        "Le pamplemousse",
+        "La poire"
+      ],
+      "explain": "La poire appartient aux fruits à pépins, pas aux agrumes.",
+      "family": "intruder-fruit",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Odin",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "intruder-god",
+      "category": "myths",
+      "type": "intruder",
+      "prompt": "Quel dieu appartient à la mythologie nordique ?",
+      "answer": "Odin",
+      "options": [
+        "Zeus",
+        "Hermès",
+        "Poséidon",
+        "Odin"
+      ],
+      "explain": "Odin est un dieu nordique ; les trois autres sont des dieux grecs.",
+      "family": "intruder-god",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Les Dents de la mer → Jurassic Park → Titanic → Avatar",
+    "theme": "quiz-cinema",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "order-films",
+      "category": "cinema",
+      "type": "order",
+      "prompt": "Classe ces films du plus ancien au plus récent.",
+      "items": [
+        "Les Dents de la mer",
+        "Jurassic Park",
+        "Titanic",
+        "Avatar"
+      ],
+      "answer": "Les Dents de la mer → Jurassic Park → Titanic → Avatar",
+      "explain": "Les Dents de la mer (1975), Jurassic Park (1993), Titanic (1997), Avatar (2009).",
+      "family": "order-films",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Mercure → Vénus → La Terre → Mars",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "order-planets",
+      "category": "science",
+      "type": "order",
+      "prompt": "Classe ces planètes de la plus proche à la plus éloignée du Soleil.",
+      "items": [
+        "Mercure",
+        "Vénus",
+        "La Terre",
+        "Mars"
+      ],
+      "answer": "Mercure → Vénus → La Terre → Mars",
+      "explain": "Ce sont les quatre planètes telluriques, dans l’ordre depuis le Soleil.",
+      "family": "order-planets",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Nintendo 64 → GameCube → Wii → Switch",
+    "theme": "quiz-videogames",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "order-consoles",
+      "category": "videogames",
+      "type": "order",
+      "prompt": "Classe ces consoles Nintendo de la plus ancienne à la plus récente.",
+      "items": [
+        "Nintendo 64",
+        "GameCube",
+        "Wii",
+        "Switch"
+      ],
+      "answer": "Nintendo 64 → GameCube → Wii → Switch",
+      "explain": "Premières sorties : Nintendo 64 (1996), GameCube (2001), Wii (2006), Switch (2017).",
+      "family": "order-consoles",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Plonger → cuire → refroidir → écaler",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "order-food",
+      "category": "food",
+      "type": "order",
+      "prompt": "Remets dans l’ordre la préparation d’un œuf dur.",
+      "items": [
+        "Plonger l’œuf dans l’eau bouillante",
+        "Laisser cuire",
+        "Refroidir dans l’eau froide",
+        "Écaler"
+      ],
+      "answer": "Plonger → cuire → refroidir → écaler",
+      "explain": "On refroidit l’œuf avant de retirer sa coquille.",
+      "family": "order-food",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Léonard de Vinci → Isaac Newton → Marie Curie → Neil Armstrong",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "order-people",
+      "category": "people",
+      "type": "order",
+      "prompt": "Classe ces personnes de la naissance la plus ancienne à la plus récente.",
+      "items": [
+        "Léonard de Vinci",
+        "Isaac Newton",
+        "Marie Curie",
+        "Neil Armstrong"
+      ],
+      "answer": "Léonard de Vinci → Isaac Newton → Marie Curie → Neil Armstrong",
+      "explain": "Naissances : de Vinci en 1452, Newton en 1642, Curie en 1867 et Armstrong en 1930.",
+      "family": "order-people",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Italie · Rome / Portugal · Lisbonne / Grèce · Athènes",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "match-world",
+      "category": "world",
+      "type": "match",
+      "prompt": "Relie chaque pays à sa capitale.",
+      "pairs": [
+        [
+          "Italie",
+          "Rome"
+        ],
+        [
+          "Portugal",
+          "Lisbonne"
+        ],
+        [
+          "Grèce",
+          "Athènes"
+        ]
+      ],
+      "answer": "Italie · Rome / Portugal · Lisbonne / Grèce · Athènes",
+      "explain": "Rome est la capitale de l’Italie ; Lisbonne, du Portugal ; Athènes, de la Grèce.",
+      "family": "match-world",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Les Quatre Saisons · Vivaldi / La Flûte enchantée · Mozart / La Symphonie n° 9 · Beethoven",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "match-music",
+      "category": "music",
+      "type": "match",
+      "prompt": "Relie chaque œuvre à son compositeur.",
+      "pairs": [
+        [
+          "Les Quatre Saisons",
+          "Vivaldi"
+        ],
+        [
+          "La Flûte enchantée",
+          "Mozart"
+        ],
+        [
+          "La Symphonie n° 9",
+          "Beethoven"
+        ]
+      ],
+      "answer": "Les Quatre Saisons · Vivaldi / La Flûte enchantée · Mozart / La Symphonie n° 9 · Beethoven",
+      "explain": "Trois œuvres du répertoire classique et leurs compositeurs.",
+      "family": "match-music",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Gandalf · Le Seigneur des anneaux / Hermione · Harry Potter / Dark Vador · Star Wars",
+    "theme": "quiz-characters",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "match-characters",
+      "category": "characters",
+      "type": "match",
+      "prompt": "Relie chaque personnage à son univers.",
+      "pairs": [
+        [
+          "Gandalf",
+          "Le Seigneur des anneaux"
+        ],
+        [
+          "Hermione",
+          "Harry Potter"
+        ],
+        [
+          "Dark Vador",
+          "Star Wars"
+        ]
+      ],
+      "answer": "Gandalf · Le Seigneur des anneaux / Hermione · Harry Potter / Dark Vador · Star Wars",
+      "explain": "Gandalf est un magicien de Tolkien, Hermione une sorcière de Poudlard et Dark Vador un seigneur Sith.",
+      "family": "match-characters",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Zeus · foudre / Poséidon · mer / Hadès · Enfers",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "match-myths",
+      "category": "myths",
+      "type": "match",
+      "prompt": "Relie chaque dieu grec à son domaine.",
+      "pairs": [
+        [
+          "Zeus",
+          "La foudre"
+        ],
+        [
+          "Poséidon",
+          "La mer"
+        ],
+        [
+          "Hadès",
+          "Les Enfers"
+        ]
+      ],
+      "answer": "Zeus · foudre / Poséidon · mer / Hadès · Enfers",
+      "explain": "Ces trois frères se partagent le ciel, la mer et le monde souterrain.",
+      "family": "match-myths",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Walter White · Breaking Bad / Homer · Les Simpson / Eleven · Stranger Things",
+    "theme": "quiz-series",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "match-series",
+      "category": "series",
+      "type": "match",
+      "prompt": "Relie chaque personnage à sa série.",
+      "pairs": [
+        [
+          "Walter White",
+          "Breaking Bad"
+        ],
+        [
+          "Homer",
+          "Les Simpson"
+        ],
+        [
+          "Eleven",
+          "Stranger Things"
+        ]
+      ],
+      "answer": "Walter White · Breaking Bad / Homer · Les Simpson / Eleven · Stranger Things",
+      "explain": "Trois personnages emblématiques de leurs séries respectives.",
+      "family": "match-series",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "206 os",
+    "theme": "quiz-science",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "estimate-bones",
+      "category": "science",
+      "type": "estimate",
+      "prompt": "Combien d’os compte habituellement le squelette humain adulte ?",
+      "number": 206,
+      "tolerance": 5,
+      "unit": "os",
+      "answer": "206 os",
+      "explain": "On compte habituellement 206 os chez l’adulte. Pour cette estimation, les réponses de 201 à 211 étaient acceptées.",
+      "family": "estimate-bones",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "88 touches",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "estimate-piano",
+      "category": "music",
+      "type": "estimate",
+      "prompt": "Combien de touches possède un piano standard ?",
+      "number": 88,
+      "tolerance": 2,
+      "unit": "touches",
+      "answer": "88 touches",
+      "explain": "Un piano standard possède 88 touches : 52 blanches et 36 noires. Tolérance de la démo : ±2.",
+      "family": "estimate-piano",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Environ 40 075 km",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "estimate-earth",
+      "category": "world",
+      "type": "estimate",
+      "prompt": "Quelle est approximativement la circonférence de la Terre à l’équateur ?",
+      "number": 40075,
+      "tolerance": 1500,
+      "unit": "km",
+      "answer": "Environ 40 075 km",
+      "explain": "La circonférence équatoriale de la Terre est d’environ 40 075 km. Tolérance : ±1 500 km.",
+      "family": "estimate-earth",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "8 pattes",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "estimate-spider",
+      "category": "animals",
+      "type": "estimate",
+      "prompt": "Combien de pattes possède une araignée ?",
+      "number": 8,
+      "tolerance": 0,
+      "unit": "pattes",
+      "answer": "8 pattes",
+      "explain": "Les araignées sont des arachnides et possèdent huit pattes.",
+      "family": "estimate-spider",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Le renard",
+    "theme": "quiz-animals",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "renard"
+    ],
+    "quiz": {
+      "id": "clue-fox",
+      "category": "animals",
+      "type": "clue",
+      "prompt": "Qui suis-je ?",
+      "clues": [
+        "Je suis un mammifère de la famille des canidés.",
+        "Mon pelage est souvent roux et ma queue est touffue.",
+        "Dans les fables, je suis souvent présenté comme rusé."
+      ],
+      "answer": "Le renard",
+      "aliases": [
+        "renard"
+      ],
+      "explain": "Le renard est un canidé connu pour sa queue touffue et son image de ruse.",
+      "family": "clue-fox"
+    }
+  },
+  {
+    "answer": "Marie Curie",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "Curie",
+      "Marie Sklodowska Curie"
+    ],
+    "quiz": {
+      "id": "clue-marie",
+      "category": "people",
+      "type": "clue",
+      "prompt": "Qui suis-je ?",
+      "clues": [
+        "Je suis une scientifique née en Pologne.",
+        "J’ai travaillé sur la radioactivité.",
+        "J’ai reçu le prix Nobel de physique en 1903, puis celui de chimie en 1911."
+      ],
+      "answer": "Marie Curie",
+      "aliases": [
+        "Curie",
+        "Marie Sklodowska Curie"
+      ],
+      "explain": "Marie Curie a reçu le Nobel de physique en 1903 et celui de chimie en 1911.",
+      "family": "clue-marie"
+    }
+  },
+  {
+    "answer": "Une boussole",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "boussole"
+    ],
+    "quiz": {
+      "id": "clue-compass",
+      "category": "objects",
+      "type": "clue",
+      "prompt": "Quel objet suis-je ?",
+      "clues": [
+        "Je peux tenir dans la main d’un randonneur.",
+        "Je suis utile pour s’orienter.",
+        "Mon aiguille indique le nord magnétique."
+      ],
+      "answer": "Une boussole",
+      "aliases": [
+        "boussole"
+      ],
+      "explain": "La boussole utilise le champ magnétique terrestre pour s’orienter.",
+      "family": "clue-compass"
+    }
+  },
+  {
+    "answer": "Le Minotaure",
+    "theme": "quiz-myths",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "Minotaure"
+    ],
+    "quiz": {
+      "id": "clue-myth",
+      "category": "myths",
+      "type": "clue",
+      "prompt": "Quelle créature suis-je ?",
+      "clues": [
+        "J’appartiens à la mythologie grecque.",
+        "Je vis au cœur d’un labyrinthe.",
+        "J’ai un corps humain et une tête de taureau."
+      ],
+      "answer": "Le Minotaure",
+      "aliases": [
+        "Minotaure"
+      ],
+      "explain": "Thésée affronte le Minotaure dans le labyrinthe de Crète.",
+      "family": "clue-myth"
+    }
+  },
+  {
+    "answer": "Une pelote de laine",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "On l’utilise pour tricoter.",
+    "aliases": [
+      "pelote",
+      "pelote de laine",
+      "laine"
+    ],
+    "quiz": {
+      "id": "image-yarn",
+      "category": "objects",
+      "type": "image",
+      "prompt": "Quel objet se cache dans ce gros plan ?",
+      "src": "assets/yarn.webp",
+      "answer": "Une pelote de laine",
+      "aliases": [
+        "pelote",
+        "pelote de laine",
+        "laine"
+      ],
+      "hint": "On l’utilise pour tricoter.",
+      "explain": "C’est une pelote de laine, tirée des véritables illustrations de Kikalmo.",
+      "family": "image-yarn"
+    }
+  },
+  {
+    "answer": "Une étoile",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "Elle a cinq branches.",
+    "aliases": [
+      "etoile",
+      "étoile à cinq branches"
+    ],
+    "quiz": {
+      "id": "image-star",
+      "category": "objects",
+      "type": "image",
+      "prompt": "Quelle forme se cache dans cette image ?",
+      "src": "assets/star.webp",
+      "answer": "Une étoile",
+      "aliases": [
+        "etoile",
+        "étoile à cinq branches"
+      ],
+      "hint": "Elle a cinq branches.",
+      "explain": "C’est une étoile en feutre, issue de l’univers visuel de Kikalmo.",
+      "family": "image-star"
+    }
+  },
+  {
+    "answer": "Queen",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Le groupe de Freddie Mercury.",
+    "aliases": [],
+    "quiz": {
+      "id": "emoji-queen",
+      "category": "music",
+      "type": "emoji",
+      "prompt": "Quel groupe de musique se cache ici ?",
+      "visual": "👸  🎸  🎤",
+      "answer": "Queen",
+      "hint": "Le groupe de Freddie Mercury.",
+      "explain": "Queen signifie « reine » en anglais.",
+      "family": "emoji-queen",
+      "aliases": []
+    }
+  },
+  {
+    "answer": "Frère Jacques",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Une comptine qui invite quelqu’un à se réveiller.",
+    "aliases": [
+      "Frere Jacques"
+    ],
+    "quiz": {
+      "id": "audio-jacques",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "Frère Jacques",
+      "aliases": [
+        "Frere Jacques"
+      ],
+      "tune": "jacques",
+      "hint": "Une comptine qui invite quelqu’un à se réveiller.",
+      "explain": "Il s’agissait de « Frère Jacques ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-jacques"
+    }
+  },
+  {
+    "answer": "Au clair de la lune",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Une comptine nocturne qui évoque Pierrot.",
+    "aliases": [],
+    "quiz": {
+      "id": "audio-clair",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "Au clair de la lune",
+      "aliases": [],
+      "tune": "clair",
+      "hint": "Une comptine nocturne qui évoque Pierrot.",
+      "explain": "Il s’agissait de « Au clair de la lune ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-clair"
+    }
+  },
+  {
+    "answer": "Ah ! vous dirai-je, maman",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Une même mélodie célèbre existe aussi en anglais.",
+    "aliases": [
+      "Ah vous dirai je maman",
+      "Twinkle Twinkle Little Star",
+      "La mélodie de l’alphabet"
+    ],
+    "quiz": {
+      "id": "audio-maman",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "Ah ! vous dirai-je, maman",
+      "aliases": [
+        "Ah vous dirai je maman",
+        "Twinkle Twinkle Little Star",
+        "La mélodie de l’alphabet"
+      ],
+      "tune": "maman",
+      "hint": "Une même mélodie célèbre existe aussi en anglais.",
+      "explain": "Il s’agissait de « Ah ! vous dirai-je, maman ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-maman"
+    }
+  },
+  {
+    "answer": "L’Ode à la joie",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Cette mélodie de Beethoven est aussi l’hymne européen.",
+    "aliases": [
+      "Ode à la joie",
+      "Hymne à la joie",
+      "Beethoven",
+      "Symphonie 9",
+      "Neuvième symphonie"
+    ],
+    "quiz": {
+      "id": "audio-joy",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "L’Ode à la joie",
+      "aliases": [
+        "Ode à la joie",
+        "Hymne à la joie",
+        "Beethoven",
+        "Symphonie 9",
+        "Neuvième symphonie"
+      ],
+      "tune": "joy",
+      "hint": "Cette mélodie de Beethoven est aussi l’hymne européen.",
+      "explain": "Il s’agissait de « L’Ode à la joie ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-joy"
+    }
+  },
+  {
+    "answer": "Jingle Bells",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "Une mélodie souvent entendue pendant les fêtes de Noël.",
+    "aliases": [
+      "Vive le vent"
+    ],
+    "quiz": {
+      "id": "audio-jingle",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "Jingle Bells",
+      "aliases": [
+        "Vive le vent"
+      ],
+      "tune": "jingle",
+      "hint": "Une mélodie souvent entendue pendant les fêtes de Noël.",
+      "explain": "Il s’agissait de « Jingle Bells ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-jingle"
+    }
+  },
+  {
+    "answer": "Joyeux anniversaire",
+    "theme": "quiz-music",
+    "wiki": "",
+    "hint": "On la chante souvent devant un gâteau.",
+    "aliases": [
+      "Happy Birthday",
+      "Happy Birthday to You"
+    ],
+    "quiz": {
+      "id": "audio-birthday",
+      "category": "music",
+      "type": "audio",
+      "prompt": "Reconnais cette mélodie.",
+      "answer": "Joyeux anniversaire",
+      "aliases": [
+        "Happy Birthday",
+        "Happy Birthday to You"
+      ],
+      "tune": "birthday",
+      "hint": "On la chante souvent devant un gâteau.",
+      "explain": "Il s’agissait de « Joyeux anniversaire ». La mélodie a été rejouée pour la démo.",
+      "family": "audio-birthday"
+    }
   }
 ]
