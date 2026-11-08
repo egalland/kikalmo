@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {QuizOrder,QuizAssociations} from './QuizManipulation';
 import tunes from '../../lib/quiz-tunes.json';
 import {QUIZ_FORMATS} from '../../lib/quiz-formats';
-export type QuizPrompt={id:string;type:string;prompt:string;visual?:string;tiles?:string[][];tune?:string;src?:string;options?:string[];items?:string[];pairLabels?:string[];pairOptions?:string[];clues?:string[];unit?:string;tolerance?:number;explain?:string};
+export type QuizPrompt={id:string;type:string;prompt:string;visual?:string;tiles?:string[][];tune?:string;src?:string;options?:string[];items?:string[];pairLabels?:string[];pairOptions?:string[];unit?:string;tolerance?:number;explain?:string};
 type Props={question:QuizPrompt;roundKey:string;remaining:number;disabled:boolean;sound:boolean;context:()=>AudioContext|null;onAnswer:(text:string)=>Promise<void>;reveal?:boolean;answer?:string};
 export default function QuizQuestion({question:q,roundKey,remaining,disabled,sound,context,onAnswer,reveal,answer}:Props){
  const [number,setNumber]=useState(''),[audioError,setAudioError]=useState('');
@@ -23,11 +23,10 @@ export default function QuizQuestion({question:q,roundKey,remaining,disabled,sou
  useEffect(()=>{if(q.tune&&sound&&!reveal&&!disabled)void listen();return stop;},[roundKey,reveal,disabled]);
  const locked=disabled||reveal;
  return <div className="quiz-question"><div className="category-chip">{QUIZ_FORMATS[q.type]||q.type}</div><h2>{q.prompt}</h2>
- {q.visual&&<div className="quiz-visual" aria-label="Indices en emojis">{q.visual}</div>}
- {q.tiles&&<div className="quiz-tiles">{q.tiles.map((tile,i)=><span key={i} aria-label={tile[1]||undefined}>{tile[0]}</span>)}</div>}
- {q.src&&<img className="quiz-image" src={q.src} alt="Image à identifier" style={{filter:reveal?'none':`blur(${Math.max(0,remaining-7)/4}px)`}}/>}
+ {q.visual&&<div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
+ {q.tiles&&<div className="quiz-tiles">{q.tiles.map((tile,i)=><span key={i} aria-label={'Élément '+(i+1)+' du rébus'}>{tile[0]}</span>)}</div>}
+ {q.src&&<img className="quiz-image" src={q.src} alt="Image à identifier" />}
  {q.tune&&<><button type="button" className="quiz-listen" onClick={()=>void listen()}>♫ Écouter la mélodie</button><p>Mélodie rejouée · le chrono reste commun au salon.</p>{audioError&&<p role="alert">{audioError}</p>}</>}
- {q.clues&&<ol className="quiz-clues">{q.clues.map((clue,i)=><li key={i}>{clue}</li>)}</ol>}
  {q.options&&<div className="quiz-options">{q.options.map((option,i)=><button key={option} disabled={locked} onClick={()=>void onAnswer(option)}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div>}
  {q.type==='order'&&<QuizOrder key={roundKey} items={q.items||[]} locked={!!locked} onAnswer={onAnswer}/>}
  {q.type==='match'&&<QuizAssociations key={roundKey} labels={q.pairLabels||[]} options={q.pairOptions||[]} locked={!!locked} onAnswer={onAnswer}/>}

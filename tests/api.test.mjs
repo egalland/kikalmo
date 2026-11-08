@@ -220,12 +220,12 @@ for(let round=1;round<=10;round++){
  await post('sync',qb.cookie,{room:quizRoom});
  assert.equal(quizSnapshot.phase,'guess');assert.equal(quizSnapshot.round,round);
  assert.equal(quizSnapshot.question.quiz.type,'qcm');assert.equal(quizSnapshot.question.quiz.options.length,4);
- assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);assert.equal(quizSnapshot.deadline-quizSnapshot.serverNow,25000);
+ assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);assert.equal(quizSnapshot.deadline-quizSnapshot.serverNow,15000);
  const saved=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get(quizRoom).state),question=QUESTIONS[saved.deck[round-1]];
  now+=1000;
  const payload={room:quizRoom,game:saved.game,round,answer:question.answer};
  const corrects=await Promise.all([post('answer',qa.cookie,payload),post('answer',qa.cookie,payload)]);
- assert.equal(corrects[0].body.phase,'guess');assert.equal(corrects[0].body.players.find(p=>p.id==='me').gain,964);
+ assert.equal(corrects[0].body.phase,'guess');assert.equal(corrects[0].body.players.find(p=>p.id==='me').gain,940);
  const wrong=question.quiz.options.find(option=>option!==question.answer);
  const wrongResult=await post('answer',qb.cookie,{...payload,answer:wrong});
  assert.equal(wrongResult.body.phase,'reveal','All choices submitted triggers reveal even with a wrong choice');
@@ -237,7 +237,7 @@ for(let round=1;round<=10;round++){
  await post('sync',qb.cookie,{room:quizRoom});
 }
 const quizFinal=(await post('sync',qa.cookie,{room:quizRoom})).body;
-assert.equal(quizFinal.phase,'podium');assert.equal(quizFinal.players.find(p=>p.id==='me').score,9640);
+assert.equal(quizFinal.phase,'podium');assert.equal(quizFinal.players.find(p=>p.id==='me').score,9400);
 assert.equal(quizFinal.roomCoinProgress.earned,13);
 assert.equal((await post('sync',qb.cookie,{room:quizRoom})).body.roomCoinProgress.earned,3);
 const ledger=sql.prepare('SELECT SUM(delta) total FROM economy_ledger WHERE id LIKE ?').get('%:'+quizFinal.game+':%');
