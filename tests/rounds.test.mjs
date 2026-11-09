@@ -1,7 +1,7 @@
 import ts from 'typescript';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-bank.json';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const {fresh,begin,advance,view,roundHint,communicate,submit,QUESTIONS,EMOTES}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const player=(id,now)=>({id,name:id,score:0,seen:now,solved:false,gain:0,tries:0});
 const now=100000;let s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);s=advance(s,now+10000);assert.equal(s.deadline,now+35000);

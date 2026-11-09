@@ -19,3 +19,7 @@
 
 .quiz-game .quiz-question{margin:16px auto 0;box-sizing:border-box}
 @media(min-width:901px){body.textile-ui.game-session .quiz-game .game-layout>.arena{height:var(--room-panel-height);min-height:var(--room-panel-height);max-height:var(--room-panel-height);overflow-y:auto;overflow-x:hidden}}
+
+.quiz-bank-size{display:block;font-size:10px!important;color:#7a816b;margin-top:4px}.quiz-sources{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px}.quiz-sources a{text-decoration:underline;color:#566d4c}.quiz-sources small{display:block;flex-basis:100%;font-size:10px;color:#818773;line-height:1.4}
+
+.quiz-card-bank .quiz-token,.quiz-bank-placeholder,.quiz-match-label,.quiz-match-slot,.quiz-match-slot .quiz-slot{height:72px;min-height:72px;max-height:72px}.quiz-card-bank{min-height:98px}.quiz-match-row{min-height:82px}@media(max-width:600px){.quiz-match-slot .quiz-slot,.quiz-match-label{font-size:11px;line-height:1.25}}

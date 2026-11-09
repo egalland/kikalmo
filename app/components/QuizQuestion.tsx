@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {QuizOrder,QuizAssociations} from './QuizManipulation';
 import tunes from '../../lib/quiz-tunes.json';
 import {QUIZ_FORMATS} from '../../lib/quiz-formats';
-export type QuizPrompt={id:string;type:string;prompt:string;visual?:string;tiles?:string[][];tune?:string;src?:string;options?:string[];items?:string[];pairLabels?:string[];pairOptions?:string[];unit?:string;tolerance?:number;explain?:string};
+export type QuizPrompt={sources?:string[];id:string;type:string;prompt:string;visual?:string;tiles?:string[][];tune?:string;src?:string;options?:string[];items?:string[];pairLabels?:string[];pairOptions?:string[];unit?:string;tolerance?:number;explain?:string};
 type Props={question:QuizPrompt;roundKey:string;remaining:number;disabled:boolean;sound:boolean;context:()=>AudioContext|null;onAnswer:(text:string)=>Promise<void>;reveal?:boolean;answer?:string};
 export default function QuizQuestion({question:q,roundKey,remaining,disabled,sound,context,onAnswer,reveal,answer}:Props){
  const [number,setNumber]=useState(''),[audioError,setAudioError]=useState('');
@@ -31,6 +31,6 @@ export default function QuizQuestion({question:q,roundKey,remaining,disabled,sou
  {q.type==='order'&&<QuizOrder key={roundKey} items={q.items||[]} locked={!!locked} onAnswer={onAnswer}/>}
  {q.type==='match'&&<QuizAssociations key={roundKey} labels={q.pairLabels||[]} options={q.pairOptions||[]} locked={!!locked} onAnswer={onAnswer}/>}
  {q.type==='estimate'&&<form className="quiz-estimate" onSubmit={e=>{e.preventDefault();if(number.trim())void onAnswer(number);}}><label>Ton estimation en {q.unit}<input aria-label="Ton estimation" inputMode="decimal" value={number} disabled={locked} onChange={e=>setNumber(e.target.value)} required maxLength={20}/></label><span>Tolérance ± {q.tolerance} {q.unit}</span><button className="primary" disabled={locked||!number.trim()}>Valider</button></form>}
- {reveal?<div className="quiz-correction" role="status"><h3>{answer}</h3><p>{q.explain}</p></div>:<p>{disabled?'Réponse enregistrée. Les autres joueurs terminent leur question.':q.options?'Choisis une réponse.':!['order','match','estimate'].includes(q.type)?'Écris ta réponse dans le fil du salon.':''}</p>}
+ {reveal?<div className="quiz-correction" role="status"><h3>{answer}</h3><p>{q.explain}</p>{q.sources&&<div className="quiz-sources">{q.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer">Source {q.sources!.length>1?i+1:""} ↗</a>)}<small>Questions adaptées des sources citées · Wikipédia / Wiktionnaire, contributeurs, CC BY-SA 4.0 ; descriptions Wikidata, CC0.</small></div>}</div>:<p>{disabled?'Réponse enregistrée. Les autres joueurs terminent leur question.':q.options?'Choisis une réponse.':!['order','match','estimate'].includes(q.type)?'Écris ta réponse dans le fil du salon.':''}</p>}
  </div>;
 }

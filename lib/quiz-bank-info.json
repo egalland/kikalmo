@@ -1,0 +1,21 @@
+{
+  "version": "2026-11-09-quiz-1000",
+  "counts": {
+    "quiz-cinema": 1000,
+    "quiz-people": 1000,
+    "quiz-world": 1000,
+    "quiz-animals": 1000,
+    "quiz-videogames": 1000,
+    "quiz-series": 1000,
+    "quiz-food": 1000,
+    "quiz-music": 1000,
+    "quiz-characters": 1000,
+    "quiz-expressions": 1000,
+    "quiz-objects": 1000,
+    "quiz-myths": 1000,
+    "quiz-science": 1000,
+    "quiz-general": 13000,
+    "quiz-general-qcm": 9971,
+    "quiz-general-rebus": 20
+  }
+}

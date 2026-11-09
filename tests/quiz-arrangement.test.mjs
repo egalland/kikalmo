@@ -28,4 +28,4 @@ const {QuizOrder,QuizAssociations}=await import('data:text/javascript;base64,'+B
 const orderHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:false,onAnswer:async()=>{}}));assert.match(orderHtml,/position 1 sur 4/);assert.doesNotMatch(orderHtml,/Monter|Descendre/);
 const matchHtml=renderToStaticMarkup(createElement(QuizAssociations,{labels:['France','Italie'],options:['Paris','Rome'],locked:false,onAnswer:async()=>{}}));assert.doesNotMatch(matchHtml,/<select/);assert.match(matchHtml,/France : case vide/);assert.match(matchHtml,/disabled=""[^>]*>Valider les associations/);
 const lockedHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:true,onAnswer:async()=>{}}));assert.equal((lockedHtml.match(/disabled=""/g)||[]).length,5);
-console.log('Passed: reorder both directions, slot swaps, replacement, removal, invalid targets, all 10 real arrangement questions, accessible controls and submission locks.');
+console.log('Passed: reorder both directions, slot swaps, replacement, removal, invalid targets, all real arrangement questions, accessible controls and submission locks.');

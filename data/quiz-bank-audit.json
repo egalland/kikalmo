@@ -1,0 +1,188 @@
+{
+  "version": "2026-11-09-quiz-1000",
+  "targetPerTheme": 1000,
+  "preservedQuiz": 323,
+  "source": "Banque Kikalmo citée : Wikipédia, Wiktionnaire et descriptions Wikidata. Les corrections donnent les pages sources.",
+  "license": "Les adaptations des descriptions suivent la licence de la source : CC BY-SA 4.0 ou CC0, voir data/clue-sources.json.",
+  "themes": {
+    "cinema": {
+      "total": 1000,
+      "existing": 24,
+      "added": 976,
+      "documentedFacts": 932,
+      "formats": {
+        "qcm": 726,
+        "write": 140,
+        "emoji": 2,
+        "intruder": 1,
+        "order": 31,
+        "match": 100
+      }
+    },
+    "people": {
+      "total": 1000,
+      "existing": 24,
+      "added": 976,
+      "documentedFacts": 931,
+      "formats": {
+        "qcm": 756,
+        "write": 141,
+        "rebus": 2,
+        "order": 1,
+        "match": 100
+      }
+    },
+    "world": {
+      "total": 1000,
+      "existing": 25,
+      "added": 975,
+      "documentedFacts": 871,
+      "formats": {
+        "qcm": 854,
+        "write": 37,
+        "rebus": 2,
+        "tf": 1,
+        "match": 105,
+        "estimate": 1
+      }
+    },
+    "animals": {
+      "total": 1000,
+      "existing": 23,
+      "added": 977,
+      "documentedFacts": 899,
+      "formats": {
+        "qcm": 841,
+        "write": 57,
+        "tf": 1,
+        "estimate": 1,
+        "match": 100
+      }
+    },
+    "videogames": {
+      "total": 1000,
+      "existing": 23,
+      "added": 977,
+      "documentedFacts": 984,
+      "formats": {
+        "qcm": 727,
+        "write": 140,
+        "emoji": 1,
+        "intruder": 1,
+        "order": 31,
+        "match": 100
+      }
+    },
+    "series": {
+      "total": 1000,
+      "existing": 22,
+      "added": 978,
+      "documentedFacts": 958,
+      "formats": {
+        "qcm": 758,
+        "write": 140,
+        "emoji": 1,
+        "match": 101
+      }
+    },
+    "food": {
+      "total": 1000,
+      "existing": 25,
+      "added": 975,
+      "documentedFacts": 935,
+      "formats": {
+        "qcm": 779,
+        "write": 116,
+        "rebus": 2,
+        "tf": 1,
+        "intruder": 1,
+        "order": 1,
+        "match": 100
+      }
+    },
+    "music": {
+      "total": 1000,
+      "existing": 30,
+      "added": 970,
+      "documentedFacts": 834,
+      "formats": {
+        "qcm": 714,
+        "write": 140,
+        "tf": 1,
+        "match": 137,
+        "estimate": 1,
+        "emoji": 1,
+        "audio": 6
+      }
+    },
+    "characters": {
+      "total": 1000,
+      "existing": 22,
+      "added": 978,
+      "documentedFacts": 876,
+      "formats": {
+        "qcm": 756,
+        "write": 140,
+        "emoji": 1,
+        "match": 103
+      }
+    },
+    "expressions": {
+      "total": 1000,
+      "existing": 25,
+      "added": 975,
+      "documentedFacts": 927,
+      "formats": {
+        "qcm": 755,
+        "write": 140,
+        "rebus": 4,
+        "emoji": 1,
+        "match": 100
+      }
+    },
+    "objects": {
+      "total": 1000,
+      "existing": 30,
+      "added": 970,
+      "documentedFacts": 937,
+      "formats": {
+        "qcm": 750,
+        "write": 141,
+        "rebus": 7,
+        "image": 2,
+        "match": 100
+      }
+    },
+    "myths": {
+      "total": 1000,
+      "existing": 25,
+      "added": 975,
+      "documentedFacts": 918,
+      "formats": {
+        "qcm": 755,
+        "write": 141,
+        "rebus": 2,
+        "intruder": 1,
+        "match": 101
+      }
+    },
+    "science": {
+      "total": 1000,
+      "existing": 25,
+      "added": 975,
+      "documentedFacts": 1075,
+      "formats": {
+        "qcm": 800,
+        "write": 96,
+        "rebus": 1,
+        "tf": 1,
+        "intruder": 1,
+        "order": 1,
+        "estimate": 1,
+        "match": 99
+      }
+    }
+  },
+  "total": 13000,
+  "added": 12677
+}
