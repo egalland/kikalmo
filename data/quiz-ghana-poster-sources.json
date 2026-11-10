@@ -1,0 +1,86 @@
+[
+  {
+    "key": "2fa46737389d",
+    "title": "The Barbarians",
+    "artist": "D.A. Jasper",
+    "posterYear": "1995",
+    "publisher": "Poster House",
+    "href": "https://posterhouse.org/event/drink-draw-beefcake-edition/",
+    "imageUrl": "https://posterhouse.org/wp-content/uploads/2019/10/11_The-Barbarians_46x74_EC2p66-e1570365523845-aspect-ratio-1x1.jpg",
+    "creditSource": "https://posterhouse.org/exhibition/ghana/",
+    "titleInPreview": false,
+    "originalPage": "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=14"
+  },
+  {
+    "key": "73d07a1cf7c9",
+    "title": "Ghost",
+    "artist": "D.A. Jasper",
+    "posterYear": "vers 1990",
+    "publisher": "Poster House",
+    "href": "https://posterhouse.org/event/money-snakes-revenge-ghosts-a-tour-with-morbid-anatomy/",
+    "imageUrl": "https://posterhouse.org/wp-content/uploads/2020/01/12_Ghost_40x58_EC1p220-scaled-aspect-ratio-1x1-2.jpg",
+    "creditSource": "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf",
+    "titleInPreview": false,
+    "originalPage": "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=15"
+  },
+  {
+    "key": "7d6fe12e2f0e",
+    "title": "Basket Case",
+    "artist": "Samuel Arts",
+    "posterYear": "vers 1990",
+    "publisher": "Poster House",
+    "href": "https://posterhouse.org/event/basket-case-at-nitehawk-cinema/",
+    "imageUrl": "https://posterhouse.org/wp-content/uploads/2019/10/20_Basket-Case_43x65_EC1p203-e1571929202962-aspect-ratio-1x1.jpg",
+    "creditSource": "https://posterhouse.org/blog/top-five-movies-in-baptized-by-beefcake/",
+    "titleInPreview": false,
+    "originalPage": "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=28"
+  },
+  {
+    "key": "5e60ff2312cb",
+    "title": "House Party",
+    "artist": "Sowwy",
+    "posterYear": "1990",
+    "publisher": "Poster House",
+    "href": "https://posterhouse.org/exhibition/ghana/",
+    "imageUrl": "https://posterhouse.org/wp-content/uploads/2019/10/House-Party_43x60_EC1p15_rev-scaled.jpg",
+    "creditSource": "https://posterhouse.org/exhibition/ghana/",
+    "titleInPreview": true,
+    "originalPage": "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=31"
+  },
+  {
+    "key": "dd01f82d46e4",
+    "title": "Conan le Destructeur",
+    "artist": "Francisco",
+    "posterYear": "vers 1990",
+    "publisher": "Poster House",
+    "href": "https://posterhouse.org/event/docent-tour-14/",
+    "imageUrl": "https://posterhouse.org/wp-content/uploads/2019/10/conan_the_destroyer-e1570835441515-672x800-1-e1571945068474-aspect-ratio-1x1-1.jpg",
+    "creditSource": "https://posterhouse.org/exhibition/ghana/",
+    "titleInPreview": true,
+    "originalPage": "https://posterhouse.org/exhibition/ghana/"
+  },
+  {
+    "key": "3428a2c46bce",
+    "title": "Chocolate",
+    "artist": null,
+    "posterYear": null,
+    "publisher": "Nubuke Foundation",
+    "href": "https://artsandculture.google.com/asset/chocolate/SwH7SgEMtEibFA",
+    "imageUrl": "https://lh3.googleusercontent.com/ci/AL18g_R6ZSVk0opbXAtHDrFXaCU36bXDEjL74j2zNYERUlMPc8_T7drbLz6hfTn-7AKTOXrb_kWvchYd",
+    "creditSource": "https://artsandculture.google.com/asset/chocolate/SwH7SgEMtEibFA",
+    "titleInPreview": true,
+    "originalPage": "https://artsandculture.google.com/asset/chocolate/SwH7SgEMtEibFA"
+  },
+  {
+    "key": "13a4d365bc58",
+    "title": "Hulk the Avenger",
+    "artist": "O.A. Heavy-J",
+    "posterYear": null,
+    "publisher": "Nubuke Foundation",
+    "href": "https://artsandculture.google.com/asset/hulk-the-avenger-o-a-heavy-j/rAFeFXgaqKhjwg",
+    "imageUrl": "https://lh3.googleusercontent.com/ci/AL18g_TUcNn4jSXhXIZ55sTCCTaLpaOFOy0nPoxMuG7zGlPkd8E2QVQOpjpuNP4OT6_9_uR0HSvqzWk",
+    "creditSource": "https://artsandculture.google.com/asset/hulk-the-avenger-o-a-heavy-j/rAFeFXgaqKhjwg",
+    "titleInPreview": true,
+    "originalPage": "https://artsandculture.google.com/asset/hulk-the-avenger-o-a-heavy-j/rAFeFXgaqKhjwg"
+  }
+]

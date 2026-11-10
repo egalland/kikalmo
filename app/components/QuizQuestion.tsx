@@ -6,6 +6,7 @@ import tunes from '../../lib/quiz-tunes.json';
 import {QUIZ_FORMATS} from '../../lib/quiz-formats';
 
 export type QuizPrompt = {
+  poster?: boolean; posterCard?: string; posterPublisher?: string; revealImage?: string; imageCredit?: string;
   sources?: string[]; id: string; type: string; prompt: string; visual?: string;
   tune?: string; src?: string; image?: string; imageAlt?: string; audio?: string; audioLabel?: string; audioRole?: 'title' | 'ear';
   options?: string[]; items?: string[]; pairLabels?: string[]; pairOptions?: string[];
@@ -95,12 +96,46 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
   </div>;
 }
 
+function CollectionPoster({q, reveal = false}: {q: QuizPrompt; reveal?: boolean}) {
+  const [failed, setFailed] = useState(false);
+  const collection = '/quiz/collections/' + encodeURIComponent(q.posterCard!);
+  return <figure className="quiz-collection-poster">
+    <a href={collection + '/source'} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+      {failed ? <p className="quiz-poster-description">
+        <strong>Aperçu indisponible</strong>{q.imageAlt}
+      </p> : <img className="quiz-poster-art" src={collection + '/apercu'} referrerPolicy="no-referrer"
+        alt={q.imageAlt || 'Aperçu de l’affiche dans la collection'} onError={() => setFailed(true)}/>}
+      <span>{q.posterPublisher ? 'Collection · ' + q.posterPublisher : 'Ouvrir la collection'} ↗</span>
+    </a>
+    {reveal && <figcaption>{q.imageCredit}
+      {q.sources?.[0] && <a className="quiz-collection-original" href={q.sources[0]} target="_blank" rel="noopener noreferrer">Voir l’affiche dans la collection ↗</a>}
+    </figcaption>}
+  </figure>;
+}
+
+function PosterCorrection({q, answer}: {q: QuizPrompt; answer?: string}) {
+  const [originalFailed, setOriginalFailed] = useState(false);
+  const original = q.revealImage;
+  const hasOriginal = Boolean(original) && !originalFailed;
+  const preview = hasOriginal ? original : q.image || q.src;
+  if (!preview) return null;
+  const image = <img className="quiz-poster-art" src={preview}
+    alt={hasOriginal ? 'Affiche originale' + (answer ? ' — ' + answer : '') : q.imageAlt || 'Affiche de la manche'}
+    onError={hasOriginal ? () => setOriginalFailed(true) : undefined}/>;
+  return <figure className="quiz-poster-correction">
+    {hasOriginal ? <a href={original} target="_blank" rel="noopener noreferrer">
+      {image}<span>Agrandir l’affiche originale ↗</span>
+    </a> : image}
+    {q.imageCredit && <figcaption>{q.imageCredit}</figcaption>}
+  </figure>;
+}
+
 function QuizCorrection({q, answer, pairs, choice}: {q: QuizPrompt; answer?: string; pairs?: string[]; choice?: string}) {
   const references = q.sources || [];
   const hasWikimedia = references.some(url => /(?:wikipedia|wiktionary|wikidata)\.org/i.test(url));
   return <div className="quiz-correction">
     <span className="category-chip">La réponse</span>
-    {(q.image || q.src) && <img className="quiz-image correction-image" src={q.image || q.src}
+    {!q.poster && (q.image || q.src) && <img className="quiz-image correction-image" src={q.image || q.src}
       alt={q.imageAlt || 'Illustration de la manche'}/>}
     {pairs && q.solutionPairs && <p>{q.solutionPairs.filter((pair,i) => pair[1] === pairs[i]).length} / {q.solutionPairs.length} paires correctes</p>}
     {choice && choice !== answer && <p>Ton choix : {choice}</p>}
@@ -108,6 +143,7 @@ function QuizCorrection({q, answer, pairs, choice}: {q: QuizPrompt; answer?: str
       <li key={left}><span>{left}</span><span aria-hidden="true">→</span><strong>{right}{pairs && <span className={pairs[i]===right?'quiz-pair-right':'quiz-pair-missed'} aria-label={pairs[i]===right?'Paire trouvée':'Paire manquée'}>{pairs[i]===right?' ✓':' ×'}</span>}</strong></li>)}</ul>
       : q.solutionOrder ? <ol className="quiz-order-solution">{q.solutionOrder.map(item =>
       <li key={item}>{item}</li>)}</ol> : <h2>{answer}</h2>}
+    {q.posterCard ? <CollectionPoster q={q} reveal/> : q.poster && <PosterCorrection q={q} answer={answer}/>}
     {q.explain && !q.solutionPairs && <p>{q.explain}</p>}
     {references.length > 0 && <details className="quiz-source-details"><summary>Sources</summary>
       <div className="quiz-sources">{references.map((url, i) =>
@@ -138,7 +174,8 @@ export default function QuizQuestion({question: q, roundKey, sending, disabled, 
     <span className="category-chip">{q.audio ? q.audioRole === 'ear' ? 'À l’écoute' : 'Blind test' : QUIZ_FORMATS[q.type] || q.type}</span>
     <h2>{q.prompt}</h2>
     {q.visual && q.type !== 'rebus' && <div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
-    {picture && <img className={'quiz-image' + (q.type === 'rebus' ? ' quiz-rebus-image' : '')} src={picture} alt={q.imageAlt || (q.type === 'rebus' ? 'Images du rébus, à lire de gauche à droite' : 'Illustration à identifier')}/>}
+    {q.posterCard && <CollectionPoster key={q.posterCard} q={q}/>}
+    {!q.posterCard && picture && <img className={q.poster ? 'quiz-poster-art' : 'quiz-image' + (q.type === 'rebus' ? ' quiz-rebus-image' : '')} src={picture} alt={q.imageAlt || (q.type === 'rebus' ? 'Images du rébus, à lire de gauche à droite' : 'Illustration à identifier')}/>}
     {(q.tune || q.audio) && <QuizAudio q={q} sound={sound} context={context}/>}
     {q.options && <div className="quiz-options">{q.options.map((option, i) =>
       <button key={option} type="button" disabled={locked} aria-pressed={choice === option}

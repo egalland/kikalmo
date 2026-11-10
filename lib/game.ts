@@ -21,7 +21,7 @@ export function mask(s:string,revealFirstVowel=false){
 function maskGuides(s:string){return s.trim().split(/\s+/).flatMap((word,index)=>GUIDE_WORDS.has(guideKey(word.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')))?[index]:[]);}
 export const ROUND_DURATION_MS=25000;
 export const ROUND_HINT_DELAY_MS=10000;
-export type QuizData={image?:string;imageAlt?:string;audio?:string;audioLabel?:string;audioRole?:'title'|'ear';sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
+export type QuizData={poster?:boolean;posterCard?:string;posterPublisher?:string;revealImage?:string;imageCredit?:string;image?:string;imageAlt?:string;audio?:string;audioLabel?:string;audioRole?:'title'|'ear';sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
 export type Question={quiz?:QuizData;answer:string;theme:string;wiki:string;hint:string;aliases?:string[];wikiEn?:string;illustration?:{url:string|null;page:string|null;credit:string}};
 function questionDurationMs(q:Question|undefined):number {
  const quiz=q?.quiz;
@@ -29,7 +29,7 @@ function questionDurationMs(q:Question|undefined):number {
  if(quiz.type==='match')return 35000;
  if(quiz.type==='order')return 30000;
  if(quiz.type==='rebus'||quiz.audio||quiz.tune||quiz.type==='audio')return 25000;
- if(quiz.image||quiz.src||quiz.type==='image'||quiz.type==='estimate'||!quiz.options)return 20000;
+ if(quiz.poster||quiz.image||quiz.src||quiz.type==='image'||quiz.type==='estimate'||!quiz.options)return 20000;
  return 15000;
 }
 export const QUESTIONS:Question[]=questionBank as Question[];
@@ -75,7 +75,7 @@ export function begin(s:State,room:string,now:number){
  const window=[...recent];
  const rotationKey=(index:number)=>{
   const record=QUESTIONS[index].quiz;
-  return record?.image||record?.audio||record?.family||NORMALIZED_ANSWERS[index];
+  return record?.posterCard||record?.image||record?.audio||record?.family||NORMALIZED_ANSWERS[index];
  };
  const available=()=>{
   const excluded=new Set(window.map(rotationKey));
@@ -108,7 +108,7 @@ export function begin(s:State,room:string,now:number){
   const firstByFormat=new Map<string,number>();
   for(const index of candidates){
    const quiz=QUESTIONS[index].quiz!;
-   const format=quiz.audio?'audio':quiz.type==='rebus'?'rebus':quiz.image?'image':quiz.type;
+   const format=quiz.audio?'audio':quiz.type==='rebus'?'rebus':quiz.poster?'poster':quiz.image?'image':quiz.type;
    if(!firstByFormat.has(format))firstByFormat.set(format,index);
   }
   const featured=new Set(firstByFormat.values());
@@ -222,12 +222,12 @@ function quizView(q:QuizData,s:State,now:number){
  };
  return {
   id:s.game+'-'+s.round,type:q.type,prompt:q.prompt,visual:q.visual,
-  image:q.image,imageAlt:q.imageAlt,audio:q.audio,audioLabel:q.audioLabel,audioRole:q.audioRole,
-  tiles:q.tiles?.map(t=>[t[0]]),tune:q.tune,src:q.src?'/quiz/'+q.src.split('/').pop():undefined,
+  poster:q.poster,posterCard:q.posterCard,posterPublisher:q.posterPublisher,image:q.image,imageAlt:q.imageAlt,audio:q.audio,audioLabel:q.audioLabel,audioRole:q.audioRole,
+  tiles:q.tiles?.map(t=>[t[0]]),tune:q.tune,src:!q.poster&&q.src?'/quiz/'+q.src.split('/').pop():undefined,
   options:q.options?quizOptions(q.options,seed):undefined,items:q.items?scramble(q.items):undefined,
   pairLabels:q.pairs?.map(p=>p[0]),pairOptions:q.pairs?scramble(q.pairs.map(p=>p[1])):undefined,
   unit:q.unit,tolerance:q.tolerance,
-  ...(revealed?{explain:q.explain,sources:q.sources,solutionPairs:q.pairs,solutionOrder:q.items}:{})
+  ...(revealed?{explain:q.explain,sources:q.sources,solutionPairs:q.pairs,solutionOrder:q.items,revealImage:q.revealImage,imageCredit:q.imageCredit}:{})
  };
 }
 function quizOptions(options:string[],seed:string){

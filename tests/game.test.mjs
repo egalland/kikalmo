@@ -88,7 +88,7 @@ for(const [index,entry] of QUESTIONS.entries()){
 }
 for (const format of ['qcm','write','match','order','rebus','estimate']) assert.ok(formats.has(format), format);
 let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);
-quiz.deck[0]=QUESTIONS.findIndex(row=>row.quiz?.type==='qcm'&&!row.quiz.image&&!row.quiz.audio);
+quiz.deck[0]=QUESTIONS.findIndex(row=>row.quiz?.type==='qcm'&&!row.quiz.poster&&!row.quiz.image&&!row.quiz.audio);
 quiz=advance(quiz,now+10000);
 assert.equal(submit(quiz,'quiz','not an option',now+11000),'invalid');assert.ok(!quiz.players[0].answered);
 assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'invalid');assert.ok(!quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
@@ -104,7 +104,7 @@ quiz.players[0].seen=now+25000;quiz=advance(quiz,now+25000);assert.equal(quiz.ph
 // Each real question opens with one shared deadline; half the allotted time
 // earns the same points regardless of the interaction needed to answer.
 const timings=[
- ['qcm',15000,q=>q.type==='qcm'&&!q.image&&!q.audio],
+ ['qcm',15000,q=>q.type==='qcm'&&!q.poster&&!q.image&&!q.audio],
  ['tf',15000,q=>q.type==='tf'],['intruder',15000,q=>q.type==='intruder'],
  ['write',20000,q=>q.type==='write'&&!q.image&&!q.audio],
  ['estimate',20000,q=>q.type==='estimate'],['image QCM',20000,q=>q.type==='qcm'&&q.image],
@@ -131,6 +131,43 @@ for (const [label,duration,accept] of timings) {
 const inherited={...fresh(),phase:'guess',round:1,started:now,deadline:now+15000,deck:[QUESTIONS.findIndex(row=>row.quiz?.type==='match')],players:[player('a',now)]};
 advance(inherited,now+1000);
 assert.equal(view(inherited,'a',now+1000).roundDurationMs,15000,'An already running pre-upgrade round keeps its original timing');
+// A lobby player can inspect the full public JSON. The original poster and
+// attribution sometimes spell out the film even when its printed title is masked.
+const posterQuiz={id:'poster-secret-film',category:'cinema',type:'write',poster:true,
+ prompt:'Quel film évoque cette affiche ?',answer:'Film secret',image:'/quiz/posters/a314.webp',
+ imageAlt:'Deux silhouettes dans une ville',revealImage:'/quiz/posters/b195.webp',
+ imageCredit:'Crédit test, Film secret',src:'/old-media/legacy-film-name.webp',sources:['https://example.org/film-secret']};
+const posterIndex=QUESTIONS.push({quiz:posterQuiz,theme:'quiz-cinema',answer:posterQuiz.answer,wiki:'',hint:''})-1;
+try {
+ const state={...fresh(),game:'affiches',players:[player('alice',now)],phase:'guess',round:1,started:now,deadline:now+20000,deck:[posterIndex]};
+ const publicRound=view(state,'alice',now);
+ assert.equal(publicRound.question.quiz.image,posterQuiz.image);
+ assert.equal(publicRound.question.quiz.poster,true);
+ for(const secret of [posterQuiz.id,posterQuiz.answer,posterQuiz.revealImage,posterQuiz.imageCredit,'legacy-film-name.webp',...posterQuiz.sources]){
+  assert.ok(!JSON.stringify(publicRound).includes(secret),'Original poster data was exposed during the round');
+ }
+ for(const phase of ['reveal','podium']){
+  const solved=view({...state,phase},'alice',now).question.quiz;
+  assert.equal(solved.revealImage,posterQuiz.revealImage);assert.equal(solved.imageCredit,posterQuiz.imageCredit);
+  assert.deepEqual(solved.sources,posterQuiz.sources);
+ }
+} finally {QUESTIONS.pop();}
+const collectionQuiz={...posterQuiz,type:'qcm',posterCard:'opaque-824',posterPublisher:'Musée du cinéma',
+ image:undefined,revealImage:undefined,options:['Un','Deux','Trois',posterQuiz.answer]};
+const cardIndex=QUESTIONS.push({quiz:collectionQuiz,theme:'quiz-cinema',answer:collectionQuiz.answer,wiki:'',hint:''})-1;
+try {
+ const round={...fresh(),game:'source-cards',players:[player('alice',now)],phase:'countdown',round:0,deadline:now,deck:[cardIndex]};
+ advance(round,now);
+ const snapshot=view(round,'alice',now);
+ const card=snapshot.question.quiz;
+ assert.equal(snapshot.roundDurationMs,20000,'An externally hosted poster QCM uses image timing');
+ assert.equal(card.posterCard,collectionQuiz.posterCard);assert.equal(card.posterPublisher,collectionQuiz.posterPublisher);
+ assert.equal(card.sources,undefined);assert.equal(card.imageCredit,undefined);assert.equal(card.src,undefined);
+ assert.equal(card.revealImage,undefined);assert.equal(card.image,undefined);
+ const correction=view({...round,phase:'reveal'},'alice',now).question.quiz;
+ assert.equal(correction.imageCredit,collectionQuiz.imageCredit);
+ assert.deepEqual(correction.sources,collectionQuiz.sources);
+} finally {QUESTIONS.pop();}
 // Materialize media on actual round views; the URL must work for nested asset paths.
 for (const [index, {quiz:q}] of QUESTIONS.entries()) {
  if (!q || !(q.image || q.audio)) continue;

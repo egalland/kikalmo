@@ -124954,496 +124954,610 @@
     "aliases": []
   },
   {
-    "answer": "Chris Noonan",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Mark Ruffalo",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-432a79dc3ec59740",
-      "family": "fact:cinema:babelecochondevenuberger",
       "category": "cinema",
+      "family": "ghana-poster:13a4d365bc58",
       "type": "qcm",
-      "prompt": "Qui a réalisé « Babe, le cochon devenu berger » (1995) ?",
-      "answer": "Chris Noonan",
+      "poster": true,
+      "posterCard": "13a4d365bc58",
+      "posterPublisher": "Nubuke Foundation",
+      "imageAlt": "Un colosse vert brandit le poing devant des immeubles. Son pantalon est déchiré.",
+      "prompt": "Quel acteur incarne Bruce Banner dans Avengers, le film de 2012 ?",
+      "answer": "Mark Ruffalo",
       "options": [
-        "Brett Ratner",
-        "Woody Allen",
-        "Joss Whedon",
-        "Chris Noonan"
+        "Mark Ruffalo",
+        "Eric Bana",
+        "Edward Norton",
+        "Lou Ferrigno"
       ],
-      "explain": "Babe, le cochon devenu berger — Film réalisé par Chris Noonan et sorti en 1995.",
+      "aliases": [],
+      "explain": "Mark Ruffalo joue Bruce Banner dans Avengers en 2012. Cette peinture ghanéenne de Hulk est cataloguée sous le titre Hulk the Avenger.",
+      "imageCredit": "O.A. Heavy-J · Nubuke Foundation",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Babe,_le_cochon_devenu_berger"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://artsandculture.google.com/asset/hulk-the-avenger-o-a-heavy-j/rAFeFXgaqKhjwg"
+      ]
+    }
   },
   {
-    "answer": "1971",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Thaïlande",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-9862acf4100e32ae",
-      "family": "fact:cinema:haroldetmaude",
       "category": "cinema",
+      "family": "ghana-poster:3428a2c46bce",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Harold et Maude » ?",
-      "answer": "1971",
+      "poster": true,
+      "posterCard": "3428a2c46bce",
+      "posterPublisher": "Nubuke Foundation",
+      "imageAlt": "Une combattante armée d’une lame est peinte devant un halo de feu ; un deuxième portrait apparaît au-dessus.",
+      "prompt": "De quel pays vient Chocolate, le film d’arts martiaux de 2008 dont Zen est l’héroïne ?",
+      "answer": "Thaïlande",
       "options": [
-        "1967",
-        "1976",
-        "1973",
-        "1971"
+        "Thaïlande",
+        "Indonésie",
+        "Japon",
+        "Corée du Sud"
       ],
-      "explain": "Film de Hal Ashby, sorti en 1971.",
+      "aliases": [],
+      "explain": "Chocolate est un film thaïlandais réalisé par Prachya Pinkaew, où JeeJa Yanin incarne Zen.",
+      "imageCredit": "Nubuke Foundation",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Harold_et_Maude"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://artsandculture.google.com/asset/chocolate/SwH7SgEMtEibFA"
+      ]
+    }
   },
   {
-    "answer": "1994",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Robert E. Howard",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-42325665e7c677e7",
-      "family": "fact:cinema:lesroseauxsauvages",
       "category": "cinema",
+      "family": "ghana-poster:dd01f82d46e4",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Les Roseaux sauvages » ?",
-      "answer": "1994",
+      "poster": true,
+      "posterCard": "dd01f82d46e4",
+      "posterPublisher": "Poster House",
+      "imageAlt": "Un guerrier couronné, aux longs cheveux noirs, pose devant une épée dressée.",
+      "prompt": "Quel écrivain a créé Conan, le guerrier représenté sur cette affiche ?",
+      "answer": "Robert E. Howard",
       "options": [
-        "1994",
-        "1995",
-        "1997",
-        "2000"
+        "Robert E. Howard",
+        "Edgar Rice Burroughs",
+        "Fritz Leiber",
+        "Michael Moorcock"
       ],
-      "explain": "Film d’André Téchiné, sorti en 1994.",
+      "aliases": [],
+      "explain": "Robert E. Howard crée Conan dans les années 1930. Francisco peint ici le personnage incarné au cinéma par Arnold Schwarzenegger.",
+      "imageCredit": "Francisco · vers 1990 · Poster House",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Les_Roseaux_sauvages"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://posterhouse.org/exhibition/ghana/",
+        "https://posterhouse.org/event/docent-tour-14/"
+      ]
+    }
   },
   {
-    "answer": "1993",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Kid ’n Play",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-3e90533873498ce3",
-      "family": "fact:cinema:trueromance",
       "category": "cinema",
+      "family": "ghana-poster:5e60ff2312cb",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « True Romance » ?",
-      "answer": "1993",
+      "poster": true,
+      "posterCard": "5e60ff2312cb",
+      "posterPublisher": "Poster House",
+      "imageAlt": "Deux adolescents en tenue de fête dominent la silhouette d’une maison. L’un porte une très haute coupe à brosse.",
+      "prompt": "Quel duo de rap tient les deux rôles principaux de cette comédie de 1990 ?",
+      "answer": "Kid ’n Play",
       "options": [
-        "1985",
-        "1992",
-        "1988",
-        "1993"
+        "Kid ’n Play",
+        "Kris Kross",
+        "Eric B. & Rakim",
+        "DJ Jazzy Jeff & The Fresh Prince"
       ],
-      "explain": "Film de Tony Scott, sorti en 1993.",
+      "aliases": [],
+      "explain": "Dans House Party, Kid veut rejoindre la fête organisée par Play. Les deux rôles sont joués par les membres du duo Kid ’n Play.",
+      "imageCredit": "Sowwy · 1990 · Poster House",
       "sources": [
-        "https://fr.wikipedia.org/wiki/True_Romance"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=31",
+        "https://posterhouse.org/exhibition/ghana/"
+      ]
+    }
   },
   {
-    "answer": "1981",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Frère de sang (Basket Case)",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-abacfccdff08eeea",
-      "family": "fact:cinema:excalibur",
       "category": "cinema",
+      "family": "ghana-poster:7d6fe12e2f0e",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Excalibur » ?",
-      "answer": "1981",
+      "poster": true,
+      "posterCard": "7d6fe12e2f0e",
+      "posterPublisher": "Poster House",
+      "imageAlt": "Un jeune homme tient un panier en osier. Une créature aux dents découvertes soulève le couvercle.",
+      "prompt": "Dans quel film Duane transporte-t-il son frère Belial dans un panier ?",
+      "answer": "Frère de sang (Basket Case)",
       "options": [
-        "1980",
-        "1981",
-        "1973",
-        "1976"
+        "Frère de sang (Basket Case)",
+        "Ghoulies",
+        "La Mouche",
+        "Le Monstre est vivant"
       ],
-      "explain": "Film de John Boorman, sorti en 1981.",
+      "aliases": [],
+      "explain": "Le panier de Duane donne son titre anglais à Basket Case, le film de Frank Henenlotter sorti en 1982.",
+      "imageCredit": "Samuel Arts · vers 1990 · Poster House",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Excalibur_(film)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=28",
+        "https://posterhouse.org/event/basket-case-at-nitehawk-cinema/",
+        "https://posterhouse.org/blog/top-five-movies-in-baptized-by-beefcake/"
+      ]
+    }
   },
   {
-    "answer": "2006",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Ghost",
+    "aliases": [
+      "Mon fantôme d’amour"
+    ],
     "quiz": {
       "id": "bank1000-cinema-a3f3438141bc1526",
-      "family": "fact:cinema:davincicode",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Da Vinci Code » ?",
-      "answer": "2006",
-      "options": [
-        "2003",
-        "2008",
-        "2012",
-        "2006"
+      "family": "ghana-poster:73d07a1cf7c9",
+      "type": "write",
+      "poster": true,
+      "posterCard": "73d07a1cf7c9",
+      "posterPublisher": "Poster House",
+      "imageAlt": "Une silhouette auréolée de bleu se détache au-dessus d’un corps. Un homme tend les bras vers elle.",
+      "prompt": "Dans quel film Sam tente-t-il de protéger Molly avec l’aide d’une médium ?",
+      "answer": "Ghost",
+      "aliases": [
+        "Mon fantôme d’amour"
       ],
-      "explain": "Film de Ron Howard, sorti en 2006.",
+      "explain": "Patrick Swayze joue Sam et Demi Moore joue Molly dans Ghost (1990). La peinture reprend le lien entre les vivants et les morts.",
+      "imageCredit": "D.A. Jasper · vers 1990 · Poster House",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Da_Vinci_Code_(film)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=15",
+        "https://posterhouse.org/event/money-snakes-revenge-ghosts-a-tour-with-morbid-anatomy/",
+        "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf"
+      ]
+    }
   },
   {
-    "answer": "1972",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Les Barbarians",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-892c73794337ef53",
-      "family": "fact:cinema:laventurecestlaventure",
       "category": "cinema",
+      "family": "ghana-poster:2fa46737389d",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « L'aventure c'est l'aventure » ?",
-      "answer": "1972",
+      "poster": true,
+      "posterCard": "2fa46737389d",
+      "posterPublisher": "Poster House",
+      "imageAlt": "Deux guerriers aux cheveux longs croisent leurs épées. L’un porte un brassard rouge à clous.",
+      "prompt": "Dans quel film ces guerriers jumeaux affrontent-ils le tyran Kadar ?",
+      "answer": "Les Barbarians",
       "options": [
-        "1973",
-        "1975",
-        "1978",
-        "1972"
+        "Les Barbarians",
+        "Kalidor",
+        "Conan le Barbare",
+        "Dar l’invincible"
       ],
-      "explain": "Film de Claude Lelouch, sorti en 1972.",
+      "aliases": [],
+      "explain": "Les jumeaux Peter et David Paul jouent les deux guerriers dans Les Barbarians (The Barbarians, 1987).",
+      "imageCredit": "D.A. Jasper · 1995 · Poster House",
       "sources": [
-        "https://fr.wikipedia.org/wiki/L'aventure_c'est_l'aventure"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://posterhouse.org/wp-content/uploads/2019/04/PH_Exh_Ghana_Archive.pdf#page=14",
+        "https://posterhouse.org/event/drink-draw-beefcake-edition/",
+        "https://posterhouse.org/exhibition/ghana/"
+      ]
+    }
   },
   {
-    "answer": "1956",
+    "answer": "L’Attaque de la femme de 50 pieds",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-7cf814b87a8a9dcc",
-      "family": "fact:cinema:lemondedusilence",
       "category": "cinema",
+      "family": "classic-poster:050db46e9f327567",
+      "poster": true,
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Le Monde du silence » ?",
-      "answer": "1956",
+      "prompt": "Quel film de science-fiction montre cette géante au-dessus d’une autoroute ?",
+      "answer": "L’Attaque de la femme de 50 pieds",
+      "aliases": [],
       "options": [
-        "1956",
-        "1960",
-        "1953",
-        "1949"
+        "L’Attaque de la femme de 50 pieds",
+        "L’Homme qui rétrécit",
+        "Le Fantastique Homme colosse",
+        "La Femme qui rétrécit"
       ],
-      "explain": "Film documentaire français sorti en 1956.",
+      "image": "/quiz/posters/classic/050db46e9f327567.webp",
+      "imageAlt": "Une femme gigantesque tient une voiture dans la main au-dessus d’un échangeur routier.",
+      "revealImage": "/quiz/posters/classic/c0a57dbcbfe380a7.webp",
+      "imageCredit": "Reynold Brown, Allied Artists · 1958 · Domaine public aux États-Unis (copyright de l’affiche non renouvelé, selon la notice du fichier).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Le_Monde_du_silence_(film)"
+        "https://commons.wikimedia.org/wiki/File:Attackofthe50ftwoman.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Cette affiche de Reynold Brown annonce Attack of the 50 Foot Woman, sorti en 1958."
     },
     "aliases": []
   },
   {
-    "answer": "1957",
+    "answer": "La Petite Boutique des horreurs",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-61f3a8f1ebc4097f",
-      "family": "fact:cinema:lerockdubagne",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Le Rock du bagne » ?",
-      "answer": "1957",
-      "options": [
-        "1957",
-        "1952",
-        "1960",
-        "1964"
+      "family": "classic-poster:15f6dfe174e0bca2",
+      "poster": true,
+      "type": "write",
+      "prompt": "Quel film de Roger Corman met en scène un apprenti fleuriste et une plante carnivore ?",
+      "answer": "La Petite Boutique des horreurs",
+      "aliases": [
+        "The Little Shop of Horrors",
+        "Little Shop of Horrors",
+        "La Petite Boutique des horreurs de Roger Corman"
       ],
-      "explain": "Film américain de Richard Thorpe, sorti en 1957.",
+      "image": "/quiz/posters/classic/15f6dfe174e0bca2.webp",
+      "imageAlt": "Une plante aux mâchoires ouvertes se penche sur un homme au chapeau dans une boutique.",
+      "revealImage": "/quiz/posters/classic/8695e59771f36655.webp",
+      "imageCredit": "International Screen Service Corp. · 1960 · Domaine public aux États-Unis (copyright de l’affiche non renouvelé, selon la notice du fichier).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Le_Rock_du_bagne"
+        "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_-_Half-Sheet_poster.webp"
       ],
-      "reviewRevision": 2
+      "explain": "Cette affiche est celle du film de Roger Corman sorti en 1960, qui a ensuite inspiré la comédie musicale."
     },
-    "aliases": []
+    "aliases": [
+      "The Little Shop of Horrors",
+      "Little Shop of Horrors",
+      "La Petite Boutique des horreurs de Roger Corman"
+    ]
   },
   {
-    "answer": "2010",
+    "answer": "La Nuit de tous les mystères",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-e87c1239aa37eda5",
-      "family": "fact:cinema:arthur3laguerredesdeuxmondes",
       "category": "cinema",
+      "family": "classic-poster:73afa197d4fd3a57",
+      "poster": true,
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Arthur 3 : La Guerre des deux mondes » ?",
-      "answer": "2010",
+      "prompt": "Dans quel film Vincent Price invite-t-il cinq inconnus à passer la nuit dans une maison hantée ?",
+      "answer": "La Nuit de tous les mystères",
+      "aliases": [],
       "options": [
-        "2012",
-        "2006",
-        "2010",
-        "2015"
+        "La Nuit de tous les mystères",
+        "La Maison du diable",
+        "Le Désosseur de cadavres",
+        "Le Masque de la mort rouge"
       ],
-      "explain": "Film français de Luc Besson, sorti en 2010.",
+      "image": "/quiz/posters/classic/73afa197d4fd3a57.webp",
+      "imageAlt": "Un grand squelette tient une corde au-dessus d’une femme suspendue et d’une maison sinistre.",
+      "revealImage": "/quiz/posters/classic/7bb82b4ce8a1c3da.webp",
+      "imageCredit": "Reynold Brown, Allied Artists · 1958 · Domaine public aux États-Unis (copyright de l’affiche non renouvelé, selon la notice du fichier).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Arthur_3_:_La_Guerre_des_deux_mondes"
+        "https://commons.wikimedia.org/wiki/File:House_on_Haunted_Hill.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "William Castle a réalisé La Nuit de tous les mystères (House on Haunted Hill). L’affiche est datée de 1958 et le film est sorti aux États-Unis en 1959."
     },
     "aliases": []
   },
   {
-    "answer": "1985",
+    "answer": "1936",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-2c037802b75717cb",
-      "family": "fact:cinema:subway",
       "category": "cinema",
+      "family": "classic-poster:7e4aa7a58796f735",
+      "poster": true,
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Subway » ?",
-      "answer": "1985",
+      "prompt": "En quelle année est sorti ce film où Charlot travaille à la chaîne ?",
+      "answer": "1936",
+      "aliases": [],
       "options": [
-        "1988",
-        "1992",
-        "1980",
-        "1985"
+        "1929",
+        "1931",
+        "1936",
+        "1940"
       ],
-      "explain": "Film français de Luc Besson, sorti en 1985.",
+      "image": "/quiz/posters/classic/7e4aa7a58796f735.webp",
+      "imageAlt": "Un ouvrier moustachu en salopette lève les bras près de machines.",
+      "revealImage": "/quiz/posters/classic/e7b974dee34c46c2.webp",
+      "imageCredit": "Illustrateur non identifié ; affiche américaine d’exploitation · 1936 · Domaine public aux États-Unis (absence de renouvellement du copyright de l’affiche).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Subway_(film)"
+        "https://commons.wikimedia.org/wiki/File:Modern_Times_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Les Temps modernes est sorti en 1936. Charlot tente de suivre la cadence d’une usine."
     },
     "aliases": []
   },
   {
-    "answer": "Tom Hooper",
+    "answer": "Le Monde perdu",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-15b48b5123e0dd8c",
-      "family": "fact:cinema:lechevalierdemaisonrouge",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "Qui a réalisé « Le Discours d'un roi » (2010) ?",
-      "answer": "Tom Hooper",
-      "options": [
-        "Steve McQueen",
-        "Ron Howard",
-        "Tom Hooper",
-        "William Dieterle"
+      "family": "classic-poster:fa90bdf40c92ad65",
+      "poster": true,
+      "type": "write",
+      "prompt": "Quelle aventure de Conan Doyle suit des explorateurs sur un plateau peuplé de dinosaures ?",
+      "answer": "Le Monde perdu",
+      "aliases": [
+        "The Lost World",
+        "Lost World",
+        "Le Monde perdu de Conan Doyle"
       ],
-      "explain": "Le Discours d'un roi — Drame historique américano-australo-britannique réalisé par Tom Hooper, sorti en 2010.",
+      "image": "/quiz/posters/classic/fa90bdf40c92ad65.webp",
+      "imageAlt": "La mâchoire ouverte d’un grand reptile surgit sur fond bleu.",
+      "revealImage": "/quiz/posters/classic/ca5f976b70f555ad.webp",
+      "imageCredit": "First National Pictures · 1925 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Le_Discours_d'un_roi"
+        "https://commons.wikimedia.org/wiki/File:The_Lost_World_%281925%29_-_film_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Cette affiche est celle du Monde perdu de 1925, adaptation du roman d’Arthur Conan Doyle."
     },
-    "aliases": []
+    "aliases": [
+      "The Lost World",
+      "Lost World",
+      "Le Monde perdu de Conan Doyle"
+    ]
   },
   {
-    "answer": "1962",
+    "answer": "Notre-Dame de Paris",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-1a645527fb411ce6",
-      "family": "fact:cinema:legentlemandepsom",
       "category": "cinema",
+      "family": "classic-poster:cf57a3219c7e8d1d",
+      "poster": true,
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Le Gentleman d'Epsom » ?",
-      "answer": "1962",
+      "prompt": "Quel roman de Victor Hugo inspire le film où danse cette jeune bohémienne ?",
+      "answer": "Notre-Dame de Paris",
+      "aliases": [],
       "options": [
-        "1965",
-        "1963",
-        "1962",
-        "1968"
+        "Notre-Dame de Paris",
+        "L’Homme qui rit",
+        "Les Misérables",
+        "Les Travailleurs de la mer"
       ],
-      "explain": "Film de Gilles Grangier, sorti en 1962.",
+      "image": "/quiz/posters/classic/cf57a3219c7e8d1d.webp",
+      "imageAlt": "Une danseuse se cambre devant une foule, une petite chèvre à ses pieds.",
+      "revealImage": "/quiz/posters/classic/7d3e788cc1e186c7.webp",
+      "imageCredit": "Universal Pictures · 1923 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Le_Gentleman_d'Epsom"
+        "https://commons.wikimedia.org/wiki/File:The_Hunchback_of_Notre_Dame_%28theatrical_poster%2C_1923%29.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Le film de 1923 adapte Notre-Dame de Paris. Lon Chaney y joue Quasimodo et Patsy Ruth Miller, Esmeralda."
     },
     "aliases": []
   },
   {
-    "answer": "Steve Loter",
+    "answer": "Le Cabinet du docteur Caligari",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-e86ff1245fa327e5",
-      "family": "fact:cinema:kimpossiblelacledutemps",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "Qui a réalisé « Kim Possible : La Clé du temps » ?",
-      "answer": "Steve Loter",
-      "options": [
-        "Chris Columbus",
-        "Steve Loter",
-        "William Wyler",
-        "David Lean"
+      "family": "classic-poster:b533d1ee611e6a7f",
+      "poster": true,
+      "type": "write",
+      "prompt": "Quel film expressionniste met en scène le somnambule Cesare ?",
+      "answer": "Le Cabinet du docteur Caligari",
+      "aliases": [
+        "Le Cabinet du Dr Caligari",
+        "Das Cabinet des Dr. Caligari",
+        "Caligari",
+        "Cabinet de Caligari",
+        "The Cabinet of Dr. Caligari"
       ],
-      "explain": "Kim Possible : La Clé du temps — Téléfilm d'animation de Steve Loter (2003).",
+      "image": "/quiz/posters/classic/b533d1ee611e6a7f.webp",
+      "imageAlt": "Une silhouette sombre se penche sur un corps, au milieu de lignes brisées.",
+      "revealImage": "/quiz/posters/classic/62881908af4f4c72.webp",
+      "imageCredit": "Atelier Ledl Bernhard (Rudolf Ledl et Fritz Bernhard) · 1920 · Domaine public européen et américain (les deux illustrateurs sont morts en 1945 ; affiche de 1920).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Kim_Possible_:_La_Clé_du_temps"
+        "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.JPG"
       ],
-      "reviewRevision": 2
+      "explain": "Cette affiche de 1920 emploie les perspectives anguleuses du film de Robert Wiene."
     },
-    "aliases": []
+    "aliases": [
+      "Le Cabinet du Dr Caligari",
+      "Das Cabinet des Dr. Caligari",
+      "Caligari",
+      "Cabinet de Caligari",
+      "The Cabinet of Dr. Caligari"
+    ]
   },
   {
-    "answer": "Astérix et les Vikings",
+    "answer": "Monte là-dessus !",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-7f5f8dd2f147ab07",
-      "family": "fact:cinema:asterixetlesvikings",
       "category": "cinema",
+      "family": "classic-poster:c4fd57383da6e5e1",
+      "poster": true,
       "type": "qcm",
-      "prompt": "De quel film s’agit-il ?\nLong métrage d'animation, réalisé par Stefan Fjeldmark et Jesper Møller, sorti en 2006.",
-      "answer": "Astérix et les Vikings",
+      "prompt": "Dans quelle comédie Harold Lloyd finit-il suspendu à une horloge ?",
+      "answer": "Monte là-dessus !",
+      "aliases": [],
       "options": [
-        "Astérix et les Vikings",
-        "Les Aventures de Petit Gourou",
-        "La ferme se rebelle",
-        "Star Wars: The Clone Wars"
+        "Monte là-dessus !",
+        "Vive le sport !",
+        "Le Mécano de la Générale",
+        "Les Fiancées en folie"
       ],
-      "explain": "Astérix et les Vikings — Long métrage d'animation, réalisé par Stefan Fjeldmark et Jesper Møller, sorti en 2006.",
+      "image": "/quiz/posters/classic/c4fd57383da6e5e1.webp",
+      "imageAlt": "Une foule se presse devant le comptoir d’un grand magasin.",
+      "revealImage": "/quiz/posters/classic/fa97bd7fe9315ead.webp",
+      "imageCredit": "Illustrateur non identifié ; affiche américaine d’exploitation · 1923 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Astérix_et_les_Vikings"
+        "https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Dans Monte là-dessus ! (Safety Last!), Harold Lloyd travaille dans un grand magasin avant de gravir la façade."
     },
     "aliases": []
   },
   {
-    "answer": "1956",
+    "answer": "Le Fantôme de l’Opéra",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-0defc809b54b4644",
-      "family": "fact:cinema:siparisnousetaitconte",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Si Paris nous était conté » ?",
-      "answer": "1956",
-      "options": [
-        "1959",
-        "1951",
-        "1956",
-        "1963"
+      "family": "classic-poster:de15511d910b5355",
+      "poster": true,
+      "type": "write",
+      "prompt": "Quel film avec Lon Chaney se déroule dans les coulisses du palais Garnier ?",
+      "answer": "Le Fantôme de l’Opéra",
+      "aliases": [
+        "The Phantom of the Opera",
+        "Phantom of the Opera",
+        "Le Fantôme de l’Opéra de Paris"
       ],
-      "explain": "Film français de Sacha Guitry, sorti en 1956.",
+      "image": "/quiz/posters/classic/de15511d910b5355.webp",
+      "imageAlt": "Une silhouette vêtue de rouge domine les toits et un dôme parisien.",
+      "revealImage": "/quiz/posters/classic/2b777011c0fea4dc.webp",
+      "imageCredit": "Universal Pictures · 1925 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Si_Paris_nous_était_conté"
+        "https://commons.wikimedia.org/wiki/File:Phantom_of_the_opera_1925_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Lon Chaney incarne le mystérieux occupant des souterrains de l’opéra de Paris dans le film de 1925."
     },
-    "aliases": []
+    "aliases": [
+      "The Phantom of the Opera",
+      "Phantom of the Opera",
+      "Le Fantôme de l’Opéra de Paris"
+    ]
   },
   {
-    "answer": "Les Bronzés",
+    "answer": "La Passion de Jeanne d’Arc",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-ed52bb841615a2d9",
-      "family": "fact:cinema:lesbronzes",
       "category": "cinema",
+      "family": "classic-poster:dab7837ff7991e7f",
+      "poster": true,
       "type": "qcm",
-      "prompt": "De quel film s’agit-il ?\nFilm de Patrice Leconte, sorti en 1978.",
-      "answer": "Les Bronzés",
+      "prompt": "Quel film de Carl Theodor Dreyer reconnais-tu sur cette affiche ?",
+      "answer": "La Passion de Jeanne d’Arc",
+      "aliases": [],
       "options": [
-        "Les Bronzés",
-        "Mary Poppins",
-        "Chinatown",
-        "Bernard et Bianca au pays des kangourous"
+        "La Passion de Jeanne d’Arc",
+        "Le Procès de Jeanne d’Arc",
+        "La Merveilleuse Vie de Jeanne d’Arc",
+        "Jeanne la Pucelle"
       ],
-      "explain": "Les Bronzés — Film de Patrice Leconte, sorti en 1978.",
+      "image": "/quiz/posters/classic/dab7837ff7991e7f.webp",
+      "imageAlt": "Un visage tourné vers le ciel est entouré de flammes et de figures en retrait.",
+      "revealImage": "/quiz/posters/classic/7a53514937b82aa6.webp",
+      "imageCredit": "Eloquent Press, N. Morgillo (New York) ; tirage conservé à la Library of Congress, cph.3g13504 · 1929 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Les_Bronzés"
+        "https://commons.wikimedia.org/wiki/File:The_Passion_of_Joan_of_Arc_%281928%29_English_Poster.png",
+        "https://hdl.loc.gov/loc.pnp/cph.3g13504"
       ],
-      "reviewRevision": 2
+      "explain": "Renée Falconetti joue Jeanne dans le film muet de Dreyer, sorti en 1928. Cette affiche américaine date de 1929."
     },
     "aliases": []
   },
   {
-    "answer": "2002",
+    "answer": "Le Kid",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-b2cf4663af7dbe2a",
-      "family": "fact:cinema:lessentiersdelaperdition",
       "category": "cinema",
-      "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Les Sentiers de la perdition » ?",
-      "answer": "2002",
-      "options": [
-        "2009",
-        "2002",
-        "1997",
-        "2005"
+      "family": "classic-poster:6d349fb1c6e14be5",
+      "poster": true,
+      "type": "write",
+      "prompt": "Quel film de Chaplin montre ce duo ?",
+      "answer": "Le Kid",
+      "aliases": [
+        "The Kid",
+        "Le Gosse"
       ],
-      "explain": "Film de Sam Mendes, sorti en 2002.",
+      "image": "/quiz/posters/classic/6d349fb1c6e14be5.webp",
+      "imageAlt": "Un homme serre un petit garçon contre lui.",
+      "revealImage": "/quiz/posters/classic/d1f461b7d7dbe2b2.webp",
+      "imageCredit": "First National · 1921 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Les_Sentiers_de_la_perdition_(film)"
+        "https://commons.wikimedia.org/wiki/File:The_Kid_%281921%29_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "Le Kid réunit Charlie Chaplin et Jackie Coogan dans le rôle de l’enfant recueilli par Charlot."
     },
-    "aliases": []
+    "aliases": [
+      "The Kid",
+      "Le Gosse"
+    ]
   },
   {
-    "answer": "2010",
+    "answer": "La Ruée vers l’or",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
     "quiz": {
       "id": "bank1000-cinema-cf6fc26c8e98d7bd",
-      "family": "fact:cinema:tronlheritage",
       "category": "cinema",
+      "family": "classic-poster:472284f0637a8351",
+      "poster": true,
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Tron : L'Héritage » ?",
-      "answer": "2010",
+      "prompt": "Dans quel film Charlot cherche-t-il fortune dans le Klondike ?",
+      "answer": "La Ruée vers l’or",
+      "aliases": [],
       "options": [
-        "2005",
-        "2002",
-        "2010",
-        "2009"
+        "La Ruée vers l’or",
+        "Les Lumières de la ville",
+        "La Croisière du Navigator",
+        "L’Opinion publique"
       ],
-      "explain": "Film de science-fiction américain sorti en 2010.",
+      "image": "/quiz/posters/classic/472284f0637a8351.webp",
+      "imageAlt": "Un vagabond emmitouflé, assis dans une petite cabane en bois.",
+      "revealImage": "/quiz/posters/classic/04590f0e9f9dd96f.webp",
+      "imageCredit": "Charles Chaplin Productions / United Artists · 1925 · Domaine public aux États-Unis (publication antérieure à 1931).",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Tron_:_L'Héritage"
+        "https://commons.wikimedia.org/wiki/File:Gold_rush_poster.jpg"
       ],
-      "reviewRevision": 2
+      "explain": "La cabane du prospecteur est au cœur de La Ruée vers l’or, réalisé par Charlie Chaplin."
     },
     "aliases": []
   },

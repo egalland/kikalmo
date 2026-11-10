@@ -1,8 +1,8 @@
 {
-  "version": "2026-11-10-quiz-ecoute",
+  "version": "2026-11-10-quiz-affiches",
   "counts": {
     "quiz-general": 13000,
-    "quiz-general-qcm": 10866,
+    "quiz-general-qcm": 10860,
     "quiz-general-rebus": 78,
     "quiz-cinema": 1000,
     "quiz-people": 1000,
