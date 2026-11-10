@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 // This migration created the initial 1,000-question pools. Later editorial editions
 // update records in place and own the live category counts.
-if (existsSync('lib/quiz-bank-info.json') && read('lib/quiz-bank-info.json')?.version === '2026-11-10-quiz-illustrated') {
+if (existsSync('lib/quiz-bank-info.json') && ['2026-11-10-quiz-illustrated','2026-11-10-quiz-ecoute'].includes(read('lib/quiz-bank-info.json')?.version)) {
  console.log('The 1,000-question pools already exist and have been revised.');
  process.exit(0);
 }

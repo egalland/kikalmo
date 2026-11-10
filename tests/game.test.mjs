@@ -87,7 +87,9 @@ for(const [index,entry] of QUESTIONS.entries()){
  if(q.items)assert.deepEqual(correction.quiz.solutionOrder,q.items,q.id);
 }
 for (const format of ['qcm','write','match','order','rebus','estimate']) assert.ok(formats.has(format), format);
-let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);quiz=advance(quiz,now+10000);
+let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);
+quiz.deck[0]=QUESTIONS.findIndex(row=>row.quiz?.type==='qcm'&&!row.quiz.image&&!row.quiz.audio);
+quiz=advance(quiz,now+10000);
 assert.equal(submit(quiz,'quiz','not an option',now+11000),'invalid');assert.ok(!quiz.players[0].answered);
 assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'invalid');assert.ok(!quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
 quiz.players[0].seen=now+24999;quiz=advance(quiz,now+24999);assert.equal(quiz.phase,'guess');
@@ -99,6 +101,36 @@ for(const elapsed of [0,7000,10000,14999]){
 }
 assert.equal(submit(quiz,'quiz',QUESTIONS[quiz.deck[0]].answer,quiz.started+15000),'wait');
 quiz.players[0].seen=now+25000;quiz=advance(quiz,now+25000);assert.equal(quiz.phase,'reveal');assert.equal(quiz.deadline,now+30000);
+// Each real question opens with one shared deadline; half the allotted time
+// earns the same points regardless of the interaction needed to answer.
+const timings=[
+ ['qcm',15000,q=>q.type==='qcm'&&!q.image&&!q.audio],
+ ['tf',15000,q=>q.type==='tf'],['intruder',15000,q=>q.type==='intruder'],
+ ['write',20000,q=>q.type==='write'&&!q.image&&!q.audio],
+ ['estimate',20000,q=>q.type==='estimate'],['image QCM',20000,q=>q.type==='qcm'&&q.image],
+ ['image write',20000,q=>q.type==='write'&&q.image],
+ ['audio QCM',25000,q=>q.type==='qcm'&&q.audio],['audio write',25000,q=>q.type==='write'&&q.audio],
+ ['rebus',25000,q=>q.type==='rebus'],['order',30000,q=>q.type==='order'],['match',35000,q=>q.type==='match'],
+];
+for (const [label,duration,accept] of timings) {
+ const index=QUESTIONS.findIndex(row=>row.quiz&&accept(row.quiz));assert.notEqual(index,-1,label);
+ const question=QUESTIONS[index].quiz;
+ const state={...fresh(),players:[player('a',now),player('b',now)],phase:'countdown',deadline:now,deck:[index]};
+ advance(state,now);
+ assert.equal(state.deadline,now+duration,label);
+ const midpoint=now+duration/2;state.players.forEach(p=>p.seen=midpoint);
+ advance(state,midpoint);
+ const visible=view(state,'b',midpoint);
+ assert.equal(visible.roundDurationMs,duration,label);
+ assert.equal(visible.deadline-visible.serverNow,duration/2,label);
+ const answer=question.pairs?JSON.stringify(question.pairs.map(pair=>pair[1])):question.items?JSON.stringify(question.items):question.type==='estimate'?String(question.number):question.answer;
+ assert.equal(submit(state,'a',answer,midpoint),'correct',label);
+ assert.equal(state.players[0].gain,550,label);
+ assert.equal(submit(state,'b',answer,now+duration),'wait',label);
+}
+const inherited={...fresh(),phase:'guess',round:1,started:now,deadline:now+15000,deck:[QUESTIONS.findIndex(row=>row.quiz?.type==='match')],players:[player('a',now)]};
+advance(inherited,now+1000);
+assert.equal(view(inherited,'a',now+1000).roundDurationMs,15000,'An already running pre-upgrade round keeps its original timing');
 // Materialize media on actual round views; the URL must work for nested asset paths.
 for (const [index, {quiz:q}] of QUESTIONS.entries()) {
  if (!q || !(q.image || q.audio)) continue;

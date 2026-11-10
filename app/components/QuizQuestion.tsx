@@ -7,7 +7,7 @@ import {QUIZ_FORMATS} from '../../lib/quiz-formats';
 
 export type QuizPrompt = {
   sources?: string[]; id: string; type: string; prompt: string; visual?: string;
-  tune?: string; src?: string; image?: string; imageAlt?: string; audio?: string; audioLabel?: string;
+  tune?: string; src?: string; image?: string; imageAlt?: string; audio?: string; audioLabel?: string; audioRole?: 'title' | 'ear';
   options?: string[]; items?: string[]; pairLabels?: string[]; pairOptions?: string[];
   unit?: string; tolerance?: number; explain?: string; solutionPairs?: string[][]; solutionOrder?: string[];
 };
@@ -22,6 +22,8 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
   const voices = useRef<OscillatorNode[]>([]);
   const generation = useRef(0);
   const [playing, setPlaying] = useState(false);
+  const [heard, setHeard] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
   const [error, setError] = useState('');
   function stop() {
     generation.current++;
@@ -37,6 +39,7 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
     stop();
     const sequence = generation.current;
     setError('');
+    setNeedsTap(false);
     try {
       if (media.current) {
         media.current.currentTime = 0;
@@ -70,9 +73,11 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
         const last = voices.current.at(-1);
         if (last) last.onended = () => setPlaying(false);
       }
-      if (generation.current === sequence) setPlaying(true);
+      if (generation.current === sequence) {setPlaying(true);setHeard(true);}
     } catch {
-      if (!automatic && generation.current === sequence) setError('Lecture impossible. Réessaie pour écouter.');
+      if (generation.current !== sequence) return;
+      if (automatic) setNeedsTap(true);
+      else setError('Lecture impossible. Appuie à nouveau sur Écouter.');
     }
   }
   useEffect(() => {
@@ -83,8 +88,9 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
   return <div className="quiz-player">
     {q.audio && <audio ref={media} src={q.audio} preload="auto" onEnded={() => setPlaying(false)} />}
     <button type="button" className="quiz-listen" onClick={() => playing ? stop() : void play(false)}>
-      <span aria-hidden="true">{playing ? '■' : '▶'}</span> {playing ? 'Arrêter l’extrait' : q.audioLabel || 'Écouter la mélodie'}
+      <span aria-hidden="true">{playing ? '■' : '▶'}</span> {playing ? 'Arrêter l’extrait' : heard ? 'Réécouter l’extrait' : q.audioLabel || 'Écouter la mélodie'}
     </button>
+    {needsTap && <p role="status">Appuie sur Écouter pour lancer le son.</p>}
     {error && <p role="alert">{error}</p>}
   </div>;
 }
@@ -129,7 +135,7 @@ export default function QuizQuestion({question: q, roundKey, sending, disabled, 
   if (reveal) return <div className="quiz-question"><QuizCorrection q={q} answer={answer} pairs={disabled ? submittedPairs : undefined} choice={disabled ? choice : undefined}/></div>;
   const picture = q.image || q.src;
   return <div className="quiz-question" data-type={q.type}>
-    <span className="category-chip">{QUIZ_FORMATS[q.type] || q.type}</span>
+    <span className="category-chip">{q.audio ? q.audioRole === 'ear' ? 'À l’écoute' : 'Blind test' : QUIZ_FORMATS[q.type] || q.type}</span>
     <h2>{q.prompt}</h2>
     {q.visual && q.type !== 'rebus' && <div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
     {picture && <img className={'quiz-image' + (q.type === 'rebus' ? ' quiz-rebus-image' : '')} src={picture} alt={q.imageAlt || (q.type === 'rebus' ? 'Images du rébus, à lire de gauche à droite' : 'Illustration à identifier')}/>}
