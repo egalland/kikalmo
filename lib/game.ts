@@ -22,10 +22,15 @@ function maskGuides(s:string){return s.trim().split(/\s+/).flatMap((word,index)=
 export const ROUND_DURATION_MS=25000;
 export const QUIZ_ROUND_DURATION_MS=15000;
 export const ROUND_HINT_DELAY_MS=10000;
-export type QuizData={sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
+export type QuizData={image?:string;imageAlt?:string;audio?:string;audioLabel?:string;sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
 export type Question={quiz?:QuizData;answer:string;theme:string;wiki:string;hint:string;aliases?:string[];wikiEn?:string;illustration?:{url:string|null;page:string|null;credit:string}};
 export const QUESTIONS:Question[]=questionBank as Question[];
 const NORMALIZED_ANSWERS=QUESTIONS.map(q=>normalize(q.answer));
+const ANSWERS_BY_THEME=new Map<string,Set<string>>();
+for(const [index,question] of QUESTIONS.entries()){
+ const known=ANSWERS_BY_THEME.get(question.theme)||new Set<string>();
+ known.add(NORMALIZED_ANSWERS[index]);ANSWERS_BY_THEME.set(question.theme,known);
+}
 const QUIZ_POOLS=new Map<string,number[]>();
 for(const [index,q] of QUESTIONS.entries())if(q.quiz){for(const room of ['quiz-general','quiz-'+q.quiz.category,...(q.quiz.type==='qcm'?['quiz-general-qcm']:[]),...(q.quiz.type==='rebus'?['quiz-general-rebus']:[])]){const pool=QUIZ_POOLS.get(room)||[];pool.push(index);QUIZ_POOLS.set(room,pool);}}
 
@@ -60,18 +65,40 @@ export function begin(s:State,room:string,now:number){
  const quizRoom=room.startsWith('quiz-');
  const pool=quizRoom?(QUIZ_POOLS.get(room)||[]):ACCESSIBLE_QUESTION_INDEXES.filter(i=>room==='general'||QUESTIONS[i].theme===room);
  const window=[...recent];
- const available=()=>{const excluded=new Set(window.map(i=>NORMALIZED_ANSWERS[i]));return pool.filter(i=>!excluded.has(NORMALIZED_ANSWERS[i]));};
+ const rotationKey=(index:number)=>{
+  const record=QUESTIONS[index].quiz;
+  return record?.image||record?.audio||record?.family||NORMALIZED_ANSWERS[index];
+ };
+ const available=()=>{
+  const excluded=new Set(window.map(rotationKey));
+  return pool.filter(index=>!excluded.has(rotationKey(index)));
+ };
  let candidates=available();
- // Release only the oldest exclusions when a small room exhausts its familiar words.
- while(new Set(candidates.map(i=>normalize(QUESTIONS[i].answer))).size<10&&window.length){window.shift();candidates=available();}
+ while(new Set(candidates.map(rotationKey)).size<10&&window.length){window.shift();candidates=available();}
  const random=new Uint32Array(candidates.length);for(let offset=0;offset<random.length;offset+=16384)crypto.getRandomValues(random.subarray(offset,Math.min(random.length,offset+16384)));
  for(let i=candidates.length-1;i>0;i--){const j=random[i]%(i+1);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
  if(quizRoom&&!['quiz-general-qcm','quiz-general-rebus'].includes(room)){
-  const firstByType=new Map<string,number>();for(const i of candidates){const type=QUESTIONS[i].quiz!.type;if(!firstByType.has(type))firstByType.set(type,i);}
-  const varied=[...firstByType.values()];candidates=[...varied,...candidates.filter(i=>!varied.includes(i))];
+  const firstByFormat=new Map<string,number>();
+  for(const index of candidates){
+   const quiz=QUESTIONS[index].quiz!;
+   const format=quiz.audio?'audio':quiz.type==='rebus'?'rebus':quiz.image?'image':quiz.type;
+   if(!firstByFormat.has(format))firstByFormat.set(format,index);
+  }
+  const featured=new Set(firstByFormat.values());
+  candidates=[...featured,...candidates.filter(index=>!featured.has(index))];
  }
  const chosen=new Set<string>();s.deck=[];
- for(const i of candidates){const key=quizRoom?(QUESTIONS[i].quiz!.family||normalize(QUESTIONS[i].answer)):normalize(QUESTIONS[i].answer);if(!chosen.has(key)){chosen.add(key);s.deck.push(i);if(s.deck.length===10)break;}}
+ for(const index of candidates){
+  const key=rotationKey(index);
+  if(chosen.has(key))continue;
+  chosen.add(key);s.deck.push(index);
+  if(s.deck.length===10)break;
+ }
+ if(quizRoom){
+  // Vary the order too, so the same format does not always open the match.
+  const roundRandom=crypto.getRandomValues(new Uint32Array(s.deck.length));
+  for(let i=s.deck.length-1;i>0;i--){const j=roundRandom[i]%(i+1);[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]];}
+ }
  s.recentQuestions=recent;s.game=crypto.randomUUID();s.telemetryMatchStarted=now;s.round=0;s.phase='countdown';s.deadline=now+10000;s.solveCount=0;s.players.forEach(p=>{p.score=0;p.solved=false;p.answered=false;p.solveRank=undefined;p.gain=0;p.tries=0;});
 }
 /** Strict majority among connected players; raw voter identities stay on the server. */
@@ -130,7 +157,7 @@ export function advance(s:State,now:number){
 // Optimal string alignment distance also handles swapped neighbouring letters.
 export function distance(a:string,b:string){const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=0;i<=a.length;i++)d[i][0]=i;for(let j=0;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];}
 export function matchAnswer(answer:string,q:Question){const n=normalize(answer);if(!n)return 'incorrect';const variants=[q.answer,...q.aliases||[]].map(normalize);if(variants.includes(n))return 'correct';// A different valid bank answer must not be accepted as a typo.
-const another=QUESTIONS.some(other=>other!==q&&other.theme===q.theme&&normalize(other.answer)===n);let close=false;for(const v of variants){if(Math.abs(n.length-v.length)>2)continue;const d=distance(n,v);const tolerance=v.length>=8?1:0;if(d<=tolerance&&!another)return 'correct';if(d<=Math.max(1,tolerance+1)&&n.length>=3)close=true;}return close?'close':'incorrect';}
+const another=ANSWERS_BY_THEME.get(q.theme)?.has(n);let close=false;for(const v of variants){if(Math.abs(n.length-v.length)>2)continue;const d=distance(n,v);const tolerance=v.length>=8?1:0;if(d<=tolerance&&!another)return 'correct';if(d<=Math.max(1,tolerance+1)&&n.length>=3)close=true;}return close?'close':'incorrect';}
 function matchQuiz(input:string,q:QuizData):string {
  if(input==='{"pass":true}')return 'invalid';
  if(['qcm','intruder','tf'].includes(q.type))return q.options?.includes(input)?(input===q.answer?'correct':'incorrect'):'invalid';
@@ -138,22 +165,37 @@ function matchQuiz(input:string,q:QuizData):string {
   let values:unknown;try{values=JSON.parse(input);}catch{return 'invalid';}
   const expected=q.type==='order'?q.items!:q.pairs!.map(pair=>pair[1]);
   if(!Array.isArray(values)||values.length!==expected.length||values.some(v=>typeof v!=='string'))return 'invalid';
-  if(q.type==='order'&&new Set(values).size!==expected.length||values.some(v=>!expected.includes(v)))return 'invalid';
+  if(new Set(values).size!==expected.length||values.some(v=>!expected.includes(v)))return 'invalid';
   return values.every((v,i)=>v===expected[i])?'correct':'incorrect';
  }
  if(q.type==='estimate'){
   const value=Number(input.replace(',','.'));
   return input.trim()&&Number.isFinite(value)?(Math.abs(value-q.number!)<=q.tolerance!?'correct':'incorrect'):'invalid';
  }
- return matchAnswer(input,{answer:q.answer,aliases:q.aliases,theme:'',wiki:'',hint:''});
+ const withoutArticle=(text:string)=>normalize(text.trim().replace(/^(?:(?:le|la|les|un|une|des|the) +|l['’])/i,''));
+ const guess=withoutArticle(input);
+ const answers=[q.answer,...q.aliases||[]];
+ if(guess&&answers.some(answer=>withoutArticle(answer)===guess))return 'correct';
+ return matchAnswer(input,{answer:q.answer,aliases:q.aliases,theme:'quiz-'+q.category,wiki:'',hint:''});
 }
 function quizView(q:QuizData,s:State,now:number){
  const revealed=s.phase==='reveal'||s.phase==='podium';
  // Order answers and association mappings stay on the server until reveal.
- const scramble=(values:string[])=>[...values].sort((a,b)=>normalize(a).localeCompare(normalize(b),'fr'));
- return {id:q.id,type:q.type,prompt:q.prompt,visual:q.visual,tiles:q.tiles?.map(t=>[t[0]]),tune:q.tune,src:q.src?'/quiz/'+q.src.split('/').pop():undefined,
- options:q.options? quizOptions(q.options,s.game+q.id):undefined,items:q.items?scramble(q.items):undefined,pairLabels:q.pairs?.map(p=>p[0]),pairOptions:q.pairs?scramble(q.pairs.map(p=>p[1])):undefined,unit:q.unit,tolerance:q.tolerance,
- ...(revealed?{explain:q.explain,sources:q.sources}:{} )};
+ const seed=s.game+q.id;
+ const scramble=(values:string[])=>{
+  const shuffled=quizOptions(values,seed);
+  if(shuffled.length>1&&shuffled.every((v,i)=>v===values[i]))shuffled.push(shuffled.shift()!);
+  return shuffled;
+ };
+ return {
+  id:s.game+'-'+s.round,type:q.type,prompt:q.prompt,visual:q.visual,
+  image:q.image,imageAlt:q.imageAlt,audio:q.audio,audioLabel:q.audioLabel,
+  tiles:q.tiles?.map(t=>[t[0]]),tune:q.tune,src:q.src?'/quiz/'+q.src.split('/').pop():undefined,
+  options:q.options?quizOptions(q.options,seed):undefined,items:q.items?scramble(q.items):undefined,
+  pairLabels:q.pairs?.map(p=>p[0]),pairOptions:q.pairs?scramble(q.pairs.map(p=>p[1])):undefined,
+  unit:q.unit,tolerance:q.tolerance,
+  ...(revealed?{explain:q.explain,sources:q.sources,solutionPairs:q.pairs,solutionOrder:q.items}:{})
+ };
 }
 function quizOptions(options:string[],seed:string){
  let hash=0;for(const letter of seed)hash=(hash*31+letter.charCodeAt(0))|0;
@@ -161,7 +203,7 @@ function quizOptions(options:string[],seed:string){
 }
 function append(s:State,p:Player,text:string,kind:Message['kind'],now:number,privateMessage=false,result?:'incorrect'|'close'){s.messages=[...(s.messages||[]),{id:crypto.randomUUID(),player:p.id.slice(0,8),name:p.name,text,kind,game:s.game,round:s.round,private:privateMessage,at:now,...(result?{result}:{}),...(kind==='correct'?{solveRank:p.solveRank}:{})}].slice(-100);}
 export function communicate(s:State,id:string,text:string,now:number,emote=false){const p=s.players.find(x=>x.id===id);if(!p)return 'wait';if(emote){if(!EMOTES.includes(text as any))return 'invalid';p.reaction={id:crypto.randomUUID(),text,at:now};return 'sent';}if(s.phase==='guess'&&!p.solved&&!p.answered||s.phase==='empty')return 'wait';const clean=text.trim().slice(0,200);if(!clean)return 'wait';append(s,p,clean,'chat',now,s.phase==='guess');return 'sent';}
-export function submit(s:State,id:string,answer:string,now:number){const p=s.players.find(x=>x.id===id);if(s.phase!=='guess'||now>=s.deadline||!p||p.solved||p.answered)return 'wait';p.tries++;const q=QUESTIONS[s.deck[s.round-1]];const result=q.quiz?matchQuiz(answer,q.quiz):matchAnswer(answer,q);if(q.quiz&&(['qcm','intruder','tf','order','match','estimate'].includes(q.quiz.type)&&result!=='invalid'))p.answered=true;if(result==='invalid')return result;let coins:CoinProgress|undefined;if(normalize(answer)){s.coinProgress??={};coins=s.coinProgress[id]??={attempts:[],solo:[],first:[]};if(!coins.attempts.includes(s.round))coins.attempts.push(s.round);}if(result==='correct'){s.solveCount=(s.solveCount??s.players.filter(x=>x.solved).length)+1;p.solveRank=s.solveCount;if(coins){if(s.players.length===1){if(!coins.solo.includes(s.round)&&!coins.first.includes(s.round))coins.solo.push(s.round);}else if(p.solveRank===1&&!coins.first.includes(s.round)&&!coins.solo.includes(s.round))coins.first.push(s.round);}p.solved=true;p.gain=Math.max(100,Math.round(1000-900*Math.max(0,now-s.started)/(s.deadline-s.started||ROUND_DURATION_MS)));p.score+=p.gain;append(s,p,(p.solveRank===1?'a trouvé en premier ! +':'a trouvé ! +')+p.gain+' points','correct',now);return 'correct';}append(s,p,q.quiz&&['order','match'].includes(q.quiz.type)?'A proposé une combinaison.':answer.trim().slice(0,200),'guess',now,false,result as 'incorrect'|'close');return result;}
+export function submit(s:State,id:string,answer:string,now:number){const p=s.players.find(x=>x.id===id);if(s.phase!=='guess'||now>=s.deadline||!p||p.solved||p.answered)return 'wait';const q=QUESTIONS[s.deck[s.round-1]];const result=q.quiz?matchQuiz(answer,q.quiz):matchAnswer(answer,q);if(q.quiz&&(['qcm','intruder','tf','order','match','estimate'].includes(q.quiz.type)&&result!=='invalid'))p.answered=true;if(result==='invalid')return result;p.tries++;let coins:CoinProgress|undefined;if(normalize(answer)){s.coinProgress??={};coins=s.coinProgress[id]??={attempts:[],solo:[],first:[]};if(!coins.attempts.includes(s.round))coins.attempts.push(s.round);}if(result==='correct'){s.solveCount=(s.solveCount??s.players.filter(x=>x.solved).length)+1;p.solveRank=s.solveCount;if(coins){if(s.players.length===1){if(!coins.solo.includes(s.round)&&!coins.first.includes(s.round))coins.solo.push(s.round);}else if(p.solveRank===1&&!coins.first.includes(s.round)&&!coins.solo.includes(s.round))coins.first.push(s.round);}p.solved=true;p.gain=Math.max(100,Math.round(1000-900*Math.max(0,now-s.started)/(s.deadline-s.started||ROUND_DURATION_MS)));p.score+=p.gain;append(s,p,(p.solveRank===1?'a trouvé en premier ! +':'a trouvé ! +')+p.gain+' points','correct',now);return 'correct';}if(!q.quiz)append(s,p,answer.trim().slice(0,200),'guess',now,false,result as 'incorrect'|'close');return result;}
 const clueKey=(q:Question)=>q.theme+':'+normalize(q.answer);
 export function roundHint(q:Question){
  const candidates=[q.answer,...q.aliases||[]].map(normalize).filter(a=>a.length>=3);

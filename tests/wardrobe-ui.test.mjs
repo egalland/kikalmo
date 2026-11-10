@@ -20,11 +20,13 @@ try{
  render();render();
  const checks=()=>flatten(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');
  const catalog=()=>flatten(tree).filter(n=>n.props?.['aria-label']?.startsWith('Examiner '));
- assert.equal(catalog().length,57,'Default view must contain all 57 available items');assert.ok(checks().every(n=>n.props.checked));
- checks()[1].props.onChange();render();assert.ok(catalog().length>10&&catalog().length<57);assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));
+ const permanentItems = 48; // Includes the two permanent Fsociety and Dark Army masks.
+ const halloweenItems = permanentItems + 11;
+ assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
+ checks()[1].props.onChange();render();assert.ok(catalog().length>10&&catalog().length<halloweenItems);assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));
  checks()[0].props.onChange();render();assert.equal(catalog().length,0);assert.ok(text(tree).includes('Cochez au moins une monnaie'));
  checks()[1].props.onChange();render();assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Citrouille des veillées'));
- checks()[0].props.onChange();render();assert.equal(catalog().length,57);
+ checks()[0].props.onChange();render();assert.equal(catalog().length,halloweenItems);
  props.wallet={room:0,daily:200,owned:[]};render();const batCard=flatten(tree).find(n=>n.props?.className?.startsWith('shop-card')&&text(n).includes('Chauve-souris de minuit'));assert.equal(flatten(batCard).find(n=>n.props?.className==='shop-action').props.disabled,false);const pumpkinCard=flatten(tree).find(n=>n.props?.className?.startsWith('shop-card')&&text(n).includes('Citrouille des veillées'));assert.equal(flatten(pumpkinCard).find(n=>n.props?.className==='shop-action').props.disabled,true);
  props.wallet={room:500,daily:200,owned:[]};props.focusId=34;render();render();assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Tresses violettes'),'Locked item opens its specific shop category and feature');
  globalThis.fetch=async(path,opts)=>{requests.push([path,JSON.parse(opts.body)]);return Response.json({room:465,daily:200,owned:[34]});};
@@ -36,11 +38,11 @@ try{
  button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,4);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));button('Formes de visage').props.onClick();render();assert.equal(catalog().length,4);assert.ok(text(tree).includes('Visage mochi'));
  const resetAt=instant=>{Date.now=()=>Date.parse(instant);values.length=0;deps.length=0;props.focusId=undefined;render();render();};
  resetAt('2026-11-07T23:59:59+01:00');assert.ok(button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));
- resetAt('2026-11-08T00:00:00+01:00');assert.ok(!button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,46);
- resetAt('2026-11-14T23:59:59+01:00');assert.ok(!text(tree).includes('Noël'),'No Christmas promotion before season');assert.equal(catalog().length,46);
- props.focusId=50;render();render();assert.equal(catalog().length,46,'Future item deep link does not reveal or promote collection');
+ resetAt('2026-11-08T00:00:00+01:00');assert.ok(!button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,permanentItems);
+ resetAt('2026-11-14T23:59:59+01:00');assert.ok(!text(tree).includes('Noël'),'No Christmas promotion before season');assert.equal(catalog().length,permanentItems);
+ props.focusId=50;render();render();assert.equal(catalog().length,permanentItems,'Future item deep link does not reveal or promote collection');
  resetAt('2026-11-15T00:00:00+01:00');assert.ok(button('Noël · éphémère'));assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Noël'),'Normal collection title');button('Noël · éphémère').props.onClick();render();assert.equal(catalog().length,30);assert.equal(JSON.stringify(avatar),original);assert.equal(requests.length,1);
- resetAt('2027-01-07T00:00:00+01:00');assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,46);
+ resetAt('2027-01-07T00:00:00+01:00');assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,permanentItems);
  props.wallet={room:500,daily:500,owned:[],catalogue:{91:{price:123,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};props.focusId=91;render();render();assert.ok(text(tree).includes('À gagner au tournoi.'));assert.ok(!flatten(tree).some(n=>n.type==='button'&&n.props.className==='primary'&&text(n)==='Acheter'),'Coupon-only feature has no purchase control');
  console.log('Passed shop UI: all items by default, two independent currency checkboxes, empty filters, correct currency balances,  locked-item deep link, purchase-only request, wallet unlock, no automatic equip, independent preview and return to character.');
 }finally{globalThis.window=savedWindow;globalThis.fetch=oldFetch;Date.now=oldNow;delete globalThis.wardrobeHooks;delete globalThis.noelPreview;}

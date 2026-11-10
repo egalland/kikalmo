@@ -1,7 +1,13 @@
 import {packQuestionCatalogue} from './pack-question-catalogue.mjs';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
+// This migration created the initial 1,000-question pools. Later editorial editions
+// update records in place and own the live category counts.
+if (existsSync('lib/quiz-bank-info.json') && read('lib/quiz-bank-info.json')?.version === '2026-11-10-quiz-illustrated') {
+ console.log('The 1,000-question pools already exist and have been revised.');
+ process.exit(0);
+}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]/g,'');
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
 const original=read('lib/question-bank.json'),clues=read('lib/question-clues.json'),urls=read('lib/question-clue-sources.json'),audit=read('data/clue-sources.json');

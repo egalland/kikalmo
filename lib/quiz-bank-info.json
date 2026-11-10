@@ -1,6 +1,9 @@
 {
-  "version": "2026-11-09-quiz-1000",
+  "version": "2026-11-10-quiz-illustrated",
   "counts": {
+    "quiz-general": 13000,
+    "quiz-general-qcm": 10870,
+    "quiz-general-rebus": 78,
     "quiz-cinema": 1000,
     "quiz-people": 1000,
     "quiz-world": 1000,
@@ -13,9 +16,6 @@
     "quiz-expressions": 1000,
     "quiz-objects": 1000,
     "quiz-myths": 1000,
-    "quiz-science": 1000,
-    "quiz-general": 13000,
-    "quiz-general-qcm": 9971,
-    "quiz-general-rebus": 20
+    "quiz-science": 1000
   }
 }

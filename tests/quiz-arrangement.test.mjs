@@ -26,6 +26,52 @@ let js=ts.transpileModule(component,{compilerOptions:{module:ts.ModuleKind.ES202
 for(const specifier of ['react/jsx-runtime','react'])js=js.replaceAll(JSON.stringify(specifier),JSON.stringify(import.meta.resolve(specifier))).replaceAll("'"+specifier+"'",JSON.stringify(import.meta.resolve(specifier)));
 const {QuizOrder,QuizAssociations}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const orderHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:false,onAnswer:async()=>{}}));assert.match(orderHtml,/position 1 sur 4/);assert.doesNotMatch(orderHtml,/Monter|Descendre/);
-const matchHtml=renderToStaticMarkup(createElement(QuizAssociations,{labels:['France','Italie'],options:['Paris','Rome'],locked:false,onAnswer:async()=>{}}));assert.doesNotMatch(matchHtml,/<select/);assert.match(matchHtml,/France : case vide/);assert.match(matchHtml,/disabled=""[^>]*>Valider les associations/);
+const fiveLabels=['France','Italie','Japon','Portugal','Grèce'];
+const fiveOptions=['Lisbonne','Athènes','Tokyo','Paris','Rome'];
+const matchHtml=renderToStaticMarkup(createElement(QuizAssociations,{labels:fiveLabels,options:fiveOptions,locked:false,onAnswer:async()=>{}}));
+assert.doesNotMatch(matchHtml,/<select/);
+assert.match(matchHtml,/France : case vide/);
+assert.match(matchHtml,/disabled=""[^>]*>Valider les associations/);
+for(const label of [...fiveLabels,...fiveOptions]) assert.ok(matchHtml.includes(label));
 const lockedHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:true,onAnswer:async()=>{}}));assert.equal((lockedHtml.match(/disabled=""/g)||[]).length,5);
 console.log('Passed: reorder both directions, slot swaps, replacement, removal, invalid targets, all real arrangement questions, accessible controls and submission locks.');
+
+// A written answer belongs to the question card for every supported media type.
+function componentUrl(file, deps) {
+ let output = ts.transpileModule(readFileSync(file,'utf8'), {
+  compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},
+ }).outputText;
+ for(const [key,url] of Object.entries(deps)) output=output.replaceAll("'"+key+"'",JSON.stringify(url)).replaceAll(JSON.stringify(key),JSON.stringify(url));
+ return 'data:text/javascript;base64,'+Buffer.from(output).toString('base64');
+}
+const reactImports = {'react/jsx-runtime':import.meta.resolve('react/jsx-runtime'),react:import.meta.resolve('react')};
+const feedback = componentUrl('app/components/GuessFeedback.tsx', {...reactImports,'lucide-react':import.meta.resolve('lucide-react')});
+const quizUrl = componentUrl('app/components/QuizQuestion.tsx', {
+ ...reactImports,'./GuessFeedback':feedback,'./QuizManipulation':'data:text/javascript;base64,'+Buffer.from(js).toString('base64'),
+ '../../lib/quiz-tunes.json':'data:text/javascript,export%20default%20%7B%7D',
+ '../../lib/quiz-formats':moduleUrl(readFileSync('lib/quiz-formats.ts','utf8')),
+});
+const {default:QuizQuestion}=await import(quizUrl);
+function renderQuestion(shape, props={}) {
+ return renderToStaticMarkup(createElement(QuizQuestion,{
+  question:{id:'sample',prompt:'À toi de jouer',...shape},roundKey:'sample',disabled:false,sending:false,sound:false,
+  feedback:null,context:()=>null,onAnswer:async()=>{},...props,
+ }));
+}
+for (const type of ['write','emoji','rebus','image','audio','estimate']) {
+ const shape={type};
+ if(type==='rebus'||type==='image') shape.image='/quiz/some-picture.webp';
+ if(type==='audio') shape.audio='/quiz/sample.mp3';
+ const markup=renderQuestion(shape);
+ assert.equal((markup.match(/<input\b/g)||[]).length,1,type);
+ assert.match(markup,/<input[^>]*id="quiz-answer"/,type);
+ assert.match(markup,type==='estimate'?/inputMode="decimal"/i:/inputMode="text"/i,type);
+ if(shape.image) assert.match(markup,/<img[^>]*src="\/quiz\/some-picture.webp"/);
+ if(shape.audio) assert.match(markup,/<audio[^>]*src="\/quiz\/sample.mp3"/);
+ assert.doesNotMatch(renderQuestion(shape,{reveal:true,answer:'Correction'}),/<input\b/);
+}
+const choices = renderQuestion({type:'qcm',audio:'/quiz/sample.mp3',options:['A','B','C','D']});
+assert.doesNotMatch(choices,/<input\b/);
+assert.equal((choices.match(/aria-pressed="false"/g)||[]).length,4);
+assert.match(choices,/<audio\b/);
+console.log('Passed question inputs: a single field on every written format, native decimal keyboard, no competing field for QCM, no active form in the correction.');
