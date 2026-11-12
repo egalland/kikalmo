@@ -27,27 +27,27 @@ function RevealedKey({version,hide}:{version:string;hide:()=>void}){
 
 function AccountDialog({player,onClose,onReplace}:{player:Player;onClose:()=>void;onReplace:(p:Player)=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
-  const [key,setKey]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+  const [show,setShow]=useState(true),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
   useEffect(()=>{const d=dialog.current!;d.showModal();return ()=>d.close();},[]);
-  async function retrieve(action:'replace'|'reveal'){
+  async function replace(){
     if(!player.version||busy)return;
-    if(action==='replace'&&!window.confirm('Remplacer la clé de '+player.name+' et déconnecter ses appareils ?'))return;
-    setBusy(true);setKey('');setMessage('');
+    if(!window.confirm('Remplacer la clé de '+player.name+' et déconnecter ses appareils ?'))return;
+    setBusy(true);setMessage('');
     try{
-      const res=await fetch('/api/admin/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,version:player.version})});
+      const res=await fetch('/api/admin/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'replace',version:player.version})});
       const data=await res.json();
       if(!res.ok)throw Error(data.error||'Action indisponible.');
       if(data.version)onReplace({...player,version:data.version,available:1});
-      setKey(data.key);
+      setShow(true);
     }catch(e){setMessage(e instanceof Error?e.message:'Action indisponible.');}finally{setBusy(false);}
   }
   return <dialog className="kk-account-dialog" ref={dialog} aria-labelledby="kk-player-name" onCancel={e=>{e.preventDefault();if(!busy)onClose();}}>
     <header><div><small>Fiche joueur</small><h2 id="kk-player-name">{player.name}</h2>{player.code&&<small>Code ami · <code>{player.code}</code></small>}</div>
     <button className="kk-icon" aria-label="Fermer la fiche" disabled={busy} onClick={onClose}><X size={19}/></button></header>
     <dl>{[[player.coins,'Pièces'],[player.stars,'Étoiles'],[player.purchases,'Articles acquis']].map(([value,label])=><div key={label}><dt>{label}</dt><dd>{number(Number(value))}</dd></div>)}</dl>
-    <h3>Clé du compte</h3><p>{!player.version?'Profil invité sans clé associée.':player.available?'La clé permet au joueur de reprendre sa progression.':'Seule l’empreinte de l’ancienne clé est disponible. Tu peux en émettre une nouvelle pour ce compte.'}</p>
-    {key&&<label>Clé privée<input readOnly value={key} onFocus={e=>e.target.select()}/></label>}
-    <footer>{player.version&&<>{!!player.available&&(key?<button className="stats-btn quiet" onClick={()=>setKey('')}>Masquer la clé</button>:<button className="stats-btn" disabled={busy} onClick={()=>retrieve('reveal')}>Afficher la clé</button>)}<button className="stats-btn quiet" disabled={busy} onClick={()=>retrieve('replace')}>Remplacer la clé</button></>}</footer>
+    <h3>Clé du compte</h3><p>{!player.version?'Profil invité sans clé associée.':player.available?'La clé permet au joueur de reprendre sa progression.':'Clé en attente de synchronisation. Elle sera disponible si le joueur revient avec un navigateur qui la conserve.'}</p>
+    {!!player.available&&player.version&&(show?<RevealedKey key={player.version} version={player.version} hide={()=>setShow(false)}/>:<button className="stats-btn quiet" onClick={()=>setShow(true)}>Afficher la clé</button>)}
+    {player.version&&<footer><button className="stats-btn quiet" disabled={busy} onClick={replace}>Remplacer la clé</button></footer>}
     {message&&<p role="alert">{message}</p>}
   </dialog>;
 }
@@ -83,7 +83,7 @@ export default function AccountsPanel(){
     <option value="">Tous les profils</option><option value="linked">Comptes liés</option><option value="stored">Clés disponibles</option><option value="historical">Clés historiques</option><option value="guest">Invités</option></select></label></div>
     {loading||error||!rows.length?<div className="kk-empty" role="status">{loading?'Recherche en cours…':error?<><p>Impossible de charger les profils.</p><button className="stats-btn quiet" onClick={()=>refresh(n=>n+1)}>Réessayer</button></>:'Aucun profil ne correspond à la recherche.'}</div>:
     <><div className="kk-table-scroll"><table><thead><tr><th scope="col">Joueur</th><th scope="col">Clé de compte</th><th scope="col">Statut</th></tr></thead>
-    <tbody>{rows.map(p=><tr key={p.version||p.code}><td><button className="kk-player" onClick={()=>{showKey(null);select(p);}}>{p.name}<ChevronRight size={14} aria-hidden="true"/></button></td><td>{!p.version?'Aucune clé':!p.available?<button type="button" className="kk-player" onClick={()=>{showKey(null);select(p);}}>Récupération…</button>:visibleKey===p.version?<RevealedKey key={p.version} version={p.version} hide={()=>showKey(null)}/>:<button type="button" className="kk-player" onClick={()=>showKey(p.version)}>Afficher la clé</button>}</td><td><span className={'kk-state '+(!p.version?'guest':p.available?'stored':'historical')}>{status(p)}</span></td></tr>)}</tbody></table></div>
+    <tbody>{rows.map(p=><tr key={p.version||p.code}><td><button className="kk-player" onClick={()=>{showKey(null);select(p);}}>{p.name}<ChevronRight size={14} aria-hidden="true"/></button></td><td>{!p.version?'Aucune clé':!p.available?<button type="button" className="kk-player" onClick={()=>{showKey(null);select(p);}}>Clé non synchronisée</button>:visibleKey===p.version?<RevealedKey key={p.version} version={p.version} hide={()=>showKey(null)}/>:<button type="button" className="kk-player" onClick={()=>showKey(p.version)}>Afficher la clé</button>}</td><td><span className={'kk-state '+(!p.version?'guest':p.available?'stored':'historical')}>{status(p)}</span></td></tr>)}</tbody></table></div>
     <footer className="kk-pager"><span>{number((page-1)*pageSize+1)}–{number(Math.min(page*pageSize,total))} sur <strong>{number(total)}</strong></span>
     <nav aria-label="Pages des comptes"><button className="kk-icon" disabled={page===1} aria-label="Page précédente" onClick={()=>setPage(n=>n-1)}><ChevronLeft size={18}/></button>
     <label>Page <select aria-label="Aller à la page" value={page} onChange={e=>setPage(Number(e.target.value))}>{Array.from({length:pages},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select> / {pages}</label>

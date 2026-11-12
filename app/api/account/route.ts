@@ -12,7 +12,20 @@ const cookie=(req:Request,name:string)=>req.headers.get('cookie')?.match(new Reg
 const expire=(name:string)=>`${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
 import {makeKey,seal} from '../../../lib/recovery';
 function response(body:unknown,status=200,cookies:string[]=[]){const headers=new Headers(privateHeaders);for(const c of cookies)headers.append('Set-Cookie',c);return Response.json(body,{status,headers});}
-async function snapshot(req:Request){const a=await accountSession(env.DB!,req);if(!a)return {connected:false,profile:null,revision:0,devices:0,hasKey:false};const key=(cookie(req,'kk_account_key')||cookie(req,'kk_stats'));return {connected:true,profile:parseProfile(a.profile),revision:a.revision,devices:(await env.DB!.prepare('SELECT count(*) AS n FROM account_sessions WHERE player=? AND expires_at>?').bind(a.player,Date.now()).first<{n:number}>())?.n||1,hasKey:validKey(key)&&await playerHash('stats-key:'+key)===a.key_hash};}
+async function snapshot(req:Request){
+ const db=env.DB!,account=await accountSession(db,req);
+ if(!account)return {connected:false,profile:null,revision:0,devices:0,hasKey:false};
+ const key=cookie(req,'kk_account_key')||cookie(req,'kk_stats');
+ const hasKey=validKey(key)&&await playerHash('stats-key:'+key)===account.key_hash;
+ if(hasKey&&!account.key_saved){
+  const encrypted=await seal(key,account.key_hash,env.KIKALMO_ADMIN_SESSION_SECRET!);
+  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key IS NULL')
+   .bind(encrypted,account.player,account.key_hash).run();
+ }
+ const devices=await db.prepare('SELECT count(*) AS n FROM account_sessions WHERE player=? AND expires_at>?')
+  .bind(account.player,Date.now()).first<{n:number}>();
+ return {connected:true,profile:parseProfile(account.profile),revision:account.revision,devices:devices?.n||1,hasKey};
+}
 async function cleanProfile(raw:unknown,player:string):Promise<Profile|null>{const p=parseProfile(JSON.stringify(raw));if(!p)return null;return {...p,avatar:await ownedAppearance(env.DB!,player,p.avatar)};}
 export async function GET(req:Request){try{return response(await snapshot(req),200,sessionToken(req)?[]:[guestCookie(crypto.randomUUID())]);}catch{return response({error:'Le compte est momentanément indisponible.'},503);}}
 export async function POST(req:Request){if(!sameOrigin(req))return response({error:'Origine refusée.'},403);try{
