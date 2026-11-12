@@ -60,6 +60,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
  }
  if(b.action==='export'){
   const key=(cookie(req,'kk_account_key')||cookie(req,'kk_stats'));if(!validKey(key)||await playerHash('stats-key:'+key)!==current.key_hash)return response({error:'La clé n’est plus disponible ici. Renouvelez-la depuis ce compte connecté.'},409);
+  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key IS NULL').bind(await seal(key,current.key_hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();
   return response({key});
  }
  if(b.action==='rotate'){
