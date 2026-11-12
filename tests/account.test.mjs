@@ -81,3 +81,23 @@ assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',vers
 assert.equal((await call(api,new Map(),{action:'import',key:recovered.key})).status,200);
 assert.equal((await call(api,new Map(),{action:'import',key:legacyKey})).status,400);
 assert.ok(!JSON.stringify(await (await adminAccounts.GET(adminRequest())).json()).includes(recovered.key));
+
+// Directory searches and counts cover every page, including a match beyond the first 25.
+const addGuest=sql.prepare('INSERT INTO friend_profiles(player,name,code,seen,avatar) VALUES(?,?,?,?,?)');
+for(let i=0;i<1000;i++){
+  const suffix=String(i).padStart(4,'0');
+  addGuest.run('directory-'+suffix,'Annuaire '+suffix,'DIR'+suffix,i,'{}');
+}
+async function directory(params){
+  const request=new Request(adminURL+'?'+new URLSearchParams(params),{headers:adminRequest().headers});
+  return (await adminAccounts.GET(request)).json();
+}
+const firstPage=await directory({q:'Annuaire',filter:'guest',limit:'25'});
+assert.equal(firstPage.total,1000);
+assert.equal(firstPage.rows.length,25);
+const lastPage=await directory({q:'Annuaire',filter:'guest',limit:'25',offset:'975'});
+assert.equal(lastPage.rows.length,25);
+assert.equal(lastPage.more,false);
+assert.equal(lastPage.rows.at(-1).code,'DIR0000');
+assert.equal((await directory({q:'dir0000',filter:'guest'})).total,1);
+assert.equal((await directory({q:'Annuaire',filter:'stored'})).total,0);

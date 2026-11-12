@@ -1,42 +1,75 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
+import {ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
+import './accounts.css';
 
 type Player={name:string;code:string|null;created:number;version:string|null;available:number;coins:number;stars:number;purchases:number};
-export default function AccountsPanel(){
-  const [input,setInput]=useState(''),[query,setQuery]=useState(''),[offset,setOffset]=useState(0);
-  const [rows,setRows]=useState<Player[]>([]),[more,setMore]=useState(false),[selected,select]=useState<Player|null>(null);
-  const [key,setKey]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[revision,refresh]=useState(0);
-  useEffect(()=>{
-    const controller=new AbortController();
-    select(null);setKey('');setRows([]);setMore(false);setMessage('Chargement…');
-    (async()=>{
-      const res=await fetch('/api/admin/accounts?'+new URLSearchParams({q:query,offset:String(offset)}),{signal:controller.signal,cache:'no-store'});
-      if(!res.ok)throw Error();
-      const data=await res.json();
-      setRows(data.rows);setMore(data.more);setMessage(data.rows.length?'':'Aucun profil trouvé.');
-    })().catch(()=>{if(!controller.signal.aborted)setMessage('Recherche indisponible.');});
-    return ()=>controller.abort();
-  },[query,offset,revision]);
+const pageSize=25;
+const status=(p:Player)=>!p.version?'Invité':p.available?'Clé disponible':'Clé historique';
+const number=(value:number)=>value.toLocaleString('fr-FR');
+
+function AccountDialog({player,onClose,onReplace}:{player:Player;onClose:()=>void;onReplace:(p:Player)=>void}){
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [key,setKey]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+  useEffect(()=>{const d=dialog.current!;d.showModal();return ()=>d.close();},[]);
   async function retrieve(action:'replace'|'reveal'){
-    if(!selected||busy)return;
-    if(action==='replace'&&!window.confirm('Remplacer la clé de '+selected.name+' et déconnecter ses appareils ?'))return;
+    if(!player.version||busy)return;
+    if(action==='replace'&&!window.confirm('Remplacer la clé de '+player.name+' et déconnecter ses appareils ?'))return;
     setBusy(true);setKey('');setMessage('');
     try{
-      const res=await fetch('/api/admin/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,version:selected.version})});
-      const data=await res.json();if(!res.ok)throw Error(data.error);
+      const res=await fetch('/api/admin/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,version:player.version})});
+      const data=await res.json();
+      if(!res.ok)throw Error(data.error||'Action indisponible.');
+      if(data.version)onReplace({...player,version:data.version,available:1});
       setKey(data.key);
-      if(data.version){const next={...selected,version:data.version,available:1};select(next);setRows(list=>list.map(p=>p.version===selected.version?next:p));}
     }catch(e){setMessage(e instanceof Error?e.message:'Action indisponible.');}finally{setBusy(false);}
   }
-  return <section className="stats-panel" style={{padding:20}}><h2>Comptes et clés</h2>
-    <form onSubmit={e=>{e.preventDefault();setQuery(input.trim());setOffset(0);refresh(n=>n+1);}}>
-    <label>Pseudo ou code ami <input value={input} onChange={e=>setInput(e.target.value)}/></label> <button className="stats-btn" disabled={busy}>Rechercher</button></form>
-    <p role="status">{message}</p>
-    {rows.map((p,i)=><p key={p.version||p.code||i}><button className="stats-btn" disabled={busy} onClick={()=>{select(p);setKey('');setMessage('');}}>{p.name} · {p.code||'Sans code ami'}</button> {p.version?'Compte lié':'Profil invité'}</p>)}
-    {offset>0&&<button disabled={busy} onClick={()=>setOffset(n=>n-50)}>Précédent</button>} {more&&<button disabled={busy} onClick={()=>setOffset(n=>n+50)}>Suivant</button>}
-    {selected&&<article><h3>{selected.name}</h3><p>{selected.code} · {selected.coins} pièces · {selected.stars} étoiles · {selected.purchases} articles acquis</p>
-      {selected.version?<><p>{selected.available?'Clé conservée dans le coffre.':'Compte historique. Tu peux émettre une clé pour sa progression existante.'}</p>
-      {!!selected.available&&<button className="stats-btn" disabled={busy} onClick={()=>retrieve('reveal')}>Afficher la clé</button>} <button disabled={busy} onClick={()=>retrieve('replace')}>Remplacer la clé</button></>:<p>Ce profil jouait en invité. Aucune clé de compte associée.</p>}
-      {key&&<p><label>Clé privée de {selected.name} <input readOnly value={key} onFocus={e=>e.target.select()}/></label> <button onClick={()=>setKey('')}>Masquer</button></p>}
-    </article>}</section>;
+  return <dialog className="kk-account-dialog" ref={dialog} aria-labelledby="kk-player-name" onCancel={e=>{e.preventDefault();if(!busy)onClose();}}>
+    <header><div><small>Fiche joueur</small><h2 id="kk-player-name">{player.name}</h2><code>{player.code||'Sans code ami'}</code></div>
+    <button className="kk-icon" aria-label="Fermer la fiche" disabled={busy} onClick={onClose}><X size={19}/></button></header>
+    <dl>{[[player.coins,'Pièces'],[player.stars,'Étoiles'],[player.purchases,'Articles acquis']].map(([value,label])=><div key={label}><dt>{label}</dt><dd>{number(Number(value))}</dd></div>)}</dl>
+    <h3>Clé du compte</h3><p>{!player.version?'Profil invité sans clé associée.':player.available?'La clé permet au joueur de reprendre sa progression.':'Seule l’empreinte de l’ancienne clé est disponible. Tu peux en émettre une nouvelle pour ce compte.'}</p>
+    {key&&<label>Clé privée<input readOnly value={key} onFocus={e=>e.target.select()}/></label>}
+    <footer>{player.version&&<>{!!player.available&&(key?<button className="stats-btn quiet" onClick={()=>setKey('')}>Masquer la clé</button>:<button className="stats-btn" disabled={busy} onClick={()=>retrieve('reveal')}>Afficher la clé</button>)}<button className="stats-btn quiet" disabled={busy} onClick={()=>retrieve('replace')}>Remplacer la clé</button></>}</footer>
+    {message&&<p role="alert">{message}</p>}
+  </dialog>;
+}
+
+export default function AccountsPanel(){
+  const [input,setInput]=useState(''),[query,setQuery]=useState(''),[filter,setFilter]=useState(''),[page,setPage]=useState(1);
+  const [rows,setRows]=useState<Player[]>([]),[total,setTotal]=useState(0),[selected,select]=useState<Player|null>(null);
+  const [loading,setLoading]=useState(true),[error,setError]=useState(false),[revision,refresh]=useState(0);
+  useEffect(()=>{
+    const timer=setTimeout(()=>{setQuery(input.trim());setPage(1);},240);
+    return ()=>clearTimeout(timer);
+  },[input]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setLoading(true);setError(false);
+    (async()=>{
+      const offset=(page-1)*pageSize;
+      const params=new URLSearchParams({q:query,filter,offset:String(offset),limit:String(pageSize)});
+      const res=await fetch('/api/admin/accounts?'+params,{signal:controller.signal,cache:'no-store'});
+      if(!res.ok)throw Error();
+      const data=await res.json();if(controller.signal.aborted)return;
+      const pages=Math.max(1,Math.ceil(data.total/pageSize));
+      if(page>pages){setPage(pages);return;}
+      setRows(data.rows);setTotal(data.total);setLoading(false);
+    })().catch(()=>{if(!controller.signal.aborted){setError(true);setLoading(false);}});
+    return ()=>controller.abort();
+  },[query,filter,page,revision]);
+  const pages=Math.max(1,Math.ceil(total/pageSize));
+  return <section className="stats-panel kk-directory"><h2>Comptes et clés</h2>
+    <div className="kk-tools"><label>Rechercher<div className="kk-search"><Search size={17}/><input type="search" placeholder="Pseudo ou code ami" value={input} maxLength={100} onChange={e=>setInput(e.target.value)}/></div></label>
+    <label>Statut<select value={filter} onChange={e=>{setFilter(e.target.value);setPage(1);}}>
+    <option value="">Tous les profils</option><option value="linked">Comptes liés</option><option value="stored">Clés disponibles</option><option value="historical">Clés historiques</option><option value="guest">Invités</option></select></label></div>
+    {loading||error||!rows.length?<div className="kk-empty" role="status">{loading?'Recherche en cours…':error?<><p>Impossible de charger les profils.</p><button className="stats-btn quiet" onClick={()=>refresh(n=>n+1)}>Réessayer</button></>:'Aucun profil ne correspond à la recherche.'}</div>:
+    <><div className="kk-table-scroll"><table><thead><tr><th scope="col">Joueur</th><th scope="col" className="kk-code">Code ami</th><th scope="col">Statut</th></tr></thead>
+    <tbody>{rows.map(p=><tr key={p.version||p.code}><td><button className="kk-player" onClick={()=>select(p)}>{p.name}<ChevronRight size={14} aria-hidden="true"/></button></td><td className="kk-code"><code>{p.code||'—'}</code></td><td><span className={'kk-state '+(!p.version?'guest':p.available?'stored':'historical')}>{status(p)}</span></td></tr>)}</tbody></table></div>
+    <footer className="kk-pager"><span>{number((page-1)*pageSize+1)}–{number(Math.min(page*pageSize,total))} sur <strong>{number(total)}</strong></span>
+    <nav aria-label="Pages des comptes"><button className="kk-icon" disabled={page===1} aria-label="Page précédente" onClick={()=>setPage(n=>n-1)}><ChevronLeft size={18}/></button>
+    <label>Page <select aria-label="Aller à la page" value={page} onChange={e=>setPage(Number(e.target.value))}>{Array.from({length:pages},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select> / {pages}</label>
+    <button className="kk-icon" disabled={page===pages} aria-label="Page suivante" onClick={()=>setPage(n=>n+1)}><ChevronRight size={18}/></button></nav></footer></>}
+    {selected&&<AccountDialog player={selected} onReplace={select} onClose={()=>{select(null);refresh(n=>n+1);}}/>}
+  </section>;
 }

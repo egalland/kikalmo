@@ -10,21 +10,31 @@ export async function GET(req:Request){
   const params=new URL(req.url).searchParams;
   const term=(params.get('q')||'').trim().slice(0,100);
   const offset=Math.max(0,Math.min(Number(params.get('offset'))||0,1e7))|0;
-  const rows=await env.DB!.prepare(`WITH profiles AS (
+  const limit=params.get('limit')==='25'?25:50;
+  const filters:Record<string,string>={linked:'version IS NOT NULL',stored:'available=1',historical:'version IS NOT NULL AND available=0',guest:'version IS NULL'};
+  const filter=params.get('filter')||'';
+  const condition=Object.hasOwn(filters,filter)?filters[filter]:'1';
+  const directory=`WITH profiles AS (
     SELECT a.player, COALESCE(json_extract(a.profile,'$.name'),f.name,'Joueur') AS name,
       f.code, a.created_at AS created, a.key_hash AS version, a.sealed_key IS NOT NULL AS available
     FROM player_accounts a LEFT JOIN friend_profiles f USING(player)
     UNION ALL
     SELECT f.player,f.name,f.code,f.seen,NULL,0 FROM friend_profiles f
     WHERE NOT EXISTS (SELECT 1 FROM player_accounts a WHERE a.player=f.player)
-  ), page AS (SELECT * FROM profiles WHERE instr(lower(name),lower(?)) OR instr(lower(COALESCE(code,'')),lower(?))
-     ORDER BY created DESC,player LIMIT 51 OFFSET ?)
+  ), filtered AS (SELECT * FROM profiles WHERE ${condition} AND
+     (instr(lower(name),lower(?)) OR instr(lower(COALESCE(code,'')),lower(?))))`;
+  const db=env.DB!;
+  const [count,rows]=await db.batch([
+    db.prepare(directory+' SELECT count(*) AS total FROM filtered').bind(term,term),
+    db.prepare(directory+`, page AS (SELECT * FROM filtered ORDER BY created DESC,player LIMIT ? OFFSET ?)
   SELECT name,code,created,version,available,
     (SELECT COALESCE(sum(delta),0) FROM economy_ledger WHERE player=p.player AND currency='room') AS coins,
     (SELECT COALESCE(sum(delta),0) FROM economy_ledger WHERE player=p.player AND currency='daily') AS stars,
     (SELECT count(DISTINCT item) FROM economy_ledger WHERE player=p.player) AS purchases
-  FROM page p ORDER BY created DESC,player`).bind(term,term,offset).all();
-  return reply({rows:rows.results.slice(0,50),more:rows.results.length>50});
+  FROM page p ORDER BY created DESC,player`).bind(term,term,limit,offset),
+  ]);
+  const total=Number(count.results[0].total);
+  return reply({rows:rows.results,more:offset+limit<total,total});
 }
 export async function POST(req:Request){
   const secret=env.KIKALMO_ADMIN_SESSION_SECRET;
