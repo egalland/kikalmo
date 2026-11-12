@@ -22,8 +22,8 @@ const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').fil
 let queue=Promise.resolve();const db={batch(statements){const task=queue.then(async()=>{sql.exec('BEGIN');try{const out=[];for(const s of statements)out.push(await s.all());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}});queue=task.catch(()=>{});return task;},prepare(q){let values=[];return{bind(...v){values=v;return this},async first(){return sql.prepare(q).get(...values)||null},async all(){const s=sql.prepare(q);if(s.columns().length)return{results:s.all(...values)};const r=s.run(...values);return{results:[],meta:{changes:Number(r.changes)}}},async run(){const r=sql.prepare(q).run(...values);return{meta:{changes:Number(r.changes)}}}}}};globalThis.accountDB=db;
 const personalURI=uri(compile(readFileSync('lib/player-stats.ts','utf8'))),statsURI=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./daily-ranking'",JSON.stringify(rankingURI)).replace("'./analytics'",JSON.stringify(analyticsURI))));
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8').replace("'./cosmetics'",JSON.stringify(cosmeticsURI))));
-const modules={moderation:moderationURI,gifts:giftsURI,'player-stats':personalURI,'stats':statsURI,'account-identity':identityURI,'analytics':analyticsURI,'game':gameURI,'profile':profileURI,'economy':economyURI,'cosmetics':cosmeticsURI,'daily':dailyURI,'daily-ranking':rankingURI,'daily-bank':dailyBankURI,'friends':friendsURI,'themes':themesURI,'admin-auth':authURI,'privacy':privacyURI};
-async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
+const modules={recovery:uri(compile(readFileSync('lib/recovery.ts','utf8'))),moderation:moderationURI,gifts:giftsURI,'player-stats':personalURI,'stats':statsURI,'account-identity':identityURI,'analytics':analyticsURI,'game':gameURI,'profile':profileURI,'economy':economyURI,'cosmetics':cosmeticsURI,'daily':dailyURI,'daily-ranking':rankingURI,'daily-bank':dailyBankURI,'friends':friendsURI,'themes':themesURI,'admin-auth':authURI,'privacy':privacyURI};
+async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB,KIKALMO_ADMIN_SESSION_SECRET:"test-only"};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v)).replaceAll("'../../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
 const api=await route('account'),economy=await route('economy'),friends=await route('friends'),messages=await route('messages'),daily=await route('daily'),game=await route('game'),privacy=await route('privacy'),statistics=await route('player-stats');const {playerHash}=await import(analyticsURI),{QUESTIONS}=await import(gameURI),{DEFAULT_AVATAR}=await import(profileURI),{resolvePlayer}=await import(identityURI);
 const owner=crypto.randomUUID(),guest=crypto.randomUUID(),peer=crypto.randomUUID(),blocked=crypto.randomUUID(),now=Date.now(),day=(await import(calendarURI)).dailyDate(now),legacyKey='KK1_'+'A'.repeat(43),vault=await playerHash('stats-key:'+legacyKey),hash=await playerHash(owner),profile={version:1,name:'Original',avatar:{...DEFAULT_AVATAR,costume:39}};
 for(const [id,name,code]of[[owner,'Original','A'.repeat(16)],[guest,'Invité','B'.repeat(16)],[peer,'Ami','C'.repeat(16)],[blocked,'Bloqué','D'.repeat(16)]])sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(id,code,name,JSON.stringify(DEFAULT_AVATAR),now);
@@ -62,3 +62,22 @@ const deleted=await privacy.DELETE(request(jarA,'DELETE',undefined,'/api/privacy
 console.log('Passed account integration: legacy key upgrade, shared profile/wallet/ownership/friends/blocks/messages/daily/stats, unique sessions, no forged cosmetics, one score across two devices, profile conflicts, key rotation/revocation, consent isolation, guest restoration, private export and deletion.');
 
 assert.equal(sql.prepare('SELECT count(*) AS n FROM gift_redemptions WHERE account=?').get(owner).n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM gift_attempts WHERE account=?').get(owner).n,0);assert.equal(sql.prepare("SELECT used FROM gift_codes WHERE id='account-gift'").get().used,1,'Anonymous global use count survives account erasure');
+
+const adminAccounts=await route('admin/accounts');
+const adminURL='https://kikalmo.test/api/admin/accounts';
+const adminToken=await (await import(authURI)).issueSession('test-only');
+const adminRequest=(body,logged=true)=>new Request(adminURL,{method:body?'POST':'GET',headers:{origin:new URL(adminURL).origin,cookie:logged?'kk_admin='+adminToken:''},body:body&&JSON.stringify(body)});
+assert.equal((await adminAccounts.GET(adminRequest(undefined,false))).status,401);
+const oldHash=await playerHash('stats-key:'+legacyKey);
+sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES(?,?,?,?,?)').run(owner,oldHash,oldHash,JSON.stringify({name:'Historique'}),now);
+const listed=await (await adminAccounts.GET(adminRequest())).json();
+assert.ok(listed.rows.some(r=>r.name==='Historique'&&!r.available));
+assert.ok(listed.rows.some(r=>!r.version));
+assert.equal((await adminAccounts.POST(adminRequest({action:'replace',version:oldHash},false))).status,403);
+const recovered=await (await adminAccounts.POST(adminRequest({action:'replace',version:oldHash}))).json();
+assert.ok(recovered.key.startsWith('KK1_'));
+assert.equal((await adminAccounts.POST(adminRequest({action:'replace',version:oldHash}))).status,409);
+assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',version:recovered.version}))).json()).key,recovered.key);
+assert.equal((await call(api,new Map(),{action:'import',key:recovered.key})).status,200);
+assert.equal((await call(api,new Map(),{action:'import',key:legacyKey})).status,400);
+assert.ok(!JSON.stringify(await (await adminAccounts.GET(adminRequest())).json()).includes(recovered.key));

@@ -1,0 +1,1 @@
+ALTER TABLE `player_accounts` ADD `sealed_key` text;

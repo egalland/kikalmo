@@ -6,7 +6,7 @@ Le compte est facultatif. Il permet de reprendre le personnage, le portefeuille,
 
 1. Depuis l’appareil possédant la progression, ouvrir **Menu → Mon compte**.
 2. Vérifier le personnage et les soldes, puis **Lier mon personnage et obtenir ma clé**. Si une ancienne clé de statistiques valide existe dans le navigateur, elle est conservée et devient la clé du compte. Une clé sauvegardée peut aussi être collée dans « Utiliser une ancienne clé de statistiques » avant cette association.
-3. Télécharger ou copier la clé privée. Le serveur ne conserve que son empreinte ; il ne peut pas renvoyer une clé perdue à une adresse e-mail.
+3. Télécharger ou copier la clé privée. Le serveur conserve son empreinte et une copie chiffrée accessible depuis l’administration. Les comptes antérieurs peuvent disposer uniquement d’une empreinte.
 4. Sur un autre appareil, ouvrir **Mon compte**, coller la clé ou charger le fichier, puis **Récupérer mon compte**.
 5. Les données proviennent du même compte : les soldes et les achats ne sont pas recopiés ni additionnés. Le code ami reste identique.
 6. **Déconnecter cet appareil** ferme uniquement sa session. Si une identité invitée précédait la récupération et que son cookie temporaire existe encore, elle est rétablie.
@@ -33,7 +33,7 @@ Le cookie fonctionnel `kk_account_key` reste indépendant de `kk_stats` et du co
 - Renouvellement : ancienne clé et ancien accès statistique révoqués, autres appareils déconnectés.
 - Export de confidentialité incluant le profil et la progression, sans la clé ni les jetons. Effacement complet : données fonctionnelles du compte et sessions supprimées ; les autres joueurs restent préservés.
 
-La clé donne accès au compte. Sans clé conservée ni appareil encore connecté, la récupération n’est pas possible. Un appareil encore connecté peut renouveler sa clé. Le compte ne remplace pas les sauvegardes d’exploitation de la base D1.
+La clé donne accès au compte. Pour un compte lié, l’administration peut rechercher le pseudo ou le code ami puis afficher la clé conservée ou en émettre une nouvelle sur le même compte. Un ancien profil invité peut être retrouvé dans le répertoire si son profil social existe encore. Un appareil encore connecté peut renouveler sa clé. Le compte ne remplace pas les sauvegardes d’exploitation de la base D1.
 
 ## Vérification
 

@@ -10,7 +10,7 @@ const guestCookie=(token:string)=>`sv_player=${token}; HttpOnly; Secure; SameSit
 const keyCookie=(key:string)=>`kk_account_key=${key}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=34128000`;
 const cookie=(req:Request,name:string)=>req.headers.get('cookie')?.match(new RegExp('(?:^|;\\s*)'+name+'=([^;]+)'))?.[1];
 const expire=(name:string)=>`${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
-const makeKey=()=>'KK1_'+btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+import {makeKey,seal} from '../../../lib/recovery';
 function response(body:unknown,status=200,cookies:string[]=[]){const headers=new Headers(privateHeaders);for(const c of cookies)headers.append('Set-Cookie',c);return Response.json(body,{status,headers});}
 async function snapshot(req:Request){const a=await accountSession(env.DB!,req);if(!a)return {connected:false,profile:null,revision:0,devices:0,hasKey:false};const key=(cookie(req,'kk_account_key')||cookie(req,'kk_stats'));return {connected:true,profile:parseProfile(a.profile),revision:a.revision,devices:(await env.DB!.prepare('SELECT count(*) AS n FROM account_sessions WHERE player=? AND expires_at>?').bind(a.player,Date.now()).first<{n:number}>())?.n||1,hasKey:validKey(key)&&await playerHash('stats-key:'+key)===a.key_hash};}
 async function cleanProfile(raw:unknown,player:string):Promise<Profile|null>{const p=parseProfile(JSON.stringify(raw));if(!p)return null;return {...p,avatar:await ownedAppearance(env.DB!,player,p.avatar)};}
@@ -23,6 +23,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   const key=typeof b.key==='string'?b.key.trim():undefined;if(!validKey(key))return response({error:'Clé Kikalmo invalide.'},400);
   const hash=await playerHash('stats-key:'+key),target=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();
   if(!target)return response({error:'Cette clé n’ouvre pas encore de compte joueur. Si elle servait aux statistiques, liez-la au compte depuis l’appareil qui possède votre personnage et vos achats.'},400);
+  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE key_hash=? AND sealed_key IS NULL').bind(await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!),hash).run();
   if(current?.player===target.player)return response({...await snapshot(req),hasKey:true,key},200,[keyCookie(key)]);
   const guest=!current?await resolvePlayer(db,req):undefined,newToken=crypto.randomUUID();
   const added=await db.prepare('INSERT INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=? AND (SELECT count(*) FROM account_sessions WHERE player=? AND expires_at>?)<100').bind(newToken,now,now+395*86400000,target.player,hash,target.player,now).run();
@@ -41,7 +42,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   const existing=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();if(existing&&existing.player!==player)return response({error:'Cette clé est déjà liée à un compte. Utilisez Récupérer mon compte.'},409);
   const browser=token&&await resolvePlayer(db,req)?token:player;
   await db.batch([
-   db.prepare('INSERT OR IGNORE INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES(?,?,?,?,?)').bind(player,hash,vault,JSON.stringify(profile),now),
+   db.prepare('INSERT OR IGNORE INTO player_accounts(player,key_hash,vault,profile,created_at,sealed_key) VALUES(?,?,?,?,?,?)').bind(player,hash,vault,JSON.stringify(profile),now,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!)),
    db.prepare('INSERT OR IGNORE INTO personal_stat_keys(id,created_at,last_seen) VALUES(?,?,?)').bind(vault,now,now),
    db.prepare('INSERT OR IGNORE INTO player_stat_links(player,vault,linked_at) VALUES(?,?,?)').bind(await playerHash(player),vault,now),
    db.prepare('INSERT OR IGNORE INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=?').bind(browser,now,now+395*86400000,player,hash),
@@ -62,7 +63,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   return response({key});
  }
  if(b.action==='rotate'){
-  const key=makeKey(),hash=await playerHash('stats-key:'+key);const updated=await db.prepare('UPDATE player_accounts SET key_hash=? WHERE player=? AND key_hash=?').bind(hash,current.player,current.key_hash).run();
+  const key=makeKey(),hash=await playerHash('stats-key:'+key);const updated=await db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();
   if(!updated.meta.changes)return response({error:'La clé vient de changer sur un autre appareil. Rechargez le compte.'},409);
   await db.batch([db.prepare('DELETE FROM account_sessions WHERE player=? AND token<>?').bind(current.player,token),db.prepare('DELETE FROM personal_stat_keys WHERE id=? OR id=?').bind(current.key_hash,current.vault)]);
   return response({...await snapshot(req),hasKey:true,key},200,[keyCookie(key)]);
