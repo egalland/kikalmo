@@ -1,0 +1,38 @@
+/* A miniature wool Christmas scene. Its own viewBox contains the hat. */
+.brand-logo-christmas{overflow:visible;isolation:isolate}
+.textile-ui .brand-logo-christmas{width:clamp(180px,22vw,270px);max-height:92px}
+.textile-ui .boutique-wordmark .brand-logo-christmas{width:212px;max-height:82px}
+.christmas-logo-letter{animation:logo-christmas-wave 8.5s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--letter-delay)}
+.christmas-logo-hat{transform-origin:104px 98px;animation:logo-christmas-hat 5.6s ease-in-out infinite}
+.christmas-logo-ornament{transform-origin:1104px 157px;animation:logo-christmas-ornament 3.8s ease-in-out infinite}
+.christmas-logo-bulb{animation:logo-christmas-lights 3.7s ease-in-out infinite;filter:drop-shadow(0 0 5px #f8d68c)}
+.christmas-logo-flake{opacity:0;animation:logo-christmas-flurry linear infinite}
+.christmas-logo-spark{opacity:.25;animation:logo-christmas-spark 5.4s ease-in-out infinite}
+.brand:hover .christmas-logo-hat,.brand:focus-visible .christmas-logo-hat{animation-duration:1.8s}
+.brand-logo-christmas[data-motion-paused=true] *{animation-play-state:paused!important}
+@keyframes logo-christmas-wave{0%,7%,27%,100%{transform:translateY(0) rotate(0)}13%{transform:translateY(-11px) rotate(-1.3deg)}20%{transform:translateY(2px) rotate(.6deg)}}
+@keyframes logo-christmas-hat{0%,100%{transform:rotate(-12deg)}45%{transform:rotate(-6deg) translateY(-2px)}65%{transform:rotate(-14deg)}}
+@keyframes logo-christmas-ornament{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes logo-christmas-lights{0%,100%{opacity:.65}45%,65%{opacity:1}}
+@keyframes logo-christmas-flurry{0%{opacity:0;transform:translate(0,-25px)}15%,65%{opacity:.85}100%{opacity:0;transform:translate(19px,80px)}}
+@keyframes logo-christmas-spark{0%,32%,70%,100%{opacity:.2}47%,53%{opacity:1}}
+@media(max-width:650px){
+ .textile-ui .topbar:has(.brand-logo-christmas) .quiz-shortcut{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;min-height:44px;padding:0;font-size:0}
+ .textile-ui .topbar:has(.brand-logo-christmas) .quiz-shortcut::before{content:'▦';font-size:20px;line-height:1}
+ .textile-ui .topbar:has(.brand-logo-christmas) .quiz-shortcut[href='/']::before{content:'✳'}
+ .textile-ui .topbar .brand-logo-christmas{width:min(100%,126px);max-height:47px}
+ .textile-ui .boutique-wordmark .brand-logo-christmas{width:152px;max-height:57px}
+ .christmas-logo-flake:nth-child(even){display:none}
+}
+@media(max-width:380px){
+ .textile-ui .topbar:has(.brand-logo-christmas) .wallet-balance{font-size:10px;padding:5px 4px;gap:2px}
+ .textile-ui .topbar:has(.brand-logo-christmas) .wallet-balance .wool-token{width:14px;height:14px;flex-basis:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-logo-christmas *{animation:none!important}
+ .christmas-logo-hat{transform:rotate(-10deg)}
+ .christmas-logo-ornament{transform:none}
+ .christmas-logo-snow,.christmas-logo-spark{display:none}
+ .christmas-logo-bulb{opacity:1;filter:none}
+}
+@media print{.brand-logo-christmas *{animation:none!important}.christmas-logo-snow{display:none}}

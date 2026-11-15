@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-15",
+  "asset": "public/branding/kikalmo-christmas-v2.webp",
+  "generation": "image_gen built-in; transparent edit of the original stitched Kikalmo wordmark",
+  "brief": "Preserve Kikalmo spelling and its rounded stitched shapes. Ivory K with red embroidered snowflake; candy-cane i with gold dot; fir-green k; gingerbread a; ivory and red ribbon l; ivory m with festive embroidery; green wreath o with burgundy bow. Handmade felt and knit, true transparency, no extra text. No baked-in hat: the wool hat is animated separately in the foreground.",
+  "composition": "ChristmasLogo.tsx: seven independently animated letter regions, foreground hat inside the K group after the lettering, twinkling garland, a swinging textile star inside the wreath, a few flakes and glints. Hat entirely inside the SVG viewBox.",
+  "motion": "CSS transforms and opacity; pauses when hidden or outside viewport; static equivalent with prefers-reduced-motion. Original and other seasonal logos retain their existing behaviour."
+}
