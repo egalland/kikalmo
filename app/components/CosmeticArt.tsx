@@ -1,3 +1,4 @@
+import CollectionArt,{collectionAccessoryBounds,type Costume as CollectionCostume} from './CollectionArt';
 import {COSMETICS} from '../../lib/cosmetics';
 import {morphology,headwearPlacement} from '../../lib/puppet-morphology';
 import {facewearPlacement,type FaceForm} from '../../lib/facewear';
@@ -23,6 +24,7 @@ function fittedHead(shape:number,body:number,form?:FaceForm){
 }
 /** Actual rendered bounds are also used by the avatar viewport, including tall hats on wide faces. */
 export function cosmeticHeadBounds(id:number|undefined,shape:number,body:number,form?:FaceForm){
+ const custom=collectionAccessoryBounds(id,shape,body,form);if(custom)return custom;
  const item=COSMETICS.find(c=>c.id===id),asset=item&&assets.find(a=>a.key===item.kind);if(!item||!asset)return undefined;
  const m=fittedHead(shape,body,form),kind=item.kind;
  if(headFits[kind])return headwearPlacement(shape,body,asset,headFits[kind],form);
@@ -31,7 +33,8 @@ export function cosmeticHeadBounds(id:number|undefined,shape:number,body:number,
  const scale=Math.min(box.width/asset.width,box.height/asset.height)*Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale,height=asset.height*scale;
  return {x:128-width/2,y:Math.max(-120,box.top!==undefined?m.forehead+box.top:m.forehead+(box.bottom||0)-height),width,height};
 }
-export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace,faceForm}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number};faceForm?:FaceForm}){
+export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace,faceForm,costume}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number};faceForm?:FaceForm;costume?:CollectionCostume}){
+ if(id!==undefined&&id>=200&&id<=227)return <CollectionArt id={id} shape={shape} body={body} faceForm={faceForm} costume={costume} layer={layer}/>;
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
  const m=fittedHead(shape,body,faceForm),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;

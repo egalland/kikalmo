@@ -20,7 +20,7 @@ try{
  render();render();
  const checks=()=>flatten(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');
  const catalog=()=>flatten(tree).filter(n=>n.props?.['aria-label']?.startsWith('Examiner '));
- const permanentItems = 71; // Includes the permanent masks and three desert costumes.
+ const permanentItems = 144; // Includes all73 approved collection costumes and separate accessories.
  const halloweenItems = permanentItems + 11;
  assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
  for(const name of ['Émir des dunes','Officier des sables','Nomade du désert'])assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner '+name),'New permanent costume is visible: '+name);
@@ -36,7 +36,7 @@ try{
  button('Costumes prestige').props.onClick();render();const examine=flatten(tree).find(n=>n.props?.['aria-label']==='Examiner Cosmonaute rétro');assert.ok(examine);examine.props.onClick();render();assert.equal(JSON.stringify(avatar),original);
  const rayon=flatten(tree).find(n=>n.type==='select');rayon.props.onChange({target:{value:'premiumEyes'}});render();assert.ok(text(tree).includes('Regards lagon'));assert.equal(JSON.stringify(avatar),original,'Mobile category picker changes only the shop preview');
  props.focusId=39;render();render();assert.ok(text(tree).includes('Encore 16 jours'));assert.ok(text(tree).includes('Citrouille des veillées'));assert.equal(JSON.stringify(avatar),original);
- button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,4);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));button('Formes de visage').props.onClick();render();assert.equal(catalog().length,4);assert.ok(text(tree).includes('Visage mochi'));
+ button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,7);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));button('Formes de visage').props.onClick();render();assert.equal(catalog().length,4);assert.ok(text(tree).includes('Visage mochi'));
  const resetAt=instant=>{Date.now=()=>Date.parse(instant);values.length=0;deps.length=0;props.focusId=undefined;render();render();};
  resetAt('2026-11-07T23:59:59+01:00');assert.ok(button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));
  resetAt('2026-11-08T00:00:00+01:00');assert.ok(!button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,permanentItems);
