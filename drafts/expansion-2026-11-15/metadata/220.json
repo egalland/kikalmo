@@ -1,0 +1,24 @@
+{
+  "id": 220,
+  "key": "hotelcap",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/hotelcap.webp",
+  "draftPath": "assets/accessories/hotelcap.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 37,
+    "y": 163,
+    "width": 567,
+    "height": 329
+  },
+  "sourceSha256": "cef19080a9bc14e2bf14cec3cda87e81e2b07b464176383583840a4419c66d2e",
+  "sourceFile": "exec-c169b97c-7ac6-45c2-923e-1e1c384daaeb.png",
+  "promptSha256": "134f4e92164bd4943471c84cf6c2f7bce1fb25abd7c6133bf6eb2c0f3e8f6392",
+  "bytes": 95060,
+  "headContact": {
+    "left": 105,
+    "right": 535,
+    "y": 461
+  }
+}

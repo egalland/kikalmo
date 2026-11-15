@@ -1,0 +1,19 @@
+{
+  "id": 225,
+  "key": "alleydrone",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/alleydrone.webp",
+  "draftPath": "assets/accessories/alleydrone.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 9,
+    "y": 77,
+    "width": 622,
+    "height": 454
+  },
+  "sourceSha256": "ad07e0148a8d216cfa8e7b21bbe0f78d2d5437f5a21a79e106ccb68896c38e1a",
+  "sourceFile": "exec-7a5e8af6-6bf6-41da-94b3-012bb46df654.png",
+  "promptSha256": "6335b970e14553cab863c337e5b32467707fc54ae5e32b0734bd1e87ef82eeab",
+  "bytes": 102732
+}

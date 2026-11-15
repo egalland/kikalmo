@@ -1,0 +1,30 @@
+{
+  "id": 127,
+  "key": "ghostcorsair",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/ghostcorsair.webp",
+  "draftPath": "assets/costumes/ghostcorsair.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 45,
+    "y": 16,
+    "width": 939,
+    "height": 998
+  },
+  "face": {
+    "x": 326,
+    "y": 261,
+    "width": 360,
+    "height": 290,
+    "pixels": 82002,
+    "seed": [
+      489,
+      261
+    ]
+  },
+  "sourceSha256": "98e19b65dc5711a023fb17031dabab9f28d2676c4875bb85c454bbcc8c45b1c3",
+  "sourceFile": "exec-d9db255d-30e0-49c7-91bf-5b5a92d9f860.png",
+  "promptSha256": "d091cbd5eb2215c4a3f7746f12aa46ef8db48cc2d67d335be43673351737d3e0",
+  "bytes": 442460
+}

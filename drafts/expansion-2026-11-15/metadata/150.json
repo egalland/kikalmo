@@ -1,0 +1,30 @@
+{
+  "id": 150,
+  "key": "hotelconcierge",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/hotelconcierge.webp",
+  "draftPath": "assets/costumes/hotelconcierge.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 143,
+    "y": 14,
+    "width": 730,
+    "height": 999
+  },
+  "face": {
+    "x": 331,
+    "y": 210,
+    "width": 356,
+    "height": 318,
+    "pixels": 81935,
+    "seed": [
+      532,
+      210
+    ]
+  },
+  "sourceSha256": "642b28c4f17294a4a22409c64bc641cadd3986aaee3634a1a7891f4f58fadedd",
+  "sourceFile": "exec-f4d08b49-efd5-4f99-9dc9-75bed1c9d8bf.png",
+  "promptSha256": "ddd3099f3e13b06406622a6912328f114c903cee4fda43bd61c69d3805aff6ae",
+  "bytes": 251808
+}

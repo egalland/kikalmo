@@ -1,0 +1,32 @@
+{
+  "id": 148,
+  "key": "celestialjellyfish",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/celestialjellyfish.webp",
+  "draftPath": "assets/costumes/celestialjellyfish.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 53,
+    "y": 36,
+    "width": 918,
+    "height": 961
+  },
+  "face": {
+    "x": 291,
+    "y": 245,
+    "width": 433,
+    "height": 322,
+    "pixels": 108650,
+    "seed": [
+      485,
+      245
+    ]
+  },
+  "sourceSha256": "945bade91222e6c6ab53006b72a2d0f1026209d1035df744c9811b9c5c138ab6",
+  "sourceFile": "exec-f5324254-527b-4af8-8491-d2fc46c71cca.png",
+  "promptSha256": "fc9e93c827cc8d9e287caddc3b8b3de3c0c501b91576f6d8b32b948eac04f0a1",
+  "bytes": 344472,
+  "generationAdjustment": "Opaque matte felt, no aura/fog/bloom/glow, crisp alpha margin and broad empty oval aperture. Regenerated after initial halo failed visual review.",
+  "generationPrompt": "Use case: stylized-concept. Production asset for Kikalmo, a charming premium 3D needle-felted wool avatar costume. ONE SINGLE COSTUME only, completely isolated on TRUE TRANSPARENT background. Straight frontal orthographic view, head and shoulders bust ending at the waist, no feet. Tactile dense wool fibers, stitched seams, tiny refined ornaments, warm soft studio light, sophisticated toy craftsmanship. The costume is an EMPTY wearable shell: a LARGE CLOSED OVAL FACE APERTURE centered at approximately 50% canvas width and 39% canvas height, at least 34% canvas width and 30% canvas height, transparent alpha THROUGH the opening. Hair or hood forms a continuous closed border around this aperture. NO skin, NO face, NO eyes, NO nose, NO mouth inside the aperture, NO black fill or fabric fill. Keep the hole truly empty and transparent for a live animated avatar face. Keep all costume silhouette inside the canvas with at least 5% transparent margin. No pedestal, no floor, no drop shadow outside the object, no scene, no text, no labels, no watermark. Large square composition, approximately 1024x1024. Subject: opaque matte layered lavender and pale turquoise needle-felted jellyfish hood around a LARGE OPEN FACE WINDOW, soft scalloped bell, flowing textile tentacle strands around the shoulders. Crucial refinement: the entire object has a crisp closed opaque felt silhouette with at least 8% completely transparent margin on every side. Absolutely NO aura, NO fog, NO bloom, NO mist, NO halos, NO external glow. A broad empty oval face window with fully transparent center, at least 36% canvas width. No tentacles or threads within the aperture."
+}

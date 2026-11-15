@@ -1,0 +1,30 @@
+{
+  "id": 160,
+  "key": "deepadept",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/deepadept.webp",
+  "draftPath": "assets/costumes/deepadept.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 36,
+    "y": 7,
+    "width": 952,
+    "height": 1006
+  },
+  "face": {
+    "x": 317,
+    "y": 191,
+    "width": 385,
+    "height": 320,
+    "pixels": 96565,
+    "seed": [
+      506,
+      191
+    ]
+  },
+  "sourceSha256": "88ca623a6d4aca6c2ee6b55013bc7986252e6f1df37b889efb0bc932add5bd29",
+  "sourceFile": "exec-4a5959a4-3d2f-42b6-9194-c168a3bb0347.png",
+  "promptSha256": "9bb973d6d62b0958be625cba6801812baa34bc1aaa66233e2bfadf567eba8754",
+  "bytes": 384956
+}

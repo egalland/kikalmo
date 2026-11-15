@@ -1,0 +1,30 @@
+{
+  "id": 130,
+  "key": "gearbaron",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/gearbaron.webp",
+  "draftPath": "assets/costumes/gearbaron.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 129,
+    "y": 6,
+    "width": 766,
+    "height": 1010
+  },
+  "face": {
+    "x": 341,
+    "y": 276,
+    "width": 334,
+    "height": 270,
+    "pixels": 68716,
+    "seed": [
+      505,
+      276
+    ]
+  },
+  "sourceSha256": "a7fd8e39ce9acd9f4294431e9739333eaa6045e8a85fa2e8f535b76c316a0b9e",
+  "sourceFile": "exec-537f7c7c-bf83-486a-9f4a-b1c576fc4cb7.png",
+  "promptSha256": "7a5e306adc82c65cc0933486528a011d10aff5704c4c43308ba0692dbd8fd203",
+  "bytes": 307384
+}

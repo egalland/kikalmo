@@ -1,0 +1,19 @@
+{
+  "id": 215,
+  "key": "hologrammodule",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/hologrammodule.webp",
+  "draftPath": "assets/accessories/hologrammodule.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 37,
+    "y": 86,
+    "width": 562,
+    "height": 504
+  },
+  "sourceSha256": "8e265903bdd6e9415492612224ae4ad154129ca503cfcaa876f02369bacd25c0",
+  "sourceFile": "exec-b82d60b9-0139-4bf4-bd2d-4bf598aa32b5.png",
+  "promptSha256": "44f2147ccbcfd047c7e6a26d9fee2b43653c4d9b502a2c12c8b885bdc87ecf6b",
+  "bytes": 121900
+}

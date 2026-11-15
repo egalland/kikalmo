@@ -1,0 +1,30 @@
+{
+  "id": 149,
+  "key": "wreckguardian",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/wreckguardian.webp",
+  "draftPath": "assets/costumes/wreckguardian.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 67,
+    "y": 12,
+    "width": 888,
+    "height": 1000
+  },
+  "face": {
+    "x": 298,
+    "y": 208,
+    "width": 420,
+    "height": 330,
+    "pixels": 108182,
+    "seed": [
+      502,
+      208
+    ]
+  },
+  "sourceSha256": "2bb5a49afed6883fa0952bf4a7ac88c8894eefb7f2b07949f3ad6959dc4de165",
+  "sourceFile": "exec-d61a85c8-fb0a-4575-94aa-b08e06ca66f9.png",
+  "promptSha256": "a26bef7e7c615c6bfb32fa220a46f796a13edc7ffe540b01808ada915e4e9fde",
+  "bytes": 334384
+}

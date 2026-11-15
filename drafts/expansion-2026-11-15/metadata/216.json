@@ -1,0 +1,26 @@
+{
+  "id": 216,
+  "key": "funeraltophat",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/funeraltophat.webp",
+  "draftPath": "assets/accessories/funeraltophat.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 65,
+    "y": 23,
+    "width": 510,
+    "height": 567
+  },
+  "sourceSha256": "696e7e12cc33e2bdf1f7c6950bc4b975281f50aefa6afe5995870ab81531bcd8",
+  "sourceFile": "exec-51b0ed65-6ebb-42c9-b6d7-eb18b0105f25.png",
+  "promptSha256": "ae2b4482a01d103bc40619c0dc4dc40ffbf801dd7f34596c7cf50adea68a03a5",
+  "bytes": 138416,
+  "headContact": {
+    "left": 175,
+    "right": 460,
+    "y": 350
+  },
+  "rearVeil": true,
+  "fittingAdjustment": "Le voile inférieur est rendu derrière la tête pour préserver les yeux et le nez."
+}

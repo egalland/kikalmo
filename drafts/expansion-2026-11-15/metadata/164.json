@@ -1,0 +1,35 @@
+{
+  "id": 164,
+  "key": "dreamharlequin",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/dreamharlequin.webp",
+  "draftPath": "assets/costumes/dreamharlequin.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 74,
+    "y": 15,
+    "width": 867,
+    "height": 990
+  },
+  "face": {
+    "x": 325,
+    "y": 238,
+    "width": 356,
+    "height": 288,
+    "pixels": 78945,
+    "seed": [
+      492,
+      238
+    ]
+  },
+  "sourceSha256": "1c9c157091b63fbc1e73207bd07916a210b82b839113e8ba65674c901e4bc75b",
+  "sourceFile": "exec-8b5eb0f7-858b-4c3a-a19f-dbc8a7c9cc88.png",
+  "promptSha256": "d06d5d1aa107ef15f739b749f46acd98f1382b67dfe07a6b293a1ac109e49656",
+  "bytes": 383406,
+  "effectRegions": {
+    "maskLeft": {"x": 312, "y": 722, "width": 106, "height": 118},
+    "maskCenter": {"x": 462, "y": 720, "width": 108, "height": 130},
+    "maskRight": {"x": 605, "y": 723, "width": 104, "height": 117}
+  }
+}

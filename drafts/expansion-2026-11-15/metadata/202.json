@@ -1,0 +1,25 @@
+{
+  "id": 202,
+  "key": "crossingveil",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/crossingveil.webp",
+  "draftPath": "assets/accessories/crossingveil.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 42,
+    "y": 21,
+    "width": 554,
+    "height": 602
+  },
+  "sourceSha256": "636b8d8c48acb9ae99808bddba658059c57451b42bbde69eec9b20a81d834453",
+  "sourceFile": "exec-b57bfe20-6179-4f36-9dc7-3b7bae931712.png",
+  "promptSha256": "675f14dc51f2e8912d58507430ef2f483690b385cd3bf9cea7e6b210e60118b1",
+  "bytes": 146828,
+  "headContact": {
+    "left": 120,
+    "right": 520,
+    "y": 374
+  },
+  "rearVeil": true
+}

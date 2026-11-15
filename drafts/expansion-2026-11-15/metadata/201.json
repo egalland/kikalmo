@@ -1,0 +1,19 @@
+{
+  "id": 201,
+  "key": "pocketdrone",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/pocketdrone.webp",
+  "draftPath": "assets/accessories/pocketdrone.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 75,
+    "y": 35,
+    "width": 490,
+    "height": 546
+  },
+  "sourceSha256": "02beb5909c84395ece438a970e869318c74cefcc6c3f468325ec411788a658c4",
+  "sourceFile": "exec-967dfa1a-a54d-49c7-b8e4-528ff31f9351.png",
+  "promptSha256": "573b703508d3a92b859438d4875b8acd056a2715f2d079483f14f70968ec6188",
+  "bytes": 114918
+}

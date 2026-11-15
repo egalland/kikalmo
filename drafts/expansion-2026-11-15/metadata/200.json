@@ -1,0 +1,24 @@
+{
+  "id": 200,
+  "key": "orbitaldiadem",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/orbitaldiadem.webp",
+  "draftPath": "assets/accessories/orbitaldiadem.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 14,
+    "y": 49,
+    "width": 611,
+    "height": 525
+  },
+  "sourceSha256": "bdd086a341e15754aa72014619b0eedaaf9e683fbbd71af102888b9f468e9836",
+  "sourceFile": "exec-c370b081-2626-4597-a798-a7bbffd1e6d4.png",
+  "promptSha256": "b5c8cd3271e6b13dc5aa884fba201361481dcfe2547ebe80fd6ed1dfef0752cf",
+  "bytes": 184414,
+  "headContact": {
+    "left": 80,
+    "right": 560,
+    "y": 416
+  }
+}

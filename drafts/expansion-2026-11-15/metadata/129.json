@@ -1,0 +1,30 @@
+{
+  "id": 129,
+  "key": "cloudclockmaker",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/cloudclockmaker.webp",
+  "draftPath": "assets/costumes/cloudclockmaker.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 153,
+    "y": 4,
+    "width": 700,
+    "height": 1017
+  },
+  "face": {
+    "x": 319,
+    "y": 316,
+    "width": 359,
+    "height": 268,
+    "pixels": 73105,
+    "seed": [
+      551,
+      316
+    ]
+  },
+  "sourceSha256": "952adb0161733d22b597ccc223e0c251486cd8c89d6315a11372d6570465465e",
+  "sourceFile": "exec-7f52b445-5a9d-4712-b560-d255be1400e0.png",
+  "promptSha256": "bd7d7495fad5418b96590257b758415a0cd504caeee82525e5ace85d12980341",
+  "bytes": 314290
+}

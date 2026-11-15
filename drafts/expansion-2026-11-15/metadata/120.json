@@ -1,0 +1,30 @@
+{
+  "id": 120,
+  "key": "firmamentknight",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/firmamentknight.webp",
+  "draftPath": "assets/costumes/firmamentknight.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 82,
+    "y": 27,
+    "width": 857,
+    "height": 976
+  },
+  "face": {
+    "x": 293,
+    "y": 158,
+    "width": 417,
+    "height": 333,
+    "pixels": 107060,
+    "seed": [
+      515,
+      158
+    ]
+  },
+  "sourceSha256": "2bf8d333a283bbd1c88849b283062e8cb73c2bed48d8f9c8419b590b2e4e6045",
+  "sourceFile": "exec-e252a6a5-7daa-4a94-a012-fd2a80d02223.png",
+  "promptSha256": "8364e3036e2189255fcb086b0206fdae1b0760bb33d3f3db49960dc8d16a66ee",
+  "bytes": 271786
+}

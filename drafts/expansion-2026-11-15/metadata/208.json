@@ -1,0 +1,25 @@
+{
+  "id": 208,
+  "key": "solarheaddress",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/solarheaddress.webp",
+  "draftPath": "assets/accessories/solarheaddress.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 32,
+    "y": 4,
+    "width": 574,
+    "height": 619
+  },
+  "sourceSha256": "f6d652f20f172af1c38be2f2e462f3dbcc1ddda9731a4bd6861b45a1fbef2afa",
+  "sourceFile": "exec-757e2bde-f97f-45d0-b7ee-c6fe99fdf69e.png",
+  "promptSha256": "f1c88a02242be3de5f3791e359cf25fc5b5a0e27860c8667f56cf571a549e0c8",
+  "bytes": 126904,
+  "headContact": {
+    "left": 150,
+    "right": 490,
+    "y": 368
+  },
+  "rearVeil": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": 121,
+  "key": "eclipselord",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/eclipselord.webp",
+  "draftPath": "assets/costumes/eclipselord.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 56,
+    "y": 12,
+    "width": 910,
+    "height": 1004
+  },
+  "face": {
+    "x": 309,
+    "y": 243,
+    "width": 404,
+    "height": 294,
+    "pixels": 96251,
+    "seed": [
+      470,
+      243
+    ]
+  },
+  "sourceSha256": "16e7c66bd533e553b9e30e1e0d997fbb11b215b0175bd4b0c2ae93242d380ea9",
+  "sourceFile": "exec-8219c741-e9ad-42eb-bc97-7ac6c2cdcf97.png",
+  "promptSha256": "bcf06c8ad2c461c69f3840d5b5537cb44f890879aad5cabe9a74fdb81d20024c",
+  "bytes": 279308
+}

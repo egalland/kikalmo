@@ -1,0 +1,30 @@
+{
+  "id": 134,
+  "key": "sunsov",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/sunsov.webp",
+  "draftPath": "assets/costumes/sunsov.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 50,
+    "y": 12,
+    "width": 921,
+    "height": 998
+  },
+  "face": {
+    "x": 344,
+    "y": 248,
+    "width": 329,
+    "height": 295,
+    "pixels": 70836,
+    "seed": [
+      492,
+      248
+    ]
+  },
+  "sourceSha256": "220a324214c7b2db4440a16a7722ec37c8d081f0dbd83c12915dfdac07bc9006",
+  "sourceFile": "exec-0c34811b-d732-49f1-b57e-c3959f9ae201.png",
+  "promptSha256": "4a9ef6aba6234a7c5305ac5cd2eed453d98312a2cc22a742b33686cf6859d82a",
+  "bytes": 361144
+}

@@ -1,0 +1,30 @@
+{
+  "id": 141,
+  "key": "networkmessenger",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/networkmessenger.webp",
+  "draftPath": "assets/costumes/networkmessenger.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 107,
+    "y": 17,
+    "width": 813,
+    "height": 994
+  },
+  "face": {
+    "x": 342,
+    "y": 205,
+    "width": 335,
+    "height": 260,
+    "pixels": 65812,
+    "seed": [
+      506,
+      205
+    ]
+  },
+  "sourceSha256": "d185678d9f373aceadc32f2c6aa7169a1b8b26de18ea3e44095c93f52ba84372",
+  "sourceFile": "exec-2fadac11-d804-492f-8476-8b816c0a6cc4.png",
+  "promptSha256": "eea9fd7d08958ccb7626dc23356fe8f8e37606b68d02f41cbe3b6d3c60568b14",
+  "bytes": 285832
+}

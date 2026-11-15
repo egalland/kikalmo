@@ -1,0 +1,30 @@
+{
+  "id": 140,
+  "key": "petalssamurai",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/petalssamurai.webp",
+  "draftPath": "assets/costumes/petalssamurai.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 84,
+    "y": 9,
+    "width": 855,
+    "height": 1007
+  },
+  "face": {
+    "x": 323,
+    "y": 268,
+    "width": 372,
+    "height": 281,
+    "pixels": 80031,
+    "seed": [
+      444,
+      268
+    ]
+  },
+  "sourceSha256": "fc6eaed6721acbec15bc99d3e312e4cdb91ee18350c5922e676ce203a1e79439",
+  "sourceFile": "exec-c8c15207-0628-4326-ac77-b44a325fd448.png",
+  "promptSha256": "acd6473455603075278de73d8532ed0b7044b6085fec33ec7333c7027fb4846d",
+  "bytes": 370284
+}

@@ -1,0 +1,19 @@
+{
+  "id": 207,
+  "key": "mechanicalheart",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/mechanicalheart.webp",
+  "draftPath": "assets/accessories/mechanicalheart.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 40,
+    "y": 55,
+    "width": 557,
+    "height": 534
+  },
+  "sourceSha256": "664509c48bbe056bcdc387d883e1ccf6fc0f4dca31d31dd2766d3469fdf83db3",
+  "sourceFile": "exec-61d0ea73-e536-4352-ab22-8c80ede9efe4.png",
+  "promptSha256": "49bd9cfef08b9420a079b16b17277d5ec84172f061ae340ce7c1afbe59ca3831",
+  "bytes": 153962
+}

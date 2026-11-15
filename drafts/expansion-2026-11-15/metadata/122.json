@@ -1,0 +1,30 @@
+{
+  "id": 122,
+  "key": "moonscavenger",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/moonscavenger.webp",
+  "draftPath": "assets/costumes/moonscavenger.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 89,
+    "y": 9,
+    "width": 835,
+    "height": 1007
+  },
+  "face": {
+    "x": 290,
+    "y": 213,
+    "width": 427,
+    "height": 334,
+    "pixels": 109042,
+    "seed": [
+      502,
+      213
+    ]
+  },
+  "sourceSha256": "59b69979d9f9886792d4967e889a6d114aa7615019cdeb24b3a0d7ab390d3b0c",
+  "sourceFile": "exec-6991f304-0db7-4815-8f5a-b6ccdcc25c9c.png",
+  "promptSha256": "4401db3e142348c88dda8016bdd35fc2b760fc556b9a78a6ef6c4ef83cf6e12c",
+  "bytes": 342740
+}

@@ -1,0 +1,30 @@
+{
+  "id": 136,
+  "key": "runekeeper",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/runekeeper.webp",
+  "draftPath": "assets/costumes/runekeeper.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 64,
+    "y": 13,
+    "width": 896,
+    "height": 1001
+  },
+  "face": {
+    "x": 345,
+    "y": 177,
+    "width": 334,
+    "height": 301,
+    "pixels": 71495,
+    "seed": [
+      502,
+      177
+    ]
+  },
+  "sourceSha256": "30fe32a6535566ab60efd6c55f26e820156f46e7a6fb8f48c959bfbca25290df",
+  "sourceFile": "exec-6ded8dd7-5742-4071-bb0a-f7d2159a2389.png",
+  "promptSha256": "7086be87704c453dd699c9b6e00724fd11bf19b9a73236d8fa023179499edcdd",
+  "bytes": 404992
+}

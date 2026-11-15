@@ -1,0 +1,30 @@
+{
+  "id": 139,
+  "key": "mistfox",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/mistfox.webp",
+  "draftPath": "assets/costumes/mistfox.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 16,
+    "y": 7,
+    "width": 995,
+    "height": 1002
+  },
+  "face": {
+    "x": 335,
+    "y": 231,
+    "width": 356,
+    "height": 281,
+    "pixels": 73285,
+    "seed": [
+      562,
+      231
+    ]
+  },
+  "sourceSha256": "ffba5c9a94e39f3b7c2ac9d2ba82af8be1f3c3e08e9b557c8940e48f65491e64",
+  "sourceFile": "exec-7cf85e90-2e23-4e8f-be50-570292f62952.png",
+  "promptSha256": "dc0febb0b4d387f398dd10bd4ef99908d52067d66069fb6bda14e666dfebd397",
+  "bytes": 356882
+}

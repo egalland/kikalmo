@@ -1,0 +1,30 @@
+{
+  "id": 126,
+  "key": "reefcaptain",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/reefcaptain.webp",
+  "draftPath": "assets/costumes/reefcaptain.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 54,
+    "y": 13,
+    "width": 902,
+    "height": 1000
+  },
+  "face": {
+    "x": 324,
+    "y": 277,
+    "width": 366,
+    "height": 293,
+    "pixels": 83380,
+    "seed": [
+      503,
+      277
+    ]
+  },
+  "sourceSha256": "5385c6641120e56373bb6c2b023cd6a76494ee379ac94d5c10740788a8c3a819",
+  "sourceFile": "exec-b6c02713-56d9-49f3-881e-b0ea6885c37e.png",
+  "promptSha256": "74e51b5e1fb228f5f6921d5003b2e765506085deb8893b07d640901f42c31929",
+  "bytes": 420996
+}

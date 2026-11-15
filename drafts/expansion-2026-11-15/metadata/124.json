@@ -1,0 +1,30 @@
+{
+  "id": 124,
+  "key": "sandnavigator",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/sandnavigator.webp",
+  "draftPath": "assets/costumes/sandnavigator.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 78,
+    "y": 7,
+    "width": 870,
+    "height": 1011
+  },
+  "face": {
+    "x": 298,
+    "y": 218,
+    "width": 424,
+    "height": 317,
+    "pixels": 104277,
+    "seed": [
+      492,
+      218
+    ]
+  },
+  "sourceSha256": "e85be53a21fdb06d07c668ce2d9f3b8b7a9ffefeb97666bffa18b7c727c2ef01",
+  "sourceFile": "exec-c50ee421-0e5d-4329-9e96-eb8f29c12090.png",
+  "promptSha256": "e47d77947f6e6a90e5a4dd345cf430848898757da6b4c78829f0373453a9a0ba",
+  "bytes": 291694
+}

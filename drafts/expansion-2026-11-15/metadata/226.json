@@ -1,0 +1,24 @@
+{
+  "id": 226,
+  "key": "unspeakablecrown",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/unspeakablecrown.webp",
+  "draftPath": "assets/accessories/unspeakablecrown.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 8,
+    "y": 57,
+    "width": 625,
+    "height": 525
+  },
+  "sourceSha256": "2eef59e648557a4eba30a9004347152a1fb51c6568caaf4e704426dac186cde6",
+  "sourceFile": "exec-b6b34378-1be8-4bb1-982d-c130063378c4.png",
+  "promptSha256": "d59aa91bb382c2389a5db86a367234153756ead5f0e77002dceaeecd83318309",
+  "bytes": 179110,
+  "headContact": {
+    "left": 95,
+    "right": 545,
+    "y": 526
+  }
+}

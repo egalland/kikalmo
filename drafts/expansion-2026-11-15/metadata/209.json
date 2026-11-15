@@ -1,0 +1,19 @@
+{
+  "id": 209,
+  "key": "amberscarab",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/amberscarab.webp",
+  "draftPath": "assets/accessories/amberscarab.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 3,
+    "y": 80,
+    "width": 633,
+    "height": 438
+  },
+  "sourceSha256": "e5d499e1475737e3b15d5a0fcb18dcac03cb48717ecd6a7cde40fef6189dcfde",
+  "sourceFile": "exec-db44a808-0ee3-48f1-bc0b-4e0dd87d1de5.png",
+  "promptSha256": "897715dd414421d11da55af7042a71708a45c6f22de64fd0eb697e17bd660af3",
+  "bytes": 145054
+}

@@ -1,0 +1,30 @@
+{
+  "id": 152,
+  "key": "dreamtraveller",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/dreamtraveller.webp",
+  "draftPath": "assets/costumes/dreamtraveller.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 88,
+    "y": 11,
+    "width": 862,
+    "height": 1000
+  },
+  "face": {
+    "x": 321,
+    "y": 206,
+    "width": 343,
+    "height": 276,
+    "pixels": 73387,
+    "seed": [
+      437,
+      206
+    ]
+  },
+  "sourceSha256": "191dd822e69f361b1f4fe97b9ffc346a8ccc38aa2a3f6e27bf623a288b512c2a",
+  "sourceFile": "exec-e813687a-0fad-4ff9-81d0-6b13e96ade0f.png",
+  "promptSha256": "1f43a3f32c8bea3d72cb680bacd26d48849c563e19c57b7ee18b2969f7a50429",
+  "bytes": 292098
+}

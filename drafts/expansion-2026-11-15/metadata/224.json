@@ -1,0 +1,24 @@
+{
+  "id": 224,
+  "key": "mercenaryoptics",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/mercenaryoptics.webp",
+  "draftPath": "assets/accessories/mercenaryoptics.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 23,
+    "y": 159,
+    "width": 593,
+    "height": 318
+  },
+  "sourceSha256": "9d09fc736e906d39a03b1bb2ed076fef4a5f8bfbaf67ba1b0bfe01126d94ebae",
+  "sourceFile": "exec-f7eeebd4-04af-4fe7-a696-c3f0ea5ebec0.png",
+  "promptSha256": "fc4a220030cd9ad51d3de7b928f31f8713e6d6ed4ebcb5150e684b8136d22336",
+  "bytes": 98590,
+  "headContact": {
+    "left": 95,
+    "right": 545,
+    "y": 230
+  }
+}

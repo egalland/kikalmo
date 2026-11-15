@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "newCostumes": 45,
+  "separateAccessories": 28,
+  "facialCombinations": 1350,
+  "maskFits": 135,
+  "completeRenders": 151,
+  "serverPurchases": 73,
+  "veilProtectedFace": true,
+  "veilMaxChannelDelta": 3,
+  "productionCatalogueUnchanged": true
+}

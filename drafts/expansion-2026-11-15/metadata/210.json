@@ -1,0 +1,24 @@
+{
+  "id": 210,
+  "key": "runiccrown",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/runiccrown.webp",
+  "draftPath": "assets/accessories/runiccrown.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 16,
+    "y": 150,
+    "width": 607,
+    "height": 322
+  },
+  "sourceSha256": "087e45c51b2eab68de009189cebec85ccbc80cee2673fc8a22cd42c47aaf97af",
+  "sourceFile": "exec-82ee4a34-1982-4504-8ee0-a362a94331ff.png",
+  "promptSha256": "ef7bbb8eea3dda9d607e3b79db4815fec5c9eac714e1cf301f25610571c2b65a",
+  "bytes": 94510,
+  "headContact": {
+    "left": 60,
+    "right": 580,
+    "y": 450
+  }
+}

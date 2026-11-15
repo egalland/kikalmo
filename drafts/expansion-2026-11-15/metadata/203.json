@@ -1,0 +1,19 @@
+{
+  "id": 203,
+  "key": "spicecompass",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/spicecompass.webp",
+  "draftPath": "assets/accessories/spicecompass.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 97,
+    "y": 24,
+    "width": 448,
+    "height": 601
+  },
+  "sourceSha256": "e139b052d458f7f177be010c5a65ddf4d6e9f1f75ed5c9172e080125a181eb6a",
+  "sourceFile": "exec-b80a513b-ba17-464a-9dc3-0b1392270665.png",
+  "promptSha256": "df1d3a3ee14b167acd55fca13c0fcce51b4023f2bd1af2dae1ccbc158e5812f2",
+  "bytes": 127152
+}

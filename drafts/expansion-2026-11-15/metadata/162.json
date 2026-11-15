@@ -1,0 +1,33 @@
+{
+  "id": 162,
+  "key": "eternalclockmaker",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/eternalclockmaker.webp",
+  "draftPath": "assets/costumes/eternalclockmaker.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 80,
+    "y": 5,
+    "width": 845,
+    "height": 1012
+  },
+  "face": {
+    "x": 343,
+    "y": 289,
+    "width": 330,
+    "height": 252,
+    "pixels": 63499,
+    "seed": [
+      567,
+      289
+    ]
+  },
+  "sourceSha256": "eaa44fb61d360ff8b10eb55ff9ace6340366f3d3f5a6aebe4efef1fde124bfb5",
+  "sourceFile": "exec-b1583d1e-c16f-478f-bad3-54c4d6e82e09.png",
+  "promptSha256": "415e558e627406cca584fd38665224d4ea6db11bd30f90c1046f8f2102232e40",
+  "bytes": 425440,
+  "effectRegions": {
+    "chestClock": {"x": 350, "y": 635, "width": 335, "height": 284}
+  }
+}

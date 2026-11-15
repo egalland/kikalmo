@@ -1,0 +1,30 @@
+{
+  "id": 133,
+  "key": "tombguardian",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/tombguardian.webp",
+  "draftPath": "assets/costumes/tombguardian.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 155,
+    "y": 12,
+    "width": 714,
+    "height": 1001
+  },
+  "face": {
+    "x": 314,
+    "y": 324,
+    "width": 395,
+    "height": 293,
+    "pixels": 90951,
+    "seed": [
+      481,
+      324
+    ]
+  },
+  "sourceSha256": "a7a8522b4ec19d139313a4c1ca18678c6c4299f0ab154f2cdcc2beab8ba0e9e4",
+  "sourceFile": "exec-6347984c-5c20-4f62-86ba-cc59f52af05a.png",
+  "promptSha256": "686ba3c336565f2736cbdf73f9a7d7df2dbdd226796da8c849a6195db7df048f",
+  "bytes": 289932
+}
