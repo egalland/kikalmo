@@ -1,7 +1,7 @@
 import assets from './costume-assets.json';
 import maskAssets from './costume-mask-assets.json';
 type CostumeArt=(typeof assets)[number]&{integratedFacewear?:number};
-export const COSTUME_IDS=[25,26,27,28,29,30,31,32,39,40,41,50,51,52,53,54,55,56,57,90,91,92,93] as const;
+export const COSTUME_IDS=[25,26,27,28,29,30,31,32,39,40,41,50,51,52,53,54,55,56,57,90,91,92,93,97,98,99] as const;
 export function costumeAsset(id?:number,facewear?:number):CostumeArt|undefined{return maskAssets.find(asset=>asset.id===id&&asset.integratedFacewear===facewear)||assets.find(asset=>asset.id===id);}
 /** Uniform asset scale: no stretching of the felt, regardless of the original sprite size. */
 export function costumePlacement(id?:number,facewear?:number){
