@@ -3,7 +3,7 @@ import {PREMIUM_FACE_FORMS,type Avatar} from './profile';
 type Box=[number,number,number,number];
 const table=framing as unknown as Record<string,Record<string,Box|null>>;
 /** Same visible silhouette height, independently of transparent canvas or rarity. */
-export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0,facewear?:{x:number;y:number;width:number;height:number}){
+export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0,facewear?:{x:number;y:number;width:number;height:number},headwear?:{x:number;y:number;width:number;height:number}){
  const boxes:Box[]=[];const add=(box:Box|null|undefined,dy=0)=>{if(box)boxes.push([box[0],box[1]+dy,box[2],box[3]]);};
  if(costume)add([costume.x+costume.bounds.x*costume.scale,costume.y+costume.bounds.y*costume.scale,costume.bounds.width*costume.scale,costume.bounds.height*costume.scale]);
  else {
@@ -15,7 +15,7 @@ export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:nu
   // A cap hides short hair; do not reserve empty space for the covered hairstyle.
   const cap=[1,2,3,4,5,6,7,8,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
   if(!cap||a.hair===5||a.premiumHair===34)addHead(table.hair[a.shape+':'+(a.premiumHair?'p'+a.premiumHair:a.hair)]);
-  if(a.headwear)addHead(table.shop[a.shape+':'+a.headwear]);
+  if(headwear)add([headwear.x,headwear.y,headwear.width,headwear.height]);else if(a.headwear)addHead(table.shop[a.shape+':'+a.headwear]);
   if(facewear)add([facewear.x,facewear.y,facewear.width,facewear.height]);else if(a.facewear)addHead(table.shop[a.shape+':'+a.facewear]);
  }
  if(a.adornment)add(table.shop[a.shape+':'+a.adornment],adornmentOffset);

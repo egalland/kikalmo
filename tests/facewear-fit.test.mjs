@@ -78,4 +78,4 @@ for(const facewear of [94,95,96])for(const extra of [...Array.from({length:6},(_
  assert.ok(!ancestors(svg).some(tag=>{const scale=tag.match(/scale\(([\d.]+) ([\d.]+)\)/);return scale&&scale[1]!==scale[2];}),'A head-form transform must not stretch the mask');
  assert.ok(!svg.includes('class="puppet-hood-lining"'),'Lining is reserved for costumes');
 }
-console.log('Passed original mask proportions on 69 costumes and 30 bare/premium heads, visible features, intact hoods and no skin halo (worst '+(worstLeak*100).toFixed(3)+'%).');
+console.log('Passed original mask proportions on '+costumes.length+' costumes and 30 bare/premium heads, visible features, intact hoods and no skin halo (worst '+(worstLeak*100).toFixed(3)+'%).');
