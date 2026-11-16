@@ -382,3 +382,234 @@ export const DAILY_QUESTIONS:DailyQuestion[]=[
     "attribution": "Expression française"
   }
 ];
+
+// Christmas: titles and familiar traditions; no copyrighted song verses or film dialogue.
+export const CHRISTMAS_QUESTIONS:DailyQuestion[]=[
+  {
+    "answer": "Mon beau sapin",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Un arbre toujours vert est célébré dans ce chant traditionnel.",
+    "dailyHint": "Le titre du chant commence par « Mon ».",
+    "wiki": "https://fr.wikipedia.org/wiki/Mon_beau_sapin"
+  },
+  {
+    "answer": "Maman, j’ai raté l’avion !",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Kevin se retrouve seul à la maison face à deux cambrioleurs.",
+    "dailyHint": "Le premier film de la saga avec Macaulay Culkin.",
+    "wiki": "https://fr.wikipedia.org/wiki/Maman,_j’ai_raté_l’avion_!"
+  },
+  {
+    "answer": "Décorer le sapin de Noël en famille",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Des boules, des guirlandes et une étoile transforment un arbre.",
+    "dailyHint": "Une activité familiale avant les fêtes.",
+    "wiki": "https://fr.wikipedia.org/wiki/Sapin_de_Noël"
+  },
+  {
+    "answer": "Vive le vent",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Ce chant français évoque le vent d’hiver et les grands sapins verts.",
+    "dailyHint": "Le titre français de Jingle Bells.",
+    "wiki": "https://fr.wikipedia.org/wiki/Vive_le_vent"
+  },
+  {
+    "answer": "Le Pôle express",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Un train magique conduit des enfants jusqu’au village du Père Noël.",
+    "dailyHint": "Un film d’animation de Robert Zemeckis avec Tom Hanks.",
+    "wiki": "https://fr.wikipedia.org/wiki/Le_Pôle_express"
+  },
+  {
+    "answer": "Accrocher une couronne de Noël à sa porte",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Un cercle de branches décorées accueille les visiteurs.",
+    "dailyHint": "Cette décoration se fixe à l’entrée de la maison.",
+    "wiki": "https://fr.wikipedia.org/wiki/Couronne_de_l’Avent"
+  },
+  {
+    "answer": "Petit Papa Noël",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Tino Rossi interprète ce célèbre appel au distributeur de cadeaux.",
+    "dailyHint": "Trois mots : un adjectif, un nom de parent et la fête.",
+    "wiki": "https://fr.wikipedia.org/wiki/Petit_Papa_Noël"
+  },
+  {
+    "answer": "Le Grinch",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Une créature verte déteste les fêtes des habitants de Chouville.",
+    "dailyHint": "Jim Carrey a incarné ce personnage au cinéma.",
+    "wiki": "https://fr.wikipedia.org/wiki/Le_Grinch_(film,_2000)"
+  },
+  {
+    "answer": "Ouvrir une case du calendrier de l’avent",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Une petite surprise quotidienne aide à patienter en décembre.",
+    "dailyHint": "On soulève une fenêtre numérotée chaque matin.",
+    "wiki": "https://fr.wikipedia.org/wiki/Calendrier_de_l’Avent"
+  },
+  {
+    "answer": "Il est né le divin enfant",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Un chant traditionnel annonce une naissance et invite à jouer des instruments.",
+    "dailyHint": "Le titre contient les mots « divin enfant ».",
+    "wiki": "https://fr.wikipedia.org/wiki/Il_est_né_le_divin_Enfant"
+  },
+  {
+    "answer": "L’Étrange Noël de monsieur Jack",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Le roi des citrouilles découvre une fête pleine de cadeaux.",
+    "dailyHint": "Jack Skellington quitte Halloween Town.",
+    "wiki": "https://fr.wikipedia.org/wiki/L’Étrange_Noël_de_monsieur_Jack"
+  },
+  {
+    "answer": "Préparer des biscuits de Noël à la cannelle",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "La cuisine sent les épices et la pâte prend des formes d’étoiles.",
+    "dailyHint": "On prépare de petits gâteaux parfumés avant de les enfourner.",
+    "wiki": "https://fr.wikipedia.org/wiki/Biscuit_de_Noël"
+  },
+  {
+    "answer": "Douce nuit, sainte nuit",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Un chant autrichien très calme évoque une nuit paisible.",
+    "dailyHint": "Deux fois le mot « nuit » dans le titre.",
+    "wiki": "https://fr.wikipedia.org/wiki/Douce_nuit,_sainte_nuit"
+  },
+  {
+    "answer": "Le Père Noël est une ordure",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Une permanence téléphonique parisienne vit une soirée catastrophique.",
+    "dailyHint": "Une comédie française avec la troupe du Splendid.",
+    "wiki": "https://fr.wikipedia.org/wiki/Le_Père_Noël_est_une_ordure"
+  },
+  {
+    "answer": "Installer la crèche au pied du sapin",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Des santons entourent une petite étable dans le salon.",
+    "dailyHint": "Cette scène représente la Nativité.",
+    "wiki": "https://fr.wikipedia.org/wiki/Crèche_de_Noël"
+  },
+  {
+    "answer": "Les anges dans nos campagnes",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Des messagers célestes sont entendus dans les champs.",
+    "dailyHint": "Le refrain de ce chant traditionnel commence par « Gloria ».",
+    "wiki": "https://fr.wikipedia.org/wiki/Les_Anges_dans_nos_campagnes"
+  },
+  {
+    "answer": "Klaus",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Un facteur et un fabricant de jouets se rencontrent dans une ville du Grand Nord.",
+    "dailyHint": "Un film d’animation de Sergio Pablos sorti en 2019.",
+    "wiki": "https://fr.wikipedia.org/wiki/Klaus_(film)"
+  },
+  {
+    "answer": "Boire un chocolat chaud au coin du feu",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Une tasse fumante et une cheminée rendent la soirée plus douce.",
+    "dailyHint": "Une boisson au cacao et un endroit bien chaud.",
+    "wiki": "https://fr.wikipedia.org/wiki/Chocolat_chaud"
+  },
+  {
+    "answer": "We Wish You a Merry Christmas",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Ce chant anglais présente des vœux de Noël et de bonne année.",
+    "dailyHint": "Le titre anglais commence par « We Wish You ».",
+    "wiki": "https://fr.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
+  },
+  {
+    "answer": "La Course au jouet",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Un père cherche désespérément une figurine de Turbo Man.",
+    "dailyHint": "Une comédie avec Arnold Schwarzenegger.",
+    "wiki": "https://fr.wikipedia.org/wiki/La_Course_au_jouet"
+  },
+  {
+    "answer": "Suspendre les chaussettes de Noël à la cheminée",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Des bas décoratifs attendent de petites surprises près du foyer.",
+    "dailyHint": "On les accroche plutôt que de les enfiler.",
+    "wiki": "https://fr.wikipedia.org/wiki/Chaussette_de_Noël"
+  },
+  {
+    "answer": "All I Want for Christmas Is You",
+    "theme": "daily",
+    "category": "Chant de Noël",
+    "attribution": "Titre de chanson",
+    "hint": "Le célèbre tube de Noël de Mariah Carey.",
+    "dailyHint": "Un titre anglais : la personne aimée compte davantage que les cadeaux.",
+    "wiki": "https://fr.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You"
+  },
+  {
+    "answer": "Le Drôle de Noël de Scrooge",
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Trois esprits rendent visite à un vieil avare pour lui faire changer de vie.",
+    "dailyHint": "Une adaptation animée de Dickens avec Jim Carrey.",
+    "wiki": "https://fr.wikipedia.org/wiki/Le_Drôle_de_Noël_de_Scrooge"
+  },
+  {
+    "answer": "Partager la bûche de Noël après le réveillon",
+    "theme": "daily",
+    "category": "Tradition de Noël",
+    "attribution": "Tradition de Noël",
+    "hint": "Un dessert en forme de morceau de bois termine le repas de fête.",
+    "dailyHint": "Le verbe signifie manger ensemble ; le dessert est une bûche.",
+    "wiki": "https://fr.wikipedia.org/wiki/Bûche_de_Noël"
+  },
+  {
+    "answer": "Miracle sur la 34e rue",
+    "aliases": ["Miracle sur la 34ème rue", "Le Miracle de la 34e rue"],
+    "theme": "daily",
+    "category": "Film de Noël",
+    "attribution": "Titre de film",
+    "hint": "Un homme engagé par un grand magasin affirme être le véritable Père Noël.",
+    "dailyHint": "Le titre cite une rue de New York et un miracle.",
+    "wiki": "https://www.disneyplus.com/fr-fr/browse/entity-a1bab185-9b77-44d8-9572-d601917de732"
+  }
+];
+export function christmasQuestion(day:string){return /^\d{4}-12-(?:0[1-9]|1\d|2[0-5])$/.test(day)?CHRISTMAS_QUESTIONS[Number(day.slice(-2))-1]:undefined;}
