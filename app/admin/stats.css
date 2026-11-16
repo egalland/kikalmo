@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){.stats-spin{animation:none}}
 
 .stats-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.stats-mode-switch button[aria-pressed=true]{background:#657c62;color:#fff9ee;border-color:#657c62}.stats-mode-switch button{min-height:44px}.stats-mode-switch button:focus-visible{outline:3px solid #b77b28;outline-offset:3px}@media print{.stats-mode-switch{display:none}}
+
+.stats-app td.stats-daily-answer{text-align:left;min-width:180px;max-width:360px;white-space:normal;overflow-wrap:anywhere;line-height:1.5;font-weight:bold}
