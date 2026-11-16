@@ -1,0 +1,24 @@
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const module=async path=>import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64'));
+const {softNoise,flameMotion,fireWarmth,lampWarmth}=await module('lib/fresco-motion.ts');
+for(let seed=0;seed<20;seed++)for(let time=0;time<120;time+=.2){
+ const n=softNoise(time,seed);assert.ok(n>=0&&n<=1);assert.equal(n,softNoise(time,seed),'Seeded motion must be reproducible at a given time');
+ const a=flameMotion(seed,time),b=flameMotion(seed,time+1/24);
+ assert.ok(a.height>=.62&&a.height<=1.05&&a.opacity>=.22&&a.opacity<=.38);
+ assert.ok(Math.abs(a.height-b.height)<.04&&Math.abs(a.sway-b.sway)<.03,'No frame-to-frame flicker or sudden jump');
+ assert.ok(fireWarmth(time)>=.78&&fireWarmth(time)<=.98);assert.ok(lampWarmth(seed,time)>=.52&&lampWarmth(seed,time)<=.96);
+}
+for(let i=1;i<20;i++)assert.ok(Math.abs(softNoise(i-1e-5,9)-softNoise(i+1e-5,9))<1e-5,'Interpolation is continuous across sprite variation boundaries');
+const signatures=Array.from({length:30},(_,t)=>JSON.stringify(flameMotion(3,t*2)));
+assert.equal(new Set(signatures).size,signatures.length,'The fire must not repeat every two seconds');
+const {ADVENT_SPOTS,frescoHatch}=await module('lib/advent-layout.ts');
+for(let day=1;day<=24;day++){
+ const h=frescoHatch(day),[x,y]=ADVENT_SPOTS[day-1];assert.equal(h.x,x);assert.equal(h.y,y);
+ assert.ok(x-h.width/2>=0&&x+h.width/2<=100&&y-h.height/2>=0&&y+h.height/2<=100,'Physical window stays within the fresco');
+ const [bx,by]=h.backgroundPosition.split(' ').map(Number.parseFloat),[sx,sy]=h.backgroundSize.split(' ').map(Number.parseFloat);
+ assert.ok(Math.abs(sx*h.width/100-100)<1e-8&&Math.abs(sy*h.height/100-100)<1e-8,'Window front uses the same scale as the scene');
+ assert.ok(Math.abs(bx/100*(h.width-100)+(x-h.width/2))<1e-8&&Math.abs(by/100*(h.height-100)+(y-h.height/2))<1e-8,'Closed door samples its exact scene patch');
+}
+console.log('Passed fresco motion: smooth bounded seeded layers, no two-second loop, 24 exact background registrations and complete physical windows.');
