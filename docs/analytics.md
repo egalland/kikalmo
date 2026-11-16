@@ -73,3 +73,14 @@ participants au mot du jour sont distincts et ne doivent pas être additionnés.
 Validation : `node tests/admin-stats.test.mjs` couvre authentification, cookies,
 expiration, origine, accès refusé JSON/PDF, dates invalides, changements d'heure,
 déduplication multi-jours, durée de session, export PDF, vide et visites.
+
+### Propositions quotidiennes dans l’administration
+
+Chaque journée passée propose « Réponses des joueurs » sous la réponse du défi.
+Le chargement est volontaire, via `/api/admin/daily-answers?day=YYYY-MM-DD&page=1`,
+avec session admin obligatoire, sans cache et sans identifiant interne de joueur.
+L’historique reprend `daily_players.state.guesses` : pseudo, numéro d’essai,
+texte exact, verdict et heure de Paris. La pagination couvre tous les essais,
+50 par page, y compris ceux des joueurs n’ayant pas trouvé. Le jour courant
+reste fermé. La conservation existante reste de 30 jours ; les données déjà
+supprimées ne sont pas reconstituées.

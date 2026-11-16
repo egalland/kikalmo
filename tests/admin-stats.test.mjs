@@ -79,3 +79,17 @@ const currentDay=todayParis();sql.prepare('INSERT INTO daily_challenges(day,ques
 assert.equal((await readStats(db,currentDay,currentDay)).daily[0].answer,null,'Today’s answer stays hidden');
 assert.equal((await readStats(db,'2026-10-15',currentDay,'quiz')).daily.length,0);
 console.log('Admin daily archives: exact answers, unplayed days, date filters, malformed archives, current-day protection and quiz isolation passed.');
+
+const dailyAnswers=await import(uri(compile(readFileSync('app/api/admin/daily-answers/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env=globalThis.testAdminEnv;').replace("'../../../../lib/admin-auth'",JSON.stringify(authURI)).replace("'../../../../lib/stats'",JSON.stringify(statsURI)).replace("import {dailyDate} from '../../../../lib/daily';",'const dailyDate=()=>"2026-11-16";'))));
+const archiveCookie='kk_admin='+await issueSession(globalThis.testAdminEnv.KIKALMO_ADMIN_SESSION_SECRET);
+const archiveReq=query=>req('/api/admin/daily-answers?'+query,'GET',null,{Cookie:archiveCookie});
+assert.equal((await dailyAnswers.GET(req('/api/admin/daily-answers?day=2026-10-18'))).status,401);
+for(const query of ['day=2026-11-16','day=2026-11-17','day=2026-02-30','day=2026-10-18&page=-1','day=2026-10-18&page=1.5'])assert.equal((await dailyAnswers.GET(archiveReq(query))).status,400);
+const guesses=Array.from({length:53},(_,i)=>({id:'request-'+i,text:i===0?'<script>test</script>':'Réponse '+i,result:i===52?'correct':'incorrect',at:1000+i}));
+sql.prepare('UPDATE daily_players SET state=? WHERE id=?').run(JSON.stringify({guesses}),'d');
+const firstPage=await dailyAnswers.GET(archiveReq('day=2026-10-18'));assert.equal(firstPage.status,200);assert.equal(firstPage.headers.get('Cache-Control'),'private, no-store');
+const answerArchive=await firstPage.json();assert.equal(answerArchive.total,53);assert.equal(answerArchive.pages,2);assert.equal(answerArchive.answers.length,50);assert.equal(answerArchive.answers[0].text,'<script>test</script>');assert.equal(answerArchive.answers[0].name,'<Test>');assert.equal(answerArchive.answers[0].attempt,1);assert.equal(answerArchive.answers[0].at,1000);assert.ok(!JSON.stringify(answerArchive).includes('request-'),'Internal request identifiers stay private');
+const lastPage=await (await dailyAnswers.GET(archiveReq('day=2026-10-18&page=999'))).json();assert.equal(lastPage.page,2);assert.equal(lastPage.answers.length,3);assert.equal(lastPage.answers[2].result,'correct');assert.equal(lastPage.answers[2].attempt,53);
+assert.equal((await (await dailyAnswers.GET(archiveReq('day=2026-10-16'))).json()).total,0);
+sql.prepare('UPDATE daily_players SET state=? WHERE id=?').run('bad-json','d');assert.equal((await dailyAnswers.GET(archiveReq('day=2026-10-18'))).status,200);
+console.log('Admin player answers: authentication, past-day validation, full attempts, timestamps, paging, private identifiers, empty and malformed archives passed.');
