@@ -1,8 +1,8 @@
 # Noël 2026 — fresque de l’avent
 
 La page `/avent` propose une grande fresque Kikalmo en laine : salon chaleureux,
-cheminée, sapin illuminé et personnages en costumes de Noël. Les 24 cadeaux
-numérotés sont disposés sur le plancher du décor. Sur téléphone, la fresque se
+cheminée, sapin illuminé et personnages en costumes de Noël. Les 24 numéros brodés sont répartis dans tout le décor : étagères, guirlandes,
+cheminée, fenêtre, sapin et tapis. Ils ouvrent les cadeaux correspondants. Sur téléphone, la fresque se
 parcourt horizontalement ; « Vue d’ensemble » et l’accès rapide aux 24 jours
 restent disponibles. Les cadeaux et le décor fonctionnent sans WebGL. Three.js
 ajoute une très légère profondeur et des particules dorées lorsque WebGL est
@@ -32,7 +32,7 @@ d’effacement du compte couvrent ces lignes de progression.
 ## Démo administrateur
 
 Onglet **Noël · Démo** de `/admin` : choix du jour, avant/après saison,
-déverrouillage des 24 jours, ouverture de paquets, aperçu réel des cosmétiques,
+24 cases immédiatement déverrouillées par défaut, ouvertures fictives, aperçu des cosmétiques,
 portefeuille fictif et remise à zéro. Les états d’ouverture vivent uniquement
 dans la mémoire du composant. Aucun appel au vrai endpoint d’attribution.
 `GET /api/admin/advent-demo` est authentifié, privé, sans cache et ne lit ni
@@ -68,3 +68,8 @@ avec attribution fictive de pièces, aperçu du costume offert et remise à zér
 en mode sans WebGL.
 Le navigateur de contrôle désactive WebGL : les effets Three.js ne sont pas
 vérifiables visuellement dans cet environnement.
+
+Le lien public sur l’accueil est masqué avant le 1er décembre et après le
+31 décembre (heure de Paris). Avant décembre, l’entrée de test est dans
+**Admin → Noël · Démo**. Recommencer la démo remet les 24 cases disponibles,
+sans créditer le compte et sans modifier les données des joueurs.
