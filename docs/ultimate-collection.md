@@ -1,6 +1,6 @@
 # Formes de collection et costumes ultimes
 
-Les traits des visages sous costume sont réduits à 80 % autour du centre facial. La peau remplit toujours l’ouverture et les oreilles restent masquées, sans tête flottante ni doublure sombre.
+Les traits du visage restent personnalisables sous le costume. La peau remplit son ouverture ; les oreilles sont masquées. Les formes utilisent le slot `premiumFace`, validé côté serveur comme les autres achats. Choisir une forme de base ou mélanger le visage retire la forme de collection.
 
 ## Catalogue
 
@@ -10,18 +10,30 @@ Les traits des visages sous costume sont réduits à 80 % autour du centre facia
 | 81 | Visage longiligne | 220 pièces |
 | 82 | Visage poire généreuse | 280 pièces |
 | 83 | Visage carré sculpté | 35 étoiles |
-| 90 | Phénix solaire | 3 600 pièces |
-| 91 | Dragon astral | 480 étoiles |
-| 92 | Souverain des aurores | 650 étoiles |
+| 90 | Phénix solaire | 900 pièces |
+| 91 | Dragon astral | 90 étoiles |
+| 92 | Souverain des aurores | 120 étoiles |
+| 93 | Rune, renard mage malicieux | Personnel |
+| 162 | L’Horloger éternel | 1 200 pièces |
+| 163 | Le Monarque des abysses | 1 400 pièces |
+| 164 | L’Arlequin des songes | 1 500 pièces |
 
-Les formes utilisent le slot `premiumFace`, validé côté serveur comme les autres achats. Choisir une forme de base ou mélanger le visage retire la forme de collection. Les ultimes utilisent le slot costume existant, sont permanents et s’achètent uniquement avec les monnaies gagnées en jeu. L’achat n’équipe pas automatiquement l’article.
+Les ultimes utilisent le slot costume existant, sont permanents et gardent les règles d’accès du catalogue. Un achat n’équipe pas automatiquement l’article. Cette révision ne change ni les prix, ni les articles, ni les règles d’achat.
 
-## Visuels et effets
+## Animations du 16 novembre 2026
 
-Créations réalisées avec Imagegen intégré à partir du buste Père Noël comme référence de format et de texture. Assets finaux : `public/puppets/costumes/phoenix.webp`, `astral.webp`, `aurora.webp`. Les ouvertures alpha sont mesurées par le packager et conservent le personnage et ses expressions réels.
+Les sept ultimes utilisent des poses complètes dessinées à partir des costumes approuvés. Une huitième version interne conserve la combinaison Rune / Dark Army validée ; les deux équipements restent indépendants.
 
-Prompt commun : « Create ONE new ultimate prestige wool costume asset for a cozy muppet avatar game. Reference image is only for short BUST FORMAT and crafted wool texture; do NOT copy Christmas details. Front symmetrical view, highly detailed premium miniature yarn and felt craftsmanship, rich material contrast, dramatic but soft studio light. Entire silhouette fits in a square with 6% clear margin, big hood/head and SHORT torso hem, NO legs or feet, no long arms. Enclosed EMPTY truly TRANSPARENT OVAL FACE OPENING centered x50% y43%, width30% height30% of canvas; thick hood surrounds opening. NO face, eyes, mannequin, text, background or disconnected particles. Outside silhouette and inside face opening must have true alpha transparency. »
+Chaque version contient huit images de repos et huit images de réaction, soit seize atlas WebP et 128 poses. Un atlas de 1 536 × 768 pixels contient quatre colonnes et deux lignes de cellules de 384 × 384 pixels. Chaque cellule représente le costume entier : aucun tentacule, masque ou pan du vêtement n’est découpé puis déplacé séparément. Les anciennes déformations CSS, portes rectangulaires et brillances ajoutées par-dessus ont été retirées.
 
-Variantes : Phénix à plumes écarlates et or, ailes sculptées et cabochon ambre ; Dragon astral indigo, cornes dorées, cristaux violets, écailles turquoise et broderies argent ; Souverain des aurores à couronne de cristal menthe/argent, manteau bleu profond et col ivoire.
+`lib/ultimate-sprites.json` contient le placement des atlas et un cadrage commun aux deux boucles. `UltimateSprite.tsx` affiche une cellule entière ; la même cellule sert au masque alpha du visage. Le centre du visage reste fixe, et l’ajustement des traits, lunettes et masques est calculé sur l’intersection des ouvertures de toutes les poses. Les couleurs, formes du visage et expressions continuent d’utiliser le personnage réel. Rune / Dark Army conserve son visage intégré.
 
-Les signatures SVG/CSS restent directement sur les costumes : reflets dorés et respiration du Phénix, reflets violets et balancement du Dragon, reflets nacrés et drapé souple du Souverain. Les éclats et le balayage de lumière sont masqués par l’alpha du costume, en excluant son ouverture de visage et l’extérieur. Aucun halo, orbite, particule ou décor extérieur. La tenue et le visage se déplacent ensemble pour garder leur ajustement. Les brillances s’intensifient à la victoire. Les catalogues restent fixes ; l’aperçu sélectionné et les avatars en jeu sont animés. Les préférences de mouvement réduit désactivent ces animations. Aucun moteur WebGL, canvas ou minuteur supplémentaire.
+Le repos tourne à huit images par seconde. Une réaction à un mot trouvé joue une fois à dix images par seconde, garde brièvement sa dernière pose, puis revient au repos. Sur le podium, la célébration peut se rejouer après cinq secondes. Les cartes visibles en boutique affichent aussi le repos animé.
+
+L’horloge partagée des avatars pilote les images. Les animations s’arrêtent hors écran et lorsque l’onglet est masqué ; la préférence de mouvement réduit fige la première image. Les usages explicitement statiques gardent les fichiers d’origine et leur cadrage approuvé.
+
+## Sources et vérification
+
+Les fichiers d’origine, les trois masques et la combinaison Rune / Dark Army approuvée restent intacts. Les nouveaux dessins ont été produits avec ImageGen intégré en utilisant ces références. Les briefs, mesures et empreintes des sources sont conservés dans `art/ultimate-sprites-2026-11-16/`.
+
+`tests/ultimate-surface.test.mjs` contrôle les 128 poses, 3 360 combinaisons de formes de visage, 336 placements de masques, le cadrage des rendus, le retour au repos et l’absence des anciens morceaux animés. L’aperçu HTML et le GIF du même dossier utilisent le moteur de rendu du jeu.

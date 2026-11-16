@@ -1,0 +1,1082 @@
+{
+  "version": 1,
+  "task": "Complete-frame sprite animation correction for the seven approved ultimate costumes",
+  "jobs": [
+    {
+      "id": 90,
+      "key": "phoenix",
+      "name": "Phénix solaire",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/phoenix.webp",
+      "original": {
+        "id": 90,
+        "key": "phoenix",
+        "url": "/puppets/costumes/phoenix.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 329,
+          "y": 262,
+          "width": 364,
+          "height": 314,
+          "pixels": 84833
+        },
+        "bounds": {
+          "x": 29,
+          "y": 8,
+          "width": 966,
+          "height": 1004
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "1f6c35727c419eba6121743d074f43a446a1bae282c7026a256e21518eac6aef",
+        "layout": {
+          "features": [
+            518.28,
+            414.29,
+            2.3126
+          ],
+          "glasses": [
+            518.28,
+            445.69,
+            1.9265
+          ],
+          "masks": {
+            "94": [
+              367.4608,
+              246.3044,
+              0.5607
+            ],
+            "95": [
+              362.84,
+              246.301,
+              0.463
+            ],
+            "96": [
+              337.5354,
+              170.4967,
+              0.5542
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: Feather tips and the two small wings breathe and flex softly, gold embroidery warms and dims. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 90,
+      "key": "phoenix",
+      "name": "Phénix solaire",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/phoenix.webp",
+      "original": {
+        "id": 90,
+        "key": "phoenix",
+        "url": "/puppets/costumes/phoenix.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 329,
+          "y": 262,
+          "width": 364,
+          "height": 314,
+          "pixels": 84833
+        },
+        "bounds": {
+          "x": 29,
+          "y": 8,
+          "width": 966,
+          "height": 1004
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "1f6c35727c419eba6121743d074f43a446a1bae282c7026a256e21518eac6aef",
+        "layout": {
+          "features": [
+            518.28,
+            414.29,
+            2.3126
+          ],
+          "glasses": [
+            518.28,
+            445.69,
+            1.9265
+          ],
+          "masks": {
+            "94": [
+              367.4608,
+              246.3044,
+              0.5607
+            ],
+            "95": [
+              362.84,
+              246.301,
+              0.463
+            ],
+            "96": [
+              337.5354,
+              170.4967,
+              0.5542
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The two wings open slightly and fold back, the amber jewel brightens, a wave of golden light travels over the feathers. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 91,
+      "key": "astral",
+      "name": "Dragon astral",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/astral.webp",
+      "original": {
+        "id": 91,
+        "key": "astral",
+        "url": "/puppets/costumes/astral.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 312,
+          "y": 264,
+          "width": 390,
+          "height": 322,
+          "pixels": 95213
+        },
+        "bounds": {
+          "x": 23,
+          "y": 15,
+          "width": 978,
+          "height": 990
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "298ff372f02a4da6cd8cfeec4f557eec830048f088d7fd792a45754e74bb0fc2",
+        "layout": {
+          "features": [
+            514.8,
+            420.17,
+            2.4329
+          ],
+          "glasses": [
+            514.8,
+            452.37,
+            2.0356
+          ],
+          "masks": {
+            "94": [
+              359.8,
+              247.9,
+              0.575
+            ],
+            "95": [
+              355.064,
+              247.8996,
+              0.4748
+            ],
+            "96": [
+              329.0908,
+              170.1294,
+              0.5684
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: Small fin edges and overlapping scales flex naturally, violet crystals breathe with soft light. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 91,
+      "key": "astral",
+      "name": "Dragon astral",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/astral.webp",
+      "original": {
+        "id": 91,
+        "key": "astral",
+        "url": "/puppets/costumes/astral.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 312,
+          "y": 264,
+          "width": 390,
+          "height": 322,
+          "pixels": 95213
+        },
+        "bounds": {
+          "x": 23,
+          "y": 15,
+          "width": 978,
+          "height": 990
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "298ff372f02a4da6cd8cfeec4f557eec830048f088d7fd792a45754e74bb0fc2",
+        "layout": {
+          "features": [
+            514.8,
+            420.17,
+            2.4329
+          ],
+          "glasses": [
+            514.8,
+            452.37,
+            2.0356
+          ],
+          "masks": {
+            "94": [
+              359.8,
+              247.9,
+              0.575
+            ],
+            "95": [
+              355.064,
+              247.8996,
+              0.4748
+            ],
+            "96": [
+              329.0908,
+              170.1294,
+              0.5684
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The little wings and fins flare and settle, violet crystals light in sequence and a silver shimmer passes through the scales. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 92,
+      "key": "aurora",
+      "name": "Souverain des aurores",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/aurora.webp",
+      "original": {
+        "id": 92,
+        "key": "aurora",
+        "url": "/puppets/costumes/aurora.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 334,
+          "y": 280,
+          "width": 350,
+          "height": 299,
+          "pixels": 75938
+        },
+        "bounds": {
+          "x": 106,
+          "y": 2,
+          "width": 812,
+          "height": 1015
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "293cf7325be24db6bce4cda76816e2b568a966c1335b47610d06f9db51d94967",
+        "layout": {
+          "features": [
+            516,
+            432.49,
+            2.2306
+          ],
+          "glasses": [
+            516,
+            454.915,
+            1.878
+          ],
+          "masks": {
+            "94": [
+              372.3216,
+              265.0588,
+              0.5339
+            ],
+            "95": [
+              367.912,
+              265.0443,
+              0.4409
+            ],
+            "96": [
+              343.7986,
+              192.8345,
+              0.5278
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The deep blue cloak folds ripple gently, pearls and gems sway slightly. Keep the crown and face opening steady. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 92,
+      "key": "aurora",
+      "name": "Souverain des aurores",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/aurora.webp",
+      "original": {
+        "id": 92,
+        "key": "aurora",
+        "url": "/puppets/costumes/aurora.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 334,
+          "y": 280,
+          "width": 350,
+          "height": 299,
+          "pixels": 75938
+        },
+        "bounds": {
+          "x": 106,
+          "y": 2,
+          "width": 812,
+          "height": 1015
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "293cf7325be24db6bce4cda76816e2b568a966c1335b47610d06f9db51d94967",
+        "layout": {
+          "features": [
+            516,
+            432.49,
+            2.2306
+          ],
+          "glasses": [
+            516,
+            454.915,
+            1.878
+          ],
+          "masks": {
+            "94": [
+              372.3216,
+              265.0588,
+              0.5339
+            ],
+            "95": [
+              367.912,
+              265.0443,
+              0.4409
+            ],
+            "96": [
+              343.7986,
+              192.8345,
+              0.5278
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: A soft aurora-like glow travels across the mantle, the lower drape billows then settles, crystal gems brighten and return. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 93,
+      "key": "foxmage",
+      "name": "Rune, renard mage malicieux",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/foxmage.webp",
+      "original": {
+        "id": 93,
+        "key": "foxmage",
+        "url": "/puppets/costumes/foxmage.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 334,
+          "y": 311,
+          "width": 344,
+          "height": 284,
+          "pixels": 75390
+        },
+        "bounds": {
+          "x": 123,
+          "y": 9,
+          "width": 772,
+          "height": 1009
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "7ab571957a257a91e4f0180f82ff16bed52772194880d58f8150df7e3755be5d",
+        "layout": {
+          "features": [
+            512.88,
+            441.64,
+            2.1728
+          ],
+          "glasses": [
+            512.88,
+            470.04,
+            1.7955
+          ],
+          "masks": {
+            "94": [
+              376.1824,
+              296.8132,
+              0.5071
+            ],
+            "95": [
+              371.984,
+              296.7876,
+              0.4188
+            ],
+            "96": [
+              349.0931,
+              228.2171,
+              0.5013
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The fox ears flick gently, little tassels and robe edges flutter, existing embroidered sigils softly brighten and dim. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 93,
+      "key": "foxmage",
+      "name": "Rune, renard mage malicieux",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/foxmage.webp",
+      "original": {
+        "id": 93,
+        "key": "foxmage",
+        "url": "/puppets/costumes/foxmage.webp",
+        "width": 1024,
+        "height": 1024,
+        "face": {
+          "x": 334,
+          "y": 311,
+          "width": 344,
+          "height": 284,
+          "pixels": 75390
+        },
+        "bounds": {
+          "x": 123,
+          "y": 9,
+          "width": 772,
+          "height": 1009
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "7ab571957a257a91e4f0180f82ff16bed52772194880d58f8150df7e3755be5d",
+        "layout": {
+          "features": [
+            512.88,
+            441.64,
+            2.1728
+          ],
+          "glasses": [
+            512.88,
+            470.04,
+            1.7955
+          ],
+          "masks": {
+            "94": [
+              376.1824,
+              296.8132,
+              0.5071
+            ],
+            "95": [
+              371.984,
+              296.7876,
+              0.4188
+            ],
+            "96": [
+              349.0931,
+              228.2171,
+              0.5013
+            ]
+          }
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The fox ears perk, the robe ripples and the existing turquoise and gold sigils glow in a short coordinated wave, then settle. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 162,
+      "key": "eternalclockmaker",
+      "name": "L’Horloger éternel",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/eternalclockmaker.webp",
+      "original": {
+        "id": 162,
+        "key": "eternalclockmaker",
+        "url": "/puppets/costumes/eternalclockmaker.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 80,
+          "y": 5,
+          "width": 845,
+          "height": 1012
+        },
+        "face": {
+          "x": 343,
+          "y": 289,
+          "width": 330,
+          "height": 252,
+          "pixels": 63499,
+          "seed": [
+            567,
+            289
+          ]
+        },
+        "sourceSha256": "eaa44fb61d360ff8b10eb55ff9ace6340366f3d3f5a6aebe4efef1fde124bfb5",
+        "effectRegions": {
+          "chestClock": {
+            "x": 350,
+            "y": 635,
+            "width": 335,
+            "height": 284
+          }
+        },
+        "layout": {
+          "features": [
+            508,
+            417.52,
+            1.952
+          ],
+          "glasses": [
+            514.6,
+            436.42,
+            1.64
+          ],
+          "masks": {
+            "94": [
+              392.8,
+              276.4,
+              0.45
+            ],
+            "95": [
+              389.088,
+              276.3932,
+              0.3716
+            ],
+            "96": [
+              368.7776,
+              215.5517,
+              0.4448
+            ]
+          }
+        },
+        "stage": {
+          "x": -124.5,
+          "y": -74.36363636363637,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: A very subtle breathing of the brocade, tiny natural movements of brass pendants and watch chains; chest cabinet doors CLOSED in the same detailed wool-and-brass style. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 162,
+      "key": "eternalclockmaker",
+      "name": "L’Horloger éternel",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/eternalclockmaker.webp",
+      "original": {
+        "id": 162,
+        "key": "eternalclockmaker",
+        "url": "/puppets/costumes/eternalclockmaker.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 80,
+          "y": 5,
+          "width": 845,
+          "height": 1012
+        },
+        "face": {
+          "x": 343,
+          "y": 289,
+          "width": 330,
+          "height": 252,
+          "pixels": 63499,
+          "seed": [
+            567,
+            289
+          ]
+        },
+        "sourceSha256": "eaa44fb61d360ff8b10eb55ff9ace6340366f3d3f5a6aebe4efef1fde124bfb5",
+        "effectRegions": {
+          "chestClock": {
+            "x": 350,
+            "y": 635,
+            "width": 335,
+            "height": 284
+          }
+        },
+        "layout": {
+          "features": [
+            508,
+            417.52,
+            1.952
+          ],
+          "glasses": [
+            514.6,
+            436.42,
+            1.64
+          ],
+          "masks": {
+            "94": [
+              392.8,
+              276.4,
+              0.45
+            ],
+            "95": [
+              389.088,
+              276.3932,
+              0.3716
+            ],
+            "96": [
+              368.7776,
+              215.5517,
+              0.4448
+            ]
+          }
+        },
+        "stage": {
+          "x": -124.5,
+          "y": -74.36363636363637,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The chest cabinet doors open as real painted textile doors, the little clockwork bird emerges, gears advance, then the bird retreats and doors close. All mechanics are drawn into each complete pose, no flat vector rectangles. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 163,
+      "key": "abyssmonarch",
+      "name": "Le Monarque des abysses",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/abyssmonarch.webp",
+      "original": {
+        "id": 163,
+        "key": "abyssmonarch",
+        "url": "/puppets/costumes/abyssmonarch.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 62,
+          "y": 7,
+          "width": 896,
+          "height": 1009
+        },
+        "face": {
+          "x": 323,
+          "y": 250,
+          "width": 378,
+          "height": 317,
+          "pixels": 94141,
+          "seed": [
+            497,
+            250
+          ]
+        },
+        "sourceSha256": "99edbadc544a2f4b1dad9fef2c4a562faaaf6c70b86b1ffdf92cf3bf16979e86",
+        "effectRegions": {
+          "leftTentacle": {
+            "x": 96,
+            "y": 484,
+            "width": 243,
+            "height": 245
+          },
+          "rightTentacle": {
+            "x": 681,
+            "y": 495,
+            "width": 266,
+            "height": 190
+          }
+        },
+        "layout": {
+          "features": [
+            519.56,
+            411.67,
+            2.3951
+          ],
+          "glasses": [
+            519.56,
+            435.445,
+            1.9453
+          ],
+          "masks": {
+            "94": [
+              367.0784,
+              234.1412,
+              0.5661
+            ],
+            "95": [
+              362.432,
+              234.1598,
+              0.4674
+            ],
+            "96": [
+              336.8765,
+              157.6202,
+              0.5595
+            ]
+          }
+        },
+        "stage": {
+          "x": -122.91179385530228,
+          "y": -71.04261645193262,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The two purple tentacles coil and relax slowly with natural rounded continuous shapes, small pearl and coral lights pulse softly. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 163,
+      "key": "abyssmonarch",
+      "name": "Le Monarque des abysses",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/abyssmonarch.webp",
+      "original": {
+        "id": 163,
+        "key": "abyssmonarch",
+        "url": "/puppets/costumes/abyssmonarch.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 62,
+          "y": 7,
+          "width": 896,
+          "height": 1009
+        },
+        "face": {
+          "x": 323,
+          "y": 250,
+          "width": 378,
+          "height": 317,
+          "pixels": 94141,
+          "seed": [
+            497,
+            250
+          ]
+        },
+        "sourceSha256": "99edbadc544a2f4b1dad9fef2c4a562faaaf6c70b86b1ffdf92cf3bf16979e86",
+        "effectRegions": {
+          "leftTentacle": {
+            "x": 96,
+            "y": 484,
+            "width": 243,
+            "height": 245
+          },
+          "rightTentacle": {
+            "x": 681,
+            "y": 495,
+            "width": 266,
+            "height": 190
+          }
+        },
+        "layout": {
+          "features": [
+            519.56,
+            411.67,
+            2.3951
+          ],
+          "glasses": [
+            519.56,
+            435.445,
+            1.9453
+          ],
+          "masks": {
+            "94": [
+              367.0784,
+              234.1412,
+              0.5661
+            ],
+            "95": [
+              362.432,
+              234.1598,
+              0.4674
+            ],
+            "96": [
+              336.8765,
+              157.6202,
+              0.5595
+            ]
+          }
+        },
+        "stage": {
+          "x": -122.91179385530228,
+          "y": -71.04261645193262,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: Tentacles uncurl and curl back with an expressive fluid wave, bioluminescent turquoise light travels over the mantle and crown. Continuous whole-body drawing, no seams or detached rectangular pieces. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 164,
+      "key": "dreamharlequin",
+      "name": "L’Arlequin des songes",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/dreamharlequin.webp",
+      "original": {
+        "id": 164,
+        "key": "dreamharlequin",
+        "url": "/puppets/costumes/dreamharlequin.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 74,
+          "y": 15,
+          "width": 867,
+          "height": 990
+        },
+        "face": {
+          "x": 325,
+          "y": 238,
+          "width": 356,
+          "height": 288,
+          "pixels": 78945,
+          "seed": [
+            492,
+            238
+          ]
+        },
+        "sourceSha256": "1c9c157091b63fbc1e73207bd07916a210b82b839113e8ba65674c901e4bc75b",
+        "effectRegions": {
+          "maskLeft": {
+            "x": 312,
+            "y": 722,
+            "width": 106,
+            "height": 118
+          },
+          "maskCenter": {
+            "x": 462,
+            "y": 720,
+            "width": 108,
+            "height": 130
+          },
+          "maskRight": {
+            "x": 605,
+            "y": 723,
+            "width": 104,
+            "height": 117
+          }
+        },
+        "layout": {
+          "features": [
+            503,
+            377.68,
+            2.2034
+          ],
+          "glasses": [
+            510.12,
+            406.48,
+            1.8321
+          ],
+          "masks": {
+            "94": [
+              371.3392,
+              223.5956,
+              0.5143
+            ],
+            "95": [
+              367.096,
+              223.5869,
+              0.4247
+            ],
+            "96": [
+              343.9021,
+              154.0783,
+              0.5083
+            ]
+          }
+        },
+        "stage": {
+          "x": -119.9090909090909,
+          "y": -58.52525252525251,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The three little theatrical masks hanging from the collar swing and turn slightly, bells and folds follow gently. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 164,
+      "key": "dreamharlequin",
+      "name": "L’Arlequin des songes",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/dreamharlequin.webp",
+      "original": {
+        "id": 164,
+        "key": "dreamharlequin",
+        "url": "/puppets/costumes/dreamharlequin.webp",
+        "width": 1024,
+        "height": 1024,
+        "bounds": {
+          "x": 74,
+          "y": 15,
+          "width": 867,
+          "height": 990
+        },
+        "face": {
+          "x": 325,
+          "y": 238,
+          "width": 356,
+          "height": 288,
+          "pixels": 78945,
+          "seed": [
+            492,
+            238
+          ]
+        },
+        "sourceSha256": "1c9c157091b63fbc1e73207bd07916a210b82b839113e8ba65674c901e4bc75b",
+        "effectRegions": {
+          "maskLeft": {
+            "x": 312,
+            "y": 722,
+            "width": 106,
+            "height": 118
+          },
+          "maskCenter": {
+            "x": 462,
+            "y": 720,
+            "width": 108,
+            "height": 130
+          },
+          "maskRight": {
+            "x": 605,
+            "y": 723,
+            "width": 104,
+            "height": 117
+          }
+        },
+        "layout": {
+          "features": [
+            503,
+            377.68,
+            2.2034
+          ],
+          "glasses": [
+            510.12,
+            406.48,
+            1.8321
+          ],
+          "masks": {
+            "94": [
+              371.3392,
+              223.5956,
+              0.5143
+            ],
+            "95": [
+              367.096,
+              223.5869,
+              0.4247
+            ],
+            "96": [
+              343.9021,
+              154.0783,
+              0.5083
+            ]
+          }
+        },
+        "stage": {
+          "x": -119.9090909090909,
+          "y": -58.52525252525251,
+          "width": 500,
+          "height": 480
+        }
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The three tiny theatrical masks turn from side to side as real painted forms, bells bounce and mantle folds respond; tiny gold sparks on the costume appear and fade. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 93,
+      "key": "foxmageoni",
+      "name": "Rune avec Dark Army",
+      "mode": "idle",
+      "reference": "public/puppets/costumes/foxmageoni.webp",
+      "original": {
+        "id": 93,
+        "key": "foxmageoni",
+        "url": "/puppets/costumes/foxmageoni.webp",
+        "width": 749,
+        "height": 1024,
+        "face": {
+          "x": 225,
+          "y": 328,
+          "width": 300,
+          "height": 266,
+          "pixels": 0
+        },
+        "bounds": {
+          "x": 11,
+          "y": 35,
+          "width": 730,
+          "height": 968
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "6931d7109f1de6b7bcc4288b9ea9af7093dbb468ae32f3d0fd23db623fd64ef8",
+        "integratedFacewear": 96
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth — preserve ONLY the exact pre-existing oni mask from the reference, without adding any face or changing its expression. This is a seamless idle cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The fox ears flick gently, tassels and robe edges flutter, the existing sigils brighten and dim. The existing angry red-and-black oni mask remains EXACTLY the same shape and expression throughout. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    },
+    {
+      "id": 93,
+      "key": "foxmageoni",
+      "name": "Rune avec Dark Army",
+      "mode": "reaction",
+      "reference": "public/puppets/costumes/foxmageoni.webp",
+      "original": {
+        "id": 93,
+        "key": "foxmageoni",
+        "url": "/puppets/costumes/foxmageoni.webp",
+        "width": 749,
+        "height": 1024,
+        "face": {
+          "x": 225,
+          "y": 328,
+          "width": 300,
+          "height": 266,
+          "pixels": 0
+        },
+        "bounds": {
+          "x": 11,
+          "y": 35,
+          "width": 730,
+          "height": 968
+        },
+        "stage": {
+          "x": -81,
+          "y": -107,
+          "width": 438,
+          "height": 577
+        },
+        "sourceSha256": "6931d7109f1de6b7bcc4288b9ea9af7093dbb468ae32f3d0fd23db623fd64ef8",
+        "integratedFacewear": 96
+      },
+      "prompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth — preserve ONLY the exact pre-existing oni mask from the reference, without adding any face or changing its expression. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The ears perk and the robe ripples; turquoise and gold embroidery glows in a wave. The approved angry red-and-black oni mask stays absolutely stable and unchanged in every cell. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props."
+    }
+  ]
+}

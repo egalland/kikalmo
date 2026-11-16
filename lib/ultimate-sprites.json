@@ -1,0 +1,2917 @@
+{
+  "version": 1,
+  "atlases": [
+    {
+      "id": 90,
+      "key": "phoenix",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/phoenix-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 37,
+        "y": 29,
+        "width": 309,
+        "height": 311
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 49,
+            "y": 31,
+            "width": 284,
+            "height": 307
+          },
+          "face": {
+            "x": 135,
+            "y": 114,
+            "width": 113,
+            "height": 98,
+            "pixels": 8230
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 29,
+            "width": 296,
+            "height": 311
+          },
+          "face": {
+            "x": 135,
+            "y": 113,
+            "width": 114,
+            "height": 99,
+            "pixels": 8444
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 41,
+            "y": 30,
+            "width": 300,
+            "height": 308
+          },
+          "face": {
+            "x": 134,
+            "y": 114,
+            "width": 114,
+            "height": 98,
+            "pixels": 8379
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 37,
+            "y": 30,
+            "width": 309,
+            "height": 308
+          },
+          "face": {
+            "x": 134,
+            "y": 113,
+            "width": 116,
+            "height": 99,
+            "pixels": 8575
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 40,
+            "y": 32,
+            "width": 302,
+            "height": 305
+          },
+          "face": {
+            "x": 135,
+            "y": 114,
+            "width": 114,
+            "height": 97,
+            "pixels": 8288
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 42,
+            "y": 31,
+            "width": 297,
+            "height": 307
+          },
+          "face": {
+            "x": 135,
+            "y": 113,
+            "width": 114,
+            "height": 98,
+            "pixels": 8294
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 47,
+            "y": 31,
+            "width": 289,
+            "height": 307
+          },
+          "face": {
+            "x": 135,
+            "y": 113,
+            "width": 113,
+            "height": 98,
+            "pixels": 8307
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 48,
+            "y": 32,
+            "width": 286,
+            "height": 306
+          },
+          "face": {
+            "x": 135,
+            "y": 114,
+            "width": 113,
+            "height": 97,
+            "pixels": 8221
+          }
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "key": "phoenix",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/phoenix-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 26,
+        "y": 20,
+        "width": 332,
+        "height": 333
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 39,
+            "y": 20,
+            "width": 305,
+            "height": 332
+          },
+          "face": {
+            "x": 135,
+            "y": 114,
+            "width": 116,
+            "height": 99,
+            "pixels": 8655
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 38,
+            "y": 21,
+            "width": 308,
+            "height": 330
+          },
+          "face": {
+            "x": 134,
+            "y": 115,
+            "width": 117,
+            "height": 98,
+            "pixels": 8571
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 29,
+            "y": 21,
+            "width": 324,
+            "height": 330
+          },
+          "face": {
+            "x": 134,
+            "y": 115,
+            "width": 117,
+            "height": 98,
+            "pixels": 8557
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 26,
+            "y": 20,
+            "width": 330,
+            "height": 331
+          },
+          "face": {
+            "x": 133,
+            "y": 114,
+            "width": 118,
+            "height": 99,
+            "pixels": 8732
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 26,
+            "y": 23,
+            "width": 332,
+            "height": 329
+          },
+          "face": {
+            "x": 134,
+            "y": 115,
+            "width": 118,
+            "height": 98,
+            "pixels": 8677
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 33,
+            "y": 23,
+            "width": 320,
+            "height": 329
+          },
+          "face": {
+            "x": 135,
+            "y": 115,
+            "width": 115,
+            "height": 98,
+            "pixels": 8439
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 32,
+            "y": 21,
+            "width": 317,
+            "height": 332
+          },
+          "face": {
+            "x": 135,
+            "y": 114,
+            "width": 115,
+            "height": 99,
+            "pixels": 8614
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 39,
+            "y": 24,
+            "width": 306,
+            "height": 327
+          },
+          "face": {
+            "x": 135,
+            "y": 115,
+            "width": 115,
+            "height": 98,
+            "pixels": 8428
+          }
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "key": "astral",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/astral-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 32,
+        "y": 28,
+        "width": 319,
+        "height": 330
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 35,
+            "y": 29,
+            "width": 314,
+            "height": 324
+          },
+          "face": {
+            "x": 131,
+            "y": 114,
+            "width": 120,
+            "height": 101,
+            "pixels": 9246
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 35,
+            "y": 30,
+            "width": 313,
+            "height": 324
+          },
+          "face": {
+            "x": 131,
+            "y": 115,
+            "width": 120,
+            "height": 100,
+            "pixels": 9224
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 32,
+            "y": 30,
+            "width": 318,
+            "height": 328
+          },
+          "face": {
+            "x": 130,
+            "y": 115,
+            "width": 121,
+            "height": 101,
+            "pixels": 9410
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 34,
+            "y": 31,
+            "width": 317,
+            "height": 324
+          },
+          "face": {
+            "x": 131,
+            "y": 115,
+            "width": 119,
+            "height": 100,
+            "pixels": 9263
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 34,
+            "y": 30,
+            "width": 314,
+            "height": 323
+          },
+          "face": {
+            "x": 130,
+            "y": 115,
+            "width": 121,
+            "height": 100,
+            "pixels": 9311
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 34,
+            "y": 30,
+            "width": 315,
+            "height": 323
+          },
+          "face": {
+            "x": 131,
+            "y": 115,
+            "width": 119,
+            "height": 100,
+            "pixels": 9241
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 32,
+            "y": 28,
+            "width": 318,
+            "height": 327
+          },
+          "face": {
+            "x": 129,
+            "y": 114,
+            "width": 122,
+            "height": 102,
+            "pixels": 9559
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 34,
+            "y": 29,
+            "width": 316,
+            "height": 326
+          },
+          "face": {
+            "x": 131,
+            "y": 115,
+            "width": 121,
+            "height": 101,
+            "pixels": 9440
+          }
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "key": "astral",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/astral-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 14,
+        "y": 28,
+        "width": 355,
+        "height": 326
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 41,
+            "y": 29,
+            "width": 299,
+            "height": 324
+          },
+          "face": {
+            "x": 132,
+            "y": 116,
+            "width": 117,
+            "height": 100,
+            "pixels": 9163
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 33,
+            "y": 28,
+            "width": 315,
+            "height": 325
+          },
+          "face": {
+            "x": 132,
+            "y": 116,
+            "width": 117,
+            "height": 100,
+            "pixels": 9151
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 24,
+            "y": 28,
+            "width": 333,
+            "height": 325
+          },
+          "face": {
+            "x": 132,
+            "y": 116,
+            "width": 118,
+            "height": 100,
+            "pixels": 9187
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 14,
+            "y": 28,
+            "width": 355,
+            "height": 325
+          },
+          "face": {
+            "x": 132,
+            "y": 116,
+            "width": 117,
+            "height": 100,
+            "pixels": 9154
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 14,
+            "y": 28,
+            "width": 354,
+            "height": 326
+          },
+          "face": {
+            "x": 132,
+            "y": 115,
+            "width": 117,
+            "height": 101,
+            "pixels": 9169
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 20,
+            "y": 28,
+            "width": 343,
+            "height": 326
+          },
+          "face": {
+            "x": 132,
+            "y": 115,
+            "width": 118,
+            "height": 101,
+            "pixels": 9188
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 28,
+            "y": 29,
+            "width": 322,
+            "height": 323
+          },
+          "face": {
+            "x": 133,
+            "y": 115,
+            "width": 116,
+            "height": 100,
+            "pixels": 9005
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 39,
+            "y": 29,
+            "width": 303,
+            "height": 323
+          },
+          "face": {
+            "x": 133,
+            "y": 115,
+            "width": 116,
+            "height": 100,
+            "pixels": 8980
+          }
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "key": "aurora",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/aurora-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 56,
+        "y": 17,
+        "width": 270,
+        "height": 335
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 67,
+            "y": 19,
+            "width": 248,
+            "height": 324
+          },
+          "face": {
+            "x": 139,
+            "y": 119,
+            "width": 103,
+            "height": 93,
+            "pixels": 7157
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 63,
+            "y": 18,
+            "width": 253,
+            "height": 328
+          },
+          "face": {
+            "x": 139,
+            "y": 120,
+            "width": 104,
+            "height": 93,
+            "pixels": 7320
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 58,
+            "y": 18,
+            "width": 266,
+            "height": 331
+          },
+          "face": {
+            "x": 137,
+            "y": 119,
+            "width": 107,
+            "height": 94,
+            "pixels": 7526
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 17,
+            "width": 270,
+            "height": 335
+          },
+          "face": {
+            "x": 138,
+            "y": 120,
+            "width": 107,
+            "height": 93,
+            "pixels": 7509
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 60,
+            "y": 23,
+            "width": 260,
+            "height": 323
+          },
+          "face": {
+            "x": 138,
+            "y": 119,
+            "width": 106,
+            "height": 94,
+            "pixels": 7428
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 65,
+            "y": 22,
+            "width": 252,
+            "height": 321
+          },
+          "face": {
+            "x": 140,
+            "y": 120,
+            "width": 104,
+            "height": 93,
+            "pixels": 7306
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 67,
+            "y": 23,
+            "width": 247,
+            "height": 319
+          },
+          "face": {
+            "x": 139,
+            "y": 120,
+            "width": 103,
+            "height": 93,
+            "pixels": 7191
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 68,
+            "y": 24,
+            "width": 245,
+            "height": 317
+          },
+          "face": {
+            "x": 140,
+            "y": 120,
+            "width": 102,
+            "height": 93,
+            "pixels": 7105
+          }
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "key": "aurora",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/aurora-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 47,
+        "y": 30,
+        "width": 290,
+        "height": 334
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 30,
+            "width": 270,
+            "height": 333
+          },
+          "face": {
+            "x": 138,
+            "y": 120,
+            "width": 107,
+            "height": 93,
+            "pixels": 7397
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 55,
+            "y": 31,
+            "width": 274,
+            "height": 331
+          },
+          "face": {
+            "x": 139,
+            "y": 120,
+            "width": 106,
+            "height": 93,
+            "pixels": 7226
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 50,
+            "y": 30,
+            "width": 282,
+            "height": 334
+          },
+          "face": {
+            "x": 137,
+            "y": 120,
+            "width": 107,
+            "height": 93,
+            "pixels": 7360
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 47,
+            "y": 31,
+            "width": 290,
+            "height": 331
+          },
+          "face": {
+            "x": 138,
+            "y": 119,
+            "width": 105,
+            "height": 93,
+            "pixels": 7211
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 50,
+            "y": 31,
+            "width": 284,
+            "height": 331
+          },
+          "face": {
+            "x": 138,
+            "y": 120,
+            "width": 106,
+            "height": 93,
+            "pixels": 7294
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 54,
+            "y": 31,
+            "width": 276,
+            "height": 331
+          },
+          "face": {
+            "x": 139,
+            "y": 120,
+            "width": 105,
+            "height": 93,
+            "pixels": 7266
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 32,
+            "width": 272,
+            "height": 330
+          },
+          "face": {
+            "x": 138,
+            "y": 120,
+            "width": 106,
+            "height": 93,
+            "pixels": 7285
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 32,
+            "width": 272,
+            "height": 330
+          },
+          "face": {
+            "x": 138,
+            "y": 120,
+            "width": 105,
+            "height": 93,
+            "pixels": 7277
+          }
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "key": "foxmage",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/foxmage-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 73,
+        "y": 21,
+        "width": 239,
+        "height": 334
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 76,
+            "y": 30,
+            "width": 235,
+            "height": 322
+          },
+          "face": {
+            "x": 138,
+            "y": 129,
+            "width": 104,
+            "height": 88,
+            "pixels": 7109
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 75,
+            "y": 26,
+            "width": 235,
+            "height": 326
+          },
+          "face": {
+            "x": 138,
+            "y": 128,
+            "width": 104,
+            "height": 89,
+            "pixels": 7147
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 75,
+            "y": 21,
+            "width": 237,
+            "height": 333
+          },
+          "face": {
+            "x": 137,
+            "y": 129,
+            "width": 107,
+            "height": 89,
+            "pixels": 7345
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 73,
+            "y": 25,
+            "width": 239,
+            "height": 329
+          },
+          "face": {
+            "x": 138,
+            "y": 129,
+            "width": 105,
+            "height": 89,
+            "pixels": 7285
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 73,
+            "y": 29,
+            "width": 238,
+            "height": 326
+          },
+          "face": {
+            "x": 137,
+            "y": 129,
+            "width": 105,
+            "height": 89,
+            "pixels": 7250
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 74,
+            "y": 32,
+            "width": 237,
+            "height": 323
+          },
+          "face": {
+            "x": 137,
+            "y": 129,
+            "width": 105,
+            "height": 89,
+            "pixels": 7238
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 73,
+            "y": 30,
+            "width": 238,
+            "height": 325
+          },
+          "face": {
+            "x": 137,
+            "y": 129,
+            "width": 105,
+            "height": 89,
+            "pixels": 7265
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 74,
+            "y": 31,
+            "width": 236,
+            "height": 324
+          },
+          "face": {
+            "x": 137,
+            "y": 129,
+            "width": 105,
+            "height": 89,
+            "pixels": 7244
+          }
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "key": "foxmage",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/foxmage-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 72,
+        "y": 28,
+        "width": 240,
+        "height": 324
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 72,
+            "y": 28,
+            "width": 240,
+            "height": 324
+          },
+          "face": {
+            "x": 139,
+            "y": 129,
+            "width": 103,
+            "height": 89,
+            "pixels": 7122
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 77,
+            "y": 32,
+            "width": 229,
+            "height": 314
+          },
+          "face": {
+            "x": 141,
+            "y": 129,
+            "width": 98,
+            "height": 88,
+            "pixels": 6761
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 78,
+            "y": 36,
+            "width": 226,
+            "height": 310
+          },
+          "face": {
+            "x": 142,
+            "y": 129,
+            "width": 96,
+            "height": 88,
+            "pixels": 6546
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 79,
+            "y": 35,
+            "width": 225,
+            "height": 311
+          },
+          "face": {
+            "x": 142,
+            "y": 129,
+            "width": 96,
+            "height": 89,
+            "pixels": 6598
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 80,
+            "y": 37,
+            "width": 223,
+            "height": 309
+          },
+          "face": {
+            "x": 143,
+            "y": 129,
+            "width": 96,
+            "height": 89,
+            "pixels": 6621
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 76,
+            "y": 31,
+            "width": 233,
+            "height": 319
+          },
+          "face": {
+            "x": 140,
+            "y": 130,
+            "width": 101,
+            "height": 88,
+            "pixels": 6890
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 74,
+            "y": 30,
+            "width": 235,
+            "height": 320
+          },
+          "face": {
+            "x": 139,
+            "y": 129,
+            "width": 101,
+            "height": 88,
+            "pixels": 6933
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 74,
+            "y": 31,
+            "width": 235,
+            "height": 318
+          },
+          "face": {
+            "x": 140,
+            "y": 129,
+            "width": 100,
+            "height": 88,
+            "pixels": 6925
+          }
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "key": "eternalclockmaker",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/eternalclockmaker-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 49,
+        "y": 30,
+        "width": 278,
+        "height": 324
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 30,
+            "width": 265,
+            "height": 323
+          },
+          "face": {
+            "x": 141,
+            "y": 123,
+            "width": 99,
+            "height": 78,
+            "pixels": 5916
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 56,
+            "y": 31,
+            "width": 266,
+            "height": 322
+          },
+          "face": {
+            "x": 142,
+            "y": 122,
+            "width": 99,
+            "height": 79,
+            "pixels": 6032
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 54,
+            "y": 34,
+            "width": 273,
+            "height": 319
+          },
+          "face": {
+            "x": 141,
+            "y": 122,
+            "width": 100,
+            "height": 79,
+            "pixels": 6105
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 49,
+            "y": 37,
+            "width": 273,
+            "height": 317
+          },
+          "face": {
+            "x": 141,
+            "y": 123,
+            "width": 100,
+            "height": 78,
+            "pixels": 6034
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 57,
+            "y": 33,
+            "width": 263,
+            "height": 320
+          },
+          "face": {
+            "x": 141,
+            "y": 122,
+            "width": 100,
+            "height": 79,
+            "pixels": 6098
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 58,
+            "y": 32,
+            "width": 262,
+            "height": 320
+          },
+          "face": {
+            "x": 142,
+            "y": 122,
+            "width": 98,
+            "height": 78,
+            "pixels": 5937
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 59,
+            "y": 32,
+            "width": 262,
+            "height": 321
+          },
+          "face": {
+            "x": 142,
+            "y": 123,
+            "width": 98,
+            "height": 78,
+            "pixels": 5946
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 59,
+            "y": 32,
+            "width": 263,
+            "height": 320
+          },
+          "face": {
+            "x": 141,
+            "y": 123,
+            "width": 99,
+            "height": 78,
+            "pixels": 5988
+          }
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "key": "eternalclockmaker",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/eternalclockmaker-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 43,
+        "y": 11,
+        "width": 296,
+        "height": 346
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 11,
+            "width": 296,
+            "height": 346
+          },
+          "face": {
+            "x": 138,
+            "y": 122,
+            "width": 105,
+            "height": 79,
+            "pixels": 6589
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 46,
+            "y": 15,
+            "width": 289,
+            "height": 339
+          },
+          "face": {
+            "x": 138,
+            "y": 122,
+            "width": 105,
+            "height": 79,
+            "pixels": 6405
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 11,
+            "width": 296,
+            "height": 346
+          },
+          "face": {
+            "x": 138,
+            "y": 122,
+            "width": 106,
+            "height": 79,
+            "pixels": 6599
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 44,
+            "y": 14,
+            "width": 294,
+            "height": 343
+          },
+          "face": {
+            "x": 138,
+            "y": 122,
+            "width": 105,
+            "height": 80,
+            "pixels": 6510
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 45,
+            "y": 15,
+            "width": 291,
+            "height": 338
+          },
+          "face": {
+            "x": 139,
+            "y": 122,
+            "width": 103,
+            "height": 79,
+            "pixels": 6433
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 46,
+            "y": 15,
+            "width": 289,
+            "height": 338
+          },
+          "face": {
+            "x": 139,
+            "y": 122,
+            "width": 104,
+            "height": 79,
+            "pixels": 6455
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 46,
+            "y": 15,
+            "width": 289,
+            "height": 338
+          },
+          "face": {
+            "x": 139,
+            "y": 122,
+            "width": 103,
+            "height": 78,
+            "pixels": 6423
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 47,
+            "y": 15,
+            "width": 289,
+            "height": 338
+          },
+          "face": {
+            "x": 140,
+            "y": 122,
+            "width": 103,
+            "height": 79,
+            "pixels": 6396
+          }
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "key": "abyssmonarch",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/abyssmonarch-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 50,
+        "y": 32,
+        "width": 285,
+        "height": 313
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 34,
+            "width": 284,
+            "height": 311
+          },
+          "face": {
+            "x": 136,
+            "y": 110,
+            "width": 113,
+            "height": 99,
+            "pixels": 8629
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 34,
+            "width": 283,
+            "height": 311
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 113,
+            "height": 99,
+            "pixels": 8647
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 34,
+            "width": 283,
+            "height": 311
+          },
+          "face": {
+            "x": 136,
+            "y": 110,
+            "width": 112,
+            "height": 99,
+            "pixels": 8646
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 32,
+            "width": 283,
+            "height": 313
+          },
+          "face": {
+            "x": 136,
+            "y": 110,
+            "width": 112,
+            "height": 99,
+            "pixels": 8635
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 50,
+            "y": 35,
+            "width": 284,
+            "height": 309
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 113,
+            "height": 98,
+            "pixels": 8625
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 35,
+            "width": 283,
+            "height": 309
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 113,
+            "height": 98,
+            "pixels": 8611
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 35,
+            "width": 284,
+            "height": 309
+          },
+          "face": {
+            "x": 136,
+            "y": 110,
+            "width": 113,
+            "height": 98,
+            "pixels": 8611
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 52,
+            "y": 35,
+            "width": 283,
+            "height": 309
+          },
+          "face": {
+            "x": 136,
+            "y": 110,
+            "width": 113,
+            "height": 98,
+            "pixels": 8628
+          }
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "key": "abyssmonarch",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/abyssmonarch-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 37,
+        "y": 28,
+        "width": 315,
+        "height": 324
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 44,
+            "y": 29,
+            "width": 300,
+            "height": 320
+          },
+          "face": {
+            "x": 135,
+            "y": 111,
+            "width": 114,
+            "height": 98,
+            "pixels": 8684
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 29,
+            "width": 303,
+            "height": 322
+          },
+          "face": {
+            "x": 135,
+            "y": 111,
+            "width": 115,
+            "height": 99,
+            "pixels": 8838
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 28,
+            "width": 304,
+            "height": 323
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 114,
+            "height": 100,
+            "pixels": 8835
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 40,
+            "y": 29,
+            "width": 312,
+            "height": 322
+          },
+          "face": {
+            "x": 135,
+            "y": 111,
+            "width": 115,
+            "height": 99,
+            "pixels": 8831
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 37,
+            "y": 30,
+            "width": 315,
+            "height": 321
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 114,
+            "height": 99,
+            "pixels": 8790
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 42,
+            "y": 30,
+            "width": 303,
+            "height": 322
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 115,
+            "height": 99,
+            "pixels": 8796
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 42,
+            "y": 30,
+            "width": 303,
+            "height": 321
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 114,
+            "height": 99,
+            "pixels": 8817
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 43,
+            "y": 30,
+            "width": 302,
+            "height": 321
+          },
+          "face": {
+            "x": 135,
+            "y": 110,
+            "width": 115,
+            "height": 99,
+            "pixels": 8819
+          }
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "key": "dreamharlequin",
+      "mode": "idle",
+      "url": "/puppets/ultimate-sprites/dreamharlequin-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 53,
+        "y": 31,
+        "width": 277,
+        "height": 322
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 53,
+            "y": 31,
+            "width": 273,
+            "height": 319
+          },
+          "face": {
+            "x": 134,
+            "y": 106,
+            "width": 111,
+            "height": 90,
+            "pixels": 7729
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 54,
+            "y": 32,
+            "width": 271,
+            "height": 316
+          },
+          "face": {
+            "x": 134,
+            "y": 106,
+            "width": 110,
+            "height": 90,
+            "pixels": 7636
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 55,
+            "y": 32,
+            "width": 271,
+            "height": 316
+          },
+          "face": {
+            "x": 134,
+            "y": 106,
+            "width": 110,
+            "height": 90,
+            "pixels": 7659
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 55,
+            "y": 31,
+            "width": 275,
+            "height": 319
+          },
+          "face": {
+            "x": 135,
+            "y": 106,
+            "width": 110,
+            "height": 90,
+            "pixels": 7784
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 53,
+            "y": 33,
+            "width": 274,
+            "height": 320
+          },
+          "face": {
+            "x": 134,
+            "y": 107,
+            "width": 112,
+            "height": 90,
+            "pixels": 7829
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 53,
+            "y": 33,
+            "width": 272,
+            "height": 319
+          },
+          "face": {
+            "x": 133,
+            "y": 107,
+            "width": 111,
+            "height": 90,
+            "pixels": 7827
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 54,
+            "y": 33,
+            "width": 272,
+            "height": 319
+          },
+          "face": {
+            "x": 134,
+            "y": 107,
+            "width": 111,
+            "height": 90,
+            "pixels": 7793
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 54,
+            "y": 33,
+            "width": 273,
+            "height": 319
+          },
+          "face": {
+            "x": 134,
+            "y": 107,
+            "width": 111,
+            "height": 90,
+            "pixels": 7789
+          }
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "key": "dreamharlequin",
+      "mode": "reaction",
+      "url": "/puppets/ultimate-sprites/dreamharlequin-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 32,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 41,
+        "y": 31,
+        "width": 298,
+        "height": 327
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 52,
+            "y": 32,
+            "width": 274,
+            "height": 326
+          },
+          "face": {
+            "x": 135,
+            "y": 107,
+            "width": 107,
+            "height": 90,
+            "pixels": 7358
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 47,
+            "y": 33,
+            "width": 285,
+            "height": 325
+          },
+          "face": {
+            "x": 136,
+            "y": 107,
+            "width": 106,
+            "height": 90,
+            "pixels": 7367
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 42,
+            "y": 32,
+            "width": 293,
+            "height": 325
+          },
+          "face": {
+            "x": 136,
+            "y": 106,
+            "width": 106,
+            "height": 90,
+            "pixels": 7328
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 41,
+            "y": 33,
+            "width": 298,
+            "height": 323
+          },
+          "face": {
+            "x": 137,
+            "y": 107,
+            "width": 105,
+            "height": 89,
+            "pixels": 7274
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 45,
+            "y": 33,
+            "width": 288,
+            "height": 321
+          },
+          "face": {
+            "x": 136,
+            "y": 107,
+            "width": 105,
+            "height": 89,
+            "pixels": 7307
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 52,
+            "y": 32,
+            "width": 274,
+            "height": 321
+          },
+          "face": {
+            "x": 136,
+            "y": 106,
+            "width": 106,
+            "height": 89,
+            "pixels": 7267
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 31,
+            "width": 276,
+            "height": 327
+          },
+          "face": {
+            "x": 135,
+            "y": 106,
+            "width": 108,
+            "height": 90,
+            "pixels": 7477
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 51,
+            "y": 32,
+            "width": 277,
+            "height": 326
+          },
+          "face": {
+            "x": 135,
+            "y": 107,
+            "width": 108,
+            "height": 89,
+            "pixels": 7484
+          }
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "key": "foxmageoni",
+      "mode": "idle",
+      "integratedFacewear": 96,
+      "url": "/puppets/ultimate-sprites/foxmageoni-idle.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 74.96875,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 79,
+        "y": 43,
+        "width": 228,
+        "height": 303
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 81,
+            "y": 43,
+            "width": 223,
+            "height": 302
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 81,
+            "y": 43,
+            "width": 223,
+            "height": 302
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 80,
+            "y": 43,
+            "width": 225,
+            "height": 302
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 79,
+            "y": 43,
+            "width": 228,
+            "height": 302
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 79,
+            "y": 43,
+            "width": 227,
+            "height": 303
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 81,
+            "y": 43,
+            "width": 223,
+            "height": 303
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 81,
+            "y": 43,
+            "width": 224,
+            "height": 303
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 81,
+            "y": 43,
+            "width": 223,
+            "height": 303
+          }
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "key": "foxmageoni",
+      "mode": "reaction",
+      "integratedFacewear": 96,
+      "url": "/puppets/ultimate-sprites/foxmageoni-reaction.webp",
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "width": 1536,
+      "height": 768,
+      "registration": {
+        "referenceScale": 0.3125,
+        "offsetX": 74.96875,
+        "offsetY": 32
+      },
+      "bounds": {
+        "x": 70,
+        "y": 43,
+        "width": 245,
+        "height": 303
+      },
+      "frames": [
+        {
+          "index": 0,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 82,
+            "y": 43,
+            "width": 220,
+            "height": 302
+          }
+        },
+        {
+          "index": 1,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 80,
+            "y": 43,
+            "width": 225,
+            "height": 302
+          }
+        },
+        {
+          "index": 2,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 73,
+            "y": 43,
+            "width": 238,
+            "height": 302
+          }
+        },
+        {
+          "index": 3,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 71,
+            "y": 43,
+            "width": 243,
+            "height": 302
+          }
+        },
+        {
+          "index": 4,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 70,
+            "y": 44,
+            "width": 245,
+            "height": 302
+          }
+        },
+        {
+          "index": 5,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 79,
+            "y": 44,
+            "width": 227,
+            "height": 302
+          }
+        },
+        {
+          "index": 6,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 82,
+            "y": 44,
+            "width": 221,
+            "height": 302
+          }
+        },
+        {
+          "index": 7,
+          "width": 384,
+          "height": 384,
+          "bounds": {
+            "x": 82,
+            "y": 43,
+            "width": 221,
+            "height": 303
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": 90,
+      "key": "phoenix",
+      "bounds": {
+        "x": -19.2,
+        "y": -38.4,
+        "width": 1062.4,
+        "height": 1065.6000000000001
+      },
+      "faceWidth": 386,
+      "faceHeight": 320.4000000000001,
+      "layout": {
+        "features": [
+          518.28,
+          414.28999999999996,
+          2.252825396825397
+        ],
+        "glasses": [
+          511,
+          445.69,
+          1.873268292682927
+        ],
+        "masks": {
+          "94": [
+            367.45714285714286,
+            246.3,
+            0.5607142857142857
+          ],
+          "95": [
+            362.8391420911528,
+            246.29999999999998,
+            0.4630026809651475
+          ],
+          "96": [
+            337.52406931964055,
+            170.48048780487804,
+            0.5542362002567395
+          ]
+        }
+      }
+    },
+    {
+      "id": 91,
+      "key": "astral",
+      "bounds": {
+        "x": -57.6,
+        "y": -12.8,
+        "width": 1136,
+        "height": 1055.9999999999998
+      },
+      "faceWidth": 394,
+      "faceHeight": 327.5999999999999,
+      "layout": {
+        "features": [
+          514.8,
+          420.16999999999996,
+          2.402222222222222
+        ],
+        "glasses": [
+          514.8,
+          452.37,
+          1.9785365853658534
+        ],
+        "masks": {
+          "94": [
+            359.79999999999995,
+            247.89999999999998,
+            0.5750000000000001
+          ],
+          "95": [
+            355.06434316353887,
+            247.89999999999998,
+            0.4747989276139411
+          ],
+          "96": [
+            329.10430038510907,
+            170.14878048780483,
+            0.5683568677792042
+          ]
+        }
+      }
+    },
+    {
+      "id": 92,
+      "key": "aurora",
+      "bounds": {
+        "x": 48,
+        "y": -48,
+        "width": 928,
+        "height": 1110.3999999999999
+      },
+      "faceWidth": 350,
+      "faceHeight": 302.20000000000005,
+      "layout": {
+        "features": [
+          509,
+          425.015,
+          2.0882539682539685
+        ],
+        "glasses": [
+          516,
+          454.91499999999996,
+          1.7500000000000002
+        ],
+        "masks": {
+          "94": [
+            372.3142857142857,
+            265.04999999999995,
+            0.5339285714285715
+          ],
+          "95": [
+            367.91689008042897,
+            265.04999999999995,
+            0.44088471849865957
+          ],
+          "96": [
+            343.811136071887,
+            192.85243902439024,
+            0.5277599486521182
+          ]
+        }
+      }
+    },
+    {
+      "id": 93,
+      "key": "foxmage",
+      "bounds": {
+        "x": 123,
+        "y": -35.2,
+        "width": 773,
+        "height": 1068.8000000000002
+      },
+      "faceWidth": 344.79999999999995,
+      "faceHeight": 291.6,
+      "layout": {
+        "features": [
+          506,
+          441.64,
+          2.0646349206349206
+        ],
+        "glasses": [
+          512.88,
+          470.04,
+          1.669658536585366
+        ],
+        "masks": {
+          "94": [
+            376.1714285714286,
+            296.79999999999995,
+            0.5071428571428572
+          ],
+          "95": [
+            371.99463806970505,
+            296.79999999999995,
+            0.4187667560321716
+          ],
+          "96": [
+            349.0982028241335,
+            228.2243902439024,
+            0.5012836970474969
+          ]
+        }
+      }
+    },
+    {
+      "id": 162,
+      "key": "eternalclockmaker",
+      "bounds": {
+        "x": 35.2,
+        "y": -67.2,
+        "width": 947.2,
+        "height": 1107.2
+      },
+      "faceWidth": 340.79999999999995,
+      "faceHeight": 258,
+      "layout": {
+        "features": [
+          514.6,
+          417.52,
+          1.8559999999999999
+        ],
+        "glasses": [
+          508,
+          436.41999999999996,
+          1.592
+        ],
+        "masks": {
+          "94": [
+            392.79999999999995,
+            276.4,
+            0.45000000000000007
+          ],
+          "95": [
+            389.0938337801608,
+            276.4,
+            0.3715817694369974
+          ],
+          "96": [
+            368.77727856225926,
+            215.55121951219508,
+            0.4448010269576381
+          ]
+        }
+      }
+    },
+    {
+      "id": 163,
+      "key": "abyssmonarch",
+      "bounds": {
+        "x": 16,
+        "y": -12.8,
+        "width": 1008,
+        "height": 1036.8
+      },
+      "faceWidth": 378,
+      "faceHeight": 322.20000000000005,
+      "layout": {
+        "features": [
+          512,
+          411.67,
+          2.2743492063492066
+        ],
+        "glasses": [
+          512,
+          435.445,
+          1.862341463414634
+        ],
+        "masks": {
+          "94": [
+            367.0857142857143,
+            234.14999999999998,
+            0.5660714285714287
+          ],
+          "95": [
+            362.4235924932976,
+            234.14999999999998,
+            0.4674262734584451
+          ],
+          "96": [
+            336.86665596919124,
+            157.60609756097554,
+            0.5595314505776638
+          ]
+        }
+      }
+    },
+    {
+      "id": 164,
+      "key": "dreamharlequin",
+      "bounds": {
+        "x": 28.8,
+        "y": -3.2,
+        "width": 953.6,
+        "height": 1046.4
+      },
+      "faceWidth": 363.5999999999999,
+      "faceHeight": 292,
+      "layout": {
+        "features": [
+          503,
+          377.68,
+          2.121142857142857
+        ],
+        "glasses": [
+          503,
+          406.48,
+          1.7539512195121953
+        ],
+        "masks": {
+          "94": [
+            371.34285714285716,
+            223.6,
+            0.5142857142857143
+          ],
+          "95": [
+            367.10723860589815,
+            223.6,
+            0.4246648793565684
+          ],
+          "96": [
+            343.8883183568678,
+            154.05853658536583,
+            0.5083440308087293
+          ]
+        }
+      }
+    },
+    {
+      "id": 93,
+      "key": "foxmageoni",
+      "integratedFacewear": 96,
+      "bounds": {
+        "x": -15.9,
+        "y": 35,
+        "width": 784,
+        "height": 969.8000000000001
+      },
+      "faceWidth": 300,
+      "faceHeight": 266
+    }
+  ]
+}
