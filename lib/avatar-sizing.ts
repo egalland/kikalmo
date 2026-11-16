@@ -13,7 +13,7 @@ export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:nu
   addHead(head);
   if(a.accessory===6)add(table.accessory[a.shape+':'+a.accessory]);else addHead(table.accessory[a.shape+':'+a.accessory]);
   // A cap hides short hair; do not reserve empty space for the covered hairstyle.
-  const cap=[1,2,3,4,5,6,7,8,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
+  const cap=[1,2,3,4,5,6,7,8,17,18,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
   if(!cap||a.hair===5||a.premiumHair===34)addHead(table.hair[a.shape+':'+(a.premiumHair?'p'+a.premiumHair:a.hair)]);
   if(headwear)add([headwear.x,headwear.y,headwear.width,headwear.height]);else if(a.headwear)addHead(table.shop[a.shape+':'+a.headwear]);
   if(facewear)add([facewear.x,facewear.y,facewear.width,facewear.height]);else if(a.facewear)addHead(table.shop[a.shape+':'+a.facewear]);
