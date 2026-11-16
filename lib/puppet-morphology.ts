@@ -16,11 +16,11 @@ export function premiumHairPlacement(shape:number,body:number,asset:{key:string;
  const scaleY=asset.key==='braids'?(m.chin+24-line)/(asset.height-asset.hairline):scale;
  return {x:128-width/2,y:line-asset.hairline*scaleY,width,height:asset.height*scaleY};
 }
-/** Fit the opening/band of each hat to the scalp, not its brim or pompom. */
-export function headwearPlacement(shape:number,body:number,asset:{width:number;height:number},anchor:{width:number;y:number;depth:number},form?:{scaleX:number;scaleY:number}){
- const m=morphology(shape,body),line=Math.min(m.forehead+anchor.depth,80),scale=(scalpWidth(shape,body,line)+22)*(form?.scaleX??1)/anchor.width,width=asset.width*scale;
+/** Seat the band above the brow; register its opening, not the centre of an asymmetric canvas. */
+export function headwearPlacement(shape:number,body:number,asset:{width:number;height:number},anchor:{width:number;y:number;depth:number;x?:number},form?:{scaleX:number;scaleY:number}){
+ const m=morphology(shape,body),line=Math.min(m.forehead+anchor.depth,80),scale=(scalpWidth(shape,body,line)+16)*(form?.scaleX??1)/anchor.width,width=asset.width*scale;
  const contact=m.chin+(line-m.chin)*(form?.scaleY??1);
- return {x:128-width/2,y:contact-anchor.y*scale,width,height:asset.height*scale};
+ return {x:128-(anchor.x??asset.width/2)*scale,y:contact-anchor.y*scale,width,height:asset.height*scale};
 }
 export function outfitPlacement(shape:number,body:number){const m=morphology(shape,body);const scaleX=Math.max(190,Math.min(242,m.cheek.width*1.65))/232;return {x:128-128*scaleX,y:m.chin-5-82,scaleX,scaleY:1};}
 /** Position identity accessories on face/neck landmarks instead of arbitrary offsets. */
