@@ -10,5 +10,5 @@ export function flameMotion(index:number,time:number){
 export function fireWarmth(time:number){return .78+softNoise(time*.47,9)*.13+softNoise(time*1.01,39)*.07;}
 export function lampWarmth(index:number,time:number){return .52+softNoise(time*(.14+index%5*.013)+index*.371,index+113)*.28+softNoise(time*.057+index*.11,index+211)*.16;}
 export const FIREPLACE={x:12.9,y:53.7,width:8.1,height:16.3};
-export const FRESCO_LAMPS=[[4,4],[23.4,10],[28.1,9],[60.5,15],[94.6,11],[97.3,78.6],[56,63.3],[3.6,34]] as const;
-export const FRESCO_STEAM=[[13.7,61.9],[42.2,57.8],[71.6,65],[86.9,57.3]] as const;
+export const FRESCO_LAMPS=[[13.3,13],[53.3,28.6],[70.7,46],[94.4,6.5],[5,31],[17.5,37]] as const;
+export const FRESCO_STEAM=[[74.5,67],[78.1,67]] as const;

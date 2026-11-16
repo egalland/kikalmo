@@ -110,3 +110,20 @@ Le feu utilise désormais la texture de la photographie originale : un masque ir
 Le 25 décembre propose la réplique de Die Hard « Maintenant j’ai une mitraillette. Ho ho ho. », traduction de la réplique originale avec attribution et lien vers le scénario.
 
 Vérification navigateur locale : projection depuis les cases 2 et 3, ouverture automatique du paquet et alternance vert/bleu ; les cases restent ouvertes après la séquence.
+
+## Fresque organique et vrai contenu révélé — révision suivante du 16 novembre
+
+Nouvelle génération, à partir des costumes existants `santa.webp`, `elf.webp` et `foxmage.webp` de la boutique. Direction : atelier de Noël miniature artisanal, charme du stop-motion britannique, architecture biscornue et arrondie, personnages violets expressifs en laine qui font des activités, références aux costumes de Noël, renne et pingouin. Le matériau reste intégralement laine/feutre/tricot ; aucune nouvelle variante de costume n’est ajoutée à la boutique.
+
+Assets générés avec l’outil intégré, puis intégrés au projet :
+- `public/seasonal/advent-fresco-organic-2026.webp`
+- `public/seasonal/wool-gift-base.webp`
+- `public/seasonal/wool-gift-lid.webp`
+
+Le paquet est maintenant constitué de deux parties raster en laine assorties, générées séparées sur une planche transparente : boîte creuse et couvercle avec nœud. Le couvercle se soulève après une petite hésitation, puis s’écarte ; le contenu réel monte hors de la boîte. Les pièces et étoiles affichent leur icône et quantité exactes ; les cosmétiques montrent l’aperçu équipé et leur nom. Le contenu reste affiché jusqu’au bouton de fermeture, dans un dialogue natif qui conserve le focus clavier. Le mode démo affiche une mention explicite et utilise les récompenses fictives existantes. Le mode public utilise uniquement la réponse validée du serveur.
+
+Les 24 ouvertures sont désormais des découpes de formes variables, positionnées sur les objets de l’illustration : boules rondes, étoiles, chaussettes, cloche, lune, sac, paquet, biscuit et champignon. Le même contour masque le recto, le verso et la cavité ; le recto échantillonne le décor exactement au même endroit. Les fenêtres pivotent puis restent ouvertes. Les numéros gardent les mêmes identifiants de jour et la progression est préservée.
+
+Feu, vapeur et neige ont été recalés sur la nouvelle image. Les lots spéciaux restent différés. La phrase Die Hard du 25 décembre est conservée.
+
+Validation : vérification navigateur des pièces/étoiles et d’un cosmétique, fermeture de l’aperçu puis retour à la fresque ; tests calendrier, droits et absence de crédits réels en démo ; tests des 24 contours et de leurs coordonnées.
