@@ -100,3 +100,13 @@ Vérifications supplémentaires : continuité et bornes des mouvements, absence
 de répétition de deux secondes, recalage exact des 24 fragments de fresque,
 ouverture de deux fenêtres dans le navigateur sans modal automatique, contrôle
 calme/animé, et fermeture des volets par la remise à zéro de la démo.
+
+## Cadeau projeté et matière animée — 16 novembre
+
+Après validation de l’ouverture, un paquet en mailles part de la position réelle de la case, rejoint le centre de l’écran, rebondit légèrement puis soulève son couvercle et son nœud tout seul. Huit palettes alternent selon le jour, de façon déterministe. La séquence dure 4,8 secondes avec la porte ; la préférence de réduction des mouvements affiche une version statique courte. Le mode démo partage le même composant et reste entièrement fictif. Aucun lot spécial n’a été ajouté.
+
+Le feu utilise désormais la texture de la photographie originale : un masque irrégulier suit uniquement les flammes visibles, qui se déforment doucement à 12 poses par seconde selon des courbes indépendantes. Les flammes translucides artificielles et les particules WebGL ont été retirées. Les lumières locales, la neige derrière les vitres et la vapeur restent discrètes.
+
+Le 25 décembre propose la réplique de Die Hard « Maintenant j’ai une mitraillette. Ho ho ho. », traduction de la réplique originale avec attribution et lien vers le scénario.
+
+Vérification navigateur locale : projection depuis les cases 2 et 3, ouverture automatique du paquet et alternance vert/bleu ; les cases restent ouvertes après la séquence.

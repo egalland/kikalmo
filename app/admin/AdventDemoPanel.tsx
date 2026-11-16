@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import AdventFresco from '../components/AdventFresco';
+import {GIFT_REVEAL_MS} from '../components/WoolGiftReveal';
 import AdventGiftDialog from '../components/AdventGiftDialog';
 import Avatar from '../components/Avatar';
 import {CurrencyAmount} from '../components/Currency';
@@ -16,7 +17,7 @@ export function AdventDemoSurface({data}:{data:Demo}){
  const coins=opened.reduce((n,d)=>n+(data?.rewards[d-1].room||0),0),stars=opened.reduce((n,d)=>n+(data?.rewards[d-1].daily||0),0),skins=opened.filter(d=>data?.rewards[d-1].skin).length;
  function select(day:number){
   if(openingDay)return;setSelected(day);setReward(null);
-  if(days[day-1].unlocked&&!days[day-1].claimed){setOpened(o=>o.includes(day)?o:[...o,day]);setOpeningDay(day);setVisible(false);timer.current=setTimeout(()=>{setOpeningDay(null);setReward(data.rewards[day-1]);timer.current=null;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1500);}
+  if(days[day-1].unlocked&&!days[day-1].claimed){setOpened(o=>o.includes(day)?o:[...o,day]);setOpeningDay(day);setVisible(false);timer.current=setTimeout(()=>{setOpeningDay(null);setReward(data.rewards[day-1]);timer.current=null;},matchMedia('(prefers-reduced-motion: reduce)').matches?1500:GIFT_REVEAL_MS);}
   else setVisible(true);
  }
  return <div className="advent-demo"><section className="stats-panel"><p className="stats-eyebrow">NOËL · BAC À SABLE ADMIN</p><h2>La fresque de l’avent — mode démo</h2><p>Les 24 cases sont ouvertes au test, avec de fausses ouvertures et un aperçu des récompenses. Aucun crédit, achat ou cadeau réel n’est créé. Recharger la page efface la simulation.</p><div className="advent-demo-controls"><label>Jour simulé<select value={date} onChange={e=>{setDate(Number(e.target.value));setReward(null);}}><option value={0}>Avant le 1er décembre</option>{Array.from({length:24},(_,i)=><option key={i} value={i+1}>{i+1} décembre</option>)}<option value={25}>Après le 31 décembre · terminé</option></select></label><button className="stats-btn" onClick={()=>setDate(d=>Math.min(24,d+1))} disabled={date>=24}>Jour suivant</button><button className="stats-btn" onClick={()=>setDate(24)}>Rendre les 24 cases ouvrables</button><button className="stats-btn quiet" onClick={()=>{if(timer.current)clearTimeout(timer.current);timer.current=null;setOpeningDay(null);setOpened([]);setReward(null);setVisible(false);setDate(24);setSelected(1);}}>Recommencer</button></div><p className="advent-demo-totals"><strong>Portefeuille fictif</strong> · {coins} pièces · {stars} étoiles · {skins} cosmétiques · {opened.length}/24 cadeaux</p></section>
