@@ -172,3 +172,12 @@ Vérification directe des animations CSS dans la page : `scene-light-breathe` es
 ## Éclairage complet de la fresque
 
 34 sources sont désormais enregistrées sur les coordonnées du dessin dans `lib/fresco-lights.ts` : lanternes, deux bougies, sept lumières du sapin, étoiles, douze fenêtres des quatre maisonnettes, braises et reflets dorés. Les flammes des bougies utilisent deux petites zones photographiques alignées sur l’image. Les variations lentes sont déphasées ; fenêtres, flammes et reflets ont des mouvements distincts. La lune, la vapeur et les reflets chauds du foyer complètent l’ambiance. Pause et réduction système des mouvements restent respectées, avec activation explicite possible.
+
+
+## Matières et ouvertures — 17 novembre
+
+La fresque `advent-fresco-wool-2026.webp` est une retouche de matière par génération : objets et structure deviennent davantage tricotés, feutrés et cousus, en conservant la composition et les personnages. Le résultat fait 1671×941 et reste enregistré dans le repère nominal 1672×941 (écart horizontal inférieur à un pixel). Les deux images générées ont été intégrées avec le générateur natif ; l’ancienne version reste disponible. La texture `advent-knit-lining.webp` est un gros plan de maille crème généré, teinté par six doublures.
+
+Les découpes suivent toujours les silhouettes des 24 accessoires, avec des petits angles assouplis, une ganse à trois passages et un revers tricoté. Les rabats ouverts gardent une épaisseur visible au lieu d’un dos photographique.
+
+Quatre gestes déterministes alternent sur les jours : levée, balancement, entrebâillement, déploiement progressif. Les trajectoires des objets et le décalage de leur sortie varient avec le geste ; de petits fils de laine accompagnent le couvercle. Pièces, étoiles et cosmétique sortent derrière le rebord avant. Toutes les récompenses se stabilisent avant le récapitulatif à 6,2 s ; la réduction des mouvements conserve le récapitulatif immédiat. Récompenses et attribution serveur inchangées, démonstration fictive conservée.
