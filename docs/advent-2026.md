@@ -167,3 +167,8 @@ Les mouvements se suspendent lors du passage en arrière-plan ou de la pause vol
 Diagnostic de la version publiée précédente : la commande répondait dans le navigateur de contrôle, et les journaux ne révélaient pas d’erreur liée au rendu du calendrier. Le blocage spécifique du téléphone n’a donc pas été reproduit sur cet appareil de contrôle ; le remplacement retire les dépendances du moteur précédent au lieu de supposer un nouveau réglage de téléphone.
 
 Vérification directe des animations CSS dans la page : `scene-light-breathe` est en état running, avec opacité mesurée à 0,171 puis 0,559 et échelle passée de 0,861 à 1,095 ; `scene-steam-rise` est également running avec déplacement et opacité actifs. Les lots, découpes, trappes et animation du paquet ne changent pas.
+
+
+## Éclairage complet de la fresque
+
+34 sources sont désormais enregistrées sur les coordonnées du dessin dans `lib/fresco-lights.ts` : lanternes, deux bougies, sept lumières du sapin, étoiles, douze fenêtres des quatre maisonnettes, braises et reflets dorés. Les flammes des bougies utilisent deux petites zones photographiques alignées sur l’image. Les variations lentes sont déphasées ; fenêtres, flammes et reflets ont des mouvements distincts. La lune, la vapeur et les reflets chauds du foyer complètent l’ambiance. Pause et réduction système des mouvements restent respectées, avec activation explicite possible.
