@@ -139,3 +139,13 @@ Les 16 points lumineux ont chacun une phase et un cycle lent différents (11,7 �
 Nouveaux montants : jours classiques à 15 ou 25 pièces ; journées étoiles à 5 étoiles ; jours 6, 12 et 18 avec 30 pièces + 5 étoiles + le cosmétique prévu ; le 24 avec 100 pièces + 15 étoiles + le cosmétique prévu. Total du calendrier : 470 pièces, 50 étoiles et 4 cosmétiques. Un cosmétique déjà possédé devient 50 pièces supplémentaires. Les crédits restent atomiques et attribués une seule fois ; la démo ne touche pas au portefeuille réel.
 
 Vérifications : comparaison visuelle des 24 contours superposés à la source ; ouverture d’une étoile et affichage de 15 pièces en démo ; lot du 24 avec 100 pièces, 15 étoiles et visuel du cosmétique ; bouton Ambiance calme ; tests des nouvelles sommes, de l’échange des doublons et de l’absence de clignotement rapide.
+
+## Déballage physique et finition des trappes — 17 novembre
+
+Les poches ouvertes ont une doublure de feutrine opaque, une bordure cousue qui suit le contour exact de l’objet et une petite marque « ✓ jour ». Le grand symbole étoile lumineux est retiré. Le recto illustré se replie en un bord fin près de la charnière ; le verso utilise aussi la matière illustrée au lieu des rayures brunes. Le mouvement d’ouverture dure environ 1,55 s et conserve les découpes recalées.
+
+Le cadeau dispose désormais de sa propre feuille de styles `app/components/wool-gift.css`. La séquence sépare explicitement la boîte arrière, le contenu, le rebord avant et le couvercle. Le couvercle se soulève puis vient se poser sur le côté. Les pièces, étoiles et cosmétiques validés par le serveur émergent du creux de la boîte avec des départs décalés et des trajectoires propres. Le rebord avant les masque à leur départ ; ils deviennent visibles progressivement en s’élevant. Les groupes monétaires utilisent les vrais jetons en laine et les quantités exactes. Les cosmétiques utilisent leur aperçu équipé et leur nom.
+
+Le récapitulatif conserve sa disposition et son contenu, mais apparaît seulement après 6,2 s d’animation. Il reste affiché jusqu’à la fermeture. La préférence de réduction des mouvements passe directement au récapitulatif. Le mode démo suit la même séquence avec la mention explicite d’absence de cadeau réel. Aucun montant ni règle de crédit n’a changé dans cette révision.
+
+Vérification navigateur : sortie des trois familles de récompenses du lot du 24, visibilité du couvercle posé à côté, transition vers le récapitulatif de 100 pièces, 15 étoiles et cosmétique, fermeture et nouvelle apparence de la poche en étoile. La route locale de vérification est retirée de la publication.
