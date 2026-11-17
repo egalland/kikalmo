@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
-import {renderPuppet,cosmeticHeadBounds} from '../scripts/puppet-render.mjs';
+import {renderPuppet,renderPuppetMarkup,cosmeticHeadBounds} from '../scripts/puppet-render.mjs';
 const morph=JSON.parse(readFileSync('lib/puppet-morphologies.json','utf8')).shapes;
 const assets=JSON.parse(readFileSync('lib/accessory-assets.json','utf8'));
 const hats=[[1,'beret',292,20],[3,'beanie',500,24],[5,'top',380,20],[7,'pirate',260,20],[21,'wizard',425,20],[42,'witch',360,20],[58,'santahat',340,24],[60,'elfhat',355,24]];
@@ -27,3 +27,15 @@ for(const headwear of [1,3,5,7,21,42,58,60])for(const shape of [0,5]){
  }
 }
 console.log(`Passed ${fittings} scalp registrations across six shapes, three poses and premium forms; 16 real hat renders leave the eyes and nose clear.`);
+
+// Crowns surround the skull: their rear rim must precede the head, and their
+// curved front lip must follow it. Distinct clipping IDs prevent cross-avatar leaks.
+for(const headwear of [17,18,64,210,226])for(let shape=0;shape<6;shape++)for(let body=0;body<3;body++){
+ const svg=renderPuppetMarkup({shape,hair:1,headwear},{body,eyes:0,mouth:0,eyesRow:0,mouthRow:0},'crown-seat');
+ assert.ok(svg.indexOf('data-crown-layer="rear"')<svg.indexOf('puppet-body'));
+ assert.ok(svg.indexOf('data-crown-layer="front"')>svg.indexOf('puppet-body'));
+ const ids=[...svg.matchAll(/<clipPath id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length,'Each crown layer needs its own curved clip');
+ assert.match(svg,/data-hair-under-headwear="covered"/);
+}
+console.log('Passed 90 crown/head poses: curved rear/front layers surround the skull, isolated clip IDs, no short-hair tuft.');

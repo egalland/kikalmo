@@ -3,6 +3,7 @@ import {COSMETICS} from '../../lib/cosmetics';
 import {morphology,headwearPlacement} from '../../lib/puppet-morphology';
 import {facewearPlacement,type FaceForm} from '../../lib/facewear';
 import assets from '../../lib/accessory-assets.json';
+import CrownLayers from './CrownLayers';
 
 const variants:Record<number,string>={2:'hue-rotate(210deg)',4:'hue-rotate(180deg)',6:'sepia(1) saturate(2) brightness(1.8)',8:'sepia(1) saturate(2) hue-rotate(300deg) brightness(.9)',10:'hue-rotate(245deg)',12:'hue-rotate(210deg)',16:'hue-rotate(186deg)',18:'grayscale(.7) sepia(.3) hue-rotate(160deg) brightness(1.18)',20:'hue-rotate(135deg) saturate(.65) brightness(1.05)',22:'hue-rotate(300deg)',24:'hue-rotate(225deg)',45:'hue-rotate(120deg)',46:'hue-rotate(245deg)',47:'sepia(.8) saturate(2)',59:'hue-rotate(320deg) saturate(.65)',62:'sepia(.9) saturate(2.2) brightness(.85)',63:'hue-rotate(140deg) saturate(.5) brightness(1.4)',65:'grayscale(.7) brightness(1.4)',69:'hue-rotate(125deg)',70:'hue-rotate(345deg)',73:'sepia(.6) saturate(1.5)'};
 // Source-pixel landmarks of the opening: brim/pompom dimensions are not head sizes.
@@ -11,7 +12,7 @@ const headFits:Record<string,{width:number;y:number;depth:number;x?:number}>={
  top:{width:320,y:380,depth:20},pirate:{width:370,y:260,depth:20},
  wizard:{width:310,y:425,depth:20},witch:{width:300,y:360,depth:20},
  santahat:{width:320,x:168,y:340,depth:24},elfhat:{width:330,x:200,y:355,depth:24},
- crown:{width:445,y:335,depth:26},
+ crown:{width:445,y:332,depth:18},
 };
 const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number}>={
  antlers:{width:220,height:170,bottom:85},snowflake:{width:48,height:48},candycane:{width:44,height:65},gift:{width:50,height:50},
@@ -53,7 +54,7 @@ export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costume
  }
  const image=(cx:number,cy:number,width:number,height:number,key?:number)=><image key={key} href={asset.url} x={cx-width/2} y={cy-height/2} width={width} height={height} preserveAspectRatio="xMidYMid meet"/>;
  let content;
- if(headFits[kind]){const fit=headwearPlacement(shape,body,asset,headFits[kind],faceForm);content=<image href={asset.url} {...fit} preserveAspectRatio="xMidYMid meet"/>;}
+ if(headFits[kind]){const fit=headwearPlacement(shape,body,asset,headFits[kind],faceForm);content=kind==='crown'?<CrownLayers url={asset.url} {...fit} sourceWidth={asset.width} sourceHeight={asset.height} sideY={388} centerY={332} layer={layer}/>:<image href={asset.url} {...fit} preserveAspectRatio="xMidYMid meet"/>;}
  else {
   const box=boxes[kind],scale=Math.min(box.width/asset.width,box.height/asset.height),headScale=['bow','star','heart','batbow','pumpkinpin','snowflake','candycane','gift'].includes(kind)?1:Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale*headScale,height=asset.height*scale*headScale;
   if(item.kind==='sparkles'||item.kind==='snowfall')content=[[-94,8,40],[96,46,34],[-99,128,26],[68,-44,28]].map(([x,y,size],i)=>image(128+x,m.forehead+y,size,size,i));

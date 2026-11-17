@@ -40,8 +40,9 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
  const premiumFace=a.premiumFace?PREMIUM_FACE_FORMS[a.premiumFace]:undefined;
  const fit=costumeIdentityFit(costume,m,premiumFace);
  const collectionRear=collectionRearHeadwear(a.headwear);
+ const crown=[17,18,64,210,226].includes(a.headwear||0);
  const headphones=[11,12].includes(a.headwear||0);
- const rear=[9,10,61].includes(a.headwear||0),cap=[1,2,3,4,5,6,7,8,17,18,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
+ const rear=[9,10,61].includes(a.headwear||0),cap=[1,2,3,4,5,6,7,8,17,18,21,22,42,45,58,59,60,62,63,64,65,210,222,226].includes(a.headwear||0);
  const shortHairUnderCap=cap&&a.premiumHair!==34&&(!!a.premiumHair||a.hair!==5);
  const hairAsset=hairstyles.find(h=>h.key===(a.premiumHair===34?'braids':'afro'));
  const hairFit=hairAsset?premiumHairPlacement(a.shape,frame.body,hairAsset):undefined;
@@ -54,6 +55,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
   {art('outfit','outfits',a.outfit,0,6,1,outfit.x,outfit.y,outfit.scaleX)}
   {a.accessory===6&&accessory()}
   {collectionRear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} faceForm={premiumFace} layer="rear"/>}
+  {crown&&!collectionRear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} faceForm={premiumFace} layer="rear"/>}
   {headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} layer="rear" faceForm={premiumFace}/>}
   {rear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} faceForm={premiumFace}/>}
   <g data-premium-face={a.premiumFace} transform={headTransform}>
@@ -70,7 +72,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
   {!costume&&<CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} faceForm={premiumFace}/>}
   <g>
   {headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} layer="front" faceForm={premiumFace}/>}
-  {!rear&&!headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} faceForm={premiumFace} layer={collectionRear?'front':'all'}/>}
+  {!rear&&!headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} faceForm={premiumFace} layer={collectionRear||crown?'front':'all'}/>}
   <g transform={headTransform}>{a.accessory===3&&accessory()}</g>
   </g>
  </g>;
