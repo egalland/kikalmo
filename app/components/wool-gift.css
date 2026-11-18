@@ -1,27 +1,113 @@
 /* A continuous physical reveal: rear of box → actual objects → front rim → lid. */
-dialog.gift-dialog{position:fixed;inset:0;margin:0;padding:24px;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;box-sizing:border-box;background:transparent;overflow:auto;color:#fff1d8;overscroll-behavior:contain;isolation:isolate}dialog.gift-dialog[open]{display:flex;align-items:safe center;justify-content:center}dialog.gift-dialog::backdrop{background:transparent}.gift-backdrop{position:fixed;inset:0;background:#1c171ba3;backdrop-filter:blur(5px);animation:gift-fade 1s both}.gift-stage{position:relative;width:360px;height:600px;flex-shrink:0;animation:gift-project 1.25s cubic-bezier(.18,.7,.22,1) both}.gift-warmth{position:absolute;inset:20px -55px;background:radial-gradient(ellipse,#f7d68e42,transparent 65%);pointer-events:none;animation:gift-fade 2s both}.gift-opening{position:absolute;inset:0;transition:opacity .45s,transform .45s}.gift-opening-date,.gift-summary-date{font:700 11px 'Trebuchet MS',sans-serif;letter-spacing:3px;text-transform:uppercase;text-align:center;color:#eed4a7;margin:0}.gift-opening-date{position:absolute;top:28px;left:0;right:0;animation:gift-fade 1s 1.3s both}.gift-box{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);width:246px;height:250px;isolation:isolate}.gift-box-back,.gift-box-front,.gift-box-lid{position:absolute;left:0;width:100%;height:auto;pointer-events:none;filter:hue-rotate(var(--gift-hue)) drop-shadow(0 10px 10px #120b0e55)}.gift-box-back{bottom:0;z-index:1}.gift-box-front{bottom:0;z-index:4;clip-path:polygon(0 38%,17% 43%,39% 46%,62% 41%,83% 28%,100% 19%,100% 100%,0 100%)}.gift-box-lid{width:106%;left:-3%;bottom:54%;z-index:5;transform-origin:55% 70%;animation:gift-lid-unpack 2.4s 1.25s cubic-bezier(.24,.65,.3,1) both}.gift-mouth-glow{position:absolute;z-index:2;left:12%;top:14%;width:73%;height:34%;border-radius:50%;background:radial-gradient(ellipse,#ffe5a5a8,transparent 67%);opacity:0;animation:gift-mouth 2s 1.9s both;mix-blend-mode:screen}.gift-opening-caption{position:absolute;bottom:5px;left:-15px;right:-15px;text-align:center;font:12px 'Trebuchet MS',sans-serif;color:#eadac1;animation:gift-fade .8s 2.4s both}
-.gift-loot{position:absolute;left:50%;top:34%;z-index:3;width:104px;margin-left:-52px;text-align:center;opacity:0;transform-origin:50% 80%;animation:gift-emerge 3.2s var(--loot-delay) cubic-bezier(.2,.65,.26,1) both}.gift-loot-art{width:100%;height:104px;display:grid;place-items:center;filter:drop-shadow(0 9px 8px #160f1555)}.gift-loot>span{display:block;margin:10px -15px 0;font:700 11px/1.4 'Trebuchet MS',sans-serif;color:#fff1cf;text-shadow:0 2px 6px #201318;animation:gift-fade .6s calc(var(--loot-delay) + 1.25s) both}.gift-token-cluster{position:relative;width:100px;height:100px}.gift-token-cluster .wool-token{position:absolute;width:70px;height:70px;left:15px;top:0}.gift-token-cluster .wool-token:nth-child(1){transform:translate(-19px,20px) rotate(-23deg);width:57px;height:57px}.gift-token-cluster .wool-token:nth-child(2){transform:translate(25px,17px) rotate(19deg);width:59px;height:59px}.gift-token-cluster .wool-token:nth-child(3){transform:translate(0,-5px) rotate(-5deg)}.gift-token-cluster strong{position:absolute;left:15px;right:4px;bottom:0;color:#fff1c7;font:700 26px 'Trebuchet MS',sans-serif;text-shadow:0 2px 6px #301b17}.gift-loot-skin{width:156px;margin-left:-78px}.gift-loot-skin .gift-loot-art{height:156px}.gift-loot-skin .felt-avatar{width:156px;height:156px}
+dialog.gift-dialog{position:fixed;inset:0;margin:0;padding:24px;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;box-sizing:border-box;background:transparent;overflow:auto;color:#fff1d8;overscroll-behavior:contain;isolation:isolate}dialog.gift-dialog[open]{display:flex;align-items:safe center;justify-content:center}dialog.gift-dialog::backdrop{background:transparent}.gift-backdrop{position:fixed;inset:0;background:#1c171ba3;backdrop-filter:blur(5px);animation:gift-fade 1s both}.gift-stage{position:relative;width:360px;height:600px;flex-shrink:0;animation:gift-project 1.25s cubic-bezier(.18,.7,.22,1) both}.gift-warmth{position:absolute;inset:20px -55px;background:radial-gradient(ellipse,#f7d68e42,transparent 65%);pointer-events:none;animation:gift-fade 2s both}.gift-opening{position:absolute;inset:0;transition:opacity .45s,transform .45s}.gift-opening-date,.gift-summary-date{font:700 11px 'Trebuchet MS',sans-serif;letter-spacing:3px;text-transform:uppercase;text-align:center;color:#eed4a7;margin:0}.gift-opening-date{position:absolute;top:28px;left:0;right:0;animation:gift-fade 1s 1.3s both}.gift-box{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);width:246px;height:250px;isolation:isolate}.gift-box-back,.gift-box-front,.gift-box-lid{position:absolute;left:0;width:100%;height:auto;pointer-events:none;filter:hue-rotate(var(--gift-hue)) drop-shadow(0 10px 10px #120b0e55)}.gift-box-back{bottom:0;z-index:1}.gift-box-front{bottom:0;z-index:4;clip-path:polygon(0 38%,17% 43%,39% 46%,62% 41%,83% 28%,100% 19%,100% 100%,0 100%)}.gift-box-lid{width:106%;left:-3%;bottom:54%;z-index:5;transform-origin:55% 70%;animation:gift-lid-anticipate .47s calc(var(--burst-at) - .47s) ease-in-out both,gift-lid-release .95s var(--burst-at) ease-out forwards}
+.gift-loot{position:absolute;left:50%;top:34%;z-index:3;width:104px;margin-left:-52px;text-align:center;opacity:0;transform-origin:50% 80%;animation:gift-emerge var(--loot-duration) var(--loot-delay) cubic-bezier(.18,.78,.3,1) both}.gift-loot-art{width:100%;height:104px;display:grid;place-items:center;filter:drop-shadow(0 9px 8px #160f1555)}.gift-loot>span{display:block;margin:10px -15px 0;font:700 11px/1.4 'Trebuchet MS',sans-serif;color:#fff1cf;text-shadow:0 2px 6px #201318;animation:gift-fade .3s calc(var(--loot-delay) + .46s) both}.gift-token-cluster{position:relative;width:100px;height:100px}.gift-token-cluster .wool-token{position:absolute;width:70px;height:70px;left:15px;top:0}.gift-token-cluster .wool-token:nth-child(1){transform:translate(-19px,20px) rotate(-23deg);width:57px;height:57px}.gift-token-cluster .wool-token:nth-child(2){transform:translate(25px,17px) rotate(19deg);width:59px;height:59px}.gift-token-cluster .wool-token:nth-child(3){transform:translate(0,-5px) rotate(-5deg)}.gift-token-cluster strong{position:absolute;left:15px;right:4px;bottom:0;color:#fff1c7;font:700 26px 'Trebuchet MS',sans-serif;text-shadow:0 2px 6px #301b17}.gift-loot-skin{width:156px;margin-left:-78px}.gift-loot-skin .gift-loot-art{height:156px}.gift-loot-skin .felt-avatar{width:156px;height:156px}
 .gift-summary{position:relative;display:flex;align-items:center;flex-direction:column;text-align:center;min-height:450px;padding:20px 0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .55s,transform .55s;color:#fff3d9;text-shadow:0 2px 5px #1d171b}.gift-summary h2{font-size:32px;margin:7px 0 22px}.gift-summary-content{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:22px;width:100%;min-height:200px}.gift-summary-money{display:flex;align-items:center;flex-direction:column;gap:12px}.gift-summary-money .wool-amount{display:flex;align-items:center;gap:12px;font:bold 42px 'Trebuchet MS',sans-serif}.gift-summary-money .wool-token{width:82px;height:82px;filter:drop-shadow(0 8px 6px #120c1266)}.gift-summary-money strong{font-size:14px}.gift-summary-skin{display:flex;align-items:center;flex-direction:column;max-width:230px;gap:10px}.gift-summary-skin .felt-avatar{width:205px;height:205px}.gift-summary-skin strong{font-size:17px;line-height:1.4}.gift-summary-saved{font-size:12px;color:#e7dac4;margin:18px 0 14px}.gift-summary-close{background:#f3e4c6;color:#48372c;border:1px dashed #b69265;border-radius:22px;min-height:46px;padding:13px 22px;font:bold 13px 'Trebuchet MS',sans-serif;cursor:pointer;box-shadow:0 4px 0 #b2936b}.gift-summary-close:focus-visible{outline:3px solid white;outline-offset:5px}.gift-dialog.recap .gift-opening{opacity:0;transform:translateY(25px) scale(.94);pointer-events:none}.gift-dialog.recap .gift-summary{visibility:visible;opacity:1;transform:none}
-@keyframes gift-project{from{transform:translate(var(--gift-x),var(--gift-y)) scale(.08) rotate(-9deg);opacity:0}15%{opacity:1}78%{transform:translateY(-7px) scale(1.015) rotate(1deg)}to{transform:none;opacity:1}}@keyframes gift-lid-unpack{0%{transform:none}15%{transform:translateY(-7px) rotate(-2deg)}24%{transform:translateY(1px) rotate(1deg)}49%{transform:translate(8px,-80px) rotate(-7deg)}74%{transform:translate(76px,-124px) rotate(18deg)}100%{transform:translate(88px,78px) rotate(23deg) scale(.8)}}@keyframes gift-emerge{0%{transform:translate(0,35px) scale(.12) rotate(0);opacity:0}10%{opacity:1}40%{transform:translate(var(--loot-x),calc(var(--loot-y) - 15px)) scale(1.045) rotate(var(--loot-tilt));opacity:1}58%{transform:translate(var(--loot-x),var(--loot-y)) scale(1) rotate(0)}77%{transform:translate(var(--loot-x),calc(var(--loot-y) - 4px)) scale(1) rotate(-1deg)}100%{transform:translate(var(--loot-x),var(--loot-y)) scale(1) rotate(0);opacity:1}}@keyframes gift-mouth{from{opacity:0;transform:scale(.6)}to{opacity:.75;transform:scale(1)}}@keyframes gift-fade{from{opacity:0}to{opacity:1}}
+@keyframes gift-project{from{transform:translate(var(--gift-x),var(--gift-y)) scale(.08) rotate(-9deg);opacity:0}15%{opacity:1}78%{transform:translateY(-7px) scale(1.015) rotate(1deg)}to{transform:none;opacity:1}}@keyframes gift-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){dialog.gift-dialog{padding:16px}.gift-stage{width:310px;height:560px}.gift-box{width:220px;height:230px;bottom:42px}.gift-summary h2{font-size:27px}.gift-summary-content{gap:14px;min-height:175px}.gift-summary-skin .felt-avatar{width:170px;height:170px}.gift-summary-money .wool-token{width:64px;height:64px}.gift-summary-money .wool-amount{font-size:34px}.gift-loot-skin{width:140px;margin-left:-70px}.gift-loot-skin .gift-loot-art,.gift-loot-skin .felt-avatar{width:140px;height:140px}}
 @media(prefers-reduced-motion:reduce){.gift-stage,.gift-backdrop{animation:none}.gift-opening{display:none}.gift-summary{transition:none;transform:none}}
-/* Four daily gestures share a continuous box → real loot → recap sequence. */
-.gift-box{perspective:850px;animation:gift-box-settle 1.2s 1.1s ease-in-out both}
-.gift-wool-threads{position:absolute;inset:-12% 0 0;width:100%;height:90%;z-index:2;overflow:visible;pointer-events:none;filter:hue-rotate(var(--gift-hue));animation:gift-thread-release 2.8s 1.6s both}
-.gift-wool-threads path{fill:none;stroke:#e9c47d;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 1;filter:drop-shadow(0 1px 1px #20100d44)}
-.gift-wool-threads path+path{stroke:#f0dbb1;stroke-width:2.5}
-.gift-dialog[data-opening=sway] .gift-box-lid{animation-name:gift-lid-sway}
-.gift-dialog[data-opening=peek] .gift-box-lid{animation-name:gift-lid-peek}
-.gift-dialog[data-opening=unfold] .gift-box-lid{animation-name:gift-lid-unfold}
-.gift-dialog[data-opening=sway] .gift-loot{animation-name:gift-emerge-arc}
-.gift-dialog[data-opening=peek] .gift-loot{animation-name:gift-emerge-peek}
-.gift-dialog[data-opening=unfold] .gift-loot{animation-name:gift-emerge-unfold}
-@keyframes gift-box-settle{0%{transform:translateX(-50%)}35%{transform:translateX(-50%) scale(1.025,.97) rotate(-1deg)}65%{transform:translateX(-50%) scale(.99,1.015) rotate(.7deg)}100%{transform:translateX(-50%)}}
-@keyframes gift-thread-release{0%{opacity:0;transform:translateY(25px) scale(.45)}22%{opacity:.7}65%{opacity:.6;transform:translateY(-22px) scale(1.02) rotate(-5deg)}100%{opacity:0;transform:translateY(-50px) scale(1.15) rotate(7deg)}}
-@keyframes gift-lid-sway{0%{transform:none}18%{transform:translate(4px,-12px) rotate(3deg)}32%{transform:translate(-3px,-8px) rotate(-2deg)}62%{transform:translate(-45px,-110px) rotate(-16deg)}100%{transform:translate(-94px,74px) rotate(-25deg) scale(.8)}}
-@keyframes gift-lid-peek{0%{transform:none}20%{transform:translate(-5px,-15px) rotate(-7deg)}33%{transform:translate(0,-5px) rotate(2deg)}62%{transform:translate(18px,-100px) rotate(9deg)}100%{transform:translate(92px,65px) rotate(35deg) scale(.78)}}
-@keyframes gift-lid-unfold{0%{transform:none}28%{transform:translateY(-35px) rotate(-2deg)}52%{transform:translate(-15px,-95px) rotate(-9deg)}77%{transform:translate(-80px,-25px) rotate(-37deg) scale(.9)}100%{transform:translate(-100px,72px) rotate(-28deg) scale(.8)}}
-@keyframes gift-emerge-arc{0%{opacity:0;transform:translate(-18px,35px) scale(.1) rotate(-12deg)}12%{opacity:1}45%{transform:translate(calc(var(--loot-x) + 18px),calc(var(--loot-y) - 12px)) scale(1.025) rotate(6deg)}68%{transform:translate(var(--loot-x),var(--loot-y)) rotate(-2deg)}100%{opacity:1;transform:translate(var(--loot-x),var(--loot-y))}}
-@keyframes gift-emerge-peek{0%{opacity:0;transform:translate(0,30px) scale(.12)}13%{opacity:1}26%{transform:translate(0,-25px) scale(.42) rotate(var(--loot-tilt))}38%{transform:translate(0,-18px) scale(.44)}67%{transform:translate(var(--loot-x),calc(var(--loot-y) - 8px)) scale(1.02) rotate(-2deg)}100%{opacity:1;transform:translate(var(--loot-x),var(--loot-y))}}
-@keyframes gift-emerge-unfold{0%{opacity:0;transform:translate(12px,32px) scale(.1) rotate(9deg)}10%{opacity:1}52%{transform:translate(var(--loot-x),calc(var(--loot-y) - 20px)) scale(1.04) rotate(var(--loot-tilt))}76%{transform:translate(var(--loot-x),var(--loot-y)) scale(.99) rotate(-1deg)}100%{opacity:1;transform:translate(var(--loot-x),var(--loot-y))}}
-@media(prefers-reduced-motion:reduce){.gift-box,.gift-wool-threads{animation:none}.gift-wool-threads{display:none}}
+/* The release is one beat: lid jumps, felt pieces scatter, rewards follow. */
+.gift-box {
+ --gift-spread: 1;
+ --confetti-spread: 1;
+ --lid-lean: -5deg;
+ --lid-arc: 94px;
+ --loot-overshoot: 16px;
+ perspective: 850px;
+ animation: gift-box-settle .68s calc(var(--burst-at) - .2s) ease-out both;
+}
+.gift-dialog[data-opening=sway] .gift-box {
+ --lid-lean: 7deg;
+ --lid-arc: 109px;
+ --loot-overshoot: 25px;
+}
+.gift-dialog[data-opening=peek] .gift-box {
+ --lid-lean: -12deg;
+ --lid-arc: 87px;
+ --loot-overshoot: 10px;
+}
+.gift-dialog[data-opening=unfold] .gift-box {
+ --lid-lean: 3deg;
+ --lid-arc: 99px;
+ --loot-overshoot: 21px;
+}
+.gift-burst {
+ position: absolute;
+ left: 49%;
+ top: 32%;
+ width: 0;
+ height: 0;
+ z-index: 3;
+ pointer-events: none;
+}
+.gift-mouth-glow {
+ position: absolute;
+ inset: -45px -90px;
+ border-radius: 50%;
+ background: radial-gradient(ellipse, #fff0bdab, #efab4c47 32%, transparent 69%);
+ animation: gift-burst-light .78s var(--burst-at) ease-out both;
+}
+.gift-confetti {
+ position: absolute;
+ left: 0;
+ top: 0;
+ width: var(--piece-size);
+ height: var(--piece-size);
+ margin: calc(var(--piece-size) * -.5);
+ border-radius: 47%;
+ background: url('/branding/textile/felt.webp') center / 48px, var(--piece-color);
+ background-blend-mode: multiply;
+ box-shadow: inset 0 2px 2px #fff4da64, inset 0 -2px 2px #402a282a, 0 2px 4px #1d171b66;
+ animation: gift-confetti-scatter var(--piece-duration) calc(var(--burst-at) + var(--piece-delay)) both;
+}
+.gift-confetti[data-shape=star] {
+ clip-path: polygon(50% 0%, 63% 30%, 97% 35%, 73% 61%, 80% 96%, 50% 79%, 20% 96%, 27% 61%, 3% 35%, 37% 30%);
+}
+.gift-confetti[data-shape=petal] {
+ border-radius: 25% 65% 30% 60%;
+}
+@keyframes gift-box-settle {
+ 0% { transform: translateX(-50%); }
+ 28% { transform: translateX(-50%) scale(1.045,.94); }
+ 52% { transform: translateX(-50%) scale(.97,1.04); }
+ 75% { transform: translateX(-50%) scale(1.015,.99); }
+ 100% { transform: translateX(-50%); }
+}
+@keyframes gift-lid-anticipate {
+ 0% { transform: none; }
+ 55% { transform: translateY(-9px) rotate(var(--lid-lean)); }
+ 100% { transform: translateY(3px) rotate(0); }
+}
+@keyframes gift-lid-release {
+ 0% { transform: translateY(3px); z-index: 5; }
+ 27% { transform: translate(calc(var(--burst-side) * 22px),-111px) rotate(calc(var(--burst-side) * 15deg)); z-index: 2; }
+ 57% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * .86),-71px) rotate(calc(var(--burst-side) * 29deg)); }
+ 87% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * var(--gift-spread)),74px) rotate(calc(var(--burst-side) * 31deg)) scale(.79); }
+ 100% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * var(--gift-spread)),68px) rotate(calc(var(--burst-side) * 27deg)) scale(.8); z-index: 2; }
+}
+@keyframes gift-burst-light {
+ 0% { opacity: 0; transform: scale(.35); }
+ 24% { opacity: .85; }
+ 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes gift-confetti-scatter {
+ 0% { opacity: 0; transform: scale(.25); animation-timing-function: cubic-bezier(.1,.71,.38,1); }
+ 10% { opacity: 1; }
+ 54% { transform: translate(calc(var(--piece-x) * var(--confetti-spread)),calc(var(--piece-y) * var(--confetti-spread))) rotate(var(--piece-spin)); animation-timing-function: ease-in; }
+ 78% { opacity: 1; }
+ 100% { opacity: 0; transform: translate(calc((var(--piece-x) + var(--piece-drift)) * var(--confetti-spread)),calc(var(--piece-y) * .53 + 54px)) rotate(calc(var(--piece-spin) * 1.35)) scale(.74); }
+}
+@keyframes gift-emerge {
+ 0% { opacity: 0; transform: translate(0,32px) scale(.15); }
+ 15% { opacity: 1; }
+ 55% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) - var(--loot-overshoot))) rotate(var(--loot-tilt)) scale(1.07); }
+ 79% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) + 4px)) rotate(-2deg) scale(.99); }
+ 100% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),var(--loot-y)); }
+}
+@media (max-width:600px) {
+ .gift-stage { max-width: 100%; }
+ .gift-box { --confetti-spread: .78; --gift-spread: .84; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .gift-box { animation: none; }
+ .gift-burst { display: none; }
+}

@@ -45,10 +45,10 @@ for(const l of FRESCO_LIGHT_SOURCES){assert.ok(l.x>0&&l.x<100&&l.y>0&&l.y<100);a
 for(const c of FRESCO_CANDLE_PATCHES)assert.ok(c.left>=0&&c.top>=0&&c.left+c.width<=1672&&c.top+c.height<=941);
 console.log('Complete lighting passed: 34 registered sources, all light families, slow independent phases and two aligned candle flames.');
 
-const {giftChoreography}=await module('lib/gift-choreography.ts');
+const {giftChoreography,GIFT_LOOT_MS,GIFT_RECAP_MS}=await module('lib/gift-choreography.ts');
 assert.equal(new Set(Array.from({length:24},(_,i)=>giftChoreography(i+1).gesture)).size,4);
 for(let day=1;day<=24;day++){
  const g=giftChoreography(day);assert.deepEqual(g,giftChoreography(day));
- assert.ok(g.lootDelay>1.9&&g.lootDelay+2*g.stagger+3.2<6.2,'All three real rewards settle before the recap');
+ assert.ok(g.burstAt>1250&&g.burstAt+95+2*g.stagger+GIFT_LOOT_MS<GIFT_RECAP_MS,'The burst follows the projection and all three rewards settle before the recap');
 }
 console.log('Gift choreography passed: four daily gestures; actual loot settles before recap.');
