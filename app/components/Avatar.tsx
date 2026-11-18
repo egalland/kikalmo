@@ -1,6 +1,6 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
-import UltimateSprite from './UltimateSprite';
+import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
 import {spriteProfile,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
@@ -101,6 +101,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    </g>
    </>}
    <UltimateSprite costume={costume} pose={sprite}/>
+   <UltimateStoryProp pose={sprite}/>
 
   </g>:identity}
   <CosmeticArt id={a.adornment} shape={a.shape} body={frame.body} offsetY={adornmentOffset} costume={costume}/>
