@@ -1,14 +1,21 @@
-import {ArrowDown, ArrowRight} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
+import {DEFAULT_AVATAR,previewItem} from '../../lib/profile';
+import Avatar from './Avatar';
 
-export default function ChristmasLobby() {
- return <section className="christmas-lobby" aria-labelledby="christmas-lobby-title">
-  <div className="christmas-lobby-copy">
-   <h1 id="christmas-lobby-title">Noël au chalet Kikalmo</h1>
-   <p>Installez-vous au chaud pour une partie de mots, en solo ou entre amis.</p>
-   <div className="christmas-lobby-actions">
-    <a className="christmas-play" href="#choose-theme">Choisir un salon <ArrowDown size={16} aria-hidden="true"/></a>
-    <a className="christmas-collection-link" href="/boutique?collection=christmas">Collection de Noël <ArrowRight size={16} aria-hidden="true"/></a>
-   </div>
-  </div>
- </section>;
+const santa=previewItem(DEFAULT_AVATAR,50);
+const reindeer=previewItem(DEFAULT_AVATAR,52);
+
+export function ChristmasLobbyDecor(){
+ return <div className="christmas-lobby-decor" aria-hidden="true">
+  <Avatar value={santa} animated={false}/>
+  <Avatar value={reindeer} animated={false}/>
+ </div>;
+}
+
+export default function ChristmasLobby(){
+ return <a className="christmas-shop-note" href="/boutique?collection=christmas">
+  <img src="/puppets/christmas/gift.webp" width="24" height="24" alt=""/>
+  <span>Découvrez la collection de Noël en boutique</span>
+  <ArrowRight size={16} aria-hidden="true"/>
+ </a>;
 }
