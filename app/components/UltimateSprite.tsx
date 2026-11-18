@@ -51,3 +51,27 @@ export function UltimateStoryProp({pose,behind=false}:{pose:UltimateSpritePose;b
   </g>}
  </svg>;
 }
+
+/** Props are registered to the embroidery on the approved 512px costume canvas. */
+export function AdventCostumeStory({costume,time}:{costume:Costume;time:number}){
+ const progress=(time%12000)/7200;
+ if(progress>=1||time<=0)return null;
+ const ease=(start:number,end:number)=>{
+  const t=clamp((progress-start)/(end-start));
+  return t*t*(3-2*t);
+ };
+ const fade=(start:number,end:number)=>ease(start,start+.08)*(1-ease(end-.08,end));
+ const flight=ease(.2,.66);
+ const rise=ease(.12,.32)*(1-ease(.80,.95));
+ const lid=ease(.32,.49)*(1-ease(.66,.80));
+ return <svg x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} viewBox="0 0 512 512" aria-hidden="true" pointerEvents="none">
+ {costume.id===233?<><circle cx="127" cy="416" r={15+6*flight} fill="#ffd074" opacity={.45*fade(.04,.68)}/>
+ <image href={star} x={121+142*flight-85*Math.sin(flight*Math.PI)} y={406-357*flight} width="29" height="29" opacity={fade(.17,.75)}/>
+ <circle cx="269" cy="57" r={12+9*ease(.64,.75)} fill="#ffe1a3" opacity={.52*fade(.62,.96)}/></>:
+ <g opacity={fade(.04,.99)} transform={`translate(255 ${432-104*rise}) scale(${.5+.5*rise})`}>
+ <image href="/seasonal/wool-gift-base.webp" x="-56" y="-42" width="112" height="90"/>
+ {[-1,1].map((side,i)=>{const depart=ease(.43+i*.045,.68+i*.055);return <image key={side} href={star} x={-13+side*depart*39} y={-20-77*depart} width="26" height="26" opacity={fade(.43+i*.045,.79+i*.035)}/>;})}
+ <g transform={`translate(${61*lid} ${-64*lid}) rotate(${32*lid})`}><image href="/seasonal/wool-gift-lid.webp" x="-60" y="-66" width="120" height="68"/></g>
+ </g>}
+ </svg>;
+}

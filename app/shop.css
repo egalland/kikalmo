@@ -12,3 +12,10 @@
 
 .anonymous-seasonal-banner{background-color:#e8e5dc!important;outline-color:#989388!important;grid-template-columns:minmax(0,1fr) minmax(150px,.65fr)}.anonymous-seasonal-banner h4{color:#3e403a}.anonymous-seasonal-banner .seasonal-dolls .felt-avatar{width:min(100%,200px);height:190px;margin:0}.anonymous-seasonal-banner .eyebrow,.anonymous-seasonal-banner .season-deadline,.anonymous-seasonal-banner .season-link{color:#4f554a}.anonymous-seasonal-banner p,.anonymous-seasonal-banner small{color:#676659}
 @media(max-width:750px){.anonymous-seasonal-banner{grid-template-columns:minmax(0,1fr)}.anonymous-seasonal-banner .seasonal-dolls .felt-avatar{width:180px;height:160px}}
+
+.atelier-modal .atelier-main-tabs,.atelier-modal .profile-bottom,.atelier-modal .profile-preview,.atelier-modal .wardrobe-filter{position:static;z-index:auto}
+.wardrobe-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px;margin:16px 0}
+.wardrobe-sections button{min-height:44px;padding:6px 9px;border:1px solid #cbbd9e;border-radius:8px;background:#faf4e5;color:#504333;font:inherit;font-size:.85rem;font-weight:650;line-height:1.15}
+.wardrobe-sections button[aria-pressed=true]{background:#395348;border-color:#395348;color:#fff7e8}
+.wardrobe-sections button:focus-visible{outline:3px solid #9b532f;outline-offset:2px}
+@media(max-width:700px){.wardrobe-sections{grid-template-columns:repeat(3,minmax(0,1fr))}}

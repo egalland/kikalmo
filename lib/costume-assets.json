@@ -5318,5 +5318,110 @@
       "width": 500,
       "height": 480
     }
+  },
+  {
+    "id": 230,
+    "key": "midnightbiscuit",
+    "url": "/puppets/costumes/midnightbiscuit.webp",
+    "width": 512,
+    "height": 512,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    "face": {
+      "x": 192,
+      "y": 123,
+      "width": 153,
+      "height": 141,
+      "pixels": 17148
+    },
+    "sourceSha256": "849ab474959b35215c4d1feabe550149f66dd96226b014566471d3f7a7cd4659"
+  },
+  {
+    "id": 231,
+    "key": "ribbonelf",
+    "url": "/puppets/costumes/ribbonelf.webp",
+    "width": 512,
+    "height": 512,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    "face": {
+      "x": 170,
+      "y": 130,
+      "width": 150,
+      "height": 137,
+      "pixels": 16074
+    },
+    "sourceSha256": "e00a815f05addb1f48847412399bda555ffec3a0d4701bd860ef3cfb033e535a"
+  },
+  {
+    "id": 232,
+    "key": "snowtit",
+    "url": "/puppets/costumes/snowtit.webp",
+    "width": 512,
+    "height": 512,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 496,
+      "height": 512
+    },
+    "face": {
+      "x": 171,
+      "y": 123,
+      "width": 149,
+      "height": 140,
+      "pixels": 16534
+    },
+    "sourceSha256": "cd449c0af215e100bb523c889051a6e845dfca68a7f6974b691296db8644715f"
+  },
+  {
+    "id": 233,
+    "key": "starlighter",
+    "url": "/puppets/costumes/starlighter.webp",
+    "width": 512,
+    "height": 512,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    "face": {
+      "x": 193,
+      "y": 119,
+      "width": 149,
+      "height": 146,
+      "pixels": 16912
+    },
+    "sourceSha256": "0f63c5f436abb959a3c80bfccb372694a02ec747986e0d1f897f6caeca0d4a1f"
+  },
+  {
+    "id": 234,
+    "key": "parcelmaster",
+    "url": "/puppets/costumes/parcelmaster.webp",
+    "width": 512,
+    "height": 512,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    "face": {
+      "x": 175,
+      "y": 138,
+      "width": 160,
+      "height": 140,
+      "pixels": 17508
+    },
+    "sourceSha256": "0bf6be049cf863ae628fdc1a3284384c6715e1086765e8dd4d97b3b7b2e4464f"
   }
 ]

@@ -13,9 +13,16 @@ let tail=Promise.resolve(),fail=false;
 const db={batch(list){const task=tail.then(async()=>{sql.exec('BEGIN');try{const out=[];for(const [i,s] of list.entries()){if(fail&&i===list.length-1)throw Error('test rollback');out.push(await s.run());}sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}});tail=task.catch(()=>{});return task;},prepare(q){let values=[];return {bind(...v){values=v;return this;},async all(){return {results:sql.prepare(q).all(...values)};},async first(){return sql.prepare(q).get(...values)||null;},async run(){return {meta:{changes:Number(sql.prepare(q).run(...values).changes)}};}}}};
 const at=s=>Date.parse(s),dec24=at('2026-12-24T11:00:00Z');
 assert.equal(ADVENT_REWARDS.length,24);
-assert.equal(ADVENT_REWARDS.reduce((sum,r)=>sum+r.room,0),470);
+assert.equal(ADVENT_REWARDS.reduce((sum,r)=>sum+r.room,0),575);
 assert.equal(ADVENT_REWARDS.reduce((sum,r)=>sum+r.daily,0),50);
-assert.equal(ADVENT_REWARDS.filter(r=>r.skin).length,4);
+const exclusive=ADVENT_REWARDS.flatMap(r=>r.skin?[r.skin]:[]);
+assert.deepEqual(exclusive,[230,231,232,233,234]);
+const {availableItem,catalogue}=await import(cosmeticsURI);
+for(const id of exclusive){
+ assert.equal(availableItem(id,dec24),false);
+ assert.ok(!catalogue().some(item=>item.id===id));
+ assert.ok(catalogue(null,[id]).some(item=>item.id===id));
+}
 for(const r of ADVENT_REWARDS){assert.ok(r.room||r.daily||r.skin);assert.ok(r.room>=0&&r.daily>=0);}
 assert.equal(adventPhase(at('2026-11-30T22:59:59Z')),'preview');
 assert.equal(adventUnlocked(1,at('2026-11-30T23:00:00Z')),true);
@@ -29,15 +36,15 @@ assert.equal((await claimAdvent(db,'a',2,at('2026-12-01T10:00:00Z'))).ok,false);
 assert.equal((await claimAdvent(db,'a',1,at('2027-01-01T10:00:00Z'))).ok,false);
 const many=await Promise.all(Array.from({length:16},()=>claimAdvent(db,'a',24,dec24)));
 assert.equal(many.filter(r=>r.ok&&!r.already).length,1,'Concurrent claims award once');
-assert.equal(sql.prepare("SELECT sum(delta) AS n FROM economy_ledger WHERE player='a' AND currency='room'").get().n,100);
+assert.equal(sql.prepare("SELECT sum(delta) AS n FROM economy_ledger WHERE player='a' AND currency='room'").get().n,110);
 assert.equal(sql.prepare("SELECT sum(delta) AS n FROM economy_ledger WHERE player='a' AND currency='daily'").get().n,15);
-assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player='a' AND item=57").get().n,1);
+assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player='a' AND item=234").get().n,1);
 assert.deepEqual(await adventClaims(db,'a'),[24]);
 assert.equal((await adventClaims(db,'other')).length,0);
-sql.prepare("INSERT INTO economy_ledger VALUES('old-skin','b','room',-10,63,?)").run(dec24);
+sql.prepare("INSERT INTO economy_ledger VALUES('old-skin','b','room',-10,231,?)").run(dec24);
 await claimAdvent(db,'b',12,dec24);await claimAdvent(db,'b',12,dec24);
 assert.equal(sql.prepare("SELECT delta FROM economy_ledger WHERE id='advent:2026:12:b:skin'").get().delta,50,'An owned skin becomes exactly 50 coins');
-assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player='b' AND item=63").get().n,1);
+assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player='b' AND item=231").get().n,1);
 fail=true;await assert.rejects(()=>claimAdvent(db,'rollback',24,dec24));fail=false;
 assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player='rollback'").get().n,0,'Credit and claim marker roll back together');
 assert.equal((await claimAdvent(db,'rollback',24,dec24)).already,false);
@@ -53,7 +60,7 @@ assert.equal((await api.POST(req(1,'account=a','https://evil.local'))).status,40
 assert.equal((await api.POST(req(1,''))).status,401);
 for(const day of ['1',0,25,null,1.5])assert.equal((await api.POST(req(day))).status,400);
 assert.equal((await api.POST(req(2))).status,409);
-const gift=await api.POST(req(1));assert.equal(gift.status,200);assert.match(gift.headers.get('cache-control'),/private, no-store/);assert.equal((await gift.json()).reward.room,15);
+const gift=await api.POST(req(1));assert.equal(gift.status,200);assert.match(gift.headers.get('cache-control'),/private, no-store/);assert.equal((await gift.json()).reward.room,20);
 assert.equal((await (await api.POST(req(1))).json()).already,true);
 const guest=await (await api.GET(new Request('https://test.local/api/advent'))).json();assert.equal(guest.connected,false);assert.equal(guest.days.length,24);assert.ok(!JSON.stringify(guest).includes('skin'));assert.equal(guest.days[1].unlocked,false);
 const personal=await (await api.GET(new Request('https://test.local/api/advent',{headers:{Cookie:'account=a'}}))).json();assert.equal(personal.days[0].claimed,true);assert.equal(personal.days[23].claimed,true);assert.ok(!JSON.stringify(personal).includes('advent:2026'));
@@ -74,7 +81,7 @@ const demo=await import(uri(compile(demoSource)));
 assert.equal((await demo.GET(new Request('https://test.local/api/admin/advent-demo'))).status,401);
 const adminCookie='kk_admin='+await auth.issueSession(globalThis.demoEnv.KIKALMO_ADMIN_SESSION_SECRET);
 const configResponse=await demo.GET(new Request('https://test.local/api/admin/advent-demo',{headers:{Cookie:adminCookie}}));assert.equal(configResponse.status,200);assert.equal(configResponse.headers.get('Cache-Control'),'private, no-store');
-const config=await configResponse.json();assert.equal(config.demoOnly,true);assert.equal(config.rewards.length,24);assert.equal(config.phrases.length,25);assert.equal(config.rewards[23].skin,57);
+const config=await configResponse.json();assert.equal(config.demoOnly,true);assert.equal(config.rewards.length,24);assert.equal(config.phrases.length,25);assert.equal(config.rewards[23].skin,234);
 assert.equal((await demo.GET(new Request('https://test.local/api/admin/advent-demo',{headers:{Cookie:adminCookie+'x'}}))).status,401);
 console.log('Admin advent demo passed: authenticated/read-only, 24 simulated rewards, 25 preview phrases, no database access and no real credits.');
 
