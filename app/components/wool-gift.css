@@ -8,26 +8,30 @@ dialog.gift-dialog{position:fixed;inset:0;margin:0;padding:24px;border:0;max-wid
 /* The release is one beat: lid jumps, felt pieces scatter, rewards follow. */
 .gift-box {
  --gift-spread: 1;
+ --lid-rest-x: 97px;
+ --lid-rest-y: 263px;
+ --loot-lift: 0px;
+ bottom: 126px;
  --confetti-spread: 1;
  --lid-lean: -5deg;
- --lid-arc: 94px;
+ --lid-arc: 192px;
  --loot-overshoot: 16px;
  perspective: 850px;
  animation: gift-box-settle .68s calc(var(--burst-at) - .2s) ease-out both;
 }
 .gift-dialog[data-opening=sway] .gift-box {
  --lid-lean: 7deg;
- --lid-arc: 109px;
+ --lid-arc: 201px;
  --loot-overshoot: 25px;
 }
 .gift-dialog[data-opening=peek] .gift-box {
  --lid-lean: -12deg;
- --lid-arc: 87px;
+ --lid-arc: 185px;
  --loot-overshoot: 10px;
 }
 .gift-dialog[data-opening=unfold] .gift-box {
  --lid-lean: 3deg;
- --lid-arc: 99px;
+ --lid-arc: 196px;
  --loot-overshoot: 21px;
 }
 .gift-burst {
@@ -79,10 +83,12 @@ dialog.gift-dialog{position:fixed;inset:0;margin:0;padding:24px;border:0;max-wid
 }
 @keyframes gift-lid-release {
  0% { transform: translateY(3px); z-index: 5; }
- 27% { transform: translate(calc(var(--burst-side) * 22px),-111px) rotate(calc(var(--burst-side) * 15deg)); z-index: 2; }
- 57% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * .86),-71px) rotate(calc(var(--burst-side) * 29deg)); }
- 87% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * var(--gift-spread)),74px) rotate(calc(var(--burst-side) * 31deg)) scale(.79); }
- 100% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * var(--gift-spread)),68px) rotate(calc(var(--burst-side) * 27deg)) scale(.8); z-index: 2; }
+ 27% { transform: translate(calc(var(--burst-side) * 22px),-125px) rotate(calc(var(--burst-side) * 15deg)); z-index: 5; }
+ 44% { transform: translate(calc(var(--burst-side) * var(--lid-arc) * .91),-112px) rotate(calc(var(--burst-side) * 22deg)) scale(.54); z-index:5; }
+ 61% { transform: translate(calc(var(--burst-side) * var(--lid-arc)),114px) rotate(calc(var(--burst-side) * 18deg)) scale(.48); z-index:5; }
+ 76% { transform: translate(calc(var(--burst-side) * var(--lid-rest-x) * 1.5),var(--lid-rest-y)) rotate(calc(var(--burst-side) * 11deg)) scale(.5); z-index:5; }
+ 89% { transform: translate(calc(var(--burst-side) * var(--lid-rest-x)),calc(var(--lid-rest-y) + 6px)) rotate(calc(var(--burst-side) * 4deg)) scale(.51,.47); }
+ 100% { transform: translate(calc(var(--burst-side) * var(--lid-rest-x)),var(--lid-rest-y)) rotate(calc(var(--burst-side) * 7deg)) scale(.51); z-index: 2; }
 }
 @keyframes gift-burst-light {
  0% { opacity: 0; transform: scale(.35); }
@@ -99,13 +105,21 @@ dialog.gift-dialog{position:fixed;inset:0;margin:0;padding:24px;border:0;max-wid
 @keyframes gift-emerge {
  0% { opacity: 0; transform: translate(0,32px) scale(.15); }
  15% { opacity: 1; }
- 55% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) - var(--loot-overshoot))) rotate(var(--loot-tilt)) scale(1.07); }
- 79% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) + 4px)) rotate(-2deg) scale(.99); }
- 100% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),var(--loot-y)); }
+ 55% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) - var(--loot-overshoot) + var(--loot-lift))) rotate(var(--loot-tilt)) scale(1.07); }
+ 79% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) + 4px + var(--loot-lift))) rotate(-2deg) scale(.99); }
+ 100% { opacity: 1; transform: translate(calc(var(--loot-x) * var(--gift-spread)),calc(var(--loot-y) + var(--loot-lift))); }
 }
 @media (max-width:600px) {
  .gift-stage { max-width: 100%; }
- .gift-box { --confetti-spread: .78; --gift-spread: .84; }
+ .gift-opening-date { top: 10px; }
+ .gift-box {
+  --confetti-spread: .78;
+  --gift-spread: .84;
+  --lid-rest-x: 69px;
+  --lid-rest-y: 242px;
+  --loot-lift: 16px;
+  bottom: 115px;
+ }
 }
 @media (prefers-reduced-motion:reduce) {
  .gift-box { animation: none; }
