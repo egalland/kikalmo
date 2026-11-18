@@ -124,32 +124,12 @@ body.textile-ui[data-season=christmas] :is(.shop-collections button,.christmas-s
  .christmas-village-window::after,body.textile-ui[data-season=christmas] .daily-section::after {animation:none}
 }
 
-/* Cranberry, pine and caramel are sewn over each room's own theme colour. */
-.christmas-home .lobby-room:nth-child(3n + 1) {--festive-thread:#974953}
-.christmas-home .lobby-room:nth-child(3n + 2) {--festive-thread:#416854}
-.christmas-home .lobby-room:nth-child(3n) {--festive-thread:#9a693c}
+/* A seasonal stitch frames the room artwork. */
 .textile-ui .christmas-home .lobby-room:is(.available,.occupied) {
- --tile-paper:#fff6e7;
- --tile-base:#f3e2d0;
- --tile-ink:#50372e;
- --tile-detail:#695345;
- --tile-thread:color-mix(in srgb,var(--festive-thread) 77%,var(--accent));
- --tile-mark:color-mix(in srgb,var(--festive-thread) 62%,#332420);
- --tile-rule:color-mix(in srgb,var(--festive-thread) 36%,#eddac0);
+ --tile-rule:#927258;
+ --tile-ink:#fff1d8;
 }
-.textile-ui .christmas-home .lobby-room.occupied.has-friends {--tile-paper:#f0f5e8;--tile-base:#e5ecdb}
-.christmas-home .room-emblem {
- color:#fff1d1;
- background-image:url('/puppets/christmas/snowflake.webp'),linear-gradient(140deg,#ffffff26,transparent 48%,#311c1c44),url('/seasonal/advent-knit-lining.webp');
- background-position:right 11px top 10px,center,center;
- background-size:16px,auto,126px;
- background-repeat:no-repeat,no-repeat,repeat;
- background-blend-mode:normal,normal,soft-light;
-}
-.christmas-home .room-emblem svg {
- fill:#fff0d013;filter:drop-shadow(0 1px 0 #4a302c) drop-shadow(0 0 3px #4a302c70);
-}
-@media(max-width:760px) {
- .christmas-home .room-emblem {background-size:11px,auto,110px;background-position:right 7px top 8px,center,center}
- .christmas-home .room-emblem::before {inset:5px 4px 5px 4px}
+.christmas-home .lobby-room::after {
+ content:'';position:absolute;inset:4px;z-index:-1;border:1px dashed #fbe2ad7a;
+ border-radius:11px;pointer-events:none;
 }

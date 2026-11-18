@@ -1,9 +1,6 @@
 'use client';
 import type {CSSProperties} from 'react';
-import {
- ArrowRight,ArrowUpRight,Atom,Clapperboard,Drama,Gamepad2,Globe2,Grid2X2,KeyRound,
- MessageCircle,Music,PawPrint,Puzzle,Sparkles,Theater,Tv,UtensilsCrossed,WandSparkles,
-} from 'lucide-react';
+import {ArrowRight,ArrowUpRight} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES} from '../../lib/themes';
@@ -11,18 +8,18 @@ import {roomPreview} from '../../lib/lobby.mjs';
 import quizBank from '../../lib/quiz-bank-info.json';
 import Avatar from './Avatar';
 
-const emblems={
- general:Sparkles,cinema:Clapperboard,people:Theater,world:Globe2,animals:PawPrint,
- videogames:Gamepad2,series:Tv,food:UtensilsCrossed,music:Music,characters:Drama,
- expressions:MessageCircle,objects:KeyRound,myths:WandSparkles,science:Atom,
- 'general-qcm':Grid2X2,'general-rebus':Puzzle,
-};
 type Room=(typeof THEMES)[number]&{count?:number;resumable?:boolean;players?:{id:string;name:string;avatar?:AvatarData}[]};
 
-function RoomEmblem({room}:{room:Room}){
- const theme=room.id.replace(/^quiz-/,'') as keyof typeof emblems;
- const Emblem=emblems[theme]||Sparkles;
- return <span className="room-emblem" aria-hidden="true"><Emblem strokeWidth={1.6}/></span>;
+const roomTheme=(id:string)=>id.replace(/^quiz-/,'');
+const illustratedThemes=new Set([
+ 'general','cinema','people','world','animals','videogames','series','food',
+ 'music','characters','expressions','objects','myths','science','general-qcm','general-rebus',
+]);
+
+function RoomArt({id}:{id:string}){
+ const theme=roomTheme(id);
+ if(!illustratedThemes.has(theme))return null;
+ return <img className="room-tile-art" src={`/branding/rooms/${theme}.webp`} alt="" loading="lazy" decoding="async"/>;
 }
 
 function RoomName({room}:{room:Room}){
@@ -46,8 +43,8 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,onJoin,themes=
      const count=t.count||0;
      const here=friends.filter(f=>f.room===t.id&&!f.hidden);
      const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
-      <RoomEmblem room={t}/>
+     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
+      <RoomArt id={t.id}/>
       <RoomName room={t}/>
       <span className="lobby-room-count">● {count}/30</span>
       <span className="lobby-player-preview">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
@@ -61,8 +58,8 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,onJoin,themes=
   <section className="room-group available-room-group" aria-labelledby="available-rooms-title">
    <div className="room-group-heading"><h2 id="available-rooms-title">Choisir un salon <span>{available.length}</span></h2></div>
    <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
-     <RoomEmblem room={t}/>
+    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
+     <RoomArt id={t.id}/>
      <RoomName room={t}/>
      <span className="available-room-action">{t.resumable?'Reprendre':'Entrer'} <ArrowRight size={15} aria-hidden="true"/></span>
     </button>)}
