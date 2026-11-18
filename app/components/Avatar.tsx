@@ -100,6 +100,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
     <CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} costumeFace={costume}/>
    </g>
    </>}
+   <UltimateStoryProp pose={sprite} behind/>
    <UltimateSprite costume={costume} pose={sprite}/>
    <UltimateStoryProp pose={sprite}/>
 
