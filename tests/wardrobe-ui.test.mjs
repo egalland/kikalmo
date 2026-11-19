@@ -1,3 +1,4 @@
+const savedWindow=globalThis.window;const walletEvents=[];globalThis.window={dispatchEvent:event=>walletEvents.push(event.type),setInterval:()=>0,clearInterval(){}};
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {readFileSync} from 'node:fs';
@@ -42,4 +43,4 @@ try{
  resetAt('2027-01-07T00:00:00+01:00');assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,46);
  props.wallet={room:500,daily:500,owned:[],catalogue:{91:{price:123,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};props.focusId=91;render();render();assert.ok(text(tree).includes('À gagner au tournoi.'));assert.ok(!flatten(tree).some(n=>n.type==='button'&&n.props.className==='primary'&&text(n)==='Acheter'),'Coupon-only feature has no purchase control');
  console.log('Passed shop UI: all items by default, two independent currency checkboxes, empty filters, correct currency balances,  locked-item deep link, purchase-only request, wallet unlock, no automatic equip, independent preview and return to character.');
-}finally{globalThis.fetch=oldFetch;Date.now=oldNow;delete globalThis.wardrobeHooks;delete globalThis.noelPreview;}
+}finally{globalThis.window=savedWindow;globalThis.fetch=oldFetch;Date.now=oldNow;delete globalThis.wardrobeHooks;delete globalThis.noelPreview;}

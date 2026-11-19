@@ -26,8 +26,9 @@ async function load(day:string){
 async function snapshot(day:string,q:Question,player?:string,page=1){
  const now=Date.now(),me=player?await env.DB!.prepare('SELECT * FROM daily_players WHERE id=?').bind(day+':'+player).first<Row>():null;
  const ranked=`WITH ranked AS (SELECT *,ROW_NUMBER() OVER(ORDER BY ${DAILY_RANK_ORDER}) AS position FROM daily_players WHERE day=? AND solved_at IS NOT NULL AND tries>0)`;
- const entries=await env.DB!.prepare(`${ranked} SELECT * FROM ranked ORDER BY position LIMIT 10 OFFSET ?`).bind(day,(page-1)*10).all<Row>();
  const count=await env.DB!.prepare('SELECT COUNT(*) AS n FROM daily_players WHERE day=? AND solved_at IS NOT NULL AND tries>0').bind(day).first<{n:number}>();
+ page=Math.min(page,Math.max(1,Math.ceil((count?.n||0)/10)));
+ const entries=await env.DB!.prepare(`${ranked} SELECT * FROM ranked ORDER BY position LIMIT 10 OFFSET ?`).bind(day,(page-1)*10).all<Row>();
  const top=await env.DB!.prepare(`${ranked} SELECT * FROM ranked ORDER BY position LIMIT 3`).bind(day).all<Row>();
  const rank=me?.solved_at?await env.DB!.prepare(`${ranked} SELECT position AS n FROM ranked WHERE id=?`).bind(day,me.id).first<{n:number}>():null;
  const publicPlayer=(p:Row)=>({rank:p.position,name:p.name,avatar:cleanAvatar(JSON.parse(p.avatar)),tries:p.tries,solvedAt:p.solved_at,elapsedMs:dailyElapsed(p.started_at,p.solved_at,now),score:dailyScore(dailyElapsed(p.started_at,p.solved_at,now),p.tries)});

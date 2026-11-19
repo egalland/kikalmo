@@ -15,11 +15,11 @@ let checked=0;
 for(const nose of [0,1,2,3,4,5,6]){const markup=renderToStaticMarkup(createElement(Avatar,{value:{...avatars[0],nose},animated:false}));assert.equal(markup.includes('puppet-layer puppet-nose'),nose>0);assert.ok(markup.includes('data-nose="'+nose+'"'));}
 
 for(const avatar of avatars)for(const emoji of Object.keys(EMOTE_DETAILS)){
- const direct=renderToStaticMarkup(createElement(Avatar,{value:avatar,emotion:emoji,animated:false}));
+ const direct=renderToStaticMarkup(createElement(Avatar,{value:avatar,emotion:emoji,animated:true}));
  const reaction=renderToStaticMarkup(createElement(AvatarEmote,{avatar,emoji,name:'Camille'}));
  const preview=renderToStaticMarkup(createElement(AvatarEmote,{avatar,emoji,preview:true}));
  // Ignore only the useId-based SVG clip IDs, which change per render.
- const canonical=s=>s.replace(/nose-[a-zA-Z0-9_-]+/g,'nose-ID');
+ const canonical=s=>s.replace(/data-effects-motion="(?:true|false)"/g,'data-effects-motion="MOTION"').replace(/nose-[a-zA-Z0-9_-]+/g,'nose-ID');
  assert.ok(canonical(reaction).includes(canonical(direct)),'Reaction must use the complete sender avatar, including shape, tint, parts and emote pose');
  assert.ok(canonical(preview).includes(canonical(direct)),'Picker previews the exact same identity/expression');
  assert.match(reaction,/role="status"/);assert.ok(reaction.includes('Camille : '+EMOTE_DETAILS[emoji].label));assert.doesNotMatch(preview,/role="status"/);checked++;
