@@ -89,3 +89,14 @@ sur leur ouverture, indépendamment du pompon ou de la clochette déportés.
 Les images et les articles existants sont conservés. Vérification : planches
 raster des six morphologies, test de 432 placements (poses et formes premium),
 16 rendus vérifiant le dégagement des yeux/du nez et suite de compatibilité.
+
+### Superposition avec la coiffure — captures du 16 novembre
+
+Les couronnes 17/18 utilisent désormais la même règle de couverture que les
+bonnets et chapeaux. Les coiffures courtes sont cachées sous ces couvre-chefs,
+y compris le bonnet marine natif et la grande mèche, plutôt que réduites puis
+laissées derrière le bandeau. Le carré et les tresses conservent leurs longueurs,
+avec un dégagement supérieur qui les fait sortir sous le couvre-chef. Les halos
+19/20 conservent volontairement la coiffure entière. Le cadrage de la boutique
+suit la même règle pour les couronnes. Le test de superposition reproduit les
+captures avec la mèche rousse, les bonnets, les hauts-de-forme et les couronnes.
