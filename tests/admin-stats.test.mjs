@@ -66,3 +66,16 @@ const quizResponse=await stats.GET(req('/api/admin/stats?from=2026-10-17&to=2026
 assert.equal((await stats.GET(req('/api/admin/stats?mode=bad','GET',null,{Cookie:cookie}))).status,400);
 const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');writeFileSync('/tmp/kikalmo-quiz-stats.pdf',quizPdf);
 console.log('Passed global quiz stats: old rows, unique players across modes, sessions/time, anonymous games, legacy hint correction, visitors/daily scope, authenticated API and paginated quiz PDFs.');
+
+// Admin history uses the published archive, including days without participants.
+for(const [day,question] of [['2026-10-16',JSON.stringify({answer:'Petit à petit, l’oiseau fait son nid'})],['2026-10-18',JSON.stringify({answer:'Réponse historique conservée'})],['2026-10-15','invalid-json']])sql.prepare('INSERT INTO daily_challenges(day,question) VALUES (?,?)').run(day,question);
+const history=await readStats(db,'2026-10-15','2026-10-18');
+assert.deepEqual(history.daily.map(d=>d.day),['2026-10-18','2026-10-16','2026-10-15']);
+assert.equal(history.daily[0].answer,'Réponse historique conservée');assert.equal(history.daily[0].participants,1);
+assert.equal(history.daily[1].answer,'Petit à petit, l’oiseau fait son nid');assert.equal(history.daily[1].participants,0);
+assert.equal(history.daily[2].answer,null,'Malformed archives do not break statistics');
+assert.equal((await readStats(db,'2026-10-16','2026-10-16')).daily.length,1,'Date filters include unplayed archived challenges');
+const currentDay=todayParis();sql.prepare('INSERT INTO daily_challenges(day,question) VALUES (?,?)').run(currentDay,JSON.stringify({answer:'Current secret'}));
+assert.equal((await readStats(db,currentDay,currentDay)).daily[0].answer,null,'Today’s answer stays hidden');
+assert.equal((await readStats(db,'2026-10-15',currentDay,'quiz')).daily.length,0);
+console.log('Admin daily archives: exact answers, unplayed days, date filters, malformed archives, current-day protection and quiz isolation passed.');

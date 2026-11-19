@@ -2,6 +2,7 @@ import {DAILY_RANK_ORDER} from './daily-ranking';
 import {calendar} from './analytics';
 export type Metric={day:string;room:string;metric:string;count:number;total:number;maximum:number};
 export type DailyResult={day:string;name:string;tries:number;solvedAt:number|null};
+export type DailySummary={day:string;participants:number;tried:number;solved:number;tries:number;errors:number;answer:string|null};
 export type StatsMode='all'|'words'|'quiz';
 export function statisticsMode(url:URL):StatsMode{const mode=url.searchParams.get('mode')||'all';if(!['all','words','quiz'].includes(mode))throw Error('Choisis un mode valide.');return mode as StatsMode;}
 export type StatsData=Awaited<ReturnType<typeof readStats>>;
@@ -30,11 +31,20 @@ export async function readStats(db:D1Database,from:string,to:string,mode:StatsMo
   db.prepare(`SELECT day,name,tries,solved_at AS solvedAt FROM daily_players WHERE day BETWEEN ? AND ? AND tries>0 AND solved_at IS NOT NULL ORDER BY day DESC,${DAILY_RANK_ORDER} LIMIT 200`).bind(from,to),
   db.prepare('SELECT count(DISTINCT player) AS players FROM daily_players WHERE day BETWEEN ? AND ?').bind(from,to),
  ];
+ statements.push(db.prepare('SELECT day,question FROM daily_challenges WHERE day BETWEEN ? AND ? ORDER BY day DESC').bind(from,to));
  const r=await db.batch(statements);const metrics=r[0].results as Metric[];const aggregate=(items:Metric[])=>{const out:Record<string,{count:number;total:number;max:number}>={};for(const m of items){if(m.room.startsWith('quiz-')&&['solve_before_hint','solve_after_hint'].includes(m.metric))continue;const a=out[m.metric]??={count:0,total:0,max:0};a.count+=m.count;a.total+=m.total;a.max=Math.max(a.max,m.maximum);}return out;};
  const totals=aggregate(metrics);const dailyPlayers=r[2].results as {day:string;players:number}[];const visits=(mode==='all'?r[5].results:[]) as {day:string;visitors:number;views:number}[];
  const dates=[...new Set([...metrics.map(m=>m.day),...dailyPlayers.map(r=>r.day),...visits.map(r=>r.day)])].sort();
  const series=dates.map(day=>({day,players:dailyPlayers.find(x=>x.day===day)?.players||0,visitors:visits.find(x=>x.day===day)?.visitors||0,views:visits.find(x=>x.day===day)?.views||0,metrics:aggregate(metrics.filter(x=>x.day===day))}));
  const playerRooms=r[3].results as {room:string;players:number}[];
  const rooms=[...new Set([...playerRooms.map(r=>r.room),...metrics.filter(m=>m.room!=='technical').map(m=>m.room)])].map(room=>({room,players:playerRooms.find(r=>r.room===room)?.players||0,metrics:aggregate(metrics.filter(x=>x.room===room))}));
- return {from,to,mode,generatedAt:Date.now(),trackingSince:(r[7].results[0] as any)?.since as number|null,visitorsSince:(r[8].results[0] as any)?.since as number|null,players:Number((r[1].results[0] as any)?.players||0),sessions:r[4].results[0] as {sessions:number;activeMs:number},visitors:(mode==='all'?r[6].results[0]:{visitors:0,views:0}) as {visitors:number;views:number},totals,series,rooms,daily:(mode==='quiz'?[]:r[9].results) as {day:string;participants:number;tried:number;solved:number;tries:number;errors:number}[],leaders:(mode==='quiz'?[]:r[10].results) as DailyResult[],dailyPlayers:mode==='quiz'?0:Number((r[11].results[0] as any)?.players||0)};
+ const dailyByDay=new Map<string,DailySummary>((mode==='quiz'?[]:r[9].results).map(row=>{const d=row as Omit<DailySummary,'answer'>;return [d.day,{...d,answer:null}];}));
+ const today=calendar(Date.now()).day;
+ if(mode!=='quiz')for(const row of r[12].results as {day:string;question:string}[]){
+  const summary=dailyByDay.get(row.day)||{day:row.day,participants:0,tried:0,solved:0,tries:0,errors:0,answer:null};
+  if(row.day<today)try{const question=JSON.parse(row.question);if(typeof question?.answer==='string'&&question.answer.trim())summary.answer=question.answer;}catch{/* Keep statistics available when an old archive is unreadable. */}
+  dailyByDay.set(row.day,summary);
+ }
+ const daily=[...dailyByDay.values()].sort((a,b)=>b.day.localeCompare(a.day));
+ return {from,to,mode,generatedAt:Date.now(),trackingSince:(r[7].results[0] as any)?.since as number|null,visitorsSince:(r[8].results[0] as any)?.since as number|null,players:Number((r[1].results[0] as any)?.players||0),sessions:r[4].results[0] as {sessions:number;activeMs:number},visitors:(mode==='all'?r[6].results[0]:{visitors:0,views:0}) as {visitors:number;views:number},totals,series,rooms,daily,leaders:(mode==='quiz'?[]:r[10].results) as DailyResult[],dailyPlayers:mode==='quiz'?0:Number((r[11].results[0] as any)?.players||0)};
 }
