@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 // Change this origin only once the custom domain is connected and serving the site.
 export const SITE_ORIGIN = 'https://kikalmo.emmanuel-galland117.chatgpt.site';
-export const SITE_DESCRIPTION = 'Retrouvez les mots sans voyelles dans Kikalmo, un jeu de mots gratuit en ligne : salons multijoueurs, 20 secondes par manche et un mot du jour.';
+export const SITE_DESCRIPTION = 'Retrouvez les mots sans voyelles dans Kikalmo, un jeu de mots gratuit en ligne : salons multijoueurs, 25 secondes par manche et un mot du jour.';
 export const SHARE_IMAGE = { url: `${SITE_ORIGIN}/kikalmo-partage.png`, width: 1200, height: 630, alt: 'Kikalmo — Le jeu de mots sans voyelles, seul ou entre amis' };
 export function publicMetadata(title: string, description: string, path = '/'): Metadata {
   const url = new URL(path, SITE_ORIGIN).href;
@@ -11,10 +11,10 @@ export function publicMetadata(title: string, description: string, path = '/'): 
     twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] } };
 }
 export const GAME_FAQ = [
-  { question: 'Quel est le principe de Kikalmo ?', answer: 'Kikalmo est un jeu de mots et de culture générale en ligne. Les voyelles A, E, I, O, U et Y sont retirées d’un mot, d’un nom ou d’une expression. Retrouvez la réponse complète à partir des consonnes : BNJR devient Bonjour.' },
+  { question: 'Quel est le principe de Kikalmo ?', answer: 'Kikalmo est un jeu de mots et de culture générale en ligne. Les voyelles A, E, I, O, U et Y sont retirées d’un mot, d’un nom ou d’une expression. Retrouvez la réponse complète à partir des consonnes : BNJR devient Bonjour. Les petits mots de liaison restent visibles : MSS AU CHCLT devient Mousse au chocolat.' },
   { question: 'Comment jouer avec des amis ?', answer: 'Choisissez un pseudo et un personnage, puis rejoignez un salon thématique. Le bouton Inviter copie le lien du salon : partagez-le avec vos amis pour jouer ensemble. Il est possible de rejoindre une partie en cours.' },
   { question: 'Peut-on jouer seul et gratuitement ?', answer: 'Oui. Une partie peut commencer dans un salon même si vous êtes seul. Le jeu est gratuit et se joue directement dans le navigateur, sur ordinateur ou mobile, sans installation.' },
-  { question: 'Combien de temps dure une manche ?', answer: 'Vous disposez de 20 secondes pour répondre. Un indice apparaît lorsqu’il reste 10 secondes. La réponse est ensuite révélée pendant 5 secondes, ou plus tôt si tous les joueurs ont trouvé. Une partie comprend 10 manches.' },
+  { question: 'Combien de temps dure une manche ?', answer: 'Vous disposez de 25 secondes pour répondre. Un indice apparaît après 10 secondes de recherche ; il reste alors 15 secondes pour trouver. La réponse est ensuite révélée pendant 5 secondes, ou plus tôt si tous les joueurs ont trouvé. Une partie comprend 10 manches.' },
   { question: 'Comment sont calculés les points ?', answer: 'Une bonne réponse rapporte entre 100 et 1 000 points selon votre rapidité. Les essais ne coûtent pas de points. Le classement de la partie compare les scores cumulés sur les 10 manches.' },
   { question: 'Faut-il créer un compte pour jouer ?', answer: 'Vous pouvez commencer en invité avec un pseudo et un personnage. Le mode invité conserve le profil dans le navigateur. Pour retrouver votre progression sur un autre appareil, utilisez la fonction Mon compte et conservez votre clé de récupération personnelle.' },
   { question: 'Qu’est-ce que le mot du jour ?', answer: 'Le mot du jour est un défi quotidien distinct des salons : reconstituez une longue phrase sans ses voyelles : cinéma, citation, chanson ou poésie. Le chrono démarre à l’ouverture et continue après fermeture, sans limite de temps. Le classement combine le temps et les essais : temps en secondes + 60 par essai raté, le plus petit score gagne.' },

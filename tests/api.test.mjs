@@ -22,14 +22,14 @@ async function post(action,cookie='',extra={}){const r=await POST(new Request('h
 let a=await post('join','',{name:'Alice'}),b=await post('join','',{name:'Bob'});assert.equal(a.status,200);assert.equal(a.body.phase,'countdown');assert.ok(a.cookie.startsWith('sv_player='));assert.equal(b.body.players.length,2);
 now+=10000;let snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'guess');assert.equal(snap.question.answer,undefined);
 const {QUESTIONS}=await import(game);const state=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get('cinema').state);const answer=QUESTIONS[state.deck[0]].answer;
-now+=1000;const guesses=await Promise.all([post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',b.cookie,{answer,game:snap.game,round:1})]);assert.ok(guesses.every(g=>g.status===200));snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'reveal');assert.equal(snap.players.find(p=>p.id==='me').score,955);assert.equal(snap.question.answer,answer);assert.deepEqual(snap.players.map(p=>p.solveRank).sort(),[1,2],'Concurrent submissions must award exactly one first place');
+now+=1000;const guesses=await Promise.all([post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',b.cookie,{answer,game:snap.game,round:1})]);assert.ok(guesses.every(g=>g.status===200));snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'reveal');assert.equal(snap.players.find(p=>p.id==='me').score,964);assert.equal(snap.question.answer,answer);assert.deepEqual(snap.players.map(p=>p.solveRank).sort(),[1,2],'Concurrent submissions must award exactly one first place');
 assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE currency='room'").get().n,1,'Concurrent correct answers credit one round winner exactly once');
 const forged=await post('profile',a.cookie,{name:'Alice',avatar:{cosmetic:24}});assert.equal(forged.body.players.find(p=>p.id==='me').avatar.cosmetic,undefined,'Unowned cosmetics cannot be equipped by a forged request');
 const avatar={shape:4,hair:7,eyes:2,nose:6,mouth:5,accessory:1,outfit:4,color:'#c8b9ff'};
-const edited=await post('profile',a.cookie,{name:'KiwiCosmique',avatar});assert.equal(edited.status,200);const editedMe=edited.body.players.find(p=>p.id==='me');assert.equal(editedMe.score,955);assert.equal(editedMe.name,'KiwiCosmique');assert.deepEqual(editedMe.avatar,avatar);
+const edited=await post('profile',a.cookie,{name:'KiwiCosmique',avatar});assert.equal(edited.status,200);const editedMe=edited.body.players.find(p=>p.id==='me');assert.equal(editedMe.score,964);assert.equal(editedMe.name,'KiwiCosmique');assert.deepEqual(editedMe.avatar,avatar);
 const otherView=(await post('sync',b.cookie)).body;assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.color,'#c8b9ff');assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.nose,6,'Custom nose propagates to remote players');
 const blank=await post('profile',a.cookie,{name:'   ',avatar});assert.equal(blank.status,400);
-const refresh=await post('join',a.cookie,{name:'KiwiCosmique',avatar});assert.deepEqual(refresh.body.players.find(p=>p.id==='me').avatar,avatar);assert.equal(refresh.body.players.find(p=>p.id==='me').score,955);
+const refresh=await post('join',a.cookie,{name:'KiwiCosmique',avatar});assert.deepEqual(refresh.body.players.find(p=>p.id==='me').avatar,avatar);assert.equal(refresh.body.players.find(p=>p.id==='me').score,964);
 await post('leave',a.cookie);const empty=await post('leave',b.cookie);assert.equal(empty.body.phase,'reveal');assert.equal(empty.body.players.length,0);assert.equal(empty.body.vacancy,undefined);
 const list=await GET();assert.equal((await list.json()).rooms.find(r=>r.id==='cinema').count,0);
 now+=100000;const restart=await post('join',a.cookie,{name:'Alice'});assert.equal(restart.body.phase,'countdown');assert.equal(restart.body.players.find(p=>p.id==='me').score,0);
@@ -170,7 +170,7 @@ for(let round=1;round<=10;round++){
  if(round<=5)await rewardPost('answer',racers[3].cookie,{answer:'Definitely incorrect xyz',game:rewardGame,round});
  if(round>=7)await rewardPost('answer',racers[4].cookie,{answer,game:rewardGame,round});
  if(round===4){await rewardPost('leave',racers[1].cookie);await rewardPost('join',racers[1].cookie,{name:'Participant'});const duplicate=await rewardPost('answer',racers[1].cookie,{answer,game:rewardGame,round});assert.equal(duplicate.body.roomCoinProgress.attemptedRounds,4,'Reconnect and repeat cannot count the same round twice');}
- for(const ms of [9000,9000,2000]){now+=ms;rewardSnapshot=(await pulseRacers())[0].body;}
+ for(const ms of [9000,9000,7000]){now+=ms;rewardSnapshot=(await pulseRacers())[0].body;}
  assert.equal(rewardSnapshot.phase,'reveal');
  if(round===5){await rewardPost('leave',racers[3].cookie);activeRacers=activeRacers.filter(p=>p!==racers[3]);}
  now+=5000;rewardSnapshot=(await pulseRacers())[0].body;

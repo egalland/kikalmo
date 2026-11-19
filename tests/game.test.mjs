@@ -9,15 +9,15 @@ assert.equal(s.deck.length,10);assert.equal(new Set(s.deck).size,10);assert.ok(s
 assert.equal(s.deadline,now+10000);assert.equal(advance(s,now+9999).phase,'countdown');now+=10000;s=advance(s,now);assert.equal(s.round,1);assert.equal(s.phase,'guess');assert.ok(!JSON.stringify(view(s,'alice',now)).includes('"answer"'));
 const correct=QUESTIONS[s.deck[0]].answer;
 assert.equal(submit(s,'alice','wrong',now),'incorrect');assert.equal(s.players[0].score,0);
-assert.equal(submit(s,'alice',correct,now+1000),'correct');assert.equal(s.players[0].score,955);assert.equal(submit(s,'alice',correct,now+2000),'wait');
+assert.equal(submit(s,'alice',correct,now+1000),'correct');assert.equal(s.players[0].score,964);assert.equal(submit(s,'alice',correct,now+2000),'wait');
 s=advance(s,now+1000);assert.equal(s.phase,'guess');
 assert.equal(submit(s,'bob',correct,now+2000),'correct');s.players.forEach(p=>p.seen=now+2000);s=advance(s,now+2000);assert.equal(s.phase,'reveal');assert.equal(s.deadline,now+7000);assert.equal(view(s,'alice',now).question.answer,correct);
 s.players.push(player('carol',now+2000));assert.equal(s.players[2].score,0);
 now+=7000;s.players.forEach(p=>p.seen=now);s=advance(s,now);assert.equal(s.round,2);assert.equal(s.phase,'guess');assert.ok(s.players.every(p=>!p.solved));
-for(let round=2;round<=10;round++){now+=20000;s.players.forEach(p=>p.seen=now);s=advance(s,now);assert.equal(s.phase,'reveal');assert.equal(s.round,round);now+=5000;s.players.forEach(p=>p.seen=now);s=advance(s,now);assert.equal(s.phase,round===10?'podium':'guess');}
+for(let round=2;round<=10;round++){now+=25000;s.players.forEach(p=>p.seen=now);s=advance(s,now);assert.equal(s.phase,'reveal');assert.equal(s.round,round);now+=5000;s.players.forEach(p=>p.seen=now);s=advance(s,now);assert.equal(s.phase,round===10?'podium':'guess');}
 assert.equal(s.round,10);s.players=[];s=advance(s,now);assert.equal(s.phase,'empty');assert.equal(s.round,0);
 s=fresh();s.players=[player('disconnected',now-12001)];begin(s,'general',now);s=advance(s,now);assert.ok(s.vacancy);assert.equal(advance(s,now+10000).phase,'empty');
-assert.equal(normalize('Léonard DE Vinci !'),normalize('Leonard de Vinci'));assert.equal(mask('Bonjour à vous !'),'BNJR  VS !');
+assert.equal(normalize('Léonard DE Vinci !'),normalize('Leonard de Vinci'));assert.equal(mask('Bonjour à vous !'),'BNJR À VS !');
 console.log('Passed: hidden answers, scoring, duplicate answers, late join, early reveal, all 10 rounds, podium, empty rooms, disconnected players, normalization.');
 
 // A player leaving a populated room never pauses the others.
@@ -28,7 +28,7 @@ assert.equal(s.vacancy,undefined);assert.equal(s.deadline,runningDeadline);asser
 s=fresh();s.players=[player('offline',now)];begin(s,'cinema',now);const match=s.game;
 s=advance(s,now+12000);assert.equal(s.vacancy.until,now+22000);assert.equal(s.game,match);
 const restored={...s.vacancy.players[0],seen:now+15000};s.players.push(restored);s=advance(s,now+15000);
-assert.equal(s.game,match);assert.equal(s.deadline,now+35000);assert.equal(s.phase,'guess');
+assert.equal(s.game,match);assert.equal(s.deadline,now+40000);assert.equal(s.phase,'guess');
 // A newly arriving player may also resume the still-paused room, but not inherit a score.
 s=fresh();s.players=[{...player('old',now),score:200}];begin(s,'cinema',now);depart(s,'old',now+1000);
 s.players.push(player('new',now+2000));s=advance(s,now+2000);assert.equal(s.players[0].score,0);assert.equal(s.phase,'countdown');
