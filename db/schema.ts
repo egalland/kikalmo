@@ -90,7 +90,7 @@ export const moderationActions=sqliteTable('moderation_actions',{
 
 // Functional accounts and independently revocable browser sessions. Recovery secrets are hashed.
 export const playerAccounts=sqliteTable('player_accounts',{
- player:text('player').primaryKey(),keyHash:text('key_hash').notNull().unique(),vault:text('vault').notNull(),
+ player:text('player').primaryKey(),keyHash:text('key_hash').notNull().unique(),sealedKey:text('sealed_key'),vault:text('vault').notNull(),
  profile:text('profile').notNull(),revision:integer('revision').notNull().default(0),createdAt:integer('created_at').notNull(),
 });
 export const accountSessions=sqliteTable('account_sessions',{
