@@ -15,13 +15,10 @@ présent ; les ouvertures et le feu ne dépendent pas de WebGL. Respect de la r�
 - Rattrapage gratuit des cases passées jusqu’au 31 décembre inclus.
 - Compte Kikalmo connecté obligatoire pour recevoir un cadeau.
 - 24 récompenses définies côté serveur dans `lib/advent.ts`.
-- 6 décembre : Flocon de feutre (66) ; 12 : Bonnet de givre (63) ;
-  18 : Biscuit de pain d’épices (54) ; 24 : Casse-noisette royal (57),
-  avec 10 pièces et 3 étoiles supplémentaires.
-- Les autres cases offrent 3 ou 5 pièces, ou 2 étoiles.
-- Un cosmétique déjà possédé est remplacé par 12 pièces.
-- Les éléments de collection existants sont offerts, aucune nouvelle variante
-  de skin n’est introduite et aucune tenue n’est équipée automatiquement.
+- Les cases 6, 12 et 18 offrent Biscuit de minuit, Lutin des rubans et Mésange des neiges. Les deux ultimes Allumeuse d’étoiles et Maître des paquets se trouvent dans les cases 21 et 24.
+- Les 24 cases distribuent au total 575 pièces et 50 étoiles, hors compensation. Un costume déjà possédé rapporte 50 pièces supplémentaires.
+- Ces costumes gratuits sont exclusifs au calendrier. Une fois obtenus, ils peuvent être équipés toute l’année dans le vestiaire.
+- Le récapitulatif d’un cadeau récupéré se consulte en lecture seule, même après décembre. Le serveur relit les crédits et les objets enregistrés lors de l’ouverture.
 
 `POST /api/advent` vérifie la session, l’origine et la date serveur. Un batch D1
 atomique écrit les crédits et la marque d’ouverture dans `economy_ledger`.

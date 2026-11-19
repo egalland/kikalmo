@@ -1,10 +1,10 @@
 'use client';
 import {createContext,useCallback,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {PROFILE_KEY,parseProfile,DEFAULT_AVATAR,randomName,type Profile} from '../../lib/profile';
-type State={connected:boolean;profile:Profile|null;revision:number;devices:number;hasKey:boolean};
+type State={scope?:string;connected:boolean;profile:Profile|null;revision:number;devices:number;hasKey:boolean};
 const initial:State={connected:false,profile:null,revision:0,devices:0,hasKey:false};
-type Controller=State&{ready:boolean;error:string;refresh:()=>Promise<void>;save:(profile:Profile,revision?:number)=>Promise<Profile>;act:(action:string,extra?:Record<string,unknown>)=>Promise<{key?:string}>};
-const stateOnly=(s:State):State=>({connected:s.connected,profile:s.profile,revision:s.revision,devices:s.devices,hasKey:s.hasKey});
+type Controller=State&{ready:boolean;error:string;refresh:()=>Promise<void>;save:(profile:Profile,revision?:number)=>Promise<Profile>;act:(action:string,extra?:Record<string,unknown>)=>Promise<{key?:string;scope?:string}>};
+const stateOnly=(s:State):State=>({scope:s.scope,connected:s.connected,profile:s.profile,revision:s.revision,devices:s.devices,hasKey:s.hasKey});
 const Context=createContext<Controller|null>(null);
 export const useAccount=()=>{const c=useContext(Context);if(!c)throw Error('Compte indisponible');return c;};
 function cached(){try{return parseProfile(localStorage.getItem(PROFILE_KEY));}catch{return null;}}
@@ -21,7 +21,7 @@ function guestProfile(fallback:Profile|null){
 }
 export default function AccountProvider({children}:{children:ReactNode}){
  const [state,setState]=useState<State>(initial),[ready,setReady]=useState(false),[error,setError]=useState('');const current=useRef(state),serial=useRef(0);current.current=state;
- const refresh=useCallback(async()=>{const mine=++serial.current;try{const r=await fetch('/api/account',{cache:'no-store'}),d=await r.json() as State&{error?:string;key?:string;restoredGuest?:boolean};if(!r.ok)throw Error(d.error);if(mine!==serial.current)return;const ended=current.current.connected&&!d.connected;if(ended)store(null);const profile=d.connected?d.profile:guestProfile(ended?null:current.current.profile);setState({...stateOnly(d),profile});if(d.connected)store(profile);setError(ended?'Votre session a pris fin. Ouvrez Mon compte pour la récupérer.':'');}catch(e){if(mine!==serial.current)return;setError(e instanceof Error?e.message:'Compte indisponible.');setState(s=>({...s,profile:s.profile||cached()||defaultProfile()}));}finally{if(mine===serial.current)setReady(true);}},[]);
+ const refresh=useCallback(async()=>{const mine=++serial.current;try{const r=await fetch('/api/account',{cache:'no-store',signal:AbortSignal.timeout(12000)}),d=await r.json() as State&{error?:string;key?:string;restoredGuest?:boolean};if(!r.ok)throw Error(d.error);if(mine!==serial.current)return;const ended=current.current.connected&&!d.connected;if(ended)store(null);const profile=d.connected?d.profile:guestProfile(ended?null:current.current.profile);setState({...stateOnly(d),profile});if(d.connected)store(profile);setError(ended?'Votre session a pris fin. Ouvrez Mon compte pour la récupérer.':'');}catch(e){if(mine!==serial.current)return;setError(e instanceof Error?e.message:'Compte indisponible.');setState(s=>({...s,profile:s.profile||cached()||defaultProfile()}));}finally{if(mine===serial.current)setReady(true);}},[]);
  useEffect(()=>{void refresh();const visible=()=>{if(!document.hidden)void refresh();};const timer=setInterval(visible,30000);document.addEventListener('visibilitychange',visible);return()=>{serial.current++;clearInterval(timer);document.removeEventListener('visibilitychange',visible);};},[refresh]);
  async function act(action:string,extra:Record<string,unknown>={}){
   serial.current++;

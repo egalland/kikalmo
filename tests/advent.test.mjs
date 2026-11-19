@@ -64,6 +64,15 @@ const gift=await api.POST(req(1));assert.equal(gift.status,200);assert.match(gif
 assert.equal((await (await api.POST(req(1))).json()).already,true);
 const guest=await (await api.GET(new Request('https://test.local/api/advent'))).json();assert.equal(guest.connected,false);assert.equal(guest.days.length,24);assert.ok(!JSON.stringify(guest).includes('skin'));assert.equal(guest.days[1].unlocked,false);
 const personal=await (await api.GET(new Request('https://test.local/api/advent',{headers:{Cookie:'account=a'}}))).json();assert.equal(personal.days[0].claimed,true);assert.equal(personal.days[23].claimed,true);assert.ok(!JSON.stringify(personal).includes('advent:2026'));
+Date.now=()=>at('2027-01-05T10:00:00Z');
+const review=(day,cookie='account=a')=>api.GET(new Request('https://test.local/api/advent?day='+day,{headers:{Cookie:cookie}}));
+const before=sql.prepare('SELECT count(*) AS n,sum(delta) AS credits FROM economy_ledger').get();
+for(let i=0;i<2;i++){
+ const receipt=await review(24);assert.equal(receipt.status,200);assert.equal(receipt.headers.get('cache-control'),'private, no-store');
+ const details=await receipt.json();assert.equal(details.already,true);assert.equal(details.reward.room,110);assert.equal(details.reward.items[0].id,234);
+}
+assert.equal((await review(2)).status,404);assert.equal((await review(25)).status,400);assert.equal((await review(24,'')).status,401);
+assert.deepEqual(sql.prepare('SELECT count(*) AS n,sum(delta) AS credits FROM economy_ledger').get(),before);
 Date.now=realNow;
 const {CHRISTMAS_QUESTIONS,christmasQuestion}=await import(dailyBankURI);
 assert.equal(CHRISTMAS_QUESTIONS.length,25);assert.equal(new Set(CHRISTMAS_QUESTIONS.map(q=>q.answer)).size,25);

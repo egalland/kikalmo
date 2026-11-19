@@ -6,12 +6,19 @@ export type DailySummary={day:string;participants:number;tried:number;solved:num
 export type StatsMode='all'|'words'|'quiz';
 export function statisticsMode(url:URL):StatsMode{const mode=url.searchParams.get('mode')||'all';if(!['all','words','quiz'].includes(mode))throw Error('Choisis un mode valide.');return mode as StatsMode;}
 export type StatsData=Awaited<ReturnType<typeof readStats>>;
-const isDay=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+export const isDay=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 export function period(url:URL){const today=calendar(Date.now()).day;const from=url.searchParams.get('from')||'2000-01-01',to=url.searchParams.get('to')||today;if(!isDay(from)||!isDay(to)||from<'2000-01-01'||to>'2100-12-31'||from>to)throw Error('Choisis des dates valides, dans le bon ordre.');return {from,to};}
 export function parisMidnight(day:string){
  const target=Date.parse(day+'T00:00:00Z');let at=target;
  for(let i=0;i<3;i++){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(at);const n=(k:string)=>Number(parts.find(p=>p.type===k)!.value);at=target-(Date.UTC(n('year'),n('month')-1,n('day'),n('hour'),n('minute'),n('second'))-at);}
  return at;
+}
+export async function readDailyRanking(db:D1Database,day:string,requestedPage:number){
+ const source='FROM daily_players WHERE day=? AND tries>0 AND solved_at IS NOT NULL';
+ const count=await db.prepare('SELECT count(*) AS n '+source).bind(day).first<{n:number}>();
+ const total=count?.n??0,pages=Math.max(1,Math.ceil(total/10)),page=Math.min(pages,requestedPage);
+ const rows=await db.prepare(`SELECT day,name,tries,solved_at AS solvedAt ${source} ORDER BY ${DAILY_RANK_ORDER} LIMIT 10 OFFSET ?`).bind(day,(page-1)*10).all<DailyResult>();
+ return {day,page,pages,total,rows:rows.results};
 }
 export async function readStats(db:D1Database,from:string,to:string,mode:StatsMode='all'){
  const scope=mode==='quiz'?" AND room LIKE 'quiz-%'":mode==='words'?" AND room NOT LIKE 'quiz-%' AND room <> 'technical'":'';
@@ -28,7 +35,7 @@ export async function readStats(db:D1Database,from:string,to:string,mode:StatsMo
   db.prepare('SELECT min(at) AS since FROM analytics_commits'),
   db.prepare('SELECT min(first_seen) AS since FROM site_visitor_days'),
   db.prepare('SELECT day,count(*) AS participants,sum(CASE WHEN tries>0 THEN 1 ELSE 0 END) AS tried,sum(CASE WHEN solved_at IS NOT NULL AND tries>0 THEN 1 ELSE 0 END) AS solved,coalesce(sum(tries),0) AS tries,coalesce(sum(CASE WHEN solved_at IS NOT NULL AND tries>0 THEN tries-1 ELSE tries END),0) AS errors FROM daily_players WHERE day BETWEEN ? AND ? GROUP BY day ORDER BY day DESC').bind(from,to),
-  db.prepare(`SELECT day,name,tries,solved_at AS solvedAt FROM daily_players WHERE day BETWEEN ? AND ? AND tries>0 AND solved_at IS NOT NULL ORDER BY day DESC,${DAILY_RANK_ORDER} LIMIT 200`).bind(from,to),
+  db.prepare(`SELECT day,name,tries,solved_at AS solvedAt FROM daily_players WHERE day BETWEEN ? AND ? AND tries>0 AND solved_at IS NOT NULL ORDER BY day DESC,${DAILY_RANK_ORDER} LIMIT 3`).bind(from,to),
   db.prepare('SELECT count(DISTINCT player) AS players FROM daily_players WHERE day BETWEEN ? AND ?').bind(from,to),
  ];
  statements.push(db.prepare('SELECT day,question FROM daily_challenges WHERE day BETWEEN ? AND ? ORDER BY day DESC').bind(from,to));
