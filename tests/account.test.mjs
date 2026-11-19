@@ -40,6 +40,12 @@ assert.equal((await call(api,jarA,{action:'create',profile},undefined,'https://o
 jarA.delete('kk_stats');const created=await call(api,jarA,{action:'create',profile,key:legacyKey});assert.equal(created.status,200);assert.equal(created.data.key,legacyKey);assert.equal(created.data.profile.avatar.costume,39);assert.equal(created.data.connected,true);assert.ok(!JSON.stringify(created.data).includes(owner));assert.ok(!JSON.stringify(sql.prepare('SELECT * FROM player_accounts').get()).includes(legacyKey));
 assert.equal((await call(api,new Map(),{action:'import',key:'KK1_'+'Z'.repeat(43)})).status,400);
 sql.prepare('UPDATE player_accounts SET sealed_key=NULL WHERE player=?').run(owner);
+const noKeyJar=new Map(jarA);
+noKeyJar.delete('kk_account_key');noKeyJar.delete('kk_stats');
+assert.equal((await call(api,noKeyJar)).data.hasKey,false);
+assert.equal(sql.prepare('SELECT sealed_key FROM player_accounts WHERE player=?').get(owner).sealed_key,null);
+assert.equal((await call(api,jarA)).data.hasKey,true);
+assert.ok(sql.prepare('SELECT sealed_key FROM player_accounts WHERE player=?').get(owner).sealed_key);
 assert.equal((await call(api,jarA,{action:'export'})).data.key,legacyKey);
 const restoredSeal=sql.prepare('SELECT sealed_key FROM player_accounts WHERE player=?').get(owner).sealed_key;
 assert.ok(restoredSeal && restoredSeal!==legacyKey);
