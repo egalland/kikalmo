@@ -1,0 +1,51 @@
+/* The central panel grows with its content. Only conversation and player lists scroll. */
+body.textile-ui.game-session .game-layout{--room-panel-height:clamp(520px,calc(100dvh - 210px),760px);height:auto;min-height:var(--room-panel-height);grid-template-rows:auto;align-items:start}
+body.textile-ui.game-session .game-layout>.leaderboard,body.textile-ui.game-session .game-layout>.room-chat{height:var(--room-panel-height);max-height:var(--room-panel-height)}
+body.textile-ui.game-session .game-layout>.arena{height:auto;min-height:var(--room-panel-height);overflow:visible;box-sizing:border-box;align-self:stretch}
+body.textile-ui.game-session .game-layout>.arena .puzzle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:auto;max-height:none;overflow:visible;gap:12px;padding:16px 0}
+body.textile-ui.game-session .game-layout>.arena .masked{height:auto;max-height:none;overflow:visible;flex:none;overflow-wrap:anywhere;min-width:0;padding:8px 0}
+body.textile-ui.game-session .game-layout>.arena .masked>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.textile-ui.game-session .game-layout>.arena .round-clue{height:auto;min-height:52px;max-height:none;overflow:visible;flex:none;margin:0;padding:10px 12px;align-items:flex-start;box-sizing:border-box;overflow-wrap:anywhere}
+body.textile-ui.game-session .round-clue>svg{flex:none;margin-top:2px}
+body.textile-ui.game-session .round-clue>span{min-width:0;line-height:1.5}
+body.textile-ui.game-session .game-layout>.arena .podium{width:100%;height:auto;max-height:none;overflow:visible;margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+body.textile-ui.game-session .podium>svg{width:32px;height:32px;flex:none}
+body.textile-ui.game-session .podium>h2{margin:4px 0;font-size:clamp(20px,2.2vw,28px);line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+body.textile-ui.game-session .podium>p{margin:3px 0;font-size:12px;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
+body.textile-ui.game-session .arena .podium-bars{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:8px 0}
+body.textile-ui.game-session .arena .podium-bars>div{width:100%;min-width:0;padding:10px 6px;gap:6px;box-sizing:border-box}
+body.textile-ui.game-session .arena .podium-bars .felt-avatar{width:100%;max-width:108px;height:auto;aspect-ratio:1.04;margin:auto}
+body.textile-ui.game-session .arena .podium-bars strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+body.textile-ui.game-session .arena .skip-wait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 12px;margin:5px 0 0;padding:12px 0 0;width:100%;max-width:420px;box-sizing:border-box;overflow:visible}
+body.textile-ui.game-session .skip-wait button{width:100%;min-height:44px;padding:10px;font-size:12px;line-height:1.35;white-space:normal}
+body.textile-ui.game-session .skip-wait p{font-size:11px!important;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+body.textile-ui.game-session .skip-wait small,body.textile-ui.game-session .skip-wait .error{grid-column:1/-1}
+body.textile-ui.game-session .arena .answer-reveal{flex:1 0 auto;min-height:240px;overflow:visible}
+body.textile-ui.game-session .arena .answer-reveal-layout{flex:1 0 auto;min-height:220px;grid-template-rows:auto}
+body.textile-ui.game-session .arena .answer-reveal-copy{height:auto;max-height:none;overflow:visible}
+body.textile-ui.game-session .arena .answer-media-slot{min-height:200px;height:100%}
+body.textile-ui.game-session .arena .reveal-caption{height:auto;max-height:none;white-space:normal;flex-wrap:wrap;gap:6px}
+body.textile-ui.game-session .arena .reveal-caption>span{white-space:normal;min-width:0}
+@media(max-width:900px){
+ body.textile-ui.game-session{position:relative;inset:auto;min-height:var(--play-height,100dvh);height:auto;overflow-x:clip;overflow-y:auto;display:block;overscroll-behavior:auto}
+ body.textile-ui.game-session>.game-wrap{display:block;flex:none;height:auto;min-height:0;overflow:visible}
+ body.textile-ui.game-session .game-layout{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:98px auto 300px;grid-template-areas:'players' 'puzzle' 'chat';gap:10px}
+ body.textile-ui.game-session .game-layout>.leaderboard{height:98px;max-height:none}
+ body.textile-ui.game-session .game-layout>.room-chat{height:300px;max-height:none}
+ body.textile-ui.game-session .game-layout>.arena{height:auto;min-height:265px;padding:12px 11px}
+ body.textile-ui.game-session .game-layout>.arena .puzzle{display:flex;gap:8px;padding:8px 0}
+ body.textile-ui.game-session .game-layout>.arena .round-clue{height:auto;min-height:38px;max-height:none;padding:8px 10px;font-size:12px}
+ body.textile-ui.game-session .game-layout>.arena .masked{font-size:clamp(23px,6.7vw,31px);line-height:1.25;padding:6px 0}
+ body.textile-ui.game-session .arena .podium-bars{max-width:360px;gap:6px}
+ body.textile-ui.game-session .arena .podium-bars>div{padding:7px 5px}
+ body.textile-ui.game-session .arena .podium-bars .felt-avatar{max-width:88px}
+ body.textile-ui.game-session .arena .answer-reveal{min-height:200px}
+ body.textile-ui.game-session .arena .answer-reveal-layout{min-height:160px}
+ body.textile-ui.game-session .arena .answer-media-slot{min-height:160px}
+ body.textile-ui.game-session:is(.keyboard-open,.viewport-short) .game-layout,body.textile-ui.game-session:has(.mobile-keyboard) .game-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:'puzzle' 'chat'}
+ body.textile-ui.game-session:is(.keyboard-open,.viewport-short) .game-layout>.room-chat,body.textile-ui.game-session:has(.mobile-keyboard) .game-layout>.room-chat{height:auto;min-height:0;max-height:none}
+ body.textile-ui.game-session:is(.keyboard-open,.viewport-short) .game-layout>.arena,body.textile-ui.game-session:has(.mobile-keyboard) .game-layout>.arena{min-height:210px}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:500px){
+ body.textile-ui.game-session:is(.keyboard-open,.viewport-short) .game-layout,body.textile-ui.game-session:has(.mobile-keyboard) .game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto;grid-template-areas:'puzzle chat'}
+}
