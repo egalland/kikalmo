@@ -1,3 +1,5 @@
+import SeasonTheme from './components/SeasonTheme';
+import './christmas.css';
 import AccountProvider from './components/AccountProvider';
 import './account.css';
 import type { Metadata } from 'next';
@@ -24,4 +26,4 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
   icons: { icon: [{ url: '/favicon.svg?v=5', type: 'image/svg+xml' }, { url: '/favicon-32.png?v=5', type: 'image/png', sizes: '32x32' }], shortcut: '/favicon.ico?v=5', apple: { url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' } }
 };
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="fr"><body className="textile-ui"><AccountProvider><PrivacyControls>{children}</PrivacyControls></AccountProvider></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="fr"><body className="textile-ui"><SeasonTheme><AccountProvider><PrivacyControls>{children}</PrivacyControls></AccountProvider></SeasonTheme></body></html>}

@@ -1,6 +1,7 @@
 'use client';
 import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt from './CosmeticArt';
+import {COSMETICS} from '../../lib/cosmetics';
 import {costumePlacement} from '../../lib/costumes';
 import {useId,useSyncExternalStore} from 'react';
 import {cleanAvatar,type Avatar as AvatarData} from '../../lib/profile';
@@ -27,7 +28,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle'}:
  const accessory=()=>{const p=puppetPlacement('accessory',a.accessory,1,a.shape,frame),t=accessoryTarget(a.accessory,a.shape,frame.body);
   if(a.accessory===4){const diameter=21,spread=Math.max(30,Math.min(42,m.cheek.width*.29)),half=p.crop.width/2;return <g className="puppet-layer puppet-accessory" data-default-accessory="4" opacity=".65">{[-1,1].map((side,i)=><svg key={side} x={128+side*spread-diameter/2} y={t.y-diameter/2} width={diameter} height={diameter} viewBox={`${a.accessory*256+p.crop.x+i*half} ${256+p.crop.y} ${half} ${p.crop.height}`} preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/puppets/parts.webp?v=5" width="1792" height="768"/></svg>)}</g>;}
   const scale=Math.min(t.width/(p.crop.width-4),t.height/(p.crop.height-4));return <svg className="puppet-layer puppet-accessory" data-default-accessory={a.accessory} aria-hidden="true" x={t.x-p.crop.width*scale/2} y={t.y-p.crop.height*scale/2} width={p.crop.width*scale} height={p.crop.height*scale} viewBox={`${a.accessory*256+p.crop.x} ${256+p.crop.y} ${p.crop.width} ${p.crop.height}`} preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/puppets/parts.webp?v=5" width="1792" height="768"/></svg>;};
- const rear=[9,10,11,12].includes(a.headwear||0),cap=[1,2,3,4,5,6,7,8,21,22,42,45].includes(a.headwear||0);
+ const rear=[9,10,11,12,61].includes(a.headwear||0),cap=[1,2,3,4,5,6,7,8,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
  const shortHairUnderCap=cap&&a.premiumHair!==34&&(!!a.premiumHair||a.hair!==5);
  const hairAsset=hairstyles.find(h=>h.key===(a.premiumHair===34?'braids':'afro'));
  const hair=()=>a.premiumHair&&hairAsset?<svg className="puppet-layer puppet-hair premium-hair" x={a.premiumHair===34?28:28} y={a.premiumHair===34?m.forehead-45:m.forehead-82} width="200" height={a.premiumHair===34?240:135} viewBox={`0 0 ${hairAsset.width} ${hairAsset.height}`} preserveAspectRatio="xMidYMid meet" style={a.premiumHair===35?{filter:'grayscale(1) brightness(2.2) contrast(.6)'}:undefined}><image href={hairAsset.url} width={hairAsset.width} height={hairAsset.height}/></svg>:a.hair===7?<svg className="puppet-layer puppet-hair" aria-hidden="true" x="0" y="-128" width="256" height="384" viewBox={`${frame.body*256} ${a.shape*384} 256 384`} overflow="hidden"><image href={"/puppets/strips-v1/tuft-"+a.shape+".webp"} x="0" y={a.shape*384} width="768" height="384"/></svg>:a.hair>0?art('hair','hair',a.hair-1,a.shape*3+frame.body,6,18,0,-48):null;
@@ -38,7 +39,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle'}:
   {a.accessory===6&&accessory()}
   {rear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {art('body','heads',frame.body,a.shape,3,6,0,0,1,1,true)}
-  {a.fabric&&<g className="puppet-fabric" data-fabric={a.fabric} mask={'url(#'+id+'-fabric-face)'}><rect x="0" y="0" width="256" height="256" fill={a.fabric===48?'#ce7135':'#51406e'} opacity=".45"/><rect x="0" y="0" width="256" height="256" fill={'url(#'+id+'-fabric-knit)'} opacity=".65"/></g>}
+  {a.fabric&&<g className="puppet-fabric" data-fabric={a.fabric} mask={'url(#'+id+'-fabric-face)'}><rect x="0" y="0" width="256" height="256" fill={COSMETICS.find(c=>c.id===a.fabric)?.color||'#51406e'} opacity=".45"/><rect x="0" y="0" width="256" height="256" fill={'url(#'+id+'-fabric-knit)'} opacity=".65"/></g>}
   {a.accessory===4&&accessory()}
   <g filter={a.premiumEyes?'url(#'+id+'-iris)':undefined}>{face('eyes',frame.eyes,frame.eyesRow)}</g>{face('mouth',frame.mouth,frame.mouthRow)}
   {[1,2,5].includes(a.accessory)&&accessory()}
@@ -47,10 +48,10 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle'}:
   {!rear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {a.accessory===3&&accessory()}
  </g>;
- const adornmentOffset=costume&&a.adornment&&[13,14,15,16,43,44,46].includes(a.adornment)?([15,16,43].includes(a.adornment)?122+costume.faceHeight/2+28-(m.chin+18):costume.y+(costume.bounds.y+costume.bounds.height*.79)*costume.scale-(m.chin+61)):0;
+ const adornmentOffset=costume&&a.adornment&&[13,14,15,16,43,44,46,66,67,68,69,70,71].includes(a.adornment)?([15,16,43,69].includes(a.adornment)?122+costume.faceHeight/2+28-(m.chin+18):costume.y+(costume.bounds.y+costume.bounds.height*.79)*costume.scale-(m.chin+61)):0;
  return <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${stage.x} ${stage.y} ${stage.width} ${stage.height}`} width="256" height="256" preserveAspectRatio="xMidYMid meet" className={'cartoon-avatar felt-avatar '+className} role={label?'img':undefined} aria-label={label?(label+(EXPRESSION_LABELS[expression]?' — '+EXPRESSION_LABELS[expression]:'')):undefined} aria-hidden={label?undefined:true} data-puppet="felt" data-expression={expression} data-frames={`${frame.body},${frame.eyes},${frame.mouth}`} data-nose={a.nose} data-costume-slot={a.costume} data-premium-eyes={a.premiumEyes}>
   <defs>
-   {a.fabric&&<><mask id={id+'-fabric-face'} maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" style={{maskType:'alpha'}}>{art('fabric-mask','heads',frame.body,a.shape,3,6)}</mask><pattern id={id+'-fabric-knit'} width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 10l4 3 4-3m14 22l4 3 4-3" fill="none" stroke={a.fabric===48?'#f8cf80':'#c3b0d4'} strokeWidth="1.1"/><image href={a.fabric===48?'/puppets/accessories-v2/pumpkinpin.webp':'/puppets/accessories-v2/star.webp'} x="17" y="4" width="14" height="14"/></pattern></>}
+   {a.fabric&&<><mask id={id+'-fabric-face'} maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" style={{maskType:'alpha'}}>{art('fabric-mask','heads',frame.body,a.shape,3,6)}</mask><pattern id={id+'-fabric-knit'} width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 10l4 3 4-3m14 22l4 3 4-3" fill="none" stroke={a.fabric>=74?'#fff3da':a.fabric===48?'#f8cf80':'#c3b0d4'} strokeWidth="1.1"/><image href={a.fabric>=74?(['candycane','star','candycane','snowflake','gift','snowflake'][a.fabric-74]==='star'?'/puppets/accessories-v2/star.webp':'/puppets/christmas/'+['candycane','star','candycane','snowflake','gift','snowflake'][a.fabric-74]+'.webp'):a.fabric===48?'/puppets/accessories-v2/pumpkinpin.webp':'/puppets/accessories-v2/star.webp'} x="17" y="4" width="14" height="14"/></pattern></>}
    {shortHairUnderCap&&<mask id={id+'-hat-hair-shape'} maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="336" style={{maskType:'alpha'}}>{art('hat-hair-mask','heads',frame.body,a.shape,3,6)}</mask>}
    {cap&&!shortHairUnderCap&&<clipPath id={id+'-hat-hair'}><path d={`M-32 ${m.forehead+35} Q128 ${m.forehead-18} 288 ${m.forehead+35} V360 H-32Z`}/></clipPath>}
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}

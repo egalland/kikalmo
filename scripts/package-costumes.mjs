@@ -6,10 +6,10 @@ mkdirSync('public/puppets/costumes',{recursive:true});
 const output=process.argv.includes('--append')?JSON.parse(readFileSync('lib/costume-assets.json','utf8')).filter(a=>!inputs.some(i=>i.id===a.id)):[];
 for(const input of inputs){
  const raw=readFileSync(input.path);
- const webp=await sharp(raw).resize({width:1024,height:1024,fit:'inside',withoutEnlargement:true}).webp({quality:92,alphaQuality:100,effort:6}).toBuffer();
+ const webp=await sharp(raw).resize({width:1024,height:1024,fit:'inside',withoutEnlargement:true}).webp({quality:92,alphaQuality:100,effort:4}).toBuffer();
  const {data,info}=await sharp(webp).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  const {width:w,height:h,channels}=info,alpha=i=>data[i*channels+3];
- const seed=Math.floor(h*.4)*w+Math.floor(w*.5);if(alpha(seed)>16)throw Error(input.key+': face seed is opaque');
+ const seed=Math.floor(h*(input.faceSeedY??.4))*w+Math.floor(w*.5);if(alpha(seed)>16)throw Error(input.key+': face seed is opaque');
  const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=1;queue[0]=seed;seen[seed]=1;
  let x0=w,y0=h,x1=0,y1=0;
  while(head<tail){const i=queue[head++],x=i%w,y=Math.floor(i/w);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);

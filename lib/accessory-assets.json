@@ -103,5 +103,41 @@
     "width": 509,
     "height": 512,
     "sourceSha256": "a4e852ae51bfac67d99b173445d7542b6160095983edcff0de33de07adbf4127"
+  },
+  {
+    "key": "santahat",
+    "url": "/puppets/christmas/santahat.webp",
+    "width": 420,
+    "height": 352
+  },
+  {
+    "key": "elfhat",
+    "url": "/puppets/christmas/elfhat.webp",
+    "width": 420,
+    "height": 370
+  },
+  {
+    "key": "antlers",
+    "url": "/puppets/christmas/antlers.webp",
+    "width": 420,
+    "height": 314
+  },
+  {
+    "key": "snowflake",
+    "url": "/puppets/christmas/snowflake.webp",
+    "width": 392,
+    "height": 420
+  },
+  {
+    "key": "candycane",
+    "url": "/puppets/christmas/candycane.webp",
+    "width": 303,
+    "height": 420
+  },
+  {
+    "key": "gift",
+    "url": "/puppets/christmas/gift.webp",
+    "width": 389,
+    "height": 420
   }
 ]

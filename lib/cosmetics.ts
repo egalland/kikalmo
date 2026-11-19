@@ -1,9 +1,13 @@
 export type Currency='room'|'daily';
 export const CURRENCY_LABELS={room:'Pièces de laine',daily:'Étoiles de laine'};
 export const HALLOWEEN={id:'halloween-2026',name:'Les mailles d’Halloween',endsAt:Date.parse('2026-11-10T00:00:00+01:00'),endLabel:'10 novembre à 00 h · heure de Paris'} as const;
+export const CHRISTMAS={id:'christmas-2026',name:'Noël au coin du fil',startsAt:Date.parse('2026-12-01T00:00:00+01:00'),endsAt:Date.parse('2027-01-07T00:00:00+01:00'),endLabel:'6 janvier inclus · heure de Paris'} as const;
+export const CHRISTMAS_IDS=Array.from({length:30},(_,i)=>50+i);
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
-export function isSeasonal(id:number){return (SEASONAL_IDS as readonly number[]).includes(id);}
-export function availableItem(id:number,now=Date.now()){return !isSeasonal(id)||now<HALLOWEEN.endsAt;}
+export function isSeasonal(id:number){return (SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
+export function itemSeason(id:number){return CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
+export function availableItem(id:number,now=Date.now()){const season=itemSeason(id);return !season||now<season.endsAt&&(!('startsAt' in season)||now>=season.startsAt);}
+export function christmasActive(now=Date.now()){return now>=CHRISTMAS.startsAt&&now<CHRISTMAS.endsAt;}
 export function eventRemaining(now=Date.now()){return Math.max(0,Math.ceil((HALLOWEEN.endsAt-now)/86400000));}
 export const COSMETICS=[
  {id:1,name:'Béret framboise',kind:'beret',color:'#c74969',currency:'room',price:8},
@@ -55,5 +59,35 @@ export const COSMETICS=[
  {id:47,name:'Luciole d’automne',kind:'sparkles',color:'#e9ad54',currency:'daily',price:2},
  {id:48,name:'Maille citrouille',kind:'fabric',color:'#dc8c45',currency:'room',price:20},
  {id:49,name:'Maille nuit étoilée',kind:'fabric',color:'#75628f',currency:'daily',price:2},
+ {id:50,name:"Père Noël en cachemire",kind:'costume',asset:'santa',color:'#b73b40',currency:'room',price:70},
+ {id:51,name:"Lutin de l’atelier",kind:'costume',asset:'elf',color:'#376d50',currency:'room',price:60},
+ {id:52,name:"Renne des forêts",kind:'costume',asset:'reindeer',color:'#a16c47',currency:'room',price:65},
+ {id:53,name:"Bonhomme de neige",kind:'costume',asset:'snowman',color:'#eee9dc',currency:'room',price:60},
+ {id:54,name:"Biscuit de pain d’épices",kind:'costume',asset:'gingerbread',color:'#ae783e',currency:'room',price:55},
+ {id:55,name:"Sapin des veillées",kind:'costume',asset:'fir',color:'#34684d',currency:'daily',price:8},
+ {id:56,name:"Pingouin des banquises",kind:'costume',asset:'penguin',color:'#344957',currency:'room',price:75},
+ {id:57,name:"Casse-noisette royal",kind:'costume',asset:'nutcracker',color:'#a33c45',currency:'daily',price:10},
+ {id:58,name:"Bonnet du Père Noël",kind:'santahat',color:'#b73b40',currency:'room',price:12},
+ {id:59,name:"Bonnet de Mère Noël",kind:'santahat',color:'#86475c',currency:'room',price:12},
+ {id:60,name:"Chapeau du petit lutin",kind:'elfhat',color:'#376d50',currency:'room',price:15},
+ {id:61,name:"Bois de renne",kind:'antlers',color:'#a16c47',currency:'room',price:18},
+ {id:62,name:"Bonnet chocolat chaud",kind:'beanie',color:'#9c5a3e',currency:'room',price:10},
+ {id:63,name:"Bonnet de givre",kind:'beanie',color:'#91bfcf',currency:'room',price:10},
+ {id:64,name:"Couronne des réveillons",kind:'crown',color:'#e7ad35',currency:'daily',price:3},
+ {id:65,name:"Haut-de-forme enneigé",kind:'top',color:'#344957',currency:'room',price:16},
+ {id:66,name:"Flocon de feutre",kind:'snowflake',color:'#a7d4df',currency:'room',price:8},
+ {id:67,name:"Sucre d’orge cousu",kind:'candycane',color:'#b73b40',currency:'room',price:8},
+ {id:68,name:"Petit cadeau de laine",kind:'gift',color:'#caa14a',currency:'room',price:8},
+ {id:69,name:"Nœud du réveillon",kind:'bow',color:'#376d50',currency:'room',price:10},
+ {id:70,name:"Cœur au coin du feu",kind:'heart',color:'#b73b40',currency:'room',price:8},
+ {id:71,name:"Étoile du sapin",kind:'star',color:'#e7ad35',currency:'daily',price:1},
+ {id:72,name:"Poussière de neige",kind:'snowfall',color:'#b6e3e8',currency:'daily',price:2},
+ {id:73,name:"Lumières de Noël",kind:'sparkles',color:'#e7ad35',currency:'daily',price:2},
+ {id:74,name:"Maille jacquard rouge",kind:'fabric',color:'#a63e45',currency:'room',price:15},
+ {id:75,name:"Maille sapin",kind:'fabric',color:'#376d50',currency:'room',price:15},
+ {id:76,name:"Maille sucre d’orge",kind:'fabric',color:'#cb6569',currency:'room',price:15},
+ {id:77,name:"Maille nuit polaire",kind:'fabric',color:'#375774',currency:'daily',price:2},
+ {id:78,name:"Maille pain d’épices",kind:'fabric',color:'#ab754a',currency:'room',price:15},
+ {id:79,name:"Maille neige dorée",kind:'fabric',color:'#b49a60',currency:'daily',price:2},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number};
