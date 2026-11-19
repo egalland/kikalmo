@@ -157,3 +157,13 @@ Le mouvement de la texture du feu et des deux panaches de vapeur est amplifié ;
 Correction de la réduction système des mouvements : le bouton affiche maintenant « Ambiance calme » si la préférence système bloque l’animation au chargement. Une activation volontaire autorise l’ambiance animée, y compris dans ce cas ; l’arrêt manuel reste prioritaire. Un changement de la préférence système vers la réduction remet l’ambiance au calme. L’animation du cadeau conserve son comportement de réduction indépendant.
 
 Vérification navigateur du composant réel en page de contrôle isolée des API : phases successives du feu et de la vapeur, arrêt puis reprise. Cette vérification isolée a évité une erreur réseau du Worker de prévisualisation ; la page et le bundle de contrôle sont retirés avant compilation/publication. Les découpes, le déballage et les récompenses restent inchangés.
+
+## Animation native CSS/SVG après signalement mobile — 17 novembre
+
+Le rendu ambiant Canvas est remplacé par des couches HTML/SVG animées en CSS : textures du feu et de la vapeur enregistrées sur la même image source, halos des lanternes et du sapin, halo de lune, panaches SVG et flocons dans les carreaux de la fenêtre. Aucun contexte Canvas, aucune lecture de pixels, aucun requestAnimationFrame ni IntersectionObserver ne conditionne désormais le démarrage du dessin animé. Les couches sont présentes dès le rendu serveur ; les CSS portent les mouvements.
+
+Les mouvements se suspendent lors du passage en arrière-plan ou de la pause volontaire. La réduction des mouvements reste respectée par défaut ; une activation explicite autorise uniquement ces couches du décor. Les règles CSS locales ont une priorité suffisante pour ne pas rester bloquées par la règle globale `animation:none!important` lorsque cette activation a été demandée. Le bouton décrit maintenant l’action : « Animer la fresque » ou « Mettre en pause ».
+
+Diagnostic de la version publiée précédente : la commande répondait dans le navigateur de contrôle, et les journaux ne révélaient pas d’erreur liée au rendu du calendrier. Le blocage spécifique du téléphone n’a donc pas été reproduit sur cet appareil de contrôle ; le remplacement retire les dépendances du moteur précédent au lieu de supposer un nouveau réglage de téléphone.
+
+Vérification directe des animations CSS dans la page : `scene-light-breathe` est en état running, avec opacité mesurée à 0,171 puis 0,559 et échelle passée de 0,861 à 1,095 ; `scene-steam-rise` est également running avec déplacement et opacité actifs. Les lots, découpes, trappes et animation du paquet ne changent pas.
