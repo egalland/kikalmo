@@ -54,3 +54,6 @@ next-env.d.ts
 /.codex/
 /outputs/
 /work/
+
+# Built from lib/profile.ts for the stand-alone avatar sharing page.
+/public/maille-profile.js

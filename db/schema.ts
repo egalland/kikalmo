@@ -126,3 +126,10 @@ export const matchHistory = sqliteTable('match_history', {
  index('match_history_player_date').on(table.player, table.endedAt, table.game),
  index('match_history_expiry').on(table.endedAt),
 ]);
+
+// Appearance sharing is opt-in per source, with independent guest and account grants.
+export const mailleAvatarLinks=sqliteTable('maille_avatar_links',{
+  owner:text('owner').notNull(), kind:text('kind').notNull(), token:text('token').notNull().unique(),
+  editor:text('editor'), profile:text('profile'), revision:integer('revision').notNull().default(0),
+  expiresAt:integer('expires_at').notNull(),
+},t=>[primaryKey({columns:[t.owner,t.kind]})]);
