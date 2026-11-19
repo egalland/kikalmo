@@ -27,7 +27,9 @@ const PROPS:Prop[]=[
  {name:'Boule rouge et crème',shape:'round',points:ellipse(1599,524,34,27)},
  {name:'Étoile du renne',shape:'star',points:[[1492,276],[1506,300],[1537,302],[1514,322],[1520,351],[1493,337],[1467,350],[1472,321],[1454,304],[1481,300]]},
 ];
-function geometry(p:Prop){const xs=p.points.map(q=>q[0]),ys=p.points.map(q=>q[1]),left=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-top;return {left,top,w,h,x:(left+w/2)/1672*100,y:(top+h/2)/941*100,width:w/1672*100,height:h/941*100,points:p.points.map(([x,y])=>[(x-left)/w*100,(y-top)/h*100])};}
+/** Round only the tiny corners of the traced prop, preserving its sewn silhouette. */
+function softened(points:number[][]){return points.flatMap((p,i)=>{const prev=points[(i+points.length-1)%points.length],next=points[(i+1)%points.length],a=p.map((v,j)=>v+(prev[j]-v)*.065),b=p.map((v,j)=>v+(next[j]-v)*.065);return [a,...[.25,.5,.75,1].map(t=>p.map((v,j)=>(1-t)**2*a[j]+2*(1-t)*t*v+t*t*b[j]))];});}
+function geometry(p:Prop){const xs=p.points.map(q=>q[0]),ys=p.points.map(q=>q[1]),left=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-top;return {left,top,w,h,x:(left+w/2)/1672*100,y:(top+h/2)/941*100,width:w/1672*100,height:h/941*100,points:(p.shape==='round'?p.points:softened(p.points)).map(([x,y])=>[+((x-left)/w*100).toFixed(3),+((y-top)/h*100).toFixed(3)])};}
 export const ADVENT_SPOTS=PROPS.map(p=>{const h=geometry(p);return [h.x,h.y] as const;});
 export function adventEntryVisible(now=Date.now()){
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
@@ -35,5 +37,5 @@ export function adventEntryVisible(now=Date.now()){
 }
 export function frescoHatch(day:number){
  const prop=PROPS[day-1],{x,y,width,height,points:p}=geometry(prop);
- return {x,y,width,height,hingeRight:[7,14,16,21,23,24].includes(day),shape:prop.shape,name:prop.name,clip:`polygon(${p.map(([a,b])=>`${a}% ${b}%`).join(',')})`,outline:p.map(([a,b],i)=>`${i?'L':'M'}${a} ${b}`).join(' ')+'Z',backgroundSize:`${10000/width}% ${10000/height}%`,backgroundPosition:`${(x-width/2)/(100-width)*100}% ${(y-height/2)/(100-height)*100}%`};
+ return {x,y,width,height,hingeRight:[7,14,16,21,23,24].includes(day),shape:prop.shape,name:prop.name,lining:['#81524d','#586b53','#46656b','#856742','#6f5874','#956b52'][(day-1)%6],clip:`polygon(${p.map(([a,b])=>`${a}% ${b}%`).join(',')})`,outline:p.map(([a,b],i)=>`${i?'L':'M'}${a} ${b}`).join(' ')+'Z',backgroundSize:`${10000/width}% ${10000/height}%`,backgroundPosition:`${(x-width/2)/(100-width)*100}% ${(y-height/2)/(100-height)*100}%`};
 }
