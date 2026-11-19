@@ -1,3 +1,4 @@
+import {DAILY_RANK_ORDER} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
 import {COSMETICS,SEASONAL_IDS,itemSeason,type Wallet,type Currency} from './cosmetics';
@@ -9,7 +10,7 @@ export function settleDailyStatement(db:D1Database,day:string,now=Date.now()){
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
  SELECT 'daily:'||day||':'||player,player,'daily',
  CASE WHEN solved_at IS NULL THEN 1 WHEN position=1 THEN 5 WHEN position=2 THEN 3 WHEN position=3 THEN 2 ELSE 1 END,NULL,?
- FROM (SELECT day,player,solved_at,ROW_NUMBER() OVER(PARTITION BY day ORDER BY solved_at IS NULL,tries,solved_at,id) AS position
+ FROM (SELECT day,player,solved_at,ROW_NUMBER() OVER(PARTITION BY day ORDER BY solved_at IS NULL,${DAILY_RANK_ORDER}) AS position
  FROM daily_players WHERE day>=? AND day<? AND tries>0)`).bind(now,REWARDS_FROM,day);
 }
 const LEGACY_HALLOWEEN_REBATE_BEFORE=Date.parse('2026-10-24T11:22:00Z');

@@ -1,3 +1,4 @@
+import {rankingURI} from './economy-modules.mjs';
 import {identityURI} from './account-modules.mjs';
 import {economyURI,dailyBankURI,calendarURI} from './economy-modules.mjs';
 import ts from 'typescript';
@@ -8,7 +9,7 @@ const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2
 const analytics=uri(compile(readFileSync('lib/analytics.ts','utf8').replace("import {QUESTIONS, type State, type Player} from './game';",'const QUESTIONS=[];')));
 const game=uri("export const fresh=()=>({players:[],phase:'empty',round:0,deadline:0,started:0,deck:[],game:''});");
 const privacy=uri(compile(readFileSync('lib/privacy.ts','utf8').replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'./economy'",JSON.stringify(economyURI)).replace("'./daily'",JSON.stringify(calendarURI)).replace("'./analytics'",JSON.stringify(analytics)).replace("'./game'",JSON.stringify(game))));
-const personal=uri(compile(readFileSync('lib/player-stats.ts','utf8'))),auth=uri(compile(readFileSync('lib/admin-auth.ts','utf8'))),stats=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./analytics'",JSON.stringify(analytics))));
+const personal=uri(compile(readFileSync('lib/player-stats.ts','utf8'))),auth=uri(compile(readFileSync('lib/admin-auth.ts','utf8'))),stats=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./daily-ranking'",JSON.stringify(rankingURI)).replace("'./analytics'",JSON.stringify(analytics))));
 const {playerHash,calendar}=await import(analytics),{validateArchive}=await import(personal);
 const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+f,'utf8'));
 const db={async batch(list){sql.exec('BEGIN');try{const out=[];for(const s of list)out.push(await s.all());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}},prepare(q){let values=[];return {bind(...v){values=v;return this;},async first(){return sql.prepare(q).get(...values)||null;},async all(){const s=sql.prepare(q);if(s.columns().length)return {results:s.all(...values)};const r=s.run(...values);return {results:[],meta:{changes:Number(r.changes)}};},async run(){const r=sql.prepare(q).run(...values);return {meta:{changes:Number(r.changes)}};}}}};globalThis.playerStatsDB=db;

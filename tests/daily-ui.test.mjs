@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+import {rankingURI} from './economy-modules.mjs';
+const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+const jsx=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
+let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
+ .replaceAll('"react/jsx-runtime"',JSON.stringify(jsx))
+ .replace(/import \{[^}]+\} from 'react';/,"const useState=v=>globalThis.dailyHooks.state(v),useRef=v=>globalThis.dailyHooks.ref(v),useEffect=(fn,deps)=>globalThis.dailyHooks.effect(fn,deps);")
+ .replace("'../../lib/daily-ranking'",JSON.stringify(rankingURI))
+ .replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency',CurrencyIcon='currency-icon';")
+ .replace(/import \{[^}]+\} from '\.\.\/\.\.\/lib\/themes';/,"const THEMES=[];")
+ .replace("import Avatar from './Avatar';","const Avatar='avatar';")
+ .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:false});")
+ .replace(/import MobileKeyboard[^;]+;/,"const MobileKeyboard='keyboard',physicalSiteKey=()=>{},applyKeyboardKey=()=>{};")
+ .replace(/import GuessFeedback[^;]+;/,"const GuessFeedback='feedback';")
+ .replace(/import \{\s*answerFeedback\s*\}[^;]+;/,"const answerFeedback=()=>({kind:'correct'});");
+const {default:Daily}=await import(uri(source));
+const saved={fetch:globalThis.fetch,now:Date.now,setInterval:globalThis.setInterval,clearInterval:globalThis.clearInterval,document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame};
+const values=[],deps=[],cleanups=[],effects=[],timers=new Map(),requests=[];let cursor=0,timerId=0,tree,now=Date.parse('2026-11-03T10:00:00Z'),started=null,solved=null,tries=0;
+const snapshot=()=>({day:'2026-11-03',page:1,total:solved?1:0,champion:null,podium:[],theme:'daily',category:'Poésie',masked:started?'DMN DS L B':undefined,serverNow:now,startedAt:started,solvedAt:solved,elapsedMs:started?(solved??now)-started:0,score:solved?Math.ceil((solved-started)/1000):null,hints:[],tries,errors:0,solved:!!solved,answer:solved?'Demain dès l’aube':undefined,rank:solved?1:undefined,guesses:solved?[{text:'Demain dès l’aube',result:'correct'}]:[],leaders:[]});
+const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
+const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
+const nodes=()=>flatten(tree),button=needle=>nodes().find(n=>n.type==='button'&&text(n).includes(needle));
+try{
+ Date.now=()=>now;globalThis.document={hidden:false,addEventListener(){},removeEventListener(){},querySelector(){return null;}};globalThis.requestAnimationFrame=fn=>fn();
+ globalThis.setInterval=(fn,ms)=>{const id=++timerId;timers.set(id,{fn,ms});return id;};globalThis.clearInterval=id=>timers.delete(id);
+ globalThis.fetch=async(url,opts)=>{if(opts){const body=JSON.parse(opts.body);requests.push(body);if(body.action==='join')started??=now;else{tries++;solved=now;}}return Response.json(snapshot());};
+ globalThis.dailyHooks={state(initial){const i=cursor++;if(!(i in values))values[i]=initial;return[values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];},ref(initial){const i=cursor++;return values[i]??=({current:initial});},effect(fn,next){const i=cursor++;if(!deps[i]||next.some((v,k)=>v!==deps[i][k])){deps[i]=next;effects.push(()=>{cleanups[i]?.();cleanups[i]=fn();});}}};
+ const props={profile:{version:1,name:'Test',avatar:{}},onProfile(){}};
+ const render=()=>{cursor=0;tree=Daily(props);};
+ const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
+ await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));
+ button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
+ const firstStart=started;now+=15000;timers.forEach(t=>{if(t.ms===1000)t.fn();});render();assert.ok(text(tree).includes('00:15'));
+ button('Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
+ now+=120000;button('Trouver le mot du jour').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
+ nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Demain dès l’aube'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();assert.ok(text(tree).includes('Temps final'));assert.ok(text(tree).includes('score 135'));assert.ok(![...timers.values()].some(t=>t.ms===1000),'A solved clock stops rendering updates');
+ const answerRequest=requests.find(r=>r.action==='answer');assert.equal(answerRequest.startedAt,undefined);assert.equal(answerRequest.elapsedMs,undefined);assert.equal(answerRequest.score,undefined);assert.ok(answerRequest.requestId);
+ now+=600000;render();assert.ok(text(tree).includes('02:15'),'The final duration stays frozen');
+ console.log('Passed daily UI: lobby does not start/reveal, opening joins, clock ticks, closed display timer stops, reopening includes absence, answer carries no client timing, solved time freezes.');
+}finally{cleanups.forEach(fn=>fn?.());globalThis.fetch=saved.fetch;Date.now=saved.now;globalThis.setInterval=saved.setInterval;globalThis.clearInterval=saved.clearInterval;globalThis.document=saved.document;globalThis.requestAnimationFrame=saved.requestAnimationFrame;delete globalThis.dailyHooks;}

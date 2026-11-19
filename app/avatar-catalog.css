@@ -73,3 +73,15 @@
  .textile-ui .daily-ranking li>.felt-avatar{width:70px;height:78px;flex:none}
 }
 @media(max-width:350px){.textile-ui .profile-preview{grid-template-columns:128px minmax(0,1fr)}.textile-ui .daily-ranking li>.felt-avatar{width:60px;height:70px}}
+/* The daily clock measures wall time, including time spent away. */
+.textile-ui .daily-stopwatch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;margin:14px 0;border:1px dashed #9da97c;border-radius:14px;background:#e9edda;color:#4c6243}
+.daily-stopwatch>span{font-size:12px;font-weight:700}.daily-stopwatch>strong{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:.04em;grid-column:2;grid-row:span 2}.daily-stopwatch>small{font-size:11px;line-height:1.4}.daily-stopwatch.stopped{background:#eee0b7;border-color:#b59a5e}.daily-score-note{font-size:12px;line-height:1.6;color:#74603d}.daily-score-note>strong{font-variant-numeric:tabular-nums;color:#415b3f}.daily-start{padding:22px 0;line-height:1.6}.daily-attribution{font-size:13px;color:#766345}.textile-ui .daily-masked{font-size:clamp(19px,2.6vw,32px);line-height:1.65;overflow-wrap:anywhere;white-space:normal;letter-spacing:.08em}.textile-ui .daily-success>p{overflow-wrap:anywhere}.textile-ui .daily-ranking li small{line-height:1.5}
+@media(max-width:650px){.daily-stopwatch>strong{font-size:25px}.textile-ui .daily-masked{font-size:20px;letter-spacing:.06em}.textile-ui .daily-ranking>p{line-height:1.6}.daily-stopwatch{padding:12px}}
+@media(max-width:900px){
+ .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-stopwatch{display:flex;flex-shrink:0;justify-content:space-between;padding:5px 10px;margin:5px 0;min-height:32px}
+ .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-stopwatch>strong{font-size:21px}
+ .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-stopwatch>small{display:none}
+ .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-score-note{font-size:11px;margin:4px 0;flex-shrink:0}
+ .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-score-note>span{display:none}
+ .textile-ui .daily-custom .daily-puzzle,body.textile-ui.daily-typing .daily-puzzle{overflow-y:auto;overscroll-behavior:contain}
+}

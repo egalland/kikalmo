@@ -2,7 +2,7 @@
 import {useEffect,useState,type RefObject,type KeyboardEvent} from 'react';
 import {LETTER_ROWS,NUMBER_ROWS,keyboardEdit} from '../../lib/mobile-keyboard.mjs';
 export function applyKeyboardKey(key:string,value:string,onChange:(s:string)=>void,input:RefObject<HTMLInputElement|null>){
- const field=input.current,next=keyboardEdit(value,key,field?.selectionStart??value.length,field?.selectionEnd??value.length);
+ const field=input.current,next=keyboardEdit(value,key,field?.selectionStart??value.length,field?.selectionEnd??value.length,field&&field.maxLength>0?field.maxLength:200);
  onChange(next.value);requestAnimationFrame(()=>{input.current?.focus({preventScroll:true});input.current?.setSelectionRange(next.cursor,next.cursor);});
 }
 export function physicalSiteKey(e:KeyboardEvent<HTMLInputElement>,value:string,onChange:(s:string)=>void,input:RefObject<HTMLInputElement|null>){

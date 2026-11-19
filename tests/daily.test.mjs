@@ -1,3 +1,4 @@
+import {rankingURI} from './economy-modules.mjs';
 import {identityURI} from './account-modules.mjs';
 import {economyURI,dailyBankURI,calendarURI} from './economy-modules.mjs';
 import ts from 'typescript';
@@ -19,7 +20,7 @@ let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 
 const daily=uri(compile(readFileSync('lib/daily.ts','utf8').replace("'./game'",JSON.stringify(game)).replace("import clues from './question-clues.json';",'const clues='+readFileSync('lib/question-clues.json','utf8')+';')));
-let source=readFileSync('app/api/daily/route.ts','utf8').replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/profile'",JSON.stringify(profile)).replace("'../../../lib/daily'",JSON.stringify(daily)).replace("'../../../lib/analytics'",JSON.stringify(analytics));
+let source=readFileSync('app/api/daily/route.ts','utf8').replace("'../../../lib/daily-ranking'",JSON.stringify(rankingURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/profile'",JSON.stringify(profile)).replace("'../../../lib/daily'",JSON.stringify(daily)).replace("'../../../lib/analytics'",JSON.stringify(analytics));
 const {POST,GET}=await import(uri(compile(source)));
 let now=Date.parse('2026-10-17T10:00:00Z');Date.now=()=>now;
 const day='2026-10-17';
@@ -27,10 +28,10 @@ const q={answer:'Ratatouille',theme:'cinema',wiki:'Ratatouille',hint:'Un chef in
 sql.prepare('INSERT INTO daily_challenges(day,question) VALUES (?,?)').run(day,JSON.stringify(q));
 async function get(cookie='',page=1){const r=await GET(new Request('https://test.local/api/daily?page='+page,{headers:{Cookie:cookie}}));return {status:r.status,body:await r.json()};}
 async function post(cookie='',extra={}){const r=await POST(new Request('https://test.local/api/daily',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json',Cookie:cookie},body:JSON.stringify({day,action:'join',name:'Test Muppet',avatar:{shape:3,hair:4},...extra})}));return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]||cookie};}
-const start=await get();assert.equal(start.status,200);assert.equal(start.body.answer,undefined);assert.equal(start.body.theme,'cinema');assert.ok(!JSON.stringify(start.body).includes('Ratatouille'));
+const start=await get();assert.equal(start.status,200);assert.equal(start.body.answer,undefined);assert.equal(start.body.theme,'cinema');assert.ok(!JSON.stringify(start.body).includes('Ratatouille'));assert.equal(start.body.masked,undefined,'No phrase preview before clock starts');assert.equal(start.body.startedAt,null);
 const alice=await post('',{name:'Alice'});const bob=await post('',{name:'Bob'});assert.notEqual(alice.cookie,bob.cookie);
 for(let i=0;i<9;i++){const request={action:'answer',answer:'Erreur'+i,requestId:'request-unique-id-'+i};const results=await Promise.all([post(alice.cookie,request),post(alice.cookie,request)]);assert.ok(results.every(r=>r.status===200));const current=await get(alice.cookie);assert.equal(current.body.tries,i+1);assert.equal(current.body.hints.length,i<2?0:i<5?1:2);assert.equal(current.body.answer,undefined);}
-const before=await get(alice.cookie);assert.notEqual(before.body.masked,start.body.masked);assert.equal(before.body.masked,'RATTLL');
+const before=await get(alice.cookie);assert.notEqual(before.body.masked,alice.body.masked);assert.equal(before.body.masked,'RATTLL');
 let b=await post(bob.cookie,{name:'Bob',action:'answer',answer:q.answer,requestId:'bob-correct-request-001'});assert.equal(b.body.rank,1);assert.equal(b.body.tries,1);const solvedTime=b.body.leaders[0].solvedAt;
 now+=1000;const carol=await post('',{name:'Carol'});const c=await post(carol.cookie,{action:'answer',answer:q.answer,requestId:'carol-correct-request-1'});assert.equal(c.body.rank,2);assert.equal(c.body.champion.name,'Bob');
 now+=1000;const a=await post(alice.cookie,{action:'answer',answer:q.answer,requestId:'alice-correct-request-1'});assert.equal(a.body.rank,3);assert.equal(a.body.tries,10);assert.equal(a.body.errors,9);assert.equal(a.body.answer,q.answer);
@@ -49,8 +50,8 @@ const {dailyReport}=await import('../scripts/analytics-report.mjs');
 const stats=dailyReport(sql.prepare('SELECT * FROM daily_players').all());assert.equal(stats.participants,14);assert.equal(stats.solved,14);assert.equal(stats.guesses,23);assert.equal(stats.incorrect,9);assert.equal(stats.firstTry,13);assert.equal(stats.hintUnlocks.vowel,1);assert.equal(stats.uniqueBrowsers,14);assert.ok(!JSON.stringify(stats).includes('Erreur'));console.log('Passed daily analytics: deduped browsers, attempts, mistakes, solved first try, hints and private guesses excluded from report.');
 
 const {DAILY_QUESTIONS:dailyBank}=await import(dailyBankURI);
-assert.equal(dailyBank.length,100);
-assert.ok(dailyBank.every(q=>q.theme==='daily'&&q.answer.length<=65&&q.hint.trim()&&q.dailyHint.trim()),'Daily challenges use familiar, readable expressions with clues');
+assert.equal(dailyBank.length,41);
+assert.ok(dailyBank.every(q=>q.theme==='daily'&&q.answer.length<=500&&q.answer.split(/\s+/).length>=7&&q.hint.trim()&&q.dailyHint.trim()&&q.category&&q.attribution),'Daily challenges use long phrases with categories, attribution and clues');
 const oldQuestion=sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get(day).question;
 const used=[];
 const firstReserved=JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get('2026-10-18').question).answer;used.push(firstReserved);
@@ -61,14 +62,42 @@ for(let offset=1;offset<dailyBank.length;offset++){
  assert.ok(!used.includes(entry.answer),'No repeat before the daily bank is exhausted');used.push(entry.answer);
  if(offset===5){const replies=await Promise.all([get(),get(),get()]);assert.ok(replies.every(r=>r.body.masked===response.body.masked),'Concurrent visitors share the saved challenge');}
 }
-assert.equal(new Set(used).size,100);
+assert.equal(new Set(used).size,dailyBank.length);
 now+=86400000;const cycle=await get();assert.equal(cycle.status,200);
 const recycled=JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get(cycle.body.day).question);assert.equal(recycled.answer,firstReserved,'Once exhausted, select the least recently used puzzle');
 assert.equal(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get(day).question,oldQuestion,'A previously published puzzle remains unchanged');
-console.log('Passed daily rotation: 100 distinct challenges, oldest-first reuse, concurrent stability, hidden answer/source and preservation of published puzzles.');
+console.log('Passed daily rotation: 41 distinct challenges, oldest-first reuse, concurrent stability, hidden answer/source and preservation of published puzzles.');
 
 const sourced=sql.prepare("SELECT day,question FROM daily_challenges WHERE question LIKE '%https://fr.wiktionary.org/wiki/%' ORDER BY day LIMIT 1").get();assert.ok(sourced);
 const sourcedQuestion=JSON.parse(sourced.question);now=Date.parse(sourced.day+'T12:00:00Z');
-const answerResponse=await POST(new Request('https://test.local/api/daily',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json'},body:JSON.stringify({day:sourced.day,action:'answer',name:'Source test',answer:sourcedQuestion.aliases?.[0]||sourcedQuestion.answer,requestId:'sourced-daily-answer-request-001'})}));
+const sourcePlayer=await post('',{day:sourced.day,action:'join'});
+const answerResponse=await POST(new Request('https://test.local/api/daily',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json',Cookie:sourcePlayer.cookie},body:JSON.stringify({day:sourced.day,action:'answer',name:'Source test',answer:sourcedQuestion.aliases?.[0]||sourcedQuestion.answer,requestId:'sourced-daily-answer-request-001'})}));
 assert.equal(answerResponse.status,200);const answerPayload=await answerResponse.json();assert.equal(answerPayload.solved,true);assert.equal(answerPayload.source,sourcedQuestion.wiki);assert.equal(answerPayload.answer,sourcedQuestion.answer);
 console.log('Passed sourced daily answers: accepted variants and credits disclosed after solving.');
+
+// Real server time, resumes and economy must all agree on the mixed ranking.
+const timedDay='2026-12-01';now=Date.parse(timedDay+'T08:00:00Z');
+const longQuestion={answer:'Le bon sens est la chose du monde la mieux partagée.',theme:'daily',hint:'Un philosophe parle de la raison.',dailyHint:'René Descartes.',category:'Citation',attribution:'René Descartes — Discours de la méthode',wiki:'https://fr.wikisource.org/wiki/Discours_de_la_méthode_(éd._Cousin)/Première_partie'};
+sql.prepare('INSERT INTO daily_challenges(day,question) VALUES(?,?)').run(timedDay,JSON.stringify(longQuestion));
+const timedPost=(cookie,extra={})=>post(cookie,{day:timedDay,...extra});
+assert.equal((await timedPost('',{action:'answer',answer:longQuestion.answer,requestId:'no-clock-no-answer-001'})).status,409);
+const t1=await timedPost('',{name:'Two tries'}),started=t1.body.startedAt;
+assert.equal(started,now);assert.ok(t1.body.masked);assert.equal(t1.body.attribution,undefined);
+now+=120000;const resumed=await get(t1.cookie);assert.equal(resumed.body.elapsedMs,120000);
+const rejoined=await timedPost(t1.cookie,{startedAt:now,elapsedMs:0,score:0});assert.equal(rejoined.body.startedAt,started,'Reopening and client fields cannot reset the server clock');
+const miss={action:'answer',answer:'Une réponse complètement différente',requestId:'timed-wrong-duplicate-001'};
+const concurrent=await Promise.all([timedPost(t1.cookie,miss),timedPost(t1.cookie,miss)]);assert.ok(concurrent.every(r=>r.status===200));assert.equal((await get(t1.cookie)).body.tries,1);
+now+=60000;const result1=await timedPost(t1.cookie,{action:'answer',answer:longQuestion.answer,requestId:'timed-solve-first-001',startedAt:now,elapsedMs:1});assert.equal(result1.body.elapsedMs,180000);assert.equal(result1.body.score,240);assert.equal(result1.body.tries,2);assert.equal(result1.body.attribution,longQuestion.attribution);
+now+=600000;const frozen=await get(t1.cookie);assert.equal(frozen.body.elapsedMs,180000);assert.equal(frozen.body.score,240);
+await timedPost(t1.cookie);assert.equal((await get(t1.cookie)).body.startedAt,started);
+const t2=await timedPost('',{name:'One try'});now+=200000;const result2=await timedPost(t2.cookie,{action:'answer',answer:longQuestion.answer,requestId:'timed-solve-second-001'});assert.equal(result2.body.score,200);assert.equal(result2.body.rank,1,'A more accurate later player can overtake');
+const t3=await timedPost('',{name:'Fast two'});await timedPost(t3.cookie,{action:'answer',answer:'Raté',requestId:'fast-two-wrong-0001'});now+=70000;const result3=await timedPost(t3.cookie,{action:'answer',answer:longQuestion.answer,requestId:'timed-solve-third-001'});assert.equal(result3.body.score,130);assert.equal(result3.body.rank,1,'A faster two-try player can beat a slower first-try player');
+const t4=await timedPost('',{name:'Tie one'});now+=130000;const result4=await timedPost(t4.cookie,{action:'answer',answer:longQuestion.answer,requestId:'timed-solve-fourth-001'});assert.equal(result4.body.score,130);assert.equal(result4.body.rank,1,'Equal score is decided by fewer attempts');
+const t5=await timedPost('',{name:'Tie later'});now+=130000;const result5=await timedPost(t5.cookie,{action:'answer',answer:longQuestion.answer,requestId:'timed-solve-fifth-001'});assert.equal(result5.body.rank,2,'Equal score and tries are decided by solve timestamp');
+assert.deepEqual((await get()).body.leaders.map(p=>[p.score,p.tries]),[[130,1],[130,1],[130,2],[200,1],[240,2]]);
+const hidden=await get();assert.equal(hidden.body.masked,undefined);assert.equal(hidden.body.source,undefined);assert.equal(hidden.body.hints.length,0);
+const {settleDailyStatement}=await import(economyURI);await settleDailyStatement(globalThis.__testDB,'2026-12-02',now).run();
+for(const [p,reward] of [[t4,5],[t5,3],[t3,2],[t2,1],[t1,1]]){const player=p.cookie.split('=')[1];assert.equal(sql.prepare('SELECT delta FROM economy_ledger WHERE id=?').get('daily:'+timedDay+':'+player).delta,reward);}
+await settleDailyStatement(globalThis.__testDB,'2026-12-02',now).run();assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE id LIKE ?').get('daily:'+timedDay+':%').n,5,'Settlement is idempotent');
+const {dailyScore,dailyElapsed,dailyDuration}=await import(rankingURI);assert.equal(dailyScore(120000,2),180);assert.equal(dailyScore(180000,1),180);assert.equal(dailyDuration(25*3600000+62000),'25:01:02');assert.equal(dailyElapsed(started,started+5000,now),5000);
+console.log('Passed new daily competition: no reveal before start, immutable clock, away time, ignored client timing, frozen finish, concurrent retry safety, mixed score overtakes in both directions, tie breaks, reward agreement and one-time settlement.');
