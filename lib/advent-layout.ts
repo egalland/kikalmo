@@ -1,7 +1,12 @@
-/** Floor-level presents, in percentage coordinates of the Christmas fresco. */
+/** Embroidered numbers scattered over props, shelves and decorations, away from faces. */
 export const ADVENT_SPOTS=[
- [9,84],[18,89],[26,80],[34,92],[41,83],[48,94],
- [56,84],[63,92],[71,82],[78,91],[86,82],[93,92],
- [13,94],[22,96],[30,88],[38,97],[45,89],[53,97],
- [60,80],[67,97],[75,87],[82,97],[89,90],[95,79],
+ [25,8],[74,14],[7,27],[43,20],[84,9],[14,16],
+ [36,35],[63,18],[39,32],[7,72],[39,68],[95,33],
+ [13,38],[52,5],[70,35],[52,61],[25,82],[97,78],
+ [5,91],[60,75],[95,70],[51,92],[20,72],[95,7],
 ] as const;
+/** The public entry appears only during the live advent season, in Paris time. */
+export function adventEntryVisible(now=Date.now()){
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ return day>='2026-12-01'&&day<='2026-12-31';
+}
