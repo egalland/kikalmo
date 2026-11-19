@@ -1,0 +1,119 @@
+{
+  "id": 93,
+  "key": "foxmageoni",
+  "mode": "idle",
+  "integratedFacewear": 96,
+  "url": "/puppets/ultimate-sprites/foxmageoni-idle.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 74.96875,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 79,
+    "y": 43,
+    "width": 228,
+    "height": 303
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 81,
+        "y": 43,
+        "width": 223,
+        "height": 302
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 81,
+        "y": 43,
+        "width": 223,
+        "height": 302
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 80,
+        "y": 43,
+        "width": 225,
+        "height": 302
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 79,
+        "y": 43,
+        "width": 228,
+        "height": 302
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 79,
+        "y": 43,
+        "width": 227,
+        "height": 303
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 81,
+        "y": 43,
+        "width": 223,
+        "height": 303
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 81,
+        "y": 43,
+        "width": 224,
+        "height": 303
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 81,
+        "y": 43,
+        "width": 223,
+        "height": 303
+      }
+    }
+  ],
+  "sourceFile": "exec-97690b8c-3572-4ff5-b734-fac07ae795a4.png",
+  "sourceSha256": "fb2626ccad6a20e5da296ad8277467c14d269c05b2bc6c8e2af803dc06ef6969",
+  "atlasSha256": "d9699b6a3da5b7487bd5a3c4ebedbeb660775e3f972fee037dc8232f45fb0368",
+  "bytes": 399712
+}

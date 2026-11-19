@@ -1,0 +1,122 @@
+{
+  "id": 93,
+  "key": "foxmageoni",
+  "mode": "reaction",
+  "integratedFacewear": 96,
+  "url": "/puppets/ultimate-sprites/foxmageoni-reaction.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 74.96875,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 70,
+    "y": 43,
+    "width": 245,
+    "height": 303
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 82,
+        "y": 43,
+        "width": 220,
+        "height": 302
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 80,
+        "y": 43,
+        "width": 225,
+        "height": 302
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 73,
+        "y": 43,
+        "width": 238,
+        "height": 302
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 71,
+        "y": 43,
+        "width": 243,
+        "height": 302
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 70,
+        "y": 44,
+        "width": 245,
+        "height": 302
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 79,
+        "y": 44,
+        "width": 227,
+        "height": 302
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 82,
+        "y": 44,
+        "width": 221,
+        "height": 302
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 82,
+        "y": 43,
+        "width": 221,
+        "height": 303
+      }
+    }
+  ],
+  "sourceFile": "exec-4e41ba6d-a525-479a-aa52-63115c27782b.png",
+  "sourceSha256": "1f15761bde5eb109e108c311e671e4ab6542ef0faa90780d9130fb2cd2efbc61",
+  "atlasSha256": "d2b657c4079c9e4a7984294cffa08974de14e05637ca5953ab5acf5ccb2e7f6d",
+  "bytes": 375820,
+  "initialSourceFile": "exec-bf342089-168f-46ba-a0de-73f4d92d4a63.png",
+  "generationAdjustment": "Initial reaction had an opaque white backdrop. Imagegen background-extraction edit removed only the backdrop to true alpha; mask and eight complete poses were preserved.",
+  "correctionPrompt": "Background-extraction edit: remove the white/off-white background and outside floor shadow to true transparent alpha. Preserve all eight full wool fox/angry-red-oni characters, poses, colors, ornaments, masks, fibers and4x2grid positions. Do not redesign, crop or change expression. Empty gaps alpha0; oni masks remain opaque."
+}

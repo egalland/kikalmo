@@ -255,9 +255,9 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  159:{"title":"Au-delà du voile","description":"Tweed brun, écharpe verte, vieux livres et étranges glyphes brodés."},
  160:{"title":"Au-delà du voile","description":"Robe cérémonielle turquoise et prune, capuche et tentacules de laine."},
  161:{"title":"Au-delà du voile","description":"Couronne spiralée violette, manteau nocturne et gemmes d’un autre monde."},
- 162:{"title":"Les ultimes vivants","description":"Brocart ivoire et turquoise, haut-de-forme mécanique et horloge ouvragée au torse.","effect":"La porte de l’horloge s’ouvre, ses rouages tournent et un petit oiseau apparaît à la victoire."},
- 163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Les tentacules ondulent et une vague bioluminescente se déploie à la victoire."},
- 164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"Les masques de théâtre pivotent selon l’expression et les cartes s’envolent à la victoire."},
+ 162:{"title":"Les ultimes vivants","description":"Brocart ivoire et turquoise, haut-de-forme mécanique et horloge ouvragée au torse.","effect":"Les rouages s’animent doucement. Quand un mot est trouvé, l’horloge s’ouvre et dévoile son petit oiseau."},
+ 163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Les tentacules ondulent au repos, puis se déploient pour célébrer un mot trouvé."},
+ 164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"Les clochettes et les masques se balancent doucement. Un mot trouvé déclenche une révérence et des éclats dorés."},
  200:{"title":"Les voyageurs du firmament","description":"Diadème argenté, petit globe bleu suspendu et détails orbitaux brodés."},
  201:{"title":"Les voyageurs du firmament","description":"Petit robot volant ivoire et turquoise, avec une lentille bleue et deux antennes."},
  202:{"title":"Les dunes d’épice","description":"Turban ivoire et indigo, fermoir de bronze et voile arrière."},
@@ -316,10 +316,10 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  81:{title:'Forme de collection',description:'Profil étiré, joues fines et grand front. Une silhouette élancée.'},
  82:{title:'Forme de collection',description:'Joues généreuses et menton en poire, avec une base plus ample.'},
  83:{title:'Forme de collection',description:'Mâchoire large, visage compact et angles arrondis bien marqués.'},
- 93:{title:'Personnel · Renard mage',description:'Capuche de renard roux, chapeau turquoise, broderies dorées et petit grimoire en laine.',effect:'Léger balancement de la cape, runes lumineuses sur le chapeau et les broderies, et gemmes scintillantes.'},
- 90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Reflets dorés sur les plumes et broderies, éclats sur les ornements et mouvement de respiration. La brillance s’intensifie à la victoire.'},
- 91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Reflets violets sur les écailles, cristaux scintillants et léger balancement de la tenue. La brillance s’intensifie à la victoire.'},
- 92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Reflets nacrés sur le manteau, éclats menthe sur les broderies et mouvement souple du drapé. La brillance s’intensifie à la victoire.'},
+ 93:{title:'Personnel · Renard mage',description:'Capuche de renard roux, chapeau turquoise, broderies dorées et petit grimoire en laine.',effect:'Les oreilles, la cape et la queue prennent vie. Un mot trouvé éveille les runes et la magie du renard.'},
+ 90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Les plumes respirent doucement. Les ailes s’ouvrent dans un éclat doré quand un mot est trouvé.'},
+ 91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Les ailes frémissent au repos, puis se déploient autour des cristaux pour célébrer un mot trouvé.'},
+ 92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Le manteau ondule doucement. Un mot trouvé fait s’ouvrir le drapé et briller les gemmes boréales.'},
 };
 
 export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};

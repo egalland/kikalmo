@@ -1,0 +1,181 @@
+{
+  "id": 164,
+  "key": "dreamharlequin",
+  "mode": "idle",
+  "url": "/puppets/ultimate-sprites/dreamharlequin-idle.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 53,
+    "y": 31,
+    "width": 277,
+    "height": 322
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 53,
+        "y": 31,
+        "width": 273,
+        "height": 319
+      },
+      "face": {
+        "x": 134,
+        "y": 106,
+        "width": 111,
+        "height": 90,
+        "pixels": 7729
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 54,
+        "y": 32,
+        "width": 271,
+        "height": 316
+      },
+      "face": {
+        "x": 134,
+        "y": 106,
+        "width": 110,
+        "height": 90,
+        "pixels": 7636
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 55,
+        "y": 32,
+        "width": 271,
+        "height": 316
+      },
+      "face": {
+        "x": 134,
+        "y": 106,
+        "width": 110,
+        "height": 90,
+        "pixels": 7659
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 55,
+        "y": 31,
+        "width": 275,
+        "height": 319
+      },
+      "face": {
+        "x": 135,
+        "y": 106,
+        "width": 110,
+        "height": 90,
+        "pixels": 7784
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 53,
+        "y": 33,
+        "width": 274,
+        "height": 320
+      },
+      "face": {
+        "x": 134,
+        "y": 107,
+        "width": 112,
+        "height": 90,
+        "pixels": 7829
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 53,
+        "y": 33,
+        "width": 272,
+        "height": 319
+      },
+      "face": {
+        "x": 133,
+        "y": 107,
+        "width": 111,
+        "height": 90,
+        "pixels": 7827
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 54,
+        "y": 33,
+        "width": 272,
+        "height": 319
+      },
+      "face": {
+        "x": 134,
+        "y": 107,
+        "width": 111,
+        "height": 90,
+        "pixels": 7793
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 54,
+        "y": 33,
+        "width": 273,
+        "height": 319
+      },
+      "face": {
+        "x": 134,
+        "y": 107,
+        "width": 111,
+        "height": 90,
+        "pixels": 7789
+      }
+    }
+  ],
+  "sourceFile": "exec-6a81b093-b5c2-4913-a60a-970448c1879f.png",
+  "sourceSha256": "4d6b0ca4c4a75f103b13c42dea5c10ed511fc3339531a9ed83ad03ef99fdbf99",
+  "atlasSha256": "2fe0dc6a59148b11829018db3951a0c55dbab7eaecaaea1c36802421195cdec7",
+  "bytes": 615292,
+  "generationHistory": {
+    "sources": [
+      "exec-6a81b093-b5c2-4913-a60a-970448c1879f.png"
+    ],
+    "adjustments": []
+  },
+  "visuallyInspected": true
+}

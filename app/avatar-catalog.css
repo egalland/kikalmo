@@ -24,24 +24,8 @@
  .textile-ui :is(.wardrobe-options>button>small,.shop-catalog .shop-preview>small){font-size:10px}
 }
 @media(max-width:350px){.textile-ui{--catalog-art-size:140px;--catalog-card-height:244px;--catalog-gap:8px}}
-/* Ultimate effects share the avatar's SVG; no canvas, WebGL or independent timer. */
-/* Light is alpha-masked to the fabric; the face and transparent outside stay untouched. */
-.ultimate-surface-effects{pointer-events:none}
-.ultimate-costume-motion{transform-origin:128px 270px}
-.felt-avatar[data-effects-motion=true] .ultimate-sheen{animation:costume-sheen 7s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true] .ultimate-glint{animation:costume-glint 4.8s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="90"] .ultimate-costume-motion{animation:costume-breathe 5s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="91"] .ultimate-costume-motion{animation:costume-rock 6s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="92"] .ultimate-costume-motion{animation:costume-drape 7s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="91"] .ultimate-sheen{animation-duration:8s;animation-delay:-2s}
-.felt-avatar[data-effects-motion=true][data-ultimate="92"] .ultimate-sheen{animation-duration:9s;animation-delay:-4s}
-.felt-avatar[data-effects-motion=true][data-expression=victory] .ultimate-sheen{animation-duration:2.8s}
-.felt-avatar[data-effects-motion=true][data-expression=victory] .ultimate-glint{animation-duration:2.4s}
-@keyframes costume-sheen{0%,12%{transform:translateX(-430px);opacity:0}20%{opacity:.75}65%{opacity:.75}78%,100%{transform:translateX(430px);opacity:0}}
-@keyframes costume-glint{0%,38%,100%{opacity:.1}50%{opacity:.9}62%{opacity:.1}}
-@keyframes costume-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.008)}}
-@keyframes costume-rock{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg) translateY(-1px)}}
-@keyframes costume-drape{0%,100%{transform:skewX(-.5deg)}50%{transform:skewX(.5deg) translateY(-1.5px)}}
+/* Complete-frame ultimate atlases; no body-part transforms. */
+.ultimate-costume-frames,.ultimate-sprite{pointer-events:none}
 .textile-ui .ultimate-card{background:linear-gradient(155deg,#f6ebd6,#e2dfec 60%,#e5d3a7);border-color:#b69b5c;box-shadow:inset 0 0 0 2px #f8f0d9,0 3px 8px #6f593b16}
 .textile-ui .ultimate-card .ultimate-rarity{color:#675027;background:#fff3d4}
 .textile-ui .ultimate-feature{background:linear-gradient(135deg,#f3e8cf,#e1e5e4 55%,#dfd8eb);border:1px solid #b8a274}
@@ -50,17 +34,8 @@
 .textile-ui .cosmetic-details p{margin:8px 0}
 .textile-ui .cosmetic-details svg{display:inline;vertical-align:middle}
 .textile-ui .ultimate-intro{padding:16px 20px;background:#eee4cf;border-left:3px solid #ae9152;border-radius:0 14px 14px 0;line-height:1.6;font-size:13px}
-@media(prefers-reduced-motion:reduce){.felt-avatar .ultimate-costume-motion,.felt-avatar .ultimate-surface-effects *{animation:none!important}}
 .textile-ui .gift-code-entry{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:20px;margin:24px 0;background:#eee5d1;border:1px dashed #b7a47c;border-radius:18px}.gift-code-entry h4{margin:0;font-size:21px;color:#4f6549}.gift-code-entry p{font-size:12px;line-height:1.5}.gift-code-controls{flex:1;min-width:220px}.gift-code-controls>label{font-size:11px;display:block;margin-bottom:6px}.gift-code-controls>div{display:flex;gap:8px;flex-wrap:wrap}.gift-code-controls input{min-width:140px;flex:1;min-height:44px;background:#fffaf0;border:1px solid #c4b390;border-radius:9px;padding:10px 12px;font-size:16px;max-width:100%;box-sizing:border-box}.gift-code-controls .primary{min-height:44px}.gift-code-entry .notice{width:100%;margin:0}.coupon-obtain-message{padding:12px 15px;border-left:3px solid #a88b54;background:#f4e9cd;line-height:1.6;white-space:pre-wrap}.textile-ui .wardrobe-options>button>.gift-unlock-hint{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0;max-height:44px}.gift-unlock-hint svg{display:inline;vertical-align:middle}
 .gift-modal-backdrop{z-index:80}.gift-code-modal{position:relative;width:600px;max-width:100%;max-height:90dvh;overflow:auto;padding:30px;background:#f8efdc;border:1px solid #c8b894;outline:1px dashed #baa77f;outline-offset:-7px;border-radius:22px;box-shadow:0 25px 90px #28271944}.gift-code-modal h2{font-size:30px;color:#4f6549;margin:12px 35px 12px 0}.gift-code-modal>p{font-size:13px;line-height:1.6;color:#665a45}.gift-code-modal .gift-code-entry{padding:18px;margin-bottom:0;gap:10px}.gift-code-modal .gift-code-entry>div:first-child{display:none}.gift-code-modal .gift-code-controls{min-width:0;width:100%}.gift-code-modal .close-modal{position:absolute;right:20px;top:20px}.gift-code-modal .gift-code-controls input{width:100%;min-width:0}.gift-code-modal .gift-code-controls .primary{width:100%}@media(max-width:650px){.gift-code-modal{padding:24px 18px}.gift-code-modal h2{font-size:25px}}
-.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-costume-motion{animation:foxmage-sway 6s ease-in-out infinite}.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-glint{animation-duration:4.2s}@keyframes foxmage-sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-1.5px)}}@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .ultimate-costume-motion,.felt-avatar[data-ultimate="93"] .ultimate-surface-effects *{animation:none!important}}
-
-/* Embroidered sigils pulse in place; no light band sweeps across Rune. */
-.felt-avatar[data-effects-motion=true][data-ultimate="93"] .foxmage-rune{animation:foxmage-rune 3.6s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="93"][data-expression=victory] .foxmage-rune{animation-duration:3.8s}
-@keyframes foxmage-rune{0%,100%{opacity:.55}42%,58%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .foxmage-rune{animation:none!important;opacity:.9}}
-
 /* Larger character previews without changing the two-column mobile collection. */
 .textile-ui .profile-preview .avatar-stage{width:100%;height:auto;aspect-ratio:1;overflow:visible}
 .textile-ui .profile-preview .avatar-stage>.felt-avatar{width:110%;max-width:none;height:auto;aspect-ratio:1;justify-self:center}
@@ -85,39 +60,3 @@
  .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-score-note>span{display:none}
  .textile-ui .daily-custom .daily-puzzle,body.textile-ui.daily-typing .daily-puzzle{overflow-y:auto;overscroll-behavior:contain}
 }
-
-/* These effects use the shared avatar clock and never cover the live facial opening. */
-.collection-effects{pointer-events:none}
-.collection-moving-part{transform-box:fill-box;transform-origin:center bottom}
-.felt-avatar[data-effects-motion=true] :is(.collection-leftTentacle,.collection-rightTentacle){animation:collection-tentacle 5.6s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true] .collection-rightTentacle{animation-direction:reverse}
-.felt-avatar[data-effects-motion=true] :is(.collection-maskLeft,.collection-maskCenter,.collection-maskRight){transform-origin:center top;animation:collection-mask-turn 6s ease-in-out infinite}
-.felt-avatar[data-expression=victory] :is(.collection-maskLeft,.collection-maskCenter,.collection-maskRight){animation-duration:2s}
-.clock-door{transform-box:fill-box;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.clock-door-left{transform-origin:left center}.clock-door-right{transform-origin:right center}
-.clockwork-effects[data-effect-state=open] .clock-door-left{transform:scaleX(.08) skewY(-18deg)}
-.clockwork-effects[data-effect-state=open] .clock-door-right{transform:scaleX(.08) skewY(18deg)}
-.clock-bird{opacity:0;transform:translateY(18px);transition:transform .8s .3s,opacity .5s .3s}
-.clockwork-effects[data-effect-state=open] .clock-bird{opacity:1;transform:translateY(-16px)}
-.felt-avatar[data-effects-motion=true] .clock-gear{transform-box:fill-box;transform-origin:center;animation:collection-gear 9s linear infinite}
-.felt-avatar[data-effects-motion=true] .clock-gear-1{animation-direction:reverse}
-.felt-avatar[data-effects-motion=true] .clock-bird{animation:collection-bird 3s ease-in-out infinite}
-.abyss-wave{opacity:.18;transform-box:fill-box;transform-origin:center}
-.felt-avatar[data-effects-motion=true] .abyss-wave{animation:collection-wave 6s ease-out infinite}
-.abyss-effects[data-effect-state=open] .abyss-wave{opacity:.8;animation-duration:2s}
-.felt-avatar[data-effects-motion=true] .abyss-pearl{animation:collection-pearl 2.6s ease-in-out infinite}
-.felt-avatar[data-effects-motion=true][data-ultimate="163"] .ultimate-costume-motion{animation:collection-abyss-sway 6s ease-in-out infinite}
-.harlequin-cards{opacity:.5;transform-box:fill-box;transform-origin:center}
-.felt-avatar[data-effects-motion=true] .harlequin-cards{animation:collection-cards 5s ease-in-out infinite}
-.harlequin-effects[data-effect-state=open] .harlequin-cards{opacity:1;animation-duration:1.8s}
-.felt-avatar[data-effects-motion=true][data-ultimate="164"] .ultimate-costume-motion{animation:collection-harlequin-turn 6s ease-in-out infinite}
-@keyframes collection-gear{to{rotate:360deg}}
-@keyframes collection-tentacle{0%,100%{transform:rotate(-1.2deg) skewX(-.5deg)}50%{transform:rotate(1.2deg) skewX(.5deg)}}
-@keyframes collection-mask-turn{0%,100%{transform:rotate(-3deg) scaleX(.97)}50%{transform:rotate(3deg) scaleX(1)}}
-@keyframes collection-bird{0%,100%{translate:0 0}50%{translate:0 -3px}}
-@keyframes collection-wave{0%{scale:.35;opacity:0}28%{opacity:.6}100%{scale:1.4;opacity:0}}
-@keyframes collection-pearl{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes collection-abyss-sway{0%,100%{transform:skewX(-.9deg)}50%{transform:skewX(.9deg) translateY(-2px)}}
-@keyframes collection-cards{0%,100%{rotate:-7deg;translate:0 0}50%{rotate:7deg;translate:0 -9px}}
-@keyframes collection-harlequin-turn{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-1px)}}
-@media(prefers-reduced-motion:reduce){.felt-avatar .collection-effects *,.felt-avatar .collection-moving-part,.felt-avatar[data-ultimate="163"] .ultimate-costume-motion,.felt-avatar[data-ultimate="164"] .ultimate-costume-motion{animation:none!important;transition:none!important}}

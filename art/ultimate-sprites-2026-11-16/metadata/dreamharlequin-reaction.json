@@ -1,0 +1,184 @@
+{
+  "id": 164,
+  "key": "dreamharlequin",
+  "mode": "reaction",
+  "url": "/puppets/ultimate-sprites/dreamharlequin-reaction.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 41,
+    "y": 31,
+    "width": 298,
+    "height": 327
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 52,
+        "y": 32,
+        "width": 274,
+        "height": 326
+      },
+      "face": {
+        "x": 135,
+        "y": 107,
+        "width": 107,
+        "height": 90,
+        "pixels": 7358
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 47,
+        "y": 33,
+        "width": 285,
+        "height": 325
+      },
+      "face": {
+        "x": 136,
+        "y": 107,
+        "width": 106,
+        "height": 90,
+        "pixels": 7367
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 42,
+        "y": 32,
+        "width": 293,
+        "height": 325
+      },
+      "face": {
+        "x": 136,
+        "y": 106,
+        "width": 106,
+        "height": 90,
+        "pixels": 7328
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 41,
+        "y": 33,
+        "width": 298,
+        "height": 323
+      },
+      "face": {
+        "x": 137,
+        "y": 107,
+        "width": 105,
+        "height": 89,
+        "pixels": 7274
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 45,
+        "y": 33,
+        "width": 288,
+        "height": 321
+      },
+      "face": {
+        "x": 136,
+        "y": 107,
+        "width": 105,
+        "height": 89,
+        "pixels": 7307
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 52,
+        "y": 32,
+        "width": 274,
+        "height": 321
+      },
+      "face": {
+        "x": 136,
+        "y": 106,
+        "width": 106,
+        "height": 89,
+        "pixels": 7267
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 31,
+        "width": 276,
+        "height": 327
+      },
+      "face": {
+        "x": 135,
+        "y": 106,
+        "width": 108,
+        "height": 90,
+        "pixels": 7477
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 32,
+        "width": 277,
+        "height": 326
+      },
+      "face": {
+        "x": 135,
+        "y": 107,
+        "width": 108,
+        "height": 89,
+        "pixels": 7484
+      }
+    }
+  ],
+  "sourceFile": "exec-6c9a0d53-cd9b-4352-884d-0c66f794c22d.png",
+  "sourceSha256": "9aaeaaed4b4515458d2410db0cfce30a6ad5c878d2e8b1dd51ef0441b7e6c339",
+  "atlasSha256": "a9f37e5c7804d1a63dbdc8f3f8c69cbc8399a0e83f42e297555abd425e0ec4f6",
+  "bytes": 468288,
+  "generationHistory": {
+    "sources": [
+      "exec-269c8f5e-6e47-476e-a836-6ad354b582dd.png",
+      "exec-6c9a0d53-cd9b-4352-884d-0c66f794c22d.png"
+    ],
+    "adjustments": [
+      "Initial white-background atlas rejected; imagegen-only alpha repair retained the original complete poses and fifteen-percent cell margins."
+    ]
+  },
+  "visuallyInspected": true
+}

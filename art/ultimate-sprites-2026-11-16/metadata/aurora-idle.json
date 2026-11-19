@@ -1,0 +1,179 @@
+{
+  "id": 92,
+  "key": "aurora",
+  "mode": "idle",
+  "url": "/puppets/ultimate-sprites/aurora-idle.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 56,
+    "y": 17,
+    "width": 270,
+    "height": 335
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 67,
+        "y": 19,
+        "width": 248,
+        "height": 324
+      },
+      "face": {
+        "x": 139,
+        "y": 119,
+        "width": 103,
+        "height": 93,
+        "pixels": 7157
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 63,
+        "y": 18,
+        "width": 253,
+        "height": 328
+      },
+      "face": {
+        "x": 139,
+        "y": 120,
+        "width": 104,
+        "height": 93,
+        "pixels": 7320
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 58,
+        "y": 18,
+        "width": 266,
+        "height": 331
+      },
+      "face": {
+        "x": 137,
+        "y": 119,
+        "width": 107,
+        "height": 94,
+        "pixels": 7526
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 56,
+        "y": 17,
+        "width": 270,
+        "height": 335
+      },
+      "face": {
+        "x": 138,
+        "y": 120,
+        "width": 107,
+        "height": 93,
+        "pixels": 7509
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 60,
+        "y": 23,
+        "width": 260,
+        "height": 323
+      },
+      "face": {
+        "x": 138,
+        "y": 119,
+        "width": 106,
+        "height": 94,
+        "pixels": 7428
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 65,
+        "y": 22,
+        "width": 252,
+        "height": 321
+      },
+      "face": {
+        "x": 140,
+        "y": 120,
+        "width": 104,
+        "height": 93,
+        "pixels": 7306
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 67,
+        "y": 23,
+        "width": 247,
+        "height": 319
+      },
+      "face": {
+        "x": 139,
+        "y": 120,
+        "width": 103,
+        "height": 93,
+        "pixels": 7191
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 68,
+        "y": 24,
+        "width": 245,
+        "height": 317
+      },
+      "face": {
+        "x": 140,
+        "y": 120,
+        "width": 102,
+        "height": 93,
+        "pixels": 7105
+      }
+    }
+  ],
+  "sourceFile": "exec-07965fde-ec53-41d3-8d96-aca8879d8a0b.png",
+  "sourceSha256": "334beac816e4ec027964be9d41e8cf964c0e39fc0d6422d7aa0cc32ac14573af",
+  "atlasSha256": "51cb250a6434ad70ebec6940decb1d9eaca34ec90a9bcfcfe27d4a91c88ea131",
+  "bytes": 371822,
+  "generationMode": "built-in imagegen",
+  "reference": "public/puppets/costumes/aurora.webp",
+  "generationPrompt": "Use case: background-extraction / precise-object-edit. Edit ONLY the transparency of this exact eight-cell4x2animation sprite sheet. Preserve the eight complete costume poses, exact material, shapes, ornaments, colors and pixel positions. Remove the gray/white translucent halo, mist and outer glow surrounding each costume, leaving TRUE alpha-zero empty space between cells and on the entire background. Remove the white/beige oval filling INSIDE the large central face opening of EACH of the EIGHT costumes: all8face holes must be entirely TRUE ALPHA ZERO transparent, like eight clean holes cut through the empty wearable costume. Do not put a person or anything into those holes. Do not paint a checkerboard or black or white filling. Leave every opaque wool, crystal, seam and jewel intact. No crop: keep each entire crown and hem visible; no layout or scale changes. The result must still be the same4columns2rows sheet, with only the transparent empty areas corrected. No background, no shadow, no halo, no text.",
+  "generationAdjustment": "An imagegen alpha-extraction edit removed the reference halo and white face fill while preserving the complete poses; only technical complete-frame registration/repacking followed.",
+  "editTargetSourceFile": "exec-5a5ca4c1-425c-4d1c-9365-899863dc20ac.png"
+}

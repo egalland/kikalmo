@@ -1,0 +1,185 @@
+{
+  "id": 162,
+  "key": "eternalclockmaker",
+  "mode": "idle",
+  "url": "/puppets/ultimate-sprites/eternalclockmaker-idle.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 49,
+    "y": 30,
+    "width": 278,
+    "height": 324
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 56,
+        "y": 30,
+        "width": 265,
+        "height": 323
+      },
+      "face": {
+        "x": 141,
+        "y": 123,
+        "width": 99,
+        "height": 78,
+        "pixels": 5916
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 56,
+        "y": 31,
+        "width": 266,
+        "height": 322
+      },
+      "face": {
+        "x": 142,
+        "y": 122,
+        "width": 99,
+        "height": 79,
+        "pixels": 6032
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 54,
+        "y": 34,
+        "width": 273,
+        "height": 319
+      },
+      "face": {
+        "x": 141,
+        "y": 122,
+        "width": 100,
+        "height": 79,
+        "pixels": 6105
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 49,
+        "y": 37,
+        "width": 273,
+        "height": 317
+      },
+      "face": {
+        "x": 141,
+        "y": 123,
+        "width": 100,
+        "height": 78,
+        "pixels": 6034
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 57,
+        "y": 33,
+        "width": 263,
+        "height": 320
+      },
+      "face": {
+        "x": 141,
+        "y": 122,
+        "width": 100,
+        "height": 79,
+        "pixels": 6098
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 58,
+        "y": 32,
+        "width": 262,
+        "height": 320
+      },
+      "face": {
+        "x": 142,
+        "y": 122,
+        "width": 98,
+        "height": 78,
+        "pixels": 5937
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 59,
+        "y": 32,
+        "width": 262,
+        "height": 321
+      },
+      "face": {
+        "x": 142,
+        "y": 123,
+        "width": 98,
+        "height": 78,
+        "pixels": 5946
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 59,
+        "y": 32,
+        "width": 263,
+        "height": 320
+      },
+      "face": {
+        "x": 141,
+        "y": 123,
+        "width": 99,
+        "height": 78,
+        "pixels": 5988
+      }
+    }
+  ],
+  "sourceFile": "exec-7631f82e-f273-47b4-8e68-cd8c9aaa30fa.png",
+  "sourceSha256": "a6f76f7e92cb1d02544ccecea0cb8dc0237a3723e7f0866404ddc6bf37214426",
+  "atlasSha256": "a833d13b95f777e55716283a9bac327a52fec412e64acbbdf7c20080f576d6a6",
+  "bytes": 516186,
+  "generationHistory": {
+    "sources": [
+      "exec-4b154d3f-4680-4056-9837-3d2f87639e9a.png",
+      "exec-7631f82e-f273-47b4-8e68-cd8c9aaa30fa.png"
+    ],
+    "adjustments": [
+      "Initial atlas rejected for opaque white background.",
+      "Imagegen-only precise alpha repair preserved all eight closed-door idle poses."
+    ]
+  },
+  "visuallyInspected": true
+}

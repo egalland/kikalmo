@@ -1,0 +1,174 @@
+{
+  "id": 163,
+  "key": "abyssmonarch",
+  "mode": "idle",
+  "url": "/puppets/ultimate-sprites/abyssmonarch-idle.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 50,
+    "y": 32,
+    "width": 285,
+    "height": 313
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 34,
+        "width": 284,
+        "height": 311
+      },
+      "face": {
+        "x": 136,
+        "y": 110,
+        "width": 113,
+        "height": 99,
+        "pixels": 8629
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 34,
+        "width": 283,
+        "height": 311
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 113,
+        "height": 99,
+        "pixels": 8647
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 34,
+        "width": 283,
+        "height": 311
+      },
+      "face": {
+        "x": 136,
+        "y": 110,
+        "width": 112,
+        "height": 99,
+        "pixels": 8646
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 32,
+        "width": 283,
+        "height": 313
+      },
+      "face": {
+        "x": 136,
+        "y": 110,
+        "width": 112,
+        "height": 99,
+        "pixels": 8635
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 50,
+        "y": 35,
+        "width": 284,
+        "height": 309
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 113,
+        "height": 98,
+        "pixels": 8625
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 35,
+        "width": 283,
+        "height": 309
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 113,
+        "height": 98,
+        "pixels": 8611
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 51,
+        "y": 35,
+        "width": 284,
+        "height": 309
+      },
+      "face": {
+        "x": 136,
+        "y": 110,
+        "width": 113,
+        "height": 98,
+        "pixels": 8611
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 52,
+        "y": 35,
+        "width": 283,
+        "height": 309
+      },
+      "face": {
+        "x": 136,
+        "y": 110,
+        "width": 113,
+        "height": 98,
+        "pixels": 8628
+      }
+    }
+  ],
+  "sourceFile": "exec-55159d44-ff1f-4630-bc89-4fb223795420.png",
+  "sourceSha256": "1500f8a7702bdf45795f9a5be0984ae7ac98f63227ce636be04dd20b758890ec",
+  "atlasSha256": "88bfe9558630a99085fc92293a6cab72b9cbe6ae11a33ae88b44c6ccb4e07aea",
+  "bytes": 414598
+}

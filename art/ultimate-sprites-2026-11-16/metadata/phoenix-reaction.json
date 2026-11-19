@@ -1,0 +1,176 @@
+{
+  "id": 90,
+  "key": "phoenix",
+  "mode": "reaction",
+  "url": "/puppets/ultimate-sprites/phoenix-reaction.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 26,
+    "y": 20,
+    "width": 332,
+    "height": 333
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 39,
+        "y": 20,
+        "width": 305,
+        "height": 332
+      },
+      "face": {
+        "x": 135,
+        "y": 114,
+        "width": 116,
+        "height": 99,
+        "pixels": 8655
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 38,
+        "y": 21,
+        "width": 308,
+        "height": 330
+      },
+      "face": {
+        "x": 134,
+        "y": 115,
+        "width": 117,
+        "height": 98,
+        "pixels": 8571
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 29,
+        "y": 21,
+        "width": 324,
+        "height": 330
+      },
+      "face": {
+        "x": 134,
+        "y": 115,
+        "width": 117,
+        "height": 98,
+        "pixels": 8557
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 26,
+        "y": 20,
+        "width": 330,
+        "height": 331
+      },
+      "face": {
+        "x": 133,
+        "y": 114,
+        "width": 118,
+        "height": 99,
+        "pixels": 8732
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 26,
+        "y": 23,
+        "width": 332,
+        "height": 329
+      },
+      "face": {
+        "x": 134,
+        "y": 115,
+        "width": 118,
+        "height": 98,
+        "pixels": 8677
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 33,
+        "y": 23,
+        "width": 320,
+        "height": 329
+      },
+      "face": {
+        "x": 135,
+        "y": 115,
+        "width": 115,
+        "height": 98,
+        "pixels": 8439
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 32,
+        "y": 21,
+        "width": 317,
+        "height": 332
+      },
+      "face": {
+        "x": 135,
+        "y": 114,
+        "width": 115,
+        "height": 99,
+        "pixels": 8614
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 39,
+        "y": 24,
+        "width": 306,
+        "height": 327
+      },
+      "face": {
+        "x": 135,
+        "y": 115,
+        "width": 115,
+        "height": 98,
+        "pixels": 8428
+      }
+    }
+  ],
+  "sourceFile": "exec-36b5da21-bc27-4bf9-b885-e706c01da691.png",
+  "sourceSha256": "3898c6f7116667e7516b01810ad3f85d83877ebef18d8fdb0ee35a2043bb2dad",
+  "atlasSha256": "eb352992c5b3ca0a7a41fd5e8e6796561b5c45e8f2a7665c5624c6ef0002252b",
+  "bytes": 571618,
+  "generationPrompt": "Use case: identity-preserve. Edit target: the attached approved Kikalmo costume. Produce ONE production animation SPRITE SHEET, not a contact sheet of redesigns. EXACTLY EIGHT COMPLETE frames in a strict FOUR-COLUMN by TWO-ROW grid, read left-to-right then top-to-bottom. Prefer2048x1024pixels: each of the eight square cells512x512. No grid lines, no separators, no numbers, no lettering, no background. TRUE TRANSPARENT alpha outside every costume, and TRUE TRANSPARENT alpha THROUGH the enclosed oval FACE OPENING in every frame. Each cell depicts the SAME reference costume, same wool fibers, colors, embroidery, ornaments, proportions, front orthographic camera and lighting. NEVER redesign the character. All eight frames must be complete coherent drawings of the WHOLE costume; never rotate or paste cropped rectangular fragments. Keep the head, collar, waist, camera and center of the face opening at the SAME position and scale across all cells. Keep at least7% transparent margin within EVERY cell so no crown, wing, bell, ear, tentacle or hem clips the cell. The figure is a short head-and-shoulders bust, no legs. The motion happens within the original silhouette with tiny edge movement; do not turn the entire costume, zoom, spin or change viewpoint. No painted human face, eyes, nose or mouth. This is a seamless success-reaction cycle: frames1 and8 approach the SAME resting pose, and frames2–7 depict smooth evenly spaced intermediate states. Motion: The two wings open slightly and fold back, the amber jewel brightens, a wave of golden light travels over the feathers. Keep each movement modest and physically coherent; preserve the live avatar face window. Soft realistic needle-felted wool toy craftsmanship matching the reference exactly. No scene, floor, shadow outside the figure, watermark, captions, border or extra props.\nCORRECTION REQUIRED FROM PREVIOUS ATTEMPT: The costume must be SMALLER WITHIN EACH CELL. Each cell has a large empty transparent border: at least FIFTEEN PERCENT on ALL FOUR SIDES. The complete costume occupies only70% of the cell width and70% of the cell height. All eight identical scale busts sit centered inside their own invisible equal square, with crown tips at y15% and hem at y85% of that cell. No part or glow reaches any cell boundary. Frame1 is centered in the top-left quarter cell, frame2 next cell, etc. Do not enlarge to fill the sheet. Alpha must be exactly zero in the blank margins and through the face holes; no outside glow, no haze, no dust. Keep light changes restricted to the fabric itself. Preserve the approved costume design.",
+  "generationAdjustment": "First atlas rejected for cell-boundary clipping; regenerated with15% transparent margins and70% figure extent."
+}

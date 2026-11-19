@@ -1,0 +1,177 @@
+{
+  "id": 163,
+  "key": "abyssmonarch",
+  "mode": "reaction",
+  "url": "/puppets/ultimate-sprites/abyssmonarch-reaction.webp",
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "width": 1536,
+  "height": 768,
+  "registration": {
+    "referenceScale": 0.3125,
+    "offsetX": 32,
+    "offsetY": 32
+  },
+  "bounds": {
+    "x": 37,
+    "y": 28,
+    "width": 315,
+    "height": 324
+  },
+  "frames": [
+    {
+      "index": 0,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 44,
+        "y": 29,
+        "width": 300,
+        "height": 320
+      },
+      "face": {
+        "x": 135,
+        "y": 111,
+        "width": 114,
+        "height": 98,
+        "pixels": 8684
+      }
+    },
+    {
+      "index": 1,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 43,
+        "y": 29,
+        "width": 303,
+        "height": 322
+      },
+      "face": {
+        "x": 135,
+        "y": 111,
+        "width": 115,
+        "height": 99,
+        "pixels": 8838
+      }
+    },
+    {
+      "index": 2,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 43,
+        "y": 28,
+        "width": 304,
+        "height": 323
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 114,
+        "height": 100,
+        "pixels": 8835
+      }
+    },
+    {
+      "index": 3,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 40,
+        "y": 29,
+        "width": 312,
+        "height": 322
+      },
+      "face": {
+        "x": 135,
+        "y": 111,
+        "width": 115,
+        "height": 99,
+        "pixels": 8831
+      }
+    },
+    {
+      "index": 4,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 37,
+        "y": 30,
+        "width": 315,
+        "height": 321
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 114,
+        "height": 99,
+        "pixels": 8790
+      }
+    },
+    {
+      "index": 5,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 42,
+        "y": 30,
+        "width": 303,
+        "height": 322
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 115,
+        "height": 99,
+        "pixels": 8796
+      }
+    },
+    {
+      "index": 6,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 42,
+        "y": 30,
+        "width": 303,
+        "height": 321
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 114,
+        "height": 99,
+        "pixels": 8817
+      }
+    },
+    {
+      "index": 7,
+      "width": 384,
+      "height": 384,
+      "bounds": {
+        "x": 43,
+        "y": 30,
+        "width": 302,
+        "height": 321
+      },
+      "face": {
+        "x": 135,
+        "y": 110,
+        "width": 115,
+        "height": 99,
+        "pixels": 8819
+      }
+    }
+  ],
+  "sourceFile": "exec-8f01f58e-973b-43e4-9a1d-ada4e66ef640.png",
+  "sourceSha256": "472f276cb80918d7c339399ed4b5ff354ea90bedd3ec7b174df2dfd1907dec92",
+  "atlasSha256": "8fbea6e6800300e0e5ae5e69a397541ee79dd67ea049811a68a15750c4e0db5b",
+  "bytes": 475140,
+  "initialSourceFile": "exec-0f72f198-364a-47af-a93d-ebe25d0e7b60.png",
+  "generationAdjustment": "Rejected first reaction because exterior bloom touched cell boundaries. Imagegen correction removed exterior glow and increased clear margins, preserving the complete poses.",
+  "correctionPrompt": "Image1 edit target sprite sheet, image2 approved costume reference. Remove exterior aura, bloom, mist, particles and hazy alpha fringe; keep light only inside fabric and pearls. Add12% top/bottom and8% side clear margins in every cell; preserve8whole coherent poses, equal4x2grid, camera, design and transparent face apertures."
+}
