@@ -4,7 +4,7 @@ import {playerHash,calendar} from '../../../lib/analytics';
 import {browserId,cookieValue,statsAllowed,scrubRooms,expireCookie} from '../../../lib/privacy';
 import {privateHeaders,sameOrigin} from '../../../lib/admin-auth';
 import {collectArchive,summarize,validateArchive,importArchive} from '../../../lib/player-stats';
-import {period} from '../../../lib/stats';
+import {period,statisticsMode} from '../../../lib/stats';
 export const dynamic='force-dynamic';
 const keyCookie=(key:string)=>`kk_stats=${key}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=34128000`;
 const validKey=(key:unknown):key is string=>typeof key==='string'&&/^KK1_[a-zA-Z0-9_-]{43}$/.test(key);
@@ -17,7 +17,7 @@ export async function GET(req:Request){try{
  const mine=who.player?await db.prepare('SELECT vault FROM player_stat_links WHERE player=?').bind(who.player).first<{vault:string}>():null;
  const players=await owners(db,who.player,who.vault);const archive=await collectArchive(db,players);const url=new URL(req.url);
  if(url.searchParams.get('export')==='1'){const body={...archive,exportedAt:new Date().toISOString()};if(archive.events.length+archive.sessions.length+archive.daily.length>20000||new TextEncoder().encode(JSON.stringify(body)).length>3000000)return reply({error:'Cet historique dépasse la limite de sauvegarde (3 Mo / 20 000 entrées).'},413);const r=reply(body);r.headers.set('Content-Disposition','attachment; filename="Kikalmo_mes_statistiques.json"');return r;}
- let range;try{range=period(url);}catch{return reply({error:'Choisis des dates valides, dans le bon ordre.'},400);}return reply({allowed:true,hasKey:!!who.vault,linked:!!who.vault&&mine?.vault===who.vault,linkedElsewhere:!!mine&&mine.vault!==who.vault,devices:who.vault?(await db.prepare('SELECT count(*) AS n FROM player_stat_links WHERE vault=?').bind(who.vault).first<{n:number}>())?.n||0:0,...summarize(archive,range.from,range.to),today:calendar(Date.now()).day});
+ let range,mode;try{range=period(url);mode=statisticsMode(url);}catch{return reply({error:'Choisis des dates valides, dans le bon ordre.'},400);}return reply({allowed:true,hasKey:!!who.vault,linked:!!who.vault&&mine?.vault===who.vault,linkedElsewhere:!!mine&&mine.vault!==who.vault,devices:who.vault?(await db.prepare('SELECT count(*) AS n FROM player_stat_links WHERE vault=?').bind(who.vault).first<{n:number}>())?.n||0:0,...summarize(archive,range.from,range.to,mode),today:calendar(Date.now()).day});
  }catch{return reply({error:'Impossible de charger les statistiques. Réessaie.'},503);}}
 export async function POST(req:Request){if(!sameOrigin(req))return reply({error:'Origine refusée.'},403);if(!statsAllowed(req))return reply({error:'Accepte les statistiques dans les préférences pour activer cette fonction.'},403);try{
  const length=Number(req.headers.get('content-length')||0);if(length>3000000)return reply({error:'Fichier trop volumineux (3 Mo maximum).'},413);let raw='',size=0;const reader=req.body?.getReader(),decoder=new TextDecoder();if(reader){while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>3000000){await reader.cancel();return reply({error:'Fichier trop volumineux.'},413);}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}const b=JSON.parse(raw) as {action:string;archive?:unknown;key?:unknown};const who=await identity(req),id=who.id||crypto.randomUUID(),player=who.player||await playerHash(id),db=env.DB!;

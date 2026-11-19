@@ -43,3 +43,19 @@ assert.equal((await api.POST(req(c,'','POST',{action:'import-key',key},'/api/pla
 assert.equal((await api.DELETE(req(a,key,'DELETE'))).status,200);assert.equal((await get('',key)).totals.correct,0);assert.equal((await api.POST(req(b,'','POST',{action:'import-key',key}))).status,400,'deleted history invalidates key');assert.equal((await get(c)).totals.correct,2,'another browser archive survives scoped deletion');assert.equal((await get(d,otherKey)).totals.correct,1,'another key history survives scoped deletion');
 assert.equal((await api.POST(req(d,otherKey,'POST',{action:'unlink-key'}))).status,200);assert.equal((await get('',otherKey)).totals.correct,0);assert.equal((await get(d)).totals.correct,1,'unlink preserves local browser history');
 console.log('Passed personal stats keys: consent, random secret/hash storage, key export/import across devices, invalid and expired keys, collisions, repeat-import deduplication, no official ranking changes, malformed and oversized input, CSRF, scoped erasure and unlinking.');
+
+// Historical quiz events already use their own room IDs; filtering must preserve backups and identity.
+const mixed=crypto.randomUUID(),mixedHash=await playerHash(mixed);
+function modeEvent(room,id,kind,value=0){sql.prepare('INSERT INTO analytics_commits VALUES (?,?,?,?,?)').run(id,now,day,room,JSON.stringify([{player:mixedHash,kind,value,at:now,...calendar(now)}]));}
+modeEvent('cinema','mixed-word-game','match_participation');modeEvent('cinema','mixed-word-points','points',900);
+modeEvent('quiz-cinema','mixed-quiz-game','match_participation');modeEvent('quiz-cinema','mixed-quiz-good','guess_correct');modeEvent('quiz-cinema','mixed-quiz-points','points',940);
+const filtered=async mode=>{const response=await api.GET(req(mixed,'','GET',null,'/api/player-stats?mode='+mode));assert.equal(response.status,200);return response.json();};
+const mixedAll=await filtered('all'),mixedWords=await filtered('words'),mixedQuiz=await filtered('quiz');
+assert.equal(mixedAll.totals.games,2);assert.equal(mixedAll.totals.points,1840);
+assert.equal(mixedWords.totals.games,1);assert.equal(mixedWords.totals.points,900);assert.equal(mixedWords.totals.correct,0);
+assert.equal(mixedQuiz.mode,'quiz');assert.equal(mixedQuiz.totals.games,1);assert.equal(mixedQuiz.totals.points,940);assert.equal(mixedQuiz.totals.correct,1);assert.equal(mixedQuiz.themes[0].room,'quiz-cinema');assert.equal(mixedQuiz.daily.length,0);
+assert.equal((await api.GET(req(mixed,'','GET',null,'/api/player-stats?mode=invalid'))).status,400);
+assert.equal((await api.GET(req(mixed,'','GET',null,'/api/player-stats?mode=quiz',false))).status,200);
+const allBackup=await (await api.GET(req(mixed,'','GET',null,'/api/player-stats?export=1&mode=quiz'))).json();assert.equal(allBackup.events.length,5,'A backup still preserves all modes');
+assert.ok(!JSON.stringify(mixedQuiz).includes(mixedHash));
+console.log('Passed individual quiz stats: historical room separation, totals, themes, invalid modes, consent, private identities and complete multi-mode backups.');

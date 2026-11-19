@@ -30,8 +30,8 @@ class PDF{
 }
 export function statsPDF(d:StatsData){
  const pdf=new PDF();const c=(k:string)=>d.totals[k]?.count||0,t=(k:string)=>d.totals[k]?.total||0,m=(k:string)=>d.totals[k]?.max||0;
- const range=(d.from==='2000-01-01'?'Depuis le début':day(d.from))+' au '+day(d.to)+' - heure de Paris';
- const daily=d.series.map(s=>({label:day(s.day),values:[s.visitors,s.players]}));
+ const range=(d.from==='2000-01-01'?'Depuis le début':day(d.from))+' au '+day(d.to)+' - '+(d.mode==='quiz'?'Quiz':d.mode==='words'?'Mots':'Tous les modes')+' - heure de Paris';
+ const daily=d.series.map(s=>({label:day(s.day),values:d.mode==='all'?[s.visitors,s.players]:[s.players]}));
  const game=d.series.map(s=>({label:day(s.day),values:[s.metrics.match_started?.count||0,s.metrics.match_completed?.count||0]}));
  pdf.start('Les chiffres de Kikalmo',range);
  const guesses=c('guess_correct')+c('guess_incorrect')+c('guess_close');
@@ -39,24 +39,29 @@ export function statsPDF(d:StatsData){
  [d.visitorsSince?num(d.visitors.visitors):'-','Visiteurs uniques','Navigateurs ayant ouvert le jeu'],[num(d.players),'Joueurs uniques','Entrees dans les salons'],[num(d.sessions.sessions),'Sessions','Chaque entree dans un salon'],
  [num(c('match_started')),'Parties lancees',num(c('match_completed'))+' terminees'],[num(c('round_completed')),'Manches terminees',num(c('round_solved'))+' resolues'],[percent(c('guess_correct'),guesses),'Bonnes reponses',num(c('guess_correct'))+' / '+num(guesses)+' essais'],
  [time(d.sessions.activeMs),'Temps actif cumule','Sessions debutees sur la periode'],[c('solve_ms')?(t('solve_ms')/c('solve_ms')/1000).toFixed(1).replace('.',',')+' s':'-','Resolution moyenne','Bonnes reponses uniquement'],[num(m('concurrent')),'Pic simultane','Maximum observe en salon']
- ];cards.forEach(([v,l,note],i)=>pdf.card(34+(i%3)*180,200+Math.floor(i/3)*100,167,v,l,note));
- pdf.chart(34,516,257,'Visiteurs et joueurs',daily,['Visiteurs / jour','Joueurs / jour'],[GOLD,'#526c48']);pdf.chart(306,516,255,'Les parties',game,['Lancees','Terminees'],[GOLD,'#526c48']);
+ ].filter(([,label])=>d.mode==='all'||label!=='Visiteurs uniques');cards.forEach(([v,l,note],i)=>pdf.card(34+(i%3)*180,200+Math.floor(i/3)*100,167,v,l,note));
+ pdf.chart(34,516,257,d.mode==='all'?'Visiteurs et joueurs':'Joueurs',daily,d.mode==='all'?['Visiteurs / jour','Joueurs / jour']:['Joueurs / jour'],d.mode==='all'?[GOLD,'#526c48']:['#526c48']);pdf.chart(306,516,255,'Les parties',game,['Lancees','Terminees'],[GOLD,'#526c48']);
  pdf.text(34,708,'Depuis le 19/10/2026 : visites et sessions detaillees sur consentement uniquement.',8,false,MUTED);
  pdf.text(34,724,'Un meme navigateur peut apparaitre plusieurs jours dans les courbes.',8,false,MUTED);
  pdf.text(34,740,'Les totaux uniques le dedupliquent sur toute la periode. Les tests sont inclus.',8,false,MUTED);
  pdf.text(34,754,'Jeu : '+(d.trackingSince?new Date(d.trackingSince).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris'}):'-')+' - visites : '+(d.visitorsSince?new Date(d.visitorsSince).toLocaleString('fr-FR',{timeZone:'Europe/Paris'}):'pas encore de suivi'),7,false,MUTED);
  pdf.text(34,770,'Releve : '+new Date(d.generatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),8,false,MUTED);
- pdf.start('Dans les salons',range);
- const roomCols=[45,227,284,350,417,491];const headers=['Salon','Joueurs','Sessions','Lancees','Finies','Reponses'];pdf.rect(34,197,527,27,SAGE);headers.forEach((h,i)=>pdf.text(roomCols[i],205,h,9,true));
- d.rooms.forEach((r,i)=>{const y=232+i*26;pdf.text(45,y,(THEMES.find(t=>t.id===r.room)?.label||r.room).slice(0,28),9,true);[r.players,r.metrics.session_started?.count||0,r.metrics.match_started?.count||0,r.metrics.match_completed?.count||0,r.metrics.guess_correct?.count||0].forEach((v,j)=>pdf.text(roomCols[j+1],y,num(v),9));pdf.line(34,y+21,527);});
- let y=Math.max(290,240+d.rooms.length*26);pdf.text(34,y,'Les petits details',17,true);y+=35;
- const details=[['Meilleur score (parties terminees)',num(m('match_score'))],['Serie de bonnes reponses',num(m('streak'))],['Avant / apres indice',num(c('solve_before_hint'))+' / '+num(c('solve_after_hint'))],['Messages / emotes',num(c('chat'))+' / '+num(c('emote'))],['Points distribues',num(t('points'))]];
+ const roomCols=[45,227,284,350,417,491],headers=['Salon','Joueurs','Sessions','Lancees','Finies','Reponses'];
+ let lastRoomCount=0;
+ for(let offset=0;offset<Math.max(1,d.rooms.length);offset+=13){
+  pdf.start('Dans les salons',range);pdf.rect(34,197,527,27,SAGE);headers.forEach((h,i)=>pdf.text(roomCols[i],205,h,9,true));
+  const rooms=d.rooms.slice(offset,offset+13);lastRoomCount=rooms.length;
+  rooms.forEach((r,i)=>{const y=232+i*26;pdf.text(45,y,((r.room.startsWith('quiz-')?'Quiz - ':'Mots - ')+(THEMES.find(t=>t.id===r.room)?.label||r.room)).slice(0,29),9,true);[r.players,r.metrics.session_started?.count||0,r.metrics.match_started?.count||0,r.metrics.match_completed?.count||0,r.metrics.guess_correct?.count||0].forEach((v,j)=>pdf.text(roomCols[j+1],y,num(v),9));pdf.line(34,y+21,527);});
+ }
+ let y=Math.max(290,240+lastRoomCount*26);pdf.text(34,y,'Les petits details',17,true);y+=35;
+ const details=[['Meilleur score (parties terminees)',num(m('match_score'))],['Serie de bonnes reponses',num(m('streak'))],...(d.mode==='quiz'?[]:[['Mots : avant / apres indice',num(c('solve_before_hint'))+' / '+num(c('solve_after_hint'))]]),['Messages / emotes',num(c('chat'))+' / '+num(c('emote'))],['Points distribues',num(t('points'))]];
  details.forEach(([label,value],i)=>{pdf.text(36,y+i*23,label,10);pdf.text(433,y+i*23,value,10,true);});
  if(y+140>570)pdf.start('Les reponses',range);
  pdf.chart(34,y+140>570?210:Math.max(540,y+140),527,'Les reponses',d.series.map(r=>({label:day(r.day),values:[r.metrics.guess_correct?.count||0,r.metrics.guess_incorrect?.count||0,r.metrics.guess_close?.count||0]})),['Correctes','Incorrectes','Proches'],['#526c48','#ac6856',GOLD]);
- pdf.text(34,767,'La colonne Reponses compte uniquement les bonnes reponses.',8,false,MUTED);
+ pdf.text(34,752,'La colonne Reponses compte uniquement les bonnes reponses.',8,false,MUTED);
 
 
+ if(d.mode!=='quiz'){
  const sum=d.daily.reduce((a,r)=>({participants:a.participants+r.participants,solved:a.solved+r.solved,tries:a.tries+r.tries,errors:a.errors+r.errors}),{participants:0,solved:0,tries:0,errors:0});
  pdf.start('Un mot, chaque jour',range);
  [[num(sum.participants),'Participations'],[num(sum.solved),'Reussites'],[num(sum.tries),'Essais']].forEach(([v,l],i)=>pdf.card(34+i*180,200,167,v,l));
@@ -71,6 +76,7 @@ export function statsPDF(d:StatsData){
  d.daily.slice(0,3).forEach((r,i)=>{const y=699+i*21;[day(r.day),num(r.participants),num(r.tried),num(r.solved),num(r.tries),num(r.errors)].forEach((s,j)=>pdf.text(xs[j],y,s,9));pdf.line(34,y+17,527);});
  // Keep every day's summary in exports, even for long periods.
  for(let offset=3;offset<d.daily.length;offset+=20){pdf.start('Le journal du mot du jour',range);const xs=[44,150,252,350,430,500];['Date','Participants','Ont essaye','Reussites','Essais','Erreurs'].forEach((s,i)=>pdf.text(xs[i],205,s,9,true));d.daily.slice(offset,offset+20).forEach((r,i)=>{const y=240+i*24;[day(r.day),num(r.participants),num(r.tried),num(r.solved),num(r.tries),num(r.errors)].forEach((s,j)=>pdf.text(xs[j],y,s,9));pdf.line(34,y+19,527);});}
+ }
  // Source and measurement limitations accompany every export without adding an empty page.
  pdf.text(34,767,'Source : base Kikalmo. Tests inclus ; uniques = navigateurs. Dates : Europe/Paris.',7,false,MUTED);
  pdf.text(34,780,'Visites avant le debut du suivi : inconnues. Mot du jour compte separement.',7,false,MUTED);

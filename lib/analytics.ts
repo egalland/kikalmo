@@ -54,7 +54,7 @@ export function collector(room:string,now:number){
   if(kind==='answer'&&['correct','incorrect','close'].includes(result)){
    emit('guess_'+result,s,p);
    if(result==='correct'){
-    const ms=Math.max(0,now-s.started);emit('solve_ms',s,p,ms);emit(ms>=10000?'solve_after_hint':'solve_before_hint',s,p);
+    const ms=Math.max(0,now-s.started);emit('solve_ms',s,p,ms);if(!room.startsWith('quiz-'))emit(ms>=10000?'solve_after_hint':'solve_before_hint',s,p);
     emit('points',s,p,p.gain);if(p.solveRank===1)emit('first_solve_ms',s,p,ms);
    }
   }
