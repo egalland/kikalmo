@@ -139,5 +139,26 @@
     "url": "/puppets/christmas/gift.webp",
     "width": 389,
     "height": 420
+  },
+  {
+    "key": "anonymous",
+    "url": "/puppets/accessories-v2/anonymous.webp",
+    "width": 512,
+    "height": 616,
+    "sourceSha256": "234db1d09db8c52b76b9d446f0fc2e1d4ce681e1e194c137a1adae2c7fccb38e"
+  },
+  {
+    "key": "fsociety",
+    "url": "/puppets/accessories-v2/fsociety-v2.webp",
+    "width": 640,
+    "height": 746,
+    "sourceSha256": "d9be2014fe571eaf5c5de20dde1e35ce8eef5212c8a82f8483636664b49700b1"
+  },
+  {
+    "key": "darkarmy",
+    "url": "/puppets/accessories-v2/darkarmy-v2.webp",
+    "width": 626,
+    "height": 760,
+    "sourceSha256": "cd1b40788a07da17ec9dccabe5dbb236094284ed6399a2ae99cee95a8428f355"
   }
 ]

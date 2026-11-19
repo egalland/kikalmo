@@ -1,0 +1,41 @@
+{
+  "tool": "image_gen built-in",
+  "approved_at": "2026-11-05",
+  "approval": "User: ok mets sur site, after revised previews",
+  "assets": [
+    {
+      "key": "anonymous",
+      "asset": "public/puppets/accessories-v2/anonymous.webp",
+      "library_file_id": "libfile_9712156ed498819186fa983c5ff95eb2",
+      "description": "Approved original Guy Fawkes mask, unchanged.",
+      "sha256": "a01fd12eaf4ebcc4ffafd37a3202df4d71ce57eb711f4c77b53fa6d351d7ec69"
+    },
+    {
+      "key": "fsociety",
+      "asset": "public/puppets/accessories-v2/fsociety-v2.webp",
+      "library_file_id": "libfile_f8e3ba40e7088191bc4d34d82d3a267f",
+      "description": "Approved revised angry Fsociety mask: black frowning eyebrows, large white moustache, white temple tufts, bare chin, felted wool.",
+      "sha256": "e462f07ba1cea68cde6311ce9f4d580b5ca99422e7d3c2329b61c08ee3d837c0"
+    },
+    {
+      "key": "darkarmy",
+      "asset": "public/puppets/accessories-v2/darkarmy-v2.webp",
+      "library_file_id": "libfile_cf344327e1808191836d538b2d580a08",
+      "description": "Approved revised Dark Army mask: original furious red/black oni structure, pronounced ears, bared ivory teeth and horns, felted wool.",
+      "sha256": "320ec7ebbbdf5977a076f4717b1536677d53bbde33cc996f68e1e58d000a2ba6"
+    },
+    {
+      "key": "logo",
+      "asset": "public/branding/kikalmo-anonymous-v2.webp",
+      "library_file_id": "libfile_3490f2a7695c8191aaaf21589722f9b7",
+      "description": "Approved NORMAL cream/gold Kikalmo logo with black fedora, distributed Anonymous masks, yarn and stitch/pixel details. No Halloween elements.",
+      "sha256": "582530e250d717bab67c4c6e5b6888a07a59b91efa9a2af304cf8436575a04b3"
+    }
+  ],
+  "availability": {
+    "anonymous": "Every November 5, Europe/Paris, 10 room coins by default; ownership does not expire.",
+    "fsociety": "Permanent, 500 room coins by default.",
+    "darkarmy": "Permanent, 500 room coins by default.",
+    "logo": "November 5 only, normal logo with Anonymous decorations; returns to active season afterwards."
+  }
+}

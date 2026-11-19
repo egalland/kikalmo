@@ -20,6 +20,14 @@ export default function CosmeticArt({id,shape,body,offsetY=0,layer='all'}:{id?:n
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
  const m=morphology(shape,body),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;
+ if(['anonymous','fsociety','darkarmy'].includes(kind)){
+  const faceHeight=(m.chin-m.forehead)*1.06,faceWidth=m.cheek.width*1.05;
+  // Cover the complete face without stretching the wool sprite. Oni horns extend above the forehead.
+  const foreheadInset=kind==='darkarmy'?.16:0,scale=Math.max(faceHeight/(asset.height*(1-foreheadInset)),faceWidth/asset.width),width=asset.width*scale,height=asset.height*scale;
+  const y=m.forehead-2-(height-faceHeight-foreheadInset*height)/2-foreheadInset*height;
+  // The dark interior sits behind the approved transparent eye/mouth openings.
+  return <g className="puppet-cosmetic puppet-facewear" data-cosmetic={item.id} data-material="felt-raster" aria-hidden="true"><ellipse cx="128" cy={y+height*.54} rx={width*.33} ry={height*.36} fill="#171411"/><image href={asset.url} x={128-width/2} y={y} width={width} height={height} preserveAspectRatio="xMidYMid meet"/></g>;
+ }
  if(kind==='headphones'){
   const archWidth=m.bounds.width+38,earY=m.forehead+(m.chin-m.forehead)*.61;
   const cup=(side:'left'|'right')=>{const x=side==='left'?m.bounds.left+13:m.bounds.left+m.bounds.width-13;return <svg key={side} x={x-28} y={earY-36} width="56" height="72" viewBox={`${side==='left'?0:292} 245 220 266`} preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href={asset.url} width={asset.width} height={asset.height}/></svg>;};
