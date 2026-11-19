@@ -592,5 +592,32 @@
       "height": 577
     },
     "sourceSha256": "293cf7325be24db6bce4cda76816e2b568a966c1335b47610d06f9db51d94967"
+  },
+  {
+    "id": 93,
+    "key": "foxmage",
+    "url": "/puppets/costumes/foxmage.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 334,
+      "y": 311,
+      "width": 344,
+      "height": 284,
+      "pixels": 75390
+    },
+    "bounds": {
+      "x": 123,
+      "y": 9,
+      "width": 772,
+      "height": 1009
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "7ab571957a257a91e4f0180f82ff16bed52772194880d58f8150df7e3755be5d"
   }
 ]

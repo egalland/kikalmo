@@ -18,7 +18,7 @@ export default function Avatar({value,className='',label,animated=true,emotion}:
  return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={expression} effectsMotion={animated}/>;
 }
 export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean}){
- const a=cleanAvatar(value),ultimate=!!a.costume&&[90,91,92].includes(a.costume),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),costume=costumePlacement(a.costume),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:548,height:528}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
+ const a=cleanAvatar(value),ultimate=!!a.costume&&[90,91,92,93].includes(a.costume),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),costume=costumePlacement(a.costume),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:548,height:528}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep atlas coordinates intact while fetching only this character's animation strip.
  const art=(name:string,file:string,col:number,row:number,columns:number,rows:number,x=0,y=0,scaleX=1,scaleY=1,tint=false)=>{
   const strip=file==='heads'?{file:`heads-${row}`,x:0,y:row*256,width:768,height:256}:file==='hair'?{file:`hair-${col}-${Math.floor(row/3)}`,x:col*256,y:Math.floor(row/3)*768,width:256,height:768}:file==='outfits'?{file:`outfits-${col}`,x:col*256,y:0,width:256,height:256}:null;
@@ -82,7 +82,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
     </defs>
     <g className="ultimate-surface-effects" data-ultimate-layer="surface" mask={'url(#'+id+'-costume-surface)'} aria-hidden="true">
      <rect className="ultimate-sheen" x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} fill={'url(#'+id+'-costume-sheen)'}/>
-     {[[.31,.24],[.68,.26],[.23,.61],[.77,.64],[.36,.8],[.62,.85]].map(([px,py],i)=>{const x=costume.x+(costume.bounds.x+costume.bounds.width*px)*costume.scale,y=costume.y+(costume.bounds.y+costume.bounds.height*py)*costume.scale;return <path key={i} className="ultimate-glint" style={{animationDelay:`${-i*.73}s`}} d={`M${x} ${y-7}q1 6 7 7q-6 1-7 7q-1-6-7-7q6-1 7-7Z`} fill={a.costume===90?'#fff0b3':a.costume===91?'#e5d9ff':'#dbfff4'} opacity=".3"/>;})}
+     {(a.costume===93?[[.5,.19],[.5,.67],[.4,.69],[.6,.69],[.5,.9]]:[[.31,.24],[.68,.26],[.23,.61],[.77,.64],[.36,.8],[.62,.85]]).map(([px,py],i)=>{const x=costume.x+(costume.bounds.x+costume.bounds.width*px)*costume.scale,y=costume.y+(costume.bounds.y+costume.bounds.height*py)*costume.scale;return <path key={i} className="ultimate-glint" style={{animationDelay:`${-i*.73}s`}} d={`M${x} ${y-7}q1 6 7 7q-6 1-7 7q-1-6-7-7q6-1 7-7Z`} fill={a.costume===90?'#fff0b3':a.costume===91?'#e5d9ff':'#dbfff4'} opacity=".3"/>;})}
     </g>
    </>}
 

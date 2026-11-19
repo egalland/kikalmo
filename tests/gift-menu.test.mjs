@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import ts from 'typescript';import {readFileSync} from 'node:fs';
+const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64'),compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
+let open=false;globalThis.giftMenuHook={state:()=>[open,v=>open=v]};
+const source=compile(readFileSync('app/components/MobileMenu.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const useState=()=>globalThis.giftMenuHook.state(),useEffect=()=>{},useId=()=>'menu-test',useRef=()=>({current:null});").replace("import GiftCodeModal from './GiftCodeModal';","const GiftCodeModal='gift-modal';").replace(/import \{[^}]+\} from 'lucide-react';/,"const Menu='icon',X='icon';");
+const {default:Menu}=await import(uri(source));const flat=n=>Array.isArray(n)?n.flatMap(flat):n&&typeof n==='object'?[n,...flat(n.props?.children)]:[];
+let tree=flat(Menu({children:'Other links'}));const entry=tree.find(n=>n.type==='button'&&n.props.children==='Code cadeau');assert.ok(entry);assert.equal(entry.props.type,'button');assert.ok(!tree.some(n=>n.type==='gift-modal'));entry.props.onClick();tree=flat(Menu({children:'Other links'}));assert.equal(tree.filter(n=>n.type==='gift-modal').length,1);tree.find(n=>n.type==='gift-modal').props.onClose();assert.equal(open,false);
+delete globalThis.giftMenuHook;console.log('Passed shared menu: Code cadeau opens a single modal and closes without navigating away.');
