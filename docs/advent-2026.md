@@ -127,3 +127,15 @@ Les 24 ouvertures sont désormais des découpes de formes variables, positionné
 Feu, vapeur et neige ont été recalés sur la nouvelle image. Les lots spéciaux restent différés. La phrase Die Hard du 25 décembre est conservée.
 
 Validation : vérification navigateur des pièces/étoiles et d’un cosmétique, fermeture de l’aperçu puis retour à la fresque ; tests calendrier, droits et absence de crédits réels en démo ; tests des 24 contours et de leurs coordonnées.
+
+## Ajustements du 17 novembre — contours fidèles, couleurs et générosité
+
+Les 24 contours sont maintenant tracés séparément en pixels sur l’image source 1672×941, puis normalisés. Les ronds sont de vraies ellipses adaptées à chaque boule ; étoiles, chaussettes, cloche, lune, coussin, sac, biscuit et champignon suivent leurs silhouettes propres. La largeur minimale visuelle de 44 px déformait auparavant les petites découpes sur mobile : elle est supprimée pour le volet, avec une zone de clic transparente agrandie. Certains volets s’ouvrent vers la droite, afin de moins recouvrir les objets voisins. Le sac suit aussi l’occlusion par le paquet turquoise devant lui.
+
+`public/seasonal/advent-fresco-colors-2026.webp` est une retouche par génération d’image, limitée aux couleurs de peau des personnages : lutin pistache, renard mage turquoise, Père Noël violet, renne corail, pingouin jaune doré. Le décor et les costumes existants sont conservés. L’image du décor, les rectos des volets et les zones animées utilisent désormais la même constante `FRESCO_ART`.
+
+Les 16 points lumineux ont chacun une phase et un cycle lent différents (11,7 à 21,15 s). Le halo de la lune varie sur 23,7 s. Les deux panaches de vapeur déjà présents dans l’image se déforment délicatement ; des filaments très transparents se dissipent sur environ 14 à 21 s. Les effets se suspendent hors écran et en arrière-plan, respectent la réduction des mouvements et restent désactivables via « Ambiance calme ».
+
+Nouveaux montants : jours classiques à 15 ou 25 pièces ; journées étoiles à 5 étoiles ; jours 6, 12 et 18 avec 30 pièces + 5 étoiles + le cosmétique prévu ; le 24 avec 100 pièces + 15 étoiles + le cosmétique prévu. Total du calendrier : 470 pièces, 50 étoiles et 4 cosmétiques. Un cosmétique déjà possédé devient 50 pièces supplémentaires. Les crédits restent atomiques et attribués une seule fois ; la démo ne touche pas au portefeuille réel.
+
+Vérifications : comparaison visuelle des 24 contours superposés à la source ; ouverture d’une étoile et affichage de 15 pièces en démo ; lot du 24 avec 100 pièces, 15 étoiles et visuel du cosmétique ; bouton Ambiance calme ; tests des nouvelles sommes, de l’échange des doublons et de l’absence de clignotement rapide.

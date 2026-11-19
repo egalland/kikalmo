@@ -27,3 +27,8 @@ const contours=Array.from({length:24},(_,i)=>frescoHatch(i+1));
 assert.ok(new Set(contours.map(h=>h.shape)).size>=8,'The fresco uses distinct die-cut prop shapes instead of square tiles');
 for(const h of contours){assert.ok(h.clip.startsWith('polygon(')&&h.outline.endsWith('Z'));for(const n of h.outline.match(/-?[0-9.]+/g).map(Number))assert.ok(n>=0&&n<=100,'The flap silhouette stays inside its sampled image patch');}
 console.log('Organic props passed: varied closed contours and bounded clipping paths.');
+
+const {lightBreath,moonShine}=await module('lib/fresco-motion.ts');
+for(let i=0;i<16;i++){let min=1,max=0;for(let t=0;t<90;t+=.05){const n=lightBreath(i,t);min=Math.min(min,n);max=Math.max(max,n);assert.ok(n>=0&&n<=1);assert.ok(Math.abs(n-lightBreath(i,t+1/24))<.01,'Lights must vary gently between frames');assert.ok(Math.abs(n-lightBreath(i,t+1))<.19,'No one-second flash');}assert.ok(max-min>.5,'Slow breathing remains perceptible');}
+for(let t=0;t<100;t+=.1)assert.ok(Math.abs(moonShine(t)-moonShine(t+1))<.09,'Moon shimmer is slow and soft');
+console.log('Slow ambience passed: bounded independent lights, gradual moon shimmer and no rapid flash.');
