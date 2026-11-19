@@ -1,0 +1,39 @@
+import { env } from 'cloudflare:workers';
+import { resolvePlayer } from '../../../lib/account-identity';
+import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
+import { notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
+
+export const dynamic = 'force-dynamic';
+const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: privateHeaders });
+
+export async function GET(request: Request) {
+  try {
+    const db = env.DB!;
+    const player = await resolvePlayer(db, request);
+    const summary = new URL(request.url).searchParams.get('summary') === '1';
+    return reply(summary ? await notificationSummary(db, player) : await notificationFeed(db, player));
+  } catch {
+    return reply({ error: 'Les notifications sont momentanément indisponibles.' }, 503);
+  }
+}
+
+export async function POST(request: Request) {
+  if (!sameOrigin(request)) return reply({ error: 'Origine refusée.' }, 403);
+  try {
+    const db = env.DB!;
+    const player = await resolvePlayer(db, request);
+    if (!player) return reply({ error: 'Votre session a changé. Rechargez les notifications.' }, 401);
+    const input = await request.json<{ action?: unknown; ids?: unknown; view?: unknown }>().catch(() => null);
+    if (input?.action !== 'read' || !Array.isArray(input.ids) || input.ids.length > 512 ||
+        !input.ids.every((id: unknown) => typeof id === 'string' && id.length > 0 && id.length <= 64)) {
+      return reply({ error: 'Sélection de notifications invalide.' }, 400);
+    }
+    if (input.view !== await notificationView(player)) {
+      return reply({ error: 'Votre profil a changé. Rechargez les notifications.' }, 409);
+    }
+    await readNotifications(db, player, input.ids);
+    return reply(await notificationFeed(db, player));
+  } catch {
+    return reply({ error: 'Impossible de marquer ces notifications comme lues.' }, 503);
+  }
+}

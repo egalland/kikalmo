@@ -9,7 +9,7 @@ function response(data:unknown,status=200,player?:string){return Response.json(d
 export async function GET(req:Request){try{return response(await friendsSnapshot(env.DB!,await identity(req)));}catch{return response({error:'Le panneau d’amis est momentanément indisponible.'},503);}}
 export async function POST(req:Request){try{
  if(req.headers.get('origin')!==new URL(req.url).origin)return response({error:'Origine refusée.'},403);
- const b=await req.json() as {action:string;code?:string;name?:string;avatar?:unknown;visible?:boolean;room?:string;target?:string};let player=await identity(req);const db=env.DB!;
+ const b=await req.json() as {action:string;code?:string;name?:string;avatar?:unknown;visible?:boolean;room?:string;target?:string;requestedAt?:number};let player=await identity(req);const db=env.DB!;
  if(b.action==='register'||b.action==='pulse'){
   const stored=await accountSession(db,req);if(stored){const p=JSON.parse(stored.profile);b.name=p.name;b.avatar=p.avatar;}
   if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>20)return response({error:'Créez votre personnage pour utiliser les amis.'},400);
@@ -50,9 +50,17 @@ export async function POST(req:Request){try{
   // One canonical direction per pair, even when both players send a request simultaneously.
   const [first,second]=[player,other].sort();const reverse=await db.prepare('SELECT requester,status FROM friend_links WHERE (requester=? AND recipient=?) OR (requester=? AND recipient=?)').bind(first,second,second,first).first<{requester:string;status:string}>();
   if(!reverse)await db.prepare(`INSERT OR IGNORE INTO friend_links(requester,recipient,status,created_at) SELECT ?,?,'pending',? WHERE NOT EXISTS(SELECT 1 FROM friend_links WHERE requester=? AND recipient=?) AND NOT EXISTS(SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)) AND (SELECT count(*) FROM friend_links WHERE requester=? OR recipient=?)<100`).bind(player,other,Date.now(),other,player,player,other,other,player,player,player).run();
- }else if(b.action==='accept')await db.prepare("UPDATE friend_links SET status='accepted' WHERE requester=? AND recipient=? AND status='pending' AND NOT EXISTS(SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?))").bind(other,player,player,other,other,player).run();
- else if(b.action==='decline')await db.prepare("DELETE FROM friend_links WHERE requester=? AND recipient=? AND status='pending'").bind(other,player).run();
- else if(b.action==='cancel')await db.prepare("DELETE FROM friend_links WHERE requester=? AND recipient=? AND status='pending'").bind(player,other).run();
+ }else if(b.action==='accept'||b.action==='decline'){
+  const {requestedAt}=b;
+  if(requestedAt!==undefined && (!Number.isSafeInteger(requestedAt)||requestedAt<0))return response({error:'Date de demande invalide.'},400);
+  const match="WHERE requester=? AND recipient=? AND status='pending' AND (? IS NULL OR created_at=?)";
+  const at=requestedAt??null;
+  const mutation=b.action==='accept'
+   ?db.prepare(`UPDATE friend_links SET status='accepted' ${match} AND NOT EXISTS(SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?))`).bind(other,player,at,at,player,other,other,player)
+   :db.prepare(`DELETE FROM friend_links ${match}`).bind(other,player,at,at);
+  const result=await mutation.run();
+  if(requestedAt!==undefined&&!result.meta.changes)return response({error:'Cette demande n’est plus en attente.'},409);
+ } else if(b.action==='cancel')await db.prepare("DELETE FROM friend_links WHERE requester=? AND recipient=? AND status='pending'").bind(player,other).run();
  else if(b.action==='remove')await db.prepare('DELETE FROM friend_links WHERE (requester=? AND recipient=?) OR (requester=? AND recipient=?)').bind(player,other,other,player).run();
  const snapshot=await friendsSnapshot(db,player);
  if(b.action==='locate'){const friend=snapshot.friends.find(f=>f.code===code);if(!friend?.room)return response({error:'Cet ami n’est plus dans un salon accessible.'},409);const row=await db.prepare('SELECT state FROM rooms WHERE id=?').bind(friend.room).first<{state:string}>();const present=row?JSON.parse(row.state).players||[]:[];if(present.filter((p:{seen:number})=>Date.now()-p.seen<12000).length>=30)return response({error:'Le salon de cet ami est complet. Réessayez dans un instant.'},409);return response({room:friend.room});}

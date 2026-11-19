@@ -37,6 +37,12 @@ export async function purgeExpired(db:D1Database,now=Date.now()){
  await db.batch([
   db.prepare('DELETE FROM account_sessions WHERE expires_at<?').bind(now),
   db.prepare('DELETE FROM direct_messages WHERE created_at<?').bind(now-90*86400000),
+  // An outstanding invitation can stay pending beyond the reward history window.
+  db.prepare(`DELETE FROM notification_reads WHERE read_at<? AND NOT EXISTS (
+   SELECT 1 FROM friend_links f JOIN friend_profiles sender ON sender.player=f.requester
+   WHERE f.recipient=notification_reads.player AND f.status='pending'
+    AND notification_id='friend:' || sender.code || ':' || f.created_at
+  )`).bind(now-91*86400000),
   db.prepare('DELETE FROM match_history WHERE ended_at<?').bind(now-90*86400000),
   db.prepare('DELETE FROM moderation_actions WHERE created_at<?').bind(now-90*86400000),
   db.prepare('DELETE FROM personal_events WHERE at<?').bind(now-395*86400000),

@@ -1,0 +1,92 @@
+import { playerHash } from './analytics';
+import { dailyDay } from './daily-ranking';
+import { REWARDS_FROM, settleDailyStatement } from './economy';
+
+type NotificationBase = { id: string; createdAt: number; read: boolean };
+export type NotificationItem = NotificationBase & (
+  | { kind: 'friend_request'; code: string; name: string }
+  | { kind: 'daily_reward'; day: string; stars: number }
+);
+export type NotificationFeed = { view: string | null; items: NotificationItem[]; unreadCount: number };
+
+// Compared alongside the resolved cookie identity on writes from a potentially stale tab.
+export const notificationView = (player: string) => playerHash('notification-view:' + player);
+
+type EventRow = Omit<NotificationBase, 'read'> & { isRead: number } & (
+  | { kind: 'friend_request'; code: string; name: string }
+  | { kind: 'daily_reward'; day: string; stars: number }
+);
+
+const rewardHistoryDays = 90;
+const dayMs = 86400000;
+
+// Key receipts by the public request instance or challenge day. The ledger ID contains
+// the private player token and must never be returned to a guest or signed-in browser.
+const visibleEvents = `WITH viewer(player, first_day, today) AS (VALUES (?, ?, ?)), events AS (
+  SELECT 'friend:' || p.code || ':' || l.created_at AS id, 'friend_request' AS kind,
+    l.created_at AS createdAt, p.code, p.name, NULL AS day, NULL AS stars
+  FROM viewer v JOIN friend_links l ON l.recipient = v.player AND l.status = 'pending'
+  JOIN friend_profiles p ON p.player = l.requester
+  WHERE NOT EXISTS (SELECT 1 FROM friend_blocks b
+    WHERE (b.owner = v.player AND b.target = l.requester) OR (b.owner = l.requester AND b.target = v.player))
+  UNION ALL
+  SELECT 'reward:' || substr(e.id, 7, 10), 'daily_reward', e.created_at,
+    NULL, NULL, substr(e.id, 7, 10), e.delta
+  FROM viewer v JOIN economy_ledger e ON e.player = v.player AND e.currency = 'daily'
+    AND e.id >= 'daily:' || v.first_day || ':' AND e.id < 'daily:' || v.today || ':'
+  WHERE e.delta > 0 AND e.item IS NULL AND e.id = 'daily:' || substr(e.id, 7, 10) || ':' || v.player
+)`;
+
+function eventParams(player: string, now: number): [string, string, string] {
+  const today = dailyDay(now);
+  // Subtract calendar dates, not 24-hour periods from the local clock on a DST transition.
+  const firstDay = new Date(Date.parse(today + 'T00:00:00Z') - rewardHistoryDays * dayMs).toISOString().slice(0, 10);
+  return [player, firstDay, today];
+}
+
+async function settleIfNeeded(db: D1Database, player: string, today: string, now: number) {
+  const pending = await db.prepare(`SELECT 1 FROM daily_players d
+    WHERE d.player = ? AND d.day >= ? AND d.day < ? AND d.tries > 0 AND NOT EXISTS (
+      SELECT 1 FROM economy_ledger e WHERE e.id = 'daily:' || d.day || ':' || d.player
+    ) LIMIT 1`).bind(player, REWARDS_FROM, today).first();
+  if (pending) await settleDailyStatement(db, today, now).run();
+}
+
+const receiptJoin = `FROM events e CROSS JOIN viewer v
+  LEFT JOIN notification_reads r ON r.player = v.player AND r.notification_id = e.id`;
+
+export async function notificationSummary(db: D1Database, player?: string, now = Date.now()) {
+  if (!player) return { unreadCount: 0 };
+  const params = eventParams(player, now);
+  await settleIfNeeded(db, player, params[2], now);
+  const result = await db.prepare(`${visibleEvents} SELECT count(*) AS unreadCount ${receiptJoin}
+    WHERE r.notification_id IS NULL`).bind(...params).first<{ unreadCount: number }>();
+  return { unreadCount: result?.unreadCount ?? 0 };
+}
+
+export async function notificationFeed(db: D1Database, player?: string, now = Date.now()): Promise<NotificationFeed> {
+  if (!player) return { view: null, items: [], unreadCount: 0 };
+  const params = eventParams(player, now);
+  await settleIfNeeded(db, player, params[2], now);
+  const rows = await db.prepare(`${visibleEvents}
+    SELECT e.*, r.notification_id IS NOT NULL AS isRead ${receiptJoin}
+    ORDER BY e.createdAt DESC, e.id DESC`).bind(...params).all<EventRow>();
+  const items: NotificationItem[] = rows.results.map(row => {
+    const base = { id: row.id, createdAt: row.createdAt, read: !!row.isRead };
+    return row.kind === 'friend_request'
+      ? { ...base, kind: row.kind, code: row.code, name: row.name }
+      : { ...base, kind: row.kind, day: row.day, stars: row.stars };
+  });
+  return { view: await notificationView(player), items, unreadCount: items.filter(item => !item.read).length };
+}
+
+export async function readNotifications(db: D1Database, player: string, ids: string[], now = Date.now()) {
+  // Intersect client IDs with this player's current events. Cancelled requests, guessed
+  // dates, another player's events and already-read notifications cause no new receipt.
+  if (!ids.length) return;
+  await db.prepare(`${visibleEvents}
+    INSERT OR IGNORE INTO notification_reads (player, notification_id, read_at)
+    SELECT v.player, e.id, ? FROM events e CROSS JOIN viewer v
+    WHERE e.id IN (SELECT value FROM json_each(?))`)
+    .bind(...eventParams(player, now), now, JSON.stringify(ids)).run();
+}

@@ -40,7 +40,7 @@ export async function wallet(db:D1Database,player:string):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();
  await progressionPriceAdjustment(db,player).run();
  const rows=await db.prepare('SELECT currency,coalesce(sum(delta),0) AS balance FROM economy_ledger WHERE player=? GROUP BY currency').bind(player).all<{currency:string;balance:number}>();
- const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
+ const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item').bind(player).all<{item:number}>();
  return {room:rows.results.find(r=>r.currency==='room')?.balance||0,daily:rows.results.find(r=>r.currency==='daily')?.balance||0,owned:owned.results.map(r=>r.item)};
 }
 export function roomPrizeStatement(db:D1Database,player:string,room:string,game:string,round:number,revision:number,nonce:string){
@@ -69,6 +69,6 @@ export function purchaseStatement(db:D1Database,player:string,item:{id:number;pr
 export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar):Promise<Avatar>{
  const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric','facewear'] as const;
  if(!slots.some(slot=>next[slot]))return next;
- const rows=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
+ const rows=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item').bind(player).all<{item:number}>();
  const owned=new Set(rows.results.map(r=>r.item));for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
 }

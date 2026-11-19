@@ -120,6 +120,13 @@
       "when": 1795076115995,
       "tag": "0016_maille_avatar_links",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1795130472963,
+      "tag": "0017_notification_receipts",
+      "breakpoints": true
     }
   ]
 }

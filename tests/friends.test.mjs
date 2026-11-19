@@ -28,6 +28,27 @@ try{
  const pending=sql.prepare('SELECT requester,recipient FROM friend_links').get();const recipient=pending.recipient===aid?a:b,requester=pending.requester===aid?a:b;await request(recipient.cookie,{action:'accept',code:requester.data.me.code});assert.equal((await request(a.cookie)).data.friends.length,1);
  await request(c.cookie,{action:'remove',code:a.data.me.code});assert.equal((await request(a.cookie)).data.friends.length,1,'Third party cannot remove another friendship');await request(a.cookie,{action:'remove',code:b.data.me.code});assert.equal((await request(b.cookie)).data.friends.length,0);
  console.log('Passed friends: identity isolation, real requests/acceptance, forged appearance, current/stale/hidden presence, authoritative join lookup, blocks, crossed requests and scoped removal.');
+ // A stale notification may no longer refer to the incoming request from this person.
+ const firstRequest=now;
+ const reply=(action,requestedAt)=>request(b.cookie,{action,code:a.data.me.code,requestedAt});
+ await request(a.cookie,{action:'request',code:b.data.me.code});
+ await request(a.cookie,{action:'cancel',code:b.data.me.code});
+ now+=1000;
+ await request(a.cookie,{action:'request',code:b.data.me.code});
+ for(const action of ['accept','decline']){
+  assert.equal((await reply(action,firstRequest)).status,409);
+  for(const invalid of [null,0.5,-1,String(now),{},true]){
+   assert.equal((await reply(action,invalid)).status,400);
+  }
+ }
+ assert.equal((await request(b.cookie)).data.incoming.length,1);
+ assert.equal((await reply('decline',now)).status,200);
+ assert.equal((await reply('decline',now)).status,409);
+ now+=1000;
+ await request(a.cookie,{action:'request',code:b.data.me.code});
+ const decisions=await Promise.all([reply('accept',now),reply('accept',now)]);
+ assert.deepEqual(decisions.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await request(b.cookie)).data.friends.length,1);
  const d=await request('',{action:'register',name:'Dora'}),did=d.cookie.split('=')[1],eid=crypto.randomUUID(),ecookie='sv_player='+eid;
  sql.prepare('INSERT INTO rooms(id,state,revision) VALUES(?,?,0)').run('food',JSON.stringify({players:[{id:did,name:'Dora',seen:now},{id:eid,name:'Eli',avatar:{shape:2},seen:now}]}));
  assert.equal((await request(c.cookie,{action:'request-room',room:'food',target:eid.slice(0,8)})).status,403,'Must share the live room');

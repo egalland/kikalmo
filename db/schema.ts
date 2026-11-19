@@ -33,7 +33,7 @@ export const dailyPlayers = sqliteTable('daily_players', {
  name:text('name').notNull(), avatar:text('avatar').notNull(), state:text('state').notNull(),
  revision:integer('revision').notNull().default(0), tries:integer('tries').notNull().default(0),
  solvedAt:integer('solved_at'), startedAt:integer('started_at').notNull().default(0), lastSeen:integer('last_seen').notNull().default(0),
-});
+},t=>[index('daily_players_player_day').on(t.player,t.day)]);
 
 // Browser visits are separate from game room participation. No raw IP or user agent.
 export const siteVisitorDays = sqliteTable('site_visitor_days', {
@@ -58,7 +58,7 @@ export const personalStatKeys=sqliteTable('personal_stat_keys',{id:text('id').pr
 export const economyLedger=sqliteTable('economy_ledger',{
  id:text('id').primaryKey(),player:text('player').notNull(),currency:text('currency').notNull(),
  delta:integer('delta').notNull(),item:integer('item'),createdAt:integer('created_at').notNull(),
-});
+},t=>[index('economy_ledger_player_currency_id').on(t.player,t.currency,t.id)]);
 
 // Browser-bound social identities. Codes are public; raw player cookies never leave the server.
 export const friendProfiles=sqliteTable('friend_profiles',{player:text('player').primaryKey(),code:text('code').notNull().unique(),name:text('name').notNull(),avatar:text('avatar').notNull(),seen:integer('seen').notNull(),visible:integer('visible').notNull().default(1)});
@@ -133,3 +133,10 @@ export const mailleAvatarLinks=sqliteTable('maille_avatar_links',{
   editor:text('editor'), profile:text('profile'), revision:integer('revision').notNull().default(0),
   expiresAt:integer('expires_at').notNull(),
 },t=>[primaryKey({columns:[t.owner,t.kind]})]);
+
+// Receipts for private inbox items. Event content remains in friendships and the reward ledger.
+export const notificationReads = sqliteTable('notification_reads', {
+ player: text('player').notNull(),
+ notificationId: text('notification_id').notNull(),
+ readAt: integer('read_at').notNull(),
+}, table => [primaryKey({columns: [table.player, table.notificationId]})]);
