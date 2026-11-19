@@ -78,3 +78,14 @@ Fin exclusive : `2026-11-10T00:00:00+01:00` (9 novembre 23 h UTC). Le décompte 
 Les cheveux sous les chapeaux suivent désormais une ouverture courbe avec une échelle réduite autour du front. Les contours du visage et les accessoires d’origine restent sous les ouvertures des costumes ; les broches et nœuds s’alignent au col ou au torse par-dessus la tenue.
 
 Reproduction : `node scripts/package-costumes.mjs <costumes.json> --append` et `node scripts/package-accessories.mjs <accessories.json> --append`. Prompts complets : `docs/halloween-prompts.json`. Méthode : outil ImageGen intégré, référence de style du personnage existant.
+
+## Ajustement des chapeaux — 16 novembre 2026
+
+Les bandeaux des bérets, bonnets, hauts-de-forme, tricornes, chapeaux de mage,
+de sorcière et de Noël reposent plus haut sur le crâne. Leur largeur suit le
+contour à cette même hauteur, pour éviter un effet de couvre-chef trop large
+posé devant les sourcils. Le bonnet de Noël et le chapeau de lutin sont centrés
+sur leur ouverture, indépendamment du pompon ou de la clochette déportés.
+Les images et les articles existants sont conservés. Vérification : planches
+raster des six morphologies, test de 432 placements (poses et formes premium),
+16 rendus vérifiant le dégagement des yeux/du nez et suite de compatibilité.

@@ -6,11 +6,11 @@ import assets from '../../lib/accessory-assets.json';
 
 const variants:Record<number,string>={2:'hue-rotate(210deg)',4:'hue-rotate(180deg)',6:'sepia(1) saturate(2) brightness(1.8)',8:'sepia(1) saturate(2) hue-rotate(300deg) brightness(.9)',10:'hue-rotate(245deg)',12:'hue-rotate(210deg)',16:'hue-rotate(186deg)',18:'grayscale(.7) sepia(.3) hue-rotate(160deg) brightness(1.18)',20:'hue-rotate(135deg) saturate(.65) brightness(1.05)',22:'hue-rotate(300deg)',24:'hue-rotate(225deg)',45:'hue-rotate(120deg)',46:'hue-rotate(245deg)',47:'sepia(.8) saturate(2)',59:'hue-rotate(320deg) saturate(.65)',62:'sepia(.9) saturate(2.2) brightness(.85)',63:'hue-rotate(140deg) saturate(.5) brightness(1.4)',65:'grayscale(.7) brightness(1.4)',69:'hue-rotate(125deg)',70:'hue-rotate(345deg)',73:'sepia(.6) saturate(1.5)'};
 // Source-pixel landmarks of the opening: brim/pompom dimensions are not head sizes.
-const headFits:Record<string,{width:number;y:number;depth:number}>={
- beanie:{width:420,y:500,depth:38},beret:{width:380,y:292,depth:28},
- top:{width:320,y:380,depth:28},pirate:{width:370,y:260,depth:28},
- wizard:{width:310,y:425,depth:28},witch:{width:300,y:360,depth:30},
- santahat:{width:320,y:340,depth:38},elfhat:{width:330,y:355,depth:36},
+const headFits:Record<string,{width:number;y:number;depth:number;x?:number}>={
+ beanie:{width:420,y:500,depth:24},beret:{width:380,y:292,depth:20},
+ top:{width:320,y:380,depth:20},pirate:{width:370,y:260,depth:20},
+ wizard:{width:310,y:425,depth:20},witch:{width:300,y:360,depth:20},
+ santahat:{width:320,x:168,y:340,depth:24},elfhat:{width:330,x:200,y:355,depth:24},
  crown:{width:445,y:335,depth:26},
 };
 const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number}>={
