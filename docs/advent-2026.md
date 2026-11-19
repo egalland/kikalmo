@@ -4,9 +4,10 @@ La page `/avent` propose une grande fresque Kikalmo en laine : salon chaleureux,
 cheminée, sapin illuminé et personnages en costumes de Noël. Les 24 numéros brodés sont répartis dans tout le décor : étagères, guirlandes,
 cheminée, fenêtre, sapin et tapis. Ils ouvrent les cadeaux correspondants. Sur téléphone, la fresque se
 parcourt horizontalement ; « Vue d’ensemble » et l’accès rapide aux 24 jours
-restent disponibles. Les cadeaux et le décor fonctionnent sans WebGL. Three.js
-ajoute une très légère profondeur et des particules dorées lorsque WebGL est
-présent. Respect de la réduction des animations et arrêt du rendu hors écran.
+restent disponibles. Les cadeaux et le décor fonctionnent sans WebGL. Les cases sont de vrais volets CSS 3D, découpés dans la zone exacte de
+la fresque puis articulés sur le bord gauche. Le fond de la cavité reste éclairé
+après l’ouverture. Three.js ajoute quelques particules dorées lorsque WebGL est
+présent ; les ouvertures et le feu ne dépendent pas de WebGL. Respect de la réduction des animations et arrêt du rendu hors écran.
 
 ## Ouvertures et récompenses
 
@@ -73,3 +74,29 @@ Le lien public sur l’accueil est masqué avant le 1er décembre et après le
 31 décembre (heure de Paris). Avant décembre, l’entrée de test est dans
 **Admin → Noël · Démo**. Recommencer la démo remet les 24 cases disponibles,
 sans créditer le compte et sans modifier les données des joueurs.
+
+## Fenêtres physiques et ambiance vivante
+
+Les cases pivotent pendant environ 1,45 seconde et restent ouvertes. Dans la
+démo, toucher une case disponible lance directement la fausse ouverture. Le
+compte réel n’est jamais crédité. Le détail fictif se consulte ensuite, sans
+masquer l’animation. Sur la page publique, une réponse positive du serveur est
+nécessaire avant que le volet ne s’ouvre ; une erreur ne donne pas une fausse
+confirmation d’ouverture.
+
+Le foyer utilise cinq sprites de flamme transparents dessinés en Canvas,
+superposés en neuf couches. Hauteur, largeur, inclinaison et transparence varient
+suivant des courbes continues déterministes, avec vitesses et déphasages propres
+à chaque couche. Il n’y a pas de séquence GIF courte en boucle. S’ajoutent des
+braises, une réflexion chaude, des halos lumineux, de la vapeur et de la neige
+limitée aux fenêtres. Les effets sont plafonnés à environ 24 images/seconde et
+s’arrêtent hors écran, en arrière-plan ou selon la préférence de réduction des
+animations. Le bouton « Ambiance calme » coupe l’ambiance.
+
+Les lots spéciaux de la fresque sont reportés à une prochaine modification ;
+aucun nouveau lot ni nouveau cosmétique n’est créé par cette évolution.
+
+Vérifications supplémentaires : continuité et bornes des mouvements, absence
+de répétition de deux secondes, recalage exact des 24 fragments de fresque,
+ouverture de deux fenêtres dans le navigateur sans modal automatique, contrôle
+calme/animé, et fermeture des volets par la remise à zéro de la démo.
