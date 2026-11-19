@@ -8,7 +8,7 @@ import {useId,useSyncExternalStore} from 'react';
 import {cleanAvatar,PREMIUM_FACE_FORMS,type Avatar as AvatarData} from '../../lib/profile';
 import {feltColor,puppetPose,EXPRESSION_LABELS} from '../../lib/puppet';
 import {puppetPlacement} from '../../lib/puppet-registration';
-import {morphology,outfitPlacement,accessoryTarget,PUPPET_STAGE} from '../../lib/puppet-morphology';
+import {morphology,outfitPlacement,accessoryTarget,premiumHairPlacement,PUPPET_STAGE} from '../../lib/puppet-morphology';
 
 const listeners=new Set<()=>void>();let timer:ReturnType<typeof setInterval>|undefined;let time=0;let motion:MediaQueryList|undefined;
 const zero=()=>0;const read=()=>time;const noSubscribe=()=>()=>{};
@@ -34,7 +34,8 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
  const rear=[9,10,61].includes(a.headwear||0),cap=[1,2,3,4,5,6,7,8,21,22,42,45,58,59,60,62,63,64,65].includes(a.headwear||0);
  const shortHairUnderCap=cap&&a.premiumHair!==34&&(!!a.premiumHair||a.hair!==5);
  const hairAsset=hairstyles.find(h=>h.key===(a.premiumHair===34?'braids':'afro'));
- const hair=()=>a.premiumHair&&hairAsset?<svg className="puppet-layer puppet-hair premium-hair" x={a.premiumHair===34?28:28} y={a.premiumHair===34?m.forehead-45:m.forehead-82} width="200" height={a.premiumHair===34?240:135} viewBox={`0 0 ${hairAsset.width} ${hairAsset.height}`} preserveAspectRatio="xMidYMid meet" style={a.premiumHair===35?{filter:'grayscale(1) brightness(2.2) contrast(.6)'}:undefined}><image href={hairAsset.url} width={hairAsset.width} height={hairAsset.height}/></svg>:a.hair===7?<svg className="puppet-layer puppet-hair" aria-hidden="true" x="0" y="-128" width="256" height="384" viewBox={`${frame.body*256} ${a.shape*384} 256 384`} overflow="hidden"><image href={"/puppets/strips-v1/tuft-"+a.shape+".webp"} x="0" y={a.shape*384} width="768" height="384"/></svg>:a.hair>0?art('hair','hair',a.hair-1,a.shape*3+frame.body,6,18,0,-48):null;
+ const hairFit=hairAsset?premiumHairPlacement(a.shape,frame.body,hairAsset):undefined;
+ const hair=()=>a.premiumHair&&hairAsset&&hairFit?<svg className="puppet-layer puppet-hair premium-hair" {...hairFit} viewBox={`0 0 ${hairAsset.width} ${hairAsset.height}`} preserveAspectRatio="none" style={a.premiumHair===35?{filter:'grayscale(1) brightness(2.2) contrast(.6)'}:undefined}><image href={hairAsset.url} width={hairAsset.width} height={hairAsset.height}/></svg>:a.hair===7?<svg className="puppet-layer puppet-hair" aria-hidden="true" x="0" y="-128" width="256" height="384" viewBox={`${frame.body*256} ${a.shape*384} 256 384`} overflow="hidden"><image href={"/puppets/strips-v1/tuft-"+a.shape+".webp"} x="0" y={a.shape*384} width="768" height="384"/></svg>:a.hair>0?art('hair','hair',a.hair-1,a.shape*3+frame.body,6,18,0,-48):null;
  const iris=a.premiumEyes===36?[.08,.43,.52]:a.premiumEyes===37?[.43,.16,.56]:[.1,.4,.23];
  const premiumFace=a.premiumFace?PREMIUM_FACE_FORMS[a.premiumFace]:undefined;
  const featuresTransform=costume?'translate(128 128) scale(.80) translate(-128 -128)':undefined;
