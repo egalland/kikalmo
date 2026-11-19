@@ -85,3 +85,39 @@
  .textile-ui :is(.daily-custom,body.daily-typing .daily-section) .daily-score-note>span{display:none}
  .textile-ui .daily-custom .daily-puzzle,body.textile-ui.daily-typing .daily-puzzle{overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* These effects use the shared avatar clock and never cover the live facial opening. */
+.collection-effects{pointer-events:none}
+.collection-moving-part{transform-box:fill-box;transform-origin:center bottom}
+.felt-avatar[data-effects-motion=true] :is(.collection-leftTentacle,.collection-rightTentacle){animation:collection-tentacle 5.6s ease-in-out infinite}
+.felt-avatar[data-effects-motion=true] .collection-rightTentacle{animation-direction:reverse}
+.felt-avatar[data-effects-motion=true] :is(.collection-maskLeft,.collection-maskCenter,.collection-maskRight){transform-origin:center top;animation:collection-mask-turn 6s ease-in-out infinite}
+.felt-avatar[data-expression=victory] :is(.collection-maskLeft,.collection-maskCenter,.collection-maskRight){animation-duration:2s}
+.clock-door{transform-box:fill-box;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.clock-door-left{transform-origin:left center}.clock-door-right{transform-origin:right center}
+.clockwork-effects[data-effect-state=open] .clock-door-left{transform:scaleX(.08) skewY(-18deg)}
+.clockwork-effects[data-effect-state=open] .clock-door-right{transform:scaleX(.08) skewY(18deg)}
+.clock-bird{opacity:0;transform:translateY(18px);transition:transform .8s .3s,opacity .5s .3s}
+.clockwork-effects[data-effect-state=open] .clock-bird{opacity:1;transform:translateY(-16px)}
+.felt-avatar[data-effects-motion=true] .clock-gear{transform-box:fill-box;transform-origin:center;animation:collection-gear 9s linear infinite}
+.felt-avatar[data-effects-motion=true] .clock-gear-1{animation-direction:reverse}
+.felt-avatar[data-effects-motion=true] .clock-bird{animation:collection-bird 3s ease-in-out infinite}
+.abyss-wave{opacity:.18;transform-box:fill-box;transform-origin:center}
+.felt-avatar[data-effects-motion=true] .abyss-wave{animation:collection-wave 6s ease-out infinite}
+.abyss-effects[data-effect-state=open] .abyss-wave{opacity:.8;animation-duration:2s}
+.felt-avatar[data-effects-motion=true] .abyss-pearl{animation:collection-pearl 2.6s ease-in-out infinite}
+.felt-avatar[data-effects-motion=true][data-ultimate="163"] .ultimate-costume-motion{animation:collection-abyss-sway 6s ease-in-out infinite}
+.harlequin-cards{opacity:.5;transform-box:fill-box;transform-origin:center}
+.felt-avatar[data-effects-motion=true] .harlequin-cards{animation:collection-cards 5s ease-in-out infinite}
+.harlequin-effects[data-effect-state=open] .harlequin-cards{opacity:1;animation-duration:1.8s}
+.felt-avatar[data-effects-motion=true][data-ultimate="164"] .ultimate-costume-motion{animation:collection-harlequin-turn 6s ease-in-out infinite}
+@keyframes collection-gear{to{rotate:360deg}}
+@keyframes collection-tentacle{0%,100%{transform:rotate(-1.2deg) skewX(-.5deg)}50%{transform:rotate(1.2deg) skewX(.5deg)}}
+@keyframes collection-mask-turn{0%,100%{transform:rotate(-3deg) scaleX(.97)}50%{transform:rotate(3deg) scaleX(1)}}
+@keyframes collection-bird{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes collection-wave{0%{scale:.35;opacity:0}28%{opacity:.6}100%{scale:1.4;opacity:0}}
+@keyframes collection-pearl{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes collection-abyss-sway{0%,100%{transform:skewX(-.9deg)}50%{transform:skewX(.9deg) translateY(-2px)}}
+@keyframes collection-cards{0%,100%{rotate:-7deg;translate:0 0}50%{rotate:7deg;translate:0 -9px}}
+@keyframes collection-harlequin-turn{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.felt-avatar .collection-effects *,.felt-avatar .collection-moving-part,.felt-avatar[data-ultimate="163"] .ultimate-costume-motion,.felt-avatar[data-ultimate="164"] .ultimate-costume-motion{animation:none!important;transition:none!important}}

@@ -3,7 +3,7 @@ import {PREMIUM_FACE_FORMS,type Avatar} from './profile';
 type Box=[number,number,number,number];
 const table=framing as unknown as Record<string,Record<string,Box|null>>;
 /** Same visible silhouette height, independently of transparent canvas or rarity. */
-export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0,facewear?:{x:number;y:number;width:number;height:number},headwear?:{x:number;y:number;width:number;height:number}){
+export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:number;bounds:{x:number;y:number;width:number;height:number}},adornmentOffset=0,facewear?:{x:number;y:number;width:number;height:number},headwear?:{x:number;y:number;width:number;height:number},adornment?:{x:number;y:number;width:number;height:number}){
  const boxes:Box[]=[];const add=(box:Box|null|undefined,dy=0)=>{if(box)boxes.push([box[0],box[1]+dy,box[2],box[3]]);};
  if(costume)add([costume.x+costume.bounds.x*costume.scale,costume.y+costume.bounds.y*costume.scale,costume.bounds.width*costume.scale,costume.bounds.height*costume.scale]);
  else {
@@ -18,7 +18,7 @@ export function uniformAvatarStage(a:Avatar,costume?:{x:number;y:number;scale:nu
   if(headwear)add([headwear.x,headwear.y,headwear.width,headwear.height]);else if(a.headwear)addHead(table.shop[a.shape+':'+a.headwear]);
   if(facewear)add([facewear.x,facewear.y,facewear.width,facewear.height]);else if(a.facewear)addHead(table.shop[a.shape+':'+a.facewear]);
  }
- if(a.adornment)add(table.shop[a.shape+':'+a.adornment],adornmentOffset);
+ if(adornment)add([adornment.x,adornment.y,adornment.width,adornment.height]);else if(a.adornment)add(table.shop[a.shape+':'+a.adornment],adornmentOffset);
  const left=Math.min(...boxes.map(b=>b[0])),top=Math.min(...boxes.map(b=>b[1])),right=Math.max(...boxes.map(b=>b[0]+b[2])),bottom=Math.max(...boxes.map(b=>b[1]+b[3]));
  const height=Math.max(bottom-top,(right-left)/1.04)*1.09,width=height*1.04;
  return {x:(left+right-width)/2,y:(top+bottom-height)/2,width,height};

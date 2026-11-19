@@ -2574,5 +2574,2749 @@
         ]
       }
     }
+  },
+  {
+    "id": 120,
+    "key": "firmamentknight",
+    "url": "/puppets/costumes/firmamentknight.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 82,
+      "y": 27,
+      "width": 857,
+      "height": 976
+    },
+    "face": {
+      "x": 293,
+      "y": 158,
+      "width": 417,
+      "height": 333,
+      "pixels": 107060,
+      "seed": [
+        515,
+        158
+      ]
+    },
+    "sourceSha256": "2bf8d333a283bbd1c88849b283062e8cb73c2bed48d8f9c8419b590b2e4e6045",
+    "layout": {
+      "features": [
+        509.84,
+        319.505,
+        2.516
+      ],
+      "glasses": [
+        509.84,
+        352.805,
+        2.1155
+      ],
+      "masks": {
+        "94": [
+          349.2824,
+          141.3632,
+          0.5946
+        ],
+        "95": [
+          344.38,
+          141.357,
+          0.491
+        ],
+        "96": [
+          317.5186,
+          60.9305,
+          0.5878
+        ]
+      }
+    },
+    "stage": {
+      "x": -117.75819672131146,
+      "y": -28.215163934426243,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 121,
+    "key": "eclipselord",
+    "url": "/puppets/costumes/eclipselord.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 56,
+      "y": 12,
+      "width": 910,
+      "height": 1004
+    },
+    "face": {
+      "x": 309,
+      "y": 243,
+      "width": 404,
+      "height": 294,
+      "pixels": 96251,
+      "seed": [
+        470,
+        243
+      ]
+    },
+    "sourceSha256": "16e7c66bd533e553b9e30e1e0d997fbb11b215b0175bd4b0c2ae93242d380ea9",
+    "layout": {
+      "features": [
+        511,
+        385.59,
+        2.3333
+      ],
+      "glasses": [
+        519.08,
+        407.64,
+        2.0533
+      ],
+      "masks": {
+        "94": [
+          376.6,
+          228.3,
+          0.525
+        ],
+        "95": [
+          372.28,
+          228.3045,
+          0.4335
+        ],
+        "96": [
+          348.5843,
+          157.3252,
+          0.5189
+        ]
+      }
+    },
+    "stage": {
+      "x": -122,
+      "y": -61.18725099601596,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 122,
+    "key": "moonscavenger",
+    "url": "/puppets/costumes/moonscavenger.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 89,
+      "y": 9,
+      "width": 835,
+      "height": 1007
+    },
+    "face": {
+      "x": 290,
+      "y": 213,
+      "width": 427,
+      "height": 334,
+      "pixels": 109042,
+      "seed": [
+        502,
+        213
+      ]
+    },
+    "sourceSha256": "59b69979d9f9886792d4967e889a6d114aa7615019cdeb24b3a0d7ab390d3b0c",
+    "layout": {
+      "features": [
+        512.04,
+        374.99,
+        2.5554
+      ],
+      "glasses": [
+        512.04,
+        408.39,
+        2.135
+      ],
+      "masks": {
+        "94": [
+          350.8216,
+          196.3088,
+          0.5964
+        ],
+        "95": [
+          345.9,
+          196.2975,
+          0.4925
+        ],
+        "96": [
+          318.9865,
+          115.6682,
+          0.5895
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.62959285004965,
+      "y": -57.47368421052633,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 123,
+    "key": "spiceoracle",
+    "url": "/puppets/costumes/spiceoracle.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 37,
+      "y": 13,
+      "width": 951,
+      "height": 999
+    },
+    "face": {
+      "x": 318,
+      "y": 202,
+      "width": 385,
+      "height": 300,
+      "pixels": 90060,
+      "seed": [
+        496,
+        202
+      ]
+    },
+    "sourceSha256": "add3dccad241cdec10786342b36db35c6cafa79f6b7a3b7459749e3654c16980",
+    "layout": {
+      "features": [
+        518.2,
+        347.5,
+        2.3524
+      ],
+      "glasses": [
+        518.2,
+        377.5,
+        1.9532
+      ],
+      "masks": {
+        "94": [
+          373.3608,
+          187.0044,
+          0.5357
+        ],
+        "95": [
+          368.932,
+          186.9848,
+          0.4424
+        ],
+        "96": [
+          344.7665,
+          114.5722,
+          0.5295
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.07907907907907,
+      "y": -44.09609609609609,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 124,
+    "key": "sandnavigator",
+    "url": "/puppets/costumes/sandnavigator.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 78,
+      "y": 7,
+      "width": 870,
+      "height": 1011
+    },
+    "face": {
+      "x": 298,
+      "y": 218,
+      "width": 424,
+      "height": 317,
+      "pixels": 104277,
+      "seed": [
+        492,
+        218
+      ]
+    },
+    "sourceSha256": "e85be53a21fdb06d07c668ce2d9f3b8b7a9ffefeb97666bffa18b7c727c2ef01",
+    "layout": {
+      "features": [
+        518.48,
+        371.745,
+        2.5159
+      ],
+      "glasses": [
+        510,
+        395.52,
+        2.063
+      ],
+      "masks": {
+        "94": [
+          365.0784,
+          202.1412,
+          0.5661
+        ],
+        "95": [
+          360.432,
+          202.1598,
+          0.4674
+        ],
+        "96": [
+          334.8765,
+          125.6202,
+          0.5595
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.63501483679525,
+      "y": -56.12067260138477,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 125,
+    "key": "desertsentinel",
+    "url": "/puppets/costumes/desertsentinel.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 60,
+      "y": 6,
+      "width": 899,
+      "height": 1011
+    },
+    "face": {
+      "x": 305,
+      "y": 176,
+      "width": 407,
+      "height": 319,
+      "pixels": 102601,
+      "seed": [
+        515,
+        176
+      ]
+    },
+    "sourceSha256": "9ffd9e91fb0f99dab8365a970b8936c993053937465696a52e73ae511b3a8da6",
+    "layout": {
+      "features": [
+        516.64,
+        330.715,
+        2.5317
+      ],
+      "glasses": [
+        516.64,
+        362.615,
+        2.0946
+      ],
+      "masks": {
+        "94": [
+          362.6824,
+          160.0632,
+          0.5696
+        ],
+        "95": [
+          357.972,
+          160.0408,
+          0.4704
+        ],
+        "96": [
+          332.2497,
+          83.006,
+          0.5631
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.54500494559841,
+      "y": -37.92087042532145,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 126,
+    "key": "reefcaptain",
+    "url": "/puppets/costumes/reefcaptain.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 54,
+      "y": 13,
+      "width": 902,
+      "height": 1000
+    },
+    "face": {
+      "x": 324,
+      "y": 277,
+      "width": 366,
+      "height": 293,
+      "pixels": 83380,
+      "seed": [
+        503,
+        277
+      ]
+    },
+    "sourceSha256": "5385c6641120e56373bb6c2b023cd6a76494ee379ac94d5c10740788a8c3a819",
+    "layout": {
+      "features": [
+        514.32,
+        411.78,
+        2.2975
+      ],
+      "glasses": [
+        514.32,
+        441.08,
+        1.9103
+      ],
+      "masks": {
+        "94": [
+          373.0608,
+          262.3544,
+          0.5232
+        ],
+        "95": [
+          368.76,
+          262.364,
+          0.432
+        ],
+        "96": [
+          345.1164,
+          191.5875,
+          0.5172
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.91999999999999,
+      "y": -76.82999999999998,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 127,
+    "key": "ghostcorsair",
+    "url": "/puppets/costumes/ghostcorsair.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 45,
+      "y": 16,
+      "width": 939,
+      "height": 998
+    },
+    "face": {
+      "x": 326,
+      "y": 261,
+      "width": 360,
+      "height": 290,
+      "pixels": 82002,
+      "seed": [
+        489,
+        261
+      ]
+    },
+    "sourceSha256": "98e19b65dc5711a023fb17031dabab9f28d2676c4875bb85c454bbcc8c45b1c3",
+    "layout": {
+      "features": [
+        506,
+        401.65,
+        2.2463
+      ],
+      "glasses": [
+        506,
+        430.65,
+        1.879
+      ],
+      "masks": {
+        "94": [
+          373.4176,
+          246.4868,
+          0.5179
+        ],
+        "95": [
+          369.168,
+          246.5052,
+          0.4276
+        ],
+        "96": [
+          345.7753,
+          176.464,
+          0.5119
+        ]
+      }
+    },
+    "stage": {
+      "x": -118.08216432865731,
+      "y": -67.75951903807615,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 128,
+    "key": "tideoracle",
+    "url": "/puppets/costumes/tideoracle.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 118,
+      "y": 8,
+      "width": 787,
+      "height": 1008
+    },
+    "face": {
+      "x": 309,
+      "y": 213,
+      "width": 400,
+      "height": 356,
+      "pixels": 104230,
+      "seed": [
+        494,
+        213
+      ]
+    },
+    "sourceSha256": "bd7cc6d7c229ff2386b1fe34eaa5997a273ce6a33fd8bee3c3c82b0aeb4ae55a",
+    "layout": {
+      "features": [
+        517,
+        385.66,
+        2.5542
+      ],
+      "glasses": [
+        517,
+        421.26,
+        2.0585
+      ],
+      "masks": {
+        "94": [
+          346.2608,
+          195.2044,
+          0.6357
+        ],
+        "95": [
+          341.032,
+          195.2123,
+          0.5249
+        ],
+        "96": [
+          312.3108,
+          109.2254,
+          0.6284
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.85912698412699,
+      "y": -62.781746031746025,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 129,
+    "key": "cloudclockmaker",
+    "url": "/puppets/costumes/cloudclockmaker.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 153,
+      "y": 4,
+      "width": 700,
+      "height": 1017
+    },
+    "face": {
+      "x": 319,
+      "y": 316,
+      "width": 359,
+      "height": 268,
+      "pixels": 73105,
+      "seed": [
+        551,
+        316
+      ]
+    },
+    "sourceSha256": "952adb0161733d22b597ccc223e0c251486cd8c89d6315a11372d6570465465e",
+    "layout": {
+      "features": [
+        498.5,
+        445.98,
+        2.1015
+      ],
+      "glasses": [
+        505.68,
+        466.08,
+        1.8207
+      ],
+      "masks": {
+        "94": [
+          375.9784,
+          302.5912,
+          0.4786
+        ],
+        "95": [
+          372.036,
+          302.5904,
+          0.3952
+        ],
+        "96": [
+          350.451,
+          237.9068,
+          0.473
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.9646017699115,
+      "y": -89.73058013765979,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 130,
+    "key": "gearbaron",
+    "url": "/puppets/costumes/gearbaron.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 129,
+      "y": 6,
+      "width": 766,
+      "height": 1010
+    },
+    "face": {
+      "x": 341,
+      "y": 276,
+      "width": 334,
+      "height": 270,
+      "pixels": 68716,
+      "seed": [
+        505,
+        276
+      ]
+    },
+    "sourceSha256": "a7fd8e39ce9acd9f4294431e9739333eaa6045e8a85fa2e8f535b76c316a0b9e",
+    "layout": {
+      "features": [
+        514.68,
+        406.95,
+        2.0143
+      ],
+      "glasses": [
+        514.68,
+        433.95,
+        1.6944
+      ],
+      "masks": {
+        "94": [
+          384.5824,
+          262.5132,
+          0.4821
+        ],
+        "95": [
+          380.608,
+          262.5087,
+          0.3981
+        ],
+        "96": [
+          358.8242,
+          197.2926,
+          0.4766
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.17821782178217,
+      "y": -72.45544554455446,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 131,
+    "key": "zephyrpilot",
+    "url": "/puppets/costumes/zephyrpilot.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 82,
+      "y": 11,
+      "width": 856,
+      "height": 1004
+    },
+    "face": {
+      "x": 280,
+      "y": 247,
+      "width": 447,
+      "height": 310,
+      "pixels": 110243,
+      "seed": [
+        511,
+        247
+      ]
+    },
+    "sourceSha256": "69e07b00192709f80613dd075992cd1c32103d18fa0ce64e0bf45c102a92ee4d",
+    "layout": {
+      "features": [
+        503.5,
+        405.1,
+        2.4603
+      ],
+      "glasses": [
+        503.5,
+        428.35,
+        2.1651
+      ],
+      "masks": {
+        "94": [
+          361.7784,
+          231.4912,
+          0.5536
+        ],
+        "95": [
+          357.228,
+          231.5017,
+          0.4571
+        ],
+        "96": [
+          332.2264,
+          156.6355,
+          0.5472
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.0219123505976,
+      "y": -67.1434262948207,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 132,
+    "key": "nileoracle",
+    "url": "/puppets/costumes/nileoracle.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 66,
+      "y": 23,
+      "width": 892,
+      "height": 986
+    },
+    "face": {
+      "x": 300,
+      "y": 187,
+      "width": 415,
+      "height": 317,
+      "pixels": 103774,
+      "seed": [
+        496,
+        187
+      ]
+    },
+    "sourceSha256": "11eb0722f0a38a8f5f45aa05c26df1c9170621edf47ba53cf9cb31ba6ad3bfdd",
+    "layout": {
+      "features": [
+        515.8,
+        332.82,
+        2.5159
+      ],
+      "glasses": [
+        515.8,
+        364.52,
+        2.0932
+      ],
+      "masks": {
+        "94": [
+          362.5784,
+          171.1412,
+          0.5661
+        ],
+        "95": [
+          357.932,
+          171.1598,
+          0.4674
+        ],
+        "96": [
+          332.3765,
+          94.6202,
+          0.5595
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.90060851926978,
+      "y": -38.456389452332644,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 133,
+    "key": "tombguardian",
+    "url": "/puppets/costumes/tombguardian.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 155,
+      "y": 12,
+      "width": 714,
+      "height": 1001
+    },
+    "face": {
+      "x": 314,
+      "y": 324,
+      "width": 395,
+      "height": 293,
+      "pixels": 90951,
+      "seed": [
+        481,
+        324
+      ]
+    },
+    "sourceSha256": "a7a8522b4ec19d139313a4c1ca18678c6c4299f0ab154f2cdcc2beab8ba0e9e4",
+    "layout": {
+      "features": [
+        511.5,
+        458.78,
+        2.3254
+      ],
+      "glasses": [
+        511.5,
+        488.08,
+        1.9626
+      ],
+      "masks": {
+        "94": [
+          377.5608,
+          309.3544,
+          0.5232
+        ],
+        "95": [
+          373.26,
+          309.364,
+          0.432
+        ],
+        "96": [
+          349.6164,
+          238.5875,
+          0.5172
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.77022977022978,
+      "y": -98.6993006993007,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 134,
+    "key": "sunsov",
+    "url": "/puppets/costumes/sunsov.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 50,
+      "y": 12,
+      "width": 921,
+      "height": 998
+    },
+    "face": {
+      "x": 344,
+      "y": 248,
+      "width": 329,
+      "height": 295,
+      "pixels": 70836,
+      "seed": [
+        492,
+        248
+      ]
+    },
+    "sourceSha256": "220a324214c7b2db4440a16a7722ec37c8d081f0dbd83c12915dfdac07bc9006",
+    "layout": {
+      "features": [
+        515.08,
+        398.45,
+        2.0884
+      ],
+      "glasses": [
+        515.08,
+        420.575,
+        1.6691
+      ],
+      "masks": {
+        "94": [
+          373.6392,
+          233.2456,
+          0.5268
+        ],
+        "95": [
+          369.3,
+          233.245,
+          0.435
+        ],
+        "96": [
+          345.5209,
+          162.0181,
+          0.5207
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.07815631262525,
+      "y": -64.76352705410821,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 135,
+    "key": "ravenpilgrim",
+    "url": "/puppets/costumes/ravenpilgrim.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 43,
+      "y": 8,
+      "width": 930,
+      "height": 1007
+    },
+    "face": {
+      "x": 306,
+      "y": 237,
+      "width": 405,
+      "height": 312,
+      "pixels": 100071,
+      "seed": [
+        495,
+        237
+      ]
+    },
+    "sourceSha256": "33ec33d8f8e8d02d463be1db4375eec228de4fcb4b2693df8812e87c0eb4ccb1",
+    "layout": {
+      "features": [
+        516.6,
+        380.52,
+        2.4762
+      ],
+      "glasses": [
+        516.6,
+        411.72,
+        2.0843
+      ],
+      "masks": {
+        "94": [
+          365.8824,
+          221.4132,
+          0.5571
+        ],
+        "95": [
+          361.268,
+          221.3827,
+          0.4601
+        ],
+        "96": [
+          336.1309,
+          146.0661,
+          0.5507
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.2284011916584,
+      "y": -63.86891757696125,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 136,
+    "key": "runekeeper",
+    "url": "/puppets/costumes/runekeeper.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 64,
+      "y": 13,
+      "width": 896,
+      "height": 1001
+    },
+    "face": {
+      "x": 345,
+      "y": 177,
+      "width": 334,
+      "height": 301,
+      "pixels": 71495,
+      "seed": [
+        502,
+        177
+      ]
+    },
+    "sourceSha256": "30fe32a6535566ab60efd6c55f26e820156f46e7a6fb8f48c959bfbca25290df",
+    "layout": {
+      "features": [
+        512,
+        338.035,
+        2.0449
+      ],
+      "glasses": [
+        518.68,
+        353.085,
+        1.6456
+      ],
+      "masks": {
+        "94": [
+          374.4,
+          161.95,
+          0.5375
+        ],
+        "95": [
+          369.984,
+          161.9626,
+          0.4438
+        ],
+        "96": [
+          345.7031,
+          89.2651,
+          0.5313
+        ]
+      }
+    },
+    "stage": {
+      "x": -122,
+      "y": -32.52547452547452,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 137,
+    "key": "icejarl",
+    "url": "/puppets/costumes/icejarl.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 16,
+      "y": 5,
+      "width": 990,
+      "height": 1015
+    },
+    "face": {
+      "x": 333,
+      "y": 199,
+      "width": 356,
+      "height": 324,
+      "pixels": 85031,
+      "seed": [
+        504,
+        199
+      ]
+    },
+    "sourceSha256": "cf3cf81fad8aa51a662e0543103f1b89fbc73714ce86ae7196dba54c74e045fa",
+    "layout": {
+      "features": [
+        518.12,
+        364.24,
+        2.2937
+      ],
+      "glasses": [
+        518.12,
+        388.54,
+        1.8321
+      ],
+      "masks": {
+        "94": [
+          362.8784,
+          182.7912,
+          0.5786
+        ],
+        "95": [
+          358.136,
+          182.8179,
+          0.4777
+        ],
+        "96": [
+          331.9953,
+          104.56,
+          0.5719
+        ]
+      }
+    },
+    "stage": {
+      "x": -122,
+      "y": -49.33990147783251,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 138,
+    "key": "lanternspirit",
+    "url": "/puppets/costumes/lanternspirit.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 109,
+      "y": 7,
+      "width": 799,
+      "height": 1008
+    },
+    "face": {
+      "x": 299,
+      "y": 253,
+      "width": 413,
+      "height": 319,
+      "pixels": 106011,
+      "seed": [
+        483,
+        253
+      ]
+    },
+    "sourceSha256": "fcb21cf4a82f2cd234380b389246749b1b57a0bac3f703bd28316927b931d85f",
+    "layout": {
+      "features": [
+        505.5,
+        407.715,
+        2.5317
+      ],
+      "glasses": [
+        513.76,
+        431.64,
+        2.1557
+      ],
+      "masks": {
+        "94": [
+          359.6824,
+          237.0632,
+          0.5696
+        ],
+        "95": [
+          354.972,
+          237.0408,
+          0.4704
+        ],
+        "96": [
+          329.2497,
+          160.006,
+          0.5631
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.63095238095238,
+      "y": -73.04960317460319,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 139,
+    "key": "mistfox",
+    "url": "/puppets/costumes/mistfox.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 16,
+      "y": 7,
+      "width": 995,
+      "height": 1002
+    },
+    "face": {
+      "x": 335,
+      "y": 231,
+      "width": 356,
+      "height": 281,
+      "pixels": 73285,
+      "seed": [
+        562,
+        231
+      ]
+    },
+    "sourceSha256": "ffba5c9a94e39f3b7c2ac9d2ba82af8be1f3c3e08e9b557c8940e48f65491e64",
+    "layout": {
+      "features": [
+        520.12,
+        381.335,
+        2.0161
+      ],
+      "glasses": [
+        513,
+        395.385,
+        1.78
+      ],
+      "masks": {
+        "94": [
+          384.5392,
+          216.9456,
+          0.5018
+        ],
+        "95": [
+          380.424,
+          216.9661,
+          0.4143
+        ],
+        "96": [
+          357.752,
+          149.0936,
+          0.496
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.77045908183635,
+      "y": -55.33532934131736,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 140,
+    "key": "petalssamurai",
+    "url": "/puppets/costumes/petalssamurai.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 84,
+      "y": 9,
+      "width": 855,
+      "height": 1007
+    },
+    "face": {
+      "x": 323,
+      "y": 268,
+      "width": 372,
+      "height": 281,
+      "pixels": 80031,
+      "seed": [
+        444,
+        268
+      ]
+    },
+    "sourceSha256": "fc6eaed6721acbec15bc99d3e312e4cdb91ee18350c5922e676ce203a1e79439",
+    "layout": {
+      "features": [
+        509,
+        404.285,
+        2.2034
+      ],
+      "glasses": [
+        509,
+        425.36,
+        1.8823
+      ],
+      "masks": {
+        "94": [
+          380.5392,
+          253.9456,
+          0.5018
+        ],
+        "95": [
+          376.424,
+          253.9661,
+          0.4143
+        ],
+        "96": [
+          353.752,
+          186.0936,
+          0.496
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.85799404170803,
+      "y": -70.49255213505464,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 141,
+    "key": "networkmessenger",
+    "url": "/puppets/costumes/networkmessenger.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 107,
+      "y": 17,
+      "width": 813,
+      "height": 994
+    },
+    "face": {
+      "x": 342,
+      "y": 205,
+      "width": 335,
+      "height": 260,
+      "pixels": 65812,
+      "seed": [
+        506,
+        205
+      ]
+    },
+    "sourceSha256": "d185678d9f373aceadc32f2c6aa7169a1b8b26de18ea3e44095c93f52ba84372",
+    "layout": {
+      "features": [
+        509.5,
+        350.6,
+        1.8159
+      ],
+      "glasses": [
+        509.5,
+        357.1,
+        1.4299
+      ],
+      "masks": {
+        "94": [
+          390.6392,
+          191.9956,
+          0.4643
+        ],
+        "95": [
+          386.812,
+          191.9918,
+          0.3834
+        ],
+        "96": [
+          365.8643,
+          129.2292,
+          0.4589
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.14889336016094,
+      "y": -35.16297786720324,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 142,
+    "key": "neonhunter",
+    "url": "/puppets/costumes/neonhunter.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 152,
+      "y": 5,
+      "width": 721,
+      "height": 1003
+    },
+    "face": {
+      "x": 318,
+      "y": 179,
+      "width": 384,
+      "height": 327,
+      "pixels": 94445,
+      "seed": [
+        517,
+        179
+      ]
+    },
+    "sourceSha256": "b2bb36cf4310c4d8de33c0b8907f1b3c7186ccec61a811da4934f793d1e0357d",
+    "layout": {
+      "features": [
+        517.68,
+        345.77,
+        2.3461
+      ],
+      "glasses": [
+        517.68,
+        370.295,
+        1.9762
+      ],
+      "masks": {
+        "94": [
+          360.5216,
+          162.6588,
+          0.5839
+        ],
+        "95": [
+          355.696,
+          162.6394,
+          0.4822
+        ],
+        "96": [
+          329.3364,
+          83.6835,
+          0.5772
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.85343968095714,
+      "y": -42.785643070787614,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 143,
+    "key": "digitalghost",
+    "url": "/puppets/costumes/digitalghost.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 118,
+      "y": 8,
+      "width": 787,
+      "height": 1011
+    },
+    "face": {
+      "x": 299,
+      "y": 204,
+      "width": 418,
+      "height": 345,
+      "pixels": 112811,
+      "seed": [
+        486,
+        204
+      ]
+    },
+    "sourceSha256": "fd44e7c8238c7d9e190a343e67321bbfcdc300fd7f03486f5bd96c8e6c6d01dd",
+    "layout": {
+      "features": [
+        508,
+        371.325,
+        2.6067
+      ],
+      "glasses": [
+        508,
+        405.825,
+        2.1818
+      ],
+      "masks": {
+        "94": [
+          350.2784,
+          186.7412,
+          0.6161
+        ],
+        "95": [
+          345.216,
+          186.7549,
+          0.5087
+        ],
+        "96": [
+          317.383,
+          103.4244,
+          0.609
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.40751730959445,
+      "y": -55.665677546983204,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 144,
+    "key": "velvetcount",
+    "url": "/puppets/costumes/velvetcount.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 72,
+      "y": 12,
+      "width": 876,
+      "height": 998
+    },
+    "face": {
+      "x": 317,
+      "y": 175,
+      "width": 378,
+      "height": 348,
+      "pixels": 98979,
+      "seed": [
+        465,
+        175
+      ]
+    },
+    "sourceSha256": "f0f45007baa08b2610d73244832b420f7fc6b1665a9d419c0631bd60c3cf714b",
+    "layout": {
+      "features": [
+        513.56,
+        378.58,
+        2.099
+      ],
+      "glasses": [
+        506,
+        378.58,
+        1.724
+      ],
+      "masks": {
+        "94": [
+          346.9216,
+          157.6088,
+          0.6214
+        ],
+        "95": [
+          341.808,
+          157.6137,
+          0.5131
+        ],
+        "96": [
+          328.2327,
+          109.6024,
+          0.5921
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.15631262525051,
+      "y": -43.330661322645284,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 145,
+    "key": "labcreature",
+    "url": "/puppets/costumes/labcreature.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 101,
+      "y": 18,
+      "width": 821,
+      "height": 994
+    },
+    "face": {
+      "x": 291,
+      "y": 240,
+      "width": 422,
+      "height": 312,
+      "pixels": 103556,
+      "seed": [
+        465,
+        240
+      ]
+    },
+    "sourceSha256": "e2d7d6fb72d2958d78ba40e57b6e884d25f37dc7730884a0acaa0f85a139ed4f",
+    "layout": {
+      "features": [
+        502,
+        391.32,
+        2.4762
+      ],
+      "glasses": [
+        510.44,
+        414.72,
+        2.1493
+      ],
+      "masks": {
+        "94": [
+          359.3824,
+          224.4132,
+          0.5571
+        ],
+        "95": [
+          354.768,
+          224.3827,
+          0.4601
+        ],
+        "96": [
+          329.6309,
+          149.0661,
+          0.5507
+        ]
+      }
+    },
+    "stage": {
+      "x": -117.60362173038232,
+      "y": -62.929577464788736,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 146,
+    "key": "moonwolf",
+    "url": "/puppets/costumes/moonwolf.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 106,
+      "y": 12,
+      "width": 793,
+      "height": 999
+    },
+    "face": {
+      "x": 296,
+      "y": 253,
+      "width": 417,
+      "height": 348,
+      "pixels": 105996,
+      "seed": [
+        489,
+        253
+      ]
+    },
+    "sourceSha256": "a2de08a3de6216457fb489052010ff811d829f83fc511c88bc1ee459a88a6057",
+    "layout": {
+      "features": [
+        504.5,
+        413.08,
+        2.4968
+      ],
+      "glasses": [
+        512.84,
+        439.18,
+        2.146
+      ],
+      "masks": {
+        "94": [
+          345.4216,
+          235.6088,
+          0.6214
+        ],
+        "95": [
+          340.308,
+          235.6137,
+          0.5131
+        ],
+        "96": [
+          312.2554,
+          151.5927,
+          0.6142
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.92092092092093,
+      "y": -79.0910910910911,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 147,
+    "key": "coralmonarch",
+    "url": "/puppets/costumes/coralmonarch.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 58,
+      "y": 6,
+      "width": 910,
+      "height": 1009
+    },
+    "face": {
+      "x": 316,
+      "y": 266,
+      "width": 387,
+      "height": 299,
+      "pixels": 90001,
+      "seed": [
+        497,
+        266
+      ]
+    },
+    "sourceSha256": "e4a1cad48627533b5b7ce0f2aa3161f38be9a2ad7b2c5c19f0d2272e9b8045b2",
+    "layout": {
+      "features": [
+        517.24,
+        411.015,
+        2.3445
+      ],
+      "glasses": [
+        517.24,
+        440.915,
+        1.9633
+      ],
+      "masks": {
+        "94": [
+          372.8216,
+          251.0588,
+          0.5339
+        ],
+        "95": [
+          368.412,
+          251.0443,
+          0.4409
+        ],
+        "96": [
+          344.2986,
+          178.8345,
+          0.5278
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.404360753221,
+      "y": -74.68979187314173,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 148,
+    "key": "celestialjellyfish",
+    "url": "/puppets/costumes/celestialjellyfish.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 53,
+      "y": 36,
+      "width": 918,
+      "height": 961
+    },
+    "face": {
+      "x": 291,
+      "y": 245,
+      "width": 433,
+      "height": 322,
+      "pixels": 108650,
+      "seed": [
+        485,
+        245
+      ]
+    },
+    "sourceSha256": "945bade91222e6c6ab53006b72a2d0f1026209d1035df744c9811b9c5c138ab6",
+    "generationAdjustment": "Opaque matte felt, no aura/fog/bloom/glow, crisp alpha margin and broad empty oval aperture. Regenerated after initial halo failed visual review.",
+    "generationPrompt": "Use case: stylized-concept. Production asset for Kikalmo, a charming premium 3D needle-felted wool avatar costume. ONE SINGLE COSTUME only, completely isolated on TRUE TRANSPARENT background. Straight frontal orthographic view, head and shoulders bust ending at the waist, no feet. Tactile dense wool fibers, stitched seams, tiny refined ornaments, warm soft studio light, sophisticated toy craftsmanship. The costume is an EMPTY wearable shell: a LARGE CLOSED OVAL FACE APERTURE centered at approximately 50% canvas width and 39% canvas height, at least 34% canvas width and 30% canvas height, transparent alpha THROUGH the opening. Hair or hood forms a continuous closed border around this aperture. NO skin, NO face, NO eyes, NO nose, NO mouth inside the aperture, NO black fill or fabric fill. Keep the hole truly empty and transparent for a live animated avatar face. Keep all costume silhouette inside the canvas with at least 5% transparent margin. No pedestal, no floor, no drop shadow outside the object, no scene, no text, no labels, no watermark. Large square composition, approximately 1024x1024. Subject: opaque matte layered lavender and pale turquoise needle-felted jellyfish hood around a LARGE OPEN FACE WINDOW, soft scalloped bell, flowing textile tentacle strands around the shoulders. Crucial refinement: the entire object has a crisp closed opaque felt silhouette with at least 8% completely transparent margin on every side. Absolutely NO aura, NO fog, NO bloom, NO mist, NO halos, NO external glow. A broad empty oval face window with fully transparent center, at least 36% canvas width. No tentacles or threads within the aperture.",
+    "layout": {
+      "features": [
+        516.16,
+        393.12,
+        2.5556
+      ],
+      "glasses": [
+        516.16,
+        425.32,
+        2.1569
+      ],
+      "masks": {
+        "94": [
+          360.3,
+          228.9,
+          0.575
+        ],
+        "95": [
+          355.564,
+          228.8996,
+          0.4748
+        ],
+        "96": [
+          329.5908,
+          151.1294,
+          0.5684
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.84599375650365,
+      "y": -65.10718002081165,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 149,
+    "key": "wreckguardian",
+    "url": "/puppets/costumes/wreckguardian.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 67,
+      "y": 12,
+      "width": 888,
+      "height": 1000
+    },
+    "face": {
+      "x": 298,
+      "y": 208,
+      "width": 420,
+      "height": 330,
+      "pixels": 108182,
+      "seed": [
+        502,
+        208
+      ]
+    },
+    "sourceSha256": "2bb5a49afed6883fa0952bf4a7ac88c8894eefb7f2b07949f3ad6959dc4de165",
+    "layout": {
+      "features": [
+        516.4,
+        368.05,
+        2.5876
+      ],
+      "glasses": [
+        516.4,
+        401.05,
+        2.1307
+      ],
+      "masks": {
+        "94": [
+          357.1392,
+          191.4956,
+          0.5893
+        ],
+        "95": [
+          352.288,
+          191.4982,
+          0.4866
+        ],
+        "96": [
+          325.6775,
+          111.807,
+          0.5825
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.62,
+      "y": -54.06,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 150,
+    "key": "hotelconcierge",
+    "url": "/puppets/costumes/hotelconcierge.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 143,
+      "y": 14,
+      "width": 730,
+      "height": 999
+    },
+    "face": {
+      "x": 331,
+      "y": 210,
+      "width": 356,
+      "height": 318,
+      "pixels": 81935,
+      "seed": [
+        532,
+        210
+      ]
+    },
+    "sourceSha256": "642b28c4f17294a4a22409c64bc641cadd3986aaee3634a1a7891f4f58fadedd",
+    "layout": {
+      "features": [
+        516.12,
+        372.18,
+        2.2512
+      ],
+      "glasses": [
+        516.12,
+        396.03,
+        1.8321
+      ],
+      "masks": {
+        "94": [
+          363.6176,
+          194.0868,
+          0.5679
+        ],
+        "95": [
+          358.952,
+          194.1003,
+          0.4689
+        ],
+        "96": [
+          333.3131,
+          117.3131,
+          0.5613
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.46046046046047,
+      "y": -51.463463463463455,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 151,
+    "key": "redpavilionhost",
+    "url": "/puppets/costumes/redpavilionhost.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 31,
+      "y": 9,
+      "width": 954,
+      "height": 1007
+    },
+    "face": {
+      "x": 299,
+      "y": 180,
+      "width": 414,
+      "height": 346,
+      "pixels": 117185,
+      "seed": [
+        455,
+        180
+      ]
+    },
+    "sourceSha256": "06e8a682413868a2111068a2866f0e4562e813ec6050890edd00f943e325f95c",
+    "layout": {
+      "features": [
+        506,
+        347.81,
+        2.746
+      ],
+      "glasses": [
+        514.28,
+        382.41,
+        2.282
+      ],
+      "masks": {
+        "94": [
+          347.8176,
+          162.6868,
+          0.6179
+        ],
+        "95": [
+          342.736,
+          162.6954,
+          0.5102
+        ],
+        "96": [
+          314.8509,
+          79.1621,
+          0.6107
+        ]
+      }
+    },
+    "stage": {
+      "x": -121.08639523336643,
+      "y": -45.14001986097321,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 152,
+    "key": "dreamtraveller",
+    "url": "/puppets/costumes/dreamtraveller.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 88,
+      "y": 11,
+      "width": 862,
+      "height": 1000
+    },
+    "face": {
+      "x": 321,
+      "y": 206,
+      "width": 343,
+      "height": 276,
+      "pixels": 73387,
+      "seed": [
+        437,
+        206
+      ]
+    },
+    "sourceSha256": "191dd822e69f361b1f4fe97b9ffc346a8ccc38aa2a3f6e27bf623a288b512c2a",
+    "layout": {
+      "features": [
+        492.5,
+        339.86,
+        2.1116
+      ],
+      "glasses": [
+        499.36,
+        367.46,
+        1.7903
+      ],
+      "masks": {
+        "94": [
+          366.3176,
+          192.1868,
+          0.4929
+        ],
+        "95": [
+          362.26,
+          192.189,
+          0.407
+        ],
+        "96": [
+          340.0064,
+          125.5395,
+          0.4872
+        ]
+      }
+    },
+    "stage": {
+      "x": -109.81,
+      "y": -41.18000000000001,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 153,
+    "key": "ringmaster",
+    "url": "/puppets/costumes/ringmaster.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 113,
+      "y": 6,
+      "width": 798,
+      "height": 1012
+    },
+    "face": {
+      "x": 339,
+      "y": 271,
+      "width": 335,
+      "height": 275,
+      "pixels": 71954,
+      "seed": [
+        507,
+        271
+      ]
+    },
+    "sourceSha256": "80ce0cb143e996bc204f8fef9c395186a23ca24a72aea730e5f0d5b3778b074d",
+    "layout": {
+      "features": [
+        513.2,
+        404.375,
+        2.1563
+      ],
+      "glasses": [
+        513.2,
+        431.875,
+        1.773
+      ],
+      "masks": {
+        "94": [
+          380.7784,
+          257.2412,
+          0.4911
+        ],
+        "95": [
+          376.74,
+          257.2485,
+          0.4055
+        ],
+        "96": [
+          354.5698,
+          190.8466,
+          0.4854
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.5,
+      "y": -70.95454545454547,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 154,
+    "key": "nocturnalpuppeteer",
+    "url": "/puppets/costumes/nocturnalpuppeteer.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 81,
+      "y": 7,
+      "width": 856,
+      "height": 1012
+    },
+    "face": {
+      "x": 316,
+      "y": 197,
+      "width": 362,
+      "height": 319,
+      "pixels": 81910,
+      "seed": [
+        529,
+        197
+      ]
+    },
+    "sourceSha256": "47d37c9accae57b2e700921b8460fe4e60c03c402ad943b56e2372818796a802",
+    "layout": {
+      "features": [
+        504.24,
+        367.665,
+        2.1672
+      ],
+      "glasses": [
+        504.24,
+        383.615,
+        1.8365
+      ],
+      "masks": {
+        "94": [
+          351.1824,
+          181.0632,
+          0.5696
+        ],
+        "95": [
+          346.472,
+          181.0408,
+          0.4704
+        ],
+        "96": [
+          320.7497,
+          127.931,
+          0.5631
+        ]
+      }
+    },
+    "stage": {
+      "x": -116.54545454545456,
+      "y": -46.863636363636346,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 155,
+    "key": "lunarharlequin",
+    "url": "/puppets/costumes/lunarharlequin.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 78,
+      "y": 10,
+      "width": 857,
+      "height": 1002
+    },
+    "face": {
+      "x": 295,
+      "y": 238,
+      "width": 405,
+      "height": 339,
+      "pixels": 99579,
+      "seed": [
+        470,
+        238
+      ]
+    },
+    "sourceSha256": "d617890cbe481f809f205cbddd4e11188ee2e1294c857f48d4da9cda12378462",
+    "layout": {
+      "features": [
+        497.5,
+        410.89,
+        2.4645
+      ],
+      "glasses": [
+        505.6,
+        436.315,
+        2.025
+      ],
+      "masks": {
+        "94": [
+          342.5176,
+          221.0368,
+          0.6054
+        ],
+        "95": [
+          337.532,
+          221.0373,
+          0.4999
+        ],
+        "96": [
+          310.2008,
+          139.1774,
+          0.5984
+        ]
+      }
+    },
+    "stage": {
+      "x": -117.8682634730539,
+      "y": -70.48502994011977,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 156,
+    "key": "streetronin",
+    "url": "/puppets/costumes/streetronin.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 100,
+      "y": 11,
+      "width": 819,
+      "height": 1000
+    },
+    "face": {
+      "x": 296,
+      "y": 204,
+      "width": 428,
+      "height": 343,
+      "pixels": 114547,
+      "seed": [
+        514,
+        204
+      ]
+    },
+    "sourceSha256": "825d69758b8620b48a0cc5aee8f2793a6d71d22b9f9f6034dd059a394f6738ae",
+    "layout": {
+      "features": [
+        518.56,
+        370.355,
+        2.6896
+      ],
+      "glasses": [
+        518.56,
+        404.655,
+        2.234
+      ],
+      "masks": {
+        "94": [
+          353.2,
+          186.85,
+          0.6125
+        ],
+        "95": [
+          348.144,
+          186.8366,
+          0.5058
+        ],
+        "96": [
+          320.5098,
+          104.0386,
+          0.6054
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.23000000000002,
+      "y": -55.670000000000016,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 157,
+    "key": "chromemercenary",
+    "url": "/puppets/costumes/chromemercenary.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 82,
+      "y": 9,
+      "width": 846,
+      "height": 997
+    },
+    "face": {
+      "x": 306,
+      "y": 184,
+      "width": 398,
+      "height": 322,
+      "pixels": 98559,
+      "seed": [
+        508,
+        184
+      ]
+    },
+    "sourceSha256": "2f58b5d266f1d5bd666e6a70f235fea1c6a230a9db7c5692338cde3e793b549f",
+    "layout": {
+      "features": [
+        505,
+        348.22,
+        2.3716
+      ],
+      "glasses": [
+        512.96,
+        372.37,
+        2.0191
+      ],
+      "masks": {
+        "94": [
+          357.8,
+          167.9,
+          0.575
+        ],
+        "95": [
+          353.064,
+          167.8996,
+          0.4748
+        ],
+        "96": [
+          327.0908,
+          90.1294,
+          0.5684
+        ]
+      }
+    },
+    "stage": {
+      "x": -122,
+      "y": -43.02507522567703,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 158,
+    "key": "frequencyidol",
+    "url": "/puppets/costumes/frequencyidol.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 55,
+      "y": 12,
+      "width": 914,
+      "height": 1000
+    },
+    "face": {
+      "x": 296,
+      "y": 200,
+      "width": 393,
+      "height": 305,
+      "pixels": 91442,
+      "seed": [
+        475,
+        200
+      ]
+    },
+    "sourceSha256": "7a654a9a82cd8a3614215bcce4583c431ac8c68afc6111740e0eda1103b26f4d",
+    "layout": {
+      "features": [
+        492.5,
+        355.55,
+        2.2463
+      ],
+      "glasses": [
+        484.64,
+        378.425,
+        1.8787
+      ],
+      "masks": {
+        "94": [
+          353.0824,
+          184.7632,
+          0.5446
+        ],
+        "95": [
+          348.596,
+          184.7619,
+          0.4497
+        ],
+        "96": [
+          323.9808,
+          111.0814,
+          0.5384
+        ]
+      }
+    },
+    "stage": {
+      "x": -113.03,
+      "y": -44.629999999999995,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 159,
+    "key": "unspeakablearchivist",
+    "url": "/puppets/costumes/unspeakablearchivist.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 62,
+      "y": 10,
+      "width": 899,
+      "height": 1006
+    },
+    "face": {
+      "x": 310,
+      "y": 249,
+      "width": 388,
+      "height": 296,
+      "pixels": 89485,
+      "seed": [
+        501,
+        249
+      ]
+    },
+    "sourceSha256": "4cfcfcb9c21e0a5e50c2ca5161470bee985390ddd8569fdc20172d6db7505190",
+    "layout": {
+      "features": [
+        504,
+        385.16,
+        2.321
+      ],
+      "glasses": [
+        511.76,
+        414.76,
+        1.9545
+      ],
+      "masks": {
+        "94": [
+          368.6784,
+          234.1912,
+          0.5286
+        ],
+        "95": [
+          364.32,
+          234.1855,
+          0.4365
+        ],
+        "96": [
+          340.4575,
+          162.711,
+          0.5225
+        ]
+      }
+    },
+    "stage": {
+      "x": -118.57057654075547,
+      "y": -64.95825049701787,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 160,
+    "key": "deepadept",
+    "url": "/puppets/costumes/deepadept.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 36,
+      "y": 7,
+      "width": 952,
+      "height": 1006
+    },
+    "face": {
+      "x": 317,
+      "y": 191,
+      "width": 385,
+      "height": 320,
+      "pixels": 96565,
+      "seed": [
+        506,
+        191
+      ]
+    },
+    "sourceSha256": "88ca623a6d4aca6c2ee6b55013bc7986252e6f1df37b889efb0bc932add5bd29",
+    "layout": {
+      "features": [
+        517.2,
+        346.2,
+        2.4787
+      ],
+      "glasses": [
+        517.2,
+        378.2,
+        2.0377
+      ],
+      "masks": {
+        "94": [
+          363.2216,
+          175.0088,
+          0.5714
+        ],
+        "95": [
+          358.524,
+          175.0186,
+          0.4718
+        ],
+        "96": [
+          332.7176,
+          97.7437,
+          0.5648
+        ]
+      }
+    },
+    "stage": {
+      "x": -120.8568588469185,
+      "y": -45.296222664015914,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 161,
+    "key": "beyondwatcher",
+    "url": "/puppets/costumes/beyondwatcher.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 64,
+      "y": 11,
+      "width": 893,
+      "height": 999
+    },
+    "face": {
+      "x": 316,
+      "y": 266,
+      "width": 389,
+      "height": 299,
+      "pixels": 90738,
+      "seed": [
+        502,
+        266
+      ]
+    },
+    "sourceSha256": "023baec3615d07f7930d2a64ba750a6428211631342e29de472d244b49779cc6",
+    "layout": {
+      "features": [
+        518.28,
+        411.015,
+        2.373
+      ],
+      "glasses": [
+        518.28,
+        433.44,
+        1.945
+      ],
+      "masks": {
+        "94": [
+          373.8216,
+          251.0588,
+          0.5339
+        ],
+        "95": [
+          369.412,
+          251.0443,
+          0.4409
+        ],
+        "96": [
+          345.2986,
+          178.8345,
+          0.5278
+        ]
+      }
+    },
+    "stage": {
+      "x": -122,
+      "y": -74.25625625625628,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 162,
+    "key": "eternalclockmaker",
+    "url": "/puppets/costumes/eternalclockmaker.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 80,
+      "y": 5,
+      "width": 845,
+      "height": 1012
+    },
+    "face": {
+      "x": 343,
+      "y": 289,
+      "width": 330,
+      "height": 252,
+      "pixels": 63499,
+      "seed": [
+        567,
+        289
+      ]
+    },
+    "sourceSha256": "eaa44fb61d360ff8b10eb55ff9ace6340366f3d3f5a6aebe4efef1fde124bfb5",
+    "effectRegions": {
+      "chestClock": {
+        "x": 350,
+        "y": 635,
+        "width": 335,
+        "height": 284
+      }
+    },
+    "layout": {
+      "features": [
+        508,
+        417.52,
+        1.952
+      ],
+      "glasses": [
+        514.6,
+        436.42,
+        1.64
+      ],
+      "masks": {
+        "94": [
+          392.8,
+          276.4,
+          0.45
+        ],
+        "95": [
+          389.088,
+          276.3932,
+          0.3716
+        ],
+        "96": [
+          368.7776,
+          215.5517,
+          0.4448
+        ]
+      }
+    },
+    "stage": {
+      "x": -124.5,
+      "y": -74.36363636363637,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 163,
+    "key": "abyssmonarch",
+    "url": "/puppets/costumes/abyssmonarch.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 62,
+      "y": 7,
+      "width": 896,
+      "height": 1009
+    },
+    "face": {
+      "x": 323,
+      "y": 250,
+      "width": 378,
+      "height": 317,
+      "pixels": 94141,
+      "seed": [
+        497,
+        250
+      ]
+    },
+    "sourceSha256": "99edbadc544a2f4b1dad9fef2c4a562faaaf6c70b86b1ffdf92cf3bf16979e86",
+    "effectRegions": {
+      "leftTentacle": {
+        "x": 96,
+        "y": 484,
+        "width": 243,
+        "height": 245
+      },
+      "rightTentacle": {
+        "x": 681,
+        "y": 495,
+        "width": 266,
+        "height": 190
+      }
+    },
+    "layout": {
+      "features": [
+        519.56,
+        411.67,
+        2.3951
+      ],
+      "glasses": [
+        519.56,
+        435.445,
+        1.9453
+      ],
+      "masks": {
+        "94": [
+          367.0784,
+          234.1412,
+          0.5661
+        ],
+        "95": [
+          362.432,
+          234.1598,
+          0.4674
+        ],
+        "96": [
+          336.8765,
+          157.6202,
+          0.5595
+        ]
+      }
+    },
+    "stage": {
+      "x": -122.91179385530228,
+      "y": -71.04261645193262,
+      "width": 500,
+      "height": 480
+    }
+  },
+  {
+    "id": 164,
+    "key": "dreamharlequin",
+    "url": "/puppets/costumes/dreamharlequin.webp",
+    "width": 1024,
+    "height": 1024,
+    "bounds": {
+      "x": 74,
+      "y": 15,
+      "width": 867,
+      "height": 990
+    },
+    "face": {
+      "x": 325,
+      "y": 238,
+      "width": 356,
+      "height": 288,
+      "pixels": 78945,
+      "seed": [
+        492,
+        238
+      ]
+    },
+    "sourceSha256": "1c9c157091b63fbc1e73207bd07916a210b82b839113e8ba65674c901e4bc75b",
+    "effectRegions": {
+      "maskLeft": {
+        "x": 312,
+        "y": 722,
+        "width": 106,
+        "height": 118
+      },
+      "maskCenter": {
+        "x": 462,
+        "y": 720,
+        "width": 108,
+        "height": 130
+      },
+      "maskRight": {
+        "x": 605,
+        "y": 723,
+        "width": 104,
+        "height": 117
+      }
+    },
+    "layout": {
+      "features": [
+        503,
+        377.68,
+        2.2034
+      ],
+      "glasses": [
+        510.12,
+        406.48,
+        1.8321
+      ],
+      "masks": {
+        "94": [
+          371.3392,
+          223.5956,
+          0.5143
+        ],
+        "95": [
+          367.096,
+          223.5869,
+          0.4247
+        ],
+        "96": [
+          343.9021,
+          154.0783,
+          0.5083
+        ]
+      }
+    },
+    "stage": {
+      "x": -119.9090909090909,
+      "y": -58.52525252525251,
+      "width": 500,
+      "height": 480
+    }
   }
 ]

@@ -37,7 +37,7 @@ sql.prepare('INSERT INTO rooms VALUES(?,?,?)').run('cinema',JSON.stringify({tele
 await roomPrizeStatement(db,p,'cinema','game',1,3,'rejected').run();assert.equal((await wallet(db,p)).room,2);
 await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();assert.equal((await wallet(db,p)).room,3);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('costume-credit',p,'room',COSMETICS.find(c=>c.id===25).price,null,now);assert.equal((await api.POST(req('POST',{item:25}))).status,200);assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
-assert.equal(COSMETICS.length,113);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,113);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
+assert.equal(COSMETICS.length,186);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,186);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
 console.log('Passed economy: final daily podium 5/3/2, actual attempt participation, no early or duplicate rewards, atomic concurrent purchases, no overdraft, distinct currencies, ownership, authoritative prices, CAS guarded room credits, origin checks and dedicated 48-puzzle bank.');
 
 const owned=await ownedAppearance(db,p,{shape:2,hair:5,eyes:0,nose:1,mouth:0,accessory:1,outfit:0,color:'#f8d779',headwear:1,costume:25,adornment:15,premiumHair:33,premiumEyes:36});assert.equal(owned.headwear,1);assert.equal(owned.costume,25);assert.equal(owned.adornment,undefined);assert.equal(owned.premiumHair,undefined);assert.equal(owned.premiumEyes,undefined);assert.equal(owned.hair,5);assert.equal(owned.accessory,1);assert.ok(COSMETICS.filter(c=>c.id>=25&&c.id<=32).every(c=>c.price>=(c.currency==='room'?60:15)));
@@ -154,3 +154,20 @@ for(const id of Array.from({length:23},(_,i)=>97+i)){
  assert.equal((await ownedAppearance(db,p,{costume:id})).costume,id);
 }
 console.log('Passed three permanent desert costumes: authoritative purchases, idempotent charges and owned equipment.');
+
+const expansion=COSMETICS.filter(c=>c.id>=120&&c.id<=164||c.id>=200&&c.id<=227);
+assert.equal(expansion.length,73);
+now=Date.parse('2027-07-01T12:00:00Z');
+sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('expansion-budget',p,'room',100000,null,now);
+for(const item of expansion){
+ const slot=item.id<200?'costume':item.id%2===0?'headwear':'adornment';
+ assert.equal((await ownedAppearance(db,p,{[slot]:item.id}))[slot],undefined,'Unowned collection equipment cannot be forged');
+ assert.equal(availableItem(item.id),true,'New collection remains available outside seasonal events');
+ const before=(await wallet(db,p)).room;
+ assert.equal((await api.POST(req('POST',{item:item.id,price:0,currency:'daily'}))).status,200);
+ assert.equal((await wallet(db,p)).room,before-item.price,'Server price controls the debit');
+ assert.equal((await api.POST(req('POST',{item:item.id}))).status,200);
+ assert.equal((await wallet(db,p)).room,before-item.price,'Repeated purchase never debits twice');
+ assert.equal((await ownedAppearance(db,p,{[slot]:item.id}))[slot],item.id,'Owned article restores its independent equipment slot');
+}
+console.log('Passed73 collection purchases, authoritative prices, independent equipment, durable ownership and idempotent debit.');

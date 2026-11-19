@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "awaiting-visual-approval",
+  "status": "approved",
   "families": [
     {
       "key": "firmament",
@@ -970,5 +970,11 @@
       "prompt": "Use case: stylized-concept. Production SEPARATE ACCESSORY asset for Kikalmo. ONE SINGLE isolated item on TRUE TRANSPARENT background. Premium 3D needle-felted wool and stitched textile craftsmanship, highly refined tiny ornament details, tactile dense wool fibers, soft warm studio lighting. Straight frontal view suitable for overlay on a toy avatar. No character, no human, no head, no mannequin, no face or hands, no body, no bust, no background, no floor, no pedestal, no drop shadow outside the object, no letters, no words, no logo, no watermark. Entire item visible with 6% transparent margin, centered in a square canvas. For headwear keep its lower head-contact band clear and near-horizontal. Any lenses must be genuinely transparent, not painted eyes. Subject: one floating closed antique dark green felt grimoire with bronze corners, turquoise spiral shell emblem, one small soft tentacle bookmark, no readable writing, no gore.",
       "description": "Grimoire vert ancien, coins de bronze et signet en petit tentacule."
     }
-  ]
+  ],
+  "approval": {
+    "date": "2026-11-16",
+    "by": "Emmanuel",
+    "message": "Validé",
+    "scope": "45 costumes and28 independent accessories"
+  }
 }

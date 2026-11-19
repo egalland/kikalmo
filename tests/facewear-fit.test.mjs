@@ -38,7 +38,8 @@ for(const asset of costumes){
  const root=bareSvg.match(/^<svg[^>]*>/)[0],viewport=root.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
  const scale=Math.min(256/viewport[2],256/viewport[3]),dx=(256-viewport[2]*scale)/2,dy=(256-viewport[3]*scale)/2;
  const px=x=>Math.round(dx+(x-viewport[0])*scale),py=y=>Math.round(dy+(y-viewport[1])*scale);
- const surface=await raster(root+bareSvg.match(/<image class="puppet-costume"[^>]*>(?:<\/image>)?/)[0]+'</svg>');
+ const art=(await sharp('public'+asset.url).png().toBuffer()).toString('base64');
+ const surface=await raster(root+`<image href="data:image/png;base64,${art}" x="${costume.x}" y="${costume.y}" width="${costume.renderWidth}" height="${costume.renderHeight}"/>`+'</svg>');
  const bare=await raster(bareSvg),core=[];
  for(let y=py(122-costume.faceHeight/2)+2;y<py(122+costume.faceHeight/2)-2;y++)for(let x=px(128-costume.faceWidth/2)+2;x<px(128+costume.faceWidth/2)-2;x++){
   let inside=true;

@@ -1,6 +1,6 @@
 # Les nouvelles mailles de Kikalmo
 
-État : créations prêtes, validation visuelle d’Emmanuel attendue conformément à AGENTS.md. Aucun nouvel article n’est encore intégré dans le catalogue public.
+État : visuels validés par Emmanuel avec « Validé » le16 novembre2026. Les73 articles sont intégrés dans le catalogue, avec leurs emplacements indépendants et les trois nouveaux ultimes animés.
 
 ## Contenu
 
@@ -46,7 +46,7 @@ node drafts/expansion-2026-11-15/verify-candidate.mjs
 node drafts/expansion-2026-11-15/build-preview.mjs
 ```
 
-La candidate locale est isolée sous `.sites-runtime/expansion-candidate`. L’application publique et ses46 costumes existants restent inchangés. La galerie statique peut être servie par le prévisualiseur géré indépendamment de la connexion locale du serveur de jeu.
+La candidate locale est isolée sous `.sites-runtime/expansion-candidate`. Cette candidate a servi à valider les visuels avant leur intégration ; les46 costumes précédents restent disponibles. La galerie statique peut être servie par le prévisualiseur géré indépendamment de la connexion locale du serveur de jeu.
 
 ## Intégration après accord explicite
 
