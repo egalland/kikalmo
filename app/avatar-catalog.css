@@ -1,5 +1,5 @@
 /* Shared card geometry for every avatar choice, owned cosmetic and shop article. */
-.textile-ui{--catalog-art-size:160px;--catalog-card-height:264px;--catalog-gap:12px}
+.textile-ui{--catalog-art-size:180px;--catalog-card-height:284px;--catalog-gap:12px}
 .textile-ui :is(.part-options,.wardrobe-options,.shop-catalog){display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--catalog-gap);align-items:stretch}
 .textile-ui :is(.part-options>button,.wardrobe-options>button,.shop-card){height:var(--catalog-card-height);min-height:var(--catalog-card-height);box-sizing:border-box;min-width:0;border-radius:18px}
 .textile-ui :is(.part-options>button,.wardrobe-options>button,.shop-card .shop-preview){position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--catalog-art-size) minmax(32px,auto) minmax(44px,auto);align-content:start;justify-items:center;align-items:center;gap:4px;padding:10px 8px;margin:0;width:100%;box-sizing:border-box}
@@ -18,12 +18,12 @@
 .textile-ui .felt-part,.textile-ui .wardrobe-group{margin-bottom:26px}
 .textile-ui .atelier-main-tabs{top:0;background:#f6efdc;box-shadow:0 6px 12px #5d513312;isolation:isolate}
 @media(max-width:650px){
- .textile-ui{--catalog-art-size:140px;--catalog-card-height:244px;--catalog-gap:10px}
+ .textile-ui{--catalog-art-size:156px;--catalog-card-height:260px;--catalog-gap:10px}
  .textile-ui :is(.part-options,.wardrobe-options,.shop-catalog){grid-template-columns:repeat(2,minmax(0,1fr))}
  .textile-ui :is(.part-options>button>span:last-of-type,.wardrobe-options>button>strong,.shop-catalog .shop-preview>strong){font-size:11px;line-height:1.35}
  .textile-ui :is(.wardrobe-options>button>small,.shop-catalog .shop-preview>small){font-size:10px}
 }
-@media(max-width:350px){.textile-ui{--catalog-art-size:125px;--catalog-card-height:229px;--catalog-gap:8px}}
+@media(max-width:350px){.textile-ui{--catalog-art-size:140px;--catalog-card-height:244px;--catalog-gap:8px}}
 /* Ultimate effects share the avatar's SVG; no canvas, WebGL or independent timer. */
 /* Light is alpha-masked to the fabric; the face and transparent outside stay untouched. */
 .ultimate-surface-effects{pointer-events:none}
@@ -50,13 +50,26 @@
 .textile-ui .cosmetic-details p{margin:8px 0}
 .textile-ui .cosmetic-details svg{display:inline;vertical-align:middle}
 .textile-ui .ultimate-intro{padding:16px 20px;background:#eee4cf;border-left:3px solid #ae9152;border-radius:0 14px 14px 0;line-height:1.6;font-size:13px}
-@media(prefers-reduced-motion:reduce){.felt-avatar .ultimate-costume-motion,.felt-avatar .ultimate-surface-effects *{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.felt-avatar .ultimate-costume-motion,.felt-avatar .ultimate-surface-effects *{animation:none!important}}
 .textile-ui .gift-code-entry{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:20px;margin:24px 0;background:#eee5d1;border:1px dashed #b7a47c;border-radius:18px}.gift-code-entry h4{margin:0;font-size:21px;color:#4f6549}.gift-code-entry p{font-size:12px;line-height:1.5}.gift-code-controls{flex:1;min-width:220px}.gift-code-controls>label{font-size:11px;display:block;margin-bottom:6px}.gift-code-controls>div{display:flex;gap:8px;flex-wrap:wrap}.gift-code-controls input{min-width:140px;flex:1;min-height:44px;background:#fffaf0;border:1px solid #c4b390;border-radius:9px;padding:10px 12px;font-size:16px;max-width:100%;box-sizing:border-box}.gift-code-controls .primary{min-height:44px}.gift-code-entry .notice{width:100%;margin:0}.coupon-obtain-message{padding:12px 15px;border-left:3px solid #a88b54;background:#f4e9cd;line-height:1.6;white-space:pre-wrap}.textile-ui .wardrobe-options>button>.gift-unlock-hint{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0;max-height:44px}.gift-unlock-hint svg{display:inline;vertical-align:middle}
 .gift-modal-backdrop{z-index:80}.gift-code-modal{position:relative;width:600px;max-width:100%;max-height:90dvh;overflow:auto;padding:30px;background:#f8efdc;border:1px solid #c8b894;outline:1px dashed #baa77f;outline-offset:-7px;border-radius:22px;box-shadow:0 25px 90px #28271944}.gift-code-modal h2{font-size:30px;color:#4f6549;margin:12px 35px 12px 0}.gift-code-modal>p{font-size:13px;line-height:1.6;color:#665a45}.gift-code-modal .gift-code-entry{padding:18px;margin-bottom:0;gap:10px}.gift-code-modal .gift-code-entry>div:first-child{display:none}.gift-code-modal .gift-code-controls{min-width:0;width:100%}.gift-code-modal .close-modal{position:absolute;right:20px;top:20px}.gift-code-modal .gift-code-controls input{width:100%;min-width:0}.gift-code-modal .gift-code-controls .primary{width:100%}@media(max-width:650px){.gift-code-modal{padding:24px 18px}.gift-code-modal h2{font-size:25px}}
-.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-costume-motion{animation:foxmage-sway 6s ease-in-out infinite}.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-glint{animation-duration:4.2s}@keyframes foxmage-sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-1.5px)}}@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .ultimate-costume-motion,.felt-avatar[data-ultimate="93"] .ultimate-surface-effects *{animation:none!important;transform:none!important}}
+.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-costume-motion{animation:foxmage-sway 6s ease-in-out infinite}.felt-avatar[data-effects-motion=true][data-ultimate="93"] .ultimate-glint{animation-duration:4.2s}@keyframes foxmage-sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-1.5px)}}@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .ultimate-costume-motion,.felt-avatar[data-ultimate="93"] .ultimate-surface-effects *{animation:none!important}}
 
 /* Embroidered sigils pulse in place; no light band sweeps across Rune. */
-.felt-avatar[data-effects-motion=true][data-ultimate="93"] .foxmage-rune{animation:foxmage-rune 7s ease-in-out infinite}
+.felt-avatar[data-effects-motion=true][data-ultimate="93"] .foxmage-rune{animation:foxmage-rune 3.6s ease-in-out infinite}
 .felt-avatar[data-effects-motion=true][data-ultimate="93"][data-expression=victory] .foxmage-rune{animation-duration:3.8s}
-@keyframes foxmage-rune{0%,100%{opacity:.24}42%,58%{opacity:.92}}
-@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .foxmage-rune{animation:none!important;opacity:.55}}
+@keyframes foxmage-rune{0%,100%{opacity:.55}42%,58%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.felt-avatar[data-ultimate="93"] .foxmage-rune{animation:none!important;opacity:.9}}
+
+/* Larger character previews without changing the two-column mobile collection. */
+.textile-ui .profile-preview .avatar-stage{width:100%;height:auto;aspect-ratio:1;overflow:visible}
+.textile-ui .profile-preview .avatar-stage>.felt-avatar{width:110%;max-width:none;height:auto;aspect-ratio:1;justify-self:center}
+@media(max-width:650px){
+ .textile-ui .profile-preview{grid-template-columns:minmax(0,145px) minmax(0,1fr);column-gap:10px}
+ .textile-ui .profile-preview .avatar-stage{width:100%;height:auto;aspect-ratio:1}
+ .textile-ui .daily-top-three li{min-height:66px;gap:8px}
+ .textile-ui .daily-top-three li>.felt-avatar{width:64px;height:68px;flex:none}
+ .textile-ui .daily-ranking li{gap:8px;padding:9px 4px}
+ .textile-ui .daily-ranking li>.felt-avatar{width:70px;height:78px;flex:none}
+}
+@media(max-width:350px){.textile-ui .profile-preview{grid-template-columns:128px minmax(0,1fr)}.textile-ui .daily-ranking li>.felt-avatar{width:60px;height:70px}}

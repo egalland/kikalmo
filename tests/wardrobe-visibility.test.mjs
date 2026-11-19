@@ -28,5 +28,15 @@ try{
  const ownedPumpkin=cards().find(n=>n.props['aria-label'].startsWith('Citrouille des veillées :'));assert.equal(ownedPumpkin.props.disabled,false);ownedPumpkin.props.onClick();assert.equal(values[5].costume,39,'Previously purchased costume remains equipable outside the season');
  values[1]={room:0,daily:0,owned:[]};button('Possédés').props.onClick();render();assert.equal(cards().length,0);assert.ok(text(tree).includes('Aucun article possédé'));
  button('Tous').props.onClick();values[1]={room:0,daily:0,owned:[],catalogue:{90:{price:1,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};render();const giftSkin=()=>cards().find(n=>n.props['aria-label'].startsWith('Phénix solaire :'));assert.equal(giftSkin().props.disabled,true);assert.ok(text(giftSkin()).includes('À gagner au tournoi.'));values[1].owned=[90];render();assert.equal(giftSkin().props.disabled,false);giftSkin().props.onClick();assert.equal(values[5].costume,90);
+ // Collection choices must show the actual equipped costume and accessories, just like base choices.
+ button('Tous').props.onClick();values[5]={...DEFAULT_AVATAR,costume:93,headwear:11,adornment:15,fabric:48,premiumHair:34};render();
+ const lagon=cards().find(n=>n.props['aria-label'].startsWith('Regards lagon :'));
+ const lagonPreview=flatten(lagon).find(n=>n.type==='avatar');
+ assert.deepEqual(lagonPreview.props.value,{...values[5],premiumEyes:36});
+ assert.equal(lagonPreview.props.effectsMotion,true,'Runes must pulse even when sprite animation is disabled in collection cards');
+ assert.equal(lagonPreview.props.animated,false);
+ const baseEyes=flatten(tree).find(n=>n.type==='button'&&n.props.title==='Endormis');
+ assert.equal(flatten(baseEyes).find(n=>n.type==='avatar').props.value.costume,93);
+ assert.equal(flatten(tree).find(n=>n.props.role==='dialog').props.tabIndex,-1,'Dialog receives initial focus without opening a text keyboard');
  console.log('Passed full wardrobe catalogue, upcoming/expired locks, three ownership filters, empty collections, no future purchase/equip and retained seasonal ownership.');
 }finally{Date.now=oldNow;delete globalThis.wardrobeTest;}
