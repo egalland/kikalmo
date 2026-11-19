@@ -3,8 +3,8 @@ export type ReportMessage={id:string;player:string;name:string;text:string;kind:
 export type ReportQuestion={answer:string;hint?:string;theme?:string;masked?:string};
 export type ReportActor={name:string;key:string;source:'snapshot'|'profile'|'unknown'};
 export type ReportSnapshot={version:2;capturedAt:number;reporter:ReportActor;game:{id:string;round:number;phase:string};subject?:ReportMessage;question?:ReportQuestion;messages:ReportMessage[]};
-export type StoredReport={id:string;kind:string;room:string;item_key:string;reason:string;detail:string;context:string;created_at:number;status:string;reporter_key?:string;reporter_name?:string|null};
-export type AdminReport={id:string;kind:string;room:string;reason:string;detail:string;created_at:number;status:string;reporter:ReportActor;subject:ReportMessage|null;question:ReportQuestion|null;messages:ReportMessage[];capture:'snapshot'|'partial'|'missing';game:ReportSnapshot['game']|null};
+export type StoredReport={id:string;kind:string;room:string;item_key:string;reason:string;detail:string;context:string;created_at:number;status:string;reporter_key?:string;reporter_name?:string|null;target_player?:string|null};
+export type AdminReport={id:string;kind:string;room:string;reason:string;detail:string;created_at:number;status:string;reporter:ReportActor;subject:ReportMessage|null;question:ReportQuestion|null;messages:ReportMessage[];capture:'snapshot'|'partial'|'missing';game:ReportSnapshot['game']|null;moderation?:{available:boolean;actions:import('./moderation-shared').ModerationAction[]}};
 const str=(v:unknown,max=200)=>typeof v==='string'?v.slice(0,max):'';
 const key=(v:unknown)=>str(v,8);
 const obj=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};

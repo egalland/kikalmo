@@ -37,6 +37,7 @@ export async function purgeExpired(db:D1Database,now=Date.now()){
  await db.batch([
   db.prepare('DELETE FROM account_sessions WHERE expires_at<?').bind(now),
   db.prepare('DELETE FROM direct_messages WHERE created_at<?').bind(now-90*86400000),
+  db.prepare('DELETE FROM moderation_actions WHERE created_at<?').bind(now-90*86400000),
   db.prepare('DELETE FROM personal_events WHERE at<?').bind(now-395*86400000),
   db.prepare('DELETE FROM personal_sessions WHERE last_seen<?').bind(now-395*86400000),
   db.prepare('DELETE FROM personal_daily WHERE at<?').bind(now-395*86400000),
