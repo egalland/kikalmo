@@ -1,8 +1,8 @@
 export const ADVENT_YEAR=2026;
 export const ADVENT_DUPLICATE_COINS=50;
 export type AdventReward={room:number;daily:number;skin?:number};
-const specials:Record<number,AdventReward>={6:{room:30,daily:5,skin:66},12:{room:30,daily:5,skin:63},18:{room:30,daily:5,skin:54},24:{room:100,daily:15,skin:57}};
-export const ADVENT_REWARDS:AdventReward[]=Array.from({length:24},(_,i)=>specials[i+1]||((i+1)%4===0?{room:0,daily:5}:{room:(i+1)%2?15:25,daily:0}));
+const specials:Record<number,AdventReward>={6:{room:35,daily:5,skin:230},12:{room:35,daily:5,skin:231},18:{room:35,daily:5,skin:232},21:{room:20,daily:0,skin:233},24:{room:110,daily:15,skin:234}};
+export const ADVENT_REWARDS:AdventReward[]=Array.from({length:24},(_,i)=>specials[i+1]||((i+1)%4===0?{room:0,daily:5}:{room:(i+1)%2?20:30,daily:0}));
 export function adventDate(now=Date.now()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
 export function adventPhase(now=Date.now()){const day=adventDate(now);return day<`${ADVENT_YEAR}-12-01`?'preview':day>`${ADVENT_YEAR}-12-31`?'ended':'active';}
 export function adventUnlocked(day:number,now=Date.now()){return Number.isInteger(day)&&day>=1&&day<=24&&adventPhase(now)==='active'&&adventDate(now)>=`${ADVENT_YEAR}-12-${String(day).padStart(2,'0')}`;}

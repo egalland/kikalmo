@@ -1,6 +1,6 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
-import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
+import UltimateSprite,{UltimateStoryProp,AdventCostumeStory} from './UltimateSprite';
 import {spriteProfile,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
@@ -19,7 +19,7 @@ const zero=()=>0;const read=()=>time;const noSubscribe=()=>()=>{};
 function updateClock(){if(timer){clearInterval(timer);timer=undefined;}if(listeners.size&&!document.hidden&&!motion?.matches){time=performance.now();timer=setInterval(()=>{time=performance.now();listeners.forEach(f=>f());},100);}else if(motion?.matches){time=0;listeners.forEach(f=>f());}}
 function subscribe(listener:()=>void){listeners.add(listener);if(listeners.size===1){motion=window.matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('visibilitychange',updateClock);motion.addEventListener('change',updateClock);updateClock();}return()=>{listeners.delete(listener);if(!listeners.size){if(timer)clearInterval(timer);timer=undefined;document.removeEventListener('visibilitychange',updateClock);motion?.removeEventListener('change',updateClock);}};}
 export default function Avatar({value,className='',label,animated=true,effectsMotion=animated,emotion,sizing='uniform'}:{value?:AvatarData;className?:string;label?:string;animated?:boolean;effectsMotion?:boolean;emotion?:string;sizing?:'uniform'|'standard'}){
- const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(true),ultimate=ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]);
+ const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(true),ultimate=(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]));
  useEffect(()=>{if(!ultimate||!root.current||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{rootMargin:'80px'});observer.observe(root.current);return()=>observer.disconnect();},[ultimate]);
  const moving=visible&&(animated||effectsMotion&&ultimate),tick=useSyncExternalStore(moving?subscribe:noSubscribe,moving?read:zero,zero),seed=Array.from(id).reduce((sum,c)=>sum+c.charCodeAt(0),a.shape*11+a.hair*7),expression=emotion||'idle';
  const reaction=useRef({expression,at:tick});if(reaction.current.expression!==expression||reaction.current.at===0&&tick>0)reaction.current={expression,at:tick};
@@ -27,7 +27,7 @@ export default function Avatar({value,className='',label,animated=true,effectsMo
  return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={expression} effectsMotion={effectsMotion&&visible} motionTime={motionTime} sizing={sizing} rootRef={root}/>;
 }
 export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
- const a=cleanAvatar(value),ultimate=!!a.costume&&ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
+ const a=cleanAvatar(value),ultimate=!!a.costume&&(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number])),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep atlas coordinates intact while fetching only this character's animation strip.
  const art=(name:string,file:string,col:number,row:number,columns:number,rows:number,x=0,y=0,scaleX=1,scaleY=1,tint=false)=>{
   const strip=file==='heads'?{file:`heads-${row}`,x:0,y:row*256,width:768,height:256}:file==='hair'?{file:`hair-${col}-${Math.floor(row/3)}`,x:col*256,y:Math.floor(row/3)*768,width:256,height:768}:file==='outfits'?{file:`outfits-${col}`,x:col*256,y:0,width:256,height:256}:null;
@@ -103,6 +103,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    <UltimateStoryProp pose={sprite} behind/>
    <UltimateSprite costume={costume} pose={sprite}/>
    <UltimateStoryProp pose={sprite}/>
+   {effectsMotion&&(costume.id===233||costume.id===234)&&<AdventCostumeStory costume={costume} time={motionTime}/>}
 
   </g>:identity}
   <CosmeticArt id={a.adornment} shape={a.shape} body={frame.body} offsetY={adornmentOffset} costume={costume}/>

@@ -4,6 +4,7 @@ export const HALLOWEEN={id:'halloween-2026',name:'Les mailles d’Halloween',sta
 export const CHRISTMAS={id:'christmas-2026',name:'Noël',startsAt:Date.parse('2026-11-15T00:00:00+01:00'),endsAt:Date.parse('2027-01-07T00:00:00+01:00'),endLabel:'6 janvier inclus · heure de Paris'} as const;
 export const ANONYMOUS={id:'anonymous-5-novembre',name:'5 novembre',endLabel:'Chaque 5 novembre uniquement · jusqu’à minuit, heure de Paris'} as const;
 export const ANONYMOUS_MASK_ID=94;
+export const isAdventCostume=(id:number)=>id>=230&&id<=234;
 export const MASK_IDS=[94,95,96] as const;
 const parisEventDate=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'});
 export function anonymousActive(now=Date.now()){return Number.isFinite(now)&&parisEventDate.format(new Date(now))==='05/11';}
@@ -11,7 +12,7 @@ export const CHRISTMAS_IDS=Array.from({length:30},(_,i)=>50+i);
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
 export function isSeasonal(id:number){return id===ANONYMOUS_MASK_ID||(SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
 export function itemSeason(id:number){return id===ANONYMOUS_MASK_ID?ANONYMOUS:CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
-export function availableItem(id:number,now=Date.now()){if(id===ANONYMOUS_MASK_ID)return anonymousActive(now);const season=itemSeason(id);return !season||'endsAt' in season&&now<season.endsAt&&now>=season.startsAt;}
+export function availableItem(id:number,now=Date.now()){if(isAdventCostume(id))return false;if(id===ANONYMOUS_MASK_ID)return anonymousActive(now);const season=itemSeason(id);return !season||'endsAt' in season&&now<season.endsAt&&now>=season.startsAt;}
 export function christmasActive(now=Date.now()){return now>=CHRISTMAS.startsAt&&now<CHRISTMAS.endsAt;}
 export function logoSeason(now=Date.now()){
  if(anonymousActive(now))return 'anonymous';
@@ -208,10 +209,15 @@ export const COSMETICS=[
  {"id":225,"name":"Drone des ruelles","kind":"collectionAdornment","asset":"alleydrone","color":"#d3af43","currency":"room","price":120},
  {"id":226,"name":"Couronne de l’indicible","kind":"collectionHeadwear","asset":"unspeakablecrown","color":"#567e77","currency":"room","price":90},
  {"id":227,"name":"Grimoire murmureur","kind":"collectionAdornment","asset":"whisperinggrimoire","color":"#567e77","currency":"room","price":120},
+ {"id": 230, "name": "Biscuit de minuit", "kind": "costume", "asset": "midnightbiscuit", "color": "#bb633f", "currency": "room", "price": 0},
+ {"id": 231, "name": "Lutin des rubans", "kind": "costume", "asset": "ribbonelf", "color": "#71845b", "currency": "room", "price": 0},
+ {"id": 232, "name": "Mésange des neiges", "kind": "costume", "asset": "snowtit", "color": "#7396bf", "currency": "room", "price": 0},
+ {"id": 233, "name": "Allumeuse d’étoiles", "kind": "costume", "asset": "starlighter", "color": "#aca1ee", "currency": "room", "price": 0},
+ {"id": 234, "name": "Maître des paquets", "kind": "costume", "asset": "parcelmaster", "color": "#e3aa62", "currency": "room", "price": 0},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
-export const ULTIMATE_IDS:number[]=[90,91,92,93,162,163,164];
+export const ULTIMATE_IDS:number[]=[90,91,92,93,162,163,164,233,234];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
  120:{"title":"Les voyageurs du firmament","description":"Cape ivoire matelassée, fermoir de bronze et petite lame turquoise au côté."},
  121:{"title":"Les voyageurs du firmament","description":"Grande cape noire plissée, armure de graphite et coutures rubis."},
@@ -324,4 +330,4 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
 
 export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};
 export type CatalogueSettings=Record<number,ItemSettings>;
-export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null){return COSMETICS.map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:item.id===93?'coupon' as const:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??(item.id===93?'Création personnelle réservée à son propriétaire. Aucun code public.':'')}));}
+export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null,ownedAdvent:number[]=[]){return COSMETICS.filter(item=>!isAdventCostume(item.id)||ownedAdvent.includes(item.id)).map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:item.id===93?'coupon' as const:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??(item.id===93?'Création personnelle réservée à son propriétaire. Aucun code public.':'')}));}
