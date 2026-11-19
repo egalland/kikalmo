@@ -204,3 +204,11 @@ Le bouton Ajouter est masqué pour les personnes déjà amies ou bloquées. Les 
 ### Documentation du projet
 
 [Dossier, cahier des charges et mode opératoire](docs/projet/README.md), avec un PDF de 24 pages dans la direction artistique textile du site et des sources éditables.
+
+## Entrée rapide et progression — 4 novembre 2026
+
+L’accueil privilégie Jouer maintenant : le salon occupé le plus fréquenté avec une place libre, sinon le généraliste. Un nouvel invité choisit seulement son pseudo et peut mélanger son personnage avant de jouer ; l’atelier complet reste facultatif. Le mot du jour suit les salons. Les salons vides ont un état compact.
+
+Les boutons du menu, Code cadeau, les actions principales, fermetures et contrôles d’aperçu partagent une cible de 44 px. Les signalements précisent « Trop obscur », « Indice peu utile » et « Autre réponse possible ». La sélection éditoriale accessible existante est conservée.
+
+Prix permanents : costumes 25–28 à 60/100/160/240 pièces, 29–32 à 15/25/35/45 étoiles ; ultimes 90 à 900 pièces, 91–92 à 90/120 étoiles. Le portefeuille crédite une seule fois l’excédent réellement payé sur ces achats, dans la monnaie d’origine. Les cadeaux n’ouvrent aucun crédit et les objets acquis restent possédés. Une barre montre la progression vers l’article consulté.

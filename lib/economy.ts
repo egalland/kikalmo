@@ -27,8 +27,18 @@ export function seasonalPriceAdjustment(db:D1Database,player:string){
  AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`)
  .bind(Date.now(),player,LEGACY_HALLOWEEN_REBATE_BEFORE);
 }
+// Frozen release prices: reimburse actual excess exactly once, never alter ownership.
+export function progressionPriceAdjustment(db:D1Database,player:string){
+ const prices:Record<number,number>={25:60,26:100,27:160,28:240,29:15,30:25,31:35,32:45,90:900,91:90,92:120};
+ const cases=Object.entries(prices).map(([id,price])=>`WHEN ${id} THEN ${price}`).join(' ');
+ return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
+ SELECT 'price-adjustment:progression-v2:'||id,player,currency,-delta-(CASE item ${cases} END),NULL,?
+ FROM economy_ledger WHERE player=? AND item IN (${Object.keys(prices).join(',')})
+ AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player);
+}
 export async function wallet(db:D1Database,player:string):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();
+ await progressionPriceAdjustment(db,player).run();
  const rows=await db.prepare('SELECT currency,coalesce(sum(delta),0) AS balance FROM economy_ledger WHERE player=? GROUP BY currency').bind(player).all<{currency:string;balance:number}>();
  const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
  return {room:rows.results.find(r=>r.currency==='room')?.balance||0,daily:rows.results.find(r=>r.currency==='daily')?.balance||0,owned:owned.results.map(r=>r.item)};
