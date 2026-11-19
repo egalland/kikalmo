@@ -1,6 +1,6 @@
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,SEASONAL_IDS,itemSeason,type Wallet} from './cosmetics';
+import {COSMETICS,SEASONAL_IDS,itemSeason,type Wallet,type Currency} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -29,7 +29,7 @@ export function seasonalPriceAdjustment(db:D1Database,player:string){
 export async function wallet(db:D1Database,player:string):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();
  const rows=await db.prepare('SELECT currency,coalesce(sum(delta),0) AS balance FROM economy_ledger WHERE player=? GROUP BY currency').bind(player).all<{currency:string;balance:number}>();
- const owned=await db.prepare('SELECT item FROM economy_ledger WHERE player=? AND item IS NOT NULL AND delta<0').bind(player).all<{item:number}>();
+ const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
  return {room:rows.results.find(r=>r.currency==='room')?.balance||0,daily:rows.results.find(r=>r.currency==='daily')?.balance||0,owned:owned.results.map(r=>r.item)};
 }
 export function roomPrizeStatement(db:D1Database,player:string,room:string,game:string,round:number,revision:number,nonce:string){
@@ -44,20 +44,20 @@ export function coinPrizeStatement(db:D1Database,award:CoinAward,room:string,rev
 }
 export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  if(typeof id!=='number'||!COSMETICS.some(c=>c.id===id))return undefined;
- const owned=await db.prepare('SELECT id FROM economy_ledger WHERE id=? AND player=? AND item=? AND delta<0').bind('purchase:'+player+':'+id,player,id).first();
+ const owned=await db.prepare('SELECT id FROM economy_ledger WHERE player=? AND item=? LIMIT 1').bind(player,id).first();
  return owned?id:undefined;
 }
-export function purchaseStatement(db:D1Database,player:string,item:typeof COSMETICS[number]){
+export function purchaseStatement(db:D1Database,player:string,item:{id:number;price:number;currency:Currency}){
  const season=itemSeason(item.id),now=Date.now(),starts=season&&'startsAt' in season?season.startsAt:0,ends=season?.endsAt??Number.MAX_SAFE_INTEGER;
  // One atomic statement, authoritative price, unique purchase ID, no negative wallet on concurrent buys.
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
- SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND ? >= ? AND ? < ?`)
- .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,Date.now(),player,item.currency,item.price,now,starts,now,ends);
+ SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND ? >= ? AND ? < ? AND NOT EXISTS(SELECT 1 FROM economy_ledger WHERE player=? AND item=?)`)
+ .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,Date.now(),player,item.currency,item.price,now,starts,now,ends,player,item.id);
 }
 
 export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar):Promise<Avatar>{
  const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric'] as const;
  if(!slots.some(slot=>next[slot]))return next;
- const rows=await db.prepare('SELECT item FROM economy_ledger WHERE player=? AND item IS NOT NULL AND delta<0').bind(player).all<{item:number}>();
+ const rows=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
  const owned=new Set(rows.results.map(r=>r.item));for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
 }

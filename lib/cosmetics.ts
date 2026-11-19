@@ -98,7 +98,7 @@ export const COSMETICS=[
  {id:91,name:'Dragon astral',kind:'costume',asset:'astral',color:'#8074d9',currency:'daily',price:480},
  {id:92,name:'Souverain des aurores',kind:'costume',asset:'aurora',color:'#6ccab7',currency:'daily',price:650},
 ] as const;
-export type Wallet={room:number;daily:number;owned:number[];serverNow?:number};
+export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
 export const ULTIMATE_IDS:number[]=[90,91,92];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
@@ -110,3 +110,7 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Reflets violets sur les écailles, cristaux scintillants et léger balancement de la tenue. La brillance s’intensifie à la victoire.'},
  92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Reflets nacrés sur le manteau, éclats menthe sur les broderies et mouvement souple du drapé. La brillance s’intensifie à la victoire.'},
 };
+
+export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};
+export type CatalogueSettings=Record<number,ItemSettings>;
+export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null){return COSMETICS.map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??''}));}

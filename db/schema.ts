@@ -87,3 +87,9 @@ export const playerAccounts=sqliteTable('player_accounts',{
 export const accountSessions=sqliteTable('account_sessions',{
  token:text('token').primaryKey(),player:text('player').notNull(),createdAt:integer('created_at').notNull(),expiresAt:integer('expires_at').notNull(),
 },t=>[index('account_sessions_player').on(t.player)]);
+
+// Authoritative catalogue settings and account-bound gift redemptions.
+export const cosmeticSettings=sqliteTable('cosmetic_settings',{item:integer('item').primaryKey(),price:integer('price').notNull(),currency:text('currency').notNull(),mode:text('mode').notNull().default('shop'),message:text('message').notNull().default(''),updatedAt:integer('updated_at').notNull()});
+export const giftCodes=sqliteTable('gift_codes',{id:text('id').primaryKey(),code:text('code').notNull().unique(),label:text('label').notNull(),room:integer('room').notNull().default(0),daily:integer('daily').notNull().default(0),skins:text('skins').notNull().default('[]'),maxUses:integer('max_uses'),used:integer('used').notNull().default(0),enabled:integer('enabled').notNull().default(1),createdAt:integer('created_at').notNull()});
+export const giftRedemptions=sqliteTable('gift_redemptions',{id:text('id').notNull().unique(),coupon:text('coupon').notNull(),account:text('account').notNull(),room:integer('room').notNull(),daily:integer('daily').notNull(),skins:text('skins').notNull(),createdAt:integer('created_at').notNull()},t=>[primaryKey({columns:[t.coupon,t.account]})]);
+export const giftAttempts=sqliteTable('gift_attempts',{account:text('account').primaryKey(),attempts:integer('attempts').notNull(),window:integer('window').notNull()});
