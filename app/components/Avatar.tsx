@@ -66,12 +66,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {cap&&!shortHairUnderCap&&<clipPath id={id+'-hat-hair'}><path d={`M-32 ${m.forehead+35} Q128 ${m.forehead-18} 288 ${m.forehead+35} V360 H-32Z`}/></clipPath>}
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
-  {ultimate&&costume&&<g className="ultimate-aura" aria-hidden="true" data-ultimate-layer="rear">
-   {a.costume===90?<><ellipse className="ultimate-orbit" cx="128" cy="122" rx="170" ry="182" fill="none" stroke="#e5ad4c" strokeWidth="2.5" strokeDasharray="2 19"/>{Array.from({length:8},(_,i)=><path key={i} className="ultimate-ember" style={{animationDelay:`${-i*.55}s`}} d={`M${128+Math.cos(i*Math.PI/4)*167} ${122+Math.sin(i*Math.PI/4)*177}q-9-15 0-27q9 12 0 27`} fill={i%2?'#f9d77d':'#df7044'} opacity=".65"/>)}</>:
-   a.costume===91?<><ellipse className="ultimate-orbit" cx="128" cy="122" rx="182" ry="169" fill="none" stroke="#b7a9ed" strokeWidth="1.4" strokeDasharray="36 18 2 18"/><path d="M-44 114L-16 23 104-47 257 5 305 121 270 252" fill="none" stroke="#a2c8e5" strokeWidth="1.6" opacity=".5"/>{Array.from({length:9},(_,i)=><path key={i} className="ultimate-star" style={{animationDelay:`${-i*.43}s`}} d={`M${128+Math.cos(i*.7)*180} ${122+Math.sin(i*.7)*170-6}l2 4 5 2-5 2-2 4-2-4-5-2 5-2Z`} fill="#e2d8ff"/>)}</>:
-   <><path className="ultimate-veil" d="M-56 220Q-74-34 118-58Q295-70 314 179" fill="none" stroke="#82dcc9" strokeWidth="13" opacity=".22"/><path className="ultimate-veil veil-second" d="M-51 163Q-42-15 128-33Q281-20 309 231" fill="none" stroke="#aaa7ef" strokeWidth="7" opacity=".28"/>{Array.from({length:7},(_,i)=><path key={i} className="ultimate-crystal" style={{animationDelay:`${-i*.65}s`}} d={`M${i%2?-47:303} ${i*45-26}l5 9-5 13-5-13Z`} fill="#a3e7dc" opacity=".75"/>)}</>}
-  </g>}
-  {costume?<>
+  {costume?<g className={ultimate?"ultimate-costume-motion":undefined}>
    <defs><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
     <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><image href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} filter={'url(#'+id+'-face-alpha)'}/></mask></defs>
    <defs><clipPath id={id+'-hood-face'}><rect x={fit!.clipX} y={fit!.clipY} width={fit!.clipWidth} height={fit!.clipHeight}/></clipPath></defs>
@@ -80,8 +75,18 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
     {identity}
    </g></g></g>
    <image className="puppet-costume" data-costume={costume.id} href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/>
-  </>:identity}
-  {ultimate&&costume&&<g className="ultimate-heart" aria-hidden="true" data-ultimate-layer="front"><ellipse cx="128" cy={122+costume.faceHeight*.87} rx="15" ry="19" fill="none" stroke={a.costume===90?'#ffda8a':a.costume===91?'#c0b4ff':'#a7eee1'} strokeWidth="2" opacity=".7"/><path d={`M128 ${122+costume.faceHeight*.87-8}v16m-8-8h16`} stroke="#fff7dc" strokeWidth="1.8" opacity=".8"/></g>}
+   {ultimate&&<>
+    <defs>
+     <mask id={id+'-costume-surface'} maskUnits="userSpaceOnUse" x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} style={{maskType:'alpha'}}><image href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/></mask>
+     <linearGradient id={id+'-costume-sheen'} x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset=".39" stopColor="#fff" stopOpacity="0"/><stop offset=".47" stopColor={a.costume===90?'#ffe8a5':a.costume===91?'#d6c9ff':'#bfffee'} stopOpacity=".3"/><stop offset=".5" stopColor="#fff9e9" stopOpacity=".75"/><stop offset=".53" stopColor="#fff" stopOpacity=".15"/><stop offset=".61" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+    </defs>
+    <g className="ultimate-surface-effects" data-ultimate-layer="surface" mask={'url(#'+id+'-costume-surface)'} aria-hidden="true">
+     <rect className="ultimate-sheen" x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} fill={'url(#'+id+'-costume-sheen)'}/>
+     {[[.31,.24],[.68,.26],[.23,.61],[.77,.64],[.36,.8],[.62,.85]].map(([px,py],i)=>{const x=costume.x+(costume.bounds.x+costume.bounds.width*px)*costume.scale,y=costume.y+(costume.bounds.y+costume.bounds.height*py)*costume.scale;return <path key={i} className="ultimate-glint" style={{animationDelay:`${-i*.73}s`}} d={`M${x} ${y-7}q1 6 7 7q-6 1-7 7q-1-6-7-7q6-1 7-7Z`} fill={a.costume===90?'#fff0b3':a.costume===91?'#e5d9ff':'#dbfff4'} opacity=".3"/>;})}
+    </g>
+   </>}
+
+  </g>:identity}
   <CosmeticArt id={a.adornment} shape={a.shape} body={frame.body} offsetY={adornmentOffset}/>
  </svg>;
 }
