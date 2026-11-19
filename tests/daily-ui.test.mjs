@@ -36,8 +36,16 @@ try{
  button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
  const firstStart=started;now+=15000;timers.forEach(t=>{if(t.ms===1000)t.fn();});render();assert.ok(text(tree).includes('00:15'));
  button('Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
- now+=120000;button('Trouver le mot du jour').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
- nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Demain dès l’aube'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();assert.ok(text(tree).includes('Temps final'));assert.ok(text(tree).includes('score 135'));assert.ok(![...timers.values()].some(t=>t.ms===1000),'A solved clock stops rendering updates');
+ now+=120000;button('Reprendre le défi').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
+ const ordinaryFetch=globalThis.fetch;let firstAttempt;
+ globalThis.fetch=async(url,opts)=>{
+  if(opts&&JSON.parse(opts.body).action==='answer'&&!firstAttempt){firstAttempt=JSON.parse(opts.body);throw Error('Connexion perdue');}
+  return ordinaryFetch(url,opts);
+ };
+ nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Demain dès l’aube'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();
+ assert.ok(button('Réessayer'));button('Réessayer').props.onClick();await settle();
+ assert.equal(requests.at(-1).requestId,firstAttempt.requestId,'Retry uses the original answer id');
+ assert.ok(text(tree).includes('Temps final'));assert.ok(text(tree).includes('score 135'));assert.ok(![...timers.values()].some(t=>t.ms===1000),'A solved clock stops rendering updates');
  const answerRequest=requests.find(r=>r.action==='answer');assert.equal(answerRequest.startedAt,undefined);assert.equal(answerRequest.elapsedMs,undefined);assert.equal(answerRequest.score,undefined);assert.ok(answerRequest.requestId);
  now+=600000;render();assert.ok(text(tree).includes('02:15'),'The final duration stays frozen');
  const joins=requests.filter(r=>r.action==='join').length;values[2]='Une ancienne proposition';day='2026-11-04';started=solved=null;tries=0;now=Date.parse('2026-11-03T23:00:00.100Z');

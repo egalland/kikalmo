@@ -19,7 +19,8 @@ assert.equal(parisMidnight('2026-03-29'),Date.parse('2026-03-28T23:00:00Z'));
 assert.equal(parisMidnight('2026-03-30'),Date.parse('2026-03-29T22:00:00Z'));
 for(const s of ['from=2026-02-30','from=2026-10-19&to=2026-10-18','from=2026-1-01','to=9999-01-01'])assert.throws(()=>period(new URL('https://test.local/?'+s)));
 const sql=new DatabaseSync(':memory:');
-for(const file of ['0000_polite_next_avengers','0001_premium_miracleman','0002_giant_skrulls','0003_natural_polaris','0004_visitor_statistics','0005_publication_privacy'])sql.exec(readFileSync('drizzle/'+file+'.sql','utf8'));
+// Anchor SQLite's retention trigger to the fixture period.
+for(const file of ['0000_polite_next_avengers','0001_premium_miracleman','0002_giant_skrulls','0003_natural_polaris','0004_visitor_statistics','0005_publication_privacy'])sql.exec(readFileSync('drizzle/'+file+'.sql','utf8').replaceAll("date('now','-30 days')","date('2026-11-03','-30 days')"));
 const db={async batch(list){return Promise.all(list.map(s=>s.all()));},prepare(query){let values=[];return {bind(...v){values=v;return this;},async all(){return {results:sql.prepare(query).all(...values)};},async first(){return sql.prepare(query).get(...values)||null;},async run(){return sql.prepare(query).run(...values);}}}};
 globalThis.testAdminEnv={DB:db,KIKALMO_ADMIN_PASSWORD:'test-robust-password-2026',KIKALMO_ADMIN_SESSION_SECRET:'test-secret-not-for-production'};
 function route(path){let source=readFileSync(path,'utf8').replace("import {env} from 'cloudflare:workers';",'const env=globalThis.testAdminEnv;').replaceAll("'../../../../lib/admin-auth'",JSON.stringify(authURI)).replaceAll("'../../../../lib/stats'",JSON.stringify(statsURI)).replaceAll("'../../../../lib/stats-pdf'",JSON.stringify(pdfURI));return import(uri(compile(source)));}
@@ -93,3 +94,20 @@ const lastPage=await (await dailyAnswers.GET(archiveReq('day=2026-10-18&page=999
 assert.equal((await (await dailyAnswers.GET(archiveReq('day=2026-10-16'))).json()).total,0);
 sql.prepare('UPDATE daily_players SET state=? WHERE id=?').run('bad-json','d');assert.equal((await dailyAnswers.GET(archiveReq('day=2026-10-18'))).status,200);
 console.log('Admin player answers: authentication, past-day validation, full attempts, timestamps, paging, private identifiers, empty and malformed archives passed.');
+
+const rankingRoute=await route('app/api/admin/daily-ranking/route.ts');
+const rankingRequest=(day,page,headers={Cookie:cookie})=>req('/api/admin/daily-ranking?day='+day+'&page='+page,'GET',null,headers);
+assert.equal((await rankingRoute.GET(rankingRequest('2026-10-17',1,{}))).status,401);
+for(const [date,page] of [['2026-02-30',1],['bad',1],['2026-10-17',0],['2026-10-17',1.5]]){
+ assert.equal((await rankingRoute.GET(rankingRequest(date,page))).status,400);
+}
+const archivedPlayer=sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,tries,solved_at) VALUES (?,?,?,?,?,?,?,?)');
+for(let i=0;i<215;i++)archivedPlayer.run('new-'+i,'2026-10-16','p'+i,'Joueur '+i,'{}','{}',1,10+i);
+archivedPlayer.run('older','2026-10-15','older','Ancien','{}','{}',1,11);
+const latestPage=await (await rankingRoute.GET(rankingRequest('2026-10-16',500))).json();
+assert.equal(latestPage.total,215);assert.equal(latestPage.page,22);assert.equal(latestPage.rows.length,5);
+assert.equal(latestPage.rows.at(-1).name,'Joueur 214');
+const earlierPage=await (await rankingRoute.GET(rankingRequest('2026-10-15',1))).json();
+assert.equal(earlierPage.total,1);assert.equal(earlierPage.rows[0].name,'Ancien');
+const report=await readStats(db,'2026-10-15','2026-10-16');
+assert.deepEqual(report.leaders.map(player=>player.name),['Joueur 0','Joueur 1','Joueur 2']);

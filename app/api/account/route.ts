@@ -12,6 +12,7 @@ const cookie=(req:Request,name:string)=>req.headers.get('cookie')?.match(new Reg
 const expire=(name:string)=>`${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
 import {makeKey,seal} from '../../../lib/recovery';
 function response(body:unknown,status=200,cookies:string[]=[]){const headers=new Headers(privateHeaders);for(const c of cookies)headers.append('Set-Cookie',c);return Response.json(body,{status,headers});}
+const viewScope=(req:Request)=>playerHash('account-view:'+sessionToken(req));
 async function snapshot(req:Request){
  const db=env.DB!,account=await accountSession(db,req);
  if(!account)return {connected:false,profile:null,revision:0,devices:0,hasKey:false};
@@ -24,7 +25,7 @@ async function snapshot(req:Request){
  }
  const devices=await db.prepare('SELECT count(*) AS n FROM account_sessions WHERE player=? AND expires_at>?')
   .bind(account.player,Date.now()).first<{n:number}>();
- return {connected:true,profile:parseProfile(account.profile),revision:account.revision,devices:devices?.n||1,hasKey};
+ return {connected:true,scope:await viewScope(req),profile:parseProfile(account.profile),revision:account.revision,devices:devices?.n||1,hasKey};
 }
 async function cleanProfile(raw:unknown,player:string):Promise<Profile|null>{const p=parseProfile(JSON.stringify(raw));if(!p)return null;return {...p,avatar:await ownedAppearance(env.DB!,player,p.avatar)};}
 export async function GET(req:Request){try{return response(await snapshot(req),200,sessionToken(req)?[]:[guestCookie(crypto.randomUUID())]);}catch{return response({error:'Le compte est momentanément indisponible.'},503);}}
@@ -74,7 +75,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
  if(b.action==='export'){
   const key=(cookie(req,'kk_account_key')||cookie(req,'kk_stats'));if(!validKey(key)||await playerHash('stats-key:'+key)!==current.key_hash)return response({error:'La clé n’est plus disponible ici. Renouvelez-la depuis ce compte connecté.'},409);
   await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key IS NULL').bind(await seal(key,current.key_hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();
-  return response({key});
+  return response({key,scope:await viewScope(req)});
  }
  if(b.action==='rotate'){
   const key=makeKey(),hash=await playerHash('stats-key:'+key);const updated=await db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();

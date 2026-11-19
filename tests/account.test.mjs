@@ -49,7 +49,11 @@ assert.ok(sql.prepare('SELECT sealed_key FROM player_accounts WHERE player=?').g
 assert.equal((await call(api,jarA,{action:'export'})).data.key,legacyKey);
 const restoredSeal=sql.prepare('SELECT sealed_key FROM player_accounts WHERE player=?').get(owner).sealed_key;
 assert.ok(restoredSeal && restoredSeal!==legacyKey);
-const restored=await call(api,jarB,{action:'import',key:legacyKey});assert.equal(restored.status,200);assert.equal(restored.data.profile.name,'Original');assert.notEqual(jarB.get('sv_player'),owner);assert.equal(restored.data.devices,2);
+const restored=await call(api,jarB,{action:'import',key:legacyKey});assert.equal(restored.status,200);
+assert.ok(created.data.scope&&created.data.scope!==restored.data.scope,'A new browser session has its own display scope');
+assert.equal((await call(api,jarB)).data.scope,restored.data.scope);
+assert.equal((await call(api,jarB,{action:'export'})).data.scope,restored.data.scope);
+assert.ok(!JSON.stringify(restored.data).includes(jarB.get('sv_player')),'Account view must never expose a session cookie');assert.equal(restored.data.profile.name,'Original');assert.notEqual(jarB.get('sv_player'),owner);assert.equal(restored.data.devices,2);
 assert.equal((await call(economy,jarB,undefined,'/api/economy')).data.room,140);assert.equal((await call(economy,jarB,undefined,'/api/economy')).data.daily,5);assert.ok((await call(economy,jarB,undefined,'/api/economy')).data.owned.includes(39));
 const contacts=(await call(friends,jarB,undefined,'/api/friends')).data;assert.equal(contacts.me.code,'A'.repeat(16));assert.equal(contacts.friends.length,1);assert.equal(contacts.blocked.length,1);
 const pulse=await call(friends,jarB,{action:'pulse',name:'Stale browser',avatar:DEFAULT_AVATAR},'/api/friends');assert.equal(sql.prepare('SELECT name FROM friend_profiles WHERE player=?').get(owner).name,'Original');assert.equal(pulse.headers.get('set-cookie'),null,'A pulse must not replace an opaque session with the account identity');
