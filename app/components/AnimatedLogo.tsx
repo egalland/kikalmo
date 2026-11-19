@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
 import {logoSeason} from '../../lib/cosmetics';
+import ChristmasLogo from './ChristmasLogo';
 
 // Keep the approved lettering intact at rest; each region moves independently.
 const edges=[0,258,339,518,679,777,1003,1200];
@@ -12,7 +13,7 @@ export default function AnimatedLogo(){
  useEffect(()=>{const update=()=>setSeason(logoSeason());update();const timer=setInterval(update,1000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update);};},[]);
  const letters=useRef<(SVGGElement|null)[]>([]);
  useEffect(()=>{
-  if(halloween||anonymous)return;
+  if(halloween||christmas||anonymous)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let timer:ReturnType<typeof setTimeout>|undefined;
   let animation:Animation|null=null;
@@ -47,8 +48,8 @@ export default function AnimatedLogo(){
  },[halloween,christmas,anonymous]);
  if(anonymous)return <img className="brand-logo brand-logo-anonymous" fetchPriority="high" decoding="async" src="/branding/kikalmo-anonymous-v2.webp" width="1200" height="390" alt="Kikalmo · Anonymous · 5 novembre" data-brand-season="anonymous"/>;
  if(halloween&&!christmas)return <img className="brand-logo brand-logo-halloween" fetchPriority="high" decoding="async" src="/branding/kikalmo-halloween.webp" width="1200" height="345" alt="Kikalmo · Halloween"/>;
- return <svg className={'brand-logo'+(christmas?' brand-logo-christmas':'')} viewBox="0 0 1200 307" width="1200" height="307" role="img" aria-label="Kikalmo" data-brand-season={season} style={{overflow:'visible'}}>
-  {christmas&&<image href="/puppets/christmas/santahat.webp" x="10" y="-65" width="160" height="145" aria-hidden="true"/>}
+ if(christmas)return <ChristmasLogo/>;
+ return <svg className="brand-logo" viewBox="0 0 1200 307" width="1200" height="307" role="img" aria-label="Kikalmo" data-brand-season={season} style={{overflow:'visible'}}>
   <defs>{edges.slice(0,-1).map((left,index)=><clipPath key={index} id={`${id}-letter-${index}`}><rect x={left} y="0" width={edges[index+1]-left} height="307"/></clipPath>)}</defs>
   {edges.slice(0,-1).map((left,index)=><g key={index} ref={element=>{letters.current[index]=element;}} style={{transformOrigin:`${(left+edges[index+1])/2}px 285px`}} aria-hidden="true"><image href="/branding/kikalmo-stitched.webp" width="1200" height="307" clipPath={`url(#${id}-letter-${index})`}/></g>)}
  </svg>;

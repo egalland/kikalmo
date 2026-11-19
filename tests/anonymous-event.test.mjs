@@ -54,14 +54,21 @@ assert.match(approval.assets.find(a=>a.key==='darkarmy').asset,/darkarmy-v2/);
 assert.match(approval.assets.find(a=>a.key==='logo').asset,/kikalmo-anonymous-v2/);
 
 // The fifth uses the approved normal-logo variant, then restores the seasonal logo.
+const christmasSource=ts.transpileModule(readFileSync('app/components/ChristmasLogo.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText
+ .replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime')))
+ .replace("'react'",JSON.stringify(import.meta.resolve('react')));
+const christmasURI='data:text/javascript;base64,'+Buffer.from(christmasSource).toString('base64');
 let logoSource=ts.transpileModule(readFileSync('app/components/AnimatedLogo.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText
  .replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime')))
  .replace("'react'",JSON.stringify(import.meta.resolve('react')))
- .replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI));
+ .replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI))
+ .replace("'./ChristmasLogo'",JSON.stringify(christmasURI));
 const {default:Logo}=await import('data:text/javascript;base64,'+Buffer.from(logoSource).toString('base64'));
 const realNow=Date.now;
 try{
  Date.now=()=>Date.parse('2026-11-05T12:00:00+01:00');let html=renderToStaticMarkup(createElement(Logo));assert.match(html,/kikalmo-anonymous-v2\.webp/);assert.doesNotMatch(html,/kikalmo-halloween/);
  Date.now=()=>Date.parse('2026-11-06T00:00:00+01:00');html=renderToStaticMarkup(createElement(Logo));assert.match(html,/kikalmo-halloween\.webp/);assert.doesNotMatch(html,/anonymous-v2/);
+ Date.now=()=>Date.parse('2026-11-15T00:00:00+01:00');html=renderToStaticMarkup(createElement(Logo));assert.match(html,/Kikalmo · Noël/);assert.match(html,/kikalmo-christmas-v2\.webp/);assert.doesNotMatch(html,/kikalmo-halloween\.webp/);
+ Date.now=()=>Date.parse('2027-01-07T00:00:00+01:00');html=renderToStaticMarkup(createElement(Logo));assert.match(html,/kikalmo-stitched\.webp/);assert.doesNotMatch(html,/kikalmo-christmas-v2\.webp/);
 }finally{Date.now=realNow;}
 console.log('Passed approved asset provenance, alpha preservation, normal-logo event variant and seasonal logo restoration.');
