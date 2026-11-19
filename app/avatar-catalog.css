@@ -1,0 +1,26 @@
+/* Shared card geometry for every avatar choice, owned cosmetic and shop article. */
+.textile-ui{--catalog-art-size:160px;--catalog-card-height:264px;--catalog-gap:12px}
+.textile-ui :is(.part-options,.wardrobe-options,.shop-catalog){display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--catalog-gap);align-items:stretch}
+.textile-ui :is(.part-options>button,.wardrobe-options>button,.shop-card){height:var(--catalog-card-height);min-height:var(--catalog-card-height);box-sizing:border-box;min-width:0;border-radius:18px}
+.textile-ui :is(.part-options>button,.wardrobe-options>button,.shop-card .shop-preview){position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--catalog-art-size) minmax(32px,auto) minmax(44px,auto);align-content:start;justify-items:center;align-items:center;gap:4px;padding:10px 8px;margin:0;width:100%;box-sizing:border-box}
+.textile-ui :is(.part-options>button.selected,.wardrobe-options>button.selected){padding:10px 8px}
+.textile-ui :is(.part-options>button>.felt-avatar,.wardrobe-options>button>.felt-avatar,.shop-catalog .shop-preview>.felt-avatar){position:static;inset:auto;translate:none;grid-row:1;grid-column:1;justify-self:center;align-self:center;width:100%;height:var(--catalog-art-size);min-height:var(--catalog-art-size);max-height:none;max-width:none;aspect-ratio:auto;margin:0;padding:0;overflow:visible}
+.textile-ui :is(.part-options>button>span:last-of-type,.wardrobe-options>button>strong,.shop-catalog .shop-preview>strong){grid-row:2;grid-column:1;display:grid;place-items:center;width:100%;min-height:32px;margin:0;padding:0;text-align:center;font-size:12px;font-weight:650;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;color:#544c3d}
+.textile-ui :is(.wardrobe-options>button>small,.shop-catalog .shop-preview>small){grid-row:3;grid-column:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-height:44px;font-size:11px;line-height:1.4;text-align:center}
+.textile-ui .part-options>button>svg:not(.felt-avatar){position:absolute;top:9px;right:9px;width:20px;height:20px;padding:3px}
+.textile-ui .shop-card{position:relative;height:var(--catalog-card-height);min-height:var(--catalog-card-height)}
+.textile-ui .shop-card .shop-preview{height:100%;min-height:0;flex:1}
+.textile-ui .shop-card:has(.shop-action) .shop-preview>small{visibility:hidden}
+.textile-ui .shop-card .seasonal-tag{position:absolute;top:8px;left:8px;font-size:8px;padding:3px 6px;max-width:calc(100% - 16px);z-index:1;background:#f8efdc}
+.textile-ui .shop-card .shop-action{position:absolute;inset:auto 8px 10px;width:auto;min-height:44px;height:44px;margin:0;padding:7px 8px;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px}
+.textile-ui .wardrobe-options>button.locked,.textile-ui .wardrobe-options>button.locked:disabled{opacity:1}
+.textile-ui .wardrobe-options>button.locked>.felt-avatar{opacity:.82;filter:grayscale(.25)}
+.textile-ui .felt-part,.textile-ui .wardrobe-group{margin-bottom:26px}
+.textile-ui .atelier-main-tabs{top:0;background:#f6efdc;box-shadow:0 6px 12px #5d513312;isolation:isolate}
+@media(max-width:650px){
+ .textile-ui{--catalog-art-size:140px;--catalog-card-height:244px;--catalog-gap:10px}
+ .textile-ui :is(.part-options,.wardrobe-options,.shop-catalog){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .textile-ui :is(.part-options>button>span:last-of-type,.wardrobe-options>button>strong,.shop-catalog .shop-preview>strong){font-size:11px;line-height:1.35}
+ .textile-ui :is(.wardrobe-options>button>small,.shop-catalog .shop-preview>small){font-size:10px}
+}
+@media(max-width:350px){.textile-ui{--catalog-art-size:125px;--catalog-card-height:229px;--catalog-gap:8px}}
