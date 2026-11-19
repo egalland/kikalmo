@@ -1,5 +1,7 @@
 # Kikalmo
 
+Le [guide complet de la version du jeu](GUIDE.md) accompagne les versions importées depuis Sites.
+
 ![Logo Kikalmo cousu](public/branding/kikalmo-stitched.webp)
 
 Jeu de mots et de culture générale multijoueur : retrouvez les voyelles manquantes avant les autres.
