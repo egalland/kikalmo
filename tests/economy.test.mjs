@@ -45,7 +45,7 @@ const owned=await ownedAppearance(db,p,{shape:2,hair:5,eyes:0,nose:1,mouth:0,acc
 now=HALLOWEEN.endsAt-1;assert.equal(availableItem(39),true);assert.equal(eventRemaining(now),1);assert.equal(isSeasonal(49),true);assert.equal(isSeasonal(25),false);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('season-credit',p,'room',1000,null,now);
 assert.equal((await api.POST(req('POST',{item:39}))).status,200);
-now=HALLOWEEN.endsAt;assert.equal(availableItem(39),false);assert.equal(eventRemaining(now),0);assert.equal(new Date(now).toISOString(),'2026-11-09T23:00:00.000Z');
+now=HALLOWEEN.endsAt;assert.equal(availableItem(39),false);assert.equal(eventRemaining(now),0);assert.equal(new Date(now).toISOString(),'2026-11-07T23:00:00.000Z');
 assert.equal((await api.POST(req('POST',{item:40}))).status,410,'Expired event purchase blocked server-side');
 assert.equal((await api.POST(req('POST',{item:39}))).status,200,'Previously owned seasonal purchases remain idempotent');
 assert.equal((await purchaseStatement(db,p,COSMETICS.find(c=>c.id===48)).run()).meta.changes,0,'SQL also blocks expired purchases');
@@ -84,6 +84,6 @@ now=CHRISTMAS.endsAt;assert.equal(availableItem(51),false);
 assert.equal((await api.POST(req('POST',{item:51}))).status,410);
 assert.equal((await purchaseStatement(db,p,secondItem).run()).meta.changes,0);
 assert.equal((await ownedAppearance(db,p,{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',costume:50})).costume,50);
-assert.equal(new Date(CHRISTMAS.startsAt).toISOString(),'2026-11-30T23:00:00.000Z');
+assert.equal(new Date(CHRISTMAS.startsAt).toISOString(),'2026-11-14T23:00:00.000Z');
 assert.equal(new Date(CHRISTMAS.endsAt).toISOString(),'2027-01-06T23:00:00.000Z');
 console.log('Passed Christmas: 30 items, Paris opening/closing boundaries, API and SQL reject early/late purchases; ownership survives expiry.');
