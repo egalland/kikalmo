@@ -2,7 +2,7 @@ import assets from './accessory-assets.json';
 import {COSMETICS} from './cosmetics';
 import {morphology} from './puppet-morphology';
 
-type CostumeFace={id:number;faceWidth:number;faceHeight:number};
+type CostumeFace={id:number;faceWidth:number;faceHeight:number;x?:number;y?:number;scale?:number;layout?:{masks:Record<string,number[]>}};
 // Register the face plate itself. The oni's horns and ears extend beyond it.
 const plates:Record<string,{x:number;y:number;width:number;height:number}>={anonymous:{x:0,y:0,width:1,height:1},fsociety:{x:0,y:0,width:1,height:1},darkarmy:{x:.11,y:.18,width:.78,height:.82}};
 export type FaceForm={scaleX:number;scaleY:number};
@@ -12,6 +12,8 @@ export function facewearPlacement(id:number|undefined,shape:number,body:number,c
  // One scale for both axes: the approved face, eyes and mouth keep their shape.
  // The hood's dark lining fills the space around a portrait-shaped mask.
  if(costume){
+  const fitted=costume.layout?.masks[String(id)];
+  if(fitted&&costume.scale!==undefined&&costume.x!==undefined&&costume.y!==undefined){const scale=fitted[2]*costume.scale;return {url:asset.url,x:costume.x+fitted[0]*costume.scale,y:costume.y+fitted[1]*costume.scale,width:asset.width*scale,height:asset.height*scale};}
   const scale=Math.min(costume.faceWidth/(asset.width*plate.width),costume.faceHeight*1.1/(asset.height*plate.height));
   const width=asset.width*scale,height=asset.height*scale;
   return {url:asset.url,x:128-(plate.x+plate.width/2)*width,y:122-(plate.y+plate.height/2)*height,width,height};

@@ -17,9 +17,23 @@ const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number
  batbow:{width:105,height:58},pumpkinpin:{width:46,height:46},antenna:{width:210,height:190,top:-110},
  halo:{width:165,height:65,bottom:-44},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
 };
+function fittedHead(shape:number,body:number,form?:FaceForm){
+ const m=morphology(shape,body),sx=form?.scaleX??1,sy=form?.scaleY??1,x=(n:number)=>128+(n-128)*sx,y=(n:number)=>m.chin+(n-m.chin)*sy;
+ return {...m,forehead:y(m.forehead),bounds:{...m.bounds,left:x(m.bounds.left),top:y(m.bounds.top),width:m.bounds.width*sx,height:m.bounds.height*sy},cheek:{...m.cheek,left:x(m.cheek.left),right:x(m.cheek.right),width:m.cheek.width*sx}};
+}
+/** Actual rendered bounds are also used by the avatar viewport, including tall hats on wide faces. */
+export function cosmeticHeadBounds(id:number|undefined,shape:number,body:number,form?:FaceForm){
+ const item=COSMETICS.find(c=>c.id===id),asset=item&&assets.find(a=>a.key===item.kind);if(!item||!asset)return undefined;
+ const m=fittedHead(shape,body,form),kind=item.kind;
+ if(headFits[kind])return headwearPlacement(shape,body,asset,headFits[kind],form);
+ if(kind==='headphones'){const width=m.bounds.width+38,top=m.forehead-40,bottom=m.forehead+(m.chin-m.forehead)*.61+36;return {x:128-width/2,y:top,width,height:bottom-top};}
+ const box=boxes[kind];if(!box)return undefined;
+ const scale=Math.min(box.width/asset.width,box.height/asset.height)*Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale,height=asset.height*scale;
+ return {x:128-width/2,y:Math.max(-120,box.top!==undefined?m.forehead+box.top:m.forehead+(box.bottom||0)-height),width,height};
+}
 export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace,faceForm}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number};faceForm?:FaceForm}){
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
- const m=morphology(shape,body),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
+ const m=fittedHead(shape,body,faceForm),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;
  if(['anonymous','fsociety','darkarmy'].includes(kind)){
   const {url,x,y,width,height}=facewearPlacement(id,shape,body,costumeFace,faceForm)!;
@@ -36,7 +50,7 @@ export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costume
  }
  const image=(cx:number,cy:number,width:number,height:number,key?:number)=><image key={key} href={asset.url} x={cx-width/2} y={cy-height/2} width={width} height={height} preserveAspectRatio="xMidYMid meet"/>;
  let content;
- if(headFits[kind]){const fit=headwearPlacement(shape,body,asset,headFits[kind]);content=<image href={asset.url} {...fit} preserveAspectRatio="xMidYMid meet"/>;}
+ if(headFits[kind]){const fit=headwearPlacement(shape,body,asset,headFits[kind],faceForm);content=<image href={asset.url} {...fit} preserveAspectRatio="xMidYMid meet"/>;}
  else {
   const box=boxes[kind],scale=Math.min(box.width/asset.width,box.height/asset.height),headScale=['bow','star','heart','batbow','pumpkinpin','snowflake','candycane','gift'].includes(kind)?1:Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale*headScale,height=asset.height*scale*headScale;
   if(item.kind==='sparkles'||item.kind==='snowfall')content=[[-94,8,40],[96,46,34],[-99,128,26],[68,-44,28]].map(([x,y,size],i)=>image(128+x,m.forehead+y,size,size,i));

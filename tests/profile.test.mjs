@@ -26,7 +26,7 @@ console.log('Passed independent wardrobe slots, legacy migration, isolated previ
 const patterned=equipItem(layered,48);assert.equal(patterned.fabric,48);assert.equal(removeItem(patterned,'fabric').headwear,1);assert.equal(cleanAvatar({...DEFAULT_AVATAR,fabric:39}).fabric,undefined);
 
 for(let id=50;id<=79;id++){const slot=shopSlot(id);assert.ok(slot);assert.equal(cleanAvatar(equipItem(DEFAULT_AVATAR,id))[slot],id);}
-for(const id of [97,98,99]){
+for(const id of Array.from({length:23},(_,i)=>97+i)){
  const equipped=equipItem(layered,id);
  assert.equal(shopSlot(id),'costume');assert.equal(shopCategory(id),'costume');
  assert.equal(parseProfile(JSON.stringify({version:1,name:'Voyageur',avatar:equipped})).avatar.costume,id);

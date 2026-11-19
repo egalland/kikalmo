@@ -37,7 +37,7 @@ sql.prepare('INSERT INTO rooms VALUES(?,?,?)').run('cinema',JSON.stringify({tele
 await roomPrizeStatement(db,p,'cinema','game',1,3,'rejected').run();assert.equal((await wallet(db,p)).room,2);
 await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();assert.equal((await wallet(db,p)).room,3);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('costume-credit',p,'room',COSMETICS.find(c=>c.id===25).price,null,now);assert.equal((await api.POST(req('POST',{item:25}))).status,200);assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
-assert.equal(COSMETICS.length,93);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,93);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
+assert.equal(COSMETICS.length,113);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,113);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
 console.log('Passed economy: final daily podium 5/3/2, actual attempt participation, no early or duplicate rewards, atomic concurrent purchases, no overdraft, distinct currencies, ownership, authoritative prices, CAS guarded room credits, origin checks and dedicated 48-puzzle bank.');
 
 const owned=await ownedAppearance(db,p,{shape:2,hair:5,eyes:0,nose:1,mouth:0,accessory:1,outfit:0,color:'#f8d779',headwear:1,costume:25,adornment:15,premiumHair:33,premiumEyes:36});assert.equal(owned.headwear,1);assert.equal(owned.costume,25);assert.equal(owned.adornment,undefined);assert.equal(owned.premiumHair,undefined);assert.equal(owned.premiumEyes,undefined);assert.equal(owned.hair,5);assert.equal(owned.accessory,1);assert.ok(COSMETICS.filter(c=>c.id>=25&&c.id<=32).every(c=>c.price>=(c.currency==='room'?60:15)));
@@ -144,7 +144,7 @@ for(const id of [95,96])assert.equal(catalogue({catalogue:{[id]:{price:750,curre
 console.log('Passed annual reopening, permanent 500-coin masks, server prices, durable equipment and administrator price overrides.');
 
 // The desert collection is permanent, uses server prices, and never grants unowned equipment.
-for(const id of [97,98,99]){
+for(const id of Array.from({length:23},(_,i)=>97+i)){
  const item=COSMETICS.find(c=>c.id===id);assert.ok(item);assert.equal(isSeasonal(id),false);assert.equal(availableItem(id),true);
  assert.equal((await ownedAppearance(db,'desert-empty',{costume:id})).costume,undefined);
  sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('desert-credit-'+id,p,'room',item.price,null,now);

@@ -20,7 +20,7 @@ try{
  render();render();
  const checks=()=>flatten(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');
  const catalog=()=>flatten(tree).filter(n=>n.props?.['aria-label']?.startsWith('Examiner '));
- const permanentItems = 51; // Includes the permanent masks and three desert costumes.
+ const permanentItems = 71; // Includes the permanent masks and three desert costumes.
  const halloweenItems = permanentItems + 11;
  assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
  for(const name of ['Émir des dunes','Officier des sables','Nomade du désert'])assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner '+name),'New permanent costume is visible: '+name);
