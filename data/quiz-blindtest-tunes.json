@@ -1,0 +1,451 @@
+[
+  {
+    "key": "bagatelle",
+    "title": "La Lettre à Élise",
+    "composer": "Ludwig van Beethoven",
+    "aliases": [
+      "Für Elise",
+      "Lettre à Elise",
+      "Pour Elise"
+    ],
+    "distractors": [
+      "La Marche turque",
+      "Clair de lune",
+      "La Valse des fleurs"
+    ],
+    "explanation": "Le motif qui tourne autour de deux sons voisins ouvre la bagatelle de Beethoven.",
+    "audio": "/quiz/music/f7fcebcb9f636489.mp3",
+    "bpm": 110,
+    "style": "lofi",
+    "root": "A",
+    "meter": 3,
+    "voice": "keys",
+    "melody": "E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 R:.5 C4:.5 E4:.5 A4:.5 B4:1.5 R:.5 E4:.5 G#4:.5 B4:.5 C5:1.5 R:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:2",
+    "chords": [
+      "Am",
+      "E",
+      "Am",
+      "E",
+      "Am",
+      "E",
+      "Am"
+    ]
+  },
+  {
+    "key": "destin",
+    "title": "La Cinquième Symphonie",
+    "composer": "Ludwig van Beethoven",
+    "aliases": [
+      "Symphonie n°5",
+      "Cinquième de Beethoven",
+      "5e symphonie",
+      "Beethoven 5"
+    ],
+    "distractors": [
+      "La Symphonie du Nouveau Monde",
+      "La Symphonie inachevée",
+      "La Symphonie fantastique"
+    ],
+    "explanation": "Trois frappes brèves suivies d’une longue donnent à la Cinquième de Beethoven son ouverture reconnaissable.",
+    "audio": "/quiz/music/c60862261a90adab.mp3",
+    "bpm": 112,
+    "style": "trap",
+    "root": "C",
+    "meter": 4,
+    "voice": "retro",
+    "melody": "R:.5 G4:.5 G4:.5 G4:.5 Eb4:4 R:.5 F4:.5 F4:.5 F4:.5 D4:4 R:.5 G4:.5 G4:.5 G4:.5 Eb4:2 R:.5 F4:.5 F4:.5 F4:.5 D4:3",
+    "chords": [
+      "Cm",
+      "Cm",
+      "G",
+      "G",
+      "Cm",
+      "G"
+    ]
+  },
+  {
+    "key": "korob",
+    "title": "Korobeïniki",
+    "composer": "Air traditionnel russe",
+    "aliases": [
+      "Korobeiniki",
+      "Korobushka",
+      "Tetris",
+      "Thème de Tetris",
+      "Tetris Type A"
+    ],
+    "distractors": [
+      "Kalinka",
+      "Katioucha",
+      "Les Yeux noirs"
+    ],
+    "explanation": "Cet air russe a inspiré le thème A de Tetris sur Game Boy. Ici, il est rejoué avec un synthé et une batterie breakbeat.",
+    "audio": "/quiz/music/17c16ac7c4c55874.mp3",
+    "bpm": 142,
+    "style": "break",
+    "root": "A",
+    "meter": 4,
+    "voice": "pluck",
+    "melody": "E5:1 B4:.5 C5:.5 D5:1 C5:.5 B4:.5 A4:1 A4:.5 C5:.5 E5:1 D5:.5 C5:.5 B4:1.5 C5:.5 D5:1 E5:1 C5:1 A4:1 A4:2 R:.5 D5:1 F5:.5 A5:1 G5:.5 F5:.5 E5:1.5 C5:.5 E5:1 D5:.5 C5:.5 B4:1 B4:.5 C5:.5 D5:1 E5:1 C5:1 A4:1 A4:2",
+    "chords": [
+      "E",
+      "Am",
+      "E",
+      "Am",
+      "Dm",
+      "Am",
+      "E",
+      "Am"
+    ]
+  },
+  {
+    "key": "green",
+    "title": "Greensleeves",
+    "composer": "Air traditionnel anglais",
+    "aliases": [],
+    "distractors": [
+      "Scarborough Fair",
+      "Auld Lang Syne",
+      "The Water Is Wide"
+    ],
+    "explanation": "Une reprise au clavier du refrain mélancolique de Greensleeves, mélodie anglaise de la Renaissance.",
+    "audio": "/quiz/music/eebba604815ef123.mp3",
+    "bpm": 125,
+    "style": "waltz",
+    "root": "A",
+    "meter": 3,
+    "voice": "keys",
+    "melody": "A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:2",
+    "chords": [
+      "Am",
+      "Am",
+      "G",
+      "G",
+      "C",
+      "Am",
+      "E",
+      "E"
+    ]
+  },
+  {
+    "key": "grace",
+    "title": "Amazing Grace",
+    "composer": "Air traditionnel",
+    "aliases": [
+      "New Britain"
+    ],
+    "distractors": [
+      "Swing Low, Sweet Chariot",
+      "When the Saints Go Marching In",
+      "Greensleeves"
+    ],
+    "explanation": "La phrase monte sur « Amazing Grace » puis retombe sur la même note. Cet air est aussi connu sous le nom de New Britain.",
+    "audio": "/quiz/music/58bbf784b8158f21.mp3",
+    "bpm": 112,
+    "style": "waltz",
+    "root": "C",
+    "meter": 3,
+    "voice": "pad",
+    "melody": "G4:1 C5:2 E5:.5 C5:.5 E5:2 D5:1 C5:2 A4:1 G4:2 G4:1 C5:2 E5:.5 C5:.5 E5:2 D5:1 G5:3 R:1",
+    "chords": [
+      "C",
+      "C",
+      "F",
+      "C",
+      "C",
+      "C",
+      "G",
+      "G"
+    ]
+  },
+  {
+    "key": "mountain",
+    "title": "Dans l’antre du roi de la montagne",
+    "composer": "Edvard Grieg",
+    "aliases": [
+      "Dans la salle du roi de la montagne",
+      "In the Hall of the Mountain King",
+      "Peer Gynt"
+    ],
+    "distractors": [
+      "La Danse macabre",
+      "La Chevauchée des Walkyries",
+      "La Nuit sur le mont Chauve"
+    ],
+    "explanation": "C’est la marche des trolls de Peer Gynt, composée par Edvard Grieg et reprise ici avec une basse électronique.",
+    "audio": "/quiz/music/250a558e780be00e.mp3",
+    "bpm": 125,
+    "style": "garage",
+    "root": "B",
+    "meter": 4,
+    "voice": "pluck",
+    "melody": "B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 F4:.5 C#4:.5 F4:1 E4:.5 C4:.5 E4:1 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:.5 B4:.5 A4:.5 F#4:.5 D4:.5 F#4:.5 A4:2",
+    "chords": [
+      "Bm",
+      "F",
+      "Bm",
+      "D"
+    ]
+  },
+  {
+    "key": "menuet",
+    "title": "Menuet en sol majeur",
+    "composer": "Christian Petzold",
+    "aliases": [
+      "Menuet en sol",
+      "Menuet de Petzold",
+      "BWV Anh 114"
+    ],
+    "distractors": [
+      "La Marche turque",
+      "Le Beau Danube bleu",
+      "Rondo alla zingarese"
+    ],
+    "explanation": "Le premier motif du menuet de Christian Petzold figure dans le cahier d’Anna Magdalena Bach.",
+    "audio": "/quiz/music/6ffe64bc51d8f94f.mp3",
+    "bpm": 124,
+    "style": "waltz",
+    "root": "G",
+    "meter": 3,
+    "voice": "pluck",
+    "melody": "D5:1 G4:.5 A4:.5 B4:.5 C5:.5 D5:1 G4:1 G4:1 E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1 G4:1 G4:1 C5:1 D5:.5 C5:.5 B4:.5 A4:.5 B4:1 C5:.5 B4:.5 A4:.5 G4:.5 F#4:1 G4:.5 A4:.5 B4:.5 G4:.5 A4:3",
+    "chords": [
+      "G",
+      "G",
+      "C",
+      "G",
+      "Am",
+      "G",
+      "D",
+      "D"
+    ]
+  },
+  {
+    "key": "berceuse",
+    "title": "La Berceuse de Brahms",
+    "composer": "Johannes Brahms",
+    "aliases": [
+      "Berceuse de Brahms",
+      "Wiegenlied",
+      "Berceuse"
+    ],
+    "distractors": [
+      "Une petite musique de nuit",
+      "La Sérénade de Schubert",
+      "Le Carnaval des animaux"
+    ],
+    "explanation": "Le balancement ternaire de cette berceuse de Brahms survit dans son arrangement au piano électrique.",
+    "audio": "/quiz/music/32091e1f5b34f8c5.mp3",
+    "bpm": 115,
+    "style": "waltz",
+    "root": "C",
+    "meter": 3,
+    "voice": "keys",
+    "melody": "E4:.5 E4:.5 G4:2 E4:.5 E4:.5 G4:2 E4:.5 G4:.5 C5:1 B4:1 A4:1 A4:1 G4:1 D4:.5 E4:.5 F4:1 D4:1 D4:.5 E4:.5 F4:2 D4:.5 F4:.5 B4:1 A4:1 G4:1 B4:1 C5:2",
+    "chords": [
+      "C",
+      "C",
+      "C",
+      "F",
+      "G",
+      "G",
+      "G",
+      "C"
+    ]
+  },
+  {
+    "key": "nouveau",
+    "title": "La Symphonie du Nouveau Monde",
+    "composer": "Antonín Dvořák",
+    "aliases": [
+      "Du Nouveau Monde",
+      "Nouveau Monde",
+      "Largo de Dvorak",
+      "Goin Home"
+    ],
+    "distractors": [
+      "La Symphonie pastorale",
+      "La Symphonie fantastique",
+      "La Symphonie du destin"
+    ],
+    "explanation": "C’est le thème du Largo de la Neuvième de Dvořák. Le cor anglais le joue dans la version orchestrale.",
+    "audio": "/quiz/music/da6f9f5bbf790d68.mp3",
+    "bpm": 104,
+    "style": "lofi",
+    "root": "C",
+    "meter": 4,
+    "voice": "pad",
+    "melody": "E4:1.5 G4:.5 G4:2 E4:1.5 D4:.5 C4:2 D4:1.5 E4:.5 G4:1 E4:1 D4:4 E4:1.5 G4:.5 G4:2 E4:1.5 D4:.5 C4:2 D4:1.5 E4:.5 D4:1 C4:1 C4:2",
+    "chords": [
+      "C",
+      "C",
+      "C",
+      "G",
+      "C",
+      "C",
+      "F",
+      "C"
+    ]
+  },
+  {
+    "key": "canon",
+    "title": "Le Canon de Pachelbel",
+    "composer": "Johann Pachelbel",
+    "aliases": [
+      "Canon en ré",
+      "Canon de Pachelbel",
+      "Canon en ré majeur"
+    ],
+    "distractors": [
+      "Le Boléro de Ravel",
+      "L’Adagio d’Albinoni",
+      "La Passacaille de Bach"
+    ],
+    "explanation": "On entend la basse obstinée du Canon en ré et l’entrée descendante du premier violon.",
+    "audio": "/quiz/music/0aca1f9ffae48fb6.mp3",
+    "bpm": 120,
+    "style": "house",
+    "root": "D",
+    "meter": 4,
+    "voice": "retro",
+    "melody": "F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 C#5:2 B4:2 A4:2 G4:2 F#4:2 G4:2 E4:2",
+    "chords": [
+      "D/A",
+      "Bm/F#m",
+      "G/D",
+      "G/A",
+      "D/A",
+      "Bm/F#m",
+      "G/D",
+      "G/A"
+    ]
+  },
+  {
+    "key": "marin",
+    "title": "Drunken Sailor",
+    "composer": "Chant de marins traditionnel",
+    "aliases": [
+      "What Shall We Do with a Drunken Sailor",
+      "The Drunken Sailor"
+    ],
+    "distractors": [
+      "The Wellerman",
+      "Leave Her Johnny",
+      "South Australia"
+    ],
+    "explanation": "C’est le chant de marins Drunken Sailor. La même phrase est répétée sur des hauteurs différentes.",
+    "audio": "/quiz/music/27b7ec6aadd96f0b.mp3",
+    "bpm": 126,
+    "style": "garage",
+    "root": "D",
+    "meter": 4,
+    "voice": "retro",
+    "melody": "A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 D4:.5 F4:.5 A4:2 R:1 G4:.5 G4:.5 G4:.5 G4:.5 G4:.5 G4:.5 G4:.5 G4:.5 C4:.5 E4:.5 G4:2 R:1 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 A4:.5 D4:.5 F4:.5 A4:1 C5:1 B4:1 A4:1 G4:1 E4:1 D4:2",
+    "chords": [
+      "Dm",
+      "Dm",
+      "C",
+      "C",
+      "Dm",
+      "Dm",
+      "C",
+      "Dm"
+    ]
+  },
+  {
+    "key": "saints",
+    "title": "When the Saints Go Marching In",
+    "composer": "Chant traditionnel américain",
+    "aliases": [
+      "When the Saints",
+      "Oh When the Saints",
+      "The Saints Go Marching In"
+    ],
+    "distractors": [
+      "Oh! Susanna",
+      "Swing Low, Sweet Chariot",
+      "Nobody Knows the Trouble I’ve Seen"
+    ],
+    "explanation": "La première phrase du standard de La Nouvelle-Orléans revient trois fois avant de se prolonger.",
+    "audio": "/quiz/music/a59edcacf97443ed.mp3",
+    "bpm": 126,
+    "style": "house",
+    "root": "C",
+    "meter": 4,
+    "voice": "retro",
+    "melody": "C4:1 E4:1 F4:1 G4:3 R:1 C4:1 E4:1 F4:1 G4:3 R:1 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:3 R:1",
+    "chords": [
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "G"
+    ]
+  },
+  {
+    "key": "amitie",
+    "title": "Auld Lang Syne",
+    "composer": "Air traditionnel écossais",
+    "aliases": [
+      "Ce n’est qu’un au revoir",
+      "Ce nest quun au revoir",
+      "Chant des adieux"
+    ],
+    "distractors": [
+      "Scotland the Brave",
+      "Loch Lomond",
+      "Greensleeves"
+    ],
+    "explanation": "C’est l’air écossais que l’on chante aussi en français sous le titre « Ce n’est qu’un au revoir ».",
+    "audio": "/quiz/music/8bee142420bd491f.mp3",
+    "bpm": 118,
+    "style": "lofi",
+    "root": "C",
+    "meter": 4,
+    "voice": "keys",
+    "melody": "G4:1 C5:1.5 C5:.5 C5:1 E5:1 D5:1.5 C5:.5 D5:1 E5:1 D5:1 C5:1 C5:1 E5:1 G5:2 A5:1 A5:1 G5:1.5 E5:.5 E5:1 C5:1 D5:1.5 C5:.5 D5:1 E5:1 D5:1 C5:1 A4:1 A4:1 G4:2 C5:2",
+    "chords": [
+      "C",
+      "F",
+      "G",
+      "C",
+      "C",
+      "F",
+      "G",
+      "C"
+    ]
+  },
+  {
+    "key": "cuc",
+    "title": "La Cucaracha",
+    "composer": "Air traditionnel mexicain",
+    "aliases": [
+      "Cucaracha"
+    ],
+    "distractors": [
+      "La Bamba",
+      "Cielito lindo",
+      "La Paloma"
+    ],
+    "explanation": "Les trois attaques répétées au début de chaque phrase dessinent le refrain de La Cucaracha.",
+    "audio": "/quiz/music/b137732dea015a2b.mp3",
+    "bpm": 119,
+    "style": "latin",
+    "root": "C",
+    "meter": 4,
+    "voice": "pluck",
+    "melody": "G4:.5 G4:.5 G4:.5 C5:1.5 E5:2 G4:.5 G4:.5 G4:.5 C5:1.5 E5:2 C5:.75 C5:.75 B4:.5 B4:.75 A4:.75 A4:.5 G4:2 R:1 G4:.5 G4:.5 G4:.5 B4:1.5 D5:2 G4:.5 G4:.5 G4:.5 B4:1.5 D5:2 F5:.75 F5:.75 E5:.5 E5:.75 D5:.75 D5:.5 C5:2",
+    "chords": [
+      "C",
+      "C",
+      "C",
+      "G",
+      "G",
+      "G",
+      "G",
+      "C"
+    ]
+  }
+]

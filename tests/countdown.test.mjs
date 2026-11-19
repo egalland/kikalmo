@@ -24,7 +24,12 @@ console.log('Passed: smooth monotonic countdown, delayed sync, no refill, early 
 
 const launch=sync(null,{game:'launch',round:0,phase:'countdown',serverNow:100000,deadline:110000},0);assert.equal(left(launch,0),10000);assert.equal(fraction(launch,0),1);assert.equal(left(launch,5000),5000);
 
-const quizClock=sync(null,{...snap,roundDurationMs:15000,deadline:115000},0);
-assert.equal(left(quizClock,0),15000);assert.equal(fraction(quizClock,0),1);assert.equal(fraction(quizClock,7500),.5);assert.equal(left(quizClock,15000),0);
-assert.equal(left(sync(null,{...snap,roundDurationMs:15000,deadline:115000,serverNow:110000},0),0),5000);
-console.log('Passed quiz countdown: 15-second full bar, midpoint, timeout and late arrival.');
+for (const duration of [15000,20000,25000,30000,35000]) {
+ const question={...snap,roundDurationMs:duration,deadline:snap.serverNow+duration};
+ const clock=sync(null,question,0);
+ assert.equal(left(clock,0),duration);assert.equal(fraction(clock,duration/2),.5);
+ assert.equal(left(clock,duration),0);
+ assert.equal(left(sync(null,{...question,serverNow:question.deadline-2000},0),0),2000);
+ assert.equal(fraction(sync(null,{...question,phase:'reveal',deadline:snap.serverNow+5000},0),0),1);
+}
+console.log('Passed all shared quiz clocks, late arrival, midpoint scoring scale and early reveal duration.');

@@ -1,10 +1,10 @@
 {
-  "version": "2026-11-10-quiz-illustrated",
+  "version": "2026-11-10-quiz-ecoute",
   "targetPerTheme": 1000,
   "total": 13000,
   "source": "Banque Kikalmo citée : Wikipédia, Wiktionnaire et descriptions Wikidata. Les corrections donnent les pages sources.",
   "license": "Les adaptations des descriptions suivent la licence de la source : CC BY-SA 4.0 ou CC0, voir data/clue-sources.json.",
-  "media": "Illustrations et productions sonores réalisées pour Kikalmo ; affiches réinterprétées et mélodies réarrangées.",
+  "media": "Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt.",
   "themes": {
     "cinema": {
       "total": 1000,
@@ -96,15 +96,15 @@
     "music": {
       "total": 1000,
       "formats": {
-        "qcm": 808,
-        "write": 51,
+        "qcm": 804,
+        "write": 55,
         "tf": 1,
         "match": 137,
         "estimate": 1,
         "rebus": 2
       },
       "illustrated": 2,
-      "audio": 30
+      "audio": 46
     },
     "characters": {
       "total": 1000,

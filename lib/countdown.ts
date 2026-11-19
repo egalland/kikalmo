@@ -3,7 +3,9 @@ export type CountdownSnapshot={game:string;round:number;phase:string;deadline:nu
 export type CountdownClock={key:string;endsAt:number;durationMs:number};
 export function phaseDuration(phase:string){return phase==='guess'?25000:phase==='podium'?60000:phase==='countdown'?10000:phase==='reveal'?5000:0;}
 export function synchronizeCountdown(previous:CountdownClock|null,snapshot:CountdownSnapshot,now:number):CountdownClock{
- const durationMs=snapshot.phase==='guess'&&snapshot.roundDurationMs===15000?15000:phaseDuration(snapshot.phase);
+ const roundDuration=snapshot.roundDurationMs;
+ const durationMs=snapshot.phase==='guess'&&roundDuration!==undefined&&Number.isFinite(roundDuration)&&roundDuration>0
+  ?roundDuration:phaseDuration(snapshot.phase);
  const key=[snapshot.game,snapshot.round,snapshot.phase,snapshot.deadline].join(':');
  const left=Number.isFinite(snapshot.deadline)&&Number.isFinite(snapshot.serverNow)?Math.max(0,Math.min(durationMs,snapshot.deadline-snapshot.serverNow)):0;
  const endsAt=now+left;

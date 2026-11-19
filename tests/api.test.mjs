@@ -213,19 +213,20 @@ console.log('Passed majority skip API: membership, stale match guard, strict maj
 const quizRoom='quiz-general-qcm';
 let qa=await post('join','',{room:quizRoom,name:'Quiz Alice'}),qb=await post('join','',{room:quizRoom,name:'Quiz Bob'});
 assert.equal(qa.status,200);assert.equal(qb.body.players.length,2);
-let quizSnapshot=qa.body;
+let quizSnapshot=qa.body, expectedQuizScore=0;
 now+=10000;
 for(let round=1;round<=10;round++){
  quizSnapshot=(await post('sync',qa.cookie,{room:quizRoom})).body;
  await post('sync',qb.cookie,{room:quizRoom});
  assert.equal(quizSnapshot.phase,'guess');assert.equal(quizSnapshot.round,round);
  assert.equal(quizSnapshot.question.quiz.type,'qcm');assert.equal(quizSnapshot.question.quiz.options.length,4);
- assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);assert.equal(quizSnapshot.deadline-quizSnapshot.serverNow,15000);
+ assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);const duration=quizSnapshot.question.quiz.audio?25000:quizSnapshot.question.quiz.image?20000:15000;
+ assert.equal(quizSnapshot.roundDurationMs,duration);assert.equal(quizSnapshot.deadline-quizSnapshot.serverNow,duration);
  const saved=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get(quizRoom).state),question=QUESTIONS[saved.deck[round-1]];
  now+=1000;
  const payload={room:quizRoom,game:saved.game,round,answer:question.answer};
  const corrects=await Promise.all([post('answer',qa.cookie,payload),post('answer',qa.cookie,payload)]);
- assert.equal(corrects[0].body.phase,'guess');assert.equal(corrects[0].body.players.find(p=>p.id==='me').gain,940);
+ assert.equal(corrects[0].body.phase,'guess');const expectedGain=Math.round(1000-900*1000/duration);expectedQuizScore+=expectedGain;assert.equal(corrects[0].body.players.find(p=>p.id==='me').gain,expectedGain);
  const wrong=question.quiz.options.find(option=>option!==question.answer);
  const wrongResult=await post('answer',qb.cookie,{...payload,answer:wrong});
  assert.equal(wrongResult.body.phase,'reveal','All choices submitted triggers reveal even with a wrong choice');
@@ -237,7 +238,7 @@ for(let round=1;round<=10;round++){
  await post('sync',qb.cookie,{room:quizRoom});
 }
 const quizFinal=(await post('sync',qa.cookie,{room:quizRoom})).body;
-assert.equal(quizFinal.phase,'podium');assert.equal(quizFinal.players.find(p=>p.id==='me').score,9400);
+assert.equal(quizFinal.phase,'podium');assert.equal(quizFinal.players.find(p=>p.id==='me').score,expectedQuizScore);
 assert.equal(quizFinal.roomCoinProgress.earned,13);
 assert.equal((await post('sync',qb.cookie,{room:quizRoom})).body.roomCoinProgress.earned,3);
 const ledger=sql.prepare('SELECT SUM(delta) total FROM economy_ledger WHERE id LIKE ?').get('%:'+quizFinal.game+':%');

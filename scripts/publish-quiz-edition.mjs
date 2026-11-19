@@ -8,7 +8,12 @@ import {screenCultureEdition} from './quiz-screen-culture.mjs';
 import {discoveryCultureEdition} from './quiz-discovery-culture.mjs';
 import {musicEdition} from './quiz-music-edition.mjs';
 
-const version = '2026-11-10-quiz-illustrated';
+import {licensedTracksEdition} from './quiz-licensed-tracks.mjs';
+import {nameAliasesEdition} from './quiz-name-aliases.mjs';
+import {musicListeningEdition} from './quiz-listening-edition.mjs';
+
+const illustratedEdition = '2026-11-10-quiz-illustrated';
+const version = '2026-11-10-quiz-ecoute';
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 const bankPath = 'lib/question-bank.json';
@@ -24,10 +29,16 @@ if (originalPath) {
 }
 const priorAudit = read(auditPath);
 let bank = baseline;
-if (originalPath || previous.version !== version) {
-  if (!originalPath && previous.version !== '2026-11-09-quiz-1000') throw Error('Unexpected original quiz edition');
+if (originalPath || previous.version === '2026-11-09-quiz-1000') {
   bank = structuredClone(baseline);
   for (const revise of [refineCatalogue, visualEdition, rebusEdition, musicEdition, screenCultureEdition, discoveryCultureEdition]) bank = await revise(bank);
+} else if (![illustratedEdition, version].includes(previous.version)) {
+  throw Error('Unexpected original quiz edition');
+}
+if (originalPath || previous.version !== version) {
+  bank = await musicListeningEdition(bank);
+  bank = await licensedTracksEdition(bank);
+  bank = await nameAliasesEdition(bank);
 }
 if (bank.length !== baseline.length) throw Error('The room decks reference existing catalogue indices');
 const themes = {};
@@ -54,7 +65,7 @@ for (const [category, theme] of Object.entries(themes)) {
 }
 if (counts['quiz-general'] !== 13000) throw Error('Expected 13000 quiz questions');
 write(bankPath,bank);
-write(auditPath,{version, targetPerTheme:1000, total:13000, source:priorAudit.source, license:priorAudit.license, media:"Illustrations et productions sonores réalisées pour Kikalmo ; affiches réinterprétées et mélodies réarrangées.", themes});
+write(auditPath,{version, targetPerTheme:1000, total:13000, source:priorAudit.source, license:priorAudit.license, media:"Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt.", themes});
 write(infoPath,{version, counts});
 packQuestionCatalogue();
 console.log(JSON.stringify({version, counts, themes}));

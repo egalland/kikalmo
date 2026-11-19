@@ -25,7 +25,7 @@ let component=readFileSync('app/components/QuizManipulation.tsx','utf8').replace
 let js=ts.transpileModule(component,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
 for(const specifier of ['react/jsx-runtime','react'])js=js.replaceAll(JSON.stringify(specifier),JSON.stringify(import.meta.resolve(specifier))).replaceAll("'"+specifier+"'",JSON.stringify(import.meta.resolve(specifier)));
 const {QuizOrder,QuizAssociations}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
-const orderHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:false,onAnswer:async()=>{}}));assert.match(orderHtml,/position 1 sur 4/);assert.doesNotMatch(orderHtml,/Monter|Descendre/);
+const orderHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:false,onAnswer:async()=>{}}));assert.match(orderHtml,/position 1 sur 4/);assert.match(orderHtml,/aria-label="Monter PlayStation" disabled=""|disabled="" aria-label="Monter PlayStation"/);assert.match(orderHtml,/aria-label="Descendre PlayStation"/);
 const fiveLabels=['France','Italie','Japon','Portugal','Grèce'];
 const fiveOptions=['Lisbonne','Athènes','Tokyo','Paris','Rome'];
 const matchHtml=renderToStaticMarkup(createElement(QuizAssociations,{labels:fiveLabels,options:fiveOptions,locked:false,onAnswer:async()=>{}}));
@@ -33,8 +33,64 @@ assert.doesNotMatch(matchHtml,/<select/);
 assert.match(matchHtml,/France : case vide/);
 assert.match(matchHtml,/disabled=""[^>]*>Valider les associations/);
 for(const label of [...fiveLabels,...fiveOptions]) assert.ok(matchHtml.includes(label));
-const lockedHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:true,onAnswer:async()=>{}}));assert.equal((lockedHtml.match(/disabled=""/g)||[]).length,5);
+const lockedHtml=renderToStaticMarkup(createElement(QuizOrder,{items:original,locked:true,onAnswer:async()=>{}}));assert.equal((lockedHtml.match(/disabled=""/g)||[]).length,13);
 console.log('Passed: reorder both directions, slot swaps, replacement, removal, invalid targets, all real arrangement questions, accessible controls and submission locks.');
+
+// Drive the mounted component handlers across renders, including a drop in the gap
+// between rows. The answer callback receives the same JSON payload as the room API.
+const hookSlots=[];
+let hookIndex=0;
+globalThis.testOrderHooks={
+ useState(initial){
+  const slot=hookIndex++;
+  if(!(slot in hookSlots))hookSlots[slot]=typeof initial==='function'?initial():initial;
+  return [hookSlots[slot],v=>{hookSlots[slot]=typeof v==='function'?v(hookSlots[slot]):v;}];
+ },
+ useRef(initial){const slot=hookIndex++;return hookSlots[slot]??={current:initial};},
+ useEffect(){hookIndex++;},
+};
+try{
+ const hooksUrl='data:text/javascript,'+encodeURIComponent('export const {useState,useRef,useEffect}=globalThis.testOrderHooks;');
+ const testJs=js.replace(JSON.stringify(import.meta.resolve('react')),JSON.stringify(hooksUrl));
+ const {QuizOrder:Order}=await import('data:text/javascript;base64,'+Buffer.from(testJs).toString('base64'));
+ let tree,buttons,sent;
+ const nodes=node=>Array.isArray(node)?node.flatMap(nodes):node?.props?[node,...nodes(node.props.children)]:[];
+ const render=()=>{
+  hookIndex=0;
+  tree=Order({items:[...original],locked:false,onAnswer:async value=>{sent=JSON.parse(value);}});
+  buttons=nodes(tree).filter(n=>n.type==='button').map(n=>n.props);
+ };
+ render();
+ const list={children:original.map((_,i)=>({getBoundingClientRect:()=>({top:i*50,bottom:i*50+44})})),
+  getBoundingClientRect:()=>({top:0,bottom:194,left:0,right:320})};
+ tree.props.ref.current={ownerDocument:{elementFromPoint:()=>null},querySelector:()=>list};
+ const card=item=>buttons.find(p=>p['aria-label']?.startsWith(item+', position'));
+ const submit=()=>buttons.find(p=>p.children==='Valider cet ordre').onClick();
+ const pointer=(y,id=1)=>({pointerType:'touch',pointerId:id,isPrimary:true,button:0,clientX:80,clientY:y,
+  currentTarget:{setPointerCapture:()=>{}},preventDefault(){}});
+ // Move NES from rank 4 to 2. A late cancel from a second contact must not abort it.
+ card('NES').onPointerDown(pointer(174));
+ card('NES').onPointerMove(pointer(97));
+ card('NES').onPointerCancel(pointer(97,2));
+ render(); // The timer and incoming snapshots re-render the board during a gesture.
+ card('NES').onPointerUp(pointer(96));
+ render(); submit();
+ assert.deepEqual(sent,['PlayStation','NES','Game Boy','Nintendo Switch']);
+ // A tap on the arrow works independently of the drag, immediately after release.
+ buttons.find(p=>p['aria-label']==='Monter Nintendo Switch').onClick();
+ render(); submit();
+ assert.deepEqual(sent,['PlayStation','NES','Nintendo Switch','Game Boy']);
+ // A deliberate new tap isn't lost to the previous drag's synthetic click.
+ const tap=item=>{
+  card(item).onPointerDown(pointer(30));
+  card(item).onPointerUp(pointer(30));
+  card(item).onClick({detail:1});
+  render();
+ };
+ tap('Game Boy');tap('PlayStation');submit();
+ assert.deepEqual(sent,['Game Boy','PlayStation','NES','Nintendo Switch']);
+}finally{delete globalThis.testOrderHooks;}
+console.log('Passed touch ordering: captured drag, row-gap hit, unrelated pointer cancellation, timer re-render, adjacent arrows, two-tap placement and submitted order.');
 
 // A written answer belongs to the question card for every supported media type.
 function componentUrl(file, deps) {

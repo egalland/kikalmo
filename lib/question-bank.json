@@ -90982,7 +90982,9 @@
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Depp"
+    ],
     "quiz": {
       "id": "cinema-3-write",
       "family": "cinema-3",
@@ -90990,7 +90992,9 @@
       "prompt": "Quel acteur incarne Jack Sparrow au cinéma ?",
       "answer": "Johnny Depp",
       "explain": "Réponse : Johnny Depp.",
-      "aliases": [],
+      "aliases": [
+        "Depp"
+      ],
       "type": "write"
     }
   },
@@ -91283,7 +91287,10 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Vinci"
+      "Vinci",
+      "de Vinci",
+      "Leonardo da Vinci",
+      "da Vinci"
     ],
     "quiz": {
       "id": "people-0-write",
@@ -91293,7 +91300,10 @@
       "answer": "Léonard de Vinci",
       "explain": "Réponse : Léonard de Vinci.",
       "aliases": [
-        "Vinci"
+        "Vinci",
+        "de Vinci",
+        "Leonardo da Vinci",
+        "da Vinci"
       ],
       "type": "write"
     }
@@ -91331,7 +91341,8 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Curie"
+      "Curie",
+      "Marie Skłodowska-Curie"
     ],
     "quiz": {
       "id": "people-1-write",
@@ -91341,7 +91352,8 @@
       "answer": "Marie Curie",
       "explain": "Réponse : Marie Curie.",
       "aliases": [
-        "Curie"
+        "Curie",
+        "Marie Skłodowska-Curie"
       ],
       "type": "write"
     }
@@ -91475,7 +91487,8 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Gogh"
+      "Gogh",
+      "van Gogh"
     ],
     "quiz": {
       "id": "people-4-write",
@@ -91485,7 +91498,8 @@
       "answer": "Vincent van Gogh",
       "explain": "Réponse : Vincent van Gogh.",
       "aliases": [
-        "Gogh"
+        "Gogh",
+        "van Gogh"
       ],
       "type": "write"
     }
@@ -91619,7 +91633,8 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Chanel"
+      "Chanel",
+      "Coco Chanel"
     ],
     "quiz": {
       "id": "people-7-write",
@@ -91629,7 +91644,8 @@
       "answer": "Gabrielle Chanel",
       "explain": "Réponse : Gabrielle Chanel.",
       "aliases": [
-        "Chanel"
+        "Chanel",
+        "Coco Chanel"
       ],
       "type": "write"
     }
@@ -91715,7 +91731,8 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Saint-Exupéry"
+      "Saint-Exupéry",
+      "de Saint-Exupéry"
     ],
     "quiz": {
       "id": "people-9-write",
@@ -91725,7 +91742,8 @@
       "answer": "Antoine de Saint-Exupéry",
       "explain": "Réponse : Antoine de Saint-Exupéry.",
       "aliases": [
-        "Saint-Exupéry"
+        "Saint-Exupéry",
+        "de Saint-Exupéry"
       ],
       "type": "write"
     }
@@ -93390,7 +93408,10 @@
     "theme": "quiz-series",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Goku",
+      "San Goku"
+    ],
     "quiz": {
       "id": "series-8-write",
       "family": "series-8",
@@ -93398,7 +93419,10 @@
       "prompt": "Quel personnage de « Dragon Ball » est un Saiyan élevé sur Terre ?",
       "answer": "Son Goku",
       "explain": "Réponse : Son Goku.",
-      "aliases": [],
+      "aliases": [
+        "Goku",
+        "San Goku"
+      ],
       "type": "write"
     }
   },
@@ -94030,7 +94054,10 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Elvis",
+      "Presley"
+    ],
     "quiz": {
       "id": "music-2-write",
       "family": "music-2",
@@ -94038,7 +94065,10 @@
       "prompt": "Quel chanteur est surnommé « The King » dans le rock ?",
       "answer": "Elvis Presley",
       "explain": "Réponse : Elvis Presley.",
-      "aliases": [],
+      "aliases": [
+        "Elvis",
+        "Presley"
+      ],
       "type": "write"
     }
   },
@@ -94294,7 +94324,9 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Aznavour"
+    ],
     "quiz": {
       "id": "music-8-write",
       "family": "music-8",
@@ -94302,7 +94334,9 @@
       "prompt": "Quel chanteur français a popularisé « La Bohème » ?",
       "answer": "Charles Aznavour",
       "explain": "Réponse : Charles Aznavour.",
-      "aliases": [],
+      "aliases": [
+        "Aznavour"
+      ],
       "type": "write"
     }
   },
@@ -94374,7 +94408,10 @@
     "theme": "quiz-characters",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Sherlock",
+      "Holmes"
+    ],
     "quiz": {
       "id": "characters-0-write",
       "family": "characters-0",
@@ -94382,7 +94419,10 @@
       "prompt": "Quel détective habite au 221B Baker Street ?",
       "answer": "Sherlock Holmes",
       "explain": "Réponse : Sherlock Holmes.",
-      "aliases": [],
+      "aliases": [
+        "Sherlock",
+        "Holmes"
+      ],
       "type": "write"
     }
   },
@@ -94454,7 +94494,11 @@
     "theme": "quiz-characters",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Frodon Sacquet",
+      "Frodo",
+      "Frodo Baggins"
+    ],
     "quiz": {
       "id": "characters-2-write",
       "family": "characters-2",
@@ -94462,7 +94506,11 @@
       "prompt": "Quel personnage de Tolkien doit détruire l’Anneau unique ?",
       "answer": "Frodon",
       "explain": "Réponse : Frodon.",
-      "aliases": [],
+      "aliases": [
+        "Frodon Sacquet",
+        "Frodo",
+        "Frodo Baggins"
+      ],
       "type": "write"
     }
   },
@@ -94539,7 +94587,9 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "capitaine Crochet"
+      "capitaine Crochet",
+      "Crochet",
+      "Captain Hook"
     ],
     "quiz": {
       "id": "characters-4-write",
@@ -94549,7 +94599,9 @@
       "answer": "Le capitaine Crochet",
       "explain": "Réponse : Le capitaine Crochet.",
       "aliases": [
-        "capitaine Crochet"
+        "capitaine Crochet",
+        "Crochet",
+        "Captain Hook"
       ],
       "type": "write"
     }
@@ -94742,7 +94794,13 @@
     "theme": "quiz-characters",
     "wiki": "",
     "hint": "",
-    "aliases": [],
+    "aliases": [
+      "Indiana",
+      "Jones",
+      "Indy",
+      "Dr Jones",
+      "Henry Jones Junior"
+    ],
     "quiz": {
       "id": "characters-9-write",
       "family": "characters-9",
@@ -94750,7 +94808,13 @@
       "prompt": "Quel explorateur de cinéma manie un fouet et porte un fedora ?",
       "answer": "Indiana Jones",
       "explain": "Réponse : Indiana Jones.",
-      "aliases": [],
+      "aliases": [
+        "Indiana",
+        "Jones",
+        "Indy",
+        "Dr Jones",
+        "Henry Jones Junior"
+      ],
       "type": "write"
     }
   },
@@ -96964,17 +97028,19 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Hermione"
+      "Hermione",
+      "Granger"
     ],
     "quiz": {
       "id": "emoji-potter",
       "category": "characters",
       "type": "write",
       "family": "visual:portraits/4",
-      "prompt": "Quel est le nom de ce personnage ?",
+      "prompt": "Qui est ce personnage ? Son prénom ou son nom de famille suffit.",
       "answer": "Hermione Granger",
       "aliases": [
-        "Hermione"
+        "Hermione",
+        "Granger"
       ],
       "image": "/quiz/visuals/523e9abb2ac13d.webp",
       "imageAlt": "Une élève aux cheveux châtains et à l’écharpe rayée brandit sa baguette près d’un livre ouvert.",
@@ -97743,7 +97809,8 @@
     "hint": "",
     "aliases": [
       "Curie",
-      "Marie Sklodowska Curie"
+      "Marie Sklodowska Curie",
+      "Marie Skłodowska-Curie"
     ],
     "quiz": {
       "id": "clue-marie",
@@ -97753,7 +97820,8 @@
       "answer": "Marie Curie",
       "aliases": [
         "Curie",
-        "Marie Sklodowska Curie"
+        "Marie Sklodowska Curie",
+        "Marie Skłodowska-Curie"
       ],
       "explain": "Marie Curie a reçu le Nobel de physique en 1903 et celui de chimie en 1911.",
       "family": "clue-marie"
@@ -97878,29 +97946,33 @@
     "wiki": "",
     "hint": "",
     "answer": "Frère Jacques",
+    "aliases": [
+      "Frere Jacques",
+      "Brother John"
+    ],
     "quiz": {
       "id": "audio-jacques",
       "family": "audio-jacques",
       "aliases": [
-        "Frere Jacques"
+        "Frere Jacques",
+        "Brother John"
       ],
       "answer": "Frère Jacques",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« Frère Jacques », rejouée sur un groove nu-disco.",
       "audio": "/quiz/music/51e1007ae250.mp3",
-      "audioLabel": "Écouter l’extrait"
-    },
-    "aliases": [
-      "Frere Jacques"
-    ]
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
+    }
   },
   {
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
     "answer": "Au clair de la lune",
+    "aliases": [],
     "quiz": {
       "id": "audio-clair",
       "family": "audio-clair",
@@ -97908,10 +97980,11 @@
       "answer": "Au clair de la lune",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« Au clair de la lune », rejouée sur une production lo-fi.",
       "audio": "/quiz/music/f616be1ceeed.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
     }
   },
   {
@@ -97919,33 +97992,52 @@
     "wiki": "",
     "hint": "",
     "answer": "Ah ! vous dirai-je, maman",
+    "aliases": [
+      "Ah vous dirai je maman",
+      "Twinkle Twinkle Little Star",
+      "La mélodie de l’alphabet",
+      "ABC",
+      "Alphabet Song",
+      "La chanson de l’alphabet",
+      "Baa, Baa, Black Sheep",
+      "Brille, brille, petite étoile"
+    ],
     "quiz": {
       "id": "audio-maman",
       "family": "audio-maman",
       "aliases": [
         "Ah vous dirai je maman",
         "Twinkle Twinkle Little Star",
-        "La mélodie de l’alphabet"
+        "La mélodie de l’alphabet",
+        "ABC",
+        "Alphabet Song",
+        "La chanson de l’alphabet",
+        "Baa, Baa, Black Sheep",
+        "Brille, brille, petite étoile"
       ],
       "answer": "Ah ! vous dirai-je, maman",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« Ah ! vous dirai-je, maman », rejouée sur un arrangement future garage.",
       "audio": "/quiz/music/9dd2553cfad6.mp3",
-      "audioLabel": "Écouter l’extrait"
-    },
-    "aliases": [
-      "Ah vous dirai je maman",
-      "Twinkle Twinkle Little Star",
-      "La mélodie de l’alphabet"
-    ]
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
+    }
   },
   {
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
     "answer": "L’Ode à la joie",
+    "aliases": [
+      "Ode à la joie",
+      "Hymne à la joie",
+      "Beethoven",
+      "Symphonie 9",
+      "Neuvième symphonie",
+      "Ode to Joy"
+    ],
     "quiz": {
       "id": "audio-joy",
       "family": "audio-joy",
@@ -97954,29 +98046,27 @@
         "Hymne à la joie",
         "Beethoven",
         "Symphonie 9",
-        "Neuvième symphonie"
+        "Neuvième symphonie",
+        "Ode to Joy"
       ],
       "answer": "L’Ode à la joie",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« L’Ode à la joie », rejouée sur une production synthwave.",
       "audio": "/quiz/music/9a54fc54a3ca.mp3",
-      "audioLabel": "Écouter l’extrait"
-    },
-    "aliases": [
-      "Ode à la joie",
-      "Hymne à la joie",
-      "Beethoven",
-      "Symphonie 9",
-      "Neuvième symphonie"
-    ]
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
+    }
   },
   {
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
     "answer": "Jingle Bells",
+    "aliases": [
+      "Vive le vent"
+    ],
     "quiz": {
       "id": "audio-jingle",
       "family": "audio-jingle",
@@ -97986,39 +98076,40 @@
       "answer": "Jingle Bells",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« Jingle Bells », rejouée sur une rythmique drum and bass.",
       "audio": "/quiz/music/0b956a1b2960.mp3",
-      "audioLabel": "Écouter l’extrait"
-    },
-    "aliases": [
-      "Vive le vent"
-    ]
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
+    }
   },
   {
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
     "answer": "Joyeux anniversaire",
+    "aliases": [
+      "Happy Birthday",
+      "Happy Birthday to You",
+      "Bon anniversaire"
+    ],
     "quiz": {
       "id": "audio-birthday",
       "family": "audio-birthday",
       "aliases": [
         "Happy Birthday",
-        "Happy Birthday to You"
+        "Happy Birthday to You",
+        "Bon anniversaire"
       ],
       "answer": "Joyeux anniversaire",
       "category": "music",
       "type": "write",
-      "prompt": "Quelle mélodie reconnais-tu dans cet arrangement ?",
+      "prompt": "Quel air reconnais-tu ?",
       "explain": "« Joyeux anniversaire », rejouée sur un arrangement de pop électronique à trois temps.",
       "audio": "/quiz/music/0643b4897021.mp3",
-      "audioLabel": "Écouter l’extrait"
-    },
-    "aliases": [
-      "Happy Birthday",
-      "Happy Birthday to You"
-    ]
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title"
+    }
   },
   {
     "answer": "Jurassic Park → Alan Grant · Ratatouille → Rémy · La La Land → Mia Dolan · Gladiator → Maximus · Blade Runner → Rick Deckard",
@@ -130010,14 +130101,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nPhysicien associé à la relativité et à la formule E = mc².",
       "answer": "Albert Einstein",
-      "aliases": [],
+      "aliases": [
+        "Einstein"
+      ],
       "explain": "Albert Einstein — Physicien associé à la relativité et à la formule E = mc².",
       "sources": [
         "https://fr.wikipedia.org/wiki/Albert_Einstein"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Einstein"
+    ]
   },
   {
     "answer": "Marie Curie",
@@ -130031,14 +130126,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nScientifique pionnière de la radioactivité, deux fois récompensée à Stockholm.",
       "answer": "Marie Curie",
-      "aliases": [],
+      "aliases": [
+        "Curie",
+        "Marie Skłodowska-Curie"
+      ],
       "explain": "Marie Curie — Scientifique pionnière de la radioactivité, deux fois récompensée à Stockholm.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Marie_Curie"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Curie",
+      "Marie Skłodowska-Curie"
+    ]
   },
   {
     "answer": "Léonard de Vinci",
@@ -130052,14 +130153,24 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nGénie de la Renaissance qui a peint La Joconde.",
       "answer": "Léonard de Vinci",
-      "aliases": [],
+      "aliases": [
+        "de Vinci",
+        "Vinci",
+        "Leonardo da Vinci",
+        "da Vinci"
+      ],
       "explain": "Léonard de Vinci — Génie de la Renaissance qui a peint La Joconde.",
       "sources": [
         "https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "de Vinci",
+      "Vinci",
+      "Leonardo da Vinci",
+      "da Vinci"
+    ]
   },
   {
     "answer": "Michael Jackson",
@@ -130073,14 +130184,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nChanteur de Thriller, célèbre pour le moonwalk.",
       "answer": "Michael Jackson",
-      "aliases": [],
+      "aliases": [
+        "Jackson",
+        "MJ"
+      ],
       "explain": "Michael Jackson — Chanteur de Thriller, célèbre pour le moonwalk.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Michael_Jackson"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Jackson",
+      "MJ"
+    ]
   },
   {
     "answer": "Serena Williams",
@@ -130094,14 +130211,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nChampionne américaine de tennis, sœur de Venus.",
       "answer": "Serena Williams",
-      "aliases": [],
+      "aliases": [
+        "Serena"
+      ],
       "explain": "Serena Williams — Championne américaine de tennis, sœur de Venus.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Serena_Williams"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Serena"
+    ]
   },
   {
     "answer": "Française",
@@ -130141,14 +130262,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur du cinéma muet reconnaissable à sa canne et à son chapeau melon.",
       "answer": "Charlie Chaplin",
-      "aliases": [],
+      "aliases": [
+        "Chaplin",
+        "Charles Chaplin"
+      ],
       "explain": "Charlie Chaplin — Acteur du cinéma muet reconnaissable à sa canne et à son chapeau melon.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Charlie_Chaplin"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Chaplin",
+      "Charles Chaplin"
+    ]
   },
   {
     "answer": "Simone Veil",
@@ -130162,14 +130289,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nUne grande figure de la vie politique française.",
       "answer": "Simone Veil",
-      "aliases": [],
+      "aliases": [
+        "Veil"
+      ],
       "explain": "Simone Veil — Une grande figure de la vie politique française.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Simone_Veil"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Veil"
+    ]
   },
   {
     "answer": "Kylian Mbappé",
@@ -130183,14 +130314,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nAttaquant français auteur d’un triplé en finale mondiale en 2022.",
       "answer": "Kylian Mbappé",
-      "aliases": [],
+      "aliases": [
+        "Mbappé"
+      ],
       "explain": "Kylian Mbappé — Attaquant français auteur d’un triplé en finale mondiale en 2022.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Mbappé"
+    ]
   },
   {
     "answer": "Française",
@@ -130230,14 +130365,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nAttaquant portugais associé au numéro 7.",
       "answer": "Cristiano Ronaldo",
-      "aliases": [],
+      "aliases": [
+        "Cristiano",
+        "CR7"
+      ],
       "explain": "Cristiano Ronaldo — Attaquant portugais associé au numéro 7.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Cristiano_Ronaldo"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Cristiano",
+      "CR7"
+    ]
   },
   {
     "answer": "Céline Dion",
@@ -130251,14 +130392,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nChanteuse québécoise de Pour que tu m’aimes encore et de la chanson de Titanic.",
       "answer": "Céline Dion",
-      "aliases": [],
+      "aliases": [
+        "Dion"
+      ],
       "explain": "Céline Dion — Chanteuse québécoise de Pour que tu m’aimes encore et de la chanson de Titanic.",
       "sources": [
         "https://fr.wikipedia.org/wiki/C%C3%A9line_Dion"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Dion"
+    ]
   },
   {
     "answer": "Française",
@@ -130324,14 +130469,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nRéalisateur des Dents de la mer et d’E.T.",
       "answer": "Steven Spielberg",
-      "aliases": [],
+      "aliases": [
+        "Spielberg"
+      ],
       "explain": "Steven Spielberg — Réalisateur des Dents de la mer et d’E.T.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Steven_Spielberg"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Spielberg"
+    ]
   },
   {
     "answer": "Albert Camus",
@@ -130345,14 +130494,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nPhilosophe, écrivain, journaliste militant, romancier, dramaturge, essayiste et nouvelliste français, lauréat du prix Nobel de littérature en 1957.",
       "answer": "Albert Camus",
-      "aliases": [],
+      "aliases": [
+        "Camus"
+      ],
       "explain": "Albert Camus — Philosophe, écrivain, journaliste militant, romancier, dramaturge, essayiste et nouvelliste français, lauréat du prix Nobel de littérature en 1957.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Albert_Camus"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Camus"
+    ]
   },
   {
     "answer": "France",
@@ -130418,14 +130571,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur français né le 31 juillet 1914 à Courbevoie et mort le 27 janvier 1983 à Nantes.",
       "answer": "Louis de Funès",
-      "aliases": [],
+      "aliases": [
+        "de Funès",
+        "Funès"
+      ],
       "explain": "Louis de Funès — Acteur français né le 31 juillet 1914 à Courbevoie et mort le 27 janvier 1983 à Nantes.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Louis_de_Funès"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "de Funès",
+      "Funès"
+    ]
   },
   {
     "answer": "Ronaldo",
@@ -130439,14 +130598,22 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nFootballeur international brésilien ayant évolué au poste d'avant-centre entre 1993 et 2011.",
       "answer": "Ronaldo",
-      "aliases": [],
+      "aliases": [
+        "Ronaldo Nazário",
+        "Ronaldo Luís Nazário de Lima",
+        "R9"
+      ],
       "explain": "Ronaldo — Footballeur international brésilien ayant évolué au poste d'avant-centre entre 1993 et 2011.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Ronaldo"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Ronaldo Nazário",
+      "Ronaldo Luís Nazário de Lima",
+      "R9"
+    ]
   },
   {
     "answer": "Brad Pitt",
@@ -130460,14 +130627,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur et producteur américain, né le 18 décembre 1963 à Shawnee.",
       "answer": "Brad Pitt",
-      "aliases": [],
+      "aliases": [
+        "Pitt"
+      ],
       "explain": "Brad Pitt — Acteur et producteur américain, né le 18 décembre 1963 à Shawnee.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Brad_Pitt"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Pitt"
+    ]
   },
   {
     "answer": "Française",
@@ -130585,14 +130756,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nMaître du suspense, réalisateur de Psychose et des Oiseaux.",
       "answer": "Alfred Hitchcock",
-      "aliases": [],
+      "aliases": [
+        "Hitchcock"
+      ],
       "explain": "Alfred Hitchcock — Maître du suspense, réalisateur de Psychose et des Oiseaux.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Alfred_Hitchcock"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hitchcock"
+    ]
   },
   {
     "answer": "Rihanna",
@@ -130627,14 +130802,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nRéalisateur, producteur, scénariste, acteur et écrivain américain, né le 27 mars 1963 à Knoxville.",
       "answer": "Quentin Tarantino",
-      "aliases": [],
+      "aliases": [
+        "Tarantino"
+      ],
       "explain": "Quentin Tarantino — Réalisateur, producteur, scénariste, acteur et écrivain américain, né le 27 mars 1963 à Knoxville.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Quentin_Tarantino"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Tarantino"
+    ]
   },
   {
     "answer": "Américaine",
@@ -130830,14 +131009,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nChercheur français associé au vaccin contre la rage.",
       "answer": "Louis Pasteur",
-      "aliases": [],
+      "aliases": [
+        "Pasteur"
+      ],
       "explain": "Louis Pasteur — Chercheur français associé au vaccin contre la rage.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Louis_Pasteur"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Pasteur"
+    ]
   },
   {
     "answer": "Salvador Dalí",
@@ -130851,14 +131034,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nPeintre surréaliste célèbre pour ses montres molles et sa moustache.",
       "answer": "Salvador Dalí",
-      "aliases": [],
+      "aliases": [
+        "Dalí"
+      ],
       "explain": "Salvador Dalí — Peintre surréaliste célèbre pour ses montres molles et sa moustache.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Salvador_Dal%C3%AD"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Dalí"
+    ]
   },
   {
     "answer": "Française",
@@ -130924,14 +131111,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nSouvent appelée la Princesse de la pop, elle est reconnue pour avoir influencé la pop à la fin des années 1990 et dans les années 2000.",
       "answer": "Britney Spears",
-      "aliases": [],
+      "aliases": [
+        "Spears"
+      ],
       "explain": "Britney Spears — Souvent appelée la Princesse de la pop, elle est reconnue pour avoir influencé la pop à la fin des années 1990 et dans les années 2000.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Britney_Spears"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Spears"
+    ]
   },
   {
     "answer": "Française",
@@ -131075,14 +131266,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur et producteur américain, né le 3 juillet 1962 à Syracuse.",
       "answer": "Tom Cruise",
-      "aliases": [],
+      "aliases": [
+        "Cruise"
+      ],
       "explain": "Tom Cruise — Acteur et producteur américain, né le 3 juillet 1962 à Syracuse.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Tom_Cruise"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Cruise"
+    ]
   },
   {
     "answer": "Le Corbusier",
@@ -131356,14 +131551,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur, rappeur, chanteur, producteur et scénariste américain, né le 25 septembre 1968 à Philadelphie.",
       "answer": "Will Smith",
-      "aliases": [],
+      "aliases": [
+        "Smith"
+      ],
       "explain": "Will Smith — Acteur, rappeur, chanteur, producteur et scénariste américain, né le 25 septembre 1968 à Philadelphie.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Will_Smith"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Smith"
+    ]
   },
   {
     "answer": "Brésil",
@@ -131481,14 +131680,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActeur, réalisateur, scénariste et producteur de cinéma américano-grec, né le 9 juillet 1956 à Concord.",
       "answer": "Tom Hanks",
-      "aliases": [],
+      "aliases": [
+        "Hanks"
+      ],
       "explain": "Tom Hanks — Acteur, réalisateur, scénariste et producteur de cinéma américano-grec, né le 9 juillet 1956 à Concord.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Tom_Hanks"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hanks"
+    ]
   },
   {
     "answer": "Espagne",
@@ -131866,14 +132069,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActrice et productrice américaine née le 28 octobre 1967 à Smyrna.",
       "answer": "Julia Roberts",
-      "aliases": [],
+      "aliases": [
+        "Roberts"
+      ],
       "explain": "Julia Roberts — Actrice et productrice américaine née le 28 octobre 1967 à Smyrna.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Julia_Roberts"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Roberts"
+    ]
   },
   {
     "answer": "Frank Capra",
@@ -132017,14 +132224,20 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nNuméro 10 français, auteur de deux buts en finale mondiale en 1998.",
       "answer": "Zinédine Zidane",
-      "aliases": [],
+      "aliases": [
+        "Zidane",
+        "Zizou"
+      ],
       "explain": "Zinédine Zidane — Numéro 10 français, auteur de deux buts en finale mondiale en 1998.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Zin%C3%A9dine_Zidane"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Zidane",
+      "Zizou"
+    ]
   },
   {
     "answer": "Française",
@@ -132064,14 +132277,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nRockeur français associé à Que je t’aime et Allumer le feu.",
       "answer": "Johnny Hallyday",
-      "aliases": [],
+      "aliases": [
+        "Hallyday"
+      ],
       "explain": "Johnny Hallyday — Rockeur français associé à Que je t’aime et Allumer le feu.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Johnny_Hallyday"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hallyday"
+    ]
   },
   {
     "answer": "Française",
@@ -132137,14 +132354,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nAttaquant argentin champion du monde en 2022.",
       "answer": "Lionel Messi",
-      "aliases": [],
+      "aliases": [
+        "Messi"
+      ],
       "explain": "Lionel Messi — Attaquant argentin champion du monde en 2022.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Lionel_Messi"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Messi"
+    ]
   },
   {
     "answer": "Française",
@@ -132626,14 +132847,24 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nPasteur américain associé au discours « I have a dream ».",
       "answer": "Martin Luther King",
-      "aliases": [],
+      "aliases": [
+        "Martin Luther King Jr",
+        "Martin Luther King Junior",
+        "MLK",
+        "King"
+      ],
       "explain": "Martin Luther King — Pasteur américain associé au discours « I have a dream ».",
       "sources": [
         "https://fr.wikipedia.org/wiki/Martin_Luther_King"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Martin Luther King Jr",
+      "Martin Luther King Junior",
+      "MLK",
+      "King"
+    ]
   },
   {
     "answer": "Américaine",
@@ -132881,14 +133112,18 @@
       "type": "write",
       "prompt": "Qui est-ce ?\nActrice, productrice et réalisatrice israélo-américaine, née le 9 juin 1981 à Jérusalem.",
       "answer": "Natalie Portman",
-      "aliases": [],
+      "aliases": [
+        "Portman"
+      ],
       "explain": "Natalie Portman — Actrice, productrice et réalisatrice israélo-américaine, née le 9 juin 1981 à Jérusalem.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Natalie_Portman"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Portman"
+    ]
   },
   {
     "answer": "Française",
@@ -293531,14 +293766,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse québécoise de Pour que tu m’aimes encore et de la chanson de Titanic.",
       "answer": "Céline Dion",
-      "aliases": [],
+      "aliases": [
+        "Dion"
+      ],
       "explain": "Céline Dion — Chanteuse québécoise de Pour que tu m’aimes encore et de la chanson de Titanic.",
       "sources": [
         "https://fr.wikipedia.org/wiki/C%C3%A9line_Dion"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Dion"
+    ]
   },
   {
     "answer": "France",
@@ -293625,14 +293864,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse et actrice franco-algérienne, née le 21 juin 1985 dans le 18e arrondissement de Paris.",
       "answer": "Amel Bent",
-      "aliases": [],
+      "aliases": [
+        "Bent"
+      ],
       "explain": "Amel Bent — Chanteuse et actrice franco-algérienne, née le 21 juin 1985 dans le 18e arrondissement de Paris.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Amel_Bent"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Bent"
+    ]
   },
   {
     "answer": "France",
@@ -293698,14 +293941,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur révélé par Nouvelle Star, surnommé la Tortue.",
       "answer": "Christophe Willem",
-      "aliases": [],
+      "aliases": [
+        "Willem"
+      ],
       "explain": "Christophe Willem — Chanteur révélé par Nouvelle Star, surnommé la Tortue.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Christophe_Willem"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Willem"
+    ]
   },
   {
     "answer": "Gims",
@@ -293761,14 +294008,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse francophone associée à Djadja et Pookie.",
       "answer": "Aya Nakamura",
-      "aliases": [],
+      "aliases": [
+        "Nakamura"
+      ],
       "explain": "Aya Nakamura — Chanteuse francophone associée à Djadja et Pookie.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Aya_Nakamura"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Nakamura"
+    ]
   },
   {
     "answer": "Louane",
@@ -294058,14 +294309,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur à la guitare, auteur des Copains d’abord.",
       "answer": "Georges Brassens",
-      "aliases": [],
+      "aliases": [
+        "Brassens"
+      ],
       "explain": "Georges Brassens — Chanteur à la guitare, auteur des Copains d’abord.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Georges_Brassens"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Brassens"
+    ]
   },
   {
     "answer": "Léo Ferré",
@@ -294209,14 +294464,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nInterprète de Poupée de cire, poupée de son et d’Ella, elle l’a.",
       "answer": "France Gall",
-      "aliases": [],
+      "aliases": [
+        "Gall"
+      ],
       "explain": "France Gall — Interprète de Poupée de cire, poupée de son et d’Ella, elle l’a.",
       "sources": [
         "https://fr.wikipedia.org/wiki/France_Gall"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Gall"
+    ]
   },
   {
     "answer": "France",
@@ -294256,14 +294515,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nRockeur français associé à Que je t’aime et Allumer le feu.",
       "answer": "Johnny Hallyday",
-      "aliases": [],
+      "aliases": [
+        "Hallyday"
+      ],
       "explain": "Johnny Hallyday — Rockeur français associé à Que je t’aime et Allumer le feu.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Johnny_Hallyday"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hallyday"
+    ]
   },
   {
     "answer": "Sylvie Vartan",
@@ -294277,14 +294540,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse et danseuse bulgaro-française, née le 15 août 1944 à Iskretz.",
       "answer": "Sylvie Vartan",
-      "aliases": [],
+      "aliases": [
+        "Vartan"
+      ],
       "explain": "Sylvie Vartan — Chanteuse et danseuse bulgaro-française, née le 15 août 1944 à Iskretz.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Sylvie_Vartan"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Vartan"
+    ]
   },
   {
     "answer": "France",
@@ -294350,14 +294617,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nAuteur-compositeur-interprète, acteur et musicien franco-suisse, né le 27 mai 1944 à Casablanca au Maroc.",
       "answer": "Alain Souchon",
-      "aliases": [],
+      "aliases": [
+        "Souchon"
+      ],
       "explain": "Alain Souchon — Auteur-compositeur-interprète, acteur et musicien franco-suisse, né le 27 mai 1944 à Casablanca au Maroc.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Alain_Souchon"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Souchon"
+    ]
   },
   {
     "answer": "Laurent Voulzy",
@@ -294371,40 +294642,46 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur, auteur-compositeur-interprète et guitariste français, né le 18 décembre 1948 dans le 18e arrondissement de Paris.",
       "answer": "Laurent Voulzy",
-      "aliases": [],
+      "aliases": [
+        "Voulzy"
+      ],
       "explain": "Laurent Voulzy — Chanteur, auteur-compositeur-interprète et guitariste français, né le 18 décembre 1948 dans le 18e arrondissement de Paris.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Laurent_Voulzy"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Voulzy"
+    ]
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "When the Saints Go Marching In",
+    "aliases": [
+      "When the Saints",
+      "Oh When the Saints",
+      "The Saints Go Marching In"
+    ],
     "quiz": {
       "id": "bank1000-music-121a19b1fac4ce80",
-      "family": "fact:music:franciscabrel",
       "category": "music",
-      "type": "qcm",
-      "prompt": "À quel pays est associé « Francis Cabrel » sur la scène musicale ?",
-      "answer": "France",
-      "options": [
-        "Italie",
-        "France",
-        "Suisse",
-        "Pays-Bas"
+      "family": "blindtest:saints",
+      "type": "write",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "When the Saints Go Marching In",
+      "aliases": [
+        "When the Saints",
+        "Oh When the Saints",
+        "The Saints Go Marching In"
       ],
-      "explain": "Francis Cabrel — Chanteur français de Je l’aime à mourir et Petite Marie.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Francis_Cabrel"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/a59edcacf97443ed.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "La première phrase du standard de La Nouvelle-Orléans revient trois fois avant de se prolonger."
+    }
   },
   {
     "answer": "France",
@@ -294704,14 +294981,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse révélée adolescente par Joe le taxi.",
       "answer": "Vanessa Paradis",
-      "aliases": [],
+      "aliases": [
+        "Paradis"
+      ],
       "explain": "Vanessa Paradis — Chanteuse révélée adolescente par Joe le taxi.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Vanessa_Paradis"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Paradis"
+    ]
   },
   {
     "answer": "Charlotte Gainsbourg",
@@ -294954,14 +295235,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nRappeur francophone associé à Bouge de là et Caroline.",
       "answer": "MC Solaar",
-      "aliases": [],
+      "aliases": [
+        "Solaar"
+      ],
       "explain": "MC Solaar — Rappeur francophone associé à Bouge de là et Caroline.",
       "sources": [
         "https://fr.wikipedia.org/wiki/MC_Solaar"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Solaar"
+    ]
   },
   {
     "answer": "Oxmo Puccino",
@@ -295207,23 +295492,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Il s’efface progressivement",
+    "answer": "Tout le son s’efface en douceur",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-08791efe4c7f6d5b",
       "category": "music",
       "family": "studio:fade",
       "type": "qcm",
-      "prompt": "Comment évolue l’ensemble du mix pendant l’extrait ?",
-      "answer": "Il s’efface progressivement",
+      "prompt": "Comment finit ce passage ?",
+      "answer": "Tout le son s’efface en douceur",
       "options": [
-        "Il augmente progressivement",
-        "Seule la basse disparaît",
-        "Il s’efface progressivement",
-        "Le tempo ralentit progressivement"
+        "Tout le son s’efface en douceur",
+        "Tout devient brusquement plus fort",
+        "Un instrument part en solo",
+        "Le rythme ralentit jusqu’à l’arrêt"
       ],
-      "explain": "Le niveau de tous les instruments baisse ensemble, sans changement de tempo. C’est un fondu de sortie.",
+      "explain": "Le mix baisse progressivement, comme un morceau qui se termine en fondu.",
       "audio": "/quiz/music/2ed36d92d6e3.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -295533,22 +295821,25 @@
     "wiki": "",
     "hint": "",
     "answer": "Un synthé grave",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-09e5cf611fa2661f",
       "category": "music",
       "family": "studio:reply",
       "type": "qcm",
-      "prompt": "Quel instrument répond à la première phrase de clavier ?",
+      "prompt": "Qui répond à la première phrase du clavier ?",
       "answer": "Un synthé grave",
       "options": [
-        "Le même clavier dans l’aigu",
-        "Une cymbale ouverte",
-        "Une série de toms",
-        "Un synthé grave"
+        "Un synthé grave",
+        "Une cymbale",
+        "Une flûte aiguë",
+        "Un roulement de tambours"
       ],
-      "explain": "La première phrase est jouée au piano électrique et sa réponse reprend le rythme dans le registre grave.",
+      "explain": "Après le clavier électrique, une réponse plus grave reprend son rythme.",
       "audio": "/quiz/music/03e7f3114a9a.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -295615,14 +295906,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nDisc jockey, producteur et auteur-compositeur-interprète français, né le 22 septembre 1976 à Colombes.",
       "answer": "Martin Solveig",
-      "aliases": [],
+      "aliases": [
+        "Solveig"
+      ],
       "explain": "Martin Solveig — Disc jockey, producteur et auteur-compositeur-interprète français, né le 22 septembre 1976 à Colombes.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Martin_Solveig"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Solveig"
+    ]
   },
   {
     "answer": "France",
@@ -296165,14 +296460,20 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur de Thriller, célèbre pour le moonwalk.",
       "answer": "Michael Jackson",
-      "aliases": [],
+      "aliases": [
+        "Jackson",
+        "MJ"
+      ],
       "explain": "Michael Jackson — Chanteur de Thriller, célèbre pour le moonwalk.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Michael_Jackson"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Jackson",
+      "MJ"
+    ]
   },
   {
     "answer": "Rihanna",
@@ -296207,14 +296508,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nAuteure-compositrice-interprète américaine de musique pop et dance, née le 25 octobre 1984 à Santa Barbara, en Californie.",
       "answer": "Katy Perry",
-      "aliases": [],
+      "aliases": [
+        "Perry"
+      ],
       "explain": "Katy Perry — Auteure-compositrice-interprète américaine de musique pop et dance, née le 25 octobre 1984 à Santa Barbara, en Californie.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Katy_Perry"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Perry"
+    ]
   },
   {
     "answer": "États-Unis",
@@ -296280,14 +296585,18 @@
       "type": "write",
       "prompt": "Qui ou quoi correspond à cet indice ?\nSouvent appelée la Princesse de la pop, elle est reconnue pour avoir influencé la pop à la fin des années 1990 et dans les années 2000.",
       "answer": "Britney Spears",
-      "aliases": [],
+      "aliases": [
+        "Spears"
+      ],
       "explain": "Britney Spears — Souvent appelée la Princesse de la pop, elle est reconnue pour avoir influencé la pop à la fin des années 1990 et dans les années 2000.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Britney_Spears"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Spears"
+    ]
   },
   {
     "answer": "The Weeknd",
@@ -296494,23 +296803,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "La charleston",
+    "answer": "Les petits coups de charleston",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-00473812e63616bd",
       "category": "music",
       "family": "studio:trap",
       "type": "qcm",
-      "prompt": "Quelle percussion accélère en rafales au-dessus de la basse ?",
-      "answer": "La charleston",
+      "prompt": "Quel son semble crépiter en rafales ?",
+      "answer": "Les petits coups de charleston",
       "options": [
-        "La caisse claire",
-        "La charleston",
+        "Les petits coups de charleston",
+        "La basse",
         "La grosse caisse",
-        "Le tom basse"
+        "Un claquement de mains"
       ],
-      "explain": "Les petits « ts » métalliques passent des croches aux roulements très serrés.",
+      "explain": "Écoute les frappes métalliques et très courtes dans l’aigu.",
       "audio": "/quiz/music/1928c7f3c8b2.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -296595,23 +296907,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Sur chacun des quatre temps",
+    "answer": "La house",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0007cf3e0e7ad29a",
       "category": "music",
       "family": "studio:disco",
       "type": "qcm",
-      "prompt": "À quelle fréquence la grosse caisse frappe-t-elle dans ce groove house ?",
-      "answer": "Sur chacun des quatre temps",
+      "prompt": "Quelle danse évoque cette boucle de club ?",
+      "answer": "La house",
       "options": [
-        "Sur les temps 2 et 4",
-        "Une fois par mesure",
-        "Uniquement à contretemps",
-        "Sur chacun des quatre temps"
+        "La house",
+        "Le tango",
+        "La valse",
+        "La bossa nova"
       ],
-      "explain": "Le son grave et court marque les quatre temps. La charleston ouverte répond entre les coups.",
+      "explain": "La grosse caisse régulière et les contretemps métalliques donnent son mouvement à la house.",
       "audio": "/quiz/music/4be418a132e2.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -297398,46 +297713,52 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Elles alternent un intervalle long et un court",
+    "answer": "Elles sautillent par paires",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-01aa2a28c5cec229",
       "category": "music",
       "family": "studio:garage",
       "type": "qcm",
-      "prompt": "Comment sont espacées les petites percussions du motif ?",
-      "answer": "Elles alternent un intervalle long et un court",
+      "prompt": "Comment dansent les petites percussions rapides ?",
+      "answer": "Elles sautillent par paires",
       "options": [
-        "Elles accélèrent sans arrêt",
-        "Elles gardent des intervalles égaux",
-        "Elles alternent un intervalle long et un court",
-        "Elles ralentissent sans arrêt"
+        "Elles sautillent par paires",
+        "Elles ralentissent sans arrêt",
+        "Elles finissent par un roulement continu",
+        "Elles se taisent dès le début"
       ],
-      "explain": "Une frappe sur deux est retardée, ce qui donne au motif son balancement shuffle.",
+      "explain": "Les espacements alternent entre long et court, ce qui donne le balancement.",
       "audio": "/quiz/music/f6436bb50908.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Une cloche de boîte à rythmes",
+    "answer": "Une cloche métallique",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-03fa471bec89f0e8",
       "category": "music",
       "family": "studio:bell",
       "type": "qcm",
-      "prompt": "Quel timbre métallique joue la petite mélodie de ce beat phonk ?",
-      "answer": "Une cloche de boîte à rythmes",
+      "prompt": "Quel son mène ce beat phonk ?",
+      "answer": "Une cloche métallique",
       "options": [
-        "Une cloche de boîte à rythmes",
-        "Une nappe de cordes",
-        "Une flûte soufflée",
-        "Un piano électrique"
+        "Une cloche métallique",
+        "Une flûte",
+        "Une guitare acoustique",
+        "Une trompette"
       ],
-      "explain": "Il s’agit d’une imitation de cowbell électronique accordée, sèche et métallique.",
+      "explain": "La petite cloche électronique accordée donne au motif sa couleur sèche et métallique.",
       "audio": "/quiz/music/6867e371f535.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -297678,23 +297999,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Une cymbale à l’envers",
+    "answer": "Un souffle qui enfle",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-04a79746e7e722cc",
       "category": "music",
       "family": "studio:reverse",
       "type": "qcm",
-      "prompt": "Quel effet de percussion annonce la reprise du beat ?",
-      "answer": "Une cymbale à l’envers",
+      "prompt": "Quel bruit arrive juste avant que le rythme reparte ?",
+      "answer": "Un souffle qui enfle",
       "options": [
-        "Un coup de caisse claire étouffé",
-        "Une descente de toms",
-        "Une cymbale à l’envers",
-        "Un roulement de grosse caisse"
+        "Un souffle qui enfle",
+        "Un moteur qui cale",
+        "Un sifflement qui descend",
+        "Un claquement sec et isolé"
       ],
-      "explain": "Le souffle de cymbale enfle jusqu’à la reprise, au contraire de la décroissance d’une frappe normale.",
+      "explain": "La cymbale retournée produit un souffle de plus en plus fort.",
       "audio": "/quiz/music/b621e45d1e07.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -298065,23 +298389,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Une nappe de synthé",
+    "answer": "Une longue nappe de synthé",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0621b0db97475a2e",
       "category": "music",
       "family": "studio:pad",
       "type": "qcm",
-      "prompt": "Quel type de son occupe l’arrière-plan pendant toute la phrase ?",
-      "answer": "Une nappe de synthé",
+      "prompt": "Quel son reste derrière la batterie ?",
+      "answer": "Une longue nappe de synthé",
       "options": [
-        "Une succession de pizzicatos",
-        "Un arpège de clochettes",
-        "Un accord de piano plaqué",
-        "Une nappe de synthé"
+        "Une longue nappe de synthé",
+        "Des claquements de doigts",
+        "Une guitare acoustique grattée",
+        "Un solo de trompette"
       ],
-      "explain": "Les accords tenus, à l’attaque douce, forment la nappe continue sous les percussions.",
+      "explain": "L’accord de synthétiseur reste suspendu derrière les frappes.",
       "audio": "/quiz/music/0f3cf1b6b876.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -300322,23 +300649,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Quatre",
+    "answer": "Une basse",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-079bda57c855ab0d",
       "category": "music",
       "family": "studio:intro",
       "type": "qcm",
-      "prompt": "Après combien de coups de grosse caisse la basse fait-elle son entrée ?",
-      "answer": "Quatre",
+      "prompt": "Quel élément arrive après les premiers battements sourds ?",
+      "answer": "Une basse",
       "options": [
-        "Deux",
-        "Trois",
-        "Huit",
-        "Quatre"
+        "Une basse",
+        "Une voix",
+        "Une flûte",
+        "Une cymbale seule"
       ],
-      "explain": "Les quatre premiers coups restent seuls. La note de basse entre exactement au début de la deuxième mesure.",
+      "explain": "Après les coups de grosse caisse, la basse entre avec un son grave et soutenu.",
       "audio": "/quiz/music/fb9f11dc1b32.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -301073,23 +301403,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Il double le débit de ses notes",
+    "answer": "Il enchaîne les sons plus vite",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0943eb88d7de975d",
       "category": "music",
       "family": "studio:double",
       "type": "qcm",
-      "prompt": "Que fait le synthé dans la seconde moitié du passage ?",
-      "answer": "Il double le débit de ses notes",
+      "prompt": "Que fait le synthé dans la deuxième moitié ?",
+      "answer": "Il enchaîne les sons plus vite",
       "options": [
-        "Il joue deux fois moins de notes",
-        "Il double le débit de ses notes",
-        "Il reste sur une seule note tenue",
-        "Il décale tout d’un temps"
+        "Il enchaîne les sons plus vite",
+        "Il les espace davantage",
+        "Il tient un son continu",
+        "Il disparaît du mix"
       ],
-      "explain": "Le synthé passe des croches aux doubles croches. La pulsation de batterie reste fixe.",
+      "explain": "Le synthé joue deux fois plus de petites impulsions tandis que la batterie garde le tempo.",
       "audio": "/quiz/music/b1626cae7424.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -301431,30 +301764,34 @@
     "aliases": []
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "La Symphonie du Nouveau Monde",
+    "aliases": [
+      "Du Nouveau Monde",
+      "Nouveau Monde",
+      "Largo de Dvorak",
+      "Goin Home"
+    ],
     "quiz": {
       "id": "bank1000-music-10fdb5ae29208119",
-      "family": "fact:music:milesdavis",
       "category": "music",
-      "type": "qcm",
-      "prompt": "À quel pays est associé « Miles Davis » sur la scène musicale ?",
-      "answer": "États-Unis",
-      "options": [
-        "Irlande",
-        "États-Unis",
-        "Australie",
-        "Royaume-Uni"
+      "family": "blindtest:nouveau",
+      "type": "write",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "La Symphonie du Nouveau Monde",
+      "aliases": [
+        "Du Nouveau Monde",
+        "Nouveau Monde",
+        "Largo de Dvorak",
+        "Goin Home"
       ],
-      "explain": "Miles Davis — Compositeur et trompettiste de jazz américain.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Miles_Davis"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/da6f9f5bbf790d68.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "C’est le thème du Largo de la Neuvième de Dvořák. Le cor anglais le joue dans la version orchestrale."
+    }
   },
   {
     "answer": "Portugal",
@@ -301978,23 +302315,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Trois",
+    "answer": "Une valse",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-058c06084b5d898e",
       "category": "music",
       "family": "studio:three",
       "type": "qcm",
-      "prompt": "Combien de temps comptes-tu dans chaque mesure de cette valse électronique ?",
-      "answer": "Trois",
+      "prompt": "Quelle danse reconnais-tu dans cette boucle ?",
+      "answer": "Une valse",
       "options": [
-        "Deux",
-        "Quatre",
-        "Cinq",
-        "Trois"
+        "Une valse",
+        "Un tango",
+        "Une salsa",
+        "Un rock à quatre temps"
       ],
-      "explain": "Après le premier temps grave, deux accords brefs dessinent le « un-deux-trois ».",
+      "explain": "L’accent grave suivi de deux appuis légers dessine la valse.",
       "audio": "/quiz/music/cfa1e070a6f8.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -302282,30 +302622,33 @@
     "aliases": []
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Sneaky Snitch",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-ffb6da8c0ee04564",
-      "family": "fact:music:onyankoclub",
+      "family": "incompetech:USUAN1100772",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Onyanko Club » sur la scène musicale ?",
-      "answer": "Japon",
+      "audio": "/quiz/music/3c96c164bd58.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel titre de Kevin MacLeod entends-tu ?",
+      "answer": "Sneaky Snitch",
       "options": [
-        "Chine",
-        "Australie",
-        "Japon",
-        "Corée du Sud"
+        "Sneaky Snitch",
+        "Investigations",
+        "Marty Gots a Plan",
+        "Monkeys Spinning Monkeys"
       ],
-      "explain": "Onyanko Club — Groupe féminin de J-pop des années 1980 à l'effectif changeant, ayant incorporé une cinquantaine de jeunes idoles japonaises au cours de son existence.",
+      "explain": "« Sneaky Snitch », de Kevin MacLeod (incompetech.com). Extrait de 8 secondes avec fondus, sous licence Creative Commons Attribution 4.0.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Onyanko_Club"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
     "answer": "Momoiro Clover Z",
@@ -302779,23 +303122,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Il le rejoue plus aigu",
+    "answer": "Plus aigu",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-084e0f9d10ce87e8",
       "category": "music",
       "family": "studio:transpose",
       "type": "qcm",
-      "prompt": "Que fait le synthé quand il reprend son motif ?",
-      "answer": "Il le rejoue plus aigu",
+      "prompt": "Comment revient le petit refrain du synthé ?",
+      "answer": "Plus aigu",
       "options": [
-        "Il le rejoue plus grave",
-        "Il inverse les notes",
-        "Il le rejoue plus aigu",
-        "Il le joue deux fois plus vite"
+        "Plus aigu",
+        "Plus grave",
+        "En sens inverse",
+        "Beaucoup plus lent"
       ],
-      "explain": "La deuxième phrase garde le même rythme et les mêmes intervalles, mais commence cinq demi-tons plus haut.",
+      "explain": "Le synthé rejoue le même dessin dans un registre plus aigu.",
       "audio": "/quiz/music/72162f89578b.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -302903,30 +303249,38 @@
     "aliases": []
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Menuet en sol majeur",
+    "aliases": [
+      "Menuet en sol",
+      "Menuet de Petzold",
+      "BWV Anh 114"
+    ],
     "quiz": {
       "id": "bank1000-music-105ee3228ebb0739",
-      "family": "fact:music:frenchkiss",
       "category": "music",
+      "family": "blindtest:menuet",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Tomato n'Pine » sur la scène musicale ?",
-      "answer": "Japon",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Menuet en sol majeur",
+      "aliases": [
+        "Menuet en sol",
+        "Menuet de Petzold",
+        "BWV Anh 114"
+      ],
       "options": [
-        "Japon",
-        "Corée du Sud",
-        "Chine",
-        "Inde"
+        "Menuet en sol majeur",
+        "La Marche turque",
+        "Le Beau Danube bleu",
+        "Rondo alla zingarese"
       ],
-      "explain": "Tomato n'Pine — Groupe féminin de J-pop, composé d'idoles japonaises ayant commencé leur carrière en 2009.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Tomato_n%27Pine"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/6ffe64bc51d8f94f.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Le premier motif du menuet de Christian Petzold figure dans le cahier d’Anna Magdalena Bach."
+    }
   },
   {
     "answer": "Japon",
@@ -303218,23 +303572,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Son volume",
+    "answer": "Son volume monte et descend",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0803272ecc849dc4",
       "category": "music",
       "family": "studio:trem",
       "type": "qcm",
-      "prompt": "Qu’est-ce qui oscille sur cette note tenue ?",
-      "answer": "Son volume",
+      "prompt": "Qu’est-ce qui change sur ce son tenu ?",
+      "answer": "Son volume monte et descend",
       "options": [
-        "Sa hauteur",
-        "Sa position dans l’accord",
-        "La vitesse du morceau",
-        "Son volume"
+        "Son volume monte et descend",
+        "Il devient de plus en plus aigu",
+        "Il finit par un coup de cymbale",
+        "Il passe du clavier à la guitare"
       ],
-      "explain": "La hauteur reste fixe tandis que le son pulse régulièrement, par effet de trémolo.",
+      "explain": "Le son reste à la même hauteur mais son intensité pulse.",
       "audio": "/quiz/music/db71f15c6631.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -303605,23 +303962,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Tout le groupe marque un silence",
+    "answer": "Un silence de tout le groupe",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0322c024ddd0e4e7",
       "category": "music",
       "family": "studio:stop",
       "type": "qcm",
-      "prompt": "Que se passe-t-il à la fin de la première mesure ?",
-      "answer": "Tout le groupe marque un silence",
+      "prompt": "Quelle surprise coupe le groove ?",
+      "answer": "Un silence de tout le groupe",
       "options": [
-        "Tout le groupe marque un silence",
-        "Le tempo double",
-        "La basse joue seule",
-        "La caisse claire joue seule"
+        "Un silence de tout le groupe",
+        "Une voix parlée",
+        "Une sirène",
+        "Un départ deux fois plus rapide"
       ],
-      "explain": "La musique s’interrompt sur le dernier temps puis tout le groove repart ensemble.",
+      "explain": "Tous les instruments s’arrêtent ensemble un instant avant la reprise.",
       "audio": "/quiz/music/98a44688ff6b.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -305239,22 +305599,25 @@
     "wiki": "",
     "hint": "",
     "answer": "De l’aigu vers le grave",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-02956844a00b8598",
       "category": "music",
       "family": "studio:tom",
       "type": "qcm",
-      "prompt": "Dans quel sens évolue la hauteur des toms du dernier roulement ?",
+      "prompt": "Vers où dégringolent les tambours de la fin ?",
       "answer": "De l’aigu vers le grave",
       "options": [
-        "Du grave vers l’aigu",
-        "Elle reste identique",
         "De l’aigu vers le grave",
-        "Elle monte puis redescend"
+        "Du grave vers l’aigu",
+        "Ils restent au même niveau",
+        "Ils montent puis redescendent"
       ],
-      "explain": "Les quatre frappes finales passent successivement d’un tom aigu à un tom basse.",
+      "explain": "Le dernier roulement parcourt les toms du plus aigu au plus grave.",
       "audio": "/quiz/music/5e9ef573d4bc.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -305466,30 +305829,34 @@
     "aliases": []
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Amazing Grace",
+    "aliases": [
+      "New Britain"
+    ],
     "quiz": {
       "id": "bank1000-music-0f08d0c5e7d62228",
-      "family": "fact:music:akamarudash",
       "category": "music",
+      "family": "blindtest:grace",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Akamaru Dash » sur la scène musicale ?",
-      "answer": "Japon",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Amazing Grace",
+      "aliases": [
+        "New Britain"
+      ],
       "options": [
-        "Japon",
-        "Australie",
-        "Inde",
-        "Corée du Sud"
+        "Amazing Grace",
+        "Swing Low, Sweet Chariot",
+        "When the Saints Go Marching In",
+        "Greensleeves"
       ],
-      "explain": "Akamaru Dash — Groupe d'idoles japonais, dont la leader Marika Kitazawa, formé en août 2013, par l'agence de talent Oscar Promotion et créé sur le thème est la nourriture japonaise.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Akamaru_Dash"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/58bbf784b8158f21.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "La phrase monte sur « Amazing Grace » puis retombe sur la même note. Cet air est aussi connu sous le nom de New Britain."
+    }
   },
   {
     "answer": "Japon",
@@ -306221,23 +306588,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Il devient plus brillant",
+    "answer": "Elle s’éclaircit progressivement",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-02482efb3c779533",
       "category": "music",
       "family": "studio:filter",
       "type": "qcm",
-      "prompt": "Que devient le son de la nappe alors que les notes restent tenues ?",
-      "answer": "Il devient plus brillant",
+      "prompt": "Comment change la couleur du son tenu ?",
+      "answer": "Elle s’éclaircit progressivement",
       "options": [
-        "Il devient plus brillant",
-        "Il descend dans le grave",
-        "Il passe en trémolo",
-        "Il devient de plus en plus sourd"
+        "Elle s’éclaircit progressivement",
+        "Elle devient de plus en plus sourde",
+        "Elle devient muette d’un coup",
+        "Elle descend en continu"
       ],
-      "explain": "Le filtre passe-bas s’ouvre progressivement et laisse entendre davantage d’harmoniques aiguës.",
+      "explain": "Les aigus deviennent progressivement plus présents.",
       "audio": "/quiz/music/5481fd250a0b.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -306504,23 +306874,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Un synthé à oscillateurs désaccordés",
+    "answer": "Un synthétiseur",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-018a2d2247d6c386",
       "category": "music",
       "family": "studio:retro",
       "type": "qcm",
-      "prompt": "Quel son porte le thème principal de cet extrait synthwave ?",
-      "answer": "Un synthé à oscillateurs désaccordés",
+      "prompt": "Quel instrument mène cette mélodie rétro ?",
+      "answer": "Un synthétiseur",
       "options": [
-        "Un piano électrique",
-        "Une basse pincée",
-        "Un synthé à oscillateurs désaccordés",
-        "Des cloches FM"
+        "Un synthétiseur",
+        "Un piano acoustique",
+        "Une guitare sèche",
+        "Un saxophone"
       ],
-      "explain": "Deux oscillateurs légèrement désaccordés donnent au thème son épaisseur et son léger battement.",
+      "explain": "Le thème est joué par un synthétiseur au son ample et légèrement vibrant.",
       "audio": "/quiz/music/d6ecbb157f70.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -306605,23 +306978,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Un écho",
+    "answer": "Rebondir comme un écho",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-01c05e089fa48474",
       "category": "music",
       "family": "studio:echo",
       "type": "qcm",
-      "prompt": "Quel effet prolonge chaque note de ce synthé ?",
-      "answer": "Un écho",
+      "prompt": "Que semble faire le son après chaque attaque ?",
+      "answer": "Rebondir comme un écho",
       "options": [
-        "Un écho",
-        "Un trémolo",
-        "Une distorsion",
-        "Un glissando"
+        "Rebondir comme un écho",
+        "Glisser vers le grave",
+        "Gronder sans interruption",
+        "S’arrêter net"
       ],
-      "explain": "Chaque attaque est suivie de répétitions espacées de la même durée, de moins en moins fortes.",
+      "explain": "On entend les répétitions se perdre au loin.",
       "audio": "/quiz/music/30aeb4f75737.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -306680,23 +307056,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Un arpège",
+    "answer": "Un son après l’autre",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0220c21d05fdb223",
       "category": "music",
       "family": "studio:arp",
       "type": "qcm",
-      "prompt": "Comment appelle-t-on cette façon de jouer les notes d’un accord successivement ?",
-      "answer": "Un arpège",
+      "prompt": "Le clavier semble monter et descendre. Comment joue-t-il ?",
+      "answer": "Un son après l’autre",
       "options": [
-        "Une pédale",
-        "Un glissando",
-        "Un arpège",
-        "Un trille"
+        "Un son après l’autre",
+        "Tous les sons ensemble",
+        "Un seul son tenu",
+        "Un glissement continu"
       ],
-      "explain": "Le synthé parcourt les différentes hauteurs de l’accord une par une.",
+      "explain": "On entend distinctement les petites marches successives de la phrase.",
       "audio": "/quiz/music/227a68917100.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -306804,30 +307183,38 @@
     "aliases": []
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "La Berceuse de Brahms",
+    "aliases": [
+      "Berceuse de Brahms",
+      "Wiegenlied",
+      "Berceuse"
+    ],
     "quiz": {
       "id": "bank1000-music-1071ef2633259c8d",
-      "family": "fact:music:joeystarr",
       "category": "music",
+      "family": "blindtest:berceuse",
       "type": "qcm",
-      "prompt": "À quel pays est associé « JoeyStarr » sur la scène musicale ?",
-      "answer": "France",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "La Berceuse de Brahms",
+      "aliases": [
+        "Berceuse de Brahms",
+        "Wiegenlied",
+        "Berceuse"
+      ],
       "options": [
-        "Autriche",
-        "France",
-        "Belgique",
-        "Espagne"
+        "La Berceuse de Brahms",
+        "Une petite musique de nuit",
+        "La Sérénade de Schubert",
+        "Le Carnaval des animaux"
       ],
-      "explain": "JoeyStarr — Rappeur et acteur français.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/JoeyStarr"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/32091e1f5b34f8c5.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Le balancement ternaire de cette berceuse de Brahms survit dans son arrangement au piano électrique."
+    }
   },
   {
     "answer": "Mika",
@@ -307584,30 +307971,33 @@
     "aliases": []
   },
   {
-    "answer": "Autriche",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Monkeys Spinning Monkeys",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-ffcfca8ff979a650",
-      "family": "fact:music:llcoolj",
+      "family": "incompetech:USUAN1400011",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Tony Wegas » sur la scène musicale ?",
-      "answer": "Autriche",
+      "audio": "/quiz/music/cd422baac793.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel titre de Kevin MacLeod entends-tu ?",
+      "answer": "Monkeys Spinning Monkeys",
       "options": [
-        "Russie",
-        "Autriche",
-        "Pays-Bas",
-        "Belgique"
+        "Monkeys Spinning Monkeys",
+        "Fluffing a Duck",
+        "Mischief Maker",
+        "Sneaky Snitch"
       ],
-      "explain": "Tony Wegas — Chanteur autrichien.",
+      "explain": "« Monkeys Spinning Monkeys », de Kevin MacLeod (incompetech.com). Extrait de 8 secondes avec fondus, sous licence Creative Commons Attribution 4.0.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Tony_Wegas"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
     "answer": "Les Vieilles Canailles",
@@ -308340,22 +308730,25 @@
     "wiki": "",
     "hint": "",
     "answer": "Drum and bass",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0052d02c8f7f1757",
       "category": "music",
       "family": "studio:breaks",
       "type": "qcm",
-      "prompt": "À quel style fait penser ce break rapide sur une basse profonde ?",
+      "prompt": "Quel style reconnais-tu dans ce beat rapide et saccadé ?",
       "answer": "Drum and bass",
       "options": [
-        "Deep house",
-        "Trip-hop",
         "Drum and bass",
-        "Reggaeton"
+        "Trip-hop",
+        "Reggaeton",
+        "Deep house"
       ],
-      "explain": "La batterie cassée court à 174 BPM tandis que la basse tient des notes longues.",
+      "explain": "La batterie rapide et syncopée sur une basse tenue évoque la drum and bass.",
       "audio": "/quiz/music/2680e525b9bd.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -308567,30 +308960,38 @@
     "aliases": []
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "La Lettre à Élise",
+    "aliases": [
+      "Für Elise",
+      "Lettre à Elise",
+      "Pour Elise"
+    ],
     "quiz": {
       "id": "bank1000-music-0d0763f4f6add90b",
-      "family": "fact:music:chetbaker",
       "category": "music",
+      "family": "blindtest:bagatelle",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Sharam Q » sur la scène musicale ?",
-      "answer": "Japon",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "La Lettre à Élise",
+      "aliases": [
+        "Für Elise",
+        "Lettre à Elise",
+        "Pour Elise"
+      ],
       "options": [
-        "Chine",
-        "Corée du Sud",
-        "Japon",
-        "Australie"
+        "La Lettre à Élise",
+        "La Marche turque",
+        "Clair de lune",
+        "La Valse des fleurs"
       ],
-      "explain": "Sharam Q — Groupe de rock japonais.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Sharam_Q"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/f7fcebcb9f636489.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Le motif qui tourne autour de deux sons voisins ouvre la bagatelle de Beethoven."
+    }
   },
   {
     "answer": "États-Unis",
@@ -309347,30 +309748,38 @@
     "aliases": []
   },
   {
-    "answer": "Ricky Martin",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Le Canon de Pachelbel",
+    "aliases": [
+      "Canon en ré",
+      "Canon de Pachelbel",
+      "Canon en ré majeur"
+    ],
     "quiz": {
       "id": "bank1000-music-116c60273007d2ba",
-      "family": "fact:music:rickymartin",
       "category": "music",
+      "family": "blindtest:canon",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur et acteur portorico-espagnol.",
-      "answer": "Ricky Martin",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Le Canon de Pachelbel",
+      "aliases": [
+        "Canon en ré",
+        "Canon de Pachelbel",
+        "Canon en ré majeur"
+      ],
       "options": [
-        "Ricky Martin",
-        "Jack White",
-        "Roger Daltrey",
-        "Gene Simmons"
+        "Le Canon de Pachelbel",
+        "Le Boléro de Ravel",
+        "L’Adagio d’Albinoni",
+        "La Passacaille de Bach"
       ],
-      "explain": "Ricky Martin — Chanteur et acteur portorico-espagnol.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Ricky_Martin"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/0aca1f9ffae48fb6.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "On entend la basse obstinée du Canon en ré et l’entrée descendante du premier violon."
+    }
   },
   {
     "answer": "France",
@@ -309607,30 +310016,40 @@
     "aliases": []
   },
   {
-    "answer": "Royaume-Uni",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "La Cinquième Symphonie",
+    "aliases": [
+      "Symphonie n°5",
+      "Cinquième de Beethoven",
+      "5e symphonie",
+      "Beethoven 5"
+    ],
     "quiz": {
       "id": "bank1000-music-0d525c0986202cdf",
-      "family": "fact:music:aphextwin",
       "category": "music",
+      "family": "blindtest:destin",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Aphex Twin » sur la scène musicale ?",
-      "answer": "Royaume-Uni",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "La Cinquième Symphonie",
+      "aliases": [
+        "Symphonie n°5",
+        "Cinquième de Beethoven",
+        "5e symphonie",
+        "Beethoven 5"
+      ],
       "options": [
-        "Royaume-Uni",
-        "Irlande",
-        "Australie",
-        "Canada"
+        "La Cinquième Symphonie",
+        "La Symphonie du Nouveau Monde",
+        "La Symphonie inachevée",
+        "La Symphonie fantastique"
       ],
-      "explain": "Aphex Twin — Compositeur britannique de musique électronique.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Aphex_Twin"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/c60862261a90adab.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Trois frappes brèves suivies d’une longue donnent à la Cinquième de Beethoven son ouverture reconnaissable."
+    }
   },
   {
     "answer": "États-Unis",
@@ -310333,30 +310752,30 @@
     "aliases": []
   },
   {
-    "answer": "Paula Abdul",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Greensleeves",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-0e2e5557f32cf651",
-      "family": "fact:music:paulaabdul",
       "category": "music",
+      "family": "blindtest:green",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse et danseuse américano-canado-syrienne.",
-      "answer": "Paula Abdul",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Greensleeves",
+      "aliases": [],
       "options": [
-        "Paula Abdul",
-        "Aya Ishiguro",
-        "Maki Gotō",
-        "Asuka Fukuda"
+        "Greensleeves",
+        "Scarborough Fair",
+        "Auld Lang Syne",
+        "The Water Is Wide"
       ],
-      "explain": "Paula Abdul — Chanteuse et danseuse américano-canado-syrienne.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Paula_Abdul"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/eebba604815ef123.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Une reprise au clavier du refrain mélancolique de Greensleeves, mélodie anglaise de la Renaissance."
+    }
   },
   {
     "answer": "Allemagne",
@@ -311761,30 +312180,36 @@
     "aliases": []
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Drunken Sailor",
+    "aliases": [
+      "What Shall We Do with a Drunken Sailor",
+      "The Drunken Sailor"
+    ],
     "quiz": {
       "id": "bank1000-music-11fdc236222f31a4",
-      "family": "fact:music:soulfly",
       "category": "music",
+      "family": "blindtest:marin",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Soulfly » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Drunken Sailor",
+      "aliases": [
+        "What Shall We Do with a Drunken Sailor",
+        "The Drunken Sailor"
+      ],
       "options": [
-        "Australie",
-        "Royaume-Uni",
-        "États-Unis",
-        "Canada"
+        "Drunken Sailor",
+        "The Wellerman",
+        "Leave Her Johnny",
+        "South Australia"
       ],
-      "explain": "Soulfly — Groupe américain d'heavy metal.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Soulfly"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/27b7ec6aadd96f0b.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "C’est le chant de marins Drunken Sailor. La même phrase est répétée sur des hauteurs différentes."
+    }
   },
   {
     "answer": "Espagne",
@@ -311816,23 +312241,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Elle glisse entre les deux notes",
+    "answer": "Il glisse comme une sirène",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-039860449971a67a",
       "category": "music",
       "family": "studio:slide",
       "type": "qcm",
-      "prompt": "Comment la basse passe-t-elle de sa première hauteur à la deuxième ?",
-      "answer": "Elle glisse entre les deux notes",
+      "prompt": "Comment se déplace le son grave ?",
+      "answer": "Il glisse comme une sirène",
       "options": [
-        "Elle joue une gamme par paliers",
-        "Elle alterne très vite les deux notes",
-        "Elle répète la première note",
-        "Elle glisse entre les deux notes"
+        "Il glisse comme une sirène",
+        "Il rebondit en écho",
+        "Il reste figé",
+        "Il éclate en petits claquements"
       ],
-      "explain": "L’oscillateur de basse glisse continûment vers la note aiguë. Cet effet est un portamento.",
+      "explain": "La basse relie les hauteurs d’un seul mouvement.",
       "audio": "/quiz/music/2f79e2922791.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -312308,22 +312736,25 @@
     "wiki": "",
     "hint": "",
     "answer": "Reggaeton",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-006f69b6e31c2518",
       "category": "music",
       "family": "studio:dembow",
       "type": "qcm",
-      "prompt": "Quel style reconnais-tu à ce balancement de grosse caisse et de caisse claire ?",
+      "prompt": "Quel style porte cette boucle de danse ?",
       "answer": "Reggaeton",
       "options": [
-        "Techno",
-        "Jungle",
         "Reggaeton",
-        "Disco"
+        "Disco",
+        "Valse",
+        "Drum and bass"
       ],
-      "explain": "Le rythme dembow fait alterner deux accents de caisse claire asymétriques avec les pulsations graves.",
+      "explain": "La batterie reprend le balancement du dembow, caractéristique du reggaeton.",
       "audio": "/quiz/music/f6c33993add4.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -313497,30 +313928,36 @@
     "aliases": []
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Korobeïniki",
+    "aliases": [
+      "Korobeiniki",
+      "Korobushka",
+      "Tetris",
+      "Thème de Tetris",
+      "Tetris Type A"
+    ],
     "quiz": {
       "id": "bank1000-music-0ded29ffb77da74a",
-      "family": "fact:music:alfredgarcia",
       "category": "music",
-      "type": "qcm",
-      "prompt": "À quel pays est associé « Minako Honda » sur la scène musicale ?",
-      "answer": "Japon",
-      "options": [
-        "Australie",
-        "Chine",
-        "Japon",
-        "Corée du Sud"
+      "family": "blindtest:korob",
+      "type": "write",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Korobeïniki",
+      "aliases": [
+        "Korobeiniki",
+        "Korobushka",
+        "Tetris",
+        "Thème de Tetris",
+        "Tetris Type A"
       ],
-      "explain": "Minako Honda — Chanteuse, populaire idole japonaise et actrice des années 1980, décédée le 6 novembre 2005 de leucémie.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Minako_Honda"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/17c16ac7c4c55874.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Cet air russe a inspiré le thème A de Tetris sur Game Boy. Ici, il est rejoué avec un synthé et une batterie breakbeat."
+    }
   },
   {
     "answer": "Idir",
@@ -313575,30 +314012,38 @@
     "aliases": []
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Auld Lang Syne",
+    "aliases": [
+      "Ce n’est qu’un au revoir",
+      "Ce nest quun au revoir",
+      "Chant des adieux"
+    ],
     "quiz": {
       "id": "bank1000-music-12cef3c692d56403",
-      "family": "fact:music:homareokamura",
       "category": "music",
+      "family": "blindtest:amitie",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Les Compagnons de la chanson » sur la scène musicale ?",
-      "answer": "France",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Auld Lang Syne",
+      "aliases": [
+        "Ce n’est qu’un au revoir",
+        "Ce nest quun au revoir",
+        "Chant des adieux"
+      ],
       "options": [
-        "Italie",
-        "France",
-        "Belgique",
-        "Suisse"
+        "Auld Lang Syne",
+        "Scotland the Brave",
+        "Loch Lomond",
+        "Greensleeves"
       ],
-      "explain": "Les Compagnons de la chanson — Groupe vocal français.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Les_Compagnons_de_la_chanson"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/8bee142420bd491f.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "C’est l’air écossais que l’on chante aussi en français sous le titre « Ce n’est qu’un au revoir »."
+    }
   },
   {
     "answer": "Jean-Pierre Ferland",
@@ -313913,30 +314358,32 @@
     "aliases": []
   },
   {
-    "answer": "Dexter Gordon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Dans l’antre du roi de la montagne",
+    "aliases": [
+      "Dans la salle du roi de la montagne",
+      "In the Hall of the Mountain King",
+      "Peer Gynt"
+    ],
     "quiz": {
       "id": "bank1000-music-0fd559406f9faf34",
-      "family": "fact:music:dextergordon",
       "category": "music",
-      "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nSaxophoniste de jazz afro-américain.",
-      "answer": "Dexter Gordon",
-      "options": [
-        "Dexter Gordon",
-        "Wayne Shorter",
-        "Peggy Lee",
-        "Aretha Franklin"
+      "family": "blindtest:mountain",
+      "type": "write",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "Dans l’antre du roi de la montagne",
+      "aliases": [
+        "Dans la salle du roi de la montagne",
+        "In the Hall of the Mountain King",
+        "Peer Gynt"
       ],
-      "explain": "Dexter Gordon — Saxophoniste de jazz afro-américain.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Dexter_Gordon"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/250a558e780be00e.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "C’est la marche des trolls de Peer Gynt, composée par Edvard Grieg et reprise ici avec une basse électronique."
+    }
   },
   {
     "answer": "Pays-Bas",
@@ -314226,23 +314673,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Le troisième",
+    "answer": "Un beat trap lourd et espacé",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-021fa585852952f8",
       "category": "music",
       "family": "studio:halftime",
       "type": "qcm",
-      "prompt": "Sur quel temps tombe la caisse claire de ce beat à quatre temps ?",
-      "answer": "Le troisième",
+      "prompt": "Comment décrirais-tu le rythme de cet extrait ?",
+      "answer": "Un beat trap lourd et espacé",
       "options": [
-        "Le premier",
-        "Le deuxième",
-        "Le troisième",
-        "Le quatrième"
+        "Un beat trap lourd et espacé",
+        "Une valse tournoyante",
+        "Une house à quatre grosses caisses égales",
+        "Une marche militaire"
       ],
-      "explain": "Compte les quatre pulsations de charleston. La caisse claire arrive une seule fois, sur la troisième.",
+      "explain": "La caisse claire espacée laisse beaucoup de place aux graves et aux frappes aiguës.",
       "audio": "/quiz/music/7203563ed5e6.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -314454,30 +314904,34 @@
     "aliases": []
   },
   {
-    "answer": "Italie",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "La Cucaracha",
+    "aliases": [
+      "Cucaracha"
+    ],
     "quiz": {
       "id": "bank1000-music-13a6d2655a7b7368",
-      "family": "fact:music:marccerrone",
       "category": "music",
+      "family": "blindtest:cuc",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Il Volo » sur la scène musicale ?",
-      "answer": "Italie",
+      "prompt": "Quel air reconnais-tu ?",
+      "answer": "La Cucaracha",
+      "aliases": [
+        "Cucaracha"
+      ],
       "options": [
-        "Autriche",
-        "France",
-        "Grèce",
-        "Italie"
+        "La Cucaracha",
+        "La Bamba",
+        "Cielito lindo",
+        "La Paloma"
       ],
-      "explain": "Il Volo — Groupe de musique italien.",
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Il_Volo"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+      "audio": "/quiz/music/b137732dea015a2b.mp3",
+      "audioLabel": "Écouter l’extrait",
+      "audioRole": "title",
+      "explain": "Les trois attaques répétées au début de chaque phrase dessinent le refrain de La Cucaracha."
+    }
   },
   {
     "answer": "Australie",
@@ -314559,23 +315013,26 @@
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
-    "answer": "Une octave",
+    "answer": "Un son grave et un son aigu",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-05bfc9ab4217882b",
       "category": "music",
       "family": "studio:octave",
       "type": "qcm",
-      "prompt": "Quel intervalle alterne la basse de cette boucle disco ?",
-      "answer": "Une octave",
+      "prompt": "La basse fait des allers-retours entre…",
+      "answer": "Un son grave et un son aigu",
       "options": [
-        "Une tierce",
-        "Une quinte",
-        "Un demi-ton",
-        "Une octave"
+        "Un son grave et un son aigu",
+        "Deux côtés du casque",
+        "Du bruit et un silence complet",
+        "Une voix et une batterie"
       ],
-      "explain": "La basse alterne la même note dans deux registres. La fréquence de la note aiguë est doublée.",
+      "explain": "La même note saute entre deux registres.",
       "audio": "/quiz/music/6ff07ba4d8b1.mp3",
-      "audioLabel": "Écouter l’extrait"
+      "audioLabel": "Écouter l’extrait",
+      "aliases": [],
+      "audioRole": "ear"
     }
   },
   {
@@ -320935,20 +321392,22 @@
       "Leia",
       "Princesse Leia",
       "Leïa",
-      "Princesse Leïa"
+      "Princesse Leïa",
+      "Organa"
     ],
     "quiz": {
       "id": "bank1000-characters-a61c812dbee64de2",
       "category": "characters",
       "type": "write",
       "family": "visual:portraits/1",
-      "prompt": "Quel est le nom de ce personnage ?",
+      "prompt": "Qui est ce personnage ? Son prénom ou son nom de famille suffit.",
       "answer": "Leia Organa",
       "aliases": [
         "Leia",
         "Princesse Leia",
         "Leïa",
-        "Princesse Leïa"
+        "Princesse Leïa",
+        "Organa"
       ],
       "image": "/quiz/visuals/8c8e58c9098d69.webp",
       "imageAlt": "Une femme en tunique blanche et aux cheveux en deux chignons se tient dans un vaisseau.",
@@ -320970,14 +321429,22 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nContrebandier qui pilote le Faucon Millenium.",
       "answer": "Han Solo",
-      "aliases": [],
+      "aliases": [
+        "Han",
+        "Solo",
+        "Yan Solo"
+      ],
       "explain": "Han Solo — Contrebandier qui pilote le Faucon Millenium.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Han_Solo"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Han",
+      "Solo",
+      "Yan Solo"
+    ]
   },
   {
     "answer": "Chewbacca",
@@ -321033,14 +321500,22 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nMaître Jedi qui a formé Anakin puis guidé Luke.",
       "answer": "Obi-Wan Kenobi",
-      "aliases": [],
+      "aliases": [
+        "Obi-Wan",
+        "Kenobi",
+        "Ben Kenobi"
+      ],
       "explain": "Obi-Wan Kenobi — Maître Jedi qui a formé Anakin puis guidé Luke.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Obi-Wan_Kenobi"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Obi-Wan",
+      "Kenobi",
+      "Ben Kenobi"
+    ]
   },
   {
     "answer": "Qui-Gon Jinn",
@@ -321080,14 +321555,18 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nJeune Jedi qui bascule du côté obscur et devient un Sith en armure.",
       "answer": "Anakin Skywalker",
-      "aliases": [],
+      "aliases": [
+        "Anakin"
+      ],
       "explain": "Anakin Skywalker — Jeune Jedi qui bascule du côté obscur et devient un Sith en armure.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Anakin_Skywalker"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Anakin"
+    ]
   },
   {
     "answer": "Star Wars",
@@ -321226,14 +321705,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nJeune sorcier à lunettes portant une cicatrice en forme d’éclair.",
       "answer": "Harry Potter",
-      "aliases": [],
+      "aliases": [
+        "Harry",
+        "Potter"
+      ],
       "explain": "Harry Potter — Jeune sorcier à lunettes portant une cicatrice en forme d’éclair.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Harry_Potter_(personnage)"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Harry",
+      "Potter"
+    ]
   },
   {
     "answer": "Hermione Granger",
@@ -321247,14 +321732,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nBrillante élève de Gryffondor, amie du jeune sorcier à lunettes.",
       "answer": "Hermione Granger",
-      "aliases": [],
+      "aliases": [
+        "Hermione",
+        "Granger"
+      ],
       "explain": "Hermione Granger — Brillante élève de Gryffondor, amie du jeune sorcier à lunettes.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Hermione_Granger"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hermione",
+      "Granger"
+    ]
   },
   {
     "answer": "Ron Weasley",
@@ -321268,14 +321759,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nAmi roux du jeune sorcier à lunettes, issu d’une famille nombreuse.",
       "answer": "Ron Weasley",
-      "aliases": [],
+      "aliases": [
+        "Ron",
+        "Ronald Weasley"
+      ],
       "explain": "Ron Weasley — Ami roux du jeune sorcier à lunettes, issu d’une famille nombreuse.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Ron_Weasley"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Ron",
+      "Ronald Weasley"
+    ]
   },
   {
     "answer": "Albus Dumbledore",
@@ -321289,14 +321786,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nDirecteur de Poudlard à la longue barbe blanche.",
       "answer": "Albus Dumbledore",
-      "aliases": [],
+      "aliases": [
+        "Albus",
+        "Dumbledore"
+      ],
       "explain": "Albus Dumbledore — Directeur de Poudlard à la longue barbe blanche.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Albus_Dumbledore"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Albus",
+      "Dumbledore"
+    ]
   },
   {
     "answer": "Harry Potter",
@@ -321378,14 +321881,22 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nHobbit chargé de porter l’Anneau unique jusqu’au Mordor.",
       "answer": "Frodon Sacquet",
-      "aliases": [],
+      "aliases": [
+        "Frodon",
+        "Frodo",
+        "Frodo Baggins"
+      ],
       "explain": "Frodon Sacquet — Hobbit chargé de porter l’Anneau unique jusqu’au Mordor.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Frodon_Sacquet"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Frodon",
+      "Frodo",
+      "Frodo Baggins"
+    ]
   },
   {
     "answer": "Bilbo Sacquet",
@@ -321399,14 +321910,24 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nHobbit qui accompagne des nains et rencontre une créature aux énigmes.",
       "answer": "Bilbo Sacquet",
-      "aliases": [],
+      "aliases": [
+        "Bilbo",
+        "Bilbon",
+        "Bilbon Sacquet",
+        "Bilbo Baggins"
+      ],
       "explain": "Bilbo Sacquet — Hobbit qui accompagne des nains et rencontre une créature aux énigmes.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Bilbo_Sacquet"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Bilbo",
+      "Bilbon",
+      "Bilbon Sacquet",
+      "Bilbo Baggins"
+    ]
   },
   {
     "theme": "quiz-characters",
@@ -321415,7 +321936,8 @@
     "hint": "",
     "aliases": [
       "Gandalf le Gris",
-      "Mithrandir"
+      "Mithrandir",
+      "Gandalf le Blanc"
     ],
     "quiz": {
       "id": "bank1000-characters-8fc065b85fd706c5",
@@ -321426,7 +321948,8 @@
       "answer": "Gandalf",
       "aliases": [
         "Gandalf le Gris",
-        "Mithrandir"
+        "Mithrandir",
+        "Gandalf le Blanc"
       ],
       "image": "/quiz/visuals/7bd41009b33320.webp",
       "imageAlt": "Un vieux mage barbu au chapeau gris et pointu tient un bâton noueux.",
@@ -321580,19 +322103,23 @@
     "aliases": [
       "Indy",
       "Henry Jones Junior",
-      "Dr Jones"
+      "Dr Jones",
+      "Indiana",
+      "Jones"
     ],
     "quiz": {
       "id": "bank1000-characters-71a6d0afbedbafb2",
       "category": "characters",
       "type": "write",
       "family": "visual:portraits/0",
-      "prompt": "Quel est le nom de ce personnage ?",
+      "prompt": "Qui est ce personnage ? Son prénom ou son nom de famille suffit.",
       "answer": "Indiana Jones",
       "aliases": [
         "Indy",
         "Henry Jones Junior",
-        "Dr Jones"
+        "Dr Jones",
+        "Indiana",
+        "Jones"
       ],
       "image": "/quiz/visuals/1ec015242b3872.webp",
       "imageAlt": "Un archéologue en veste de cuir porte un feutre brun et un fouet enroulé.",
@@ -321614,14 +322141,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nAgent britannique portant le matricule 007.",
       "answer": "James Bond",
-      "aliases": [],
+      "aliases": [
+        "Bond",
+        "007"
+      ],
       "explain": "James Bond — Agent britannique portant le matricule 007.",
       "sources": [
         "https://fr.wikipedia.org/wiki/James_Bond"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Bond",
+      "007"
+    ]
   },
   {
     "answer": "Ethan Hunt",
@@ -321661,14 +322194,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nCapitaine pirate excentrique du Black Pearl.",
       "answer": "Jack Sparrow",
-      "aliases": [],
+      "aliases": [
+        "Sparrow",
+        "Capitaine Jack Sparrow"
+      ],
       "explain": "Jack Sparrow — Capitaine pirate excentrique du Black Pearl.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Jack_Sparrow"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Sparrow",
+      "Capitaine Jack Sparrow"
+    ]
   },
   {
     "answer": "Will Turner",
@@ -321807,14 +322346,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nUn coureur au cœur simple dont la mère compare la vie à une boîte de chocolats.",
       "answer": "Forrest Gump",
-      "aliases": [],
+      "aliases": [
+        "Forrest",
+        "Gump"
+      ],
       "explain": "Forrest Gump — Un coureur au cœur simple dont la mère compare la vie à une boîte de chocolats.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Forrest_Gump"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Forrest",
+      "Gump"
+    ]
   },
   {
     "answer": "Rocky Balboa",
@@ -321828,14 +322373,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nBoxeur de Philadelphie entraîné dans les rues et sur les marches d’un musée.",
       "answer": "Rocky Balboa",
-      "aliases": [],
+      "aliases": [
+        "Rocky",
+        "Balboa"
+      ],
       "explain": "Rocky Balboa — Boxeur de Philadelphie entraîné dans les rues et sur les marches d’un musée.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Rocky_Balboa"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Rocky",
+      "Balboa"
+    ]
   },
   {
     "answer": "Rambo",
@@ -321870,14 +322421,18 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nAncien tueur à gages qui reprend les armes après la mort de son chien.",
       "answer": "John Wick",
-      "aliases": [],
+      "aliases": [
+        "Wick"
+      ],
       "explain": "John Wick — Ancien tueur à gages qui reprend les armes après la mort de son chien.",
       "sources": [
         "https://fr.wikipedia.org/wiki/John_Wick"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Wick"
+    ]
   },
   {
     "answer": "Sarah Connor",
@@ -321943,14 +322498,22 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nProfesseur de chimie qui adopte le pseudonyme Heisenberg.",
       "answer": "Walter White",
-      "aliases": [],
+      "aliases": [
+        "Walter",
+        "White",
+        "Walt White"
+      ],
       "explain": "Walter White — Professeur de chimie qui adopte le pseudonyme Heisenberg.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Walter_White"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Walter",
+      "White",
+      "Walt White"
+    ]
   },
   {
     "answer": "Jesse Pinkman",
@@ -322016,14 +322579,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nDétective de Baker Street, accompagné du docteur Watson.",
       "answer": "Sherlock Holmes",
-      "aliases": [],
+      "aliases": [
+        "Sherlock",
+        "Holmes"
+      ],
       "explain": "Sherlock Holmes — Détective de Baker Street, accompagné du docteur Watson.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Sherlock_Holmes"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Sherlock",
+      "Holmes"
+    ]
   },
   {
     "answer": "John Watson",
@@ -322063,14 +322632,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nDétective belge d’Agatha Christie, célèbre pour sa moustache.",
       "answer": "Hercule Poirot",
-      "aliases": [],
+      "aliases": [
+        "Hercule",
+        "Poirot"
+      ],
       "explain": "Hercule Poirot — Détective belge d’Agatha Christie, célèbre pour sa moustache.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Hercule_Poirot"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hercule",
+      "Poirot"
+    ]
   },
   {
     "answer": "Columbo",
@@ -322573,14 +323148,18 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nMère élégante à la longue robe noire d’une famille macabre.",
       "answer": "Morticia Addams",
-      "aliases": [],
+      "aliases": [
+        "Morticia"
+      ],
       "explain": "Morticia Addams — Mère élégante à la longue robe noire d’une famille macabre.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Morticia_Addams"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Morticia"
+    ]
   },
   {
     "answer": "Gomez Addams",
@@ -322714,14 +323293,18 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nFélin de dessin animé qui poursuit sans cesse un petit rongeur malin.",
       "answer": "Tom le chat",
-      "aliases": [],
+      "aliases": [
+        "Tom"
+      ],
       "explain": "Tom le chat — Félin de dessin animé qui poursuit sans cesse un petit rongeur malin.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Tom_(Tom_et_Jerry)"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Tom"
+    ]
   },
   {
     "answer": "Jerry la souris",
@@ -322735,14 +323318,18 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nPetit rongeur de dessin animé qui déjoue les pièges d’un félin domestique.",
       "answer": "Jerry la souris",
-      "aliases": [],
+      "aliases": [
+        "Jerry"
+      ],
       "explain": "Jerry la souris — Petit rongeur de dessin animé qui déjoue les pièges d’un félin domestique.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Jerry_Mouse"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Jerry"
+    ]
   },
   {
     "answer": "Fred Jones",
@@ -322808,14 +323395,20 @@
       "type": "write",
       "prompt": "Qui est ce personnage ?\nMeilleur ami rose de Bob l’éponge, qui vit sous un rocher.",
       "answer": "Patrick Étoile",
-      "aliases": [],
+      "aliases": [
+        "Patrick",
+        "Patrick Star"
+      ],
       "explain": "Patrick Étoile — Meilleur ami rose de Bob l’éponge, qui vit sous un rocher.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Patrick_%C3%89toile"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Patrick",
+      "Patrick Star"
+    ]
   },
   {
     "answer": "Sandy Écureuil",
@@ -329061,17 +329654,19 @@
     "wiki": "",
     "hint": "",
     "aliases": [
-      "Lara"
+      "Lara",
+      "Croft"
     ],
     "quiz": {
       "id": "bank1000-characters-725d3805c9358861",
       "category": "characters",
       "type": "write",
       "family": "visual:portraits/5",
-      "prompt": "Quel est le nom de ce personnage ?",
+      "prompt": "Qui est ce personnage ? Son prénom ou son nom de famille suffit.",
       "answer": "Lara Croft",
       "aliases": [
-        "Lara"
+        "Lara",
+        "Croft"
       ],
       "image": "/quiz/visuals/532ff1f1a3c212.webp",
       "imageAlt": "Une exploratrice en débardeur turquoise, tresse brune et holsters traverse des ruines.",
@@ -403143,14 +403738,18 @@
       "type": "write",
       "prompt": "De qui ou de quoi s’agit-il ?\nFemme dont l’enlèvement par Pâris déclenche une guerre mythique.",
       "answer": "Hélène de Troie",
-      "aliases": [],
+      "aliases": [
+        "Hélène"
+      ],
       "explain": "Hélène de Troie — Femme dont l’enlèvement par Pâris déclenche une guerre mythique.",
       "sources": [
         "https://fr.wikipedia.org/wiki/H%C3%A9l%C3%A8ne_de_Troie"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Hélène"
+    ]
   },
   {
     "answer": "Cassandre",
@@ -429073,14 +429672,18 @@
       "type": "write",
       "prompt": "À quoi correspond cet indice ?\nPhysicien associé à la relativité et à la formule E = mc².",
       "answer": "Albert Einstein",
-      "aliases": [],
+      "aliases": [
+        "Einstein"
+      ],
       "explain": "Albert Einstein — Physicien associé à la relativité et à la formule E = mc².",
       "sources": [
         "https://fr.wikipedia.org/wiki/Albert_Einstein"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Einstein"
+    ]
   },
   {
     "answer": "Marie Curie",
@@ -429094,14 +429697,20 @@
       "type": "write",
       "prompt": "À quoi correspond cet indice ?\nScientifique pionnière de la radioactivité, deux fois récompensée à Stockholm.",
       "answer": "Marie Curie",
-      "aliases": [],
+      "aliases": [
+        "Curie",
+        "Marie Skłodowska-Curie"
+      ],
       "explain": "Marie Curie — Scientifique pionnière de la radioactivité, deux fois récompensée à Stockholm.",
       "sources": [
         "https://fr.wikipedia.org/wiki/Marie_Curie"
       ],
       "reviewRevision": 2
     },
-    "aliases": []
+    "aliases": [
+      "Curie",
+      "Marie Skłodowska-Curie"
+    ]
   },
   {
     "answer": "Mammifères",

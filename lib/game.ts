@@ -20,10 +20,18 @@ export function mask(s:string,revealFirstVowel=false){
 }
 function maskGuides(s:string){return s.trim().split(/\s+/).flatMap((word,index)=>GUIDE_WORDS.has(guideKey(word.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')))?[index]:[]);}
 export const ROUND_DURATION_MS=25000;
-export const QUIZ_ROUND_DURATION_MS=15000;
 export const ROUND_HINT_DELAY_MS=10000;
-export type QuizData={image?:string;imageAlt?:string;audio?:string;audioLabel?:string;sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
+export type QuizData={image?:string;imageAlt?:string;audio?:string;audioLabel?:string;audioRole?:'title'|'ear';sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
 export type Question={quiz?:QuizData;answer:string;theme:string;wiki:string;hint:string;aliases?:string[];wikiEn?:string;illustration?:{url:string|null;page:string|null;credit:string}};
+function questionDurationMs(q:Question|undefined):number {
+ const quiz=q?.quiz;
+ if(!quiz)return ROUND_DURATION_MS;
+ if(quiz.type==='match')return 35000;
+ if(quiz.type==='order')return 30000;
+ if(quiz.type==='rebus'||quiz.audio||quiz.tune||quiz.type==='audio')return 25000;
+ if(quiz.image||quiz.src||quiz.type==='image'||quiz.type==='estimate'||!quiz.options)return 20000;
+ return 15000;
+}
 export const QUESTIONS:Question[]=questionBank as Question[];
 const NORMALIZED_ANSWERS=QUESTIONS.map(q=>normalize(q.answer));
 const ANSWERS_BY_THEME=new Map<string,Set<string>>();
@@ -77,6 +85,25 @@ export function begin(s:State,room:string,now:number){
  while(new Set(candidates.map(rotationKey)).size<10&&window.length){window.shift();candidates=available();}
  const random=new Uint32Array(candidates.length);for(let offset=0;offset<random.length;offset+=16384)crypto.getRandomValues(random.subarray(offset,Math.min(random.length,offset+16384)));
  for(let i=candidates.length-1;i>0;i--){const j=random[i]%(i+1);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+ const reserved:number[]=[];
+ const musicMix=room==='quiz-music', generalMix=room==='quiz-general';
+ if(musicMix||generalMix){
+  // Rotate recordings independently of the much larger text bank. When the last
+  // 100 questions contain every track, reuse the least recently heard first.
+  const recency=new Map(window.map((index,position)=>[rotationKey(index),position]));
+  function pickTracks(role:'title'|'ear',quantity:number){
+   const fresh=candidates.filter(i=>QUESTIONS[i].quiz?.audioRole===role);
+   if(fresh.length<quantity){
+    const previous=pool.filter(i=>QUESTIONS[i].quiz?.audioRole===role&&recency.has(rotationKey(i)));
+    previous.sort((a,b)=>recency.get(rotationKey(a))!-recency.get(rotationKey(b))!);
+    fresh.push(...previous);
+   }
+   reserved.push(...fresh.slice(0,quantity));
+  }
+  pickTracks('title',musicMix?4:1);
+  if(musicMix)pickTracks('ear',1);
+  candidates=candidates.filter(i=>!QUESTIONS[i].quiz?.audio);
+ }
  if(quizRoom&&!['quiz-general-qcm','quiz-general-rebus'].includes(room)){
   const firstByFormat=new Map<string,number>();
   for(const index of candidates){
@@ -87,14 +114,21 @@ export function begin(s:State,room:string,now:number){
   const featured=new Set(firstByFormat.values());
   candidates=[...featured,...candidates.filter(index=>!featured.has(index))];
  }
- const chosen=new Set<string>();s.deck=[];
+ const chosen=new Set(reserved.map(rotationKey));s.deck=[...reserved];
  for(const index of candidates){
   const key=rotationKey(index);
   if(chosen.has(key))continue;
   chosen.add(key);s.deck.push(index);
   if(s.deck.length===10)break;
  }
- if(quizRoom){
+ if(musicMix&&reserved.length===5&&s.deck.length===10){
+  const mixRandom=crypto.getRandomValues(new Uint32Array(10));
+  // Each pair of rounds contains one listening question. The first is always a title blind test.
+  const listening=reserved.slice(), other=s.deck.slice(5);
+  for(let i=listening.length-1;i>0;i--){const j=mixRandom[i]%(i+1);[listening[i],listening[j]]=[listening[j],listening[i]];}
+  if(QUESTIONS[listening[0]].quiz?.audioRole==='ear')[listening[0],listening[1]]=[listening[1],listening[0]];
+  s.deck=listening.flatMap((track,i)=>i===0||mixRandom[i+5]%2===0?[track,other[i]]:[other[i],track]);
+ }else if(quizRoom){
   // Vary the order too, so the same format does not always open the match.
   const roundRandom=crypto.getRandomValues(new Uint32Array(s.deck.length));
   for(let i=s.deck.length-1;i>0;i--){const j=roundRandom[i]%(i+1);[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]];}
@@ -139,12 +173,11 @@ export function advance(s:State,now:number){
   s.deadline+=pause;if(s.started)s.started+=pause;
   delete s.vacancy;
  }
- if(s.phase==='guess'&&QUESTIONS[s.deck[s.round-1]]?.quiz)s.deadline=Math.min(s.deadline,s.started+QUIZ_ROUND_DURATION_MS);
  const previousPhase=s.phase;
  if(s.champion&&!s.players.some(p=>p.id===s.champion))s.champion=undefined;
  if(s.phase==='guess'&&s.players.every(p=>p.solved||p.answered)){s.phase='reveal';s.deadline=now+5000;}
  else if(now>=s.deadline){
-  if(s.phase==='countdown'||s.phase==='reveal'&&s.round<10){s.round++;s.phase='guess';s.solveCount=0;s.started=now;s.deadline=now+(QUESTIONS[s.deck[s.round-1]]?.quiz?QUIZ_ROUND_DURATION_MS:ROUND_DURATION_MS);s.players.forEach(p=>{p.solved=false;p.answered=false;p.solveRank=undefined;p.gain=0;p.tries=0;});}
+  if(s.phase==='countdown'||s.phase==='reveal'&&s.round<10){s.round++;s.phase='guess';s.solveCount=0;s.started=now;s.deadline=now+questionDurationMs(QUESTIONS[s.deck[s.round-1]]);s.players.forEach(p=>{p.solved=false;p.answered=false;p.solveRank=undefined;p.gain=0;p.tries=0;});}
   else if(s.phase==='guess'){s.phase='reveal';s.deadline=now+5000;}
   else if(s.phase==='reveal'){s.phase='podium';s.skipVotes=[];s.deadline=now+60000;const winner=[...s.players].sort((a,b)=>b.score-a.score||b.gain-a.gain)[0];s.champion=winner?.score?winner.id:undefined;}
  }
@@ -189,7 +222,7 @@ function quizView(q:QuizData,s:State,now:number){
  };
  return {
   id:s.game+'-'+s.round,type:q.type,prompt:q.prompt,visual:q.visual,
-  image:q.image,imageAlt:q.imageAlt,audio:q.audio,audioLabel:q.audioLabel,
+  image:q.image,imageAlt:q.imageAlt,audio:q.audio,audioLabel:q.audioLabel,audioRole:q.audioRole,
   tiles:q.tiles?.map(t=>[t[0]]),tune:q.tune,src:q.src?'/quiz/'+q.src.split('/').pop():undefined,
   options:q.options?quizOptions(q.options,seed):undefined,items:q.items?scramble(q.items):undefined,
   pairLabels:q.pairs?.map(p=>p[0]),pairOptions:q.pairs?scramble(q.pairs.map(p=>p[1])):undefined,
@@ -215,4 +248,4 @@ export function roundHint(q:Question){
  return (safe(description)?description+' ':'')+'Le mot principal commence par « '+prefix+' ».';
 }
 export function roundHintSource(q:Question){return (clueSources as Record<string,string>)[clueKey(q)];}
-export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const viewer=s.players.find(p=>p.id===id);const solved=viewer?.solved||viewer?.answered;const messages=(s.messages||[]).filter(m=>(!m.moderationHidden||m.player===id.slice(0,8))&&m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({moderationHidden,private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,roundDurationMs:q?.quiz?QUIZ_ROUND_DURATION_MS:ROUND_DURATION_MS,skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{...(q.quiz?{quiz:quizView(q.quiz,s,now)}:{}),masked:q.quiz?'':mask(q.answer),guides:q.quiz?[]:maskGuides(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(!q.quiz&&s.phase==='guess'&&now-s.started>=ROUND_HINT_DELAY_MS?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:q.quiz?q.quiz.explain:roundHint(q),...(!q.quiz&&roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
+export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const viewer=s.players.find(p=>p.id===id);const solved=viewer?.solved||viewer?.answered;const messages=(s.messages||[]).filter(m=>(!m.moderationHidden||m.player===id.slice(0,8))&&m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({moderationHidden,private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,roundDurationMs:s.phase==='guess'?s.deadline-s.started:questionDurationMs(q),skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{...(q.quiz?{quiz:quizView(q.quiz,s,now)}:{}),masked:q.quiz?'':mask(q.answer),guides:q.quiz?[]:maskGuides(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(!q.quiz&&s.phase==='guess'&&now-s.started>=ROUND_HINT_DELAY_MS?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:q.quiz?q.quiz.explain:roundHint(q),...(!q.quiz&&roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
