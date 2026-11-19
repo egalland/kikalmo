@@ -48,14 +48,13 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
   {rear&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {art('body','heads',frame.body,a.shape,3,6,0,0,1,1,true)}
   {a.fabric&&<g className="puppet-fabric" data-fabric={a.fabric} mask={'url(#'+id+'-fabric-face)'}><rect x="0" y="0" width="256" height="256" fill={COSMETICS.find(c=>c.id===a.fabric)?.color||'#51406e'} opacity=".45"/><rect x="0" y="0" width="256" height="256" fill={'url(#'+id+'-fabric-knit)'} opacity=".65"/></g>}
-  <g className="puppet-facial-features" transform={featuresTransform} visibility={a.facewear?'hidden':undefined}>
+  <g className="puppet-facial-features" transform={featuresTransform}>
   {a.accessory===4&&accessory()}
   <g filter={a.premiumEyes?'url(#'+id+'-iris)':undefined}>{face('eyes',frame.eyes,frame.eyesRow)}</g>{face('mouth',frame.mouth,frame.mouthRow)}
   {[1,2,5].includes(a.accessory)&&accessory()}
   {a.nose>0&&art('nose','noses',a.nose-1,0,6,1)}
   </g>
   <g mask={shortHairUnderCap?'url(#'+id+'-hat-hair-shape)':undefined}><g transform={cap?`translate(128 ${m.forehead+16}) scale(.88 .86) translate(-128 ${-m.forehead-16})`:undefined} clipPath={cap&&!shortHairUnderCap?'url(#'+id+'-hat-hair)':undefined}>{hair()}</g></g>
-  <CosmeticArt id={a.facewear} shape={a.shape} body={frame.body}/>
   {headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body} layer="front"/>}
   {!rear&&!headphones&&<CosmeticArt id={a.headwear} shape={a.shape} body={frame.body}/>}
   {a.accessory===3&&accessory()}

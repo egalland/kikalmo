@@ -1,7 +1,7 @@
 import {DAILY_RANK_ORDER} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
+import {COSMETICS,SEASONAL_IDS,itemSeason,type Wallet,type Currency} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -59,15 +59,15 @@ export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  return owned?id:undefined;
 }
 export function purchaseStatement(db:D1Database,player:string,item:{id:number;price:number;currency:Currency}){
- const now=Date.now(),available=availableItem(item.id,now);
+ const season=itemSeason(item.id),now=Date.now(),starts=season&&'startsAt' in season?season.startsAt:0,ends=season?.endsAt??Number.MAX_SAFE_INTEGER;
  // One atomic statement, authoritative price, unique purchase ID, no negative wallet on concurrent buys.
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
- SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND ?=1 AND NOT EXISTS(SELECT 1 FROM economy_ledger WHERE player=? AND item=?)`)
- .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,now,player,item.currency,item.price,available?1:0,player,item.id);
+ SELECT ?,?,?,?, ?,? WHERE coalesce((SELECT sum(delta) FROM economy_ledger WHERE player=? AND currency=?),0)>=? AND ? >= ? AND ? < ? AND NOT EXISTS(SELECT 1 FROM economy_ledger WHERE player=? AND item=?)`)
+ .bind('purchase:'+player+':'+item.id,player,item.currency,-item.price,item.id,Date.now(),player,item.currency,item.price,now,starts,now,ends,player,item.id);
 }
 
 export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar):Promise<Avatar>{
- const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric','facewear'] as const;
+ const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric'] as const;
  if(!slots.some(slot=>next[slot]))return next;
  const rows=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
  const owned=new Set(rows.results.map(r=>r.item));for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
