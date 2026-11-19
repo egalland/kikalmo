@@ -17,3 +17,13 @@ globalThis.fetch=original;
 console.log('Passed: cached illustration without network, English fallback, missing-image state, unknown title rejected.');
 
 assert.equal(telemetry.length,2,'Unavailable images are observed, including intentional text-only responses');
+
+// A repeated runtime answer reuses the result instead of revisiting Wikipedia.
+globalThis.fetch=async()=>{throw Error('A cached image must not hit the provider');};
+const reused=await GET(new Request('https://example.test/api/illustration?title=No_FR'));
+assert.equal((await reused.json()).url,'https://upload.wikimedia.org/poster.jpg');
+assert.match(reused.headers.get('cache-control'),/86400/);
+const absent=await GET(new Request('https://example.test/api/illustration?title=No_image'));
+assert.equal((await absent.json()).url,null);assert.match(absent.headers.get('cache-control'),/300/);
+globalThis.fetch=original;
+console.log('Passed: runtime lookups are reused, successful images cache for a day and misses expire after five minutes.');
