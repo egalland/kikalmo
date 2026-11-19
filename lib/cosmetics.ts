@@ -112,11 +112,17 @@ export const COSMETICS=[
  {id:94,name:'Masque Anonymous en laine',kind:'anonymous',color:'#f3e7cc',currency:'room',price:10},
  {id:95,name:'Masque Fsociety en laine',kind:'fsociety',color:'#f3e7cc',currency:'room',price:500},
  {id:96,name:'Masque Dark Army en laine',kind:'darkarmy',color:'#bb2d31',currency:'room',price:500},
+ {id:97,name:'Émir des dunes',kind:'costume',asset:'desertemir',color:'#b38b3f',currency:'room',price:300},
+ {id:98,name:'Officier des sables',kind:'costume',asset:'desertofficer',color:'#ad8c61',currency:'room',price:180},
+ {id:99,name:'Nomade du désert',kind:'costume',asset:'desertnomad',color:'#c4a16e',currency:'room',price:120},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
 export const ULTIMATE_IDS:number[]=[90,91,92,93];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
+ 97:{title:'Les étoffes du désert',description:'Keffieh ivoire, cape noire aux broderies dorées, cordons tressés et ornements en feutrine. Une tenue de prestige aux couleurs des dunes.'},
+ 98:{title:'Les étoffes du désert',description:'Casquette et uniforme kaki en laine, boutons dorés, bandoulière brune et petite sacoche cousue.'},
+ 99:{title:'Les étoffes du désert',description:'Étoffes sable patinées, écharpe tissée, carte roulée et gourde en feutrine pour les grandes traversées.'},
  94:{title:'Édition du 5 novembre',description:'Masque intégral Guy Fawkes en laine ivoire, sourcils noirs, moustache cousue et joues roses. À acheter chaque 5 novembre ; à garder et porter toute l’année.'},
  95:{title:'Mr. Robot · Fsociety',description:'Masque intégral Fsociety en laine, sourcils froncés, grosse moustache blanche et menton sans barbe. Disponible toute l’année.'},
  96:{title:'Mr. Robot · Dark Army',description:'Masque intégral Dark Army en laine rouge sombre et noire, regard furieux, oreilles marquées, cornes et dents ivoire. Disponible toute l’année.'},

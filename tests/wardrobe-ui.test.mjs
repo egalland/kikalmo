@@ -20,9 +20,10 @@ try{
  render();render();
  const checks=()=>flatten(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');
  const catalog=()=>flatten(tree).filter(n=>n.props?.['aria-label']?.startsWith('Examiner '));
- const permanentItems = 48; // Includes the two permanent Fsociety and Dark Army masks.
+ const permanentItems = 51; // Includes the permanent masks and three desert costumes.
  const halloweenItems = permanentItems + 11;
  assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
+ for(const name of ['Émir des dunes','Officier des sables','Nomade du désert'])assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner '+name),'New permanent costume is visible: '+name);
  checks()[1].props.onChange();render();assert.ok(catalog().length>10&&catalog().length<halloweenItems);assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));
  checks()[0].props.onChange();render();assert.equal(catalog().length,0);assert.ok(text(tree).includes('Cochez au moins une monnaie'));
  checks()[1].props.onChange();render();assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Citrouille des veillées'));

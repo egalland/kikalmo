@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
 const assets=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
-assert.equal(assets.length,23);
+assert.equal(assets.length,26);
 let rendered=0;
 for(const asset of assets){
  const {data,info}=await sharp('public'+asset.url).ensureAlpha().raw().toBuffer({resolveWithObject:true});
@@ -31,7 +31,7 @@ for(const asset of assets){
  const win=await sharp(Buffer.from(renderPuppet(avatar,puppetPose(0,0,'victory',0,0,false),'expressions','victory',size))).raw().toBuffer();
  assert.notDeepEqual(idle,win,asset.key+' must retain actual facial expression changes');
 }
-console.log('Passed costumes: 8 genuine-alpha assets, '+rendered+' rendered morphology fittings, complete unclipped silhouettes, masked original identity and preserved animated expressions.');
+console.log('Passed costumes: '+assets.length+' genuine-alpha assets, '+rendered+' rendered morphology fittings, complete unclipped silhouettes, masked original identity and preserved animated expressions.');
 for(let costume=25;costume<=32;costume++)for(let shape=0;shape<6;shape++){
  const a={shape,hair:5,eyes:0,nose:1,mouth:0,accessory:1,outfit:0,color:'#f8d779',costume,headwear:7,adornment:15};
  const svg=renderPuppet(a,puppetPose(0,0,'idle',0,0,false),'layered-'+costume+'-'+shape);

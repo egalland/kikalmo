@@ -26,6 +26,13 @@ console.log('Passed independent wardrobe slots, legacy migration, isolated previ
 const patterned=equipItem(layered,48);assert.equal(patterned.fabric,48);assert.equal(removeItem(patterned,'fabric').headwear,1);assert.equal(cleanAvatar({...DEFAULT_AVATAR,fabric:39}).fabric,undefined);
 
 for(let id=50;id<=79;id++){const slot=shopSlot(id);assert.ok(slot);assert.equal(cleanAvatar(equipItem(DEFAULT_AVATAR,id))[slot],id);}
+for(const id of [97,98,99]){
+ const equipped=equipItem(layered,id);
+ assert.equal(shopSlot(id),'costume');assert.equal(shopCategory(id),'costume');
+ assert.equal(parseProfile(JSON.stringify({version:1,name:'Voyageur',avatar:equipped})).avatar.costume,id);
+ assert.equal(equipped.headwear,layered.headwear);assert.equal(equipped.premiumHair,layered.premiumHair);
+ assert.deepEqual(removeItem(equipped,'costume'),removeItem(layered,'costume'));
+}
 
 const decorated={...DEFAULT_AVATAR,adornment:23,costume:39,headwear:1,fabric:48};
 const cleanHeadset=previewItem(decorated,11);assert.equal(cleanHeadset.headwear,11);assert.equal(cleanHeadset.adornment,undefined,'Shop preview must not inherit star effects from another owned item');assert.equal(cleanHeadset.costume,undefined);assert.equal(cleanHeadset.fabric,undefined);assert.equal(decorated.adornment,23,'Preview never changes the equipped avatar');

@@ -619,5 +619,86 @@
       "height": 577
     },
     "sourceSha256": "7ab571957a257a91e4f0180f82ff16bed52772194880d58f8150df7e3755be5d"
+  },
+  {
+    "id": 97,
+    "key": "desertemir",
+    "url": "/puppets/costumes/desertemir.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 307,
+      "y": 263,
+      "width": 371,
+      "height": 328,
+      "pixels": 94637
+    },
+    "bounds": {
+      "x": 42,
+      "y": 17,
+      "width": 932,
+      "height": 995
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "348c6b3e462822b1af0276803feda9eb2ae835419c719f593c124e4f6b5cd80e"
+  },
+  {
+    "id": 98,
+    "key": "desertofficer",
+    "url": "/puppets/costumes/desertofficer.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 298,
+      "y": 272,
+      "width": 401,
+      "height": 324,
+      "pixels": 103402
+    },
+    "bounds": {
+      "x": 115,
+      "y": 8,
+      "width": 775,
+      "height": 1010
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "0f93e50b0e78d912c3b38f01592e109115f0d9ba748f625922b269558cec2993"
+  },
+  {
+    "id": 99,
+    "key": "desertnomad",
+    "url": "/puppets/costumes/desertnomad.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 302,
+      "y": 259,
+      "width": 374,
+      "height": 310,
+      "pixels": 90887
+    },
+    "bounds": {
+      "x": 32,
+      "y": 25,
+      "width": 952,
+      "height": 987
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "b043dd77b072e86882fb7f4c2e0824cf0c5c6882b23e43fa05be0e0c6f350aac"
   }
 ]
