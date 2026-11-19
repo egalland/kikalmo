@@ -6,8 +6,8 @@ export default function useGameViewport(room:string){
  useEffect(()=>{
   const root=document.documentElement,body=document.body,vv=window.visualViewport;
   let baseline=window.innerHeight,lastWidth=window.innerWidth,frame=0;
-  const classes=['game-session','keyboard-open','daily-typing','viewport-tight','viewport-short'];
-  body.classList.toggle('game-session',!!room);
+  const classes=['game-session','native-keyboard','keyboard-open','daily-typing','viewport-tight','viewport-short'];
+  body.classList.toggle('game-session',!!room);body.classList.toggle('native-keyboard',!!room);
   const update=()=>{
    frame=0;const width=window.innerWidth,height=vv?.height??window.innerHeight;
    if(Math.abs(width-lastWidth)>80){baseline=window.innerHeight;lastWidth=width;}
