@@ -63,3 +63,25 @@ for(const theme of Object.keys(policy.counts)){
 }
 for(const obscure of ['Zeuzère du poirier','Levana','Collège des Quatre-Nations','Final Fantasy VII Snowboarding'])assert.ok(!policy.indexes.some(i=>QUESTIONS[i].answer===obscure));
 console.log('Passed accessible bank: all 13 rooms, 20 consecutive matches each, no obscure fallback, unique words and no immediate repeats.');
+
+// Every quiz format accepts its reviewed correction and keeps it off the wire before reveal.
+const formats=new Set();
+for(const [index,entry] of QUESTIONS.entries()){
+ if(!entry.quiz)continue;
+ const q=entry.quiz;formats.add(q.type);
+ let state=fresh();state.players=[player('quiz',now)];begin(state,'quiz-general',now);
+ state.deck=Array(10).fill(index);state=advance(state,now+10000);
+ const prompt=view(state,'quiz',now+10000).question.quiz;
+ assert.equal(prompt.answer,undefined);assert.equal(prompt.pairs,undefined);assert.equal(prompt.number,undefined);assert.equal(prompt.explain,undefined);
+ const answer=q.type==='order'?JSON.stringify(q.items):q.type==='match'?JSON.stringify(q.pairs.map(p=>p[1])):q.type==='estimate'?String(q.number):q.answer;
+ assert.equal(submit(state,'quiz',answer,now+11000),'correct',q.id);
+ assert.equal(submit(state,'quiz',answer,now+12000),'wait',q.id);
+ state.players[0].seen=now+11000;state=advance(state,now+11000);
+ assert.equal(state.phase,'reveal',q.id);assert.equal(view(state,'quiz',now+11000).question.answer,entry.answer);
+}
+assert.equal(formats.size,12);
+let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);quiz=advance(quiz,now+10000);
+assert.equal(submit(quiz,'quiz','not an option',now+11000),'invalid');assert.ok(!quiz.players[0].answered);
+assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'skipped');assert.ok(quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
+quiz.players[0].seen=now+12000;assert.equal(advance(quiz,now+12000).phase,'reveal');
+console.log('Passed quiz: all 323 questions across 12 formats, hidden corrections, locked submissions, invalid input and passing without coin farming.');
