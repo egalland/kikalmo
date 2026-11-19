@@ -12,10 +12,18 @@ const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number
  crown:{width:170,height:125,bottom:18},halo:{width:165,height:65,bottom:-44},
  wizard:{width:190,height:175,bottom:18},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
 };
-export default function CosmeticArt({id,shape,body,offsetY=0}:{id?:number;shape:number;body:number;offsetY?:number}){
+export default function CosmeticArt({id,shape,body,offsetY=0,layer='all'}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front'}){
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
  const m=morphology(shape,body),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;
+ if(kind==='headphones'){
+  const archWidth=m.bounds.width+38,earY=m.forehead+(m.chin-m.forehead)*.61;
+  const cup=(side:'left'|'right')=>{const x=side==='left'?m.bounds.left+13:m.bounds.left+m.bounds.width-13;return <svg key={side} x={x-28} y={earY-36} width="56" height="72" viewBox={`${side==='left'?0:292} 245 220 266`} preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href={asset.url} width={asset.width} height={asset.height}/></svg>;};
+  return <g className="puppet-cosmetic" data-cosmetic={item.id} data-material="felt-raster" data-headphone-layer={layer} aria-hidden="true" style={{filter:variants[item.id]||undefined}}>
+   {layer!=='front'&&<svg x={128-archWidth/2} y={m.forehead-40} width={archWidth} height={archWidth*310/512} viewBox="0 0 512 310" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href={asset.url} width={asset.width} height={asset.height}/></svg>}
+   {layer!=='rear'&&[cup('left'),cup('right')]}
+  </g>;
+ }
  const image=(cx:number,cy:number,width:number,height:number,key?:number)=><image key={key} href={asset.url} x={cx-width/2} y={cy-height/2} width={width} height={height} preserveAspectRatio="xMidYMid meet"/>;
  const box=boxes[kind],scale=Math.min(box.width/asset.width,box.height/asset.height),headScale=['bow','star','heart','batbow','pumpkinpin','snowflake','candycane','gift'].includes(kind)?1:Math.max(.94,Math.min(1.12,m.cheek.width/120)),width=asset.width*scale*headScale,height=asset.height*scale*headScale;
  let content;

@@ -12,3 +12,10 @@ export function costumePlacement(id?:number){
  const stage={x:centerX-250,y:centerY-240,width:500,height:480};
  return {...asset,stage,scale,x:128-(asset.face.x+asset.face.width/2)*scale,y:122-(asset.face.y+asset.face.height/2)*scale,renderWidth:asset.width*scale,renderHeight:asset.height*scale,faceWidth:asset.face.width*scale,faceHeight:asset.face.height*scale,faceScale:Math.min(asset.face.width*scale/150,asset.face.height*scale/160)*.96};
 }
+
+/** Fill the opening with facial skin rather than fitting the ears inside the hood. */
+export function costumeIdentityFit(costume:ReturnType<typeof costumePlacement>,m:{forehead:number;chin:number;cheek:{left:number;width:number}}){
+ if(!costume)return undefined;
+ const height=m.chin-m.forehead;
+ return {scale:Math.max(costume.faceWidth/(m.cheek.width*.94),costume.faceHeight/(height*.94)),centerX:m.cheek.left+(m.cheek.width-1)/2,centerY:(m.forehead+m.chin)/2,clipX:m.cheek.left-3,clipY:m.forehead-24,clipWidth:m.cheek.width+6,clipHeight:height+48};
+}
