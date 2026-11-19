@@ -1,5 +1,4 @@
 import SeasonTheme from './components/SeasonTheme';
-import './christmas.css';
 import AccountProvider from './components/AccountProvider';
 import './account.css';
 import type { Metadata } from 'next';
@@ -31,6 +30,7 @@ import './mobile-results.css';
 import './mobile-room-players.css';
 import './reports.css';
 import './quiz.css';
+import './christmas.css';
 export const metadata: Metadata = {
   ...publicMetadata('Kikalmo — Jeu de mots sans voyelles gratuit et multijoueur', SITE_DESCRIPTION),
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },

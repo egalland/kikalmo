@@ -1,8 +1,142 @@
-/* Seasonal layer, only within the Paris season window. */
-.christmas-seasonal-banner{background-color:#e2e5cc!important}
-body[data-season=christmas]{--wool-cream:#f3eddd;--wool-sage:#9c3f4e;--wool-ink:#29473e;--wool-plum:#a24752;--mint:#dae9d7;--purple:#8d4754;--accent:#9c3f4e;--ink:#29473e;--paper:#fff8e9;background-color:#f3eddd!important;background-image:radial-gradient(circle at 15% 5%,#d3e5d3aa,transparent 45%),radial-gradient(circle at 90% 70%,#e7cfb8aa,transparent 50%),url('/branding/textile/felt.webp')!important}
-body[data-season=christmas] .topbar{border-bottom-color:#c8d3b5;background:rgba(255,249,231,.96)!important;box-shadow:0 5px 20px #254e3e12;padding-top:20px}
-body[data-season=christmas] .primary{background:#a13b49!important;color:#fff9ed!important;border-color:#853340!important;box-shadow:0 4px 0 #77344033}body[data-season=christmas] .room-card{background-color:#fff9ec!important;border-color:#c6d0b3!important}body[data-season=christmas] .room-card:hover{border-color:#a63e45!important}body[data-season=christmas] .store-panel{background-color:#fff9ed!important}body[data-season=christmas] .store-feature-art{background:radial-gradient(ellipse,#e6eee0,#f7edda)!important}body[data-season=christmas] .shop-card.selected{border-color:#a83e49!important;background:#f6eadc!important}body[data-season=christmas] .seasonal-tag{background:#37644c!important;color:#fff4d8!important}body[data-season=christmas] .game-stage{background-color:#f4f3e7!important}body[data-season=christmas] .brand-logo-christmas{filter:drop-shadow(0 3px 0 #c6a561)}
-.christmas-lights{height:16px;position:fixed;z-index:80;top:0;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;border-top:3px solid #3e6248}.christmas-lights i{width:8px;height:12px;background:#e7bd6b;border-radius:3px 3px 8px 8px;box-shadow:0 2px 12px #ffc85eaa;animation:christmas-glow 4s ease-in-out infinite}.christmas-lights i:nth-child(3n){background:#bc515b;animation-delay:-2s}.christmas-lights i:nth-child(3n + 1){background:#88b68a;animation-delay:-1s}@keyframes christmas-glow{50%{opacity:.6;box-shadow:0 2px 6px #ffc85e55}}
-@media(prefers-reduced-motion:reduce){.christmas-lights i{animation:none}}
-.christmas-lobby{margin:20px auto 0;max-width:1220px;padding:32px;border-radius:24px;background:#254e3e url('/seasonal/christmas-village.webp') right center/cover no-repeat;color:#fff5dc;position:relative;overflow:hidden;isolation:isolate}.christmas-lobby:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#193e2ef5,#193e2eb8 50%,transparent);z-index:-1}.christmas-lobby>div{max-width:480px}.christmas-lobby small{letter-spacing:.15em;color:#f0ce83;font-size:10px;font-weight:750}.christmas-lobby h2{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.1;margin:12px 0}.christmas-lobby p{line-height:1.6;font-size:13px;color:#f7edda}.christmas-lobby a{display:inline-block;margin-top:12px;background:#fff4db;color:#2d543f;border-radius:12px;padding:12px 16px;font-weight:700;font-size:12px;text-decoration:none}@media(max-width:700px){.christmas-lobby{margin:16px 14px 0;padding:24px 20px}.christmas-lobby:before{background:#193e2edb}}
+/* Seasonal styles follow the shared interface, including its mobile layouts. */
+body.textile-ui[data-season=christmas] {
+ --wool-cream:#f7f3e9; --wool-paper:#fffcf4; --wool-sage:#526e5c;
+ --wool-ink:#314b40; --wool-plum:#977082; --mint:#e5eee3;
+ --purple:#977082; --accent:#526e5c; --ink:#314b40; --paper:#fffcf4;
+ background-color:var(--wool-cream);
+ background-image:radial-gradient(ellipse at 0 5%,#dde9de80,transparent 52%),radial-gradient(ellipse at 100% 55%,#f2dfd180,transparent 55%),linear-gradient(#f7f3e9f2,#f7f3e9f2),var(--wool-fibre);
+ background-size:auto,auto,auto,280px;
+ color:var(--wool-ink);
+}
+
+/* A soft garland and a small, fixed number of compositor-animated flakes. */
+.christmas-atmosphere {pointer-events:none;user-select:none;position:fixed;inset:0;z-index:35;overflow:hidden}
+.christmas-lights {position:absolute;inset:0 0 auto;height:16px;display:flex;justify-content:space-around;border-top:2px solid #526b58a6}
+.christmas-lights i {position:relative;width:6px;height:9px;margin-top:3px;border-radius:3px 3px 7px 7px;background:#e4bb6a;box-shadow:0 2px 11px 3px #f2d28d70;animation:christmas-glow 5s ease-in-out infinite}
+.christmas-lights i::before {content:'';position:absolute;left:2px;top:-5px;height:5px;width:2px;background:#526b58}
+.christmas-lights i:nth-child(3n) {background:#b76a6c;box-shadow:0 2px 10px 2px #d9a4a440}
+.christmas-lights i:nth-child(3n + 1) {background:#8ca88c;box-shadow:0 2px 10px 2px #b9d1a64d}
+.christmas-snow {position:absolute;inset:18px 0 0;overflow:hidden}
+.christmas-snow i {position:absolute;top:-30px;border-radius:50%;background:#fffdf5;box-shadow:0 0 4px #fff,0 1px 3px #54715b26;opacity:0;animation:christmas-snowfall linear infinite}
+.christmas-snow i:nth-child(4n) {background:#d9c28b;box-shadow:0 0 5px #e4c98580}
+.christmas-atmosphere[data-paused=true] i {animation-play-state:paused}
+body.game-session .christmas-snow,body.daily-typing .christmas-snow {display:none}
+@keyframes christmas-glow {0%,100%{opacity:.8}50%{opacity:.42}}
+@keyframes christmas-snowfall {0%{transform:translate3d(0,-20px,0);opacity:0}8%,80%{opacity:.55}100%{transform:translate3d(var(--snow-drift),calc(100dvh + 30px),0);opacity:0}}
+
+/* Quieter fibres, pine green and small cranberry accents. */
+body.textile-ui[data-season=christmas] :is(button,.mobile-shop-shortcut,.boutique-entry):not(.color-swatches button) {
+ background-image:linear-gradient(#ffffff17,#ffffff03)!important;
+ box-shadow:inset 0 1px 1px #fff9,0 2px 4px #314b4008;
+}
+body.textile-ui[data-season=christmas] :is(.primary,.answer-form>button,.daily-form>button,.site-key-enter) {
+ background-color:#58725c!important;border-color:#4b6550!important;color:#fffaf0!important;
+ outline-color:#dfe6cf9c;box-shadow:inset 0 1px 2px #ffffff30,0 3px 7px #314b4012;
+}
+body.textile-ui[data-season=christmas] :is(.primary,.shop-action):not(:disabled):hover {background-color:#45634f!important}
+body.textile-ui[data-season=christmas] .mobile-shop-shortcut {background-color:#995b60!important;border-color:#864c52!important;outline-color:#efdad0a6;color:#fffaf0!important}
+body.textile-ui[data-season=christmas] :is(.friends-trigger,.mobile-menu>summary,.gift-shop-button,.boutique-character) {background-color:#f6f1e5;border-color:#d7ceba;outline-color:#c7bca377;color:#4a6050}
+body.textile-ui[data-season=christmas] .mobile-menu nav {background:#fffbf2;border-color:#d5cebb;box-shadow:0 12px 35px #314b401a}
+body.textile-ui[data-season=christmas] .topbar {padding-top:18px;background:#fcf9efeb;border-bottom:1px solid #d9dfd1;box-shadow:0 3px 16px #314b4006}
+body.textile-ui[data-season=christmas] .wallet-balance {background:#fffcf4;border-color:#ded8c7;color:#4c5544}
+body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outline:3px solid #8a5f6e;outline-offset:3px}
+
+/* The compact invitations share an illustration and a quiet action. */
+.christmas-village-window {position:relative;flex:0 0 auto;width:106px;height:82px;border-radius:16px;background:#dfe9df url('/seasonal/christmas-village.webp') 77% 53%/260px auto no-repeat;box-shadow:inset 0 0 0 1px #627a5926;overflow:hidden}
+.christmas-village-window::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,#ffe5a442,transparent 65%);animation:christmas-window-glow 6s ease-in-out infinite}
+.christmas-village-window img {display:block;width:100%;height:100%;object-fit:cover;object-position:77% 53%}
+@keyframes christmas-window-glow {50%{opacity:.25}}
+.christmas-lobby {display:flex;align-items:center;gap:22px;width:calc(100% - 64px);max-width:1736px;min-height:112px;margin:22px auto 0;padding:14px 20px 14px 14px;border:1px solid #d3decf;border-radius:21px;background:linear-gradient(110deg,#eef3e9,#fbf8ee 75%);box-shadow:0 4px 14px #314b4005;color:#365643}
+.christmas-lobby-copy {min-width:0;flex:1}
+.christmas-lobby-copy small {font-size:9px;letter-spacing:.16em;font-weight:750;color:#627453}
+.christmas-lobby-copy h2 {font-size:clamp(20px,2.2vw,27px);line-height:1.2;letter-spacing:-.6px;margin:5px 0;color:#365643;font-weight:650}
+.christmas-lobby-copy p {font-size:12px;line-height:1.5;color:#65715f;margin:4px 0 0}
+.christmas-lobby a {display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 16px;border:1px solid #ccd6c4;border-radius:12px;background:#fffdf4;color:#47634d;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s}
+.christmas-lobby a:hover {background:#e7eedf}
+body.textile-ui[data-season=christmas] .christmas-seasonal-banner {display:flex;align-items:center;gap:20px;min-height:112px;margin:24px 0;padding:14px;background-color:#eef2e7;background-image:linear-gradient(105deg,#edf3e9,#fcf9f0);border:1px solid #d2ddcc;border-radius:18px;outline:none;box-shadow:none}
+.christmas-collection-copy {min-width:0;flex:1}
+body.textile-ui[data-season=christmas] .christmas-seasonal-banner .eyebrow {font-size:9px;letter-spacing:.13em;color:#667858;line-height:1.5}
+body.textile-ui[data-season=christmas] .christmas-seasonal-banner h4 {font-family:inherit;font-size:27px;font-weight:650;letter-spacing:-.6px;line-height:1.15;margin:5px 0;color:#365643}
+body.textile-ui[data-season=christmas] .christmas-seasonal-banner small {font-size:11px;line-height:1.55;color:#68715f;margin:4px 0 0}
+body.textile-ui[data-season=christmas] .christmas-seasonal-banner .season-link {display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;min-height:44px;padding:10px 14px;margin:0 4px 0 0;border:1px solid #ccd6c4;border-radius:12px;background:#fffdf4;color:#47634d;outline:none;font-size:12px;font-weight:650;box-shadow:none}
+
+/* Little stitched stars sit at the edge of the panels. */
+body.textile-ui[data-season=christmas] .daily-section {position:relative;background:#fffcf3;border-color:#dce0cf;box-shadow:0 5px 22px #314b4005}
+body.textile-ui[data-season=christmas] .daily-banner {background-color:#f5f5e9;background-image:linear-gradient(120deg,#f5f7edf5,#fff9edec),var(--wool-fibre);background-size:auto,260px;background-blend-mode:normal}
+body.textile-ui[data-season=christmas] .daily-intro h2 {color:#344f40;letter-spacing:-.7px}
+body.textile-ui[data-season=christmas] .daily-intro p {color:#65705d;line-height:1.7}
+body.textile-ui[data-season=christmas] .daily-top-three {border-color:#d9dfca}
+body.textile-ui[data-season=christmas] .daily-section::after {content:'';position:absolute;top:15px;right:15px;width:17px;height:17px;background:#c7ac70;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;animation:christmas-star 7s ease-in-out infinite}
+@keyframes christmas-star {50%{opacity:.35}}
+body.textile-ui[data-season=christmas] .lobby-room.available {position:relative;background-color:#fffaf0;border-color:#dddac8;outline:1px dashed #c8cdb780;outline-offset:-6px;box-shadow:0 2px 6px #314b4005;border-radius:17px;min-height:106px}
+body.textile-ui[data-season=christmas] .lobby-room.available:nth-child(3n + 2) {background-color:#f1f5ec;border-color:#d5decb}
+body.textile-ui[data-season=christmas] .lobby-room.available:nth-child(3n) {background-color:#faf1e9;border-color:#e3d8c9}
+body.textile-ui[data-season=christmas] .lobby-room.available::after {content:'';position:absolute;right:12px;top:9px;width:8px;height:8px;background:#c6ad73;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.7}
+body.textile-ui[data-season=christmas] .lobby-room.available:hover:not(:disabled) {background-color:#edf2e4;border-color:#a9bea1;box-shadow:0 5px 16px #47634d14}
+body.textile-ui[data-season=christmas] .lobby-room.available strong {color:#3f5645}
+body.textile-ui[data-season=christmas] .lobby-room.available small {color:#727261}
+body.textile-ui[data-season=christmas] .available-room-action {color:#617657}
+body.textile-ui[data-season=christmas] .lobby-room.occupied {background-color:#f3f7ed;border-color:#b6c8a9}
+
+/* Shelves use the same materials, without the old oversized promotion. */
+body.textile-ui[data-season=christmas] .yarn-boutique {color:#3d5344}
+body.textile-ui[data-season=christmas] .boutique-top {border-color:#d5d9c7;padding-top:9px}
+body.textile-ui[data-season=christmas] .shop-heading h3 {font-family:inherit;font-size:32px;font-weight:650;letter-spacing:-1px;color:#365643}
+body.textile-ui[data-season=christmas] .shop-balances>span {background:#fffcf4;outline:none;border:1px solid #ddd7c4;border-radius:13px;box-shadow:none;padding:10px 13px;gap:5px}
+body.textile-ui[data-season=christmas] .shop-balances>span:last-child {background:#f3edf2;border-color:#e0d5e1}
+body.textile-ui[data-season=christmas] .shop-balances small {font-size:10px;color:#72715f}
+body.textile-ui[data-season=christmas] .shop-collections {gap:7px;margin:18px 0 10px}
+body.textile-ui[data-season=christmas] .shop-collections button {min-height:42px;background-color:#faf7ed;border:1px solid #dcd5c1;outline:none;border-radius:11px;padding:10px 13px;color:#62705b}
+body.textile-ui[data-season=christmas] .shop-collections button[aria-pressed=true] {background-color:#5c735b!important;border-color:#51694f;color:#fffaf0!important;box-shadow:inset 0 1px 2px #ffffff25}
+body.textile-ui[data-season=christmas] .shop-collections button:nth-child(2):not([aria-pressed=true]) {color:#8b5659;background-color:#fbefeb;border-color:#e0c9c0}
+body.textile-ui[data-season=christmas] .store-shelf-heading {border-color:#d6dcc9}
+body.textile-ui[data-season=christmas] .store-shelf-heading h4 {font-family:inherit;font-size:21px;color:#435c48}
+body.textile-ui[data-season=christmas] .store-feature {background-color:#f5f3e7;background-image:none;border-color:#ddd8c3;outline-color:#c6c9af80;box-shadow:0 4px 14px #314b4006}
+body.textile-ui[data-season=christmas] .store-feature-art {border-radius:18px;background:radial-gradient(ellipse at center,#e3ecdf80,transparent 70%)}
+body.textile-ui[data-season=christmas] .store-feature h4 {font-family:inherit;font-weight:650;letter-spacing:-.6px;font-size:30px;color:#3f5945;line-height:1.2}
+body.textile-ui[data-season=christmas] .shop-card {background-color:#fffaf0;background-image:none;border-color:#dfd8c5;outline-color:#c9c5ae66;box-shadow:0 3px 8px #314b4005}
+body.textile-ui[data-season=christmas] .shop-card.selected {background-color:#f0f4e8;border-color:#a1b58e;outline:2px solid #7f9872;outline-offset:2px;box-shadow:0 0 0 5px #d9e3c94d}
+body.textile-ui[data-season=christmas] .shop-card .shop-preview {background-color:transparent;background-image:none!important;box-shadow:none}
+body.textile-ui[data-season=christmas] .shop-card .shop-action {background-color:#e8efde!important;color:#486241!important;border-color:#d0dbc1!important;outline:none;border-radius:0;box-shadow:none}
+body.textile-ui[data-season=christmas] .seasonal-tag {background:#edf2e5;color:#63794e;border:1px dashed #c2cfb5;font-size:9px}
+body.textile-ui[data-season=christmas] .mercerie-how {background:#f0f3e7;border-color:#d0d8bf}
+
+/* Seasonal materials reach the atelier and game without changing play. */
+body.textile-ui[data-season=christmas] :is(.profile-modal,.rules-modal,.ps-panel,.privacy-dialog) {background-color:#fcf9ee;border-color:#d7d8c2}
+body.textile-ui[data-season=christmas] :is(.leaderboard,.room-chat,.arena) {border-color:#d6dcc9}
+body.textile-ui[data-season=christmas] .game-stage {background-color:#f5f5eb}
+body.textile-ui[data-season=christmas] .leaderboard {background-color:#f7f7ed}
+body.textile-ui[data-season=christmas] .site-footer {border-color:#d1d8c2;color:#69785e}
+body.textile-ui[data-season=christmas] :is(.shop-collections button,.christmas-seasonal-banner .season-link):focus-visible {outline:3px solid #8a5f6e;outline-offset:3px}
+
+@media(max-width:760px) {
+ .christmas-lobby {width:calc(100% - 32px);margin-top:16px;padding:12px;gap:13px;flex-wrap:wrap;border-radius:17px}
+ .christmas-lobby .christmas-village-window {width:70px;height:68px;background-size:215px auto;border-radius:13px}
+ .christmas-lobby-copy {flex:1;min-width:150px}
+ .christmas-lobby-copy h2 {font-size:22px;letter-spacing:-.5px}
+ .christmas-lobby-copy p {font-size:11px}
+ .christmas-lobby a {margin-left:auto;padding:8px 12px;font-size:11px}
+ body.textile-ui[data-season=christmas] .christmas-seasonal-banner {flex-wrap:wrap;gap:12px;margin:18px 0;padding:12px}
+ .christmas-seasonal-banner .christmas-village-window {width:68px;height:74px;background-size:220px auto;border-radius:12px}
+ .christmas-collection-copy {flex:1;min-width:160px}
+ body.textile-ui[data-season=christmas] .christmas-seasonal-banner h4 {font-size:25px}
+ body.textile-ui[data-season=christmas] .christmas-seasonal-banner small {font-size:10px}
+ body.textile-ui[data-season=christmas] .christmas-seasonal-banner .season-link {margin:0 0 0 auto;font-size:11px;min-height:44px}
+ body.textile-ui[data-season=christmas] .shop-heading h3 {font-size:27px}
+ body.textile-ui[data-season=christmas] .shop-balances>span {padding:8px 10px}
+ body.textile-ui[data-season=christmas] .store-feature h4 {font-size:26px}
+ .christmas-snow i:nth-child(n+13) {display:none}
+}
+@media(max-width:600px) {
+ body.textile-ui[data-season=christmas] .topbar {padding-top:10px}
+ body.textile-ui[data-season=christmas] .lobby-room.available {min-height:110px}
+ .christmas-lights i:nth-child(even) {display:none}
+ .christmas-lights {height:12px}
+ .christmas-lights i {width:5px;height:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .christmas-snow {display:none}
+ .christmas-atmosphere i,.christmas-village-window::after,body.textile-ui[data-season=christmas] .daily-section::after {animation:none}
+ .christmas-lobby a {transition:none}
+}
+@media print {.christmas-atmosphere {display:none}}

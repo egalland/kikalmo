@@ -15,7 +15,7 @@ function RevealedKey({version,hide}:{version:string;hide:()=>void}){
     async function load(){
       const res=await fetch('/api/admin/accounts',{method:'POST',signal:controller.signal,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'reveal',version})});
       if(!res.ok)throw Error();
-      const data=await res.json();
+      const data=await res.json() as {key:string};
       if(!controller.signal.aborted)setKey(data.key);
     }
     load().catch(()=>{if(!controller.signal.aborted)setFailed(true);});
@@ -35,7 +35,7 @@ function AccountDialog({player,onClose,onReplace}:{player:Player;onClose:()=>voi
     setBusy(true);setMessage('');
     try{
       const res=await fetch('/api/admin/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'replace',version:player.version})});
-      const data=await res.json();
+      const data=await res.json() as {error?:string;version?:string};
       if(!res.ok)throw Error(data.error||'Action indisponible.');
       if(data.version)onReplace({...player,version:data.version,available:1});
       setShow(true);
@@ -69,7 +69,7 @@ export default function AccountsPanel(){
       const params=new URLSearchParams({q:query,filter,offset:String(offset),limit:String(pageSize)});
       const res=await fetch('/api/admin/accounts?'+params,{signal:controller.signal,cache:'no-store'});
       if(!res.ok)throw Error();
-      const data=await res.json();if(controller.signal.aborted)return;
+      const data=await res.json() as {rows:Player[];total:number};if(controller.signal.aborted)return;
       const pages=Math.max(1,Math.ceil(data.total/pageSize));
       if(page>pages){setPage(pages);return;}
       setRows(data.rows);setTotal(data.total);setLoading(false);

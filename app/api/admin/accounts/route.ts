@@ -33,7 +33,7 @@ export async function GET(req:Request){
     (SELECT count(DISTINCT item) FROM economy_ledger WHERE player=p.player) AS purchases
   FROM page p ORDER BY created DESC,player`).bind(term,term,limit,offset),
   ]);
-  const total=Number(count.results[0].total);
+  const total=Number((count.results[0] as {total:number}).total);
   return reply({rows:rows.results,more:offset+limit<total,total});
 }
 export async function POST(req:Request){
