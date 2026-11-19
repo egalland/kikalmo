@@ -37,7 +37,7 @@ sql.prepare('INSERT INTO rooms VALUES(?,?,?)').run('cinema',JSON.stringify({tele
 await roomPrizeStatement(db,p,'cinema','game',1,3,'rejected').run();assert.equal((await wallet(db,p)).room,2);
 await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();assert.equal((await wallet(db,p)).room,3);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('costume-credit',p,'room',COSMETICS.find(c=>c.id===25).price,null,now);assert.equal((await api.POST(req('POST',{item:25}))).status,200);assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
-assert.equal(COSMETICS.length,87);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,87);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
+assert.equal(COSMETICS.length,90);assert.equal(new Set(COSMETICS.map(c=>c.id)).size,90);assert.equal(DAILY_QUESTIONS.length,41);assert.equal(new Set(DAILY_QUESTIONS.map(q=>q.answer)).size,41);
 console.log('Passed economy: final daily podium 5/3/2, actual attempt participation, no early or duplicate rewards, atomic concurrent purchases, no overdraft, distinct currencies, ownership, authoritative prices, CAS guarded room credits, origin checks and dedicated 48-puzzle bank.');
 
 const owned=await ownedAppearance(db,p,{shape:2,hair:5,eyes:0,nose:1,mouth:0,accessory:1,outfit:0,color:'#f8d779',headwear:1,costume:25,adornment:15,premiumHair:33,premiumEyes:36});assert.equal(owned.headwear,1);assert.equal(owned.costume,25);assert.equal(owned.adornment,undefined);assert.equal(owned.premiumHair,undefined);assert.equal(owned.premiumEyes,undefined);assert.equal(owned.hair,5);assert.equal(owned.accessory,1);assert.ok(COSMETICS.filter(c=>c.id>=25&&c.id<=32).every(c=>c.price>=(c.currency==='room'?60:15)));
@@ -92,3 +92,53 @@ console.log('Passed Christmas: 30 items, Paris opening/closing boundaries, API a
 // New catalogue slots remain server-authoritative, including very expensive ultimate items.
 for(const id of [80,81,82,83,90,91,92]){const item=COSMETICS.find(c=>c.id===id);assert.ok(item);assert.equal(availableItem(id),true);const before=await wallet(db,'ultimate-empty');await purchaseStatement(db,'ultimate-empty',item).run();const after=await wallet(db,'ultimate-empty');assert.deepEqual(after,before);}
 assert.equal((await ownedAppearance(db,'ultimate-empty',{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',premiumFace:80,costume:90})).premiumFace,undefined);
+
+// November 5 is one exact Paris day. Ordinary coins buy the mask; owned masks survive it.
+const eventStart=Date.parse('2026-11-05T00:00:00+01:00'),eventEnd=Date.parse('2026-11-06T00:00:00+01:00');
+const {ANONYMOUS_MASK_ID}=await import(cosmeticsURI),mask=COSMETICS.find(c=>c.id===ANONYMOUS_MASK_ID);
+assert.equal(mask.price,10);assert.equal(mask.currency,'room');
+now=eventStart-1;assert.equal(availableItem(mask.id),false);
+assert.equal((await api.POST(req('POST',{item:mask.id}))).status,410);
+assert.equal((await purchaseStatement(db,p,mask).run()).meta.changes,0);
+now=eventStart;
+const beforeMask=await wallet(db,p);
+assert.equal((await api.POST(req('POST',{item:mask.id,price:0,currency:'daily'}))).status,200);
+assert.equal((await api.POST(req('POST',{item:mask.id}))).status,200);
+const afterMask=await wallet(db,p);
+assert.equal(afterMask.room,beforeMask.room-10,'The server debits exactly ten ordinary coins, only once');
+assert.equal(afterMask.daily,beforeMask.daily,'Stars are never charged');
+assert.ok(afterMask.owned.includes(mask.id));
+const endBuyer=crypto.randomUUID();sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('last-mask-credit',endBuyer,'room',10,null,now);
+now=eventEnd-1;assert.equal(availableItem(mask.id),true);
+assert.equal((await purchaseStatement(db,endBuyer,mask).run()).meta.changes,1);
+now=eventEnd;assert.equal(availableItem(mask.id),false);
+const lateBuyer=crypto.randomUUID();sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('late-mask-credit',lateBuyer,'room',10,null,now);
+const lateRequest=new Request('https://test.local/api/economy',{method:'POST',headers:{Cookie:'sv_player='+lateBuyer,Origin:'https://test.local','Content-Type':'application/json'},body:JSON.stringify({item:mask.id})});
+assert.equal((await api.POST(lateRequest)).status,410);
+assert.equal((await purchaseStatement(db,lateBuyer,mask).run()).meta.changes,0,'SQL also rejects purchases at midnight');
+assert.equal((await api.POST(req('POST',{item:mask.id}))).status,200,'An already owned mask remains idempotent after expiry');
+assert.equal((await ownedAppearance(db,p,{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',facewear:mask.id})).facewear,mask.id);
+assert.equal((await ownedAppearance(db,lateBuyer,{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',facewear:mask.id})).facewear,undefined,'Unowned masks cannot be forged');
+assert.equal(new Date(eventEnd).toISOString(),'2026-11-05T23:00:00.000Z');
+console.log('Passed November 5: exact Paris opening/expiry, ten ordinary coins, unchanged stars, idempotent debit, API/SQL deadline and durable authorized facewear.');
+
+// The annual sale reopens in later years. Permanent masks keep admin price overrides.
+for(const year of [2027,2028,2030]){
+ now=Date.parse(`${year}-11-05T12:00:00+01:00`);
+ const buyer=crypto.randomUUID();sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('annual-'+buyer,buyer,'room',10,null,now);
+ assert.equal(availableItem(mask.id),true);
+ assert.equal((await purchaseStatement(db,buyer,mask).run()).meta.changes,1);
+ now=Date.parse(`${year}-11-06T00:00:00+01:00`);
+ assert.equal(availableItem(mask.id),false);
+}
+now=Date.parse('2027-06-01T12:00:00+02:00');
+for(const id of [95,96]){
+ const item=COSMETICS.find(c=>c.id===id);assert.equal(item.price,500);assert.equal(item.currency,'room');assert.equal(isSeasonal(id),false);
+ sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('permanent-'+id,p,'room',500,null,now);
+ const before=await wallet(db,p);assert.equal((await api.POST(req('POST',{item:id,price:1}))).status,200);
+ assert.equal((await wallet(db,p)).room,before.room-500);
+ assert.equal((await ownedAppearance(db,p,{shape:0,hair:1,eyes:0,nose:1,mouth:0,accessory:0,outfit:0,color:'#f8d779',facewear:id})).facewear,id);
+}
+const {catalogue}=await import(cosmeticsURI);
+for(const id of [95,96])assert.equal(catalogue({catalogue:{[id]:{price:750,currency:'room',mode:'shop',message:''}}}).find(c=>c.id===id).price,750);
+console.log('Passed annual reopening, permanent 500-coin masks, server prices, durable equipment and administrator price overrides.');

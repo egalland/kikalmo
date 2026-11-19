@@ -38,3 +38,6 @@ body.textile-ui{background-color:var(--wool-cream);background-image:linear-gradi
 .textile-ui .shop-balances>span{gap:8px;max-width:190px}
 .textile-ui .shop-balances small{font-size:11px;line-height:1.45;color:#675c46}
 .textile-ui .boutique-wordmark .brand-logo-halloween{height:auto}
+
+.textile-ui .brand-logo-anonymous{filter:drop-shadow(0 0 4px #d99b4e38)}
+@media(max-width:650px){.textile-ui .boutique-top>.text-button{display:none}}

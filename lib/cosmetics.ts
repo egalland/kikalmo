@@ -2,12 +2,23 @@ export type Currency='room'|'daily';
 export const CURRENCY_LABELS={room:'Pièces de laine',daily:'Étoiles de laine'};
 export const HALLOWEEN={id:'halloween-2026',name:'Les mailles d’Halloween',startsAt:Date.parse('2026-10-23T00:00:00+02:00'),endsAt:Date.parse('2026-11-08T00:00:00+01:00'),endLabel:'7 novembre inclus · heure de Paris'} as const;
 export const CHRISTMAS={id:'christmas-2026',name:'Noël',startsAt:Date.parse('2026-11-15T00:00:00+01:00'),endsAt:Date.parse('2027-01-07T00:00:00+01:00'),endLabel:'6 janvier inclus · heure de Paris'} as const;
+export const ANONYMOUS={id:'anonymous-5-novembre',name:'5 novembre',endLabel:'Chaque 5 novembre uniquement · jusqu’à minuit, heure de Paris'} as const;
+export const ANONYMOUS_MASK_ID=94;
+export const MASK_IDS=[94,95,96] as const;
+const parisEventDate=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'});
+export function anonymousActive(now=Date.now()){return Number.isFinite(now)&&parisEventDate.format(new Date(now))==='05/11';}
 export const CHRISTMAS_IDS=Array.from({length:30},(_,i)=>50+i);
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
-export function isSeasonal(id:number){return (SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
-export function itemSeason(id:number){return CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
-export function availableItem(id:number,now=Date.now()){const season=itemSeason(id);return !season||now<season.endsAt&&(!('startsAt' in season)||now>=season.startsAt);}
+export function isSeasonal(id:number){return id===ANONYMOUS_MASK_ID||(SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
+export function itemSeason(id:number){return id===ANONYMOUS_MASK_ID?ANONYMOUS:CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
+export function availableItem(id:number,now=Date.now()){if(id===ANONYMOUS_MASK_ID)return anonymousActive(now);const season=itemSeason(id);return !season||'endsAt' in season&&now<season.endsAt&&now>=season.startsAt;}
 export function christmasActive(now=Date.now()){return now>=CHRISTMAS.startsAt&&now<CHRISTMAS.endsAt;}
+export function logoSeason(now=Date.now()){
+ if(anonymousActive(now))return 'anonymous';
+ if(christmasActive(now))return 'christmas';
+ if(now>=HALLOWEEN.startsAt&&now<HALLOWEEN.endsAt)return 'halloween';
+ return 'normal';
+}
 export function eventRemaining(now=Date.now()){return Math.max(0,Math.ceil((HALLOWEEN.endsAt-now)/86400000));}
 export const COSMETICS=[
  {id:1,name:'Béret framboise',kind:'beret',color:'#c74969',currency:'room',price:8},
@@ -98,11 +109,17 @@ export const COSMETICS=[
  {id:91,name:'Dragon astral',kind:'costume',asset:'astral',color:'#8074d9',currency:'daily',price:90},
  {id:93,name:'Rune, renard mage malicieux',kind:'costume',asset:'foxmage',color:'#2daeb9',currency:'room',price:0},
  {id:92,name:'Souverain des aurores',kind:'costume',asset:'aurora',color:'#6ccab7',currency:'daily',price:120},
+ {id:94,name:'Masque Anonymous en laine',kind:'anonymous',color:'#f3e7cc',currency:'room',price:10},
+ {id:95,name:'Masque Fsociety en laine',kind:'fsociety',color:'#f3e7cc',currency:'room',price:500},
+ {id:96,name:'Masque Dark Army en laine',kind:'darkarmy',color:'#bb2d31',currency:'room',price:500},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
 export const ULTIMATE_IDS:number[]=[90,91,92,93];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
+ 94:{title:'Édition du 5 novembre',description:'Masque intégral Guy Fawkes en laine ivoire, sourcils noirs, moustache cousue et joues roses. À acheter chaque 5 novembre ; à garder et porter toute l’année.'},
+ 95:{title:'Mr. Robot · Fsociety',description:'Masque intégral en laine ivoire, moustache blanche, favoris et sourire malicieux. Disponible toute l’année.'},
+ 96:{title:'Mr. Robot · Dark Army',description:'Masque intégral oni en laine rouge, sourcils noirs, petites cornes et crocs ivoire. Disponible toute l’année.'},
  80:{title:'Forme de collection',description:'Joues très rondes et silhouette douce, plus large et plus courte.'},
  81:{title:'Forme de collection',description:'Profil étiré, joues fines et grand front. Une silhouette élancée.'},
  82:{title:'Forme de collection',description:'Joues généreuses et menton en poire, avec une base plus ample.'},
