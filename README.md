@@ -109,11 +109,9 @@ Stack : TypeScript, React, Vinext/Vite, Cloudflare Workers et D1. Détails du ru
 
 ## Historique importé
 
-Les **28 étapes du dépôt source Sites**, jusqu’au commit `9a20512`, sont reprises dans l’historique GitHub. Les fichiers et arbres Git de chaque étape conservent leurs empreintes d’origine.
+La version Sites 159 correspond au commit source `39af3721ddd6`. Les 95 étapes qui suivent l’import du 25 octobre disposent chacune d’un commit GitHub. Une étape intermédiaire du 19 octobre, absente du précédent import, a également été rétablie. Leurs dates et auteurs d’origine, les identifiants des commits Sites et leur correspondance GitHub figurent dans [le manifeste](SOURCE_HISTORY.json). GitHub affiche les dates de reconstruction pour ces commits.
 
-L’import via l’API GitHub recrée les commits avec de nouveaux identifiants et de nouvelles métadonnées de création. Les références originales, auteurs et dates sont conservés dans [SOURCE_HISTORY.json](SOURCE_HISTORY.json) et dans les messages des commits importés. Les commits de documentation ajoutés après l’import sont propres à ce dépôt GitHub.
-
-Les données de jeu en production et les secrets d’exécution ne sont pas inclus.
+Le code, les migrations, les tests et les ressources utilisées par le jeu sont inclus. Les deux galeries HTML et le GIF de prévisualisation peuvent être régénérés avec les scripts des dossiers `art/` et `drafts/`. Les données de jeu restent dans la base de l’instance.
 
 ### Pièces et prix
 
