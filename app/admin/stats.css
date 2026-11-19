@@ -7,3 +7,5 @@
 .stats-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.stats-mode-switch button[aria-pressed=true]{background:#657c62;color:#fff9ee;border-color:#657c62}.stats-mode-switch button{min-height:44px}.stats-mode-switch button:focus-visible{outline:3px solid #b77b28;outline-offset:3px}@media print{.stats-mode-switch{display:none}}
 
 .stats-app td.stats-daily-answer{text-align:left;min-width:180px;max-width:360px;white-space:normal;overflow-wrap:anywhere;line-height:1.5;font-weight:bold}
+
+.stats-daily-answers{font-weight:normal;margin-top:10px;font-size:12px}.stats-daily-answers summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.stats-daily-answers ol{padding-left:22px;max-height:420px;overflow:auto}.stats-daily-answers li{padding:10px 2px;border-bottom:1px dashed #ded2b8}.stats-daily-answers small{display:block;color:#727c62;margin-top:5px}.stats-daily-answers .stats-pager{flex-wrap:wrap}.stats-daily-answers .stats-btn{padding:8px;font-size:11px}
