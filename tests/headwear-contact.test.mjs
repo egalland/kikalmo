@@ -22,7 +22,7 @@ for(let shape=0;shape<6;shape++)for(let body=0;body<3;body++){
    if([0,1,2].some(c=>Math.abs(actual[i+c]-plain[i+c])>12))changes++;
   }
   assert.ok(changes<8,'Headwear crosses the eyes: '+label+' ('+changes+' pixels)');eyeChecks++;
-  const layer=extra.premiumHair?svg.match(/<svg class="puppet-layer puppet-hair premium-hair"[^>]*>[\s\S]*?<\/svg>/)?.[0]:svg.match(/<g class="puppet-cosmetic"[^>]*>[\s\S]*?<\/g>/)?.[0];
+  const layer=extra.premiumHair?svg.match(/<svg class="puppet-layer puppet-hair premium-hair"[^>]*>[\s\S]*?<\/svg>/)?.[0]:[...svg.matchAll(/<g class="puppet-cosmetic"[^>]*>[\s\S]*?<\/g>/g)].at(-1)?.[0];
   assert.ok(layer,'A real textured layer is required: '+label);
   const isolated=await pixels(root+layer+'</svg>');
   // The centre of the cap/hair must overlap the scalp by several pixels.
