@@ -79,9 +79,20 @@ for(const [index,entry] of QUESTIONS.entries()){
  state.players[0].seen=now+11000;state=advance(state,now+11000);
  assert.equal(state.phase,'reveal',q.id);assert.equal(view(state,'quiz',now+11000).question.answer,entry.answer);
 }
-assert.equal(formats.size,12);
+assert.equal(formats.size,11);
 let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);quiz=advance(quiz,now+10000);
 assert.equal(submit(quiz,'quiz','not an option',now+11000),'invalid');assert.ok(!quiz.players[0].answered);
-assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'skipped');assert.ok(quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
-quiz.players[0].seen=now+12000;assert.equal(advance(quiz,now+12000).phase,'reveal');
-console.log('Passed quiz: all 323 questions across 12 formats, hidden corrections, locked submissions, invalid input and passing without coin farming.');
+assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'invalid');assert.ok(!quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
+quiz.players[0].seen=now+24999;quiz=advance(quiz,now+24999);assert.equal(quiz.phase,'guess');
+assert.equal(quiz.deadline-quiz.started,15000);
+for(const elapsed of [0,7000,10000,14999]){
+ const question=view(quiz,'quiz',quiz.started+elapsed).question;
+ assert.equal(question.clue,undefined);assert.equal(question.quiz.clues,undefined);
+ assert.ok(question.quiz.tiles?.every(tile=>tile.length===1)||!question.quiz.tiles);
+}
+assert.equal(submit(quiz,'quiz',QUESTIONS[quiz.deck[0]].answer,quiz.started+15000),'wait');
+quiz.players[0].seen=now+25000;quiz=advance(quiz,now+25000);assert.equal(quiz.phase,'reveal');assert.equal(quiz.deadline,now+30000);
+for(const entry of QUESTIONS.filter(q=>q.quiz?.type==='rebus')){
+ assert.ok(entry.quiz.tiles.every(tile=>!/[A-Za-zÀ-ÿ0-9]/.test(tile[0])),'Rebus tiles must contain only pictographs');
+}
+console.log('Passed quiz: 323 questions, 11 formats, hidden corrections, locked submissions, 15-second deadline, no hints or skip, pictographic rebuses.');

@@ -90822,7 +90822,7 @@
     "answer": "Steven Spielberg",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Spielberg"
     ],
@@ -90836,7 +90836,6 @@
       "aliases": [
         "Spielberg"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Steven Spielberg",
@@ -90850,7 +90849,7 @@
     "answer": "Steven Spielberg",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Spielberg"
     ],
@@ -90864,7 +90863,6 @@
       "aliases": [
         "Spielberg"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -90872,7 +90870,7 @@
     "answer": "Titanic",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-1-qcm",
@@ -90882,7 +90880,6 @@
       "answer": "Titanic",
       "explain": "Réponse : Titanic.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Titanic",
@@ -90896,7 +90893,7 @@
     "answer": "Titanic",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-1-write",
@@ -90906,7 +90903,6 @@
       "answer": "Titanic",
       "explain": "Réponse : Titanic.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -90914,7 +90910,7 @@
     "answer": "Stanley Kubrick",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Kubrick"
     ],
@@ -90928,7 +90924,6 @@
       "aliases": [
         "Kubrick"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Stanley Kubrick",
@@ -90942,7 +90937,7 @@
     "answer": "Stanley Kubrick",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Kubrick"
     ],
@@ -90956,7 +90951,6 @@
       "aliases": [
         "Kubrick"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -90964,7 +90958,7 @@
     "answer": "Johnny Depp",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-3-qcm",
@@ -90974,7 +90968,6 @@
       "answer": "Johnny Depp",
       "explain": "Réponse : Johnny Depp.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "qcm",
       "options": [
         "Johnny Depp",
@@ -90988,7 +90981,7 @@
     "answer": "Johnny Depp",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-3-write",
@@ -90998,7 +90991,6 @@
       "answer": "Johnny Depp",
       "explain": "Réponse : Johnny Depp.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "write"
     }
   },
@@ -91006,7 +90998,7 @@
     "answer": "Shrek",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-4-qcm",
@@ -91016,7 +91008,6 @@
       "answer": "Shrek",
       "explain": "Réponse : Shrek.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Shrek",
@@ -91030,7 +91021,7 @@
     "answer": "Shrek",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-4-write",
@@ -91040,7 +91031,6 @@
       "answer": "Shrek",
       "explain": "Réponse : Shrek.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -91048,7 +91038,7 @@
     "answer": "La Palme d’or",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "Palme d’or"
     ],
@@ -91062,7 +91052,6 @@
       "aliases": [
         "Palme d’or"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "La Palme d’or",
@@ -91076,7 +91065,7 @@
     "answer": "La Palme d’or",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "Palme d’or"
     ],
@@ -91090,7 +91079,6 @@
       "aliases": [
         "Palme d’or"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -91098,7 +91086,7 @@
     "answer": "Corleone",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-6-qcm",
@@ -91108,7 +91096,6 @@
       "answer": "Corleone",
       "explain": "Réponse : Corleone.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Corleone",
@@ -91122,7 +91109,7 @@
     "answer": "Corleone",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-6-write",
@@ -91132,7 +91119,6 @@
       "answer": "Corleone",
       "explain": "Réponse : Corleone.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -91140,7 +91126,7 @@
     "answer": "Studio Ghibli",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-7-qcm",
@@ -91150,7 +91136,6 @@
       "answer": "Studio Ghibli",
       "explain": "Réponse : Studio Ghibli.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Studio Ghibli",
@@ -91164,7 +91149,7 @@
     "answer": "Studio Ghibli",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-7-write",
@@ -91174,7 +91159,6 @@
       "answer": "Studio Ghibli",
       "explain": "Réponse : Studio Ghibli.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -91182,7 +91166,7 @@
     "answer": "Christopher Nolan",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "Nolan"
     ],
@@ -91196,7 +91180,6 @@
       "aliases": [
         "Nolan"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Christopher Nolan",
@@ -91210,7 +91193,7 @@
     "answer": "Christopher Nolan",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "Nolan"
     ],
@@ -91224,7 +91207,6 @@
       "aliases": [
         "Nolan"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -91232,7 +91214,7 @@
     "answer": "Toy Story",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-9-qcm",
@@ -91242,7 +91224,6 @@
       "answer": "Toy Story",
       "explain": "Réponse : Toy Story.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Toy Story",
@@ -91256,7 +91237,7 @@
     "answer": "Toy Story",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "cinema-9-write",
@@ -91266,7 +91247,6 @@
       "answer": "Toy Story",
       "explain": "Réponse : Toy Story.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -91274,7 +91254,7 @@
     "answer": "Léonard de Vinci",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « L ».",
+    "hint": "",
     "aliases": [
       "Vinci"
     ],
@@ -91288,7 +91268,6 @@
       "aliases": [
         "Vinci"
       ],
-      "hint": "La réponse commence par « L ».",
       "type": "qcm",
       "options": [
         "Léonard de Vinci",
@@ -91302,7 +91281,7 @@
     "answer": "Léonard de Vinci",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « L ».",
+    "hint": "",
     "aliases": [
       "Vinci"
     ],
@@ -91316,7 +91295,6 @@
       "aliases": [
         "Vinci"
       ],
-      "hint": "La réponse commence par « L ».",
       "type": "write"
     }
   },
@@ -91324,7 +91302,7 @@
     "answer": "Marie Curie",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "Curie"
     ],
@@ -91338,7 +91316,6 @@
       "aliases": [
         "Curie"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Marie Curie",
@@ -91352,7 +91329,7 @@
     "answer": "Marie Curie",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "Curie"
     ],
@@ -91366,7 +91343,6 @@
       "aliases": [
         "Curie"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -91374,7 +91350,7 @@
     "answer": "Victor Hugo",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Hugo"
     ],
@@ -91388,7 +91364,6 @@
       "aliases": [
         "Hugo"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "qcm",
       "options": [
         "Victor Hugo",
@@ -91402,7 +91377,7 @@
     "answer": "Victor Hugo",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Hugo"
     ],
@@ -91416,7 +91391,6 @@
       "aliases": [
         "Hugo"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "write"
     }
   },
@@ -91424,7 +91398,7 @@
     "answer": "Neil Armstrong",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [
       "Armstrong"
     ],
@@ -91438,7 +91412,6 @@
       "aliases": [
         "Armstrong"
       ],
-      "hint": "La réponse commence par « N ».",
       "type": "qcm",
       "options": [
         "Neil Armstrong",
@@ -91452,7 +91425,7 @@
     "answer": "Neil Armstrong",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [
       "Armstrong"
     ],
@@ -91466,7 +91439,6 @@
       "aliases": [
         "Armstrong"
       ],
-      "hint": "La réponse commence par « N ».",
       "type": "write"
     }
   },
@@ -91474,7 +91446,7 @@
     "answer": "Vincent van Gogh",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Gogh"
     ],
@@ -91488,7 +91460,6 @@
       "aliases": [
         "Gogh"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "qcm",
       "options": [
         "Vincent van Gogh",
@@ -91502,7 +91473,7 @@
     "answer": "Vincent van Gogh",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Gogh"
     ],
@@ -91516,7 +91487,6 @@
       "aliases": [
         "Gogh"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "write"
     }
   },
@@ -91524,7 +91494,7 @@
     "answer": "Albert Einstein",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Einstein"
     ],
@@ -91538,7 +91508,6 @@
       "aliases": [
         "Einstein"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Albert Einstein",
@@ -91552,7 +91521,7 @@
     "answer": "Albert Einstein",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Einstein"
     ],
@@ -91566,7 +91535,6 @@
       "aliases": [
         "Einstein"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -91574,7 +91542,7 @@
     "answer": "Maurice Leblanc",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "Leblanc"
     ],
@@ -91588,7 +91556,6 @@
       "aliases": [
         "Leblanc"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Maurice Leblanc",
@@ -91602,7 +91569,7 @@
     "answer": "Maurice Leblanc",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "Leblanc"
     ],
@@ -91616,7 +91583,6 @@
       "aliases": [
         "Leblanc"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -91624,7 +91590,7 @@
     "answer": "Gabrielle Chanel",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "Chanel"
     ],
@@ -91638,7 +91604,6 @@
       "aliases": [
         "Chanel"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "Gabrielle Chanel",
@@ -91652,7 +91617,7 @@
     "answer": "Gabrielle Chanel",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "Chanel"
     ],
@@ -91666,7 +91631,6 @@
       "aliases": [
         "Chanel"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -91674,7 +91638,7 @@
     "answer": "Wolfgang Amadeus Mozart",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « W ».",
+    "hint": "",
     "aliases": [
       "Mozart"
     ],
@@ -91688,7 +91652,6 @@
       "aliases": [
         "Mozart"
       ],
-      "hint": "La réponse commence par « W ».",
       "type": "qcm",
       "options": [
         "Wolfgang Amadeus Mozart",
@@ -91702,7 +91665,7 @@
     "answer": "Wolfgang Amadeus Mozart",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « W ».",
+    "hint": "",
     "aliases": [
       "Mozart"
     ],
@@ -91716,7 +91679,6 @@
       "aliases": [
         "Mozart"
       ],
-      "hint": "La réponse commence par « W ».",
       "type": "write"
     }
   },
@@ -91724,7 +91686,7 @@
     "answer": "Antoine de Saint-Exupéry",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Saint-Exupéry"
     ],
@@ -91738,7 +91700,6 @@
       "aliases": [
         "Saint-Exupéry"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Antoine de Saint-Exupéry",
@@ -91752,7 +91713,7 @@
     "answer": "Antoine de Saint-Exupéry",
     "theme": "quiz-people",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Saint-Exupéry"
     ],
@@ -91766,7 +91727,6 @@
       "aliases": [
         "Saint-Exupéry"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -91774,7 +91734,7 @@
     "answer": "Tokyo",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-0-qcm",
@@ -91784,7 +91744,6 @@
       "answer": "Tokyo",
       "explain": "Réponse : Tokyo.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Tokyo",
@@ -91798,7 +91757,7 @@
     "answer": "Tokyo",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-0-write",
@@ -91808,7 +91767,6 @@
       "answer": "Tokyo",
       "explain": "Réponse : Tokyo.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -91816,7 +91774,7 @@
     "answer": "Maroc",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-1-qcm",
@@ -91826,7 +91784,6 @@
       "answer": "Maroc",
       "explain": "Réponse : Maroc.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Maroc",
@@ -91840,7 +91797,7 @@
     "answer": "Maroc",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-1-write",
@@ -91850,7 +91807,6 @@
       "answer": "Maroc",
       "explain": "Réponse : Maroc.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -91858,7 +91814,7 @@
     "answer": "Pacifique",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-2-qcm",
@@ -91868,7 +91824,6 @@
       "answer": "Pacifique",
       "explain": "Réponse : Pacifique.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pacifique",
@@ -91882,7 +91837,7 @@
     "answer": "Pacifique",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-2-write",
@@ -91892,7 +91847,6 @@
       "answer": "Pacifique",
       "explain": "Réponse : Pacifique.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -91900,7 +91854,7 @@
     "answer": "Pérou",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-3-qcm",
@@ -91910,7 +91864,6 @@
       "answer": "Pérou",
       "explain": "Réponse : Pérou.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pérou",
@@ -91924,7 +91877,7 @@
     "answer": "Pérou",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-3-write",
@@ -91934,7 +91887,6 @@
       "answer": "Pérou",
       "explain": "Réponse : Pérou.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -91942,7 +91894,7 @@
     "answer": "Venise",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-4-qcm",
@@ -91952,7 +91904,6 @@
       "answer": "Venise",
       "explain": "Réponse : Venise.",
       "aliases": [],
-      "hint": "La réponse commence par « V ».",
       "type": "qcm",
       "options": [
         "Venise",
@@ -91966,7 +91917,7 @@
     "answer": "Venise",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-4-write",
@@ -91976,7 +91927,6 @@
       "answer": "Venise",
       "explain": "Réponse : Venise.",
       "aliases": [],
-      "hint": "La réponse commence par « V ».",
       "type": "write"
     }
   },
@@ -91984,7 +91934,7 @@
     "answer": "La Seine",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Seine"
     ],
@@ -91998,7 +91948,6 @@
       "aliases": [
         "Seine"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "La Seine",
@@ -92012,7 +91961,7 @@
     "answer": "La Seine",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Seine"
     ],
@@ -92026,7 +91975,6 @@
       "aliases": [
         "Seine"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -92034,7 +91982,7 @@
     "answer": "Japon",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-6-qcm",
@@ -92044,7 +91992,6 @@
       "answer": "Japon",
       "explain": "Réponse : Japon.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "qcm",
       "options": [
         "Japon",
@@ -92058,7 +92005,7 @@
     "answer": "Japon",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-6-write",
@@ -92068,7 +92015,6 @@
       "answer": "Japon",
       "explain": "Réponse : Japon.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "write"
     }
   },
@@ -92076,7 +92022,7 @@
     "answer": "Australie",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-7-qcm",
@@ -92086,7 +92032,6 @@
       "answer": "Australie",
       "explain": "Réponse : Australie.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Australie",
@@ -92100,7 +92045,7 @@
     "answer": "Australie",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-7-write",
@@ -92110,7 +92055,6 @@
       "answer": "Australie",
       "explain": "Réponse : Australie.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -92118,7 +92062,7 @@
     "answer": "La tour Eiffel",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tour Eiffel"
     ],
@@ -92132,7 +92076,6 @@
       "aliases": [
         "tour Eiffel"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "La tour Eiffel",
@@ -92146,7 +92089,7 @@
     "answer": "La tour Eiffel",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tour Eiffel"
     ],
@@ -92160,7 +92103,6 @@
       "aliases": [
         "tour Eiffel"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -92168,7 +92110,7 @@
     "answer": "Afrique",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-9-qcm",
@@ -92178,7 +92120,6 @@
       "answer": "Afrique",
       "explain": "Réponse : Afrique.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Afrique",
@@ -92192,7 +92133,7 @@
     "answer": "Afrique",
     "theme": "quiz-world",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "world-9-write",
@@ -92202,7 +92143,6 @@
       "answer": "Afrique",
       "explain": "Réponse : Afrique.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -92210,7 +92150,7 @@
     "answer": "La girafe",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "girafe"
     ],
@@ -92224,7 +92164,6 @@
       "aliases": [
         "girafe"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "La girafe",
@@ -92238,7 +92177,7 @@
     "answer": "La girafe",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "girafe"
     ],
@@ -92252,7 +92191,6 @@
       "aliases": [
         "girafe"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -92260,7 +92198,7 @@
     "answer": "L’ornithorynque",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « O ».",
+    "hint": "",
     "aliases": [
       "ornithorynque"
     ],
@@ -92274,7 +92212,6 @@
       "aliases": [
         "ornithorynque"
       ],
-      "hint": "La réponse commence par « O ».",
       "type": "qcm",
       "options": [
         "L’ornithorynque",
@@ -92288,7 +92225,7 @@
     "answer": "L’ornithorynque",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « O ».",
+    "hint": "",
     "aliases": [
       "ornithorynque"
     ],
@@ -92302,7 +92239,6 @@
       "aliases": [
         "ornithorynque"
       ],
-      "hint": "La réponse commence par « O ».",
       "type": "write"
     }
   },
@@ -92310,7 +92246,7 @@
     "answer": "Le poulain",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "poulain"
     ],
@@ -92324,7 +92260,6 @@
       "aliases": [
         "poulain"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Le poulain",
@@ -92338,7 +92273,7 @@
     "answer": "Le poulain",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "poulain"
     ],
@@ -92352,7 +92287,6 @@
       "aliases": [
         "poulain"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -92360,7 +92294,7 @@
     "answer": "Huit",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « H ».",
+    "hint": "",
     "aliases": [
       "8"
     ],
@@ -92374,7 +92308,6 @@
       "aliases": [
         "8"
       ],
-      "hint": "La réponse commence par « H ».",
       "type": "qcm",
       "options": [
         "Huit",
@@ -92388,7 +92321,7 @@
     "answer": "Huit",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « H ».",
+    "hint": "",
     "aliases": [
       "8"
     ],
@@ -92402,7 +92335,6 @@
       "aliases": [
         "8"
       ],
-      "hint": "La réponse commence par « H ».",
       "type": "write"
     }
   },
@@ -92410,7 +92342,7 @@
     "answer": "L’abeille",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "abeille"
     ],
@@ -92424,7 +92356,6 @@
       "aliases": [
         "abeille"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "L’abeille",
@@ -92438,7 +92369,7 @@
     "answer": "L’abeille",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "abeille"
     ],
@@ -92452,7 +92383,6 @@
       "aliases": [
         "abeille"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -92460,7 +92390,7 @@
     "answer": "Le colibri",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "colibri"
     ],
@@ -92474,7 +92404,6 @@
       "aliases": [
         "colibri"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Le colibri",
@@ -92488,7 +92417,7 @@
     "answer": "Le colibri",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "colibri"
     ],
@@ -92502,7 +92431,6 @@
       "aliases": [
         "colibri"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -92510,7 +92438,7 @@
     "answer": "Le panda géant",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "panda géant"
     ],
@@ -92524,7 +92452,6 @@
       "aliases": [
         "panda géant"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Le panda géant",
@@ -92538,7 +92465,7 @@
     "answer": "Le panda géant",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "panda géant"
     ],
@@ -92552,7 +92479,6 @@
       "aliases": [
         "panda géant"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -92560,7 +92486,7 @@
     "answer": "La métamorphose",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "métamorphose"
     ],
@@ -92574,7 +92500,6 @@
       "aliases": [
         "métamorphose"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "La métamorphose",
@@ -92588,7 +92513,7 @@
     "answer": "La métamorphose",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [
       "métamorphose"
     ],
@@ -92602,7 +92527,6 @@
       "aliases": [
         "métamorphose"
       ],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -92610,7 +92534,7 @@
     "answer": "La baleine bleue",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "baleine bleue"
     ],
@@ -92624,7 +92548,6 @@
       "aliases": [
         "baleine bleue"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "La baleine bleue",
@@ -92638,7 +92561,7 @@
     "answer": "La baleine bleue",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "baleine bleue"
     ],
@@ -92652,7 +92575,6 @@
       "aliases": [
         "baleine bleue"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -92660,7 +92582,7 @@
     "answer": "Le castor",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "castor"
     ],
@@ -92674,7 +92596,6 @@
       "aliases": [
         "castor"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Le castor",
@@ -92688,7 +92609,7 @@
     "answer": "Le castor",
     "theme": "quiz-animals",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "castor"
     ],
@@ -92702,7 +92623,6 @@
       "aliases": [
         "castor"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -92710,7 +92630,7 @@
     "answer": "Mario",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-0-qcm",
@@ -92720,7 +92640,6 @@
       "answer": "Mario",
       "explain": "Réponse : Mario.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Mario",
@@ -92734,7 +92653,7 @@
     "answer": "Mario",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-0-write",
@@ -92744,7 +92663,6 @@
       "answer": "Mario",
       "explain": "Réponse : Mario.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -92752,7 +92670,7 @@
     "answer": "The Legend of Zelda",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-1-qcm",
@@ -92762,7 +92680,6 @@
       "answer": "The Legend of Zelda",
       "explain": "Réponse : The Legend of Zelda.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "The Legend of Zelda",
@@ -92776,7 +92693,7 @@
     "answer": "The Legend of Zelda",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-1-write",
@@ -92786,7 +92703,6 @@
       "answer": "The Legend of Zelda",
       "explain": "Réponse : The Legend of Zelda.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -92794,7 +92710,7 @@
     "answer": "Minecraft",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-2-qcm",
@@ -92804,7 +92720,6 @@
       "answer": "Minecraft",
       "explain": "Réponse : Minecraft.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Minecraft",
@@ -92818,7 +92733,7 @@
     "answer": "Minecraft",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-2-write",
@@ -92828,7 +92743,6 @@
       "answer": "Minecraft",
       "explain": "Réponse : Minecraft.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -92836,7 +92750,7 @@
     "answer": "Pikachu",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-3-qcm",
@@ -92846,7 +92760,6 @@
       "answer": "Pikachu",
       "explain": "Réponse : Pikachu.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pikachu",
@@ -92860,7 +92773,7 @@
     "answer": "Pikachu",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-3-write",
@@ -92870,7 +92783,6 @@
       "answer": "Pikachu",
       "explain": "Réponse : Pikachu.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -92878,7 +92790,7 @@
     "answer": "Ankama",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-4-qcm",
@@ -92888,7 +92800,6 @@
       "answer": "Ankama",
       "explain": "Réponse : Ankama.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Ankama",
@@ -92902,7 +92813,7 @@
     "answer": "Ankama",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-4-write",
@@ -92912,7 +92823,6 @@
       "answer": "Ankama",
       "explain": "Réponse : Ankama.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -92920,7 +92830,7 @@
     "answer": "Sonic",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-5-qcm",
@@ -92930,7 +92840,6 @@
       "answer": "Sonic",
       "explain": "Réponse : Sonic.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Sonic",
@@ -92944,7 +92853,7 @@
     "answer": "Sonic",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-5-write",
@@ -92954,7 +92863,6 @@
       "answer": "Sonic",
       "explain": "Réponse : Sonic.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -92962,7 +92870,7 @@
     "answer": "Nintendo Switch",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-6-qcm",
@@ -92972,7 +92880,6 @@
       "answer": "Nintendo Switch",
       "explain": "Réponse : Nintendo Switch.",
       "aliases": [],
-      "hint": "La réponse commence par « N ».",
       "type": "qcm",
       "options": [
         "Nintendo Switch",
@@ -92986,7 +92893,7 @@
     "answer": "Nintendo Switch",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-6-write",
@@ -92996,7 +92903,6 @@
       "answer": "Nintendo Switch",
       "explain": "Réponse : Nintendo Switch.",
       "aliases": [],
-      "hint": "La réponse commence par « N ».",
       "type": "write"
     }
   },
@@ -93004,7 +92910,7 @@
     "answer": "Le générateur de portails",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "générateur de portails"
     ],
@@ -93018,7 +92924,6 @@
       "aliases": [
         "générateur de portails"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "Le générateur de portails",
@@ -93032,7 +92937,7 @@
     "answer": "Le générateur de portails",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "générateur de portails"
     ],
@@ -93046,7 +92951,6 @@
       "aliases": [
         "générateur de portails"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -93054,7 +92958,7 @@
     "answer": "Stardew Valley",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-8-qcm",
@@ -93064,7 +92968,6 @@
       "answer": "Stardew Valley",
       "explain": "Réponse : Stardew Valley.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Stardew Valley",
@@ -93078,7 +92981,7 @@
     "answer": "Stardew Valley",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-8-write",
@@ -93088,7 +92991,6 @@
       "answer": "Stardew Valley",
       "explain": "Réponse : Stardew Valley.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -93096,7 +92998,7 @@
     "answer": "The Witcher",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-9-qcm",
@@ -93106,7 +93008,6 @@
       "answer": "The Witcher",
       "explain": "Réponse : The Witcher.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "The Witcher",
@@ -93120,7 +93021,7 @@
     "answer": "The Witcher",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "videogames-9-write",
@@ -93130,7 +93031,6 @@
       "answer": "The Witcher",
       "explain": "Réponse : The Witcher.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -93138,7 +93038,7 @@
     "answer": "Les Simpson",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Simpson"
     ],
@@ -93152,7 +93052,6 @@
       "aliases": [
         "Simpson"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Les Simpson",
@@ -93166,7 +93065,7 @@
     "answer": "Les Simpson",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "Simpson"
     ],
@@ -93180,7 +93079,6 @@
       "aliases": [
         "Simpson"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -93188,7 +93086,7 @@
     "answer": "Breaking Bad",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-1-qcm",
@@ -93198,7 +93096,6 @@
       "answer": "Breaking Bad",
       "explain": "Réponse : Breaking Bad.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Breaking Bad",
@@ -93212,7 +93109,7 @@
     "answer": "Breaking Bad",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-1-write",
@@ -93222,7 +93119,6 @@
       "answer": "Breaking Bad",
       "explain": "Réponse : Breaking Bad.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -93230,7 +93126,7 @@
     "answer": "Game of Thrones",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-2-qcm",
@@ -93240,7 +93136,6 @@
       "answer": "Game of Thrones",
       "explain": "Réponse : Game of Thrones.",
       "aliases": [],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "Game of Thrones",
@@ -93254,7 +93149,7 @@
     "answer": "Game of Thrones",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-2-write",
@@ -93264,7 +93159,6 @@
       "answer": "Game of Thrones",
       "explain": "Réponse : Game of Thrones.",
       "aliases": [],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -93272,7 +93166,7 @@
     "answer": "Pokémon",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-3-qcm",
@@ -93282,7 +93176,6 @@
       "answer": "Pokémon",
       "explain": "Réponse : Pokémon.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pokémon",
@@ -93296,7 +93189,7 @@
     "answer": "Pokémon",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-3-write",
@@ -93306,7 +93199,6 @@
       "answer": "Pokémon",
       "explain": "Réponse : Pokémon.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -93314,7 +93206,7 @@
     "answer": "Bob",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-4-qcm",
@@ -93324,7 +93216,6 @@
       "answer": "Bob",
       "explain": "Réponse : Bob.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Bob",
@@ -93338,7 +93229,7 @@
     "answer": "Bob",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-4-write",
@@ -93348,7 +93239,6 @@
       "answer": "Bob",
       "explain": "Réponse : Bob.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -93356,7 +93246,7 @@
     "answer": "Friends",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-5-qcm",
@@ -93366,7 +93256,6 @@
       "answer": "Friends",
       "explain": "Réponse : Friends.",
       "aliases": [],
-      "hint": "La réponse commence par « F ».",
       "type": "qcm",
       "options": [
         "Friends",
@@ -93380,7 +93269,7 @@
     "answer": "Friends",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-5-write",
@@ -93390,7 +93279,6 @@
       "answer": "Friends",
       "explain": "Réponse : Friends.",
       "aliases": [],
-      "hint": "La réponse commence par « F ».",
       "type": "write"
     }
   },
@@ -93398,7 +93286,7 @@
     "answer": "Stranger Things",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-6-qcm",
@@ -93408,7 +93296,6 @@
       "answer": "Stranger Things",
       "explain": "Réponse : Stranger Things.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Stranger Things",
@@ -93422,7 +93309,7 @@
     "answer": "Stranger Things",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-6-write",
@@ -93432,7 +93319,6 @@
       "answer": "Stranger Things",
       "explain": "Réponse : Stranger Things.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -93440,7 +93326,7 @@
     "answer": "One Piece",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « O ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-7-qcm",
@@ -93450,7 +93336,6 @@
       "answer": "One Piece",
       "explain": "Réponse : One Piece.",
       "aliases": [],
-      "hint": "La réponse commence par « O ».",
       "type": "qcm",
       "options": [
         "One Piece",
@@ -93464,7 +93349,7 @@
     "answer": "One Piece",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « O ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-7-write",
@@ -93474,7 +93359,6 @@
       "answer": "One Piece",
       "explain": "Réponse : One Piece.",
       "aliases": [],
-      "hint": "La réponse commence par « O ».",
       "type": "write"
     }
   },
@@ -93482,7 +93366,7 @@
     "answer": "Son Goku",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-8-qcm",
@@ -93492,7 +93376,6 @@
       "answer": "Son Goku",
       "explain": "Réponse : Son Goku.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Son Goku",
@@ -93506,7 +93389,7 @@
     "answer": "Son Goku",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-8-write",
@@ -93516,7 +93399,6 @@
       "answer": "Son Goku",
       "explain": "Réponse : Son Goku.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -93524,7 +93406,7 @@
     "answer": "Tulsa King",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-9-qcm",
@@ -93534,7 +93416,6 @@
       "answer": "Tulsa King",
       "explain": "Réponse : Tulsa King.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Tulsa King",
@@ -93548,7 +93429,7 @@
     "answer": "Tulsa King",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "series-9-write",
@@ -93558,7 +93439,6 @@
       "answer": "Tulsa King",
       "explain": "Réponse : Tulsa King.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -93566,7 +93446,7 @@
     "answer": "Japon",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "food-0-qcm",
@@ -93576,7 +93456,6 @@
       "answer": "Japon",
       "explain": "Réponse : Japon.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "qcm",
       "options": [
         "Japon",
@@ -93590,7 +93469,7 @@
     "answer": "Japon",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "food-0-write",
@@ -93600,7 +93479,6 @@
       "answer": "Japon",
       "explain": "Réponse : Japon.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "write"
     }
   },
@@ -93608,7 +93486,7 @@
     "answer": "L’avocat",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "avocat"
     ],
@@ -93622,7 +93500,6 @@
       "aliases": [
         "avocat"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "L’avocat",
@@ -93636,7 +93513,7 @@
     "answer": "L’avocat",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "avocat"
     ],
@@ -93650,7 +93527,6 @@
       "aliases": [
         "avocat"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -93658,7 +93534,7 @@
     "answer": "La feta",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [
       "feta"
     ],
@@ -93672,7 +93548,6 @@
       "aliases": [
         "feta"
       ],
-      "hint": "La réponse commence par « F ».",
       "type": "qcm",
       "options": [
         "La feta",
@@ -93686,7 +93561,7 @@
     "answer": "La feta",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [
       "feta"
     ],
@@ -93700,7 +93575,6 @@
       "aliases": [
         "feta"
       ],
-      "hint": "La réponse commence par « F ».",
       "type": "write"
     }
   },
@@ -93708,7 +93582,7 @@
     "answer": "La pâte à choux",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pâte à choux"
     ],
@@ -93722,7 +93596,6 @@
       "aliases": [
         "pâte à choux"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "La pâte à choux",
@@ -93736,7 +93609,7 @@
     "answer": "La pâte à choux",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pâte à choux"
     ],
@@ -93750,7 +93623,6 @@
       "aliases": [
         "pâte à choux"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -93758,7 +93630,7 @@
     "answer": "Le curcuma",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "curcuma"
     ],
@@ -93772,7 +93644,6 @@
       "aliases": [
         "curcuma"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Le curcuma",
@@ -93786,7 +93657,7 @@
     "answer": "Le curcuma",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "curcuma"
     ],
@@ -93800,7 +93671,6 @@
       "aliases": [
         "curcuma"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -93808,7 +93678,7 @@
     "answer": "Le tiramisu",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tiramisu"
     ],
@@ -93822,7 +93692,6 @@
       "aliases": [
         "tiramisu"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Le tiramisu",
@@ -93836,7 +93705,7 @@
     "answer": "Le tiramisu",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tiramisu"
     ],
@@ -93850,7 +93719,6 @@
       "aliases": [
         "tiramisu"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -93858,7 +93726,7 @@
     "answer": "La pomme",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pomme"
     ],
@@ -93872,7 +93740,6 @@
       "aliases": [
         "pomme"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "La pomme",
@@ -93886,7 +93753,7 @@
     "answer": "La pomme",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pomme"
     ],
@@ -93900,7 +93767,6 @@
       "aliases": [
         "pomme"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -93908,7 +93774,7 @@
     "answer": "Le riz",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « R ».",
+    "hint": "",
     "aliases": [
       "riz"
     ],
@@ -93922,7 +93788,6 @@
       "aliases": [
         "riz"
       ],
-      "hint": "La réponse commence par « R ».",
       "type": "qcm",
       "options": [
         "Le riz",
@@ -93936,7 +93801,7 @@
     "answer": "Le riz",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « R ».",
+    "hint": "",
     "aliases": [
       "riz"
     ],
@@ -93950,7 +93815,6 @@
       "aliases": [
         "riz"
       ],
-      "hint": "La réponse commence par « R ».",
       "type": "write"
     }
   },
@@ -93958,7 +93822,7 @@
     "answer": "Le pois chiche",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pois chiche"
     ],
@@ -93972,7 +93836,6 @@
       "aliases": [
         "pois chiche"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Le pois chiche",
@@ -93986,7 +93849,7 @@
     "answer": "Le pois chiche",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "pois chiche"
     ],
@@ -94000,7 +93863,6 @@
       "aliases": [
         "pois chiche"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -94008,7 +93870,7 @@
     "answer": "Une passoire",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "passoire"
     ],
@@ -94022,7 +93884,6 @@
       "aliases": [
         "passoire"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Une passoire",
@@ -94036,7 +93897,7 @@
     "answer": "Une passoire",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "passoire"
     ],
@@ -94050,7 +93911,6 @@
       "aliases": [
         "passoire"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -94058,7 +93918,7 @@
     "answer": "Queen",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-0-qcm",
@@ -94068,7 +93928,6 @@
       "answer": "Queen",
       "explain": "Réponse : Queen.",
       "aliases": [],
-      "hint": "La réponse commence par « Q ».",
       "type": "qcm",
       "options": [
         "Queen",
@@ -94082,7 +93941,7 @@
     "answer": "Queen",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-0-write",
@@ -94092,7 +93951,6 @@
       "answer": "Queen",
       "explain": "Réponse : Queen.",
       "aliases": [],
-      "hint": "La réponse commence par « Q ».",
       "type": "write"
     }
   },
@@ -94100,7 +93958,7 @@
     "answer": "Le piano",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "piano"
     ],
@@ -94114,7 +93972,6 @@
       "aliases": [
         "piano"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Le piano",
@@ -94128,7 +93985,7 @@
     "answer": "Le piano",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "piano"
     ],
@@ -94142,7 +93999,6 @@
       "aliases": [
         "piano"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -94150,7 +94006,7 @@
     "answer": "Elvis Presley",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « E ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-2-qcm",
@@ -94160,7 +94016,6 @@
       "answer": "Elvis Presley",
       "explain": "Réponse : Elvis Presley.",
       "aliases": [],
-      "hint": "La réponse commence par « E ».",
       "type": "qcm",
       "options": [
         "Elvis Presley",
@@ -94174,7 +94029,7 @@
     "answer": "Elvis Presley",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « E ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-2-write",
@@ -94184,7 +94039,6 @@
       "answer": "Elvis Presley",
       "explain": "Réponse : Elvis Presley.",
       "aliases": [],
-      "hint": "La réponse commence par « E ».",
       "type": "write"
     }
   },
@@ -94192,7 +94046,7 @@
     "answer": "Quatre",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [
       "4"
     ],
@@ -94206,7 +94060,6 @@
       "aliases": [
         "4"
       ],
-      "hint": "La réponse commence par « Q ».",
       "type": "qcm",
       "options": [
         "Quatre",
@@ -94220,7 +94073,7 @@
     "answer": "Quatre",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [
       "4"
     ],
@@ -94234,7 +94087,6 @@
       "aliases": [
         "4"
       ],
-      "hint": "La réponse commence par « Q ».",
       "type": "write"
     }
   },
@@ -94242,7 +94094,7 @@
     "answer": "Daft Punk",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-4-qcm",
@@ -94252,7 +94104,6 @@
       "answer": "Daft Punk",
       "explain": "Réponse : Daft Punk.",
       "aliases": [],
-      "hint": "La réponse commence par « D ».",
       "type": "qcm",
       "options": [
         "Daft Punk",
@@ -94266,7 +94117,7 @@
     "answer": "Daft Punk",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-4-write",
@@ -94276,7 +94127,6 @@
       "answer": "Daft Punk",
       "explain": "Réponse : Daft Punk.",
       "aliases": [],
-      "hint": "La réponse commence par « D ».",
       "type": "write"
     }
   },
@@ -94284,7 +94134,7 @@
     "answer": "Antonio Vivaldi",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Vivaldi"
     ],
@@ -94298,7 +94148,6 @@
       "aliases": [
         "Vivaldi"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Antonio Vivaldi",
@@ -94312,7 +94161,7 @@
     "answer": "Antonio Vivaldi",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "Vivaldi"
     ],
@@ -94326,7 +94175,6 @@
       "aliases": [
         "Vivaldi"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -94334,7 +94182,7 @@
     "answer": "The Beatles",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-6-qcm",
@@ -94344,7 +94192,6 @@
       "answer": "The Beatles",
       "explain": "Réponse : The Beatles.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "The Beatles",
@@ -94358,7 +94205,7 @@
     "answer": "The Beatles",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-6-write",
@@ -94368,7 +94215,6 @@
       "answer": "The Beatles",
       "explain": "Réponse : The Beatles.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -94376,7 +94222,7 @@
     "answer": "La batterie",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "batterie"
     ],
@@ -94390,7 +94236,6 @@
       "aliases": [
         "batterie"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "La batterie",
@@ -94404,7 +94249,7 @@
     "answer": "La batterie",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "batterie"
     ],
@@ -94418,7 +94263,6 @@
       "aliases": [
         "batterie"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -94426,7 +94270,7 @@
     "answer": "Charles Aznavour",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-8-qcm",
@@ -94436,7 +94280,6 @@
       "answer": "Charles Aznavour",
       "explain": "Réponse : Charles Aznavour.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Charles Aznavour",
@@ -94450,7 +94293,7 @@
     "answer": "Charles Aznavour",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-8-write",
@@ -94460,7 +94303,6 @@
       "answer": "Charles Aznavour",
       "explain": "Réponse : Charles Aznavour.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -94468,7 +94310,7 @@
     "answer": "Piano",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-9-qcm",
@@ -94478,7 +94320,6 @@
       "answer": "Piano",
       "explain": "Réponse : Piano.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Piano",
@@ -94492,7 +94333,7 @@
     "answer": "Piano",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "music-9-write",
@@ -94502,7 +94343,6 @@
       "answer": "Piano",
       "explain": "Réponse : Piano.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -94510,7 +94350,7 @@
     "answer": "Sherlock Holmes",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-0-qcm",
@@ -94520,7 +94360,6 @@
       "answer": "Sherlock Holmes",
       "explain": "Réponse : Sherlock Holmes.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Sherlock Holmes",
@@ -94534,7 +94373,7 @@
     "answer": "Sherlock Holmes",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-0-write",
@@ -94544,7 +94383,6 @@
       "answer": "Sherlock Holmes",
       "explain": "Réponse : Sherlock Holmes.",
       "aliases": [],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -94552,7 +94390,7 @@
     "answer": "Captain America",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-1-qcm",
@@ -94562,7 +94400,6 @@
       "answer": "Captain America",
       "explain": "Réponse : Captain America.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Captain America",
@@ -94576,7 +94413,7 @@
     "answer": "Captain America",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-1-write",
@@ -94586,7 +94423,6 @@
       "answer": "Captain America",
       "explain": "Réponse : Captain America.",
       "aliases": [],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -94594,7 +94430,7 @@
     "answer": "Frodon",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-2-qcm",
@@ -94604,7 +94440,6 @@
       "answer": "Frodon",
       "explain": "Réponse : Frodon.",
       "aliases": [],
-      "hint": "La réponse commence par « F ».",
       "type": "qcm",
       "options": [
         "Frodon",
@@ -94618,7 +94453,7 @@
     "answer": "Frodon",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « F ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-2-write",
@@ -94628,7 +94463,6 @@
       "answer": "Frodon",
       "explain": "Réponse : Frodon.",
       "aliases": [],
-      "hint": "La réponse commence par « F ».",
       "type": "write"
     }
   },
@@ -94636,7 +94470,7 @@
     "answer": "Astérix",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-3-qcm",
@@ -94646,7 +94480,6 @@
       "answer": "Astérix",
       "explain": "Réponse : Astérix.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Astérix",
@@ -94660,7 +94493,7 @@
     "answer": "Astérix",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-3-write",
@@ -94670,7 +94503,6 @@
       "answer": "Astérix",
       "explain": "Réponse : Astérix.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -94678,7 +94510,7 @@
     "answer": "Le capitaine Crochet",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "capitaine Crochet"
     ],
@@ -94692,7 +94524,6 @@
       "aliases": [
         "capitaine Crochet"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Le capitaine Crochet",
@@ -94706,7 +94537,7 @@
     "answer": "Le capitaine Crochet",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "capitaine Crochet"
     ],
@@ -94720,7 +94551,6 @@
       "aliases": [
         "capitaine Crochet"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -94728,7 +94558,7 @@
     "answer": "Voldemort",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-5-qcm",
@@ -94738,7 +94568,6 @@
       "answer": "Voldemort",
       "explain": "Réponse : Voldemort.",
       "aliases": [],
-      "hint": "La réponse commence par « V ».",
       "type": "qcm",
       "options": [
         "Voldemort",
@@ -94752,7 +94581,7 @@
     "answer": "Voldemort",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-5-write",
@@ -94762,7 +94591,6 @@
       "answer": "Voldemort",
       "explain": "Réponse : Voldemort.",
       "aliases": [],
-      "hint": "La réponse commence par « V ».",
       "type": "write"
     }
   },
@@ -94770,7 +94598,7 @@
     "answer": "Batman",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-6-qcm",
@@ -94780,7 +94608,6 @@
       "answer": "Batman",
       "explain": "Réponse : Batman.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Batman",
@@ -94794,7 +94621,7 @@
     "answer": "Batman",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-6-write",
@@ -94804,7 +94631,6 @@
       "answer": "Batman",
       "explain": "Réponse : Batman.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -94812,7 +94638,7 @@
     "answer": "Kirby",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « K ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-7-qcm",
@@ -94822,7 +94648,6 @@
       "answer": "Kirby",
       "explain": "Réponse : Kirby.",
       "aliases": [],
-      "hint": "La réponse commence par « K ».",
       "type": "qcm",
       "options": [
         "Kirby",
@@ -94836,7 +94661,7 @@
     "answer": "Kirby",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « K ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-7-write",
@@ -94846,7 +94671,6 @@
       "answer": "Kirby",
       "explain": "Réponse : Kirby.",
       "aliases": [],
-      "hint": "La réponse commence par « K ».",
       "type": "write"
     }
   },
@@ -94854,7 +94678,7 @@
     "answer": "Pinocchio",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-8-qcm",
@@ -94864,7 +94688,6 @@
       "answer": "Pinocchio",
       "explain": "Réponse : Pinocchio.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pinocchio",
@@ -94878,7 +94701,7 @@
     "answer": "Pinocchio",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-8-write",
@@ -94888,7 +94711,6 @@
       "answer": "Pinocchio",
       "explain": "Réponse : Pinocchio.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -94896,7 +94718,7 @@
     "answer": "Indiana Jones",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « I ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-9-qcm",
@@ -94906,7 +94728,6 @@
       "answer": "Indiana Jones",
       "explain": "Réponse : Indiana Jones.",
       "aliases": [],
-      "hint": "La réponse commence par « I ».",
       "type": "qcm",
       "options": [
         "Indiana Jones",
@@ -94920,7 +94741,7 @@
     "answer": "Indiana Jones",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "La réponse commence par « I ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "characters-9-write",
@@ -94930,7 +94751,6 @@
       "answer": "Indiana Jones",
       "explain": "Réponse : Indiana Jones.",
       "aliases": [],
-      "hint": "La réponse commence par « I ».",
       "type": "write"
     }
   },
@@ -94938,7 +94758,7 @@
     "answer": "Dents",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-0-qcm",
@@ -94948,7 +94768,6 @@
       "answer": "Dents",
       "explain": "Réponse : Dents.",
       "aliases": [],
-      "hint": "La réponse commence par « D ».",
       "type": "qcm",
       "options": [
         "Dents",
@@ -94962,7 +94781,7 @@
     "answer": "Dents",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-0-write",
@@ -94972,7 +94791,6 @@
       "answer": "Dents",
       "explain": "Réponse : Dents.",
       "aliases": [],
-      "hint": "La réponse commence par « D ».",
       "type": "write"
     }
   },
@@ -94980,7 +94798,7 @@
     "answer": "Bœufs",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-1-qcm",
@@ -94990,7 +94808,6 @@
       "answer": "Bœufs",
       "explain": "Réponse : Bœufs.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Bœufs",
@@ -95004,7 +94821,7 @@
     "answer": "Bœufs",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-1-write",
@@ -95014,7 +94831,6 @@
       "answer": "Bœufs",
       "explain": "Réponse : Bœufs.",
       "aliases": [],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -95022,7 +94838,7 @@
     "answer": "Renoncer à deviner",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « R ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-2-qcm",
@@ -95032,7 +94848,6 @@
       "answer": "Renoncer à deviner",
       "explain": "Réponse : Renoncer à deviner.",
       "aliases": [],
-      "hint": "La réponse commence par « R ».",
       "type": "qcm",
       "options": [
         "Renoncer à deviner",
@@ -95046,7 +94861,7 @@
     "answer": "Renoncer à deviner",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « R ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-2-write",
@@ -95056,7 +94871,6 @@
       "answer": "Renoncer à deviner",
       "explain": "Réponse : Renoncer à deviner.",
       "aliases": [],
-      "hint": "La réponse commence par « R ».",
       "type": "write"
     }
   },
@@ -95064,7 +94878,7 @@
     "answer": "Tué",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-3-qcm",
@@ -95074,7 +94888,6 @@
       "answer": "Tué",
       "explain": "Réponse : Tué.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Tué",
@@ -95088,7 +94901,7 @@
     "answer": "Tué",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-3-write",
@@ -95098,7 +94911,6 @@
       "answer": "Tué",
       "explain": "Réponse : Tué.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95106,7 +94918,7 @@
     "answer": "Gorge",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-4-qcm",
@@ -95116,7 +94928,6 @@
       "answer": "Gorge",
       "explain": "Réponse : Gorge.",
       "aliases": [],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "Gorge",
@@ -95130,7 +94941,7 @@
     "answer": "Gorge",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-4-write",
@@ -95140,7 +94951,6 @@
       "answer": "Gorge",
       "explain": "Réponse : Gorge.",
       "aliases": [],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -95148,7 +94958,7 @@
     "answer": "Ne pas venir à un rendez-vous",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-5-qcm",
@@ -95158,7 +94968,6 @@
       "answer": "Ne pas venir à un rendez-vous",
       "explain": "Réponse : Ne pas venir à un rendez-vous.",
       "aliases": [],
-      "hint": "La réponse commence par « N ».",
       "type": "qcm",
       "options": [
         "Ne pas venir à un rendez-vous",
@@ -95172,7 +94981,7 @@
     "answer": "Ne pas venir à un rendez-vous",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « N ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-5-write",
@@ -95182,7 +94991,6 @@
       "answer": "Ne pas venir à un rendez-vous",
       "explain": "Réponse : Ne pas venir à un rendez-vous.",
       "aliases": [],
-      "hint": "La réponse commence par « N ».",
       "type": "write"
     }
   },
@@ -95190,7 +94998,7 @@
     "answer": "Quatorze heures",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-6-qcm",
@@ -95200,7 +95008,6 @@
       "answer": "Quatorze heures",
       "explain": "Réponse : Quatorze heures.",
       "aliases": [],
-      "hint": "La réponse commence par « Q ».",
       "type": "qcm",
       "options": [
         "Quatorze heures",
@@ -95214,7 +95021,7 @@
     "answer": "Quatorze heures",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « Q ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-6-write",
@@ -95224,7 +95031,6 @@
       "answer": "Quatorze heures",
       "explain": "Réponse : Quatorze heures.",
       "aliases": [],
-      "hint": "La réponse commence par « Q ».",
       "type": "write"
     }
   },
@@ -95232,7 +95038,7 @@
     "answer": "Pommes",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-7-qcm",
@@ -95242,7 +95048,6 @@
       "answer": "Pommes",
       "explain": "Réponse : Pommes.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pommes",
@@ -95256,7 +95061,7 @@
     "answer": "Pommes",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-7-write",
@@ -95266,7 +95071,6 @@
       "answer": "Pommes",
       "explain": "Réponse : Pommes.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -95274,7 +95078,7 @@
     "answer": "Temps",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-8-qcm",
@@ -95284,7 +95088,6 @@
       "answer": "Temps",
       "explain": "Réponse : Temps.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Temps",
@@ -95298,7 +95101,7 @@
     "answer": "Temps",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-8-write",
@@ -95308,7 +95111,6 @@
       "answer": "Temps",
       "explain": "Réponse : Temps.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95316,7 +95118,7 @@
     "answer": "Aucun objet : on détend l’atmosphère",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-9-qcm",
@@ -95326,7 +95128,6 @@
       "answer": "Aucun objet : on détend l’atmosphère",
       "explain": "Réponse : Aucun objet : on détend l’atmosphère.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Aucun objet : on détend l’atmosphère",
@@ -95340,7 +95141,7 @@
     "answer": "Aucun objet : on détend l’atmosphère",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "expressions-9-write",
@@ -95350,7 +95151,6 @@
       "answer": "Aucun objet : on détend l’atmosphère",
       "explain": "Réponse : Aucun objet : on détend l’atmosphère.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -95358,7 +95158,7 @@
     "answer": "Un thermomètre",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "thermomètre"
     ],
@@ -95372,7 +95172,6 @@
       "aliases": [
         "thermomètre"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Un thermomètre",
@@ -95386,7 +95185,7 @@
     "answer": "Un thermomètre",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "thermomètre"
     ],
@@ -95400,7 +95199,6 @@
       "aliases": [
         "thermomètre"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95408,7 +95206,7 @@
     "answer": "Une boussole",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "boussole"
     ],
@@ -95422,7 +95220,6 @@
       "aliases": [
         "boussole"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Une boussole",
@@ -95436,7 +95233,7 @@
     "answer": "Une boussole",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "boussole"
     ],
@@ -95450,7 +95247,6 @@
       "aliases": [
         "boussole"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -95458,7 +95254,7 @@
     "answer": "Un tournevis",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tournevis"
     ],
@@ -95472,7 +95268,6 @@
       "aliases": [
         "tournevis"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Un tournevis",
@@ -95486,7 +95281,7 @@
     "answer": "Un tournevis",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tournevis"
     ],
@@ -95500,7 +95295,6 @@
       "aliases": [
         "tournevis"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95508,7 +95302,7 @@
     "answer": "Un baromètre",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "baromètre"
     ],
@@ -95522,7 +95316,6 @@
       "aliases": [
         "baromètre"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "qcm",
       "options": [
         "Un baromètre",
@@ -95536,7 +95329,7 @@
     "answer": "Un baromètre",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « B ».",
+    "hint": "",
     "aliases": [
       "baromètre"
     ],
@@ -95550,7 +95343,6 @@
       "aliases": [
         "baromètre"
       ],
-      "hint": "La réponse commence par « B ».",
       "type": "write"
     }
   },
@@ -95558,7 +95350,7 @@
     "answer": "Un parapluie",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "parapluie"
     ],
@@ -95572,7 +95364,6 @@
       "aliases": [
         "parapluie"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Un parapluie",
@@ -95586,7 +95377,7 @@
     "answer": "Un parapluie",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "parapluie"
     ],
@@ -95600,7 +95391,6 @@
       "aliases": [
         "parapluie"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -95608,7 +95398,7 @@
     "answer": "Une aiguille",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "aiguille"
     ],
@@ -95622,7 +95412,6 @@
       "aliases": [
         "aiguille"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Une aiguille",
@@ -95636,7 +95425,7 @@
     "answer": "Une aiguille",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [
       "aiguille"
     ],
@@ -95650,7 +95439,6 @@
       "aliases": [
         "aiguille"
       ],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -95658,7 +95446,7 @@
     "answer": "Des ciseaux",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "ciseaux"
     ],
@@ -95672,7 +95460,6 @@
       "aliases": [
         "ciseaux"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Des ciseaux",
@@ -95686,7 +95473,7 @@
     "answer": "Des ciseaux",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "ciseaux"
     ],
@@ -95700,7 +95487,6 @@
       "aliases": [
         "ciseaux"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -95708,7 +95494,7 @@
     "answer": "Un tire-bouchon",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tire-bouchon"
     ],
@@ -95722,7 +95508,6 @@
       "aliases": [
         "tire-bouchon"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Un tire-bouchon",
@@ -95736,7 +95521,7 @@
     "answer": "Un tire-bouchon",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "tire-bouchon"
     ],
@@ -95750,7 +95535,6 @@
       "aliases": [
         "tire-bouchon"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95758,7 +95542,7 @@
     "answer": "Un compas",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "compas"
     ],
@@ -95772,7 +95556,6 @@
       "aliases": [
         "compas"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Un compas",
@@ -95786,7 +95569,7 @@
     "answer": "Un compas",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "compas"
     ],
@@ -95800,7 +95583,6 @@
       "aliases": [
         "compas"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -95808,7 +95590,7 @@
     "answer": "Un sablier",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "sablier"
     ],
@@ -95822,7 +95604,6 @@
       "aliases": [
         "sablier"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Un sablier",
@@ -95836,7 +95617,7 @@
     "answer": "Un sablier",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "sablier"
     ],
@@ -95850,7 +95631,6 @@
       "aliases": [
         "sablier"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -95858,7 +95638,7 @@
     "answer": "Zeus",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « Z ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-0-qcm",
@@ -95868,7 +95648,6 @@
       "answer": "Zeus",
       "explain": "Réponse : Zeus.",
       "aliases": [],
-      "hint": "La réponse commence par « Z ».",
       "type": "qcm",
       "options": [
         "Zeus",
@@ -95882,7 +95661,7 @@
     "answer": "Zeus",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « Z ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-0-write",
@@ -95892,7 +95671,6 @@
       "answer": "Zeus",
       "explain": "Réponse : Zeus.",
       "aliases": [],
-      "hint": "La réponse commence par « Z ».",
       "type": "write"
     }
   },
@@ -95900,7 +95678,7 @@
     "answer": "Héraclès",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « H ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-1-qcm",
@@ -95910,7 +95688,6 @@
       "answer": "Héraclès",
       "explain": "Réponse : Héraclès.",
       "aliases": [],
-      "hint": "La réponse commence par « H ».",
       "type": "qcm",
       "options": [
         "Héraclès",
@@ -95924,7 +95701,7 @@
     "answer": "Héraclès",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « H ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-1-write",
@@ -95934,7 +95711,6 @@
       "answer": "Héraclès",
       "explain": "Réponse : Héraclès.",
       "aliases": [],
-      "hint": "La réponse commence par « H ».",
       "type": "write"
     }
   },
@@ -95942,7 +95718,7 @@
     "answer": "Thor",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-2-qcm",
@@ -95952,7 +95728,6 @@
       "answer": "Thor",
       "explain": "Réponse : Thor.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Thor",
@@ -95966,7 +95741,7 @@
     "answer": "Thor",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-2-write",
@@ -95976,7 +95751,6 @@
       "answer": "Thor",
       "explain": "Réponse : Thor.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -95984,7 +95758,7 @@
     "answer": "Le phénix",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "phénix"
     ],
@@ -95998,7 +95772,6 @@
       "aliases": [
         "phénix"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Le phénix",
@@ -96012,7 +95785,7 @@
     "answer": "Le phénix",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [
       "phénix"
     ],
@@ -96026,7 +95799,6 @@
       "aliases": [
         "phénix"
       ],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -96034,7 +95806,7 @@
     "answer": "La licorne",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « L ».",
+    "hint": "",
     "aliases": [
       "licorne"
     ],
@@ -96048,7 +95820,6 @@
       "aliases": [
         "licorne"
       ],
-      "hint": "La réponse commence par « L ».",
       "type": "qcm",
       "options": [
         "La licorne",
@@ -96062,7 +95833,7 @@
     "answer": "La licorne",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « L ».",
+    "hint": "",
     "aliases": [
       "licorne"
     ],
@@ -96076,7 +95847,6 @@
       "aliases": [
         "licorne"
       ],
-      "hint": "La réponse commence par « L ».",
       "type": "write"
     }
   },
@@ -96084,7 +95854,7 @@
     "answer": "Thésée",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-5-qcm",
@@ -96094,7 +95864,6 @@
       "answer": "Thésée",
       "explain": "Réponse : Thésée.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Thésée",
@@ -96108,7 +95877,7 @@
     "answer": "Thésée",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-5-write",
@@ -96118,7 +95887,6 @@
       "answer": "Thésée",
       "explain": "Réponse : Thésée.",
       "aliases": [],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -96126,7 +95894,7 @@
     "answer": "Anubis",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-6-qcm",
@@ -96136,7 +95904,6 @@
       "answer": "Anubis",
       "explain": "Réponse : Anubis.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Anubis",
@@ -96150,7 +95917,7 @@
     "answer": "Anubis",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-6-write",
@@ -96160,7 +95927,6 @@
       "answer": "Anubis",
       "explain": "Réponse : Anubis.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -96168,7 +95934,7 @@
     "answer": "Pégase",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-7-qcm",
@@ -96178,7 +95944,6 @@
       "answer": "Pégase",
       "explain": "Réponse : Pégase.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "qcm",
       "options": [
         "Pégase",
@@ -96192,7 +95957,7 @@
     "answer": "Pégase",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « P ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-7-write",
@@ -96202,7 +95967,6 @@
       "answer": "Pégase",
       "explain": "Réponse : Pégase.",
       "aliases": [],
-      "hint": "La réponse commence par « P ».",
       "type": "write"
     }
   },
@@ -96210,7 +95974,7 @@
     "answer": "Merlin",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-8-qcm",
@@ -96220,7 +95984,6 @@
       "answer": "Merlin",
       "explain": "Réponse : Merlin.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Merlin",
@@ -96234,7 +95997,7 @@
     "answer": "Merlin",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-8-write",
@@ -96244,7 +96007,6 @@
       "answer": "Merlin",
       "explain": "Réponse : Merlin.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -96252,7 +96014,7 @@
     "answer": "Méduse",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-9-qcm",
@@ -96262,7 +96024,6 @@
       "answer": "Méduse",
       "explain": "Réponse : Méduse.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Méduse",
@@ -96276,7 +96037,7 @@
     "answer": "Méduse",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "myths-9-write",
@@ -96286,7 +96047,6 @@
       "answer": "Méduse",
       "explain": "Réponse : Méduse.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -96294,7 +96054,7 @@
     "answer": "Jupiter",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-0-qcm",
@@ -96304,7 +96064,6 @@
       "answer": "Jupiter",
       "explain": "Réponse : Jupiter.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "qcm",
       "options": [
         "Jupiter",
@@ -96318,7 +96077,7 @@
     "answer": "Jupiter",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « J ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-0-write",
@@ -96328,7 +96087,6 @@
       "answer": "Jupiter",
       "explain": "Réponse : Jupiter.",
       "aliases": [],
-      "hint": "La réponse commence par « J ».",
       "type": "write"
     }
   },
@@ -96336,7 +96094,7 @@
     "answer": "Au",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-1-qcm",
@@ -96346,7 +96104,6 @@
       "answer": "Au",
       "explain": "Réponse : Au.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "qcm",
       "options": [
         "Au",
@@ -96360,7 +96117,7 @@
     "answer": "Au",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « A ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-1-write",
@@ -96370,7 +96127,6 @@
       "answer": "Au",
       "explain": "Réponse : Au.",
       "aliases": [],
-      "hint": "La réponse commence par « A ».",
       "type": "write"
     }
   },
@@ -96378,7 +96134,7 @@
     "answer": "Mars",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-2-qcm",
@@ -96388,7 +96144,6 @@
       "answer": "Mars",
       "explain": "Réponse : Mars.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "qcm",
       "options": [
         "Mars",
@@ -96402,7 +96157,7 @@
     "answer": "Mars",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « M ».",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "science-2-write",
@@ -96412,7 +96167,6 @@
       "answer": "Mars",
       "explain": "Réponse : Mars.",
       "aliases": [],
-      "hint": "La réponse commence par « M ».",
       "type": "write"
     }
   },
@@ -96420,7 +96174,7 @@
     "answer": "Le dioxyde de carbone",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [
       "dioxyde de carbone"
     ],
@@ -96434,7 +96188,6 @@
       "aliases": [
         "dioxyde de carbone"
       ],
-      "hint": "La réponse commence par « D ».",
       "type": "qcm",
       "options": [
         "Le dioxyde de carbone",
@@ -96448,7 +96201,7 @@
     "answer": "Le dioxyde de carbone",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « D ».",
+    "hint": "",
     "aliases": [
       "dioxyde de carbone"
     ],
@@ -96462,7 +96215,6 @@
       "aliases": [
         "dioxyde de carbone"
       ],
-      "hint": "La réponse commence par « D ».",
       "type": "write"
     }
   },
@@ -96470,7 +96222,7 @@
     "answer": "Six",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "6"
     ],
@@ -96484,7 +96236,6 @@
       "aliases": [
         "6"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "qcm",
       "options": [
         "Six",
@@ -96498,7 +96249,7 @@
     "answer": "Six",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « S ».",
+    "hint": "",
     "aliases": [
       "6"
     ],
@@ -96512,7 +96263,6 @@
       "aliases": [
         "6"
       ],
-      "hint": "La réponse commence par « S ».",
       "type": "write"
     }
   },
@@ -96520,7 +96270,7 @@
     "answer": "La gravitation",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "gravitation"
     ],
@@ -96534,7 +96284,6 @@
       "aliases": [
         "gravitation"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "qcm",
       "options": [
         "La gravitation",
@@ -96548,7 +96297,7 @@
     "answer": "La gravitation",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « G ».",
+    "hint": "",
     "aliases": [
       "gravitation"
     ],
@@ -96562,7 +96311,6 @@
       "aliases": [
         "gravitation"
       ],
-      "hint": "La réponse commence par « G ».",
       "type": "write"
     }
   },
@@ -96570,7 +96318,7 @@
     "answer": "Le cœur",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "cœur"
     ],
@@ -96584,7 +96332,6 @@
       "aliases": [
         "cœur"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "qcm",
       "options": [
         "Le cœur",
@@ -96598,7 +96345,7 @@
     "answer": "Le cœur",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « C ».",
+    "hint": "",
     "aliases": [
       "cœur"
     ],
@@ -96612,7 +96359,6 @@
       "aliases": [
         "cœur"
       ],
-      "hint": "La réponse commence par « C ».",
       "type": "write"
     }
   },
@@ -96620,7 +96366,7 @@
     "answer": "La Voie lactée",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Voie lactée"
     ],
@@ -96634,7 +96380,6 @@
       "aliases": [
         "Voie lactée"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "qcm",
       "options": [
         "La Voie lactée",
@@ -96648,7 +96393,7 @@
     "answer": "La Voie lactée",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « V ».",
+    "hint": "",
     "aliases": [
       "Voie lactée"
     ],
@@ -96662,7 +96407,6 @@
       "aliases": [
         "Voie lactée"
       ],
-      "hint": "La réponse commence par « V ».",
       "type": "write"
     }
   },
@@ -96670,7 +96414,7 @@
     "answer": "L’électron",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « É ».",
+    "hint": "",
     "aliases": [
       "électron"
     ],
@@ -96684,7 +96428,6 @@
       "aliases": [
         "électron"
       ],
-      "hint": "La réponse commence par « É ».",
       "type": "qcm",
       "options": [
         "L’électron",
@@ -96698,7 +96441,7 @@
     "answer": "L’électron",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « É ».",
+    "hint": "",
     "aliases": [
       "électron"
     ],
@@ -96712,7 +96455,6 @@
       "aliases": [
         "électron"
       ],
-      "hint": "La réponse commence par « É ».",
       "type": "write"
     }
   },
@@ -96720,7 +96462,7 @@
     "answer": "Un télescope",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "télescope"
     ],
@@ -96734,7 +96476,6 @@
       "aliases": [
         "télescope"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "qcm",
       "options": [
         "Un télescope",
@@ -96748,7 +96489,7 @@
     "answer": "Un télescope",
     "theme": "quiz-science",
     "wiki": "",
-    "hint": "La réponse commence par « T ».",
+    "hint": "",
     "aliases": [
       "télescope"
     ],
@@ -96762,7 +96503,6 @@
       "aliases": [
         "télescope"
       ],
-      "hint": "La réponse commence par « T ».",
       "type": "write"
     }
   },
@@ -96770,7 +96510,7 @@
     "answer": "chapeau",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "chat + pot",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-0",
@@ -96790,35 +96530,33 @@
       ],
       "explain": "Chat + pot → chapeau.",
       "aliases": [],
-      "hint": "chat + pot",
       "family": "rebus-0"
     }
   },
   {
-    "answer": "chameau",
-    "theme": "quiz-animals",
+    "answer": "chalet",
+    "theme": "quiz-objects",
     "wiki": "",
-    "hint": "chat + mot",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-1",
       "type": "rebus",
-      "category": "animals",
+      "category": "objects",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "chameau",
+      "answer": "chalet",
       "tiles": [
         [
           "🐈",
           "chat"
         ],
         [
-          "MOT",
-          "mot"
+          "🥛",
+          "lait"
         ]
       ],
-      "explain": "Chat + mot → chameau.",
+      "explain": "Chat + lait → chalet.",
       "aliases": [],
-      "hint": "chat + mot",
       "family": "rebus-1"
     }
   },
@@ -96826,7 +96564,7 @@
     "answer": "pinceau",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "pain + seau",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-2",
@@ -96846,7 +96584,6 @@
       ],
       "explain": "Pain + seau → pinceau.",
       "aliases": [],
-      "hint": "pain + seau",
       "family": "rebus-2"
     }
   },
@@ -96854,7 +96591,7 @@
     "answer": "citron",
     "theme": "quiz-food",
     "wiki": "",
-    "hint": "scie + tronc",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-3",
@@ -96874,7 +96611,6 @@
       ],
       "explain": "Scie + tronc → citron.",
       "aliases": [],
-      "hint": "scie + tronc",
       "family": "rebus-3"
     }
   },
@@ -96882,7 +96618,7 @@
     "answer": "sirène",
     "theme": "quiz-myths",
     "wiki": "",
-    "hint": "scie + reine",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-4",
@@ -96902,447 +96638,445 @@
       ],
       "explain": "Scie + reine → sirène.",
       "aliases": [],
-      "hint": "scie + reine",
       "family": "rebus-4"
     }
   },
   {
-    "answer": "radeau",
-    "theme": "quiz-objects",
+    "answer": "raté",
+    "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "rat + dos",
-    "aliases": [],
+    "hint": "",
+    "aliases": [
+      "rate"
+    ],
     "quiz": {
       "id": "rebus-5",
       "type": "rebus",
-      "category": "objects",
+      "category": "expressions",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "radeau",
+      "answer": "raté",
       "tiles": [
         [
           "🐀",
           "rat"
         ],
         [
-          "DOS",
-          "dos"
+          "🫖",
+          "thé"
         ]
       ],
-      "explain": "Rat + dos → radeau.",
-      "aliases": [],
-      "hint": "rat + dos",
+      "explain": "Rat + thé → raté.",
+      "aliases": [
+        "rate"
+      ],
       "family": "rebus-5"
     }
   },
   {
-    "answer": "rideau",
-    "theme": "quiz-objects",
+    "answer": "râler",
+    "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "riz + dos",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-6",
       "type": "rebus",
-      "category": "objects",
+      "category": "expressions",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "rideau",
+      "answer": "râler",
       "tiles": [
         [
-          "🍚",
-          "riz"
+          "🐀",
+          "rat"
         ],
         [
-          "DOS",
-          "dos"
+          "🥛",
+          "lait"
         ]
       ],
-      "explain": "Riz + dos → rideau.",
+      "explain": "Rat + lait → râler.",
       "aliases": [],
-      "hint": "riz + dos",
       "family": "rebus-6"
     }
   },
   {
-    "answer": "ciseau",
+    "answer": "ciseaux",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "scie + zoo",
+    "hint": "",
     "aliases": [
-      "ciseaux"
+      "ciseau"
     ],
     "quiz": {
       "id": "rebus-7",
       "type": "rebus",
       "category": "objects",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "ciseau",
+      "answer": "ciseaux",
       "tiles": [
         [
           "🪚",
           "scie"
         ],
         [
-          "ZOO",
-          "zoo"
+          "🪣",
+          "seau"
         ]
       ],
-      "explain": "Scie + zoo → ciseau.",
+      "explain": "Scie + seau → ciseaux.",
       "aliases": [
-        "ciseaux"
+        "ciseau"
       ],
-      "hint": "scie + zoo",
       "family": "rebus-7"
     }
   },
   {
-    "answer": "cadeau",
+    "answer": "cerceau",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "la lettre K + dos",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-8",
       "type": "rebus",
       "category": "objects",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "cadeau",
+      "answer": "cerceau",
       "tiles": [
         [
-          "K",
-          "la lettre K"
+          "🦌",
+          "cerf"
         ],
         [
-          "DOS",
-          "dos"
+          "🪣",
+          "seau"
         ]
       ],
-      "explain": "K + dos → cadeau.",
+      "explain": "Cerf + seau → cerceau.",
       "aliases": [],
-      "hint": "la lettre K + dos",
       "family": "rebus-8"
     }
   },
   {
-    "answer": "cacao",
-    "theme": "quiz-food",
+    "answer": "densité",
+    "theme": "quiz-science",
     "wiki": "",
-    "hint": "la lettre K + la lettre K + eau",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "rebus-9",
       "type": "rebus",
-      "category": "food",
+      "category": "science",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "cacao",
+      "answer": "densité",
       "tiles": [
         [
-          "K",
-          "la lettre K"
+          "🦷",
+          "dent"
         ],
         [
-          "K",
-          "la lettre K"
+          "🪚",
+          "scie"
         ],
         [
-          "💧",
-          "eau"
+          "🫖",
+          "thé"
         ]
       ],
-      "explain": "K + K + eau → cacao.",
+      "explain": "Dent + scie + thé → densité.",
       "aliases": [],
-      "hint": "la lettre K + la lettre K + eau",
       "family": "rebus-9"
     }
   },
   {
-    "answer": "café",
-    "theme": "quiz-food",
+    "answer": "télé",
+    "theme": "quiz-objects",
     "wiki": "",
-    "hint": "la lettre K + fée",
-    "aliases": [],
+    "hint": "",
+    "aliases": [
+      "television",
+      "télévision"
+    ],
     "quiz": {
       "id": "rebus-10",
       "type": "rebus",
-      "category": "food",
+      "category": "objects",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "café",
+      "answer": "télé",
       "tiles": [
         [
-          "K",
-          "la lettre K"
+          "🫖",
+          "thé"
         ],
         [
-          "🧚",
-          "fée"
+          "🥛",
+          "lait"
         ]
       ],
-      "explain": "K + fée → café.",
-      "aliases": [],
-      "hint": "la lettre K + fée",
+      "explain": "Thé + lait → télé.",
+      "aliases": [
+        "television",
+        "télévision"
+      ],
       "family": "rebus-10"
     }
   },
   {
-    "answer": "poteau",
-    "theme": "quiz-objects",
+    "answer": "Verseau",
+    "theme": "quiz-myths",
     "wiki": "",
-    "hint": "pot + eau",
-    "aliases": [],
+    "hint": "",
+    "aliases": [
+      "le verseau"
+    ],
     "quiz": {
       "id": "rebus-11",
       "type": "rebus",
-      "category": "objects",
+      "category": "myths",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "poteau",
-      "tiles": [
-        [
-          "🫙",
-          "pot"
-        ],
-        [
-          "💧",
-          "eau"
-        ]
-      ],
-      "explain": "Pot + eau → poteau.",
-      "aliases": [],
-      "hint": "pot + eau",
-      "family": "rebus-11"
-    }
-  },
-  {
-    "answer": "bougie",
-    "theme": "quiz-objects",
-    "wiki": "",
-    "hint": "bout + la lettre J",
-    "aliases": [],
-    "quiz": {
-      "id": "rebus-12",
-      "type": "rebus",
-      "category": "objects",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "bougie",
-      "tiles": [
-        [
-          "BOUT",
-          "bout"
-        ],
-        [
-          "J",
-          "la lettre J"
-        ]
-      ],
-      "explain": "Bout + J → bougie.",
-      "aliases": [],
-      "hint": "bout + la lettre J",
-      "family": "rebus-12"
-    }
-  },
-  {
-    "answer": "bouquet",
-    "theme": "quiz-objects",
-    "wiki": "",
-    "hint": "bouc + haie",
-    "aliases": [],
-    "quiz": {
-      "id": "rebus-13",
-      "type": "rebus",
-      "category": "objects",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "bouquet",
-      "tiles": [
-        [
-          "🐐",
-          "bouc"
-        ],
-        [
-          "HAIE",
-          "haie"
-        ]
-      ],
-      "explain": "Bouc + haie → bouquet.",
-      "aliases": [],
-      "hint": "bouc + haie",
-      "family": "rebus-13"
-    }
-  },
-  {
-    "answer": "drapeau",
-    "theme": "quiz-objects",
-    "wiki": "",
-    "hint": "drap + pot",
-    "aliases": [],
-    "quiz": {
-      "id": "rebus-14",
-      "type": "rebus",
-      "category": "objects",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "drapeau",
-      "tiles": [
-        [
-          "DRAP",
-          "drap"
-        ],
-        [
-          "🫙",
-          "pot"
-        ]
-      ],
-      "explain": "Drap + pot → drapeau.",
-      "aliases": [],
-      "hint": "drap + pot",
-      "family": "rebus-14"
-    }
-  },
-  {
-    "answer": "carreau",
-    "theme": "quiz-objects",
-    "wiki": "",
-    "hint": "car + eau",
-    "aliases": [],
-    "quiz": {
-      "id": "rebus-15",
-      "type": "rebus",
-      "category": "objects",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "carreau",
-      "tiles": [
-        [
-          "CAR",
-          "car"
-        ],
-        [
-          "💧",
-          "eau"
-        ]
-      ],
-      "explain": "Car + eau → carreau.",
-      "aliases": [],
-      "hint": "car + eau",
-      "family": "rebus-15"
-    }
-  },
-  {
-    "answer": "vermicelle",
-    "theme": "quiz-food",
-    "wiki": "",
-    "hint": "ver + mie + sel",
-    "aliases": [
-      "vermicelles"
-    ],
-    "quiz": {
-      "id": "rebus-16",
-      "type": "rebus",
-      "category": "food",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "vermicelle",
+      "answer": "Verseau",
       "tiles": [
         [
           "🪱",
           "ver"
         ],
         [
-          "MIE",
-          "mie"
-        ],
-        [
-          "🧂",
-          "sel"
+          "🪣",
+          "seau"
         ]
       ],
-      "explain": "Ver + mie + sel → vermicelle.",
+      "explain": "Ver + seau → Verseau.",
       "aliases": [
-        "vermicelles"
+        "le verseau"
       ],
-      "hint": "ver + mie + sel",
-      "family": "rebus-16"
+      "family": "rebus-11"
     }
   },
   {
-    "answer": "cinéma",
-    "theme": "quiz-cinema",
+    "answer": "rouler",
+    "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "scie + né + ma",
+    "hint": "",
     "aliases": [],
     "quiz": {
-      "id": "rebus-17",
+      "id": "rebus-12",
       "type": "rebus",
-      "category": "cinema",
+      "category": "expressions",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "cinéma",
+      "answer": "rouler",
       "tiles": [
         [
-          "🪚",
-          "scie"
+          "🛞",
+          "roue"
         ],
         [
-          "NÉ",
-          "né"
-        ],
-        [
-          "MA",
-          "ma"
+          "🥛",
+          "lait"
         ]
       ],
-      "explain": "Scie + né + ma → cinéma.",
+      "explain": "Roue + lait → rouler.",
       "aliases": [],
-      "hint": "scie + né + ma",
-      "family": "rebus-17"
+      "family": "rebus-12"
     }
   },
   {
-    "answer": "bateau",
-    "theme": "quiz-objects",
+    "answer": "chagrin",
+    "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "bas + tôt",
+    "hint": "",
     "aliases": [],
     "quiz": {
-      "id": "rebus-18",
+      "id": "rebus-13",
       "type": "rebus",
-      "category": "objects",
+      "category": "expressions",
       "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "bateau",
-      "tiles": [
-        [
-          "BAS",
-          "bas"
-        ],
-        [
-          "TÔT",
-          "tôt"
-        ]
-      ],
-      "explain": "Bas + tôt → bateau.",
-      "aliases": [],
-      "hint": "bas + tôt",
-      "family": "rebus-18"
-    }
-  },
-  {
-    "answer": "châtain",
-    "theme": "quiz-objects",
-    "wiki": "",
-    "hint": "chat + thym",
-    "aliases": [],
-    "quiz": {
-      "id": "rebus-19",
-      "type": "rebus",
-      "category": "objects",
-      "prompt": "Quel mot se cache dans ce rébus ?",
-      "answer": "châtain",
+      "answer": "chagrin",
       "tiles": [
         [
           "🐈",
           "chat"
         ],
         [
-          "THYM",
-          "thym"
+          "🌾",
+          "grain"
         ]
       ],
-      "explain": "Chat + thym → châtain.",
+      "explain": "Chat + grain → chagrin.",
       "aliases": [],
-      "hint": "chat + thym",
+      "family": "rebus-13"
+    }
+  },
+  {
+    "answer": "cité",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-14",
+      "type": "rebus",
+      "category": "world",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "cité",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "🫖",
+          "thé"
+        ]
+      ],
+      "explain": "Scie + thé → cité.",
+      "aliases": [],
+      "family": "rebus-14"
+    }
+  },
+  {
+    "answer": "Dante",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "dante alighieri"
+    ],
+    "quiz": {
+      "id": "rebus-15",
+      "type": "rebus",
+      "category": "people",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "Dante",
+      "tiles": [
+        [
+          "🦷",
+          "dent"
+        ],
+        [
+          "🫖",
+          "thé"
+        ]
+      ],
+      "explain": "Dent + thé → Dante.",
+      "aliases": [
+        "dante alighieri"
+      ],
+      "family": "rebus-15"
+    }
+  },
+  {
+    "answer": "châssis",
+    "theme": "quiz-objects",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-16",
+      "type": "rebus",
+      "category": "objects",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "châssis",
+      "tiles": [
+        [
+          "🐈",
+          "chat"
+        ],
+        [
+          "🪚",
+          "scie"
+        ]
+      ],
+      "explain": "Chat + scie → châssis.",
+      "aliases": [],
+      "family": "rebus-16"
+    }
+  },
+  {
+    "answer": "Sissi",
+    "theme": "quiz-people",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "sisi"
+    ],
+    "quiz": {
+      "id": "rebus-17",
+      "type": "rebus",
+      "category": "people",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "Sissi",
+      "tiles": [
+        [
+          "🪚",
+          "scie"
+        ],
+        [
+          "🪚",
+          "scie"
+        ]
+      ],
+      "explain": "Scie + scie → Sissi.",
+      "aliases": [
+        "sisi"
+      ],
+      "family": "rebus-17"
+    }
+  },
+  {
+    "answer": "l’été",
+    "theme": "quiz-world",
+    "wiki": "",
+    "hint": "",
+    "aliases": [
+      "été"
+    ],
+    "quiz": {
+      "id": "rebus-18",
+      "type": "rebus",
+      "category": "world",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "l’été",
+      "tiles": [
+        [
+          "🥛",
+          "lait"
+        ],
+        [
+          "🫖",
+          "thé"
+        ]
+      ],
+      "explain": "Lait + thé → l’été.",
+      "aliases": [
+        "été"
+      ],
+      "family": "rebus-18"
+    }
+  },
+  {
+    "answer": "tétée",
+    "theme": "quiz-food",
+    "wiki": "",
+    "hint": "",
+    "aliases": [],
+    "quiz": {
+      "id": "rebus-19",
+      "type": "rebus",
+      "category": "food",
+      "prompt": "Quel mot se cache dans ce rébus ?",
+      "answer": "tétée",
+      "tiles": [
+        [
+          "🫖",
+          "thé"
+        ],
+        [
+          "🫖",
+          "thé"
+        ]
+      ],
+      "explain": "Thé + thé → tétée.",
+      "aliases": [],
       "family": "rebus-19"
     }
   },
@@ -97350,7 +97084,7 @@
     "answer": "Titanic",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "Un paquebot, un iceberg, une histoire d’amour.",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "emoji-titanic",
@@ -97359,7 +97093,6 @@
       "prompt": "Quel film se cache ici ?",
       "visual": "🚢  🧊  💔",
       "answer": "Titanic",
-      "hint": "Un paquebot, un iceberg, une histoire d’amour.",
       "explain": "Le paquebot, l’iceberg et l’histoire d’amour évoquent Titanic.",
       "family": "emoji-titanic",
       "aliases": []
@@ -97369,7 +97102,7 @@
     "answer": "Le Roi Lion",
     "theme": "quiz-cinema",
     "wiki": "",
-    "hint": "Un jeune lion doit trouver sa place.",
+    "hint": "",
     "aliases": [
       "Roi Lion",
       "The Lion King"
@@ -97385,7 +97118,6 @@
         "Roi Lion",
         "The Lion King"
       ],
-      "hint": "Un jeune lion doit trouver sa place.",
       "explain": "Simba est le héros du Roi Lion.",
       "family": "emoji-lion"
     }
@@ -97394,7 +97126,7 @@
     "answer": "Harry Potter",
     "theme": "quiz-characters",
     "wiki": "",
-    "hint": "Un élève de Poudlard.",
+    "hint": "",
     "aliases": [
       "Harry"
     ],
@@ -97408,7 +97140,6 @@
       "aliases": [
         "Harry"
       ],
-      "hint": "Un élève de Poudlard.",
       "explain": "La cicatrice, les lunettes, la baguette et la chouette renvoient à Harry Potter.",
       "family": "emoji-potter"
     }
@@ -97417,7 +97148,7 @@
     "answer": "Mario",
     "theme": "quiz-videogames",
     "wiki": "",
-    "hint": "Un plombier à casquette rouge.",
+    "hint": "",
     "aliases": [
       "Super Mario"
     ],
@@ -97431,7 +97162,6 @@
       "aliases": [
         "Super Mario"
       ],
-      "hint": "Un plombier à casquette rouge.",
       "explain": "Champignons et étoiles sont des bonus emblématiques de Mario.",
       "family": "emoji-mario"
     }
@@ -97440,7 +97170,7 @@
     "answer": "Stranger Things",
     "theme": "quiz-series",
     "wiki": "",
-    "hint": "Hawkins, Eleven et le Monde à l’envers.",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "emoji-stranger",
@@ -97449,7 +97179,6 @@
       "prompt": "Quelle série se cache ici ?",
       "visual": "🚲  🔦  🧇  🙃",
       "answer": "Stranger Things",
-      "hint": "Hawkins, Eleven et le Monde à l’envers.",
       "explain": "Les vélos, les gaufres d’Eleven et le Monde à l’envers évoquent Stranger Things.",
       "family": "emoji-stranger",
       "aliases": []
@@ -97459,7 +97188,7 @@
     "answer": "Avoir un chat dans la gorge",
     "theme": "quiz-expressions",
     "wiki": "",
-    "hint": "On l’emploie lorsque la voix est enrouée.",
+    "hint": "",
     "aliases": [
       "Un chat dans la gorge",
       "Chat dans la gorge"
@@ -97475,7 +97204,6 @@
         "Un chat dans la gorge",
         "Chat dans la gorge"
       ],
-      "hint": "On l’emploie lorsque la voix est enrouée.",
       "explain": "Avoir un chat dans la gorge signifie avoir la voix gênée ou enrouée.",
       "family": "emoji-expression"
     }
@@ -98061,13 +97789,8 @@
     "quiz": {
       "id": "clue-fox",
       "category": "animals",
-      "type": "clue",
-      "prompt": "Qui suis-je ?",
-      "clues": [
-        "Je suis un mammifère de la famille des canidés.",
-        "Mon pelage est souvent roux et ma queue est touffue.",
-        "Dans les fables, je suis souvent présenté comme rusé."
-      ],
+      "type": "write",
+      "prompt": "Quel canidé au pelage roux est souvent présenté comme rusé dans les fables ?",
       "answer": "Le renard",
       "aliases": [
         "renard"
@@ -98088,13 +97811,8 @@
     "quiz": {
       "id": "clue-marie",
       "category": "people",
-      "type": "clue",
-      "prompt": "Qui suis-je ?",
-      "clues": [
-        "Je suis une scientifique née en Pologne.",
-        "J’ai travaillé sur la radioactivité.",
-        "J’ai reçu le prix Nobel de physique en 1903, puis celui de chimie en 1911."
-      ],
+      "type": "write",
+      "prompt": "Quelle scientifique née en Pologne a reçu le prix Nobel de physique en 1903 puis celui de chimie en 1911 ?",
       "answer": "Marie Curie",
       "aliases": [
         "Curie",
@@ -98115,13 +97833,8 @@
     "quiz": {
       "id": "clue-compass",
       "category": "objects",
-      "type": "clue",
-      "prompt": "Quel objet suis-je ?",
-      "clues": [
-        "Je peux tenir dans la main d’un randonneur.",
-        "Je suis utile pour s’orienter.",
-        "Mon aiguille indique le nord magnétique."
-      ],
+      "type": "write",
+      "prompt": "Quel instrument portatif indique le nord magnétique grâce à son aiguille ?",
       "answer": "Une boussole",
       "aliases": [
         "boussole"
@@ -98141,13 +97854,8 @@
     "quiz": {
       "id": "clue-myth",
       "category": "myths",
-      "type": "clue",
-      "prompt": "Quelle créature suis-je ?",
-      "clues": [
-        "J’appartiens à la mythologie grecque.",
-        "Je vis au cœur d’un labyrinthe.",
-        "J’ai un corps humain et une tête de taureau."
-      ],
+      "type": "write",
+      "prompt": "Quelle créature du labyrinthe de Crète possède un corps humain et une tête de taureau ?",
       "answer": "Le Minotaure",
       "aliases": [
         "Minotaure"
@@ -98160,7 +97868,7 @@
     "answer": "Une pelote de laine",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "On l’utilise pour tricoter.",
+    "hint": "",
     "aliases": [
       "pelote",
       "pelote de laine",
@@ -98178,7 +97886,6 @@
         "pelote de laine",
         "laine"
       ],
-      "hint": "On l’utilise pour tricoter.",
       "explain": "C’est une pelote de laine, tirée des véritables illustrations de Kikalmo.",
       "family": "image-yarn"
     }
@@ -98187,7 +97894,7 @@
     "answer": "Une étoile",
     "theme": "quiz-objects",
     "wiki": "",
-    "hint": "Elle a cinq branches.",
+    "hint": "",
     "aliases": [
       "etoile",
       "étoile à cinq branches"
@@ -98203,7 +97910,6 @@
         "etoile",
         "étoile à cinq branches"
       ],
-      "hint": "Elle a cinq branches.",
       "explain": "C’est une étoile en feutre, issue de l’univers visuel de Kikalmo.",
       "family": "image-star"
     }
@@ -98212,7 +97918,7 @@
     "answer": "Queen",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Le groupe de Freddie Mercury.",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "emoji-queen",
@@ -98221,7 +97927,6 @@
       "prompt": "Quel groupe de musique se cache ici ?",
       "visual": "👸  🎸  🎤",
       "answer": "Queen",
-      "hint": "Le groupe de Freddie Mercury.",
       "explain": "Queen signifie « reine » en anglais.",
       "family": "emoji-queen",
       "aliases": []
@@ -98231,7 +97936,7 @@
     "answer": "Frère Jacques",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Une comptine qui invite quelqu’un à se réveiller.",
+    "hint": "",
     "aliases": [
       "Frere Jacques"
     ],
@@ -98245,7 +97950,6 @@
         "Frere Jacques"
       ],
       "tune": "jacques",
-      "hint": "Une comptine qui invite quelqu’un à se réveiller.",
       "explain": "Il s’agissait de « Frère Jacques ». La mélodie a été rejouée pour la démo.",
       "family": "audio-jacques"
     }
@@ -98254,7 +97958,7 @@
     "answer": "Au clair de la lune",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Une comptine nocturne qui évoque Pierrot.",
+    "hint": "",
     "aliases": [],
     "quiz": {
       "id": "audio-clair",
@@ -98264,7 +97968,6 @@
       "answer": "Au clair de la lune",
       "aliases": [],
       "tune": "clair",
-      "hint": "Une comptine nocturne qui évoque Pierrot.",
       "explain": "Il s’agissait de « Au clair de la lune ». La mélodie a été rejouée pour la démo.",
       "family": "audio-clair"
     }
@@ -98273,7 +97976,7 @@
     "answer": "Ah ! vous dirai-je, maman",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Une même mélodie célèbre existe aussi en anglais.",
+    "hint": "",
     "aliases": [
       "Ah vous dirai je maman",
       "Twinkle Twinkle Little Star",
@@ -98291,7 +97994,6 @@
         "La mélodie de l’alphabet"
       ],
       "tune": "maman",
-      "hint": "Une même mélodie célèbre existe aussi en anglais.",
       "explain": "Il s’agissait de « Ah ! vous dirai-je, maman ». La mélodie a été rejouée pour la démo.",
       "family": "audio-maman"
     }
@@ -98300,7 +98002,7 @@
     "answer": "L’Ode à la joie",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Cette mélodie de Beethoven est aussi l’hymne européen.",
+    "hint": "",
     "aliases": [
       "Ode à la joie",
       "Hymne à la joie",
@@ -98322,7 +98024,6 @@
         "Neuvième symphonie"
       ],
       "tune": "joy",
-      "hint": "Cette mélodie de Beethoven est aussi l’hymne européen.",
       "explain": "Il s’agissait de « L’Ode à la joie ». La mélodie a été rejouée pour la démo.",
       "family": "audio-joy"
     }
@@ -98331,7 +98032,7 @@
     "answer": "Jingle Bells",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "Une mélodie souvent entendue pendant les fêtes de Noël.",
+    "hint": "",
     "aliases": [
       "Vive le vent"
     ],
@@ -98345,7 +98046,6 @@
         "Vive le vent"
       ],
       "tune": "jingle",
-      "hint": "Une mélodie souvent entendue pendant les fêtes de Noël.",
       "explain": "Il s’agissait de « Jingle Bells ». La mélodie a été rejouée pour la démo.",
       "family": "audio-jingle"
     }
@@ -98354,7 +98054,7 @@
     "answer": "Joyeux anniversaire",
     "theme": "quiz-music",
     "wiki": "",
-    "hint": "On la chante souvent devant un gâteau.",
+    "hint": "",
     "aliases": [
       "Happy Birthday",
       "Happy Birthday to You"
@@ -98370,7 +98070,6 @@
         "Happy Birthday to You"
       ],
       "tune": "birthday",
-      "hint": "On la chante souvent devant un gâteau.",
       "explain": "Il s’agissait de « Joyeux anniversaire ». La mélodie a été rejouée pour la démo.",
       "family": "audio-birthday"
     }

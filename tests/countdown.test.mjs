@@ -23,3 +23,8 @@ const realDate=Date.now;Date.now=()=>9999999999999;assert.equal(left(clock,8000)
 console.log('Passed: smooth monotonic countdown, delayed sync, no refill, early reveal, phase reset, late arrival, hidden tab, wall-clock jumps, 25-second clamping.');
 
 const launch=sync(null,{game:'launch',round:0,phase:'countdown',serverNow:100000,deadline:110000},0);assert.equal(left(launch,0),10000);assert.equal(fraction(launch,0),1);assert.equal(left(launch,5000),5000);
+
+const quizClock=sync(null,{...snap,roundDurationMs:15000,deadline:115000},0);
+assert.equal(left(quizClock,0),15000);assert.equal(fraction(quizClock,0),1);assert.equal(fraction(quizClock,7500),.5);assert.equal(left(quizClock,15000),0);
+assert.equal(left(sync(null,{...snap,roundDurationMs:15000,deadline:115000,serverNow:110000},0),0),5000);
+console.log('Passed quiz countdown: 15-second full bar, midpoint, timeout and late arrival.');
