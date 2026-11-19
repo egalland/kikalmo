@@ -11,7 +11,7 @@ async function raster(svg,label){const {data,info}=await sharp(Buffer.from(svg))
 for(const a of manifest.atlases){
  assert.equal(a.frameCount,8);assert.equal(a.width,a.columns*a.frameWidth);assert.equal(a.height,a.rows*a.frameHeight);
  const {data,info}=await sharp('public'+a.url).ensureAlpha().raw().toBuffer({resolveWithObject:true});assert.equal(info.width,a.width);assert.equal(info.height,a.height);
- const costume=spriteProfile(costumePlacement(a.id,a.integratedFacewear)),profile=manifest.profiles.find(p=>p.key===a.key),timeFor=f=>(a.mode==='idle'?f*260:[0,240,480,760,1240,1640,1920,2160][f])+1,expression=a.mode==='idle'?'idle':'victory';
+ const costume=spriteProfile(costumePlacement(a.id,a.integratedFacewear)),profile=manifest.profiles.find(p=>p.key===a.key),timeFor=f=>(a.mode==='idle'?f*260:[0,420,840,1360,2210,2970,3570,4020][f])+1,expression=a.mode==='idle'?'idle':'victory';
  const clear=(f,rx,ry)=>{const x=Math.round(rx*a.registration.referenceScale+a.registration.offsetX)+f%4*a.frameWidth,y=Math.round(ry*a.registration.referenceScale+a.registration.offsetY)+Math.floor(f/4)*a.frameHeight;return x>=0&&y>=0&&x<info.width&&y<info.height&&data[(y*info.width+x)*4+3]<40;};
  for(let f=0;f<8;f++){
   const pose=ultimateSpritePose(costume,timeFor(f),expression,true);assert.equal(pose.frame,f);assert.equal(pose.atlas.key,a.key);assert.equal(pose.atlas.mode,a.mode);
@@ -40,14 +40,14 @@ for(const id of [90,91,92,93,162,163,164]){
  const still=renderPuppet({...base,costume:id},puppetPose(0,0,'idle',0,0,false),'still-'+id,'idle',180,'uniform',500,false);assert.doesNotMatch(still,/data-sprite-frame/);assert.match(still,/class="puppet-costume"/);
 }
 assert.equal(spriteFrameIndex(NaN),0);assert.equal(spriteFrameIndex(-100),0);assert.equal(spriteFrameIndex(0),0);assert.equal(spriteFrameIndex(125),1);assert.equal(spriteFrameIndex(1000),0);
-assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),2290,'found',true).frame,7,'Hold the completed reaction before returning to idle');
-assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),2900,'found',true).atlas.mode,'idle','A solved word must not open the clock repeatedly for the rest of the round');
-assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),9400,'victory',true).atlas.mode,'reaction','A podium can replay its celebration after a short rest');
+assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),4200,'found',true).frame,7,'Hold the completed reaction before returning to idle');
+assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),4500,'found',true).atlas.mode,'idle','A solved word must not open the clock repeatedly for the rest of the round');
+assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),12600,'victory',true).atlas.mode,'reaction','A podium can replay its celebration after a short rest');
 const abyss=spriteProfile(costumePlacement(163));
 assert.equal(ultimateSpritePose(abyss,3000,'idle',true).atlas.mode,'idle');
-const grip=ultimateSpritePose(abyss,4300,'idle',true);
+const grip=ultimateSpritePose(abyss,5250,'idle',true);
 assert.equal(grip.frame,3);
-assert.ok(grip.prop.opacity>.9&&grip.prop.x>=60&&grip.prop.x<=75,'The jellyfish meets the raised tentacle during the hold');
-assert.equal(ultimateSpritePose(abyss,6500,'idle',true).prop,undefined,'Release the jellyfish before the rest');
+assert.ok(grip.prop.opacity>.9&&grip.prop.x>=53&&grip.prop.x<=60&&grip.prop.stretch<.9,'The jellyfish meets the raised tentacle during the hold');
+assert.equal(ultimateSpritePose(abyss,8000,'idle',true).prop,undefined,'Release the jellyfish before the rest');
 const css=readFileSync('app/avatar-catalog.css','utf8'),avatar=readFileSync('app/components/Avatar.tsx','utf8');assert.doesNotMatch(css,/collection-moving-part|clock-door|costume-sheen|costume-rock|costume-drape|foxmage-sway|collection-mask-turn/);assert.match(avatar,/prefers-reduced-motion: reduce/);assert.match(avatar,/IntersectionObserver/);assert.match(avatar,/document.hidden/);
 console.log(JSON.stringify({completeSpriteFrames:frames,headFormPoseCombinations:combinations,maskFits:masks,completeRasters:rasters,staticFallback:true,noAnimatedCutouts:true}));
