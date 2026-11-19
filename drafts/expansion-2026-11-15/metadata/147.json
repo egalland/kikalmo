@@ -1,0 +1,30 @@
+{
+  "id": 147,
+  "key": "coralmonarch",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/coralmonarch.webp",
+  "draftPath": "assets/costumes/coralmonarch.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 58,
+    "y": 6,
+    "width": 910,
+    "height": 1009
+  },
+  "face": {
+    "x": 316,
+    "y": 266,
+    "width": 387,
+    "height": 299,
+    "pixels": 90001,
+    "seed": [
+      497,
+      266
+    ]
+  },
+  "sourceSha256": "e4a1cad48627533b5b7ce0f2aa3161f38be9a2ad7b2c5c19f0d2272e9b8045b2",
+  "sourceFile": "exec-eea7ceab-31a5-42ab-b6f8-63461f150b7d.png",
+  "promptSha256": "3c53ad5def7d8941d212daba713d5c4291a927802ca4f89c9bbc3df98fa949b0",
+  "bytes": 394708
+}

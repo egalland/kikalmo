@@ -1,0 +1,30 @@
+{
+  "id": 143,
+  "key": "digitalghost",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/digitalghost.webp",
+  "draftPath": "assets/costumes/digitalghost.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 118,
+    "y": 8,
+    "width": 787,
+    "height": 1011
+  },
+  "face": {
+    "x": 299,
+    "y": 204,
+    "width": 418,
+    "height": 345,
+    "pixels": 112811,
+    "seed": [
+      486,
+      204
+    ]
+  },
+  "sourceSha256": "fd44e7c8238c7d9e190a343e67321bbfcdc300fd7f03486f5bd96c8e6c6d01dd",
+  "sourceFile": "exec-289222e4-8055-4e5a-80f2-1b345d8c149c.png",
+  "promptSha256": "97fcf5a02724c19e868497fe854837b18977ce2aa541e3c1a372cc22826962da",
+  "bytes": 282666
+}

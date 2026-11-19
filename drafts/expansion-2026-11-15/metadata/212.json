@@ -1,0 +1,25 @@
+{
+  "id": 212,
+  "key": "raisedkitsune",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/raisedkitsune.webp",
+  "draftPath": "assets/accessories/raisedkitsune.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 26,
+    "y": 18,
+    "width": 583,
+    "height": 599
+  },
+  "sourceSha256": "e1ed250e54a4d6d284f70d0d479ea06ae04f901d77a5fe6fe02aa09f846c8232",
+  "sourceFile": "exec-0f566ae9-db67-4bea-819a-79bebc2cc2bc.png",
+  "promptSha256": "14510f27b97128bac2202498b28553fb2592422cfe4bba17bc87e60853bea5ca",
+  "bytes": 136404,
+  "headContact": {
+    "left": 118,
+    "right": 524,
+    "y": 346
+  },
+  "rearVeil": true
+}

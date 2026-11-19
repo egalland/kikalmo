@@ -1,0 +1,30 @@
+{
+  "id": 137,
+  "key": "icejarl",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/icejarl.webp",
+  "draftPath": "assets/costumes/icejarl.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 16,
+    "y": 5,
+    "width": 990,
+    "height": 1015
+  },
+  "face": {
+    "x": 333,
+    "y": 199,
+    "width": 356,
+    "height": 324,
+    "pixels": 85031,
+    "seed": [
+      504,
+      199
+    ]
+  },
+  "sourceSha256": "cf3cf81fad8aa51a662e0543103f1b89fbc73714ce86ae7196dba54c74e045fa",
+  "sourceFile": "exec-398d3848-7e74-4572-b38d-2715acac663a.png",
+  "promptSha256": "eec2e570cc55547869b41bc7d2c8b0af51cceee15bfb459405304fd642b42484",
+  "bytes": 332932
+}

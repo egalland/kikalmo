@@ -1,0 +1,30 @@
+{
+  "id": 155,
+  "key": "lunarharlequin",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/lunarharlequin.webp",
+  "draftPath": "assets/costumes/lunarharlequin.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 78,
+    "y": 10,
+    "width": 857,
+    "height": 1002
+  },
+  "face": {
+    "x": 295,
+    "y": 238,
+    "width": 405,
+    "height": 339,
+    "pixels": 99579,
+    "seed": [
+      470,
+      238
+    ]
+  },
+  "sourceSha256": "d617890cbe481f809f205cbddd4e11188ee2e1294c857f48d4da9cda12378462",
+  "sourceFile": "exec-89cf301f-00a1-4479-b1ef-19324de78ef2.png",
+  "promptSha256": "30f083c759745c71366949e06c0f7857286e02af53af5318455c3bd81b9ebe83",
+  "bytes": 317424
+}

@@ -1,0 +1,19 @@
+{
+  "id": 219,
+  "key": "pocketjellyfish",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/pocketjellyfish.webp",
+  "draftPath": "assets/accessories/pocketjellyfish.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 92,
+    "y": 23,
+    "width": 454,
+    "height": 595
+  },
+  "sourceSha256": "b56539de18575edef64c00c5ae3841e9ff34bff1858fbe8f0172803ec4e41362",
+  "sourceFile": "exec-b9f3eb86-d6d4-4039-b286-9d7d18d73440.png",
+  "promptSha256": "7f4ae6ff0f3957c989b8923448a6cf4c985f3d3b3ec6dafea8aa769e86814a45",
+  "bytes": 150958
+}

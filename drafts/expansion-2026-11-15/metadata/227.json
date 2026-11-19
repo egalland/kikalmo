@@ -1,0 +1,19 @@
+{
+  "id": 227,
+  "key": "whisperinggrimoire",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/whisperinggrimoire.webp",
+  "draftPath": "assets/accessories/whisperinggrimoire.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 92,
+    "y": 16,
+    "width": 456,
+    "height": 596
+  },
+  "sourceSha256": "577a171a8720c7028e55bf221dd6b74f9f8e7a89064c338fa4e40f5405029931",
+  "sourceFile": "exec-b57fa218-53a3-41fc-a332-001f65cfb542.png",
+  "promptSha256": "71b62de3a404106531fbb91669eeb4769930eb2adaf86436c10ce5cc3d0a30c1",
+  "bytes": 138102
+}

@@ -1,0 +1,30 @@
+{
+  "id": 159,
+  "key": "unspeakablearchivist",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/unspeakablearchivist.webp",
+  "draftPath": "assets/costumes/unspeakablearchivist.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 62,
+    "y": 10,
+    "width": 899,
+    "height": 1006
+  },
+  "face": {
+    "x": 310,
+    "y": 249,
+    "width": 388,
+    "height": 296,
+    "pixels": 89485,
+    "seed": [
+      501,
+      249
+    ]
+  },
+  "sourceSha256": "4cfcfcb9c21e0a5e50c2ca5161470bee985390ddd8569fdc20172d6db7505190",
+  "sourceFile": "exec-6692ff70-f87a-4ac1-879f-3da9d7720c10.png",
+  "promptSha256": "1b115146e75c81ec6f2f7044d4c9e4ac4b05a476952313133c187268fad37f29",
+  "bytes": 339458
+}

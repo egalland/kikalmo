@@ -1,0 +1,19 @@
+{
+  "id": 221,
+  "key": "redpavilionbrooch",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/redpavilionbrooch.webp",
+  "draftPath": "assets/accessories/redpavilionbrooch.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 20,
+    "y": 44,
+    "width": 600,
+    "height": 550
+  },
+  "sourceSha256": "65d7c7105c25976c706c16d5dd115d26c34801bf920abdb9ddca83e021c4a977",
+  "sourceFile": "exec-de9440e3-b1ba-4d07-b9ac-798bceb31db5.png",
+  "promptSha256": "83093989cebfb05de1f79158a324f9917d40a280e758947d9f0e001ba22cc39a",
+  "bytes": 166968
+}

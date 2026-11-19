@@ -1,0 +1,19 @@
+{
+  "id": 217,
+  "key": "familiarbat",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/familiarbat.webp",
+  "draftPath": "assets/accessories/familiarbat.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 5,
+    "y": 108,
+    "width": 630,
+    "height": 391
+  },
+  "sourceSha256": "7ce8c840df8c9ef7b9e5939c2d46eb8bc7258677805a3d989d28855df4afa096",
+  "sourceFile": "exec-e960c98c-d0a3-43f7-8fed-0ad46e16c266.png",
+  "promptSha256": "3dbb109d6c782e4d3c9ee344b0afcea81e2a1064ec01e6f14d99baae1fd6446b",
+  "bytes": 93582
+}

@@ -1,0 +1,24 @@
+{
+  "id": 214,
+  "key": "networkvisor",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/networkvisor.webp",
+  "draftPath": "assets/accessories/networkvisor.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 14,
+    "y": 128,
+    "width": 611,
+    "height": 375
+  },
+  "sourceSha256": "2850603ae743ab5545e882281e052b7d58f0870e253f271038a150060caed9de",
+  "sourceFile": "exec-5ba3c5cd-218e-430a-8c16-0d1dde9d2412.png",
+  "promptSha256": "3f7855f3db1db924be340ce078a425b5c8ff510f04cc982c1ca23fe5dec751b2",
+  "bytes": 87498,
+  "headContact": {
+    "left": 90,
+    "right": 550,
+    "y": 350
+  }
+}

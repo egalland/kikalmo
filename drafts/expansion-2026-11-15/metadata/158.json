@@ -1,0 +1,30 @@
+{
+  "id": 158,
+  "key": "frequencyidol",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/frequencyidol.webp",
+  "draftPath": "assets/costumes/frequencyidol.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 55,
+    "y": 12,
+    "width": 914,
+    "height": 1000
+  },
+  "face": {
+    "x": 296,
+    "y": 200,
+    "width": 393,
+    "height": 305,
+    "pixels": 91442,
+    "seed": [
+      475,
+      200
+    ]
+  },
+  "sourceSha256": "7a654a9a82cd8a3614215bcce4583c431ac8c68afc6111740e0eda1103b26f4d",
+  "sourceFile": "exec-3c3fadea-aa6a-443a-834d-b8c72ffe1a90.png",
+  "promptSha256": "00d40ab89567e6c22e865bf01c493194c07e8b17a205e0ff56f6c0f09f00fd88",
+  "bytes": 355274
+}

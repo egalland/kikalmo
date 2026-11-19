@@ -1,0 +1,30 @@
+{
+  "id": 146,
+  "key": "moonwolf",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/moonwolf.webp",
+  "draftPath": "assets/costumes/moonwolf.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 106,
+    "y": 12,
+    "width": 793,
+    "height": 999
+  },
+  "face": {
+    "x": 296,
+    "y": 253,
+    "width": 417,
+    "height": 348,
+    "pixels": 105996,
+    "seed": [
+      489,
+      253
+    ]
+  },
+  "sourceSha256": "a2de08a3de6216457fb489052010ff811d829f83fc511c88bc1ee459a88a6057",
+  "sourceFile": "exec-778905e5-5936-4aeb-b640-d3aa4a180b60.png",
+  "promptSha256": "869c45175f9b32f132fa6c94111250cfb16e51d79e9d4d3bb79e8ac74a3edd6a",
+  "bytes": 352974
+}

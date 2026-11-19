@@ -1,0 +1,30 @@
+{
+  "id": 123,
+  "key": "spiceoracle",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/spiceoracle.webp",
+  "draftPath": "assets/costumes/spiceoracle.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 37,
+    "y": 13,
+    "width": 951,
+    "height": 999
+  },
+  "face": {
+    "x": 318,
+    "y": 202,
+    "width": 385,
+    "height": 300,
+    "pixels": 90060,
+    "seed": [
+      496,
+      202
+    ]
+  },
+  "sourceSha256": "add3dccad241cdec10786342b36db35c6cafa79f6b7a3b7459749e3654c16980",
+  "sourceFile": "exec-76ca0f16-5130-40f6-a821-2f0dbdc64ee5.png",
+  "promptSha256": "3fb5a15b7a46cc8afc16a4daca21cbfbfeb72df1903cfa7779ffba06b55495ef",
+  "bytes": 383578
+}

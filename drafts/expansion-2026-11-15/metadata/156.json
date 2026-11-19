@@ -1,0 +1,30 @@
+{
+  "id": 156,
+  "key": "streetronin",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/streetronin.webp",
+  "draftPath": "assets/costumes/streetronin.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 100,
+    "y": 11,
+    "width": 819,
+    "height": 1000
+  },
+  "face": {
+    "x": 296,
+    "y": 204,
+    "width": 428,
+    "height": 343,
+    "pixels": 114547,
+    "seed": [
+      514,
+      204
+    ]
+  },
+  "sourceSha256": "825d69758b8620b48a0cc5aee8f2793a6d71d22b9f9f6034dd059a394f6738ae",
+  "sourceFile": "exec-6e380d78-3023-4237-8b19-091f7ccb6d93.png",
+  "promptSha256": "820697af2a18fdbe63a2cb18a380c18c7a825f3450113ebf289ddfa988a950e5",
+  "bytes": 253688
+}

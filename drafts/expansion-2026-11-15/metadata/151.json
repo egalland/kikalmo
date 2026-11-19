@@ -1,0 +1,30 @@
+{
+  "id": 151,
+  "key": "redpavilionhost",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/redpavilionhost.webp",
+  "draftPath": "assets/costumes/redpavilionhost.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 31,
+    "y": 9,
+    "width": 954,
+    "height": 1007
+  },
+  "face": {
+    "x": 299,
+    "y": 180,
+    "width": 414,
+    "height": 346,
+    "pixels": 117185,
+    "seed": [
+      455,
+      180
+    ]
+  },
+  "sourceSha256": "06e8a682413868a2111068a2866f0e4562e813ec6050890edd00f943e325f95c",
+  "sourceFile": "exec-3c902ae6-bf4c-4452-86ba-9f8faff0a290.png",
+  "promptSha256": "0d23b6c457a521009058d232cf4f735c084deda7e99cbe489b8eebc7b4302aad",
+  "bytes": 264662
+}

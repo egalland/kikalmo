@@ -1,0 +1,30 @@
+{
+  "id": 154,
+  "key": "nocturnalpuppeteer",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/nocturnalpuppeteer.webp",
+  "draftPath": "assets/costumes/nocturnalpuppeteer.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 81,
+    "y": 7,
+    "width": 856,
+    "height": 1012
+  },
+  "face": {
+    "x": 316,
+    "y": 197,
+    "width": 362,
+    "height": 319,
+    "pixels": 81910,
+    "seed": [
+      529,
+      197
+    ]
+  },
+  "sourceSha256": "47d37c9accae57b2e700921b8460fe4e60c03c402ad943b56e2372818796a802",
+  "sourceFile": "exec-918fb73a-5ac1-456e-a779-e495c579a9a8.png",
+  "promptSha256": "540553ed85fc2069359f239aacd37afd9042b7abad4c8f27f4550e0aaa290f04",
+  "bytes": 328660
+}

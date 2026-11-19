@@ -1,0 +1,30 @@
+{
+  "id": 142,
+  "key": "neonhunter",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/neonhunter.webp",
+  "draftPath": "assets/costumes/neonhunter.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 152,
+    "y": 5,
+    "width": 721,
+    "height": 1003
+  },
+  "face": {
+    "x": 318,
+    "y": 179,
+    "width": 384,
+    "height": 327,
+    "pixels": 94445,
+    "seed": [
+      517,
+      179
+    ]
+  },
+  "sourceSha256": "b2bb36cf4310c4d8de33c0b8907f1b3c7186ccec61a811da4934f793d1e0357d",
+  "sourceFile": "exec-560c77d0-36cf-4c2a-91e1-6dc6a7b87eea.png",
+  "promptSha256": "195234d7c1c67686f9d66809c7637b07320b77368a5489f4d9481186346152e5",
+  "bytes": 299592
+}

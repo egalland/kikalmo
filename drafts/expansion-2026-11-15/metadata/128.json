@@ -1,0 +1,30 @@
+{
+  "id": 128,
+  "key": "tideoracle",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/tideoracle.webp",
+  "draftPath": "assets/costumes/tideoracle.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 118,
+    "y": 8,
+    "width": 787,
+    "height": 1008
+  },
+  "face": {
+    "x": 309,
+    "y": 213,
+    "width": 400,
+    "height": 356,
+    "pixels": 104230,
+    "seed": [
+      494,
+      213
+    ]
+  },
+  "sourceSha256": "bd7cc6d7c229ff2386b1fe34eaa5997a273ce6a33fd8bee3c3c82b0aeb4ae55a",
+  "sourceFile": "exec-05c32d68-0c1a-4b26-9ce8-594307508e33.png",
+  "promptSha256": "6296d002d691fcec2f9040fec0ff35cabbca3d3321038e49c2d18703ea694f6d",
+  "bytes": 315154
+}

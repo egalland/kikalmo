@@ -1,0 +1,30 @@
+{
+  "id": 157,
+  "key": "chromemercenary",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/chromemercenary.webp",
+  "draftPath": "assets/costumes/chromemercenary.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 82,
+    "y": 9,
+    "width": 846,
+    "height": 997
+  },
+  "face": {
+    "x": 306,
+    "y": 184,
+    "width": 398,
+    "height": 322,
+    "pixels": 98559,
+    "seed": [
+      508,
+      184
+    ]
+  },
+  "sourceSha256": "2f58b5d266f1d5bd666e6a70f235fea1c6a230a9db7c5692338cde3e793b549f",
+  "sourceFile": "exec-9df73c9c-7296-49f2-b757-650fdd298ae9.png",
+  "promptSha256": "3c220a3877e7a359eec7627ec5b5168eb1c216462f44af6a30c4804cbd9f2d53",
+  "bytes": 331706
+}

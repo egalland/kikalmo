@@ -1,0 +1,26 @@
+{
+  "id": 206,
+  "key": "clockmakergoggles",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/clockmakergoggles.webp",
+  "draftPath": "assets/accessories/clockmakergoggles.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 7,
+    "y": 164,
+    "width": 626,
+    "height": 295
+  },
+  "sourceSha256": "2d06e00765f40c3d5488b527440fd01fc0ca4e0df2f2e25080efd54dbcd7f50d",
+  "sourceFile": "exec-3b0698e8-60a4-4a48-a37b-4374607af297.png",
+  "promptSha256": "27e068e6f41b46435d0dbc866e47ad17e25d2351a8267cebafe0f4a06f5b1750",
+  "bytes": 85722,
+  "headContact": {
+    "left": 55,
+    "right": 585,
+    "y": 444
+  },
+  "editPrompt": "Change ONLY the two circular lens interiors from opaque white/frosted disks to genuinely empty transparent alpha openings. Keep copper rims, brown headband, gears, amber tube, stitches and proportions unchanged; no painted eyes or backing.",
+  "initialSourceFile": "exec-34cc487d-dd30-47a0-93e1-44224832457e.png"
+}

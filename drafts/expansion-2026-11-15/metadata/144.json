@@ -1,0 +1,30 @@
+{
+  "id": 144,
+  "key": "velvetcount",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/velvetcount.webp",
+  "draftPath": "assets/costumes/velvetcount.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 72,
+    "y": 12,
+    "width": 876,
+    "height": 998
+  },
+  "face": {
+    "x": 317,
+    "y": 175,
+    "width": 378,
+    "height": 348,
+    "pixels": 98979,
+    "seed": [
+      465,
+      175
+    ]
+  },
+  "sourceSha256": "f0f45007baa08b2610d73244832b420f7fc6b1665a9d419c0631bd60c3cf714b",
+  "sourceFile": "exec-b91b9624-3225-48af-a48d-fd94d95fa163.png",
+  "promptSha256": "a7f106914407645ec211e2f3455f36a860d3fceb2663f7d3e64567b280a3b8c8",
+  "bytes": 272062
+}

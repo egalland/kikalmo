@@ -1,0 +1,30 @@
+{
+  "id": 161,
+  "key": "beyondwatcher",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/beyondwatcher.webp",
+  "draftPath": "assets/costumes/beyondwatcher.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 64,
+    "y": 11,
+    "width": 893,
+    "height": 999
+  },
+  "face": {
+    "x": 316,
+    "y": 266,
+    "width": 389,
+    "height": 299,
+    "pixels": 90738,
+    "seed": [
+      502,
+      266
+    ]
+  },
+  "sourceSha256": "023baec3615d07f7930d2a64ba750a6428211631342e29de472d244b49779cc6",
+  "sourceFile": "exec-9266f756-43a7-4f29-97bc-cff795dff7d5.png",
+  "promptSha256": "0dceaf6e7729d3e065d993b48e1c71964c1b8abef3e6bc337a12411675609d13",
+  "bytes": 384188
+}

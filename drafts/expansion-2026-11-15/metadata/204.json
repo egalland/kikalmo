@@ -1,0 +1,24 @@
+{
+  "id": 204,
+  "key": "tidetricorne",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/tidetricorne.webp",
+  "draftPath": "assets/accessories/tidetricorne.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 4,
+    "y": 91,
+    "width": 629,
+    "height": 471
+  },
+  "sourceSha256": "48818f34f1f9507d75fdb14d70229466ed3aa2b3e49b66964476b0b9a5277bf7",
+  "sourceFile": "exec-088e4029-3d3d-41a0-914d-a81a4c93780d.png",
+  "promptSha256": "b711cf95ad4e050fc64f771fbfc855515e2e8f38684237c4a02f606866b06ed0",
+  "bytes": 107364,
+  "headContact": {
+    "left": 126,
+    "right": 490,
+    "y": 409
+  }
+}

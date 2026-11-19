@@ -1,0 +1,19 @@
+{
+  "id": 211,
+  "key": "messengerraven",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/messengerraven.webp",
+  "draftPath": "assets/accessories/messengerraven.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 8,
+    "y": 58,
+    "width": 624,
+    "height": 527
+  },
+  "sourceSha256": "08ed009c58631460431f8be042ae5b42bf38c63d2387a1b5b1ae8f833a601df4",
+  "sourceFile": "exec-2706eeff-5584-48cf-aa18-1bce5f4f65cb.png",
+  "promptSha256": "0c2194d85f83ad876082dd72ba9e19454294155dbef6a31d5364480536541e64",
+  "bytes": 136024
+}

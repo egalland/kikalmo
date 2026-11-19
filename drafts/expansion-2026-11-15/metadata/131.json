@@ -1,0 +1,30 @@
+{
+  "id": 131,
+  "key": "zephyrpilot",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/zephyrpilot.webp",
+  "draftPath": "assets/costumes/zephyrpilot.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 82,
+    "y": 11,
+    "width": 856,
+    "height": 1004
+  },
+  "face": {
+    "x": 280,
+    "y": 247,
+    "width": 447,
+    "height": 310,
+    "pixels": 110243,
+    "seed": [
+      511,
+      247
+    ]
+  },
+  "sourceSha256": "69e07b00192709f80613dd075992cd1c32103d18fa0ce64e0bf45c102a92ee4d",
+  "sourceFile": "exec-79e8a4c6-c4ae-431e-a336-f5ae62bfbe85.png",
+  "promptSha256": "d3dae7a23767f97004c346f0f71aacb215c8ac4e9f6e59c7008ad0ada759d6d8",
+  "bytes": 299096
+}

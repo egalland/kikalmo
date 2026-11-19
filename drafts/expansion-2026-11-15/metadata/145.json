@@ -1,0 +1,30 @@
+{
+  "id": 145,
+  "key": "labcreature",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/labcreature.webp",
+  "draftPath": "assets/costumes/labcreature.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 101,
+    "y": 18,
+    "width": 821,
+    "height": 994
+  },
+  "face": {
+    "x": 291,
+    "y": 240,
+    "width": 422,
+    "height": 312,
+    "pixels": 103556,
+    "seed": [
+      465,
+      240
+    ]
+  },
+  "sourceSha256": "e2d7d6fb72d2958d78ba40e57b6e884d25f37dc7730884a0acaa0f85a139ed4f",
+  "sourceFile": "exec-3dd5c6ce-545f-4ce0-87da-32e6e36f4b5c.png",
+  "promptSha256": "4c1def1c2bccac736d10004a20b9b3c491ea24b19a9a79fbbbec96ecfa83fef4",
+  "bytes": 301790
+}

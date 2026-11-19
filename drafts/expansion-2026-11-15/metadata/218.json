@@ -1,0 +1,24 @@
+{
+  "id": 218,
+  "key": "coraldiadem",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/coraldiadem.webp",
+  "draftPath": "assets/accessories/coraldiadem.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 20,
+    "y": 62,
+    "width": 599,
+    "height": 516
+  },
+  "sourceSha256": "28fd1d9725f24bcfff1c32a677627a603b1654a2be6ba70017012ea6f0bf6f42",
+  "sourceFile": "exec-ba19c2b0-da69-405a-b672-6293f2238469.png",
+  "promptSha256": "60623e954605927273f00728ffd6c7bde668cdff7c594211e656349a93380fa8",
+  "bytes": 160040,
+  "headContact": {
+    "left": 90,
+    "right": 550,
+    "y": 405
+  }
+}

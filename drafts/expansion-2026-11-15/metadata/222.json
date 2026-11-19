@@ -1,0 +1,24 @@
+{
+  "id": 222,
+  "key": "harlequincrown",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/harlequincrown.webp",
+  "draftPath": "assets/accessories/harlequincrown.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 5,
+    "y": 73,
+    "width": 632,
+    "height": 455
+  },
+  "sourceSha256": "f83b9519f029d5b1ee1d296eff293476207f9b55d43153cd626b9791b605e7c7",
+  "sourceFile": "exec-e6d17cc5-56b9-4a75-8ab7-3c56270e7c6f.png",
+  "promptSha256": "cc6d4e4ba2f3b3c4938d5af6336054503eebe3debad7aa5e3e0bf7a5507e9c72",
+  "bytes": 107462,
+  "headContact": {
+    "left": 150,
+    "right": 490,
+    "y": 500
+  }
+}

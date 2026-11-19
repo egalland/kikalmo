@@ -1,0 +1,19 @@
+{
+  "id": 213,
+  "key": "spiritlantern",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/spiritlantern.webp",
+  "draftPath": "assets/accessories/spiritlantern.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 107,
+    "y": 7,
+    "width": 423,
+    "height": 625
+  },
+  "sourceSha256": "90bc8c6e0f37c5aaabe58f22f977283fdd58b3348ad91de7c6fbc521300f285f",
+  "sourceFile": "exec-4c90ce00-64ee-475c-83a2-1c20e371932f.png",
+  "promptSha256": "d4fcb0c0a206a3eac205e387ef26445fbb3cee482cfd919f3a93b363c312b872",
+  "bytes": 118386
+}

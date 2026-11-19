@@ -1,0 +1,30 @@
+{
+  "id": 132,
+  "key": "nileoracle",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/nileoracle.webp",
+  "draftPath": "assets/costumes/nileoracle.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 66,
+    "y": 23,
+    "width": 892,
+    "height": 986
+  },
+  "face": {
+    "x": 300,
+    "y": 187,
+    "width": 415,
+    "height": 317,
+    "pixels": 103774,
+    "seed": [
+      496,
+      187
+    ]
+  },
+  "sourceSha256": "11eb0722f0a38a8f5f45aa05c26df1c9170621edf47ba53cf9cb31ba6ad3bfdd",
+  "sourceFile": "exec-a1f0110d-7667-427c-869a-0bdf10683cd2.png",
+  "promptSha256": "204eeaf658b555cdf973a2acb15016b8749cbc19fee87d87c6eb02535ec9b588",
+  "bytes": 360810
+}

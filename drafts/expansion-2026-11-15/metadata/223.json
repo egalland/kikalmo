@@ -1,0 +1,19 @@
+{
+  "id": 223,
+  "key": "dreamcards",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/dreamcards.webp",
+  "draftPath": "assets/accessories/dreamcards.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 18,
+    "y": 131,
+    "width": 604,
+    "height": 392
+  },
+  "sourceSha256": "ef8d6eaa61fc63a60e6254a082e8692a3223bab939837f1c3d7bdbbec49c1cda",
+  "sourceFile": "exec-4bad31c2-178c-4d50-ba47-cf59d3035a27.png",
+  "promptSha256": "00db7db5002ad5b6875a102383c69e9c6d3d172e5ab8aa91ffd1685003b6482f",
+  "bytes": 109954
+}

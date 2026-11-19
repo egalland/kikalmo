@@ -1,0 +1,19 @@
+{
+  "id": 205,
+  "key": "reefparrot",
+  "type": "accessory",
+  "url": "/puppets/expansion/accessories/reefparrot.webp",
+  "draftPath": "assets/accessories/reefparrot.webp",
+  "width": 640,
+  "height": 640,
+  "bounds": {
+    "x": 81,
+    "y": 23,
+    "width": 432,
+    "height": 595
+  },
+  "sourceSha256": "9fdd151413225522bba126496caea015b89563ee6130f48ca0bf7cacbfce1633",
+  "sourceFile": "exec-58a21626-e288-48c6-80f3-630788950bf3.png",
+  "promptSha256": "75dc1bec134fd7ee8bab5125967cfc5eac4bbde93a2259747f4edcd5930ce016",
+  "bytes": 128354
+}

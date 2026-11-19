@@ -1,0 +1,30 @@
+{
+  "id": 125,
+  "key": "desertsentinel",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/desertsentinel.webp",
+  "draftPath": "assets/costumes/desertsentinel.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 60,
+    "y": 6,
+    "width": 899,
+    "height": 1011
+  },
+  "face": {
+    "x": 305,
+    "y": 176,
+    "width": 407,
+    "height": 319,
+    "pixels": 102601,
+    "seed": [
+      515,
+      176
+    ]
+  },
+  "sourceSha256": "9ffd9e91fb0f99dab8365a970b8936c993053937465696a52e73ae511b3a8da6",
+  "sourceFile": "exec-959b9bac-763e-4647-9f83-afca39ed6dfe.png",
+  "promptSha256": "7b01950eb8339acc4d365b5cf69e6a3466d34a41e7509be2caa7b06f57e4622e",
+  "bytes": 348932
+}

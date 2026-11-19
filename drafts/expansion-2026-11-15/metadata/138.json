@@ -1,0 +1,30 @@
+{
+  "id": 138,
+  "key": "lanternspirit",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/lanternspirit.webp",
+  "draftPath": "assets/costumes/lanternspirit.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 109,
+    "y": 7,
+    "width": 799,
+    "height": 1008
+  },
+  "face": {
+    "x": 299,
+    "y": 253,
+    "width": 413,
+    "height": 319,
+    "pixels": 106011,
+    "seed": [
+      483,
+      253
+    ]
+  },
+  "sourceSha256": "fcb21cf4a82f2cd234380b389246749b1b57a0bac3f703bd28316927b931d85f",
+  "sourceFile": "exec-72ab1ae5-c6f7-4ccc-ab95-fc98c93196a3.png",
+  "promptSha256": "9b95e57378af3552d24f4ef0891a1c83f9244e3e80398dbd6608c6b76bade3c0",
+  "bytes": 338194
+}

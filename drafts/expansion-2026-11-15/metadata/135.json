@@ -1,0 +1,30 @@
+{
+  "id": 135,
+  "key": "ravenpilgrim",
+  "type": "costume",
+  "url": "/puppets/expansion/costumes/ravenpilgrim.webp",
+  "draftPath": "assets/costumes/ravenpilgrim.webp",
+  "width": 1024,
+  "height": 1024,
+  "bounds": {
+    "x": 43,
+    "y": 8,
+    "width": 930,
+    "height": 1007
+  },
+  "face": {
+    "x": 306,
+    "y": 237,
+    "width": 405,
+    "height": 312,
+    "pixels": 100071,
+    "seed": [
+      495,
+      237
+    ]
+  },
+  "sourceSha256": "33ec33d8f8e8d02d463be1db4375eec228de4fcb4b2693df8812e87c0eb4ccb1",
+  "sourceFile": "exec-99aa5c21-f681-4033-a8e5-4bfd3216be55.png",
+  "promptSha256": "f5e40ae0470f4951787f2d50e80e31567f4825a9e85d8b95dd46b3c12ce03013",
+  "bytes": 346394
+}
