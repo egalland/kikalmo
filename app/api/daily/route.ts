@@ -1,6 +1,6 @@
 import {DAILY_RANK_ORDER,dailyElapsed,dailyScore} from '../../../lib/daily-ranking';
 import {resolvePlayer,accountSession} from '../../../lib/account-identity';
-import {DAILY_QUESTIONS} from '../../../lib/daily-bank';
+import {DAILY_QUESTIONS,christmasQuestion} from '../../../lib/daily-bank';
 import {ownedAppearance} from '../../../lib/economy';
 import {playerHash} from '../../../lib/analytics';
 import {env} from 'cloudflare:workers';
@@ -18,7 +18,7 @@ async function load(day:string){
   const used=new Set(previous),unseen=DAILY_QUESTIONS.filter(q=>!used.has(normalize(q.answer)));
   const candidates=unseen.length?unseen:[...DAILY_QUESTIONS].sort((a,b)=>previous.lastIndexOf(normalize(b.answer))-previous.lastIndexOf(normalize(a.answer))).slice(0,1);
   const index=crypto.getRandomValues(new Uint32Array(1))[0]%candidates.length;
-  await env.DB!.prepare('INSERT OR IGNORE INTO daily_challenges(day,question) VALUES (?,?)').bind(day,JSON.stringify(candidates[index])).run();
+  await env.DB!.prepare('INSERT OR IGNORE INTO daily_challenges(day,question) VALUES (?,?)').bind(day,JSON.stringify(christmasQuestion(day)||candidates[index])).run();
   row=await env.DB!.prepare('SELECT question FROM daily_challenges WHERE day=?').bind(day).first<{question:string}>();
  }
  return JSON.parse(row!.question) as Question;

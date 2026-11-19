@@ -16,6 +16,7 @@ sql.exec(readFileSync('drizzle/0002_giant_skrulls.sql','utf8'));
 sql.exec(readFileSync('drizzle/0003_natural_polaris.sql','utf8'));
 for(const f of ['0007_boring_jack_murdock.sql'])sql.exec(readFileSync('drizzle/'+f,'utf8'));
 sql.exec(readFileSync('drizzle/0011_damp_yellowjacket.sql','utf8'));
+sql.exec(readFileSync('drizzle/0014_account_recovery.sql','utf8'));
 let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 
@@ -30,7 +31,7 @@ async function get(cookie='',page=1){const r=await GET(new Request('https://test
 async function post(cookie='',extra={}){const r=await POST(new Request('https://test.local/api/daily',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json',Cookie:cookie},body:JSON.stringify({day,action:'join',name:'Test Muppet',avatar:{shape:3,hair:4},...extra})}));return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]||cookie};}
 const start=await get();assert.equal(start.status,200);assert.equal(start.body.answer,undefined);assert.equal(start.body.theme,'cinema');assert.ok(!JSON.stringify(start.body).includes('Ratatouille'));assert.equal(start.body.masked,undefined,'No phrase preview before clock starts');assert.equal(start.body.startedAt,null);
 const alice=await post('',{name:'Alice'});const bob=await post('',{name:'Bob'});assert.notEqual(alice.cookie,bob.cookie);
-for(let i=0;i<9;i++){const request={action:'answer',answer:'Erreur'+i,requestId:'request-unique-id-'+i};const results=await Promise.all([post(alice.cookie,request),post(alice.cookie,request)]);assert.ok(results.every(r=>r.status===200));const current=await get(alice.cookie);assert.equal(current.body.tries,i+1);assert.equal(current.body.hints.length,i<2?0:i<5?1:2);assert.equal(current.body.answer,undefined);}
+for(let i=0;i<9;i++){const request={action:'answer',answer:'Erreur'+i,requestId:'request-unique-id-'+i};const results=await Promise.all([post(alice.cookie,request),post(alice.cookie,request)]);assert.ok(results.every(r=>r.status===200),JSON.stringify(results));const current=await get(alice.cookie);assert.equal(current.body.tries,i+1);assert.equal(current.body.hints.length,i<2?0:i<5?1:2);assert.equal(current.body.answer,undefined);}
 const before=await get(alice.cookie);assert.notEqual(before.body.masked,alice.body.masked);assert.equal(before.body.masked,'RATTLL');
 let b=await post(bob.cookie,{name:'Bob',action:'answer',answer:q.answer,requestId:'bob-correct-request-001'});assert.equal(b.body.rank,1);assert.equal(b.body.tries,1);const solvedTime=b.body.leaders[0].solvedAt;
 now+=1000;const carol=await post('',{name:'Carol'});const c=await post(carol.cookie,{action:'answer',answer:q.answer,requestId:'carol-correct-request-1'});assert.equal(c.body.rank,2);assert.equal(c.body.champion.name,'Bob');
@@ -105,3 +106,10 @@ console.log('Passed new daily competition: no reveal before start, immutable clo
 const {dailyRollover,dailyFinalDuration}=await import(rankingURI);
 for(const [start,end,hours] of [['2026-10-24T22:00:00Z','2026-10-25T23:00:00Z',25],['2026-03-28T23:00:00Z','2026-03-29T22:00:00Z',23],['2026-11-02T23:00:00Z','2026-11-03T23:00:00Z',24]]){const at=Date.parse(start);assert.equal(dailyRollover(at),Date.parse(end));assert.equal((dailyRollover(at)-at)/3600000,hours);}
 assert.equal(dailyFinalDuration(18001),'00:19');assert.equal(dailyScore(18001,1),19);console.log('Passed Paris midnight scheduling across 23/24/25-hour days and consistent final time/score rounding.');
+
+// New December dates select the seasonal bank; existing published days stay immutable.
+const {CHRISTMAS_QUESTIONS}=await import(dailyBankURI);
+now=Date.parse('2026-12-02T09:00:00Z');const christmasStart=await get();assert.equal(christmasStart.status,200);assert.equal(christmasStart.body.category,'Film de Noël');assert.equal(JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get('2026-12-02').question).answer,CHRISTMAS_QUESTIONS[1].answer);assert.equal(christmasStart.body.answer,undefined);
+assert.equal(JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get('2026-12-01').question).answer,longQuestion.answer,'A previously published December challenge is not rewritten');
+now=Date.parse('2026-12-26T09:00:00Z');await get();assert.ok(!CHRISTMAS_QUESTIONS.some(q=>q.answer===JSON.parse(sql.prepare('SELECT question FROM daily_challenges WHERE day=?').get('2026-12-26').question).answer),'Normal bank resumes after Christmas');
+console.log('Passed seasonal daily route: calendar date selection, no answer leak, immutable published days and normal-bank return after Christmas.');
