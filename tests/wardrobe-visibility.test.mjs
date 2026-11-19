@@ -6,7 +6,7 @@ const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
 const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
 const profileURI=uri(compile(readFileSync('lib/profile.ts','utf8')));
-let source=compile(readFileSync('app/components/ProfileEditor.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const useState=(v)=>globalThis.wardrobeTest.state(v),useRef=v=>({current:v}),useEffect=()=>{};").replace("'../../lib/profile'",JSON.stringify(profileURI)).replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("import Avatar from './Avatar';","const Avatar='avatar';").replace("import CosmeticShop from './CosmeticShop';","const CosmeticShop='shop';").replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency';").replace(/import \{[^}]+\} from 'lucide-react';/,"const ArrowRight='icon',Check='icon',LockKeyhole='icon',Shuffle='icon',X='icon';");
+let source=compile(readFileSync('app/components/ProfileEditor.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const useState=(v)=>globalThis.wardrobeTest.state(v),useRef=v=>({current:v}),useEffect=()=>{};").replace("'../../lib/profile'",JSON.stringify(profileURI)).replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("import Avatar from './Avatar';","const Avatar='avatar';").replace("import CosmeticShop from './CosmeticShop';","const CosmeticShop='shop';").replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency';").replace(/import \{[^}]+\} from 'lucide-react';/,"const LayoutGrid='icon',Palette='icon',Drama='icon',Smile='icon',Scissors='icon',Eye='icon',Droplet='icon',MessageCircle='icon',Glasses='icon',Shirt='icon',Crown='icon',Sparkles='icon',Layers='icon',ArrowRight='icon',Check='icon',LockKeyhole='icon',Shuffle='icon',X='icon';");
 const {default:Editor}=await import(uri(source)),{DEFAULT_AVATAR}=await import(profileURI);
 const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
@@ -17,7 +17,7 @@ try{
  const render=()=>{cursor=0;tree=Editor({initial:{version:1,name:'Test',avatar:DEFAULT_AVATAR},inRoom:false,onSave:async()=>{}});return flatten(tree);};
  render();values[2]={room:100,daily:10,owned:[11,39]};render();
  const cards=()=>flatten(tree).filter(n=>n.type==='button'&&n.props['aria-label']?.includes(' : '));
- const button=label=>flatten(tree).find(n=>n.type==='button'&&text(n)===label);
+ const button=label=>flatten(tree).find(n=>n.type==='button'&&(text(n)===label||n.props['aria-label']===label));
  const future=()=>cards().find(n=>n.props['aria-label'].startsWith('Père Noël en cachemire :'));
  assert.equal(cards().length,1,'Only owned costumes shown initially');button('Tous').props.onClick();render();const costumeCount=cards().length;assert.ok(costumeCount>50);assert.equal(future().props.disabled,true);assert.ok(text(future()).includes('15 novembre'));
  const original=JSON.stringify(values[6]);future().props.onClick();assert.equal(JSON.stringify(values[6]),original);assert.equal(values[3],'avatar','Future lock never opens shop');
@@ -41,5 +41,10 @@ try{
  const baseEyes=flatten(tree).find(n=>n.type==='button'&&n.props.title==='Endormis');
  assert.equal(flatten(baseEyes).find(n=>n.type==='avatar').props.value.costume,93);
  assert.equal(flatten(tree).find(n=>n.props.role==='dialog').props.tabIndex,-1,'Dialog receives initial focus without opening a text keyboard');
+ button('Tout').props.onClick();render();
+ assert.ok(button('Miel')&&button('Sans costume')&&flatten(tree).some(n=>n.props?.title==='Endormis'));
+ button('Couleurs').props.onClick();render();assert.ok(!button('Sans costume'));
+ button('Lavande').props.onClick();render();assert.equal(button('Lavande').props['aria-pressed'],true);
+ flatten(tree).find(n=>n.props?.type==='color').props.onChange({currentTarget:{value:'#217d75'}});render();assert.equal(values[6].color,'#217d75');
  console.log('Passed full wardrobe catalogue, upcoming/expired locks, three ownership filters, empty collections, no future purchase/equip and retained seasonal ownership.');
 }finally{Date.now=oldNow;delete globalThis.wardrobeTest;}
