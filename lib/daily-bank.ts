@@ -602,14 +602,14 @@ export const CHRISTMAS_QUESTIONS:DailyQuestion[]=[
     "wiki": "https://fr.wikipedia.org/wiki/Bûche_de_Noël"
   },
   {
-    "answer": "Miracle sur la 34e rue",
-    "aliases": ["Miracle sur la 34ème rue", "Le Miracle de la 34e rue"],
+    "answer": "Maintenant j’ai une mitraillette. Ho ho ho.",
+    "aliases": ["Maintenant j'ai une mitraillette ho ho ho", "Now I have a machine gun ho ho ho"],
     "theme": "daily",
     "category": "Film de Noël",
-    "attribution": "Titre de film",
-    "hint": "Un homme engagé par un grand magasin affirme être le véritable Père Noël.",
-    "dailyHint": "Le titre cite une rue de New York et un miracle.",
-    "wiki": "https://www.disneyplus.com/fr-fr/browse/entity-a1bab185-9b77-44d8-9572-d601917de732"
+    "attribution": "Die Hard · Piège de cristal (1988), traduction de la réplique originale",
+    "hint": "Dans Die Hard, John McClane laisse ce message avec un bonnet de Père Noël.",
+    "dailyHint": "Le message commence par Maintenant j’ai une… et finit par le rire du Père Noël.",
+    "wiki": "https://assets.scriptslug.com/live/pdf/scripts/die-hard-1988.pdf"
   }
 ];
 export function christmasQuestion(day:string){return /^\d{4}-12-(?:0[1-9]|1\d|2[0-5])$/.test(day)?CHRISTMAS_QUESTIONS[Number(day.slice(-2))-1]:undefined;}
