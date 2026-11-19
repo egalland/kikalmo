@@ -47,13 +47,13 @@ console.log('Passed: AZERTY and digits, cursor edits, selected retries, erase/sp
 // Exercise the real room submit handler: polling must not erase verdicts or replay old ones.
 const home=readFileSync('app/page.tsx','utf8');
 const handler=home.slice(home.indexOf('async function converse('),home.indexOf('async function leave('));
-const names=['answerCue','answerFeedback','answer','snapshot','sendLock','setSending','lastMessage','setVerdict','setError','input','session','call','room','receive','setAnswer','setFeedback','setBurst'];
+const names=['quizMode','setQuizVerdict','answerCue','answerFeedback','answer','snapshot','sendLock','setSending','lastMessage','setVerdict','setError','input','session','call','room','receive','setAnswer','setFeedback','setBurst'];
 const make=new Function('ctx',compile('const {'+names.join(',')+'}=ctx;'+handler+';return converse;'));
 const previousRAF=globalThis.requestAnimationFrame;globalThis.requestAnimationFrame=fn=>{fn();return 1;};
-function fixture(){
- let resolve,requests=0;const verdicts=[],edits=[];
- const ctx={answerCue(){},answerFeedback,answer:'band of bro',snapshot:{current:{game:'test',round:1,phase:'guess',players:[]}},sendLock:{current:false},setSending(){},lastMessage:{current:''},setVerdict:v=>verdicts.push(v),setError(){},input:{current:{focus(){},setSelectionRange(){}}},session:{current:1},call:()=>{requests++;return new Promise(r=>resolve=r);},room:'series',receive:d=>{ctx.snapshot.current=d},setAnswer:s=>edits.push(s),setFeedback(){},setBurst(){}};
- return {ctx,verdicts,edits,submit:make(ctx),reply:()=>resolve({game:'test',round:1,phase:'guess',players:[],result:'incorrect'}),requests:()=>requests};
+function fixture(quizMode=false){
+ let resolve,requests=0;const verdicts=[],edits=[],quizVerdicts=[],actions=[];
+ const ctx={quizMode,setQuizVerdict:v=>quizVerdicts.push(v),answerCue(){},answerFeedback,answer:'band of bro',snapshot:{current:{game:'test',round:1,phase:'guess',players:[]}},sendLock:{current:false},setSending(){},lastMessage:{current:''},setVerdict:v=>verdicts.push(v),setError(){},input:{current:{value:'band of bro',focus(){},setSelectionRange(){}}},session:{current:1},call:(action,room,payload)=>{actions.push({action,...payload});requests++;return new Promise(r=>resolve=r);},room:'series',receive:d=>{ctx.snapshot.current=d},setAnswer:s=>edits.push(s),setFeedback(){},setBurst(){}};
+ return {ctx,verdicts,quizVerdicts,edits,actions,submit:make(ctx),reply:()=>resolve({game:'test',round:1,phase:'guess',players:[],result:'incorrect'}),requests:()=>requests};
 }
 const f=fixture(),first=f.submit(),second=f.submit();assert.equal(f.requests(),1,'Double validation must send one request');f.reply();await Promise.all([first,second]);
 assert.equal(f.verdicts.at(-1).kind,'incorrect');assert.equal(f.edits.at(-1),'band of bro');assert.equal(f.ctx.sendLock.current,false);
@@ -64,3 +64,22 @@ console.log('Passed: actual submit handler double-tap lock, incorrect verdict, s
 // Typing continues during network requests: a late reply must not erase the new draft.
 const ahead=fixture();ahead.ctx.input.current.value='band of bro';const flight=ahead.submit();ahead.ctx.input.current.value='band of brothers';ahead.reply();await flight;assert.equal(ahead.edits.length,0,'Wrong-answer reply preserves a newer draft');
 console.log('Passed native typing continuity: new draft survives a delayed response.');
+
+const quiz = fixture(true);
+await quiz.submit();
+assert.equal(quiz.requests(),0,'Quiz chat cannot initiate an answer during a round');
+const guessing = quiz.submit(undefined,'Ma réponse');
+assert.deepEqual(quiz.actions,[{action:'answer',answer:'Ma réponse',game:'test',round:1}]);
+quiz.reply();await guessing;
+assert.equal(quiz.quizVerdicts.at(-1).kind,'incorrect');
+assert.equal(quiz.verdicts.length,0);
+assert.equal(quiz.edits.length,0,'A quiz guess must never edit the chat draft');
+quiz.ctx.snapshot.current.phase='reveal';
+await quiz.submit(undefined,'Ma réponse');
+assert.equal(quiz.requests(),1,'An expired quiz input cannot send either a guess or chat');
+const chatting=quiz.submit();
+assert.equal(quiz.actions.at(-1).action,'chat');
+assert.equal(quiz.actions.at(-1).message,'band of bro');
+assert.equal(quiz.actions.at(-1).answer,undefined);
+quiz.reply();await chatting;
+console.log('Passed quiz routing: question controls alone submit answers, chat draft survives and expired guesses never become chat messages.');

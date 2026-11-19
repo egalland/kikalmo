@@ -33,7 +33,8 @@ for(const [answer,expected] of [
 // Test all 12,000 entries, including the legacy pool kept for ongoing games.
 let guided=0,accessibleGuided=0;
 const allowed=new Set(ACCESSIBLE_QUESTION_INDEXES);
-for(const [index,q] of QUESTIONS.entries()){
+const wordEntries=[...QUESTIONS.entries()].filter(([,entry])=>!entry.quiz);
+for(const [index,q] of wordEntries){
  const masked=mask(q.answer);
  assert.equal(masked.split(/\s+/).length,q.answer.trim().split(/\s+/).length,q.answer);
  assert.equal(masked.match(/[\p{L}]+|·+/gu)?.length,q.answer.match(/[\p{L}\p{M}]+/gu)?.length,'Missing word in '+q.answer);
@@ -62,4 +63,4 @@ state=running();assert.equal(submit(state,'alice','Mousse au chocolat',now+12500
 state=running();state.deadline=now+20000;assert.equal(submit(state,'alice','Mousse au chocolat',now+10000),'correct');assert.equal(state.players[0].gain,550);
 // Daily vowel hints must reveal a hidden vowel, skipping the already-visible article.
 assert.equal(mask('La nuit',true),'LA NUT');assert.equal(mask('Eau de vie',true),'E DE V');
-console.log(`Passed: ${QUESTIONS.length} complete answer masks, ${guided} guided entries (${accessibleGuided} in current draws), compound fixtures, vowel-only words, punctuation, safe snapshots, hint at 10s, 25s timeout, late scoring and legacy rounds.`);
+console.log(`Passed: ${wordEntries.length} complete answer masks, ${guided} guided entries (${accessibleGuided} in current draws), compound fixtures, vowel-only words, punctuation, safe snapshots, hint at 10s, 25s timeout, late scoring and legacy rounds.`);

@@ -3,7 +3,7 @@ import {reorderQuizCards,assignQuizCard} from '../../lib/quiz-arrangement';
 import {useEffect,useRef,useState,type PointerEvent as ReactPointerEvent} from 'react';
 
 // Move whole cards with Pointer Events: mouse, pen and touch share the same rules.
-function useCardDrag(locked:boolean,onDrop:(value:string,target:string)=>void){
+function useCardDrag(locked:boolean,onDrop:(value:string,target:string)=>void, displayText:(value:string)=>string = value=>value){
  const board=useRef<HTMLDivElement>(null);
  const gesture=useRef<{value:string;x:number;y:number;startX:number;startY:number;active:boolean}|null>(null);
  const [drag,setDrag]=useState<{value:string;x:number;y:number;target:string}|null>(null);
@@ -33,7 +33,7 @@ function useCardDrag(locked:boolean,onDrop:(value:string,target:string)=>void){
   onPointerCancel:cancel,
   onLostPointerCapture:()=>{if(gesture.current)cancel();},
  };}
- return {board,drag,handlers,cancel,canClick:()=>Date.now()>suppressClick.current,ghost:drag?<div className="quiz-drag-ghost" style={{left:drag.x,top:drag.y}} aria-hidden="true"><span>⠿</span>{drag.value}</div>:null};
+ return {board,drag,handlers,cancel,canClick:()=>Date.now()>suppressClick.current,ghost:drag?<div className="quiz-drag-ghost" style={{left:drag.x,top:drag.y}} aria-hidden="true"><span>⠿</span>{displayText(drag.value)}</div>:null};
 }
 
 export function QuizOrder({items,locked,onAnswer}:{items:string[];locked:boolean;onAnswer:(answer:string)=>Promise<void>}){
@@ -42,30 +42,71 @@ export function QuizOrder({items,locked,onAnswer}:{items:string[];locked:boolean
  const dnd=useCardDrag(locked,place);
  function pick(item:string,index:number){if(!dnd.canClick())return;if(selected===item)setSelected('');else if(selected)place(selected,String(index));else{setSelected(item);setNotice(`${item} sélectionné. Choisis sa nouvelle position.`);}}
  return <div ref={dnd.board} className="quiz-manipulation" onKeyDown={event=>{if(event.key==='Escape'){dnd.cancel();setSelected('');setNotice('Déplacement annulé.');}}}>
-  <p className="quiz-drag-help">Glisse les cartes pour les remettre dans l’ordre.<span>Ou sélectionne une carte, puis sa nouvelle position.</span></p>
+  <p className="quiz-drag-help">Glisse une carte ou touche-la puis choisis sa position.</p>
   <ol className="quiz-sort-list" aria-label="Ordre proposé">{order.map((item,index)=><li key={item} data-quiz-drop={String(index)} className={(dnd.drag?.target===String(index)?'drop-active ':'')+(dnd.drag?.value===item?'is-dragging':'')}><button type="button" className={'quiz-drag-card'+(selected===item?' is-selected':'')} disabled={locked} aria-pressed={selected===item} aria-label={`${item}, position ${index+1} sur ${order.length}`} {...dnd.handlers(item)} onClick={()=>pick(item,index)}><b className="quiz-position">{index+1}</b><span>{item}</span><span className="quiz-grip" aria-hidden="true">⠿</span></button></li>)}</ol>
-  <div className="quiz-manipulation-footer"><span>Modifiable jusqu’à validation</span><button type="button" className="primary" disabled={locked} onClick={()=>void onAnswer(JSON.stringify(order))}>Valider cet ordre</button></div>
+  <div className="quiz-manipulation-footer"><span>{order.length} cartes</span><button type="button" className="primary" disabled={locked} onClick={()=>void onAnswer(JSON.stringify(order))}>Valider cet ordre</button></div>
   <span className="sr-only" role="status" aria-live="polite">{notice}</span>{dnd.ghost}
  </div>;
 }
 
-export function QuizAssociations({labels,options,locked,onAnswer}:{labels:string[];options:string[];locked:boolean;onAnswer:(answer:string)=>Promise<void>}){
- const [pairs,setPairs]=useState<string[]>(()=>labels.map(()=>'')),[selected,setSelected]=useState(''),[notice,setNotice]=useState('');
- function place(value:string,target:string){
-  if(locked)return;
-  if(target==='bank'){setPairs(previous=>assignQuizCard(previous,value,'bank'));setSelected('');setNotice(`${value} remis dans les cartes disponibles.`);return;}
-  const index=Number(target);if(!Number.isInteger(index)||index<0||index>=labels.length)return;
-  setPairs(previous=>assignQuizCard(previous,value,index));setSelected('');setNotice(`${value} associé à ${labels[index]}.`);
+const linkColours = ['#3c7359','#a45837','#506e9a','#876081','#877337'];
+
+export function QuizAssociations({labels, options, locked, onAnswer}: {
+ labels:string[]; options:string[]; locked:boolean; onAnswer:(answer:string)=>Promise<void>;
+}) {
+ const [pairs, setPairs] = useState<string[]>(() => labels.map(() => ''));
+ const [selected, setSelected] = useState(''), [notice, setNotice] = useState('');
+ const textFor = (key:string) => (key[0] === 'L' ? labels : options)[Number(key.slice(1))];
+ function connect(from:string, to:string) {
+  if (locked || !to || from[0] === to[0]) return;
+  const labelKey = from[0] === 'L' ? from : to;
+  const optionKey = from[0] === 'R' ? from : to;
+  const index = Number(labelKey.slice(1)), value = textFor(optionKey);
+  if (!value || index < 0 || index >= labels.length) return;
+  const removing = pairs[index] === value;
+  setPairs(previous => assignQuizCard(previous, value, removing ? 'bank' : index));
+  setSelected('');
+  setNotice(removing ? 'Lien retiré.' : labels[index] + ' relié à ' + value + '.');
  }
- const dnd=useCardDrag(locked,place),filled=pairs.filter(Boolean).length;
- function pick(value:string){if(!dnd.canClick())return;setSelected(previous=>previous===value?'':value);setNotice(`${value} sélectionné. Choisis une case.`);}
- return <div ref={dnd.board} className="quiz-manipulation" onKeyDown={event=>{if(event.key==='Escape'){dnd.cancel();setSelected('');setNotice('Déplacement annulé.');}}}>
-  <p className="quiz-drag-help">Glisse chaque carte vers la bonne case.<span>Ou sélectionne une carte, puis touche la case souhaitée.</span></p>
-  <div className={'quiz-card-bank'+(dnd.drag?.target==='bank'?' drop-active':'')} data-quiz-drop="bank" role="group" aria-label="Cartes à associer">
-   {options.map(value=>pairs.includes(value)?<div key={value} className="quiz-bank-placeholder" aria-label={value+' : carte placée'}><span aria-hidden="true">✓</span><span>Carte placée</span></div>:<button key={value} type="button" className={'quiz-drag-card quiz-token'+(selected===value?' is-selected':'')} disabled={locked} aria-pressed={selected===value} {...dnd.handlers(value)} onClick={()=>pick(value)}><span>{value}</span><span className="quiz-grip" aria-hidden="true">⠿</span></button>)}
+ const dnd = useCardDrag(locked, connect, textFor);
+ const filled = pairs.filter(Boolean).length;
+ function endpoint(key:string, title:string, assigned:number) {
+  const left = key[0] === 'L';
+  const linked = assigned >= 0;
+  const number = left ? Number(key.slice(1))+1 : assigned+1;
+  const description = left ? title + ' : ' + (pairs[number-1] || 'case vide') :
+    title + (linked ? ', relié à ' + labels[assigned] : ', libre');
+  return <button type="button" key={key} className="quiz-endpoint" disabled={locked}
+   data-quiz-drop={key} data-linked={linked} data-target={dnd.drag?.target === key && dnd.drag.value[0] !== key[0]}
+   aria-label={description} aria-pressed={selected === key} style={linked ? {borderColor:linkColours[assigned%linkColours.length]} : undefined}
+   {...dnd.handlers(key)} onClick={() => {
+    if (!dnd.canClick()) return;
+    if (selected && selected[0] !== key[0]) connect(selected,key);
+    else {setSelected(selected === key ? '' : key);setNotice(selected === key ? '' : title + ' sélectionné.');}
+   }}>
+   <span>{title}</span><b aria-hidden="true">{left || linked ? number : '○'}</b>
+  </button>;
+ }
+ return <div ref={dnd.board} className="quiz-manipulation" onKeyDown={event => {
+  if (event.key === 'Escape') {dnd.cancel();setSelected('');setNotice('Sélection annulée.');}
+ }}>
+  <p className="quiz-drag-help">Relie les deux colonnes en glissant ou en touchant deux cartes.</p>
+  <div className="quiz-links" style={{'--pair-count':labels.length} as React.CSSProperties}>
+   <div className="quiz-endpoints left">{labels.map((name,i) => endpoint('L'+i,name,pairs[i] ? i : -1))}</div>
+   <svg className="quiz-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {pairs.map((value,i) => {
+     const j = options.indexOf(value);
+     if (j < 0) return null;
+     const y1 = 100*(i+.5)/labels.length, y2 = 100*(j+.5)/options.length;
+     return <path key={i} d={`M0,${y1} C40,${y1} 60,${y2} 100,${y2}`} fill="none" stroke={linkColours[i%linkColours.length]} strokeWidth="2" vectorEffect="non-scaling-stroke"/>;
+    })}
+   </svg>
+   <div className="quiz-endpoints right">{options.map((name,i) => endpoint('R'+i,name,pairs.indexOf(name)))}</div>
   </div>
-  <div className="quiz-match-list">{labels.map((label,index)=><div key={label} className={'quiz-match-row'+(dnd.drag?.target===String(index)?' drop-active':'')} data-quiz-drop={String(index)}><span className="quiz-match-label">{label}</span><span className="quiz-match-link" aria-hidden="true">↔</span><div className="quiz-match-slot"><button type="button" className={'quiz-drag-card quiz-slot'+(!pairs[index]?' is-empty':'')+(selected===pairs[index]&&pairs[index]?' is-selected':'')} disabled={locked} aria-label={`${label} : ${pairs[index]||'case vide'}`} aria-pressed={!!pairs[index]&&selected===pairs[index]} {...(pairs[index]?dnd.handlers(pairs[index]):{})} onClick={()=>{if(!dnd.canClick())return;if(selected)place(selected,String(index));else if(pairs[index])pick(pairs[index]);}}><span>{pairs[index]||'Dépose une carte ici'}</span><span className="quiz-grip" aria-hidden="true">{pairs[index]?'⠿':'+'}</span></button>{pairs[index]?<button type="button" className="quiz-unpair" disabled={locked} aria-label={`Retirer ${pairs[index]} de ${label}`} onClick={()=>place(pairs[index],'bank')}>×</button>:<span className="quiz-unpair-placeholder" aria-hidden="true"/>}</div></div>)}</div>
-  <div className="quiz-manipulation-footer"><span>{filled} / {labels.length} associations</span><button type="button" className="primary" disabled={locked||filled!==labels.length} onClick={()=>void onAnswer(JSON.stringify(pairs))}>Valider les associations</button></div>
+  <div className="quiz-manipulation-footer"><span>{filled} / {labels.length}</span>
+   <button type="button" className="primary" disabled={locked || filled !== labels.length}
+    onClick={() => void onAnswer(JSON.stringify(pairs))}>Valider les associations</button>
+  </div>
   <span className="sr-only" role="status" aria-live="polite">{notice}</span>{dnd.ghost}
  </div>;
 }

@@ -72,13 +72,21 @@ for(const [index,entry] of QUESTIONS.entries()){
  let state={...fresh(),players:[player('quiz',now+10000)],game:'validation-'+index,phase:'guess',round:1,started:now+10000,deadline:now+25000,deck:Array(10).fill(index)};
  const prompt=view(state,'quiz',now+10000).question.quiz;
  assert.equal(prompt.answer,undefined);assert.equal(prompt.pairs,undefined);assert.equal(prompt.number,undefined);assert.equal(prompt.explain,undefined);assert.equal(prompt.sources,undefined);
+ assert.equal(prompt.solutionPairs,undefined,q.id);assert.equal(prompt.solutionOrder,undefined,q.id);
+ assert.notEqual(prompt.id,q.id,'Server-only question IDs may contain the answer');
+ if(q.pairs){assert.deepEqual([...prompt.pairOptions].sort(),q.pairs.map(p=>p[1]).sort(),q.id);assert.notDeepEqual(prompt.pairOptions,q.pairs.map(p=>p[1]),q.id);}
+ if(q.items){assert.deepEqual([...prompt.items].sort(),[...q.items].sort(),q.id);assert.notDeepEqual(prompt.items,q.items,q.id);}
  const answer=q.type==='order'?JSON.stringify(q.items):q.type==='match'?JSON.stringify(q.pairs.map(p=>p[1])):q.type==='estimate'?String(q.number):q.answer;
  assert.equal(submit(state,'quiz',answer,now+11000),'correct',q.id);
  assert.equal(submit(state,'quiz',answer,now+12000),'wait',q.id);
  state.players[0].seen=now+11000;state=advance(state,now+11000);
- assert.equal(state.phase,'reveal',q.id);assert.equal(view(state,'quiz',now+11000).question.answer,entry.answer);
+ assert.equal(state.phase,'reveal',q.id);
+ const correction=view(state,'quiz',now+11000).question;
+ assert.equal(correction.answer,entry.answer);
+ if(q.pairs)assert.deepEqual(correction.quiz.solutionPairs,q.pairs,q.id);
+ if(q.items)assert.deepEqual(correction.quiz.solutionOrder,q.items,q.id);
 }
-assert.equal(formats.size,11);
+for (const format of ['qcm','write','match','order','rebus','estimate']) assert.ok(formats.has(format), format);
 let quiz=fresh();quiz.players=[player('quiz',now)];begin(quiz,'quiz-general-qcm',now);quiz=advance(quiz,now+10000);
 assert.equal(submit(quiz,'quiz','not an option',now+11000),'invalid');assert.ok(!quiz.players[0].answered);
 assert.equal(submit(quiz,'quiz','{"pass":true}',now+12000),'invalid');assert.ok(!quiz.players[0].answered);assert.equal(quiz.coinProgress?.quiz,undefined);
@@ -87,11 +95,30 @@ assert.equal(quiz.deadline-quiz.started,15000);
 for(const elapsed of [0,7000,10000,14999]){
  const question=view(quiz,'quiz',quiz.started+elapsed).question;
  assert.equal(question.clue,undefined);assert.equal(question.quiz.clues,undefined);
- assert.ok(question.quiz.tiles?.every(tile=>tile.length===1)||!question.quiz.tiles);
+ assert.equal(question.quiz.tiles, undefined);
 }
 assert.equal(submit(quiz,'quiz',QUESTIONS[quiz.deck[0]].answer,quiz.started+15000),'wait');
 quiz.players[0].seen=now+25000;quiz=advance(quiz,now+25000);assert.equal(quiz.phase,'reveal');assert.equal(quiz.deadline,now+30000);
-for(const entry of QUESTIONS.filter(q=>q.quiz?.type==='rebus')){
- assert.ok(entry.quiz.tiles.every(tile=>!/[A-Za-zÀ-ÿ0-9]/.test(tile[0])),'Rebus tiles must contain only pictographs');
+// Materialize media on actual round views; the URL must work for nested asset paths.
+for (const [index, {quiz:q}] of QUESTIONS.entries()) {
+ if (!q || !(q.image || q.audio)) continue;
+ const round = {...fresh(), players:[player('viewer',now)], game:'media', phase:'guess', round:1, started:now, deadline:now+15000, deck:[index]};
+ const visible = view(round,'viewer',now).question.quiz;
+ if(q.image) assert.equal(visible.image,q.image,q.id);
+ if(q.audio) assert.equal(visible.audio,q.audio,q.id);
+ assert.equal(visible.explain,undefined,q.id);
 }
-console.log('Passed quiz: 13000 questions, 11 formats, hidden corrections, locked submissions, 15-second deadline, no hints or skip, pictographic rebuses.');
+const matchIndex = QUESTIONS.findIndex(entry => entry.quiz?.type === 'match');
+const fiveAnswers = QUESTIONS[matchIndex].quiz.pairs.map(pair => pair[1]);
+const twoPlayers = {...fresh(), players:[player('playerA',now),player('playerB',now)], game:'pairs', phase:'guess',round:1,started:now,deadline:now+15000,deck:[matchIndex]};
+for (const invalid of [fiveAnswers.slice(1),fiveAnswers.map(() => fiveAnswers[0])]) {
+ assert.equal(submit(twoPlayers,'playerA',JSON.stringify(invalid),now+100),'invalid');
+ assert.ok(!twoPlayers.players[0].answered);
+}
+assert.equal(submit(twoPlayers,'playerA',JSON.stringify(fiveAnswers),now+200),'correct');
+const writeIndex = QUESTIONS.findIndex(entry => entry.quiz?.type === 'write');
+const writeState = {...twoPlayers, players:[player('playerA',now),player('playerB',now)],messages:[],deck:[writeIndex]};
+const privateAttempt = 'Tentative de réponse du joueur A';
+assert.equal(submit(writeState,'playerA',privateAttempt,now+100),'incorrect');
+assert.ok(!view(writeState,'playerB',now+100).messages.some(m=>m.text.includes(privateAttempt)), 'Another player must not receive typed attempts');
+console.log('Passed all quiz answers, media transport, hidden solutions, five-pair submissions, private guesses, deadline and early reveal.');

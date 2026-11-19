@@ -5,12 +5,13 @@ const inline=(source)=>source.replace("import questionBank from './question-cata
 const source=ts.transpileModule(inline(readFileSync('lib/game.ts','utf8')),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const {QUESTIONS,roundHint,view,normalize}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const edited=JSON.parse(readFileSync('lib/question-clues.json','utf8'));
-assert.equal(Object.keys(edited).length,QUESTIONS.length,'Every bank entry has an offline edited clue');
+const wordQuestions=QUESTIONS.filter(entry=>!entry.quiz);
+assert.equal(Object.keys(edited).length,wordQuestions.length,'Every word-mode entry has an offline edited clue');
 const repetitions=new Map();
 for(const [key,clue] of Object.entries(edited)){const signature=key.split(':')[0]+':'+clue;repetitions.set(signature,(repetitions.get(signature)||0)+1);}
 assert.ok(Math.max(...repetitions.values())<=2,'No mass-repeated generic clue inside a room');
 const newThemes=['videogames','series','food','music','characters','expressions','objects','myths'];
-for(const q of QUESTIONS){
+for(const q of wordQuestions){
  const clue=roundHint(q);assert.ok(clue.length>=15&&clue.length<=190,q.answer);
  assert.ok(![q.answer,...q.aliases||[]].map(normalize).filter(s=>s.length>=3).some(s=>normalize(clue).includes(s)),'Answer/alias leaked in '+q.answer);
  if(newThemes.includes(q.theme)){
@@ -25,4 +26,4 @@ const state={players:[{id:'p',name:'p',score:0,seen:0,solved:false,gain:0,tries:
 assert.equal(view(state,'p',9999).question.clue,undefined);
 for(const now of [10000,14999,24999]){const q=view(state,'p',now).question;assert.ok(q.clue);assert.equal(q.hintSource,undefined);assert.equal(q.wiki,undefined);assert.equal(q.answer,undefined);}
 state.phase='reveal';const revealed=view(state,'p',25000).question;assert.ok(revealed.hintSource?.startsWith('https://fr.wikipedia.org/wiki/'));assert.equal(revealed.hint,roundHint(QUESTIONS[question]));
-console.log(`Passed: ${QUESTIONS.length} answer-safe clues, every added-room entry covered, specific semantic fixtures, ten-second server gating and source URL hidden until reveal.`);
+console.log(`Passed: ${wordQuestions.length} answer-safe clues, every added-room entry covered, specific semantic fixtures, ten-second server gating and source URL hidden until reveal.`);

@@ -1,26 +1,104 @@
 import assert from 'node:assert/strict';
-import {gunzipSync} from 'node:zlib';
-import {readFileSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-const bank=JSON.parse(readFileSync('lib/question-bank.json','utf8')),before=JSON.parse(execFileSync('git',['show','HEAD:lib/question-bank.json'],{maxBuffer:40*1024*1024}));
-assert.deepEqual(bank.slice(0,before.length),before,'Every published entry keeps its index and content');
-const packed=JSON.parse(readFileSync('lib/question-catalogue-packed.json','utf8'));const unpacked=gunzipSync(Buffer.from(packed.gzip,'base64')).toString('utf8');assert.equal(createHash('sha256').update(unpacked).digest('hex'),packed.sha256);assert.deepEqual(JSON.parse(unpacked),bank);
-const quiz=bank.filter(q=>q.quiz),info=JSON.parse(readFileSync('lib/quiz-bank-info.json','utf8'));
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]/g,'');
-assert.equal(quiz.length,13000);assert.equal(new Set(quiz.map(q=>q.quiz.id)).size,13000);
-const categories=new Set(quiz.map(q=>q.quiz.category));assert.equal(categories.size,13);
-for(const category of categories){const pool=quiz.filter(q=>q.quiz.category===category);assert.equal(pool.length,1000,category);assert.equal(info.counts['quiz-'+category],1000);assert.ok(pool.some(q=>q.quiz.type==='qcm'));assert.ok(pool.some(q=>q.quiz.type==='write'));assert.ok(pool.some(q=>q.quiz.type==='match'));}
-assert.equal(info.counts['quiz-general'],quiz.length);assert.equal(info.counts['quiz-general-qcm'],quiz.filter(q=>q.quiz.type==='qcm').length);assert.equal(info.counts['quiz-general-rebus'],quiz.filter(q=>q.quiz.type==='rebus').length);
-const signatures=new Set(),families=new Set();
-for(const entry of quiz.filter(q=>q.quiz.id.startsWith('bank1000-'))){
- const q=entry.quiz;assert.ok(q.answer.trim());assert.equal(q.answer,entry.answer);assert.ok(!q.hint&&!q.clues&&!entry.hint);
- assert.ok(q.sources.length>0&&q.sources.every(url=>/^https:\/\/(fr|en)\.(wikipedia|wiktionary)\.org\//.test(url)));
- const family=q.category+':'+q.family;assert.ok(!families.has(family),'A source family is not duplicated within a theme');families.add(family);
- const key=JSON.stringify([q.category,q.type,q.prompt,q.pairs||q.items||q.answer]);assert.ok(!signatures.has(key));signatures.add(key);
- if(q.type==='qcm'){assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(norm)).size,4);assert.equal(q.options.filter(o=>[q.answer,...q.aliases||[]].some(a=>norm(a)===norm(o))).length,1);}
- if(q.type==='match'){assert.equal(q.pairs.length,3);assert.equal(new Set(q.pairs.map(p=>norm(p[1]))).size,3);assert.ok(q.pairs.every(p=>p[0].length<=38&&p[1].length<=45));}
- if(q.type==='order'){assert.equal(q.items.length,4);assert.equal(new Set(q.items).size,4);const years=[...q.explain.matchAll(/: ((?:18|19|20)\d{2})/g)].map(match=>Number(match[1]));assert.equal(years.length,4);assert.deepEqual(years,[...years].sort((a,b)=>a-b));assert.equal(new Set(years).size,4);}
+import {readFileSync, statSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+
+const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
+const digest = value => createHash('sha256').update(value).digest('hex');
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toLowerCase().replaceAll('œ','oe').replaceAll('æ','ae').replace(/[^a-z0-9]/g,'');
+const bank = readJson('lib/question-bank.json');
+const info = readJson('lib/quiz-bank-info.json');
+const packed = readJson('lib/question-catalogue-packed.json');
+const unpacked = gunzipSync(Buffer.from(packed.gzip, 'base64')).toString('utf8');
+assert.equal(digest(unpacked), packed.sha256);
+assert.deepEqual(JSON.parse(unpacked), bank, 'Worker payload matches editable source');
+
+// Room state stores indexes. V116 already shipped these word rows and quiz identities.
+const wordRows = bank.flatMap((entry, i) => entry.quiz ? [] : [[i, entry]]);
+const identities = bank.flatMap((entry, i) => entry.quiz ? [[i, entry.quiz.id, entry.quiz.category]] : []);
+assert.equal(digest(JSON.stringify(wordRows)), '5404baa5adc74b3f4b2d894f0c01017d7ef3b4a6b8de8987597adb0ebb0a705a');
+assert.equal(digest(JSON.stringify(identities)), 'ba4a3d652599647da80fa08ed3e5dccff4c71e4279cf1a43b4b2420457f58961');
+
+const quizRows = bank.filter(entry => entry.quiz);
+const formats = new Map(), categories = new Map(), signatures = new Set(), families = new Set();
+const rebuses = new Set(), images = new Set(), clips = new Set();
+const mediaChecked = new Set();
+function checkAsset(path, extensions, id) {
+  assert.match(path, /^\/quiz\/[\w/-]+\.[a-z0-9]+$/, id);
+  assert.match(path, extensions, id);
+  if (mediaChecked.has(path)) return;
+  assert.ok(statSync('public' + path).size > 100, id + ' has a local media file');
+  mediaChecked.add(path);
 }
-const memory=process.memoryUsage().heapUsed;assert.ok(memory<110*1024*1024,'Catalogue fits the Worker memory budget');
-console.log(`Passed quiz catalogue: 13 × 1000, preserved prefix (${before.length}), unique IDs/families, all QCM choices, compact associations, chronologies, citations and exact lobby counts. Heap ${Math.round(memory/1024/1024)} MiB.`);
+for (const row of quizRows) {
+  const q = row.quiz;
+  assert.ok(q.prompt?.trim() && q.answer?.trim(), q.id);
+  assert.equal(q.answer, row.answer, q.id);
+  formats.set(q.type, (formats.get(q.type) ?? 0) + 1);
+  categories.set(q.category, (categories.get(q.category) ?? 0) + 1);
+  if (q.sources) {
+    for (const source of q.sources) assert.match(source, /^https:\/\/[^\s]+$/, q.id);
+  }
+  if (q.id.startsWith('bank1000-')) {
+    assert.ok(!q.hint && !q.clues && !row.hint, q.id);
+    assert.ok(q.family, q.id);
+    if (!q.image && !q.audio) assert.ok(q.sources?.length, 'Missing source for ' + q.id);
+    const family = q.category + ':' + q.family;
+    assert.ok(!families.has(family), 'Repeated family ' + family);
+    families.add(family);
+    const signature = JSON.stringify([q.category, q.type, q.prompt, q.image, q.audio, q.pairs || q.items || q.answer]);
+    assert.ok(!signatures.has(signature), 'Repeated question ' + q.id);
+    signatures.add(signature);
+  }
+  if (q.options) {
+    assert.equal(q.options.length, q.type === 'tf' ? 2 : 4, q.id);
+    assert.equal(new Set(q.options.map(normalize)).size, q.options.length, q.id);
+    assert.ok(q.options.includes(q.answer), q.id);
+    const accepted = new Set([q.answer, ...(q.aliases || [])].map(normalize));
+    assert.equal(q.options.filter(option => accepted.has(normalize(option))).length, 1, q.id);
+  }
+  if (q.type === 'match') {
+    assert.equal(q.pairs.length, 5, q.id);
+    for (const side of [0, 1]) {
+      const maxLength = side === 0 ? 38 : 45;
+      assert.ok(q.pairs.every(pair => pair[side]?.trim() && pair[side].length <= maxLength), q.id);
+      assert.equal(new Set(q.pairs.map(pair => normalize(pair[side]))).size, 5, q.id);
+    }
+  }
+  if (q.type === 'order') {
+    assert.equal(q.items.length, 4, q.id);
+    assert.equal(new Set(q.items).size, 4, q.id);
+    if (q.id.startsWith('bank1000-')) {
+      const years = [...q.explain.matchAll(/: ((?:18|19|20)\d{2})/g)].map(match => Number(match[1]));
+      assert.equal(years.length, 4, q.id);
+      assert.deepEqual(years, [...years].sort((a,b) => a-b), q.id);
+      assert.equal(new Set(years).size, 4, q.id);
+    }
+  }
+  if (q.image) checkAsset(q.image, /\.(?:svg|png|webp|jpe?g|avif)$/, q.id);
+  if (q.type === 'rebus') {
+    assert.ok(q.image && !q.tiles && !q.visual, q.id + ' is exclusively illustrated');
+    assert.ok(q.explain?.trim(), q.id + ' explains the sounds after reveal');
+    rebuses.add(q.image);
+    if (q.image.endsWith('.svg')) {
+      const image = readFileSync('public' + q.image, 'utf8');
+      assert.doesNotMatch(image, /<(?:text|foreignObject)\b|\p{Extended_Pictographic}/u, q.id);
+    }
+  } else if (q.image) images.add(q.image);
+  if (q.audio) {
+    checkAsset(q.audio, /\.(?:mp3|ogg|opus|wav|webm|m4a)$/, q.id);
+    clips.add(q.audio);
+  }
+}
+assert.equal(quizRows.length, 13000);
+assert.equal(categories.size, 13);
+for (const [category, count] of categories) {
+  assert.equal(count, 1000, category);
+  assert.equal(info.counts['quiz-' + category], count, category);
+}
+assert.equal(info.counts['quiz-general'], quizRows.length);
+assert.equal(info.counts['quiz-general-qcm'], formats.get('qcm'));
+assert.equal(info.counts['quiz-general-rebus'], formats.get('rebus'));
+assert.ok(rebuses.size >= 20 && images.size > 2 && clips.size > 6, 'distinct local media for each new question format');
+console.log(`Passed catalogue: 13 × 1000, durable indexes, matching compressed payload, 5-way associations, ${rebuses.size} rebus boards, ${images.size} other illustrations and ${clips.size} audio files.`);

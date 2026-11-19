@@ -3,9 +3,19 @@ import {rankingURI} from './economy-modules.mjs';
 import assert from 'node:assert/strict';import ts from 'typescript';import {readFileSync,readdirSync} from 'node:fs';import {DatabaseSync} from 'node:sqlite';
 import {identityURI} from './account-modules.mjs';import {economyURI,cosmeticsURI,calendarURI,dailyBankURI} from './economy-modules.mjs';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText,uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
-const gameSource=readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';');
+// Share the production fixtures across nested test modules; inlining the full
+// catalogue in each encoded route makes the test consume hundreds of MB.
+globalThis.accountQuizFixtures = {
+  bank: JSON.parse(readFileSync('lib/question-bank.json','utf8')),
+  clues: JSON.parse(readFileSync('lib/question-clues.json','utf8')),
+  sources: JSON.parse(readFileSync('lib/question-clue-sources.json','utf8')),
+};
+const gameSource=readFileSync('lib/game.ts','utf8')
+  .replace("import questionBank from './question-catalogue';",'const questionBank=globalThis.accountQuizFixtures.bank;')
+  .replace("import questionClues from './question-clues.json';",'const questionClues=globalThis.accountQuizFixtures.clues;')
+  .replace("import clueSources from './question-clue-sources.json';",'const clueSources=globalThis.accountQuizFixtures.sources;');
 const gameURI=uri(compile(gameSource)),analyticsURI=uri(compile(readFileSync('lib/analytics.ts','utf8').replace("'./game'",JSON.stringify(gameURI)))),profileURI=uri(compile(readFileSync('lib/profile.ts','utf8'))),themesURI=uri(compile(readFileSync('lib/themes.ts','utf8'))),authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
-const dailyURI=uri(compile(readFileSync('lib/daily.ts','utf8').replace("'./game'",JSON.stringify(gameURI)).replace("import clues from './question-clues.json';",'const clues='+readFileSync('lib/question-clues.json','utf8')+';')));
+const dailyURI=uri(compile(readFileSync('lib/daily.ts','utf8').replace("'./game'",JSON.stringify(gameURI)).replace("import clues from './question-clues.json';",'const clues=globalThis.accountQuizFixtures.clues;')));
 const friendsURI=uri(compile(readFileSync('lib/friends.ts','utf8').replace("'./themes'",JSON.stringify(themesURI)).replace("'./profile'",JSON.stringify(profileURI))));
 const privacyURI=uri(compile(readFileSync('lib/privacy.ts','utf8').replace("'./account-identity'",JSON.stringify(identityURI)).replace("'./economy'",JSON.stringify(economyURI)).replace("'./daily'",JSON.stringify(calendarURI)).replace("'./analytics'",JSON.stringify(analyticsURI)).replace("'./game'",JSON.stringify(gameURI))));
 const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+f,'utf8'));

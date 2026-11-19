@@ -1,36 +1,161 @@
 'use client';
-import {useEffect,useState} from 'react';
-import {QuizOrder,QuizAssociations} from './QuizManipulation';
+import {useEffect, useRef, useState} from 'react';
+import {QuizOrder, QuizAssociations} from './QuizManipulation';
+import GuessFeedback, {type Feedback} from './GuessFeedback';
 import tunes from '../../lib/quiz-tunes.json';
 import {QUIZ_FORMATS} from '../../lib/quiz-formats';
-export type QuizPrompt={sources?:string[];id:string;type:string;prompt:string;visual?:string;tiles?:string[][];tune?:string;src?:string;options?:string[];items?:string[];pairLabels?:string[];pairOptions?:string[];unit?:string;tolerance?:number;explain?:string};
-type Props={question:QuizPrompt;roundKey:string;remaining:number;disabled:boolean;sound:boolean;context:()=>AudioContext|null;onAnswer:(text:string)=>Promise<void>;reveal?:boolean;answer?:string};
-export default function QuizQuestion({question:q,roundKey,remaining,disabled,sound,context,onAnswer,reveal,answer}:Props){
- const [number,setNumber]=useState(''),[audioError,setAudioError]=useState('');
- useEffect(()=>{setNumber('');},[roundKey]);
- async function listen(){
-  try{
-   const ac=context();if(!ac)throw Error('Le son est indisponible sur ce navigateur.');await ac.resume();
-   if(ac.state!=='running')throw Error('Active le son pour écouter la mélodie.');
-   const tune=(tunes as Record<string,{bpm:number;notes:(string|number)[][]}>)[q.tune||''];if(!tune)return;
-   stop();let at=ac.currentTime+.03;
-   for(const [note,beats] of tune.notes){const match=String(note).match(/^([A-G])([#b]?)(\d)$/)!;const semitone=({C:0,D:2,E:4,F:5,G:7,A:9,B:11} as Record<string,number>)[match[1]]+(match[2]==='#'?1:match[2]==='b'?-1:0);const duration=60/tune.bpm*Number(beats);const oscillator=ac.createOscillator(),gain=ac.createGain();oscillator.type='triangle';oscillator.frequency.value=440*2**((((Number(match[3])+1)*12+semitone)-69)/12);gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.12,at+.015);gain.gain.exponentialRampToValueAtTime(.001,at+duration*.88);oscillator.connect(gain);gain.connect(ac.destination);oscillator.start(at);oscillator.stop(at+duration);voices.push(oscillator);at+=duration;}
-   setAudioError('');
-  }catch(e){setAudioError((e as Error).message);}
- }
- const [voices]=useState<OscillatorNode[]>([]);
- function stop(){for(const voice of voices.splice(0))try{voice.stop();voice.disconnect();}catch{}}
- useEffect(()=>{if(q.tune&&sound&&!reveal&&!disabled)void listen();return stop;},[roundKey,reveal,disabled]);
- const locked=disabled||reveal;
- return <div className="quiz-question"><div className="category-chip">{QUIZ_FORMATS[q.type]||q.type}</div><h2>{q.prompt}</h2>
- {q.visual&&<div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
- {q.tiles&&<div className="quiz-tiles">{q.tiles.map((tile,i)=><span key={i} aria-label={'Élément '+(i+1)+' du rébus'}>{tile[0]}</span>)}</div>}
- {q.src&&<img className="quiz-image" src={q.src} alt="Image à identifier" />}
- {q.tune&&<><button type="button" className="quiz-listen" onClick={()=>void listen()}>♫ Écouter la mélodie</button><p>Mélodie rejouée · le chrono reste commun au salon.</p>{audioError&&<p role="alert">{audioError}</p>}</>}
- {q.options&&<div className="quiz-options">{q.options.map((option,i)=><button key={option} disabled={locked} onClick={()=>void onAnswer(option)}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div>}
- {q.type==='order'&&<QuizOrder key={roundKey} items={q.items||[]} locked={!!locked} onAnswer={onAnswer}/>}
- {q.type==='match'&&<QuizAssociations key={roundKey} labels={q.pairLabels||[]} options={q.pairOptions||[]} locked={!!locked} onAnswer={onAnswer}/>}
- {q.type==='estimate'&&<form className="quiz-estimate" onSubmit={e=>{e.preventDefault();if(number.trim())void onAnswer(number);}}><label>Ton estimation en {q.unit}<input aria-label="Ton estimation" inputMode="decimal" value={number} disabled={locked} onChange={e=>setNumber(e.target.value)} required maxLength={20}/></label><span>Tolérance ± {q.tolerance} {q.unit}</span><button className="primary" disabled={locked||!number.trim()}>Valider</button></form>}
- {reveal?<div className="quiz-correction" role="status"><h3>{answer}</h3><p>{q.explain}</p>{q.sources&&<div className="quiz-sources">{q.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer">Source {q.sources!.length>1?i+1:""} ↗</a>)}<small>Questions adaptées des sources citées · Wikipédia / Wiktionnaire, contributeurs, CC BY-SA 4.0 ; descriptions Wikidata, CC0.</small></div>}</div>:<p>{disabled?'Réponse enregistrée. Les autres joueurs terminent leur question.':q.options?'Choisis une réponse.':!['order','match','estimate'].includes(q.type)?'Écris ta réponse dans le fil du salon.':''}</p>}
- </div>;
+
+export type QuizPrompt = {
+  sources?: string[]; id: string; type: string; prompt: string; visual?: string;
+  tune?: string; src?: string; image?: string; imageAlt?: string; audio?: string; audioLabel?: string;
+  options?: string[]; items?: string[]; pairLabels?: string[]; pairOptions?: string[];
+  unit?: string; tolerance?: number; explain?: string; solutionPairs?: string[][]; solutionOrder?: string[];
+};
+type Props = {
+  question: QuizPrompt; roundKey: string; disabled: boolean; sending: boolean; sound: boolean;
+  context: () => AudioContext | null; onAnswer: (text: string) => Promise<void>;
+  reveal?: boolean; answer?: string; feedback: Feedback | null;
+};
+
+function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context: Props['context']}) {
+  const media = useRef<HTMLAudioElement>(null);
+  const voices = useRef<OscillatorNode[]>([]);
+  const generation = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState('');
+  function stop() {
+    generation.current++;
+    media.current?.pause();
+    for (const voice of voices.current.splice(0)) {
+      voice.onended = null;
+      try { voice.stop(); } catch {}
+      voice.disconnect();
+    }
+    setPlaying(false);
+  }
+  async function play(automatic: boolean) {
+    stop();
+    const sequence = generation.current;
+    setError('');
+    try {
+      if (media.current) {
+        media.current.currentTime = 0;
+        await media.current.play();
+      } else {
+        const ac = context();
+        if (!ac) throw new Error('Son indisponible');
+        await ac.resume();
+        if (generation.current !== sequence || ac.state !== 'running') return;
+        const tune = (tunes as Record<string, {bpm: number; notes: (string | number)[][]}>)[q.tune || ''];
+        if (!tune) throw new Error('Extrait indisponible');
+        let at = ac.currentTime + .03;
+        for (const [note, beats] of tune.notes) {
+          const match = String(note).match(/^([A-G])([#b]?)(\d)$/)!;
+          const semitone = ({C:0,D:2,E:4,F:5,G:7,A:9,B:11} as Record<string,number>)[match[1]] +
+            (match[2] === '#' ? 1 : match[2] === 'b' ? -1 : 0);
+          const duration = 60 / tune.bpm * Number(beats);
+          const oscillator = ac.createOscillator(), gain = ac.createGain();
+          oscillator.type = 'triangle';
+          oscillator.frequency.value = 440 * 2 ** (((Number(match[3]) + 1) * 12 + semitone - 69) / 12);
+          gain.gain.setValueAtTime(0, at);
+          gain.gain.linearRampToValueAtTime(.12, at + .015);
+          gain.gain.exponentialRampToValueAtTime(.001, at + duration * .88);
+          oscillator.connect(gain);
+          gain.connect(ac.destination);
+          oscillator.start(at);
+          oscillator.stop(at + duration);
+          voices.current.push(oscillator);
+          at += duration;
+        }
+        const last = voices.current.at(-1);
+        if (last) last.onended = () => setPlaying(false);
+      }
+      if (generation.current === sequence) setPlaying(true);
+    } catch {
+      if (!automatic && generation.current === sequence) setError('Lecture impossible. Réessaie pour écouter.');
+    }
+  }
+  useEffect(() => {
+    const element = media.current;
+    if (sound) void play(true);
+    return () => { element?.pause(); stop(); };
+  }, [q.id, sound]);
+  return <div className="quiz-player">
+    {q.audio && <audio ref={media} src={q.audio} preload="auto" onEnded={() => setPlaying(false)} />}
+    <button type="button" className="quiz-listen" onClick={() => playing ? stop() : void play(false)}>
+      <span aria-hidden="true">{playing ? '■' : '▶'}</span> {playing ? 'Arrêter l’extrait' : q.audioLabel || 'Écouter la mélodie'}
+    </button>
+    {error && <p role="alert">{error}</p>}
+  </div>;
+}
+
+function QuizCorrection({q, answer, pairs, choice}: {q: QuizPrompt; answer?: string; pairs?: string[]; choice?: string}) {
+  const references = q.sources || [];
+  const hasWikimedia = references.some(url => /(?:wikipedia|wiktionary|wikidata)\.org/i.test(url));
+  return <div className="quiz-correction">
+    <span className="category-chip">La réponse</span>
+    {(q.image || q.src) && <img className="quiz-image correction-image" src={q.image || q.src}
+      alt={q.imageAlt || 'Illustration de la manche'}/>}
+    {pairs && q.solutionPairs && <p>{q.solutionPairs.filter((pair,i) => pair[1] === pairs[i]).length} / {q.solutionPairs.length} paires correctes</p>}
+    {choice && choice !== answer && <p>Ton choix : {choice}</p>}
+    {q.solutionPairs ? <ul className="quiz-solutions">{q.solutionPairs.map(([left, right],i) =>
+      <li key={left}><span>{left}</span><span aria-hidden="true">→</span><strong>{right}{pairs && <span className={pairs[i]===right?'quiz-pair-right':'quiz-pair-missed'} aria-label={pairs[i]===right?'Paire trouvée':'Paire manquée'}>{pairs[i]===right?' ✓':' ×'}</span>}</strong></li>)}</ul>
+      : q.solutionOrder ? <ol className="quiz-order-solution">{q.solutionOrder.map(item =>
+      <li key={item}>{item}</li>)}</ol> : <h2>{answer}</h2>}
+    {q.explain && !q.solutionPairs && <p>{q.explain}</p>}
+    {references.length > 0 && <details className="quiz-source-details"><summary>Sources</summary>
+      <div className="quiz-sources">{references.map((url, i) =>
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer">Source {i+1} ↗</a>)}
+      {hasWikimedia && <small>Wikipédia et Wiktionnaire, contributeurs, CC BY-SA 4.0. Descriptions Wikidata, CC0.</small>}</div>
+    </details>}
+  </div>;
+}
+
+export default function QuizQuestion({question: q, roundKey, sending, disabled, sound, context, onAnswer, reveal, answer, feedback}: Props) {
+  const [text, setText] = useState('');
+  const [choice, setChoice] = useState('');
+  const [submittedPairs,setSubmittedPairs] = useState<string[]>();
+  const field = useRef<HTMLInputElement>(null);
+  const estimate = q.type === 'estimate';
+  const written = !q.options && q.type !== 'order' && q.type !== 'match';
+  const locked = disabled || sending;
+  useEffect(() => {
+    if (!disabled && !reveal && written && window.matchMedia('(min-width:901px) and (pointer:fine)').matches &&
+      (document.activeElement === document.body || document.activeElement === field.current)) field.current?.focus({preventScroll:true});
+  }, [roundKey]);
+  useEffect(() => {
+    if (field.current && document.activeElement === field.current && ['close','incorrect'].includes(feedback?.kind || '')) field.current.select();
+  }, [feedback]);
+  if (reveal) return <div className="quiz-question"><QuizCorrection q={q} answer={answer} pairs={disabled ? submittedPairs : undefined} choice={disabled ? choice : undefined}/></div>;
+  const picture = q.image || q.src;
+  return <div className="quiz-question" data-type={q.type}>
+    <span className="category-chip">{QUIZ_FORMATS[q.type] || q.type}</span>
+    <h2>{q.prompt}</h2>
+    {q.visual && q.type !== 'rebus' && <div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
+    {picture && <img className={'quiz-image' + (q.type === 'rebus' ? ' quiz-rebus-image' : '')} src={picture} alt={q.imageAlt || (q.type === 'rebus' ? 'Images du rébus, à lire de gauche à droite' : 'Illustration à identifier')}/>}
+    {(q.tune || q.audio) && <QuizAudio q={q} sound={sound} context={context}/>}
+    {q.options && <div className="quiz-options">{q.options.map((option, i) =>
+      <button key={option} type="button" disabled={locked} aria-pressed={choice === option}
+        onClick={() => {setChoice(option); void onAnswer(option);}}>
+        <b aria-hidden="true">{String.fromCharCode(65+i)}</b><span>{option}</span>
+      </button>)}</div>}
+    {q.type === 'order' && <QuizOrder items={q.items || []} locked={locked} onAnswer={onAnswer}/>}
+    {q.type === 'match' && <QuizAssociations labels={q.pairLabels || []} options={q.pairOptions || []} locked={locked} onAnswer={async value => {
+      setSubmittedPairs(JSON.parse(value) as string[]);
+      await onAnswer(value);
+    }}/>}
+    {written && <form className="quiz-answer" onSubmit={event => {
+      event.preventDefault();
+      if (!locked && text.trim()) void onAnswer(text.trim());
+    }}>
+      <label htmlFor="quiz-answer">{estimate ? 'Ton estimation' + (q.unit ? ' en ' + q.unit : '') : 'Ta réponse'}</label>
+      {estimate && <small>Tolérance ± {q.tolerance} {q.unit}</small>}
+      <div><input id="quiz-answer" ref={field} value={text} onChange={event => setText(event.target.value)}
+        disabled={disabled} readOnly={sending} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false}
+        inputMode={estimate ? 'decimal' : 'text'} enterKeyHint="send" maxLength={estimate ? 20 : 200}/>
+        <button className="primary" disabled={locked || !text.trim()}>Valider</button></div>
+    </form>}
+    {feedback && <GuessFeedback feedback={feedback}/>}
+    {disabled && !feedback && <p role="status">Réponse enregistrée.</p>}
+  </div>;
 }

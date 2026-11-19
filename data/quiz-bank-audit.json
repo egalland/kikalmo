@@ -1,188 +1,170 @@
 {
-  "version": "2026-11-09-quiz-1000",
+  "version": "2026-11-10-quiz-illustrated",
   "targetPerTheme": 1000,
-  "preservedQuiz": 323,
+  "total": 13000,
   "source": "Banque Kikalmo citée : Wikipédia, Wiktionnaire et descriptions Wikidata. Les corrections donnent les pages sources.",
   "license": "Les adaptations des descriptions suivent la licence de la source : CC BY-SA 4.0 ou CC0, voir data/clue-sources.json.",
+  "media": "Illustrations et productions sonores réalisées pour Kikalmo ; affiches réinterprétées et mélodies réarrangées.",
   "themes": {
     "cinema": {
       "total": 1000,
-      "existing": 24,
-      "added": 976,
-      "documentedFacts": 932,
       "formats": {
-        "qcm": 726,
-        "write": 140,
-        "emoji": 2,
+        "qcm": 838,
+        "write": 28,
         "intruder": 1,
         "order": 31,
-        "match": 100
-      }
+        "match": 100,
+        "rebus": 2
+      },
+      "illustrated": 11,
+      "audio": 0
     },
     "people": {
       "total": 1000,
-      "existing": 24,
-      "added": 976,
-      "documentedFacts": 931,
       "formats": {
-        "qcm": 756,
-        "write": 141,
-        "rebus": 2,
+        "qcm": 854,
+        "write": 41,
+        "rebus": 4,
         "order": 1,
         "match": 100
-      }
+      },
+      "illustrated": 4,
+      "audio": 0
     },
     "world": {
       "total": 1000,
-      "existing": 25,
-      "added": 975,
-      "documentedFacts": 871,
       "formats": {
-        "qcm": 854,
-        "write": 37,
-        "rebus": 2,
+        "qcm": 865,
+        "write": 23,
+        "rebus": 5,
         "tf": 1,
         "match": 105,
         "estimate": 1
-      }
+      },
+      "illustrated": 14,
+      "audio": 0
     },
     "animals": {
       "total": 1000,
-      "existing": 23,
-      "added": 977,
-      "documentedFacts": 899,
       "formats": {
-        "qcm": 841,
-        "write": 57,
+        "qcm": 871,
+        "write": 19,
         "tf": 1,
         "estimate": 1,
-        "match": 100
-      }
+        "match": 100,
+        "rebus": 8
+      },
+      "illustrated": 17,
+      "audio": 0
     },
     "videogames": {
       "total": 1000,
-      "existing": 23,
-      "added": 977,
-      "documentedFacts": 984,
       "formats": {
-        "qcm": 727,
-        "write": 140,
-        "emoji": 1,
+        "qcm": 801,
+        "write": 67,
         "intruder": 1,
         "order": 31,
         "match": 100
-      }
+      },
+      "illustrated": 1,
+      "audio": 0
     },
     "series": {
       "total": 1000,
-      "existing": 22,
-      "added": 978,
-      "documentedFacts": 958,
       "formats": {
-        "qcm": 758,
-        "write": 140,
-        "emoji": 1,
+        "qcm": 834,
+        "write": 65,
         "match": 101
-      }
+      },
+      "illustrated": 9,
+      "audio": 0
     },
     "food": {
       "total": 1000,
-      "existing": 25,
-      "added": 975,
-      "documentedFacts": 935,
       "formats": {
-        "qcm": 779,
-        "write": 116,
-        "rebus": 2,
+        "qcm": 824,
+        "write": 66,
+        "rebus": 7,
         "tf": 1,
         "intruder": 1,
         "order": 1,
         "match": 100
-      }
+      },
+      "illustrated": 7,
+      "audio": 0
     },
     "music": {
       "total": 1000,
-      "existing": 30,
-      "added": 970,
-      "documentedFacts": 834,
       "formats": {
-        "qcm": 714,
-        "write": 140,
+        "qcm": 808,
+        "write": 51,
         "tf": 1,
         "match": 137,
         "estimate": 1,
-        "emoji": 1,
-        "audio": 6
-      }
+        "rebus": 2
+      },
+      "illustrated": 2,
+      "audio": 30
     },
     "characters": {
       "total": 1000,
-      "existing": 22,
-      "added": 978,
-      "documentedFacts": 876,
       "formats": {
-        "qcm": 756,
-        "write": 140,
-        "emoji": 1,
-        "match": 103
-      }
+        "qcm": 818,
+        "write": 78,
+        "match": 103,
+        "rebus": 1
+      },
+      "illustrated": 9,
+      "audio": 0
     },
     "expressions": {
       "total": 1000,
-      "existing": 25,
-      "added": 975,
-      "documentedFacts": 927,
       "formats": {
-        "qcm": 755,
-        "write": 140,
-        "rebus": 4,
-        "emoji": 1,
+        "qcm": 826,
+        "write": 65,
+        "rebus": 9,
         "match": 100
-      }
+      },
+      "illustrated": 9,
+      "audio": 0
     },
     "objects": {
       "total": 1000,
-      "existing": 30,
-      "added": 970,
-      "documentedFacts": 937,
       "formats": {
-        "qcm": 750,
-        "write": 141,
-        "rebus": 7,
-        "image": 2,
+        "qcm": 811,
+        "write": 61,
+        "rebus": 28,
         "match": 100
-      }
+      },
+      "illustrated": 30,
+      "audio": 0
     },
     "myths": {
       "total": 1000,
-      "existing": 25,
-      "added": 975,
-      "documentedFacts": 918,
       "formats": {
-        "qcm": 755,
-        "write": 141,
-        "rebus": 2,
+        "qcm": 854,
+        "write": 40,
+        "rebus": 4,
         "intruder": 1,
         "match": 101
-      }
+      },
+      "illustrated": 4,
+      "audio": 0
     },
     "science": {
       "total": 1000,
-      "existing": 25,
-      "added": 975,
-      "documentedFacts": 1075,
       "formats": {
-        "qcm": 800,
-        "write": 96,
-        "rebus": 1,
+        "qcm": 866,
+        "write": 23,
+        "rebus": 8,
         "tf": 1,
         "intruder": 1,
         "order": 1,
         "estimate": 1,
         "match": 99
-      }
+      },
+      "illustrated": 8,
+      "audio": 0
     }
-  },
-  "total": 13000,
-  "added": 12677
+  }
 }
