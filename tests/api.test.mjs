@@ -194,3 +194,19 @@ for(let round=1;round<=10;round++){
 assert.equal(soloSnapshot.phase,'podium');assert.equal(earned(soloReward),6);assert.equal(soloSnapshot.roomCoinProgress.earned,6);
 assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE player=? AND id LIKE 'solo:%'").get(idOf(soloReward)).n,3);
 console.log('Passed coin API: +3 completion after 5 distinct attempted rounds, +1 multiplayer first, solo 3/6/9 thresholds, 13/6 maximums, no AFK/late/left bonus, no duplicate reconnect/concurrent credit, no analytics dependency and private match progress.');
+
+// Majority skip is authoritative and uses the same CAS as game state updates.
+const voteRoom='objects',votePost=(action,cookie,extra={})=>post(action,cookie,{room:voteRoom,...extra});
+const voters=[];for(const name of ['Vote A','Vote B','Vote C','Vote D'])voters.push(await votePost('join','',{name}));
+function setPodium(){const row=sql.prepare('SELECT state FROM rooms WHERE id=?').get(voteRoom),state=JSON.parse(row.state);state.phase='podium';state.round=10;state.game=crypto.randomUUID();state.deadline=now+60000;state.skipVotes=[];state.players.forEach(p=>p.seen=now);sql.prepare('UPDATE rooms SET state=?,revision=revision+1 WHERE id=?').run(JSON.stringify(state),voteRoom);return {game:state.game,round:10};}
+let match=setPodium();
+let vote=await votePost('skip',voters[0].cookie,{...match,skipVotes:voters.map(idOf)});assert.equal(vote.status,200);assert.deepEqual(vote.body.skipVote,{votes:1,required:3,total:4,voted:true});assert.equal(vote.body.skipVotes,undefined,'Raw voter identities never reach the client');
+assert.equal((await votePost('skip',voters[0].cookie,match)).body.skipVote.votes,1,'Duplicate vote is idempotent');
+assert.equal((await votePost('skip',voters[1].cookie,{...match,game:'old-match'})).status,409,'Stale votes refused');
+assert.equal((await votePost('skip','',match)).status,409,'Non-members cannot vote');
+assert.equal((await votePost('skip',voters[1].cookie,match)).body.phase,'podium','Two out of four is not a strict majority');
+const lastVotes=await Promise.all([votePost('skip',voters[2].cookie,match),votePost('skip',voters[2].cookie,match)]);assert.ok(lastVotes.some(r=>r.status===200));let restarted=(await votePost('sync',voters[0].cookie)).body;assert.equal(restarted.phase,'countdown');assert.notEqual(restarted.game,match.game);assert.equal(restarted.skipVote,undefined);assert.equal(restarted.round,0);const nextGame=restarted.game;assert.equal((await votePost('skip',voters[3].cookie,match)).status,409);assert.equal((await votePost('sync',voters[0].cookie)).body.game,nextGame,'Concurrent or delayed votes cannot start a second match');
+match=setPodium();await votePost('skip',voters[0].cookie,match);await votePost('leave',voters[0].cookie);assert.equal((await votePost('sync',voters[1].cookie)).body.skipVote.votes,0,'Departed player vote removed');
+await votePost('skip',voters[1].cookie,match);await votePost('leave',voters[2].cookie);const sole=await votePost('leave',voters[3].cookie);assert.equal(sole.body.phase,'countdown','Departure recalculates strict majority and starts for the remaining solo voter');
+const soloMatch=setPodium();const soloVote=await votePost('skip',voters[1].cookie,soloMatch);assert.equal(soloVote.body.phase,'countdown','Solo needs exactly one vote');
+console.log('Passed majority skip API: membership, stale match guard, strict majority, duplicate/concurrent votes, private voter IDs, departure recalculation, solo and vote reset on new match.');
