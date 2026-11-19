@@ -32,3 +32,15 @@ const {lightBreath,moonShine}=await module('lib/fresco-motion.ts');
 for(let i=0;i<16;i++){let min=1,max=0;for(let t=0;t<90;t+=.05){const n=lightBreath(i,t);min=Math.min(min,n);max=Math.max(max,n);assert.ok(n>=0&&n<=1);assert.ok(Math.abs(n-lightBreath(i,t+1/24))<.01,'Lights must vary gently between frames');assert.ok(Math.abs(n-lightBreath(i,t+1))<.19,'No one-second flash');}assert.ok(max-min>.5,'Slow breathing remains perceptible');}
 for(let t=0;t<100;t+=.1)assert.ok(Math.abs(moonShine(t)-moonShine(t+1))<.09,'Moon shimmer is slow and soft');
 console.log('Slow ambience passed: bounded independent lights, gradual moon shimmer and no rapid flash.');
+
+const {FRESCO_LIGHT_SOURCES,FRESCO_CANDLE_PATCHES}=await module('lib/fresco-lights.ts');
+assert.equal(FRESCO_LIGHT_SOURCES.length,34,'Every registered light and reflective source is rendered');
+assert.equal(new Set(FRESCO_LIGHT_SOURCES.map(l=>l.id)).size,FRESCO_LIGHT_SOURCES.length);
+assert.deepEqual([...new Set(FRESCO_LIGHT_SOURCES.map(l=>l.kind))].sort(),['candle','ember','fairy','lantern','reflection','star','tree','window']);
+assert.equal(FRESCO_LIGHT_SOURCES.filter(l=>l.kind==='window').length,12,'All miniature houses and their distinct windows are covered');
+assert.equal(FRESCO_LIGHT_SOURCES.filter(l=>l.kind==='lantern').length,3);
+assert.equal(FRESCO_CANDLE_PATCHES.length,2);
+assert.ok(new Set(FRESCO_LIGHT_SOURCES.map(l=>l.delay)).size>25,'Sources do not pulse in unison');
+for(const l of FRESCO_LIGHT_SOURCES){assert.ok(l.x>0&&l.x<100&&l.y>0&&l.y<100);assert.ok(l.radius>0&&l.radius<80);assert.ok(l.period>=7.5&&l.period<25,'No rapid blinking');}
+for(const c of FRESCO_CANDLE_PATCHES)assert.ok(c.left>=0&&c.top>=0&&c.left+c.width<=1672&&c.top+c.height<=941);
+console.log('Complete lighting passed: 34 registered sources, all light families, slow independent phases and two aligned candle flames.');
