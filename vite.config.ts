@@ -52,6 +52,8 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    // Keep the large offline catalogues as parsed strings during SSR analysis.
+    json: { stringify: true, namedExports: false },
     server: {
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }

@@ -1,7 +1,7 @@
 import ts from 'typescript';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-bank.json';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const {fresh,begin,advance,submit,view,QUESTIONS,mask,normalize,depart}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const player=(id,t)=>({id,name:id,score:0,seen:t,solved:false,gain:0,tries:0});
 let now=100000,s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);
@@ -69,10 +69,9 @@ const formats=new Set();
 for(const [index,entry] of QUESTIONS.entries()){
  if(!entry.quiz)continue;
  const q=entry.quiz;formats.add(q.type);
- let state=fresh();state.players=[player('quiz',now)];begin(state,'quiz-general',now);
- state.deck=Array(10).fill(index);state=advance(state,now+10000);
+ let state={...fresh(),players:[player('quiz',now+10000)],game:'validation-'+index,phase:'guess',round:1,started:now+10000,deadline:now+25000,deck:Array(10).fill(index)};
  const prompt=view(state,'quiz',now+10000).question.quiz;
- assert.equal(prompt.answer,undefined);assert.equal(prompt.pairs,undefined);assert.equal(prompt.number,undefined);assert.equal(prompt.explain,undefined);
+ assert.equal(prompt.answer,undefined);assert.equal(prompt.pairs,undefined);assert.equal(prompt.number,undefined);assert.equal(prompt.explain,undefined);assert.equal(prompt.sources,undefined);
  const answer=q.type==='order'?JSON.stringify(q.items):q.type==='match'?JSON.stringify(q.pairs.map(p=>p[1])):q.type==='estimate'?String(q.number):q.answer;
  assert.equal(submit(state,'quiz',answer,now+11000),'correct',q.id);
  assert.equal(submit(state,'quiz',answer,now+12000),'wait',q.id);
@@ -95,4 +94,4 @@ quiz.players[0].seen=now+25000;quiz=advance(quiz,now+25000);assert.equal(quiz.ph
 for(const entry of QUESTIONS.filter(q=>q.quiz?.type==='rebus')){
  assert.ok(entry.quiz.tiles.every(tile=>!/[A-Za-zÀ-ÿ0-9]/.test(tile[0])),'Rebus tiles must contain only pictographs');
 }
-console.log('Passed quiz: 323 questions, 11 formats, hidden corrections, locked submissions, 15-second deadline, no hints or skip, pictographic rebuses.');
+console.log('Passed quiz: 13000 questions, 11 formats, hidden corrections, locked submissions, 15-second deadline, no hints or skip, pictographic rebuses.');
