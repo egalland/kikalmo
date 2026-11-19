@@ -511,5 +511,86 @@
       "height": 577
     },
     "sourceSha256": "2f4cd03c1d18c6b5a551682d4f42720f62d9ad77f392f78070386e3de9b57ed1"
+  },
+  {
+    "id": 90,
+    "key": "phoenix",
+    "url": "/puppets/costumes/phoenix.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 329,
+      "y": 262,
+      "width": 364,
+      "height": 314,
+      "pixels": 84833
+    },
+    "bounds": {
+      "x": 29,
+      "y": 8,
+      "width": 966,
+      "height": 1004
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "1f6c35727c419eba6121743d074f43a446a1bae282c7026a256e21518eac6aef"
+  },
+  {
+    "id": 91,
+    "key": "astral",
+    "url": "/puppets/costumes/astral.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 312,
+      "y": 264,
+      "width": 390,
+      "height": 322,
+      "pixels": 95213
+    },
+    "bounds": {
+      "x": 23,
+      "y": 15,
+      "width": 978,
+      "height": 990
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "298ff372f02a4da6cd8cfeec4f557eec830048f088d7fd792a45754e74bb0fc2"
+  },
+  {
+    "id": 92,
+    "key": "aurora",
+    "url": "/puppets/costumes/aurora.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 334,
+      "y": 280,
+      "width": 350,
+      "height": 299,
+      "pixels": 75938
+    },
+    "bounds": {
+      "x": 106,
+      "y": 2,
+      "width": 812,
+      "height": 1015
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "293cf7325be24db6bce4cda76816e2b568a966c1335b47610d06f9db51d94967"
   }
 ]

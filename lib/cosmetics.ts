@@ -89,5 +89,24 @@ export const COSMETICS=[
  {id:77,name:"Maille nuit polaire",kind:'fabric',color:'#375774',currency:'daily',price:2},
  {id:78,name:"Maille pain d’épices",kind:'fabric',color:'#ab754a',currency:'room',price:15},
  {id:79,name:"Maille neige dorée",kind:'fabric',color:'#b49a60',currency:'daily',price:2},
+
+ {id:80,name:'Visage mochi',kind:'premiumFace',color:'#edb87e',currency:'room',price:160},
+ {id:81,name:'Visage longiligne',kind:'premiumFace',color:'#b7c6d8',currency:'room',price:220},
+ {id:82,name:'Visage poire généreuse',kind:'premiumFace',color:'#a7bc79',currency:'room',price:280},
+ {id:83,name:'Visage carré sculpté',kind:'premiumFace',color:'#d0a5c0',currency:'daily',price:35},
+ {id:90,name:'Phénix solaire',kind:'costume',asset:'phoenix',color:'#e39738',currency:'room',price:3600},
+ {id:91,name:'Dragon astral',kind:'costume',asset:'astral',color:'#8074d9',currency:'daily',price:480},
+ {id:92,name:'Souverain des aurores',kind:'costume',asset:'aurora',color:'#6ccab7',currency:'daily',price:650},
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number};
+
+export const ULTIMATE_IDS:number[]=[90,91,92];
+export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
+ 80:{title:'Forme de collection',description:'Joues très rondes et silhouette douce, plus large et plus courte.'},
+ 81:{title:'Forme de collection',description:'Profil étiré, joues fines et grand front. Une silhouette élancée.'},
+ 82:{title:'Forme de collection',description:'Joues généreuses et menton en poire, avec une base plus ample.'},
+ 83:{title:'Forme de collection',description:'Mâchoire large, visage compact et angles arrondis bien marqués.'},
+ 90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Couronne solaire tournante, braises ascendantes et cœur qui pulse. Le feu s’intensifie à la victoire.'},
+ 91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Orbite de constellations, étoiles scintillantes et cristal battant. La constellation s’illumine à la victoire.'},
+ 92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Voiles boréaux mouvants, cristaux suspendus et halo menthe. Une vague de lumière célèbre la victoire.'},
+};
