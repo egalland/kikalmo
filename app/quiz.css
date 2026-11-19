@@ -35,6 +35,28 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
 .quiz-options button:disabled {opacity:.7}
 .quiz-options button:disabled[aria-pressed=true] {opacity:1}
 .quiz-image {width:auto; height:auto; max-width:100%; max-height:clamp(96px,23vh,220px); object-fit:contain; display:block; margin:0 auto 12px; border-radius:10px}
+.quiz-poster-art {
+  display:block; width:100%; height:clamp(168px,38vh,360px); height:clamp(168px,38dvh,360px);
+  object-fit:contain; margin:0 auto 10px;
+}
+.quiz-poster-correction {margin:6px auto 10px; text-align:center}
+.quiz-poster-correction .quiz-poster-art {
+  height:clamp(140px,31vh,300px); height:clamp(140px,31dvh,300px); margin:0 auto 4px;
+}
+.quiz-poster-correction a {display:inline-block; max-width:100%; color:#435b40; font-size:13px; text-decoration:underline; text-underline-offset:2px}
+.quiz-poster-correction a:focus-visible {outline:3px solid #a88133; outline-offset:2px}
+.quiz-poster-correction figcaption {margin:3px auto 0; font-size:12px; line-height:1.3; color:#52604d; overflow-wrap:anywhere}
+@media (max-height:620px) {
+  .quiz-poster-art {height:clamp(112px,30vh,180px);height:clamp(112px,30dvh,180px)}
+}
+.quiz-collection-poster {margin:6px auto 8px; text-align:center}
+.quiz-collection-poster a {display:block; width:100%; color:#435b40; font-size:12px; text-decoration:none}
+.quiz-collection-poster a span {text-decoration:underline; text-underline-offset:2px}
+.quiz-collection-poster a:focus-visible {outline:3px solid #a88133; outline-offset:2px}
+.quiz-collection-poster .quiz-poster-art {margin-bottom:3px}
+.quiz-collection-poster figcaption {font-size:12px; line-height:1.3; margin:4px auto; overflow-wrap:anywhere}
+.quiz-question p.quiz-poster-description {max-width:460px; border:1px solid #c7c9b3; border-radius:10px; padding:10px; margin:4px auto; text-align:left; background:#f8f5eb}
+.quiz-poster-description strong {display:block; font-size:12px; margin-bottom:3px}
 .quiz-rebus-image {max-height:clamp(95px,21vh,190px)}
 .quiz-visual {font-size:clamp(28px,5vw,52px); margin:8px 0}
 .quiz-player {margin:8px auto 12px}
@@ -137,3 +159,5 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
   .quiz-sources small {font-size:10px}
 }
 @media(max-width:600px){.quiz-shortcut {padding:8px; font-size:13px}}
+
+.quiz-collection-original {display:block; margin-top:4px; text-decoration:underline}

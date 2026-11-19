@@ -220,7 +220,7 @@ for(let round=1;round<=10;round++){
  await post('sync',qb.cookie,{room:quizRoom});
  assert.equal(quizSnapshot.phase,'guess');assert.equal(quizSnapshot.round,round);
  assert.equal(quizSnapshot.question.quiz.type,'qcm');assert.equal(quizSnapshot.question.quiz.options.length,4);
- assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);const duration=quizSnapshot.question.quiz.audio?25000:quizSnapshot.question.quiz.image?20000:15000;
+ assert.equal(quizSnapshot.question.quiz.answer,undefined);assert.equal(quizSnapshot.question.quiz.explain,undefined);const duration=quizSnapshot.question.quiz.audio?25000:(quizSnapshot.question.quiz.image||quizSnapshot.question.quiz.poster)?20000:15000;
  assert.equal(quizSnapshot.roundDurationMs,duration);assert.equal(quizSnapshot.deadline-quizSnapshot.serverNow,duration);
  const saved=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get(quizRoom).state),question=QUESTIONS[saved.deck[round-1]];
  now+=1000;

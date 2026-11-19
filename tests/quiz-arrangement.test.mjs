@@ -93,8 +93,8 @@ try{
 console.log('Passed touch ordering: captured drag, row-gap hit, unrelated pointer cancellation, timer re-render, adjacent arrows, two-tap placement and submitted order.');
 
 // A written answer belongs to the question card for every supported media type.
-function componentUrl(file, deps) {
- let output = ts.transpileModule(readFileSync(file,'utf8'), {
+function componentUrl(file, deps, extraExports = '') {
+ let output = ts.transpileModule(readFileSync(file,'utf8') + extraExports, {
   compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},
  }).outputText;
  for(const [key,url] of Object.entries(deps)) output=output.replaceAll("'"+key+"'",JSON.stringify(url)).replaceAll(JSON.stringify(key),JSON.stringify(url));
@@ -102,11 +102,12 @@ function componentUrl(file, deps) {
 }
 const reactImports = {'react/jsx-runtime':import.meta.resolve('react/jsx-runtime'),react:import.meta.resolve('react')};
 const feedback = componentUrl('app/components/GuessFeedback.tsx', {...reactImports,'lucide-react':import.meta.resolve('lucide-react')});
-const quizUrl = componentUrl('app/components/QuizQuestion.tsx', {
+const questionDeps = {
  ...reactImports,'./GuessFeedback':feedback,'./QuizManipulation':'data:text/javascript;base64,'+Buffer.from(js).toString('base64'),
  '../../lib/quiz-tunes.json':'data:text/javascript,export%20default%20%7B%7D',
  '../../lib/quiz-formats':moduleUrl(readFileSync('lib/quiz-formats.ts','utf8')),
-});
+};
+const quizUrl = componentUrl('app/components/QuizQuestion.tsx',questionDeps);
 const {default:QuizQuestion}=await import(quizUrl);
 function renderQuestion(shape, props={}) {
  return renderToStaticMarkup(createElement(QuizQuestion,{
@@ -131,3 +132,50 @@ assert.doesNotMatch(choices,/<input\b/);
 assert.equal((choices.match(/aria-pressed="false"/g)||[]).length,4);
 assert.match(choices,/<audio\b/);
 console.log('Passed question inputs: a single field on every written format, native decimal keyboard, no competing field for QCM, no active form in the correction.');
+
+const poster = {type:'write',poster:true,image:'/quiz/posters/opaque-front.webp',imageAlt:'Deux personnages',
+ revealImage:'/quiz/posters/opaque-back.webp',imageCredit:'Atelier du film',sources:['https://example.org/show-title']};
+const before = renderQuestion(poster);
+assert.match(before,/class="quiz-poster-art"/);assert.ok(before.includes(poster.image));
+for (const clue of [poster.revealImage,poster.imageCredit,...poster.sources]) assert.ok(!before.includes(clue));
+const unveiled = renderQuestion(poster,{reveal:true,answer:'Un film'});
+assert.match(unveiled,/<figure class="quiz-poster-correction">/);
+assert.ok(unveiled.includes('href="'+poster.revealImage+'"'));
+assert.match(unveiled,/<figcaption>Atelier du film<\/figcaption>/);
+assert.ok(unveiled.includes('src="'+poster.revealImage+'"'));assert.ok(!unveiled.includes(poster.image));
+const missingOriginal=renderQuestion({...poster,revealImage:undefined},{reveal:true,answer:'Un film'});
+assert.ok(missingOriginal.includes('src="'+poster.image+'"'));assert.ok(!missingOriginal.includes('Agrandir l’affiche originale'));
+const normalImage=renderQuestion({type:'image',image:'/quiz/plain.webp'},{reveal:true,answer:'Réponse'});
+assert.match(normalImage,/quiz-image correction-image/);assert.ok(!normalImage.includes('quiz-poster-correction'));
+console.log('Passed poster rounds: only masked art while playing, original and attribution after reveal, fallback and ordinary image display.');
+
+const sourceCard={type:'qcm',poster:true,posterCard:'opaque-824',posterPublisher:'Musée du cinéma',
+ sources:['https://example.org/collection.pdf#page=8'],imageAlt:'Deux silhouettes surgissent du brouillard.',imageCredit:'Peinture de l’artiste',options:['Un','Deux','Trois','Quatre']};
+const card=renderQuestion(sourceCard);
+assert.ok(card.includes('href="/quiz/collections/opaque-824/source"'));
+assert.ok(card.includes('src="/quiz/collections/opaque-824/apercu"'));
+assert.match(card,/referrerPolicy="no-referrer"/i);
+assert.ok(card.includes(sourceCard.posterPublisher));assert.ok(!card.includes(sourceCard.imageCredit));assert.ok(!card.includes(sourceCard.sources[0]));
+assert.equal((card.match(/aria-pressed="false"/g)||[]).length,4);
+const externalCorrection=renderQuestion(sourceCard,{reveal:true,answer:'Un'});
+assert.ok(externalCorrection.includes(sourceCard.imageCredit));assert.ok(externalCorrection.includes(sourceCard.posterPublisher));
+assert.ok(externalCorrection.includes('href="/quiz/collections/opaque-824/source"'));
+assert.ok(externalCorrection.includes('class="quiz-collection-original" href="'+sourceCard.sources[0]+'"'));
+
+// Trigger the actual image error callback, as when a publisher blocks external
+// thumbnails. Players still receive the clue locally and can open the collection.
+const fallbackHooks=moduleUrl(`
+ export const useState=()=>[globalThis.cardPreviewFailed, state=>{globalThis.cardPreviewFailed=state;}];
+ export const useRef=()=>({current:null}); export const useEffect=()=>{};
+`);
+const fallbackModule=componentUrl('app/components/QuizQuestion.tsx',{...questionDeps,react:fallbackHooks},'\nexport {CollectionPoster};');
+const {CollectionPoster}=await import(fallbackModule);
+try {
+ const initialCard=CollectionPoster({q:sourceCard});
+ const initialImage=initialCard.props.children[0].props.children[0];assert.equal(initialImage.type,'img');
+ initialImage.props.onError();
+ const offline=renderToStaticMarkup(CollectionPoster({q:sourceCard}));
+ assert.ok(offline.includes(sourceCard.imageAlt));assert.ok(offline.includes('Aperçu indisponible'));
+ assert.ok(offline.includes('href="/quiz/collections/opaque-824/source"'));assert.ok(!offline.includes('<img'));
+} finally {delete globalThis.cardPreviewFailed;}
+console.log('Passed playable external poster cards and accessible local fallback after an image error.');

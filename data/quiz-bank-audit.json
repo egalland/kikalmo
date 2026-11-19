@@ -1,22 +1,22 @@
 {
-  "version": "2026-11-10-quiz-ecoute",
+  "version": "2026-11-10-quiz-affiches",
   "targetPerTheme": 1000,
   "total": 13000,
   "source": "Banque Kikalmo citée : Wikipédia, Wiktionnaire et descriptions Wikidata. Les corrections donnent les pages sources.",
   "license": "Les adaptations des descriptions suivent la licence de la source : CC BY-SA 4.0 ou CC0, voir data/clue-sources.json.",
-  "media": "Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt.",
+  "media": "Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt. Les affiches d’exploitation renvoient à leurs notices. Les aperçus ghanéens sont fournis par les collections liées.",
   "themes": {
     "cinema": {
       "total": 1000,
       "formats": {
-        "qcm": 838,
-        "write": 28,
+        "qcm": 832,
+        "write": 34,
         "intruder": 1,
         "order": 31,
         "match": 100,
         "rebus": 2
       },
-      "illustrated": 11,
+      "illustrated": 30,
       "audio": 0
     },
     "people": {
