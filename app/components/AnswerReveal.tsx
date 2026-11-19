@@ -24,7 +24,7 @@ export default function AnswerReveal({question,label,art,onImageError}:{question
   </div>
   {hasImage&&<dialog className="answer-image-dialog" ref={dialog} aria-label={'Illustration : '+question?.answer} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
    <form method="dialog"><button autoFocus type="submit" className="answer-image-close" aria-label="Fermer l’illustration"><X size={22}/></button></form>
-   <img referrerPolicy="no-referrer" src={art!.url!} alt={question?.answer||'Illustration de la réponse'}/><p>{question?.answer}</p>
+   <img referrerPolicy="no-referrer" src={art!.url!} alt={question?.answer||'Illustration de la réponse'}/><p>{question?.answer}</p>{art?.page&&<a className="image-credit" href={art.page} target="_blank" rel="noreferrer">Image : source et crédits ↗</a>}
   </dialog>}
  </div>;
 }
