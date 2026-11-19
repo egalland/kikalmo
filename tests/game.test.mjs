@@ -1,8 +1,12 @@
 import ts from 'typescript';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const js=ts.transpileModule(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
-const {fresh,begin,advance,submit,view,QUESTIONS,mask,normalize,depart}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const source=readFileSync('lib/game.ts','utf8')
+ .replace("import questionBank from './question-catalogue';", "import {readFileSync} from 'node:fs';const questionBank=JSON.parse(readFileSync('lib/question-bank.json','utf8'));")
+ .replace("import questionClues from './question-clues.json';", "const questionClues=JSON.parse(readFileSync('lib/question-clues.json','utf8'));")
+ .replace("import clueSources from './question-clue-sources.json';", "const clueSources=JSON.parse(readFileSync('lib/question-clue-sources.json','utf8'));");
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
+const {fresh,begin,advance,submit,view,QUESTIONS,mask,normalize,depart,personalRecap,restoreMatchPlayer}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const player=(id,t)=>({id,name:id,score:0,seen:t,solved:false,gain:0,tries:0});
 let now=100000,s=fresh();s.players=[player('alice',now),player('bob',now)];begin(s,'cinema',now);
 assert.equal(s.deck.length,10);assert.equal(new Set(s.deck).size,10);assert.ok(s.deck.every(i=>QUESTIONS[i].theme==='cinema'));
@@ -19,6 +23,100 @@ assert.equal(s.round,10);s.players=[];s=advance(s,now);assert.equal(s.phase,'emp
 s=fresh();s.players=[player('disconnected',now-12001)];begin(s,'general',now);s=advance(s,now);assert.ok(s.vacancy);assert.equal(advance(s,now+10000).phase,'empty');
 assert.equal(normalize('Léonard DE Vinci !'),normalize('Leonard de Vinci'));assert.equal(mask('Bonjour à vous !'),'BNJR À VS !');
 console.log('Passed: hidden answers, scoring, duplicate answers, late join, early reveal, all 10 rounds, podium, empty rooms, disconnected players, normalization.');
+
+// A recap is personal, covers only the rounds offered to the player and survives reconnecting.
+{
+ const start=100000;
+ const word=QUESTIONS.findIndex(row=>!row.quiz);
+ const pairs=QUESTIONS.findIndex(row=>row.quiz?.type==='match');
+ const order=QUESTIONS.findIndex(row=>row.quiz?.type==='order');
+ const a='aaaaaaaa-private',b='bbbbbbbb-private',late='cccccccc-private';
+ const game={...fresh(),game:'private-recap',phase:'countdown',deadline:start,
+  players:[{...player(a,start),name:'A'},{...player(b,start),name:'B'}],deck:[word,pairs,order,...Array(7).fill(word)]};
+ const tick=at=>{game.players.forEach(p=>p.seen=at);advance(game,at);};
+ const inspect=(id,at)=>JSON.parse(JSON.stringify(view(game,id,at)));
+ tick(start);
+ assert.equal(inspect(a,start).recap,undefined);
+ assert.equal(submit(game,a,QUESTIONS[word].answer,start+1500),'correct');
+ assert.equal(submit(game,b,'aucune idée',start+3000),'incorrect');
+ tick(start+3000);
+ assert.equal(inspect(a,start+3000).matchRounds,undefined);
+ assert.ok(!JSON.stringify(inspect(a,start+3000)).includes(b));
+ assert.equal(personalRecap(game,a),undefined);
+ depart(game,a,start+4000);
+ const restored=player(a,start+5000);
+ restoreMatchPlayer(game,restored);game.players.push(restored);
+ assert.equal(restored.score,946);
+ assert.equal(submit(game,a,QUESTIONS[word].answer,start+5500),'wait');
+ tick(game.deadline);
+ assert.equal(inspect(a,game.deadline).recap,undefined);
+ game.players.push(player(late,game.deadline));
+ tick(game.deadline);
+ assert.equal(game.round,2);
+ depart(game,b,game.started+1);
+ const expected=QUESTIONS[pairs].quiz.pairs.map(pair=>pair[1]);
+ assert.equal(submit(game,late,JSON.stringify(expected),game.started+6000),'correct');
+ for(let round=2;round<=10;round++){
+  tick(game.deadline);
+  tick(game.deadline);
+ }
+ assert.equal(game.phase,'podium');
+ const own=inspect(a,game.deadline).recap.rounds;
+ assert.equal(own.length,10);
+ assert.deepEqual(own[0],{round:1,prompt:mask(QUESTIONS[word].answer),solution:QUESTIONS[word].answer,solved:true,points:946,elapsedMs:1500});
+ assert.deepEqual(own[1],{round:2,prompt:QUESTIONS[pairs].quiz.prompt,solution:QUESTIONS[pairs].answer,solved:false,points:0,elapsedMs:null});
+ assert.equal(own[2].solution,QUESTIONS[order].answer);
+ const lateRounds=inspect(late,game.deadline).recap.rounds;
+ assert.deepEqual(lateRounds.map(row=>row.round),[2,3,4,5,6,7,8,9,10]);
+ assert.equal(lateRounds[0].elapsedMs,6000);
+ assert.equal(personalRecap(game,b).rounds.length,2,'A departed player keeps only played rounds for the private archive');
+ assert.equal(inspect('spectator',game.deadline).recap,undefined);
+ game.players.push(player('podium-observer',game.deadline));
+ assert.equal(inspect('podium-observer',game.deadline).recap,undefined);
+ begin(game,'general',game.deadline);
+ assert.equal(game.matchRounds,undefined);
+ assert.equal(inspect(a,game.deadline).recap,undefined);
+}
+// Empty-room grace pauses the answer timer, and reconnecting cannot unlock a submitted quiz.
+{
+ const start=100000,id='returning';
+ const index=QUESTIONS.findIndex(entry=>entry.quiz?.type==='qcm');
+ const quiz=QUESTIONS[index].quiz;
+ const state={...fresh(),game:'paused-game',phase:'guess',round:10,deck:Array(10).fill(index),
+  started:start,deadline:start+15000,players:[player(id,start)]};
+ advance(state,start);
+ depart(state,id,start+1000);
+ const again=player(id,start+7000);
+ restoreMatchPlayer(state,again);
+ state.players.push(again);
+ advance(state,start+7000);
+ assert.equal(submit(state,id,quiz.answer,start+8000),'correct');
+ advance(state,start+8000);
+ again.seen=start+13000;
+ advance(state,start+13000);
+ assert.equal(personalRecap(state,id).rounds[0].elapsedMs,2000);
+
+ const other=player('other',start);
+ const retry={...fresh(),game:'qcm-lock',phase:'guess',round:1,deck:[index],
+  started:start,deadline:start+15000,players:[player(id,start),other]};
+ advance(retry,start);
+ assert.equal(submit(retry,id,quiz.options.find(option=>option!==quiz.answer),start+100),'incorrect');
+ depart(retry,id,start+200);
+ const returned=player(id,start+300);
+ restoreMatchPlayer(retry,returned);
+ retry.players.push(returned);
+ assert.equal(submit(retry,id,quiz.answer,start+500),'wait');
+}
+// An older in-flight room can recover a known outcome without inventing missing times or rounds.
+{
+ const tick=123456, id='legacy', index=QUESTIONS.findIndex(q=>!q.quiz);
+ const s={...fresh(),game:'legacy-game',phase:'guess',round:10,deck:Array(10).fill(index),started:tick-5000,deadline:tick+10000,
+  players:[{...player(id,tick),score:2000,solved:true,gain:800,tries:1}]};
+ advance(s,tick);advance(s,tick+5000);
+ const recap=personalRecap(s,id);
+ assert.deepEqual(recap.rounds.map(r=>[r.round,r.points,r.elapsedMs]),[[10,800,null]]);
+}
+console.log('Passed personal recap: private podium, exact time and score, late joins, spectators, reconnect, missed solutions, legacy matches and match reset.');
 
 // A player leaving a populated room never pauses the others.
 s=fresh();s.players=[player('one',now),player('two',now)];begin(s,'cinema',now);

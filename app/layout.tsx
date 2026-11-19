@@ -27,6 +27,7 @@ import './lobby-wide.css';
 import './mobile-header.css';
 import './mobile-room-input.css';
 import './mobile-results.css';
+import './personal-recap.css';
 import './mobile-room-players.css';
 import './reports.css';
 import './quiz.css';

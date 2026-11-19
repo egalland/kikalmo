@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import test from 'node:test';
+import { renderToStaticMarkup as markup } from 'react-dom/server';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+
+// Drive the page's event handlers and effects with deterministic API responses.
+function harness() {
+  let slots = [], cursor = 0;
+  const effects = [];
+  const hooks = {
+    useState(value) {
+      const i = cursor++;
+      if (!(i in slots)) slots[i] = value;
+      return [slots[i], next => { slots[i] = typeof next === 'function' ? next(slots[i]) : next; }];
+    },
+    useEffect(run, dependencies) {
+      const i = cursor++;
+      if (slots[i]?.every((value, j) => Object.is(value, dependencies[j]))) return;
+      slots[i] = dependencies;
+      effects.push(run);
+    },
+    useRef(value) { return slots[cursor++] ??= { current: value }; },
+    useId() { return 'test-' + cursor++; },
+  };
+  return {
+    hooks,
+    render(component, props) { cursor = 0; return component(props); },
+    reset() { slots = []; cursor = 0; effects.length = 0; },
+    async flush() { effects.splice(0).forEach(run => run()); await new Promise(resolve => setImmediate(resolve)); },
+  };
+}
+
+function load(path, modules, fetch) {
+  const source = ts.transpileModule(readFileSync(path, 'utf8'), {
+    fileName: path,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const exports = {};
+  const imports = name => name.endsWith('.css') ? {} : (modules[name] ?? require(name));
+  new Function('require', 'exports', 'fetch', 'document', 'requestAnimationFrame', 'window', source)(
+    imports, exports, fetch, { body: {} }, () => {}, { setTimeout, clearTimeout },
+  );
+  return exports;
+}
+
+function elements(node) {
+  if (Array.isArray(node)) return node.flatMap(elements);
+  if (!node || typeof node !== 'object') return [];
+  return [node, ...elements(node.props?.children)];
+}
+
+const fixture = (room, game, rank) => ({
+  room, game, rank, score: 4, endedAt: Date.UTC(2026, 10, 20, 20),
+  recap: { rounds: [
+    { round: 2, prompt: 'LP', solution: 'Loup', solved: true, points: 4, elapsedMs: 2150 },
+    { round: 5, prompt: 'QG', solution: 'Quartier général', solved: false, points: 0, elapsedMs: null },
+  ] },
+});
+
+test('history retries failed requests, shows empty results and opens word and quiz reports', async () => {
+  const words = fixture('animals', 'words-match', 2), quiz = fixture('quiz-animals', 'quiz-match', 1);
+  const pages = [
+    { ok: false },
+    Response.json({ page: 1, pages: 1, total: 0, matches: [] }),
+    Response.json({ page: 1, pages: 1, total: 2, matches: [words, quiz] }),
+  ];
+  const requests = [], reports = [];
+  async function api(url, options) {
+    if (url === '/api/reports') {
+      reports.push(JSON.parse(options.body));
+      return Response.json({});
+    }
+    requests.push(url);
+    return pages.shift();
+  }
+  const page = harness(), report = harness();
+  const ReportControl = load('app/components/ReportControl.tsx', {
+    react: report.hooks, 'react-dom': { createPortal: child => child },
+    '../../lib/reporting': load('lib/reporting.ts', {}, api),
+  }, api).default;
+  const history = load('app/historique/page.tsx', {
+    react: page.hooks, 'next/link': { default: 'a' }, '../../lib/themes': load('lib/themes.ts', {}, api),
+    '../components/AccountProvider': { useAccount: () => ({ ready: true, scope: 'my-account' }) },
+    '../components/PersonalRecap': load('app/components/PersonalRecap.tsx', {}, api),
+    '../components/ReportControl': { default: ReportControl },
+  }, api).default;
+
+  const list = elements(history()).find(el => el.key === 'my-account').type;
+  assert.match(markup(page.render(list)), /Chargement de vos parties/);
+  await page.flush();
+  const error = page.render(list);
+  assert.match(markup(error), /role="alert"/);
+  elements(error).find(el => el.type === 'button' && el.props.children === 'Réessayer').props.onClick();
+  page.render(list);
+  await page.flush();
+  assert.match(markup(page.render(list)), /Aucune partie pour le moment/);
+
+  page.reset();
+  page.render(list);
+  await page.flush();
+  const entries = elements(page.render(list)).filter(el => el.props?.match);
+  assert.deepEqual(requests, Array(3).fill('/api/history?page=1'));
+  assert.equal(entries.length, 2);
+  for (const [index, entry] of entries.entries()) {
+    const { match } = entry.props;
+    page.reset();
+    const closed = page.render(entry.type, entry.props);
+    const summary = markup(closed);
+    assert.match(summary, index === 0 ? /Sans voyelles/ : /Quiz/);
+    assert.match(summary, index === 0 ? /2ᵉ place/ : /1ʳᵉ place/);
+    assert.match(summary, /4 pts/);
+    assert.doesNotMatch(summary, /Votre meilleur coup/);
+    closed.props.onToggle({ currentTarget: { open: true } });
+    const expanded = page.render(entry.type, entry.props);
+    const recap = elements(expanded).find(el => el.props?.roundAction);
+    assert.match(markup(recap), index === 0 ? /1 mot à retrouver/ : /1 question à revoir/);
+    assert.match(markup(recap), /Signaler la question de la manche 2/);
+    assert.match(markup(recap), /Signaler la question de la manche 5/);
+    const round = index === 0 ? 2 : 5;
+    const control = recap.props.roundAction(round);
+    report.reset();
+    const trigger = report.render(control.type, control.props);
+    elements(trigger).find(el => el.props?.['aria-haspopup'] === 'dialog').props.onClick();
+    const open = report.render(control.type, control.props);
+    assert.match(markup(open), new RegExp('Signaler la manche ' + round));
+    await elements(open).find(el => el.type === 'form').props.onSubmit({ preventDefault() {} });
+    assert.match(markup(report.render(control.type, control.props)), /Signalement envoyé/);
+    assert.deepEqual(reports.at(-1), {
+      kind: 'question', room: match.room, game: match.game, round, reason: 'error', detail: '', history: true,
+    });
+  }
+});

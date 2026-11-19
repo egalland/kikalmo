@@ -35,8 +35,15 @@ for(const [id,name,hash] of [[a,'Alice',ha],[b,'Bob',hb]]){
 sql.prepare('INSERT INTO site_visitor_days(id,day,visitor,first_seen,last_seen) VALUES (?,?,?,?,?)').run('visit-a',day,hv,now,now);
 const events=[{kind:'presence',player:ha,at:now,day,hour:'12'},{kind:'presence',player:hb,at:now,day,hour:'12'}];sql.prepare('INSERT INTO analytics_commits VALUES (?,?,?,?,?)').run('shared',now,day,'cinema',JSON.stringify(events));
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('private-credit',a,'room',4,null,now);
+const archived = sql.prepare('INSERT INTO match_history(player,room,game,ended_at,score,recap) VALUES (?,?,?,?,?,?)');
+for(const player of [a,b]) archived.run(player,'cinema','shared-game',now,1,JSON.stringify({rounds:[{solution:'un film',points:1}]}));
+archived.run(a,'cinema','expired-game',now-91*86400000,0,'{"rounds":[]}');
 const cookies=`sv_player=${a}; kk_visitor=${v}; kk_consent=v1-yes`;
-r=await privacy.GET(req(cookies,'GET',null,'/api/privacy?export=1'));assert.equal(r.status,200);const exported=await r.json();assert.equal(exported.progression.length,1);assert.equal(exported.progression[0].delta,4);assert.equal(exported.daily.length,1);assert.equal(exported.daily[0].name,'Alice');assert.equal(exported.sessions.length,1);assert.ok(!JSON.stringify(exported).includes('Bob'));assert.match(r.headers.get('content-disposition'),/attachment/);
+r=await privacy.GET(req(cookies,'GET',null,'/api/privacy?export=1'));assert.equal(r.status,200);const exported=await r.json();assert.equal(exported.guestOutfitScope,await playerHash('guest-outfits:'+a));
+assert.deepEqual(exported.matchHistory.map(m=>m.game),['shared-game']);
+assert.equal(exported.matchHistory[0].recap.rounds[0].solution,'un film');
+assert.equal(sql.prepare('SELECT count(*) AS n FROM match_history WHERE game=?').get('expired-game').n,0);
+assert.equal(exported.progression.length,1);assert.equal(exported.progression[0].delta,4);assert.equal(exported.daily.length,1);assert.equal(exported.daily[0].name,'Alice');assert.equal(exported.sessions.length,1);assert.ok(!JSON.stringify(exported).includes('Bob'));assert.match(r.headers.get('content-disposition'),/attachment/);
 r=await privacy.POST(req(cookies,'POST',{statistics:false}));assert.equal(r.status,200);assert.match(r.headers.get('set-cookie'),/kk_consent=v1-no/);assert.equal(sql.prepare('SELECT count(*) n FROM analytics_sessions WHERE player=?').get(ha).n,0);assert.equal(sql.prepare('SELECT count(*) n FROM analytics_sessions WHERE player=?').get(hb).n,1);assert.equal(sql.prepare('SELECT count(*) n FROM daily_players WHERE player=?').get(a).n,1,'withdrawal must preserve gameplay');
 assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger WHERE player=?').get(a).n,1,'Statistics withdrawal preserves progression');
 const shared=JSON.parse(sql.prepare("SELECT events FROM analytics_commits WHERE id='shared'").get().events);assert.equal(shared.length,1);assert.equal(shared[0].player,hb,'other participant must survive shared-event cleanup');
@@ -50,6 +57,8 @@ const friendExport=await (await privacy.GET(req(cookies,'GET',null,'/api/privacy
 assert.equal(friendExport.friendProfile.code,'AAAAAAAAAAAAAAAA');assert.equal(friendExport.friendships[0].code,'BBBBBBBBBBBBBBBB');assert.ok(!JSON.stringify(friendExport.friendships).includes(b));
 r=await privacy.DELETE(req(cookies,'DELETE'));assert.equal(r.status,200);assert.equal((await r.json()).deleted,true);assert.equal(sql.prepare('SELECT count(*) n FROM daily_players WHERE player=?').get(a).n,0);assert.equal(sql.prepare('SELECT count(*) n FROM daily_players WHERE player=?').get(b).n,1);const after=JSON.parse(sql.prepare("SELECT state FROM rooms WHERE id='cinema'").get().state);assert.deepEqual(after.players.map(p=>p.id),[b]);assert.equal(after.messages.length,1);assert.equal(after.champion,undefined);
 assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger WHERE player=?').get(a).n,0,'Full erasure removes progression');
+assert.equal(sql.prepare('SELECT count(*) AS n FROM match_history WHERE player=?').get(a).n,0);
+assert.equal(sql.prepare('SELECT count(*) AS n FROM match_history WHERE player=?').get(b).n,1);
 assert.equal(sql.prepare('SELECT count(*) n FROM direct_messages WHERE sender=? OR recipient=?').get(a,a).n,0);assert.equal(sql.prepare("SELECT count(*) n FROM direct_messages WHERE id='dm-other'").get().n,1);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_profiles WHERE player=?').get(a).n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_profiles WHERE player=?').get(b).n,1);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_links').get().n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_blocks').get().n,0);
 const c=collector('cinema',now),p={id:a};await c.attach(p,{players:[]},false,false);assert.equal(p.tracking,undefined);assert.equal(c.events.length,0);c.emit('guess_correct',{players:[],deck:[],round:0},p);assert.equal(c.events.length,0);

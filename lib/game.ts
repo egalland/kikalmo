@@ -51,7 +51,50 @@ export const EMOTES=['👏','😂','🤔','🔥','🎉','❤️','👍','👎','
 export type Message={id:string;player:string;name:string;text:string;kind:'guess'|'correct'|'chat'|'emote'|'reveal';game:string;round:number;private:boolean;moderationHidden?:boolean;at?:number;solveRank?:number;result?:'incorrect'|'close'};
 export type CoinProgress={attempts:number[];solo:number[];first:number[];completed?:boolean};
 export type CoinAward={kind:'round'|'solo'|'completion';player:string;game:string;index:number;amount:number};
-export type State={skipVotes?:string[];recentQuestions?:number[];coinProgress?:Record<string,CoinProgress>;vacancy?:{since:number;until:number;players:Player[]};telemetryCommit?:string;telemetryMatchStarted?:number;players:Player[];phase:'empty'|'countdown'|'guess'|'reveal'|'podium';deadline:number;started:number;round:number;deck:number[];game:string;solveCount?:number;champion?:string;messages?:Message[]};
+export type PersonalRecap = {
+ rounds: {round:number; prompt:string; solution:string; solved:boolean; points:number; elapsedMs:number|null}[];
+};
+type MatchRound = {
+ points:number; score:number; tries:number; elapsedMs?:number; answered?:boolean; rank?:number;
+};
+export type State={matchRounds?:Record<string,Record<number,MatchRound>>;skipVotes?:string[];recentQuestions?:number[];coinProgress?:Record<string,CoinProgress>;vacancy?:{since:number;until:number;players:Player[]};telemetryCommit?:string;telemetryMatchStarted?:number;players:Player[];phase:'empty'|'countdown'|'guess'|'reveal'|'podium';deadline:number;started:number;round:number;deck:number[];game:string;solveCount?:number;champion?:string;messages?:Message[]};
+// Presence during the guessing phase counts as a played round, even without a guess.
+// Store only outcomes in the room. Prompts and corrections already live in its fixed deck.
+function rememberRound(s:State,p:Player):MatchRound {
+ const players=s.matchRounds??={};
+ const rounds=players[p.id]??={};
+ return rounds[s.round]??={
+  points:p.solved?p.gain:0, score:p.score, tries:p.tries, answered:p.answered, rank:p.solveRank,
+ };
+}
+
+export function restoreMatchPlayer(s:State,p:Player) {
+ const rounds=s.matchRounds?.[p.id];
+ if(!rounds)return;
+ p.score=Math.max(p.score,...Object.values(rounds).map(round=>round.score));
+ const current=rounds[s.round];
+ if(!current)return;
+ p.solved=current.points>0;
+ p.gain=current.points;
+ p.answered=current.answered;
+ p.solveRank=current.rank;
+ p.tries=current.tries;
+}
+
+export function personalRecap(s:State,id:string):PersonalRecap|undefined {
+ const played=s.matchRounds?.[id];
+ if(s.phase!=='podium'||!played)return;
+ const rounds:PersonalRecap['rounds']=[];
+ for(const [index,questionId] of s.deck.entries()){
+  const round=index+1;
+  const record=played[round];
+  const question=QUESTIONS[questionId];
+  if(!record||!question)continue;
+  rounds.push({round, prompt:question.quiz?.prompt??mask(question.answer), solution:question.answer,
+   solved:record.points>0, points:record.points, elapsedMs:record.elapsedMs??null});
+ }
+ if(rounds.length)return {rounds};
+}
 // Kept with the match, rather than the player object, so reconnecting cannot reset rewards.
 export function roomCoinAwards(before:State,after:State):CoinAward[]{
  if(!after.game||before.game!==after.game)return [];
@@ -67,7 +110,7 @@ export function roomCoinAwards(before:State,after:State):CoinAward[]{
 }
 export const fresh=():State=>({players:[],phase:'empty',deadline:0,started:0,round:0,deck:[],game:''});
 export function begin(s:State,room:string,now:number){
- delete s.vacancy;delete s.coinProgress;delete s.skipVotes;
+ delete s.vacancy;delete s.coinProgress;delete s.skipVotes;delete s.matchRounds;
  const recent=[...new Set([...(s.recentQuestions||[]),...s.deck].reverse())].reverse().filter(i=>Number.isInteger(i)&&!!QUESTIONS[i]).slice(-100);
  // Preserve legacy question indices for active matches; new matches use the reviewed pool.
  const quizRoom=room.startsWith('quiz-');
@@ -174,6 +217,9 @@ export function advance(s:State,now:number){
   delete s.vacancy;
  }
  const previousPhase=s.phase;
+ if(s.phase==='guess')s.players.forEach(p=>rememberRound(s,p));
+ // Legacy rooms may already be revealing when upgraded. Only actual attempts establish participation.
+ if(s.phase==='reveal'&&!s.matchRounds)s.players.filter(p=>p.tries>0||p.solved).forEach(p=>rememberRound(s,p));
  if(s.champion&&!s.players.some(p=>p.id===s.champion))s.champion=undefined;
  if(s.phase==='guess'&&s.players.every(p=>p.solved||p.answered)){s.phase='reveal';s.deadline=now+5000;}
  else if(now>=s.deadline){
@@ -181,6 +227,7 @@ export function advance(s:State,now:number){
   else if(s.phase==='guess'){s.phase='reveal';s.deadline=now+5000;}
   else if(s.phase==='reveal'){s.phase='podium';s.skipVotes=[];s.deadline=now+60000;const winner=[...s.players].sort((a,b)=>b.score-a.score||b.gain-a.gain)[0];s.champion=winner?.score?winner.id:undefined;}
  }
+ if(previousPhase!=='guess'&&s.phase==='guess')s.players.forEach(p=>rememberRound(s,p));
  if(previousPhase==='guess'&&s.phase==='reveal'){
   const question=QUESTIONS[s.deck[s.round-1]];
   if(question)s.messages=[...(s.messages||[]),{id:`reveal:${s.game}:${s.round}`,player:'system',name:'La réponse',text:question.answer,kind:'reveal' as const,game:s.game,round:s.round,private:false,at:now}].slice(-100);
@@ -236,7 +283,46 @@ function quizOptions(options:string[],seed:string){
 }
 function append(s:State,p:Player,text:string,kind:Message['kind'],now:number,privateMessage=false,result?:'incorrect'|'close'){s.messages=[...(s.messages||[]),{id:crypto.randomUUID(),player:p.id.slice(0,8),name:p.name,text,kind,game:s.game,round:s.round,private:privateMessage,at:now,...(result?{result}:{}),...(kind==='correct'?{solveRank:p.solveRank}:{})}].slice(-100);}
 export function communicate(s:State,id:string,text:string,now:number,emote=false){const p=s.players.find(x=>x.id===id);if(!p)return 'wait';if(emote){if(!EMOTES.includes(text as any))return 'invalid';p.reaction={id:crypto.randomUUID(),text,at:now};return 'sent';}if(s.phase==='guess'&&!p.solved&&!p.answered||s.phase==='empty')return 'wait';const clean=text.trim().slice(0,200);if(!clean)return 'wait';append(s,p,clean,'chat',now,s.phase==='guess');return 'sent';}
-export function submit(s:State,id:string,answer:string,now:number){const p=s.players.find(x=>x.id===id);if(s.phase!=='guess'||now>=s.deadline||!p||p.solved||p.answered)return 'wait';const q=QUESTIONS[s.deck[s.round-1]];const result=q.quiz?matchQuiz(answer,q.quiz):matchAnswer(answer,q);if(q.quiz&&(['qcm','intruder','tf','order','match','estimate'].includes(q.quiz.type)&&result!=='invalid'))p.answered=true;if(result==='invalid')return result;p.tries++;let coins:CoinProgress|undefined;if(normalize(answer)){s.coinProgress??={};coins=s.coinProgress[id]??={attempts:[],solo:[],first:[]};if(!coins.attempts.includes(s.round))coins.attempts.push(s.round);}if(result==='correct'){s.solveCount=(s.solveCount??s.players.filter(x=>x.solved).length)+1;p.solveRank=s.solveCount;if(coins){if(s.players.length===1){if(!coins.solo.includes(s.round)&&!coins.first.includes(s.round))coins.solo.push(s.round);}else if(p.solveRank===1&&!coins.first.includes(s.round)&&!coins.solo.includes(s.round))coins.first.push(s.round);}p.solved=true;p.gain=Math.max(100,Math.round(1000-900*Math.max(0,now-s.started)/(s.deadline-s.started||ROUND_DURATION_MS)));p.score+=p.gain;append(s,p,(p.solveRank===1?'a trouvé en premier ! +':'a trouvé ! +')+p.gain+' points','correct',now);return 'correct';}if(!q.quiz)append(s,p,answer.trim().slice(0,200),'guess',now,false,result as 'incorrect'|'close');return result;}
+export function submit(s:State,id:string,answer:string,now:number){
+ const p=s.players.find(x=>x.id===id);
+ if(s.phase!=='guess'||now>=s.deadline||!p||p.solved||p.answered)return 'wait';
+ const q=QUESTIONS[s.deck[s.round-1]];
+ const result=q.quiz?matchQuiz(answer,q.quiz):matchAnswer(answer,q);
+ if(result==='invalid')return result;
+ if(q.quiz&&['qcm','intruder','tf','order','match','estimate'].includes(q.quiz.type))p.answered=true;
+ p.tries++;
+ const record=rememberRound(s,p);
+ record.tries=p.tries;
+ record.answered=p.answered;
+
+ let coins:CoinProgress|undefined;
+ if(normalize(answer)){
+  s.coinProgress??={};
+  coins=s.coinProgress[id]??={attempts:[],solo:[],first:[]};
+  if(!coins.attempts.includes(s.round))coins.attempts.push(s.round);
+ }
+ if(result!=='correct'){
+  if(!q.quiz)append(s,p,answer.trim().slice(0,200),'guess',now,false,result as 'incorrect'|'close');
+  return result;
+ }
+
+ s.solveCount=(s.solveCount??s.players.filter(x=>x.solved).length)+1;
+ p.solveRank=s.solveCount;
+ if(coins&&!coins.solo.includes(s.round)&&!coins.first.includes(s.round)){
+  if(s.players.length===1)coins.solo.push(s.round);
+  else if(p.solveRank===1)coins.first.push(s.round);
+ }
+ const elapsedMs=Math.max(0,now-s.started);
+ p.solved=true;
+ p.gain=Math.max(100,Math.round(1000-900*elapsedMs/(s.deadline-s.started||ROUND_DURATION_MS)));
+ p.score+=p.gain;
+ record.points=p.gain;
+ record.score=p.score;
+ record.rank=p.solveRank;
+ record.elapsedMs=elapsedMs;
+ append(s,p,(p.solveRank===1?'a trouvé en premier ! +':'a trouvé ! +')+p.gain+' points','correct',now);
+ return 'correct';
+}
 const clueKey=(q:Question)=>q.theme+':'+normalize(q.answer);
 export function roundHint(q:Question){
  const candidates=[q.answer,...q.aliases||[]].map(normalize).filter(a=>a.length>=3);
@@ -248,4 +334,4 @@ export function roundHint(q:Question){
  return (safe(description)?description+' ':'')+'Le mot principal commence par « '+prefix+' ».';
 }
 export function roundHintSource(q:Question){return (clueSources as Record<string,string>)[clueKey(q)];}
-export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const viewer=s.players.find(p=>p.id===id);const solved=viewer?.solved||viewer?.answered;const messages=(s.messages||[]).filter(m=>(!m.moderationHidden||m.player===id.slice(0,8))&&m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({moderationHidden,private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,roundDurationMs:s.phase==='guess'?s.deadline-s.started:questionDurationMs(q),skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{...(q.quiz?{quiz:quizView(q.quiz,s,now)}:{}),masked:q.quiz?'':mask(q.answer),guides:q.quiz?[]:maskGuides(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(!q.quiz&&s.phase==='guess'&&now-s.started>=ROUND_HINT_DELAY_MS?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:q.quiz?q.quiz.explain:roundHint(q),...(!q.quiz&&roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
+export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const viewer=s.players.find(p=>p.id===id);const solved=viewer?.solved||viewer?.answered;const messages=(s.messages||[]).filter(m=>(!m.moderationHidden||m.player===id.slice(0,8))&&m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({moderationHidden,private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,matchRounds:undefined,recap:viewer?personalRecap(s,id):undefined,roundDurationMs:s.phase==='guess'?s.deadline-s.started:questionDurationMs(q),skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{...(q.quiz?{quiz:quizView(q.quiz,s,now)}:{}),masked:q.quiz?'':mask(q.answer),guides:q.quiz?[]:maskGuides(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(!q.quiz&&s.phase==='guess'&&now-s.started>=ROUND_HINT_DELAY_MS?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:q.quiz?q.quiz.explain:roundHint(q),...(!q.quiz&&roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}

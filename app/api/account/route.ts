@@ -2,6 +2,7 @@ import {env} from 'cloudflare:workers';
 import {accountSession,resolvePlayer,sessionToken,accountCookie} from '../../../lib/account-identity';
 import {playerHash} from '../../../lib/analytics';
 import {parseProfile,type Profile} from '../../../lib/profile';
+import {MAX_OUTFITS, parseOutfit, outfitOwned} from '../../../lib/favorite-outfits';
 import {ownedAppearance} from '../../../lib/economy';
 import {sameOrigin,privateHeaders} from '../../../lib/admin-auth';
 export const dynamic='force-dynamic';
@@ -32,7 +33,7 @@ export async function GET(req:Request){try{return response(await snapshot(req),2
 export async function POST(req:Request){if(!sameOrigin(req))return response({error:'Origine refusée.'},403);try{
  if(Number(req.headers.get('content-length')||0)>16000)return response({error:'Demande trop volumineuse.'},413);
  const raw=await req.text();if(raw.length>16000)return response({error:'Demande trop volumineuse.'},413);
- const b=JSON.parse(raw) as {action:string;key?:string;profile?:unknown;revision?:number};const db=env.DB!,current=await accountSession(db,req),now=Date.now(),token=sessionToken(req);
+ const b=JSON.parse(raw) as {action:string;key?:string;profile?:unknown;revision?:number;outfits?:unknown;guestOutfitScope?:string};const db=env.DB!,current=await accountSession(db,req),now=Date.now(),token=sessionToken(req);
  if(b.action==='import'){
   const key=typeof b.key==='string'?b.key.trim():undefined;if(!validKey(key))return response({error:'Clé Kikalmo invalide.'},400);
   const hash=await playerHash('stats-key:'+key),target=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();
@@ -54,15 +55,31 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   if(!validKey(key))key=makeKey();const hash=await playerHash('stats-key:'+key);
   const link=await db.prepare('SELECT vault FROM player_stat_links WHERE player=?').bind(await playerHash(player)).first<{vault:string}>();vault=vault||link?.vault||hash;
   const existing=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();if(existing&&existing.player!==player)return response({error:'Cette clé est déjà liée à un compte. Utilisez Récupérer mon compte.'},409);
+  const outfitWrites:D1PreparedStatement[]=[];
+  if(b.outfits!==undefined){
+   if(!Array.isArray(b.outfits)||b.outfits.length>MAX_OUTFITS)return response({error:'Liste de tenues favorites invalide.'},400);
+   if(b.guestOutfitScope!==await playerHash('guest-outfits:'+player))return response({error:'Le profil invité a changé. Rechargez vos tenues avant de lier le compte.'},409);
+   const {results}=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL').bind(player).all<{item:number}>();
+   const owned=results.map(row=>row.item);
+   for(const entry of b.outfits){
+    const outfit=parseOutfit(entry);
+    if(!outfit||!outfitOwned(outfit.avatar,owned))return response({error:'Une tenue favorite contient des articles indisponibles. Retirez-la de vos favoris puis réessayez.'},409);
+    outfitWrites.push(db.prepare(`INSERT OR IGNORE INTO favorite_outfits(player,id,name,avatar,created_at)
+     SELECT player,?,?,?,? FROM player_accounts WHERE player=? AND key_hash=?
+     AND (SELECT count(*) FROM favorite_outfits WHERE player=?)<?`)
+     .bind(outfit.id,outfit.name,JSON.stringify(outfit.avatar),now-outfitWrites.length,player,hash,player,MAX_OUTFITS));
+   }
+  }
   const browser=token&&await resolvePlayer(db,req)?token:player;
   await db.batch([
    db.prepare('INSERT OR IGNORE INTO player_accounts(player,key_hash,vault,profile,created_at,sealed_key) VALUES(?,?,?,?,?,?)').bind(player,hash,vault,JSON.stringify(profile),now,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!)),
+   ...outfitWrites,
    db.prepare('INSERT OR IGNORE INTO personal_stat_keys(id,created_at,last_seen) VALUES(?,?,?)').bind(vault,now,now),
    db.prepare('INSERT OR IGNORE INTO player_stat_links(player,vault,linked_at) VALUES(?,?,?)').bind(await playerHash(player),vault,now),
    db.prepare('INSERT OR IGNORE INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=?').bind(browser,now,now+395*86400000,player,hash),
   ]);
   const next=new Request(req.url,{headers:{cookie:'sv_player='+browser+'; kk_account_key='+key}});const state=await snapshot(next);if(!state.connected||!state.hasKey)return response({error:'Association concurrente. Rechargez le compte puis réessayez.'},409);
-  return response({...state,key},200,[accountCookie(browser),keyCookie(key)]);
+  return response({...state,key,guestOutfitsImported:b.outfits!==undefined},200,[accountCookie(browser),keyCookie(key)]);
  }
  if(!current)return response({error:'Connectez votre compte avec sa clé.'},401);
  if(b.action==='profile'){

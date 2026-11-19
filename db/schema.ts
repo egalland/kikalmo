@@ -102,3 +102,27 @@ export const cosmeticSettings=sqliteTable('cosmetic_settings',{item:integer('ite
 export const giftCodes=sqliteTable('gift_codes',{id:text('id').primaryKey(),code:text('code').notNull().unique(),label:text('label').notNull(),room:integer('room').notNull().default(0),daily:integer('daily').notNull().default(0),skins:text('skins').notNull().default('[]'),maxUses:integer('max_uses'),used:integer('used').notNull().default(0),enabled:integer('enabled').notNull().default(1),createdAt:integer('created_at').notNull()});
 export const giftRedemptions=sqliteTable('gift_redemptions',{id:text('id').notNull().unique(),coupon:text('coupon').notNull(),account:text('account').notNull(),room:integer('room').notNull(),daily:integer('daily').notNull(),skins:text('skins').notNull(),createdAt:integer('created_at').notNull()},t=>[primaryKey({columns:[t.coupon,t.account]})]);
 export const giftAttempts=sqliteTable('gift_attempts',{account:text('account').primaryKey(),attempts:integer('attempts').notNull(),window:integer('window').notNull()});
+
+// Named wardrobe presets, private to the account on every signed-in device.
+export const favoriteOutfits = sqliteTable('favorite_outfits', {
+ player: text('player').notNull().references(() => playerAccounts.player, {onDelete: 'cascade'}),
+ id: text('id').notNull(),
+ name: text('name').notNull(),
+ avatar: text('avatar').notNull(),
+ createdAt: integer('created_at').notNull(),
+}, table => [primaryKey({columns: [table.player, table.id]})]);
+
+// Private results for completed room games, including guests who later create an account.
+export const matchHistory = sqliteTable('match_history', {
+ player: text('player').notNull(),
+ room: text('room').notNull(),
+ game: text('game').notNull(),
+ endedAt: integer('ended_at').notNull(),
+ rank: integer('rank'),
+ score: integer('score').notNull(),
+ recap: text('recap').notNull(),
+}, table => [
+ primaryKey({columns: [table.player, table.room, table.game]}),
+ index('match_history_player_date').on(table.player, table.endedAt, table.game),
+ index('match_history_expiry').on(table.endedAt),
+]);

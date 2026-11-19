@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
 let source=ts.transpileModule(readFileSync('app/components/PrivacyControls.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-source=source.replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const createContext=()=>({Provider:'provider'}),useContext=()=>globalThis.privacyContextValue,useEffect=(...a)=>globalThis.privacyHooks.effect(...a),useRef=(...a)=>globalThis.privacyHooks.ref(...a),useState=(...a)=>globalThis.privacyHooks.state(...a);");
+source=source.replace("import { GUEST_OUTFITS_PREFIX, guestOutfits } from '../../lib/favorite-outfits';","const GUEST_OUTFITS_PREFIX='kikalmo-guest-outfits-',guestOutfits=(store,key)=>JSON.parse(store.getItem(key)||'[]');").replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const createContext=()=>({Provider:'provider'}),useContext=()=>globalThis.privacyContextValue,useEffect=(...a)=>globalThis.privacyHooks.effect(...a),useRef=(...a)=>globalThis.privacyHooks.ref(...a),useState=(...a)=>globalThis.privacyHooks.state(...a);");
 const {default:Controls,PrivacyCard}=await import(uri(source));
 const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
