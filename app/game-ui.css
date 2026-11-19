@@ -21,3 +21,20 @@
 @media(max-width:1100px) and (min-width:901px){.game-layout .leaderboard li{grid-template-columns:14px 36px minmax(0,1fr) auto;column-gap:6px;padding-left:4px;padding-right:4px}.game-layout .leaderboard li>.avatar{width:36px;height:42px}.game-layout .leaderboard li>.player-score{font-size:14px}}
 @media(max-width:900px){body.game-session:not(.keyboard-open):not(.viewport-short):not(.viewport-tight) .game-layout{grid-template-rows:90px minmax(180px,.95fr) minmax(145px,1fr)}body.game-session .leaderboard li{grid-template-columns:14px 34px minmax(0,1fr) auto;min-width:260px;min-height:78px;padding:4px 7px;column-gap:6px;row-gap:2px}body.game-session .leaderboard li>.avatar{width:34px;height:42px}body.game-session .leaderboard .player-name strong{font-size:12px}body.game-session .leaderboard .player-name>span{font-size:10px}body.game-session .leaderboard li>.player-score{font-size:14px}.textile-ui .leaderboard .room-friend-action>button,.textile-ui .leaderboard .room-player-menu>summary{width:38px;height:38px;min-height:38px}.leaderboard .room-request-sent{width:26px;height:38px}.textile-ui .game-nav>.game-back-button{min-height:34px;padding:7px 11px;font-size:11px}}
 @media(max-width:900px) and (pointer:coarse){.textile-ui .leaderboard .room-friend-action>button,.textile-ui .leaderboard .room-player-menu>summary{width:44px;height:44px;min-height:44px}body.game-session .leaderboard li{min-width:275px}body.game-session:not(.keyboard-open):not(.viewport-short):not(.viewport-tight) .game-layout{grid-template-rows:98px minmax(180px,.95fr) minmax(145px,1fr)}.textile-ui .game-nav>.game-back-button{min-height:44px}}
+/* Chat states: all successes are green; proximity stays amber and errors stay rose. */
+.room-chat .chat-line.guess.incorrect{background:#f9e9e6;border-left:3px solid #b7594c;color:#7b352d;padding:10px;border-radius:9px;margin:5px 0}
+.room-chat .chat-line.guess.incorrect>span,.room-chat .chat-line.guess.incorrect>strong{color:#7b352d}
+.room-chat .chat-line.guess.close{background:#fff3d3;border-left:3px solid #b38624;color:#715215;padding:10px;border-radius:9px;margin:5px 0}
+.room-chat .chat-line.guess.close>span,.room-chat .chat-line.guess.close>strong{color:#715215}
+.room-chat .chat-line.correct,.room-chat .chat-line.correct.first-solve{background:#e4f0df;border-left:3px solid #628c4d;padding:10px;border-radius:9px;margin:5px 0}
+.room-chat .chat-line.correct>span,.room-chat .chat-line.correct strong,.room-chat .chat-line.correct.first-solve>span,.room-chat .chat-line.correct.first-solve strong{color:#2e5d32}
+.room-chat .chat-line.correct.first-solve{background:#d9ebd3;border-left-color:#3d743f}
+.room-chat .chat-line.reveal{background:#eee5f3;border:1px solid #d1bbdd;border-left:3px solid #89659b;padding:11px;border-radius:9px;margin:8px 0}
+.room-chat .chat-line.reveal>strong{color:#68457c;font-size:11px}
+.room-chat .chat-line.reveal>span{color:#4e315f;font-size:15px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.room-chat .chat-line>strong{min-width:0;max-width:none;overflow-wrap:anywhere;color:inherit;line-height:1.4}
+.room-chat .chat-line>small{color:#71654f;font-size:10px;white-space:nowrap}
+.room-chat .chat-line time{font-size:10px;color:inherit}
+.room-chat .chat-line>span{line-height:1.45;overflow-wrap:anywhere}
+.room-chat .chat-line em{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.4}
+.chat-result-icon{display:inline-block;vertical-align:-2px;margin-right:5px;flex-shrink:0}

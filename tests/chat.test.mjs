@@ -60,3 +60,16 @@ const blockedState=fresh();blockedState.players=['alice','bob'].map(player);begi
 submit(blockedState,'bob','wrong guess',now+100);submit(blockedState,'bob',QUESTIONS[blockedState.deck[0]].answer,now+200);communicate(blockedState,'bob','hidden chat',now+300);communicate(blockedState,'bob','😂',now+400,true);submit(blockedState,'alice',QUESTIONS[blockedState.deck[0]].answer,now+500);
 const muted=view(blockedState,'alice',now+600,new Set(['bob']));assert.ok(muted.messages.some(m=>m.kind==='guess'&&m.text==='wrong guess'));assert.ok(muted.messages.some(m=>m.kind==='correct'&&m.player==='bob'));assert.ok(!muted.messages.some(m=>m.text==='hidden chat'));assert.equal(muted.players.find(p=>p.id==='bob').reaction,undefined);assert.ok(view(blockedState,'bob',now+600).messages.some(m=>m.text==='hidden chat'),'A block does not erase the shared room history');
 console.log('Passed room blocking: guesses/correct answers and score kept, chat and reactions hidden only for blocker.');
+
+// The solution becomes public only when the round ends, and survives the following round.
+const endTime=500000,ended=fresh();ended.players=[{...player('reader'),seen:endTime}];begin(ended,'cinema',endTime);advance(ended,endTime+10000);
+const expectedSolution=QUESTIONS[ended.deck[0]].answer;
+assert.equal(view(ended,'reader',endTime+10001).question.answer,undefined);
+assert.ok(!view(ended,'reader',endTime+10001).messages.some(m=>m.kind==='reveal'));
+ended.players[0].seen=endTime+29999;advance(ended,endTime+30000);
+const revealMessage=view(ended,'reader',endTime+30000).messages.find(m=>m.kind==='reveal');
+assert.equal(revealMessage.text,expectedSolution);assert.equal(revealMessage.private,false);assert.equal(revealMessage.round,1);
+advance(ended,endTime+30001);assert.equal(ended.messages.filter(m=>m.kind==='reveal').length,1,'Polling must not duplicate the solution');
+advance(ended,endTime+35000);assert.equal(ended.phase,'guess');assert.ok(view(ended,'reader',endTime+35000).messages.some(m=>m.id===revealMessage.id));
+const early=fresh();early.players=[{...player('winner'),seen:endTime}];begin(early,'cinema',endTime);advance(early,endTime+10000);submit(early,'winner',QUESTIONS[early.deck[0]].answer,endTime+10100);advance(early,endTime+10100);assert.equal(early.phase,'reveal');assert.equal(early.messages.filter(m=>m.kind==='reveal').length,1);
+console.log('Passed solution history: no spoiler during guessing, timeout and early finish, one message per round and persistence in the next round.');
