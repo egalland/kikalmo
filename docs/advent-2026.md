@@ -149,3 +149,11 @@ Le cadeau dispose désormais de sa propre feuille de styles `app/components/wool
 Le récapitulatif conserve sa disposition et son contenu, mais apparaît seulement après 6,2 s d’animation. Il reste affiché jusqu’à la fermeture. La préférence de réduction des mouvements passe directement au récapitulatif. Le mode démo suit la même séquence avec la mention explicite d’absence de cadeau réel. Aucun montant ni règle de crédit n’a changé dans cette révision.
 
 Vérification navigateur : sortie des trois familles de récompenses du lot du 24, visibilité du couvercle posé à côté, transition vers le récapitulatif de 100 pièces, 15 étoiles et cosmétique, fermeture et nouvelle apparence de la poche en étoile. La route locale de vérification est retirée de la publication.
+
+## Lisibilité de l’animation de la fresque — 17 novembre
+
+Le mouvement de la texture du feu et des deux panaches de vapeur est amplifié ; les filaments de vapeur sont plus lisibles et les halos des lumières et de la lune varient davantage en taille et en intensité. Les cycles lents restent inchangés, sans clignotement rapide. Le rendu utilise désormais la résolution native 1672×941 pour conserver la texture et rendre les mouvements locaux plus nets.
+
+Correction de la réduction système des mouvements : le bouton affiche maintenant « Ambiance calme » si la préférence système bloque l’animation au chargement. Une activation volontaire autorise l’ambiance animée, y compris dans ce cas ; l’arrêt manuel reste prioritaire. Un changement de la préférence système vers la réduction remet l’ambiance au calme. L’animation du cadeau conserve son comportement de réduction indépendant.
+
+Vérification navigateur du composant réel en page de contrôle isolée des API : phases successives du feu et de la vapeur, arrêt puis reprise. Cette vérification isolée a évité une erreur réseau du Worker de prévisualisation ; la page et le bundle de contrôle sont retirés avant compilation/publication. Les découpes, le déballage et les récompenses restent inchangés.
