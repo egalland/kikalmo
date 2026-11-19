@@ -1,22 +1,20 @@
 import assets from './accessory-assets.json';
 import {COSMETICS} from './cosmetics';
 import {morphology} from './puppet-morphology';
+import registration from './facewear-registration.json';
 
-type CostumeFace={faceWidth:number;faceHeight:number};
+type CostumeFace={id:number;faceWidth:number;faceHeight:number};
 // Register the face plate itself. The oni's horns and ears extend beyond it.
-const plates:Record<string,{x:number;y:number;width:number;height:number}>={
- anonymous:{x:0,y:0,width:1,height:1},
- fsociety:{x:0,y:0,width:1,height:1},
- darkarmy:{x:.11,y:.18,width:.78,height:.82},
-};
+const plates:Record<string,{x:number;y:number;width:number;height:number}>=registration.plates;
+const costumeFits=registration.costumes as Record<string,Record<string,number[]>>;
 export function facewearPlacement(id:number|undefined,shape:number,body:number,costume?:CostumeFace){
  const item=COSMETICS.find(c=>c.id===id),plate=item&&plates[item.kind];
  const asset=plate&&assets.find(a=>a.key===item!.kind);if(!asset||!plate)return undefined;
- // Under a hood, fit the whole mask (including horns) inside its opening.
- // The costume's own edge stays in front, instead of becoming part of the mask.
+ // Cover the actual opening with the face plate. Horns and outer edges may
+ // continue behind the hood; fitting the entire sprite leaves a ring of skin.
  if(costume){
-  const width=costume.faceWidth*.92,height=costume.faceHeight*.96;
-  return {url:asset.url,x:128-width/2,y:122-height/2,width,height};
+  const box=costumeFits[costume.id]?.[item!.kind]||[-plate.x/plate.width,-plate.y/plate.height,1/plate.width,1/plate.height];
+  return {url:asset.url,x:128-costume.faceWidth/2+box[0]*costume.faceWidth,y:122-costume.faceHeight/2+box[1]*costume.faceHeight,width:box[2]*costume.faceWidth,height:box[3]*costume.faceHeight};
  }
  const m=morphology(shape,body);
  // Fit width and height independently: a broad puppet must not acquire a long,

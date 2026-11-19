@@ -17,7 +17,7 @@ const boxes:Record<string,{width:number;height:number;bottom?:number;top?:number
  batbow:{width:105,height:58},pumpkinpin:{width:46,height:46},antenna:{width:210,height:190,top:-110},
  halo:{width:165,height:65,bottom:-44},bow:{width:100,height:65},star:{width:48,height:48},heart:{width:48,height:48},
 };
-export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{faceWidth:number;faceHeight:number}}){
+export default function CosmeticArt({id,shape,body,offsetY=0,layer='all',costumeFace}:{id?:number;shape:number;body:number;offsetY?:number;layer?:'all'|'rear'|'front';costumeFace?:{id:number;faceWidth:number;faceHeight:number}}){
  const item=COSMETICS.find(c=>c.id===id);if(!item||['costume','premiumHair','premiumEyes','fabric'].includes(item.kind))return null;
  const m=morphology(shape,body),kind=item.kind==='sparkles'?'star':item.kind==='snowfall'?'snowflake':item.kind;
  const asset=assets.find(a=>a.key===kind);if(!asset)return null;
