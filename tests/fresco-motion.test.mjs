@@ -22,3 +22,8 @@ for(let day=1;day<=24;day++){
  assert.ok(Math.abs(bx/100*(h.width-100)+(x-h.width/2))<1e-8&&Math.abs(by/100*(h.height-100)+(y-h.height/2))<1e-8,'Closed door samples its exact scene patch');
 }
 console.log('Passed fresco motion: smooth bounded seeded layers, no two-second loop, 24 exact background registrations and complete physical windows.');
+
+const contours=Array.from({length:24},(_,i)=>frescoHatch(i+1));
+assert.ok(new Set(contours.map(h=>h.shape)).size>=8,'The fresco uses distinct die-cut prop shapes instead of square tiles');
+for(const h of contours){assert.ok(h.clip.startsWith('polygon(')&&h.outline.endsWith('Z'));for(const n of h.outline.match(/-?[0-9.]+/g).map(Number))assert.ok(n>=0&&n<=100,'The flap silhouette stays inside its sampled image patch');}
+console.log('Organic props passed: varied closed contours and bounded clipping paths.');
