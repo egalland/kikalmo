@@ -1,0 +1,11 @@
+{
+  "approvedOn": "2026-11-06",
+  "approval": "ok",
+  "approvedPreviewLibraryFileId": "libfile_f6ec12cd87388191b348f9984d922f6e",
+  "costume": 93,
+  "facewear": 96,
+  "asset": "/puppets/costumes/foxmageoni.webp",
+  "assetSha256": "5fd63518b6b9da1481298ff35efc484337a255a7e1bc6a625229325a77b19111",
+  "sourceSha256": "6931d7109f1de6b7bcc4288b9ea9af7093dbb468ae32f3d0fd23db623fd64ef8",
+  "method": "Approved balanced composition, extracted to transparent sprite; displayed with uniform scaling."
+}

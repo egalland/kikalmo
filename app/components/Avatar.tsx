@@ -20,7 +20,7 @@ export default function Avatar({value,className='',label,animated=true,effectsMo
  return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={expression} effectsMotion={effectsMotion} sizing={sizing}/>;
 }
 export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false,sizing='standard'}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;sizing?:'uniform'|'standard'}){
- const a=cleanAvatar(value),ultimate=!!a.costume&&[90,91,92,93].includes(a.costume),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),costume=costumePlacement(a.costume),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:548,height:528}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
+ const a=cleanAvatar(value),ultimate=!!a.costume&&[90,91,92,93].includes(a.costume),color=feltColor(a.color),m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),costume=costumePlacement(a.costume,a.facewear),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:548,height:528}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep atlas coordinates intact while fetching only this character's animation strip.
  const art=(name:string,file:string,col:number,row:number,columns:number,rows:number,x=0,y=0,scaleX=1,scaleY=1,tint=false)=>{
   const strip=file==='heads'?{file:`heads-${row}`,x:0,y:row*256,width:768,height:256}:file==='hair'?{file:`hair-${col}-${Math.floor(row/3)}`,x:col*256,y:Math.floor(row/3)*768,width:256,height:768}:file==='outfits'?{file:`outfits-${col}`,x:col*256,y:0,width:256,height:256}:null;
@@ -76,6 +76,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
   {costume?<g className={ultimate?"ultimate-costume-motion":undefined}>
+   {!costume.integratedFacewear&&<>
    <defs><radialGradient id={id+'-hood-lining'} cx="50%" cy="58%" r="65%"><stop offset="0" stopColor="#49352a"/><stop offset=".65" stopColor="#30231c"/><stop offset="1" stopColor="#100d0b"/></radialGradient><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
     <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><image href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} filter={'url(#'+id+'-face-alpha)'}/></mask></defs>
    <defs><clipPath id={id+'-hood-face'}><rect x={fit!.clipX} y={fit!.clipY} width={fit!.clipWidth} height={fit!.clipHeight}/></clipPath></defs>
@@ -86,7 +87,8 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
     {a.facewear&&<rect className="puppet-hood-lining" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} fill={'url(#'+id+'-hood-lining)'}/>}
     <CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} costumeFace={costume}/>
    </g>
-   <image className="puppet-costume" data-costume={costume.id} href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/>
+   </>}
+   <image className="puppet-costume" data-costume={costume.id} data-integrated-facewear={costume.integratedFacewear} href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/>
    {ultimate&&<>
     <defs>
      <mask id={id+'-costume-surface'} maskUnits="userSpaceOnUse" x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} style={{maskType:'alpha'}}><image href={costume.url} x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight}/></mask>
