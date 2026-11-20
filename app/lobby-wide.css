@@ -70,9 +70,9 @@
 }
 .textile-ui .room-tile-name small {color:var(--tile-detail);font-size:12px;line-height:1.25;margin-top:5px}
 .textile-ui .room-tile-name .quiz-bank-size {font-size:11px}
-.textile-ui .lobby-room:is(.occupied,.available) :is(.available-room-action,.lobby-room-action) {
+.textile-ui .lobby-room .room-tile-action {
  display:inline-flex;justify-content:start;align-items:center;gap:5px;
- margin:0;padding:3px 7px;border:1px solid #fff3e26b;border-radius:4px;
+ margin:auto 0 0;padding:5px 9px;border:1px solid #fff3e26b;border-radius:4px;
  color:var(--tile-ink);background:#1d1423c9;font-size:11px;font-weight:750;line-height:1.2;
 }
 .textile-ui .lobby-room-count {color:var(--tile-detail)}
@@ -84,10 +84,6 @@
 .textile-ui .lobby-room:is([data-room-theme=cinema],[data-room-theme=music],[data-room-theme=characters]) {--tile-focal-y:61%}
 .textile-ui .lobby-room:is([data-room-theme=animals],[data-room-theme=food],[data-room-theme=science]) {--tile-focal-y:32%}
 .textile-ui .lobby-room:is([data-room-theme=series],[data-room-theme=world],[data-room-theme=videogames]) {--tile-focal-y:43%}
-@media(min-width:761px) {
- .textile-ui .lobby-room.available:is([data-room-theme=cinema],[data-room-theme=music],[data-room-theme=myths],[data-room-theme=objects]) .room-tile-name {order:1}
- .textile-ui .lobby-room.available:is([data-room-theme=general],[data-room-theme=animals],[data-room-theme=videogames],[data-room-theme=world]) .room-tile-name {margin-top:auto}
-}
 @media(max-width:760px) {
  .textile-ui .lobby-room.available {min-height:112px;padding:10px 8px}
  .textile-ui .lobby-room .room-tile-name {max-width:90%}

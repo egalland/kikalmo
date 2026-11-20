@@ -38,19 +38,8 @@ body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outl
  background:#faebda;color:#703b38;font-size:13px;font-weight:650;text-decoration:none;
 }
 .christmas-shop-note:hover {background:#f6dfcb;color:#5f2c2c}
-.christmas-shop-note img {object-fit:contain;flex:none}
-.christmas-shop-note svg {flex:none;margin-left:2px}
 .christmas-home .section-top {scroll-margin-top:24px;flex-direction:row;align-items:flex-end;gap:12px}
 .christmas-home .section-top h1 {color:#55372a;font-family:Georgia,serif;font-size:clamp(30px,3.5vw,42px)}
-.christmas-lobby-decor {
- display:flex;align-items:end;flex:none;padding:0 8px;gap:2px;pointer-events:none;
- background:url('/puppets/christmas/snowflake.webp') 0 4px/18px no-repeat,
-            url('/puppets/christmas/snowflake.webp') 100% 3px/20px no-repeat,
-            radial-gradient(ellipse at 50% 89%,#d6aa7c4d,transparent 66%);
-}
-.christmas-lobby-decor .cartoon-avatar {width:clamp(39px,7vw,84px);height:clamp(52px,8vw,92px)}
-.christmas-lobby-decor .cartoon-avatar:first-child {transform:rotate(-6deg)}
-.christmas-lobby-decor .cartoon-avatar:last-child {transform:rotate(7deg)}
 body.textile-ui[data-season=christmas] .christmas-home .daily-section {border-color:#ddc9aa}
 body.textile-ui[data-season=christmas] .christmas-home .daily-banner {
  background-color:#f4e5d2;background-image:linear-gradient(111deg,#f0dec4d9,#fff7e8e6 74%),var(--wool-fibre);

@@ -1,6 +1,6 @@
 'use client';
 import type {CSSProperties} from 'react';
-import {ArrowRight,ArrowUpRight} from 'lucide-react';
+import {ArrowRight,LoaderCircle} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES} from '../../lib/themes';
@@ -31,7 +31,14 @@ function RoomName({room}:{room:Room}){
  </span>;
 }
 
-export default function LobbyRooms({rooms,friends,loaded,disabled,onJoin,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;onJoin:(id:string)=>void}){
+function RoomAction({waiting,label}:{waiting:boolean;label:string}){
+ return <span className="room-tile-action" aria-live={waiting?'polite':undefined}>
+  {waiting?'Connexion…':label}
+  {waiting?<LoaderCircle className="room-loading-icon" size={15} aria-hidden="true"/>:<ArrowRight size={15} aria-hidden="true"/>}
+ </span>;
+}
+
+export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void}){
  const ordered=themes.map(theme=>rooms.find(room=>room.id===theme.id)||theme) as Room[];
  const occupied=ordered.filter(t=>(t.count||0)>0),available=ordered.filter(t=>!t.count);
 
@@ -43,13 +50,13 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,onJoin,themes=
      const count=t.count||0;
      const here=friends.filter(f=>f.room===t.id&&!f.hidden);
      const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
+     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
       <RoomArt id={t.id}/>
       <RoomName room={t}/>
       <span className="lobby-room-count">● {count}/30</span>
       <span className="lobby-player-preview">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
       <span className="lobby-room-friends">{here.length?here.length===1?here[0].name+' est ici':here.length+' amis sont ici':'La partie vous attend'}</span>
-      <span className="lobby-room-action">{count>=30?'Salon complet':'Rejoindre la partie'} <ArrowUpRight size={15} aria-hidden="true"/></span>
+      <RoomAction waiting={joiningRoom===t.id} label={count>=30?'Salon complet':'Rejoindre'}/>
      </button>;
     })}
     {!occupied.length&&<p className="active-rooms-empty" role="status">{loaded?'Les salons sont libres. Lancez une partie, même en solo.':'Recherche des parties en cours…'}</p>}
@@ -58,10 +65,10 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,onJoin,themes=
   <section className="room-group available-room-group" aria-labelledby="available-rooms-title">
    <div className="room-group-heading"><h2 id="available-rooms-title">Choisir un salon <span>{available.length}</span></h2></div>
    <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
+    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
      <RoomArt id={t.id}/>
      <RoomName room={t}/>
-     <span className="available-room-action">{t.resumable?'Reprendre':'Entrer'} <ArrowRight size={15} aria-hidden="true"/></span>
+     <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':'Entrer'}/>
     </button>)}
    </div>
   </section>

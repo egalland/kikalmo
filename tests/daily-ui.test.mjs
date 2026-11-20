@@ -11,6 +11,7 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
  .replace("'../../lib/daily-ranking'",JSON.stringify(rankingURI))
  .replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency',CurrencyIcon='currency-icon';")
  .replace(/import \{[^}]+\} from '\.\.\/\.\.\/lib\/themes';/,"const THEMES=[];")
+ .replace("import { X } from 'lucide-react';", "const X='icon';")
  .replace("import Avatar from './Avatar';","const Avatar='avatar';")
  .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:false});")
  .replace(/import MobileKeyboard[^;]+;/,"const MobileKeyboard='keyboard',physicalSiteKey=()=>{},applyKeyboardKey=()=>{};")
@@ -33,9 +34,9 @@ try{
  const render=()=>{cursor=0;tree=Daily(props);};
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
  await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));
- button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
+ button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(nodes().some(n=>n.type==='dialog'&&n.props['aria-labelledby']==='daily-dialog-title'));assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
  const firstStart=started;now+=15000;timers.forEach(t=>{if(t.ms===1000)t.fn();});render();assert.ok(text(tree).includes('00:15'));
- button('Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
+ nodes().find(n=>n.type==='button'&&n.props['aria-label']==='Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
  now+=120000;button('Reprendre le défi').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
  const ordinaryFetch=globalThis.fetch;let firstAttempt;
  globalThis.fetch=async(url,opts)=>{
