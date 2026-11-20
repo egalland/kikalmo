@@ -21,14 +21,14 @@ body.textile-ui .lobby-help {
  color: #303d36 !important;
  outline: none;
 }
-body.textile-ui:has(.lobby-home) .lobby-topbar .mobile-shop-shortcut {
+body.textile-ui:has(.lobby-home) .lobby-topbar a.mobile-shop-shortcut {
  background-color: #243e34 !important;
  border-color: #243e34 !important;
  color: #fff !important;
 }
 body.textile-ui:has(.lobby-home) .lobby-topbar :is(.friends-trigger, .mobile-menu>summary, .wallet-balance):hover,
 body.textile-ui .lobby-help:hover { background-color: #e9f0eb !important; }
-body.textile-ui:has(.lobby-home) .lobby-topbar .mobile-shop-shortcut:hover { background-color: #395a4d !important; }
+body.textile-ui:has(.lobby-home) .lobby-topbar a.mobile-shop-shortcut:hover { background-color: #395a4d !important; }
 body.textile-ui:has(.lobby-home) .lobby-topbar :is(a,button,summary):focus-visible,
 body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-offset: 3px; }
 .textile-ui .lobby.lobby-home {
@@ -122,7 +122,6 @@ body.textile-ui .lobby-home .daily-section {
  background: #fff;
  box-shadow: 0 8px 20px #302c4310;
 }
-body.textile-ui .lobby-home .daily-section::after { display: none; }
 body.textile-ui .lobby-home .daily-section .daily-banner {
  display: block;
  padding: 0;
