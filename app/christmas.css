@@ -31,13 +31,6 @@ body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outl
 .christmas-village-window::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,#ffe5a442,transparent 65%);animation:christmas-window-glow 6s ease-in-out infinite}
 .christmas-village-window img {display:block;width:100%;height:100%;object-fit:cover;object-position:77% 53%}
 @keyframes christmas-window-glow {50%{opacity:.25}}
-/* Small seasonal details keep the challenge and room selection in view. */
-.christmas-shop-note {
- display:flex;align-items:center;gap:10px;width:fit-content;min-height:42px;
- margin:0 0 20px;padding:6px 12px;border:1px solid #dfc8ae;border-radius:10px;
- background:#faebda;color:#703b38;font-size:13px;font-weight:650;text-decoration:none;
-}
-.christmas-shop-note:hover {background:#f6dfcb;color:#5f2c2c}
 .christmas-home .section-top {scroll-margin-top:24px;flex-direction:row;align-items:flex-end;gap:12px}
 .christmas-home .section-top h1 {color:#55372a;font-family:Georgia,serif;font-size:clamp(30px,3.5vw,42px)}
 body.textile-ui[data-season=christmas] .christmas-home .daily-section {border-color:#ddc9aa}

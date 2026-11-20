@@ -1,6 +1,10 @@
 'use client';
 import type {CSSProperties} from 'react';
-import {ArrowRight,LoaderCircle} from 'lucide-react';
+import {
+ ArrowRight,Box,Clapperboard,Drama,FlaskConical,Gamepad2,Globe,Grid2X2,LayoutList,
+ LoaderCircle,MessageSquareQuote,Music2,PawPrint,Puzzle,ScanFace,Tv,UtensilsCrossed,WandSparkles,
+ type LucideIcon,
+} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES} from '../../lib/themes';
@@ -13,11 +17,22 @@ type Room=(typeof THEMES)[number]&{count?:number;resumable?:boolean;players?:{id
 const roomTheme=(id:string)=>id.replace(/^quiz-/,'');
 const illustratedThemes=new Set([
  'general','cinema','people','world','animals','videogames','series','food',
- 'music','characters','expressions','objects','myths','science','general-qcm','general-rebus',
+ 'music','characters','expressions','objects','myths',
 ]);
+
+const quizEmblems: Record<string, LucideIcon> = {
+ general: Grid2X2, 'general-qcm': LayoutList, 'general-rebus': Puzzle, cinema: Clapperboard,
+ people: ScanFace, world: Globe, animals: PawPrint, videogames: Gamepad2, series: Tv,
+ food: UtensilsCrossed, music: Music2, characters: Drama, expressions: MessageSquareQuote,
+ objects: Box, myths: WandSparkles, science: FlaskConical,
+};
 
 function RoomArt({id}:{id:string}){
  const theme=roomTheme(id);
+ if(id.startsWith('quiz-')){
+  const Emblem=quizEmblems[theme]??Grid2X2;
+  return <span className="quiz-tile-emblem" aria-hidden="true"><Emblem strokeWidth={1.65}/></span>;
+ }
  if(!illustratedThemes.has(theme))return null;
  return <img className="room-tile-art" src={`/branding/rooms/${theme}.webp`} alt="" loading="lazy" decoding="async"/>;
 }
@@ -50,7 +65,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
      const count=t.count||0;
      const here=friends.filter(f=>f.room===t.id&&!f.hidden);
      const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
+     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
       <RoomArt id={t.id}/>
       <RoomName room={t}/>
       <span className="lobby-room-count">● {count}/30</span>
@@ -65,7 +80,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
   <section className="room-group available-room-group" aria-labelledby="available-rooms-title">
    <div className="room-group-heading"><h2 id="available-rooms-title">Choisir un salon <span>{available.length}</span></h2></div>
    <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
+    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
      <RoomArt id={t.id}/>
      <RoomName room={t}/>
      <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':'Entrer'}/>

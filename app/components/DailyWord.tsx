@@ -14,6 +14,33 @@ type Leader={rank:number;name:string;avatar:AvatarData;tries:number;solvedAt:num
 type Daily={day:string;page:number;total:number;champion:Leader|null;podium:Leader[];theme:string;category:string;masked?:string;serverNow:number;startedAt:number|null;solvedAt:number|null;elapsedMs:number;score:number|null;attribution?:string;hints:string[];tries:number;errors:number;solved:boolean;answer?:string;source?:string;rank?:number;guesses:{text:string;result:string}[];leaders:Leader[]};
 const plural=(n:number)=>`${n} essai${n>1?'s':''}`;
 
+const dailyDate = new Intl.DateTimeFormat('fr-FR', {
+ weekday:'short', day:'numeric', month:'long', timeZone:'Europe/Paris',
+});
+const podiumPrizes = [5,3,2];
+
+function DailyPodium({data}:{data:Daily|null}){
+ return <aside className="daily-top-three" aria-label="Top 3 du mot du jour">
+  <div className="daily-top-heading">
+   <strong>Podium du jour</strong>
+   {data&&<small>{data.total} {data.total===1?'personne a trouvé':'personnes ont trouvé'}</small>}
+  </div>
+  <ol>{podiumPrizes.map((prize,index)=>{
+   const rank=index+1, leader=data?.podium?.find(player=>player.rank===rank);
+   return <li key={rank}>
+    <span className={'daily-podium-rank rank-'+rank} aria-label={'Place '+rank}>{rank}</span>
+    {leader&&<Avatar value={leader.avatar} animated={false} label={leader.name}/>}
+    <span className="daily-podium-name">
+     <strong>{leader?.name||'Place libre'}</strong>
+     {leader&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
+    </span>
+    <CurrencyAmount currency="daily" amount={prize}/>
+   </li>;
+  })}</ol>
+  <p>Étoiles créditées après minuit, heure de Paris.</p>
+ </aside>;
+}
+
 export default function DailyWord({profile,onProfile}:{profile:Profile|null;onProfile:()=>void}){
  const [data,setData]=useState<Daily|null>(null),[open,setOpen]=useState(false),[answer,setAnswer]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(1);const lock=useRef(false),generation=useRef(0),pending=useRef<{text:string;id:string}|null>(null);const field=useRef<HTMLInputElement>(null);
  const dialog=useRef<HTMLDialogElement>(null);
@@ -38,13 +65,32 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  useEffect(()=>{if(open&&profile&&data)void post('join')},[open,profile?.name,JSON.stringify(profile?.avatar),data?.day]);
  const elapsed=data?.startedAt?Math.max(0,(data.solvedAt??clock)-data.startedAt):0;
  const theme=THEMES.find(t=>t.id===data?.theme);const pages=Math.max(1,Math.ceil((data?.total||0)/10));
- return <section className={'daily-section'+(keyboard.custom?' daily-custom':'')} aria-label="Le mot du jour"><div className="daily-banner"><div className="daily-intro"><h2>Le mot du jour<span><CurrencyIcon currency="daily"/></span></h2><p>{data?.solved?'Votre résultat est disponible.':'Retrouvez la phrase du jour. Le chrono démarre à la première ouverture.'}</p><button type="button" className="primary" onClick={()=>setOpen(true)} aria-haspopup="dialog">{data?.solved?'Voir mon résultat':data?.startedAt?'Reprendre le défi':'Trouver le mot du jour'}</button></div><aside className="daily-top-three" aria-label="Top 3 du mot du jour"><div className="daily-top-heading"><strong>Le podium du jour</strong><small>Étoiles à gagner</small></div><ol>{[1,2,3].map(rank=>{const leader=data?.podium?.find(p=>p.rank===rank);return <li key={rank}><span className={'daily-podium-rank rank-'+rank}>{rank}</span>{leader&&<Avatar value={leader.avatar} animated={false} label={leader.name}/>}<span className="daily-podium-name"><strong>{leader?.name||'Place à prendre'}</strong><small>{leader?plural(leader.tries)+' · '+dailyFinalDuration(leader.elapsedMs):'À vous de jouer'}</small></span><CurrencyAmount currency="daily" amount={[5,3,2][rank-1]}/></li>})}</ol><p>Classement provisoire · récompenses à minuit</p></aside></div>
+ const category=data?.theme==='daily'?data?.category:theme?.label;
+ return <section className={'daily-section'+(keyboard.custom?' daily-custom':'')} aria-label="Le mot du jour">
+  <div className="daily-banner">
+   <div className="daily-intro">
+    <CurrencyIcon currency="daily" className="daily-cover-star"/>
+    {data&&<div className="daily-cover-meta">
+     <time dateTime={data.day}>{dailyDate.format(new Date(data.day+'T12:00:00Z'))}</time>
+     {category&&<span>{category}</span>}
+    </div>}
+    <h2>Le mot du jour</h2>
+    <p>{data?.solved
+      ? `Trouvé en ${dailyFinalDuration(elapsed)}${data.rank?' · place n° '+data.rank:''}`
+      : data?.startedAt?'Votre défi est en cours.':'Retrouvez la phrase. Le chrono démarre à l’ouverture.'}</p>
+    <button type="button" className="daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog">
+     {data?.solved?'Voir mon résultat':data?.startedAt?'Reprendre le défi':'Trouver le mot du jour'}
+    </button>
+   </div>
+   <DailyPodium data={data}/>
+  </div>
  <dialog ref={dialog} className="daily-dialog" aria-labelledby="daily-dialog-title"
   onCancel={()=>setOpen(false)} onClose={e=>{if(!e.currentTarget.open)setOpen(false);}}
   onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
   {open&&<div className="daily-dialog-panel">
    <header className="daily-dialog-heading">
-    <h2 id="daily-dialog-title">Le mot du jour</h2>
+    <div><h2 id="daily-dialog-title">Le mot du jour</h2>
+     {category&&<p className="daily-dialog-category">{category}</p>}</div>
     <button type="button" className="daily-dialog-close" aria-label="Fermer le défi" onClick={()=>setOpen(false)}><X size={22} aria-hidden="true"/></button>
    </header>
  {error&&<div className="notice error" role="alert">{error} <button className="text-button" disabled={busy} onClick={()=>retryAction.current?void post(retryAction.current,pending.current?.text):void load()}>Réessayer</button></div>}

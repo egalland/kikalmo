@@ -23,7 +23,7 @@ function MatchCard({ match }: { match: HistoryMatch }) {
       onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary>
         <div className="history-match-title">
-          <span>{quiz ? 'Quiz' : 'Sans voyelles'} · {theme?.label || match.room}</span>
+          <span>{quiz ? 'Quiz' : 'Kikalmo'} · {theme?.label || match.room}</span>
           <strong>{theme?.name || match.room}</strong>
           <time dateTime={new Date(match.endedAt).toISOString()}>{dateFormat.format(match.endedAt)}</time>
         </div>

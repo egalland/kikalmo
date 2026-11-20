@@ -2,14 +2,13 @@
 import QuizQuestion,{type QuizPrompt} from './components/QuizQuestion';
 import SkipWait from './components/SkipWait';
 import PersonalRecap, {type PersonalRecapData} from './components/PersonalRecap';
-import ChristmasShopNote from './components/ChristmasShopNote';
 import {useSeason} from './components/SeasonTheme';
 import WalletBalance from './components/WalletBalance';
 import LobbyRooms from './components/LobbyRooms';
 import {playAnswerCue,type AnswerCue} from '../lib/answer-sound';
 import {useAccount} from './components/AccountProvider';
 import {useState,useEffect,useRef} from 'react';
-import {ArrowLeft,ArrowRight,Check,X,Search,Users,Timer,Trophy,Volume2,VolumeX,Copy,Sparkles,Send,Info,Pencil,ShoppingBag,UserRound,Gamepad2,Type,CircleHelp} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,X,Search,Users,Timer,Trophy,Volume2,VolumeX,Copy,Sparkles,Send,Info,Pencil,ShoppingBag,UserRound,Gamepad2,WholeWord,CircleHelp} from 'lucide-react';
 import {EMOTE_OPTIONS,messageTime,playEmoteSound,preloadEmoteSounds} from '../lib/emote-sound';
 import {playerExpression} from '../lib/puppet';
 import {sortRooms,watchRoomDirectory} from '../lib/lobby.mjs';
@@ -41,7 +40,6 @@ import MenuRooms from './components/MenuRooms';
 import useFriends from './hooks/useFriends';
 import CountdownBar from './components/CountdownBar';
 import {synchronizeCountdown,countdownRemaining,type CountdownClock} from '../lib/countdown';
-import {availableItem} from '../lib/cosmetics';
 import {PROFILE_KEY,parseProfile,type Profile,type Avatar as AvatarData} from '../lib/profile';
 type Snapshot={recap?:PersonalRecapData;roundDurationMs?:number;skipVote?:{votes:number;required:number;total:number;voted:boolean};roomCoinProgress?:{attemptedRounds:number;soloSolved:number;earned:number;completionEarned:number};champion?:string;phase:string;round:number;deadline:number;serverNow:number;game:string;players:{id:string;name:string;avatar?:AvatarData;score:number;solved:boolean;answered?:boolean;solveRank?:number;gain:number;reaction?:{id:string;text:string;at:number}}[];question?:{quiz?:QuizPrompt;masked:string;guides?:number[];theme:string;words:number;clue?:string;answer?:string;wiki?:string;hint?:string;hintSource?:string};result?:string;revision:number;messages?:{id:string;player:string;name:string;text:string;kind:string;game:string;round:number;private:boolean;at?:number;solveRank?:number;result?:string}[]};
 export default function Home(){return <GameHome/>;}
@@ -188,8 +186,8 @@ const theme=THEMES.find(t=>t.id===room);const me=s?.players.find(p=>p.id==='me')
 const pendingGuess=s?.phase==='guess'&&!done;
 const wordEntry=!quizMode&&pendingGuess;
 const chatLocked=quizMode&&pendingGuess;
-return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" className="brand" onClick={e=>{if(room){e.preventDefault();leave()}}}><AnimatedLogo/></a><div className="header-right"><WalletBalance/><div className="lobby-shop-control"><a className="mobile-shop-shortcut" href="/boutique" aria-label="Boutique"><ShoppingBag size={17} aria-hidden="true"/><span>Boutique</span></a>{!room&&christmas&&<ChristmasShopNote/>}</div><button type="button" className="friends-trigger" aria-label={'Mes amis'+(friends.data.incoming.length?' · '+friends.data.incoming.length+' demandes':'')} onClick={()=>setFriendsOpen(true)}><UserRound size={18}/><span>Amis</span>{friends.data.incoming.length>0&&<b>{friends.data.incoming.length}</b>}</button><MobileMenu shopLabel={'Boutique'+(availableItem(39)?' · Halloween':availableItem(50)?' · Noël':'')}><div className="menu-links"><button type="button" disabled={!profileReady} onClick={()=>setEditorOpen(true)}>{profile?'Mon personnage':'Créer mon personnage'}</button><button type="button" onClick={()=>setFriendsOpen(true)}>Mes amis{friends.data.incoming.length?' · '+friends.data.incoming.length+' demande(s)':''}</button><a href={quizMode?'/statistiques?mode=quiz':'/statistiques?mode=words'}>Mes statistiques</a><button type="button" aria-pressed={sound} onClick={()=>{if(!sound)unlockAudio();setSound(!sound);}}>{sound?'Son activé · couper':'Son coupé · activer'}</button><button type="button" onClick={()=>setRules(true)}>Règles du jeu</button></div><MenuRooms rooms={sortedRooms} friends={friends.data.friends} currentRoom={room} busy={busy} onJoin={id=>void join(id)}/></MobileMenu></div></header>{profileNotice&&<div className="profile-notice" role="status">{profileNotice}</div>}
-{!room?<main className={christmas?"lobby christmas-home lobby-home":"lobby lobby-home"}>
+return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" className="brand" onClick={e=>{if(room){e.preventDefault();leave()}}}><AnimatedLogo/></a><div className="header-right"><WalletBalance/><a className="mobile-shop-shortcut" href="/boutique" aria-label="Boutique"><ShoppingBag size={17} aria-hidden="true"/><span>Boutique</span></a><button type="button" className="friends-trigger" aria-label={'Mes amis'+(friends.data.incoming.length?' · '+friends.data.incoming.length+' demandes':'')} onClick={()=>setFriendsOpen(true)}><UserRound size={18}/><span>Amis</span>{friends.data.incoming.length>0&&<b>{friends.data.incoming.length}</b>}</button><MobileMenu><div className="menu-links"><button type="button" disabled={!profileReady} onClick={()=>setEditorOpen(true)}>{profile?'Mon personnage':'Créer mon personnage'}</button><button type="button" onClick={()=>setFriendsOpen(true)}>Mes amis{friends.data.incoming.length?' · '+friends.data.incoming.length+' demande(s)':''}</button><a href={quizMode?'/statistiques?mode=quiz':'/statistiques?mode=words'}>Mes statistiques</a><button type="button" aria-pressed={sound} onClick={()=>{if(!sound)unlockAudio();setSound(!sound);}}>{sound?'Son activé · couper':'Son coupé · activer'}</button><button type="button" onClick={()=>setRules(true)}>Règles du jeu</button></div><MenuRooms rooms={sortedRooms} friends={friends.data.friends} currentRoom={room} busy={busy} onJoin={id=>void join(id)}/></MobileMenu></div></header>{profileNotice&&<div className="profile-notice" role="status">{profileNotice}</div>}
+{!room?<main className={christmas?"lobby christmas-home lobby-home":"lobby lobby-home"} data-mode={quizMode?"quiz":"kikalmo"}>
  <section className="rooms-section" aria-labelledby="lobby-title">
   <ModerationNotice controller={moderation}/>
   <div className="section-top lobby-heading" id="choose-theme" tabIndex={-1}>
@@ -205,8 +203,8 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/> Aide</button>
   </div>
   <div className="lobby-panels">
-   <div className="lobby-mode" role="group" aria-label="Choisir le mode de jeu">
-     <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><Type size={20} aria-hidden="true"/><span>Mots sans voyelles</span></button>
+   <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
+     <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={21} aria-hidden="true"/><span>Kikalmo</span></button>
      <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={20} aria-hidden="true"/><span>Quiz</span></button>
    </div>
    <aside className="lobby-sidebar" aria-label="Défis et événements">
