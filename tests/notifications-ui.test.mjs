@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
 const require = createRequire(import.meta.url);
-const path = 'app/notifications/page.tsx';
+const path = 'app/components/NotificationInbox.tsx';
 const source = ts.transpileModule(readFileSync(path, 'utf8'), {
   fileName: path,
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
@@ -19,7 +19,7 @@ function elements(node) {
   return [node, ...elements(node.props.children)];
 }
 
-function mount(responses) {
+function mount(responses, onBack) {
   let cursor = 0;
   const slots = [], effects = [], calls = [], events = [];
   const hooks = {
@@ -38,10 +38,9 @@ function mount(responses) {
   };
   const imports = {
     react: hooks,
-    'next/link': {default:'a'},
-    '../components/AccountProvider': {useAccount: () => ({ready:true, scope:'test-player'})},
-    '../components/Currency': {CurrencyIcon: () => null},
-    './notifications.css': {},
+    './AccountProvider': {useAccount: () => ({ready:true, scope:'test-player'})},
+    './Currency': {CurrencyIcon: () => null},
+    '../notifications/notifications.css': {},
   };
   const listeners = {addEventListener() {}, removeEventListener() {}};
   const browser = {...listeners, setInterval() {}, clearInterval() {}, dispatchEvent(event) { events.push(event.type); }};
@@ -55,8 +54,8 @@ function mount(responses) {
   new Function('require', 'exports', 'fetch', 'document', 'window', source)(
     name => imports[name] ?? require(name), exports, fetch, {...listeners, hidden:false}, browser,
   );
-  const inbox = elements(exports.default()).find(el => el.key === 'test-player').type;
-  const render = () => { cursor = 0; return inbox(); };
+  const inbox = exports.default({onBack});
+  const render = () => { cursor = 0; return inbox.type(inbox.props); };
   return {
     calls, events, html: () => renderToStaticMarkup(render()),
     async flush() {
@@ -123,4 +122,22 @@ test('a failed initial load can be retried without changing any reads', async ()
   ui.click('Réessayer'); await ui.flush();
   assert.match(ui.html(), /Aucune notification pour le moment/);
   assert.equal(posts(ui).length, 0);
+});
+
+
+test('dropdown scrolls through the entire inbox and can mark every entry read', async () => {
+  const all = Array.from({length: 24}, (_, index) => ({...second, id: 'reward:' + index}));
+  let returned = false;
+  const ui = mount([feed(all), feed(all.map(item => ({...item, read:true})))], () => { returned = true; });
+  assert.match(ui.html(), /Chargement des notifications/);
+  await ui.flush();
+  assert.match(ui.html(), /class="notification-scroll"/);
+  assert.equal(ui.html().match(/notification-card is-unread/g)?.length, all.length);
+  assert.doesNotMatch(ui.html(), /Afficher les notifications suivantes/);
+  ui.click('Tout marquer comme lu');
+  await ui.flush();
+  assert.deepEqual(posts(ui)[0].body.ids, all.map(item => item.id));
+  assert.doesNotMatch(ui.html(), /notification-card is-unread/);
+  ui.click('Retour au menu');
+  assert.equal(returned, true);
 });

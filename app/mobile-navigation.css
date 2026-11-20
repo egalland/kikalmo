@@ -14,9 +14,8 @@
  background:#8a3e4d;color:#fff;font:700 12px/1 var(--font-sans,system-ui);
 }
 .menu-unread-badge {position:absolute;top:-6px;right:-5px;border:2px solid #fff7e9;pointer-events:none}
-.textile-ui .mobile-menu nav .inbox-menu-link {
+.textile-ui .mobile-menu nav button.inbox-menu-link {
  display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;
- text-decoration:none;background:#f0eadb;color:#4e553c;font-weight:700;
+ border:0;box-shadow:none;text-decoration:none;background:#f0eadb;color:#4e553c;font-weight:700;
 }
 .textile-ui .inbox-menu-link b {margin-inline-start:auto}
-.textile-ui .daily-inbox-link {display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px;font-size:.875rem}
