@@ -41,6 +41,9 @@ for(let game=0;game<60;game++) {
   assert.equal(titles.length,5);
   assert.ok(titles.every(q=>q.family?.startsWith('recording:')));
   assert.equal(questions.filter(q=>q.family?.startsWith('pop-history:')).length,2);
+  const cover = questions.filter(q=>q.revealVideo);
+  assert.equal(cover.length,1);
+  assert.match(cover[0].revealVideo.id,/^[\w-]{11}$/);
   for(let i=0;i<10;i+=2)assert.equal(questions.slice(i,i+2).filter(q=>q.audio).length,1);
   for(const q of titles)assert.ok(!lastGames.flat().includes(q.audio),'Recent title repeated prematurely '+q.answer);
   lastGames.push(titles.map(q=>q.audio));

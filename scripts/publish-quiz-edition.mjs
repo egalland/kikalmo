@@ -19,7 +19,8 @@ import {popAndPostersEdition} from './quiz-pop-and-posters.mjs';
 const illustratedEdition = '2026-11-10-quiz-illustrated';
 const listeningEdition = '2026-11-10-quiz-ecoute';
 const firstPosterEdition = '2026-11-10-quiz-affiches';
-const version = '2026-11-21-quiz-pop-et-cinema';
+const popEdition = '2026-11-21-quiz-pop-et-cinema';
+const version = '2026-11-21-quiz-reprises-video';
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 const bankPath = 'lib/question-bank.json';
@@ -38,15 +39,15 @@ let bank = baseline;
 if (originalPath || previous.version === '2026-11-09-quiz-1000') {
   bank = structuredClone(baseline);
   for (const revise of [refineCatalogue, visualEdition, rebusEdition, musicEdition, screenCultureEdition, discoveryCultureEdition]) bank = await revise(bank);
-} else if (![illustratedEdition, listeningEdition, firstPosterEdition, version].includes(previous.version)) {
+} else if (![illustratedEdition, listeningEdition, firstPosterEdition, popEdition, version].includes(previous.version)) {
   throw Error('Unexpected original quiz edition');
 }
-if (originalPath || ![listeningEdition,firstPosterEdition,version].includes(previous.version)) {
+if (originalPath || ![listeningEdition,firstPosterEdition,popEdition,version].includes(previous.version)) {
   bank = await musicListeningEdition(bank);
   bank = await licensedTracksEdition(bank);
   bank = await nameAliasesEdition(bank);
 }
-if (originalPath || ![firstPosterEdition,version].includes(previous.version)) bank = ghanaPostersEdition(classicPostersEdition(bank));
+if (originalPath || ![firstPosterEdition,popEdition,version].includes(previous.version)) bank = ghanaPostersEdition(classicPostersEdition(bank));
 bank = popAndPostersEdition(bank);
 if (bank.length !== baseline.length) throw Error('The room decks reference existing catalogue indices');
 const themes = {};

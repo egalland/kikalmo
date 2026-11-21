@@ -75,4 +75,27 @@ assert.equal(submit(room,'alice',JSON.stringify([...matches.slice(1),matches[0]]
 assert.equal(bob.phase,'reveal', 'The last locked answer can end a long round before its timer');
 assert.deepEqual(alice.question.quiz.solutionPairs,QUESTIONS[board].quiz.pairs);
 assert.deepEqual(room.coinProgress.bob.first,[2]);
+const coverIndex = QUESTIONS.findIndex(({quiz:q})=>q?.revealVideo?.id==='t_vOhQL1soU');
+assert.ok(coverIndex>=0);
+for(const early of [true,false]){
+  const at=100000;
+  const solo={...fresh(),game:'cover',phase:'countdown',deadline:at,deck:[coverIndex,photo],
+    players:[{id:'alice',name:'Alice',seen:at,score:0,solved:false,gain:0,tries:0}]};
+  advance(solo,at);
+  assert.equal(view(solo,'alice',at).question.quiz.revealVideo,undefined);
+  const revealedAt=early?at+1500:solo.deadline;
+  solo.players[0].seen=revealedAt;
+  if(early) assert.equal(submit(solo,'alice',QUESTIONS[coverIndex].quiz.answer,revealedAt),'correct');
+  advance(solo,revealedAt);
+  const correction=view(solo,'alice',revealedAt);
+  assert.equal(correction.phase,'reveal');
+  assert.equal(correction.question.quiz.revealVideo.id,'t_vOhQL1soU');
+  checkTime(correction,15000);
+  solo.players[0].seen=revealedAt+14999;
+  assert.equal(advance(solo,revealedAt+14999).phase,'reveal');
+  advance(solo,revealedAt+15000);
+  assert.equal(solo.phase,'guess');
+  assert.equal(solo.round,2);
+  assert.equal(view(solo,'alice',revealedAt+15000).question.quiz.revealVideo,undefined);
+}
 console.log('Passed two-player portrait and five-pair board through actual game view, browser timer, input validation, scaled scoring and early reveal.');

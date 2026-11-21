@@ -1,6 +1,12 @@
 import {readFileSync} from 'node:fs';
 
 const media = JSON.parse(readFileSync(new URL('../data/quiz-media-2026-11-21.json', import.meta.url), 'utf8'));
+const covers = [
+  ['stressed-out', 'Quel duo a sorti « Stressed Out » en 2015 ?', 'Twenty One Pilots', ['Imagine Dragons', 'MGMT', 'The Black Keys'], 'Alex Terrible reprend « Stressed Out », extrait de l’album Blurryface.', 't_vOhQL1soU', 35],
+  ['hurt', 'Quel groupe a enregistré « Hurt » avant que Johnny Cash la reprenne ?', 'Nine Inch Nails', ['Pearl Jam', 'Soundgarden', 'Alice in Chains'], '« Hurt » est paru sur The Downward Spiral en 1994. Voici la reprise de Johnny Cash.', '8AHCfZTRGiI', 38],
+  ['the-sound-of-silence', 'Quel duo est à l’origine de « The Sound of Silence » ?', 'Simon & Garfunkel', ['The Everly Brothers', 'Hall & Oates', 'Seals & Crofts'], 'Disturbed a repris la chanson sur son album Immortalized en 2015.', 'u9Dg-g7t2l4', 55],
+  ['smooth-criminal', 'Qui a sorti « Smooth Criminal » avant la reprise d’Alien Ant Farm ?', 'Michael Jackson', ['Prince', 'George Michael', 'Stevie Wonder'], '« Smooth Criminal » figure sur Bad. Alien Ant Farm a publié sa version en 2001.', 'CDl9ZMfj6aE', 40],
+];
 const popularMusic = [
   ['elvis-1956', 'Qui interprète « Hound Dog » dans sa version rock de 1956 ?', 'Elvis Presley', ['Chuck Berry', 'Jerry Lee Lewis', 'Bill Haley'], 'Elvis Presley enregistre sa version en 1956. Big Mama Thornton avait enregistré la chanson avant lui.', 'Hound_Dog_(song)'],
   ['becaud-1964', 'Qui chante « Nathalie », une chanson de 1964 qui évoque la place Rouge ?', 'Gilbert Bécaud', ['Charles Aznavour', 'Jacques Brel', 'Michel Polnareff'], 'Gilbert Bécaud chante cette rencontre à Moscou sur un texte de Pierre Delanoë.', 'Nathalie_(song)'],
@@ -56,7 +62,11 @@ export function popAndPostersEdition(baseline) {
     family:'pop-history:' + key, prompt, answer, options:[answer, ...distractors], explain,
     sources:['https://en.wikipedia.org/wiki/' + encodeURIComponent(source)],
   }));
-  installQuestions(bank, 'music', [...tracks, ...hits]);
+  const coverQuestions = covers.map(([key,prompt,answer,distractors,explain,id,start]) => ({
+    family:'cover:' + key, prompt, answer, options:[answer, ...distractors], explain,
+    revealVideo:{id,start}, sources:['https://www.youtube.com/watch?v=' + id],
+  }));
+  installQuestions(bank, 'music', [...tracks, ...hits, ...coverQuestions]);
   const posters = media.posters.map(poster => ({
     family:'poster-title:' + poster.key, poster:true, prompt:'Quel film reconnais-tu sur cette affiche ?',
     answer:poster.title, aliases:poster.aliases, options:[poster.title, ...poster.choices], image:poster.image,

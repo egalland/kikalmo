@@ -11,6 +11,7 @@ export type QuizPrompt = {
   tune?: string; src?: string; image?: string; imageAlt?: string; audio?: string; audioLabel?: string; audioRole?: 'title' | 'ear';
   options?: string[]; items?: string[]; pairLabels?: string[]; pairOptions?: string[];
   unit?: string; tolerance?: number; explain?: string; solutionPairs?: string[][]; solutionOrder?: string[];
+  revealVideo?: {id:string; start:number};
 };
 type Props = {
   question: QuizPrompt; roundKey: string; disabled: boolean; sending: boolean; sound: boolean;
@@ -130,7 +131,33 @@ function PosterCorrection({q, answer}: {q: QuizPrompt; answer?: string}) {
   </figure>;
 }
 
-function QuizCorrection({q, answer, pairs, choice}: {q: QuizPrompt; answer?: string; pairs?: string[]; choice?: string}) {
+function CoverVideo({video, sound}: {video: NonNullable<QuizPrompt['revealVideo']>; sound:boolean}) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [params, setParams] = useState<string>();
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const start = () => {
+      const params = new URLSearchParams({start:String(video.start), playsinline:'1', autoplay:sound?'1':'0'});
+      setParams(params.toString());
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio <= .5) return;
+      observer.disconnect();
+      start();
+    }, {threshold:.51});
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [video.id, video.start, sound]);
+
+  return <div className="quiz-cover-video" ref={frame}>
+    {params && <iframe title="Écouter la reprise sur YouTube"
+      src={'https://www.youtube-nocookie.com/embed/' + video.id + '?' + params}
+      allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>}
+  </div>;
+}
+
+function QuizCorrection({q, answer, pairs, choice, sound}: {q: QuizPrompt; answer?: string; pairs?: string[]; choice?: string; sound:boolean}) {
   const references = q.sources || [];
   const hasWikimedia = references.some(url => /(?:wikipedia|wiktionary|wikidata)\.org/i.test(url));
   return <div className="quiz-correction">
@@ -144,6 +171,7 @@ function QuizCorrection({q, answer, pairs, choice}: {q: QuizPrompt; answer?: str
       : q.solutionOrder ? <ol className="quiz-order-solution">{q.solutionOrder.map(item =>
       <li key={item}>{item}</li>)}</ol> : <h2>{answer}</h2>}
     {q.posterCard ? <CollectionPoster q={q} reveal/> : q.poster && <PosterCorrection q={q} answer={answer}/>}
+    {q.revealVideo && <CoverVideo key={q.revealVideo.id} video={q.revealVideo} sound={sound}/>}
     {q.explain && !q.solutionPairs && <p>{q.explain}</p>}
     {references.length > 0 && <details className="quiz-source-details"><summary>Sources</summary>
       <div className="quiz-sources">{references.map((url, i) =>
@@ -168,7 +196,7 @@ export default function QuizQuestion({question: q, roundKey, sending, disabled, 
   useEffect(() => {
     if (field.current && document.activeElement === field.current && ['close','incorrect'].includes(feedback?.kind || '')) field.current.select();
   }, [feedback]);
-  if (reveal) return <div className="quiz-question"><QuizCorrection q={q} answer={answer} pairs={disabled ? submittedPairs : undefined} choice={disabled ? choice : undefined}/></div>;
+  if (reveal) return <div className="quiz-question"><QuizCorrection q={q} answer={answer} pairs={disabled ? submittedPairs : undefined} choice={disabled ? choice : undefined} sound={sound}/></div>;
   const picture = q.image || q.src;
   return <div className="quiz-question" data-type={q.type}>
     <span className="category-chip">{q.poster ? 'Affiche de cinéma' : q.audio ? q.audioRole === 'ear' ? 'À l’écoute' : 'Blind test' : QUIZ_FORMATS[q.type] || q.type}</span>

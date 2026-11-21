@@ -313977,108 +313977,120 @@
     "aliases": []
   },
   {
-    "answer": "Ron Carter",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Michael Jackson",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-741aef1d797e5dd2",
-      "family": "fact:music:roncarter",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nContrebassiste et violoncelliste américain de jazz.",
-      "answer": "Ron Carter",
+      "family": "cover:smooth-criminal",
+      "prompt": "Qui a sorti « Smooth Criminal » avant la reprise d’Alien Ant Farm ?",
+      "answer": "Michael Jackson",
       "options": [
-        "Ron Carter",
-        "Django Reinhardt",
-        "Max Roach",
-        "Aretha Franklin"
+        "Michael Jackson",
+        "Prince",
+        "George Michael",
+        "Stevie Wonder"
       ],
-      "explain": "Ron Carter — Contrebassiste et violoncelliste américain de jazz.",
+      "explain": "« Smooth Criminal » figure sur Bad. Alien Ant Farm a publié sa version en 2001.",
+      "revealVideo": {
+        "id": "CDl9ZMfj6aE",
+        "start": 40
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Ron_Carter"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.youtube.com/watch?v=CDl9ZMfj6aE"
+      ]
+    }
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Simon & Garfunkel",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-8c1769614ddee05d",
-      "family": "fact:music:jerrygarcia",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Jerry Garcia » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "family": "cover:the-sound-of-silence",
+      "prompt": "Quel duo est à l’origine de « The Sound of Silence » ?",
+      "answer": "Simon & Garfunkel",
       "options": [
-        "Australie",
-        "États-Unis",
-        "Irlande",
-        "Royaume-Uni"
+        "Simon & Garfunkel",
+        "The Everly Brothers",
+        "Hall & Oates",
+        "Seals & Crofts"
       ],
-      "explain": "Jerry Garcia — Musicien américain membre des Grateful Dead.",
+      "explain": "Disturbed a repris la chanson sur son album Immortalized en 2015.",
+      "revealVideo": {
+        "id": "u9Dg-g7t2l4",
+        "start": 55
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Jerry_Garcia"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.youtube.com/watch?v=u9Dg-g7t2l4"
+      ]
+    }
   },
   {
-    "answer": "Belgique",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Nine Inch Nails",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-ea1b70090b448c0f",
-      "family": "fact:music:dimitrivegaslikemike",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Dimitri Vegas & Like Mike » sur la scène musicale ?",
-      "answer": "Belgique",
+      "family": "cover:hurt",
+      "prompt": "Quel groupe a enregistré « Hurt » avant que Johnny Cash la reprenne ?",
+      "answer": "Nine Inch Nails",
       "options": [
-        "France",
-        "Belgique",
-        "Italie",
-        "Allemagne"
+        "Nine Inch Nails",
+        "Pearl Jam",
+        "Soundgarden",
+        "Alice in Chains"
       ],
-      "explain": "Dimitri Vegas & Like Mike — Duo belge de musique électronique.",
+      "explain": "« Hurt » est paru sur The Downward Spiral en 1994. Voici la reprise de Johnny Cash.",
+      "revealVideo": {
+        "id": "8AHCfZTRGiI",
+        "start": 38
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Dimitri_Vegas_&_Like_Mike"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.youtube.com/watch?v=8AHCfZTRGiI"
+      ]
+    }
   },
   {
-    "answer": "Lemmy Kilmister",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Twenty One Pilots",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-561e48ef532321e5",
-      "family": "fact:music:lemmykilmister",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur de rock, membre des groupes Hawkwind et Motörhead.",
-      "answer": "Lemmy Kilmister",
+      "family": "cover:stressed-out",
+      "prompt": "Quel duo a sorti « Stressed Out » en 2015 ?",
+      "answer": "Twenty One Pilots",
       "options": [
-        "Lemmy Kilmister",
-        "Jim Morrison",
-        "The Smiths",
-        "James Hetfield"
+        "Twenty One Pilots",
+        "Imagine Dragons",
+        "MGMT",
+        "The Black Keys"
       ],
-      "explain": "Lemmy Kilmister — Chanteur de rock, membre des groupes Hawkwind et Motörhead (1945-2015).",
+      "explain": "Alex Terrible reprend « Stressed Out », extrait de l’album Blurryface.",
+      "revealVideo": {
+        "id": "t_vOhQL1soU",
+        "start": 35
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Lemmy_Kilmister"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.youtube.com/watch?v=t_vOhQL1soU"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
