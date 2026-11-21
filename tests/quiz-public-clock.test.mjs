@@ -21,7 +21,7 @@ const participants = ['alice','bob'].map(id => ({id,name:id,seen:1000,score:0,so
 const room = {...fresh(),phase:'countdown',deadline:1000,game:'mobile-session',deck:[photo,board],players:participants};
 let lastPoll = 1000;
 function syncBoth(at) {
-  // The room's normal heartbeat keeps both clients active even on a 35-second board.
+  // The room's normal heartbeat keeps both clients active even on a 60-second board.
   while (lastPoll + 5000 < at) {
     lastPoll += 5000;
     advance(room,lastPoll);
@@ -61,17 +61,17 @@ assert.equal(room.coinProgress.bob.first.length,0);
 
 [alice] = syncBoth(24500);
 assert.equal(alice.question.quiz.type,'match');
-checkTime(alice,35000);
-[alice,bob] = syncBoth(52500);
+checkTime(alice,60000);
+[alice,bob] = syncBoth(77500);
 assert.equal(alice.phase,'guess');
 checkTime(bob,7000);
 const matches = QUESTIONS[board].quiz.pairs.map(pair=>pair[1]);
-assert.equal(submit(room,'bob',JSON.stringify(matches.slice(1)),52500),'invalid');
-assert.equal(submit(room,'bob',JSON.stringify(matches),52500),'correct');
+assert.equal(submit(room,'bob',JSON.stringify(matches.slice(1)),77500),'invalid');
+assert.equal(submit(room,'bob',JSON.stringify(matches),77500),'correct');
 assert.equal(participants[1].solveRank,1);
-assert.equal(participants[1].gain,280);
-assert.equal(submit(room,'alice',JSON.stringify([...matches.slice(1),matches[0]]),53000),'incorrect');
-[alice,bob] = syncBoth(53000);
+assert.equal(participants[1].gain,205);
+assert.equal(submit(room,'alice',JSON.stringify([...matches.slice(1),matches[0]]),78000),'incorrect');
+[alice,bob] = syncBoth(78000);
 assert.equal(bob.phase,'reveal', 'The last locked answer can end a long round before its timer');
 assert.deepEqual(alice.question.quiz.solutionPairs,QUESTIONS[board].quiz.pairs);
 assert.deepEqual(room.coinProgress.bob.first,[2]);

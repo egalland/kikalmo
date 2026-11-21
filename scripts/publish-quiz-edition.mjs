@@ -14,10 +14,12 @@ import {musicListeningEdition} from './quiz-listening-edition.mjs';
 
 import {classicPostersEdition} from './quiz-classic-posters.mjs';
 import {ghanaPostersEdition} from './quiz-ghana-posters.mjs';
+import {popAndPostersEdition} from './quiz-pop-and-posters.mjs';
 
 const illustratedEdition = '2026-11-10-quiz-illustrated';
 const listeningEdition = '2026-11-10-quiz-ecoute';
-const version = '2026-11-10-quiz-affiches';
+const firstPosterEdition = '2026-11-10-quiz-affiches';
+const version = '2026-11-21-quiz-pop-et-cinema';
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 const bankPath = 'lib/question-bank.json';
@@ -36,15 +38,16 @@ let bank = baseline;
 if (originalPath || previous.version === '2026-11-09-quiz-1000') {
   bank = structuredClone(baseline);
   for (const revise of [refineCatalogue, visualEdition, rebusEdition, musicEdition, screenCultureEdition, discoveryCultureEdition]) bank = await revise(bank);
-} else if (![illustratedEdition, listeningEdition, version].includes(previous.version)) {
+} else if (![illustratedEdition, listeningEdition, firstPosterEdition, version].includes(previous.version)) {
   throw Error('Unexpected original quiz edition');
 }
-if (originalPath || ![listeningEdition,version].includes(previous.version)) {
+if (originalPath || ![listeningEdition,firstPosterEdition,version].includes(previous.version)) {
   bank = await musicListeningEdition(bank);
   bank = await licensedTracksEdition(bank);
   bank = await nameAliasesEdition(bank);
 }
-if (originalPath || previous.version !== version) bank = ghanaPostersEdition(classicPostersEdition(bank));
+if (originalPath || ![firstPosterEdition,version].includes(previous.version)) bank = ghanaPostersEdition(classicPostersEdition(bank));
+bank = popAndPostersEdition(bank);
 if (bank.length !== baseline.length) throw Error('The room decks reference existing catalogue indices');
 const themes = {};
 const counts = {'quiz-general':0, 'quiz-general-qcm':0, 'quiz-general-rebus':0};
@@ -70,7 +73,7 @@ for (const [category, theme] of Object.entries(themes)) {
 }
 if (counts['quiz-general'] !== 13000) throw Error('Expected 13000 quiz questions');
 write(bankPath,bank);
-write(auditPath,{version, targetPerTheme:1000, total:13000, source:priorAudit.source, license:priorAudit.license, media:"Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt. Les affiches d’exploitation renvoient à leurs notices. Les aperçus ghanéens sont fournis par les collections liées.", themes});
+write(auditPath,{version, targetPerTheme:1000, total:13000, source:priorAudit.source, license:priorAudit.license, media:"Enregistrements d’artistes sous licence Creative Commons et affiches d’exploitation recadrées, crédités dans les corrections. Les anciens médias sont conservés pour les parties déjà lancées.", themes});
 write(infoPath,{version, counts});
 packQuestionCatalogue();
 console.log(JSON.stringify({version, counts, themes}));

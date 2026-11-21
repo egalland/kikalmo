@@ -1,10 +1,10 @@
 {
-  "version": "2026-11-10-quiz-affiches",
+  "version": "2026-11-21-quiz-pop-et-cinema",
   "targetPerTheme": 1000,
   "total": 13000,
   "source": "Banque Kikalmo citée : Wikipédia, Wiktionnaire et descriptions Wikidata. Les corrections donnent les pages sources.",
   "license": "Les adaptations des descriptions suivent la licence de la source : CC BY-SA 4.0 ou CC0, voir data/clue-sources.json.",
-  "media": "Illustrations, compositions et arrangements réalisés pour Kikalmo. Les deux enregistrements de Kevin MacLeod sont crédités dans les corrections et dans /quiz/music/CREDITS.txt. Les affiches d’exploitation renvoient à leurs notices. Les aperçus ghanéens sont fournis par les collections liées.",
+  "media": "Enregistrements d’artistes sous licence Creative Commons et affiches d’exploitation recadrées, crédités dans les corrections. Les anciens médias sont conservés pour les parties déjà lancées.",
   "themes": {
     "cinema": {
       "total": 1000,
@@ -16,7 +16,7 @@
         "match": 100,
         "rebus": 2
       },
-      "illustrated": 30,
+      "illustrated": 41,
       "audio": 0
     },
     "people": {
@@ -104,7 +104,7 @@
         "rebus": 2
       },
       "illustrated": 2,
-      "audio": 46
+      "audio": 66
     },
     "characters": {
       "total": 1000,

@@ -124668,290 +124668,381 @@
     "aliases": []
   },
   {
-    "answer": "Costa-Gavras",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Charge",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-2c86c1a736c5a196",
-      "family": "fact:cinema:missing",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "Qui a réalisé « Missing » (1982) ?",
-      "answer": "Costa-Gavras",
+      "family": "poster-title:charge",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Charge",
+      "aliases": [],
       "options": [
-        "Paul Verhoeven",
-        "Alan Taylor",
-        "Costa-Gavras",
-        "Jacques Audiard"
+        "Charge",
+        "Tears of Steel",
+        "Agent 327",
+        "Sintel"
       ],
-      "explain": "Missing — Film réalisé par Costa-Gavras et sorti en 1982.",
+      "image": "/quiz/posters/730f7fb4a8675b.webp",
+      "imageAlt": "Un homme barbu porte un gantelet mécanique, face à une silhouette robotique.",
+      "revealImage": "/quiz/posters/730f7fb4a8675b-original.webp",
+      "imageCredit": "Blender Foundation · CC BY 4.0 · détail recadré",
+      "explain": "L’affiche représente « Charge », sorti en 2022.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Missing_(film,_1982)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://studio.blender.org/projects/api/assets/6234/",
+        "https://studio.blender.org/films/charge/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "1997",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Sprite Fright",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-c61795c09f897e02",
-      "family": "fact:cinema:onconnaitlachanson",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « On connaît la chanson » ?",
-      "answer": "1997",
+      "family": "poster-title:sprite-fright",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Sprite Fright",
+      "aliases": [],
       "options": [
-        "1995",
-        "1991",
-        "1997",
-        "2000"
+        "Sprite Fright",
+        "Caminandes",
+        "Glass Half",
+        "Wing It!"
       ],
-      "explain": "Film d'Alain Resnais, sorti en 1997.",
+      "image": "/quiz/posters/cff84253632b24.webp",
+      "imageAlt": "Quatre enfants éclairent à la lampe une forêt pleine de petits champignons.",
+      "revealImage": "/quiz/posters/cff84253632b24-original.webp",
+      "imageCredit": "Blender Foundation · CC BY 4.0 · détail recadré",
+      "explain": "L’affiche représente « Sprite Fright », sorti en 2021.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/On_connaît_la_chanson"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://studio.blender.org/projects/api/assets/5448/",
+        "https://studio.blender.org/films/sprite-fright/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "2001",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Spring",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-439645026631841b",
-      "family": "fact:cinema:lacourderecrevivelesvacances",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « La Cour de récré : Vive les vacances ! » de Chuck Sheetz ?",
-      "answer": "2001",
+      "family": "poster-title:spring",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Spring",
+      "aliases": [],
       "options": [
-        "2001",
-        "2005",
-        "1998",
-        "1994"
+        "Spring",
+        "Sintel",
+        "Wing It!",
+        "Cosmos Laundromat"
       ],
-      "explain": "Film réalisé par Chuck Sheetz et sorti en 2001.",
+      "image": "/quiz/posters/566db3fc080bfa.webp",
+      "imageAlt": "Une jeune bergère et son chien s’avancent dans une forêt bleutée.",
+      "revealImage": "/quiz/posters/566db3fc080bfa-original.webp",
+      "imageCredit": "Blender Foundation · CC BY 4.0 · détail recadré",
+      "explain": "L’affiche représente « Spring », sorti en 2019.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/La_Cour_de_récré_:_Vive_les_vacances_!"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://studio.blender.org/projects/api/assets/909/",
+        "https://studio.blender.org/films/spring/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "1996",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Le Grand Chantage",
+    "aliases": [
+      "Sweet Smell of Success"
+    ],
     "quiz": {
       "id": "bank1000-cinema-d5dbb467d9a98a39",
-      "family": "fact:cinema:unenuitenenfer",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Une nuit en enfer » ?",
-      "answer": "1996",
+      "family": "poster-title:success",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Le Grand Chantage",
+      "aliases": [
+        "Sweet Smell of Success"
+      ],
       "options": [
-        "1989",
-        "1996",
-        "1994",
-        "1992"
+        "Le Grand Chantage",
+        "Laura",
+        "Le Dahlia bleu",
+        "Règlement de comptes"
       ],
-      "explain": "Film américano-mexicain de Robert Rodriguez, sorti en 1996.",
+      "image": "/quiz/posters/4bee4a8d5ac202.webp",
+      "imageAlt": "Deux portraits aux tons sépia sont superposés, dont un à lunettes.",
+      "revealImage": "/quiz/posters/4bee4a8d5ac202-original.webp",
+      "imageCredit": "United Artists · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Le Grand Chantage », sorti en 1957.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Une_nuit_en_enfer"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Sweet_Smell_of_Success_%281957_poster%29.jpg"
+      ]
+    }
   },
   {
-    "answer": "Brian Fee",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Le Faux Coupable",
+    "aliases": [
+      "The Wrong Man"
+    ],
     "quiz": {
       "id": "bank1000-cinema-ef6be966c73fd38d",
-      "family": "fact:cinema:notredamedeparis",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "Qui a réalisé « Cars 3 » (2017) ?",
-      "answer": "Brian Fee",
+      "family": "poster-title:wrong",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Le Faux Coupable",
+      "aliases": [
+        "The Wrong Man"
+      ],
       "options": [
-        "Brian Fee",
-        "Xavier Giannoli",
-        "Kenneth Branagh",
-        "Tim Story"
+        "Le Faux Coupable",
+        "La Loi du silence",
+        "La Maison du docteur Edwardes",
+        "L’Inconnu du Nord-Express"
       ],
-      "explain": "Cars 3 — Le 138e long métrage d'animation produit par les Studios Disney et réalisé par Brian Fee, sorti en 2017.",
+      "image": "/quiz/posters/b90fe9935d2456.webp",
+      "imageAlt": "La carrosserie d’une voiture forme une diagonale noire au-dessus d’une rue.",
+      "revealImage": "/quiz/posters/b90fe9935d2456-original.webp",
+      "imageCredit": "Warner Bros. · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Le Faux Coupable », sorti en 1956.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Cars_3"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:The-Wrong-Man-poster.jpg"
+      ]
+    }
   },
   {
-    "answer": "2002",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Sayonara",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-cinema-9ec65eeeb623cfae",
-      "family": "fact:cinema:austinpowersdansgoldmember",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Austin Powers dans Goldmember » ?",
-      "answer": "2002",
+      "family": "poster-title:sayonara",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Sayonara",
+      "aliases": [],
       "options": [
-        "2002",
-        "2004",
-        "2007",
-        "2010"
+        "Sayonara",
+        "Le Pont de la rivière Kwaï",
+        "Le Bal des maudits",
+        "Tant qu’il y aura des hommes"
       ],
-      "explain": "Film de Jay Roach, sorti en 2002.",
+      "image": "/quiz/posters/997064a2ec863b.webp",
+      "imageAlt": "Une femme vêtue d’un kimono ferme les yeux, enlacée par un homme en uniforme.",
+      "revealImage": "/quiz/posters/997064a2ec863b-original.webp",
+      "imageCredit": "Warner Bros. · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Sayonara », sorti en 1957.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Austin_Powers_dans_Goldmember"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Sayonara_%281957%29_Film_Poster.jpg"
+      ]
+    }
   },
   {
-    "answer": "1997",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Plan 9 from Outer Space",
+    "aliases": [
+      "Plan 9"
+    ],
     "quiz": {
       "id": "bank1000-cinema-79d1ae55582dae61",
-      "family": "fact:cinema:fourmiz",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Fourmiz » ?",
-      "answer": "1997",
+      "family": "poster-title:plan",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Plan 9 from Outer Space",
+      "aliases": [
+        "Plan 9"
+      ],
       "options": [
-        "1997",
-        "1999",
-        "2002",
-        "2005"
+        "Plan 9 from Outer Space",
+        "La Guerre des mondes",
+        "Les Soucoupes volantes attaquent",
+        "Le Jour où la Terre s’arrêta"
       ],
-      "explain": "Film américain d'Eric Darnell et Tim Johnson sorti en 1997.",
+      "image": "/quiz/posters/2f2450dfa6ee65.webp",
+      "imageAlt": "Une femme en robe rouge se tient près du cimetière aux côtés du personnage en cape.",
+      "revealImage": "/quiz/posters/2f2450dfa6ee65-original.webp",
+      "imageCredit": "Distributors Corporation of America · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Plan 9 from Outer Space », sorti en 1959.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Fourmiz"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Plan_9_from_Outer_Space%2C_poster%2C_gtfy.07034.jpg"
+      ]
+    }
   },
   {
-    "answer": "1992",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "La Nuit des morts-vivants",
+    "aliases": [
+      "Night of the Living Dead"
+    ],
     "quiz": {
       "id": "bank1000-cinema-207b70aa8fdb6f0f",
-      "family": "fact:cinema:indochine",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Indochine » ?",
-      "answer": "1992",
+      "family": "poster-title:night",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "La Nuit des morts-vivants",
+      "aliases": [
+        "Night of the Living Dead"
+      ],
       "options": [
-        "1989",
-        "1994",
-        "1998",
-        "1992"
+        "La Nuit des morts-vivants",
+        "Carnival of Souls",
+        "La Nuit de tous les mystères",
+        "Le Masque du démon"
       ],
-      "explain": "Film de Régis Wargnier, sorti en 1992.",
+      "image": "/quiz/posters/896be81b666d45.webp",
+      "imageAlt": "Des vignettes en noir et blanc montrent des personnages retranchés dans une maison.",
+      "revealImage": "/quiz/posters/896be81b666d45-original.webp",
+      "imageCredit": "Continental Distributing · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « La Nuit des morts-vivants », sorti en 1968.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Indochine_(film)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg"
+      ]
+    }
   },
   {
-    "answer": "1979",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "L’Inconnu de Las Vegas",
+    "aliases": [
+      "Ocean’s 11",
+      "Ocean’s Eleven"
+    ],
     "quiz": {
       "id": "bank1000-cinema-2fd65475b7e6c513",
-      "family": "fact:cinema:nosferatufantomedelanuit",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Nosferatu, fantôme de la nuit » ?",
-      "answer": "1979",
+      "family": "poster-title:ocean",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "L’Inconnu de Las Vegas",
+      "aliases": [
+        "Ocean’s 11",
+        "Ocean’s Eleven"
+      ],
       "options": [
-        "1972",
-        "1979",
-        "1983",
-        "1976"
+        "L’Inconnu de Las Vegas",
+        "Le Kid de Cincinnati",
+        "Un truand",
+        "Le Coup de l’escalier"
       ],
-      "explain": "Film de Werner Herzog sorti en 1979.",
+      "image": "/quiz/posters/59a4051a2ea08a.webp",
+      "imageAlt": "Cinq visages se succèdent dans des bandes verticales.",
+      "revealImage": "/quiz/posters/59a4051a2ea08a-original.webp",
+      "imageCredit": "Warner Bros. · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « L’Inconnu de Las Vegas », sorti en 1960.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Nosferatu,_fantôme_de_la_nuit"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Ocean%27s_11_%281960_film_poster%29.jpeg"
+      ]
+    }
   },
   {
-    "answer": "2003",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Certains l’aiment chaud",
+    "aliases": [
+      "Some Like It Hot"
+    ],
     "quiz": {
       "id": "bank1000-cinema-0664b7d3dc93fbcb",
-      "family": "fact:cinema:charliesangelslesangessedechainent",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « Charlie's Angels : Les Anges se déchaînent ! » ?",
-      "answer": "2003",
+      "family": "poster-title:hot",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Certains l’aiment chaud",
+      "aliases": [
+        "Some Like It Hot"
+      ],
       "options": [
-        "2006",
-        "1998",
-        "2003",
-        "2010"
+        "Certains l’aiment chaud",
+        "Les hommes préfèrent les blondes",
+        "Sept ans de réflexion",
+        "La Garçonnière"
       ],
-      "explain": "Film américain de McG, sorti en 2003.",
+      "image": "/quiz/posters/fa50ab07c3f67b.webp",
+      "imageAlt": "Une blonde sourit au milieu de deux personnages en perruque.",
+      "revealImage": "/quiz/posters/fa50ab07c3f67b-original.webp",
+      "imageCredit": "United Artists · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Certains l’aiment chaud », sorti en 1959.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Charlie's_Angels_:_Les_Anges_se_déchaînent_!"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Some_Like_It_Hot_%281959_poster%29.png"
+      ]
+    }
   },
   {
-    "answer": "2001",
     "theme": "quiz-cinema",
     "wiki": "",
     "hint": "",
+    "answer": "Psychose",
+    "aliases": [
+      "Psycho"
+    ],
     "quiz": {
       "id": "bank1000-cinema-3bf89962276d83da",
-      "family": "fact:cinema:lachambredufils",
       "category": "cinema",
       "type": "qcm",
-      "prompt": "En quelle année est sorti le film « La Chambre du fils » ?",
-      "answer": "2001",
+      "family": "poster-title:psycho",
+      "poster": true,
+      "prompt": "Quel film reconnais-tu sur cette affiche ?",
+      "answer": "Psychose",
+      "aliases": [
+        "Psycho"
+      ],
       "options": [
-        "2001",
-        "2009",
-        "2006",
-        "2003"
+        "Psychose",
+        "Les Oiseaux",
+        "La Corde",
+        "Fenêtre sur cour"
       ],
-      "explain": "Film de Nanni Moretti, sorti en 2001.",
+      "image": "/quiz/posters/7f7550655b7d3c.webp",
+      "imageAlt": "Deux silhouettes se détachent sur fond bleu. Une femme blonde porte du jaune.",
+      "revealImage": "/quiz/posters/7f7550655b7d3c-original.webp",
+      "imageCredit": "Paramount Pictures · Domaine public aux États-Unis · détail recadré",
+      "explain": "L’affiche représente « Psychose », sorti en 1960.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/La_Chambre_du_fils"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://commons.wikimedia.org/wiki/File:Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg"
+      ]
+    }
   },
   {
     "theme": "quiz-cinema",
@@ -313990,56 +314081,54 @@
     "aliases": []
   },
   {
-    "answer": "Jack White",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Lola Young",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-56cca0ac10d73f7d",
-      "family": "fact:music:jackwhite",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur de rock, producteur et acteur.",
-      "answer": "Jack White",
+      "family": "pop-history:lola-2025",
+      "prompt": "Qui chante « Messy », devenu numéro un au Royaume-Uni en 2025 ?",
+      "answer": "Lola Young",
       "options": [
-        "Jack White",
-        "John Wetton",
-        "Catherine Ringer",
-        "Disiz"
+        "Lola Young",
+        "Gracie Abrams",
+        "Raye",
+        "Tate McRae"
       ],
-      "explain": "Jack White — Chanteur de rock, producteur et acteur.",
+      "explain": "« Messy » figure sur This Wasn’t Meant for You Anyway et atteint la première place britannique en 2025.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Jack_White"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Messy_(Lola_Young_song)"
+      ]
+    }
   },
   {
-    "answer": "Irlande",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Sabrina Carpenter",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-7b2a8df7a84831c3",
-      "family": "fact:music:stevierayvaughan",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Niamh Kavanagh » sur la scène musicale ?",
-      "answer": "Irlande",
+      "family": "pop-history:sabrina-2024",
+      "prompt": "Quelle chanteuse publie « Espresso » en 2024 ?",
+      "answer": "Sabrina Carpenter",
       "options": [
-        "Irlande",
-        "Canada",
-        "Royaume-Uni",
-        "États-Unis"
+        "Sabrina Carpenter",
+        "Ariana Grande",
+        "Chappell Roan",
+        "Billie Eilish"
       ],
-      "explain": "Niamh Kavanagh — Chanteuse irlandaise.",
+      "explain": "« Espresso » est le premier single de Short n’ Sweet.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Niamh_Kavanagh"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Espresso_(song)"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -314074,56 +314163,54 @@
     }
   },
   {
-    "answer": "Idir",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Miley Cyrus",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-95bfdab9aa7d1e40",
-      "family": "fact:music:idir",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur, auteur-compositeur-interprète et musicien algérien.",
-      "answer": "Idir",
+      "family": "pop-history:miley-2023",
+      "prompt": "Qui chante « Flowers », sorti en 2023 ?",
+      "answer": "Miley Cyrus",
       "options": [
-        "Idir",
-        "James Brown",
-        "George Harrison",
-        "Daniel Lavoie"
+        "Miley Cyrus",
+        "Taylor Swift",
+        "Dua Lipa",
+        "Olivia Rodrigo"
       ],
-      "explain": "Idir — Chanteur, auteur-compositeur-interprète et musicien algérien.",
+      "explain": "« Flowers » ouvre l’album Endless Summer Vacation.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Idir"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Flowers_(Miley_Cyrus_song)"
+      ]
+    }
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "The Weeknd",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-fc9415d7a6eaab2a",
-      "family": "fact:music:genesimmons",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Les Innocents » sur la scène musicale ?",
-      "answer": "France",
+      "family": "pop-history:weeknd-2019",
+      "prompt": "Quel artiste sort « Blinding Lights » en 2019 ?",
+      "answer": "The Weeknd",
       "options": [
-        "Italie",
-        "Grèce",
-        "Suisse",
-        "France"
+        "The Weeknd",
+        "Bruno Mars",
+        "Post Malone",
+        "Harry Styles"
       ],
-      "explain": "Les Innocents — Groupe de pop français.",
+      "explain": "Ce single aux synthés rétro figure sur After Hours.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Les_Innocents_(groupe)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Blinding_Lights"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -314160,316 +314247,304 @@
     }
   },
   {
-    "answer": "Jean-Pierre Ferland",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Aya Nakamura",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-8c593ba05a4eed7f",
-      "family": "fact:music:jeanpierreferland",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nAuteur-compositeur-interprète québécois.",
-      "answer": "Jean-Pierre Ferland",
+      "family": "pop-history:aya-2018",
+      "prompt": "Qui chante « Djadja », sorti en 2018 ?",
+      "answer": "Aya Nakamura",
       "options": [
-        "Jean-Pierre Ferland",
-        "Mark Knopfler",
-        "Daddy Yankee",
-        "Ne-Yo"
+        "Aya Nakamura",
+        "Angèle",
+        "Yseult",
+        "Shay"
       ],
-      "explain": "Jean-Pierre Ferland — Auteur-compositeur-interprète québécois.",
+      "explain": "« Djadja » est extrait de son album Nakamura.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Jean-Pierre_Ferland"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Djadja"
+      ]
+    }
   },
   {
-    "answer": "Royaume-Uni",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "21",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-3225796a566e8f60",
-      "family": "fact:music:dustyspringfield",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Dusty Springfield » sur la scène musicale ?",
-      "answer": "Royaume-Uni",
+      "family": "pop-history:adele-2011",
+      "prompt": "Sur quel album d’Adele figure « Rolling in the Deep » ?",
+      "answer": "21",
       "options": [
-        "Royaume-Uni",
-        "Canada",
-        "États-Unis",
-        "Irlande"
+        "21",
+        "19",
+        "25",
+        "30"
       ],
-      "explain": "Dusty Springfield — Chanteuse britannique (1939-1999).",
+      "explain": "Le titre ouvre 21, sorti en 2011.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Dusty_Springfield"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/21_(Adele_album)"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Stromae",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-e0b78c03c51b67b4",
-      "family": "fact:music:naps",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Berryz Kōbō » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "pop-history:stromae-2009",
+      "prompt": "Quel artiste belge chante « Alors on danse » ?",
+      "answer": "Stromae",
       "options": [
-        "Australie",
-        "Chine",
-        "Inde",
-        "Japon"
+        "Stromae",
+        "Damso",
+        "Loïc Nottet",
+        "Hamza"
       ],
-      "explain": "Berryz Kōbō — Groupe de musique japonais.",
+      "explain": "Ce single de 2009 figure sur l’album Cheese.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Berryz_Kōbō"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Alors_on_danse"
+      ]
+    }
   },
   {
-    "answer": "Suède",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Jay-Z",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-9f754ee730908381",
-      "family": "fact:music:yngwiemalmsteen",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Opeth » sur la scène musicale ?",
-      "answer": "Suède",
+      "family": "pop-history:beyonce-2003",
+      "prompt": "Quel rappeur accompagne Beyoncé sur « Crazy in Love » ?",
+      "answer": "Jay-Z",
       "options": [
-        "Suède",
-        "Finlande",
-        "Danemark",
-        "Norvège"
+        "Jay-Z",
+        "Kanye West",
+        "Nelly",
+        "Pharrell Williams"
       ],
-      "explain": "Opeth — Groupe de musique suédois.",
+      "explain": "Jay-Z intervient sur ce single de 2003, extrait de Dangerously in Love.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Opeth"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Crazy_in_Love"
+      ]
+    }
   },
   {
-    "answer": "John Paul Jones",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Daft Punk",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-bf6fecf81307cf59",
-      "family": "fact:music:johnpauljones",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nBassiste anglais du groupe Led Zeppelin.",
-      "answer": "John Paul Jones",
+      "family": "pop-history:daft-2000",
+      "prompt": "Quel duo français publie « One More Time » en 2000 ?",
+      "answer": "Daft Punk",
       "options": [
-        "John Paul Jones",
-        "The Verve",
-        "Iron Maiden",
-        "Megadeth"
+        "Daft Punk",
+        "Air",
+        "Cassius",
+        "Justice"
       ],
-      "explain": "John Paul Jones — Bassiste anglais du groupe Led Zeppelin.",
+      "explain": "« One More Time », chanté par Romanthony, ouvre l’album Discovery.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/John_Paul_Jones_(musicien)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/One_More_Time_(Daft_Punk_song)"
+      ]
+    }
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Mylène Farmer",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-4272ab107433631b",
-      "family": "fact:music:goa",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « KRS-One » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "family": "pop-history:mylene-1991",
+      "prompt": "Qui chante « Désenchantée » en 1991 ?",
+      "answer": "Mylène Farmer",
       "options": [
-        "États-Unis",
-        "Canada",
-        "Irlande",
-        "Royaume-Uni"
+        "Mylène Farmer",
+        "Patricia Kaas",
+        "Elsa Lunghini",
+        "Vanessa Paradis"
       ],
-      "explain": "KRS-One — Rappeur et producteur de disques américain.",
+      "explain": "Ce titre est le premier single de l’album L’Autre…",
       "sources": [
-        "https://fr.wikipedia.org/wiki/KRS-One"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/D%C3%A9senchant%C3%A9e"
+      ]
+    }
   },
   {
-    "answer": "Canada",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Nevermind",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-633d41ab18a0ee63",
-      "family": "fact:music:bobrock",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Bob Rock » sur la scène musicale ?",
-      "answer": "Canada",
+      "family": "pop-history:nirvana-1991",
+      "prompt": "Sur quel album de Nirvana trouve-t-on « Smells Like Teen Spirit » ?",
+      "answer": "Nevermind",
       "options": [
-        "États-Unis",
-        "Royaume-Uni",
-        "Canada",
-        "Irlande"
+        "Nevermind",
+        "Bleach",
+        "In Utero",
+        "Incesticide"
       ],
-      "explain": "Bob Rock — Musicien et producteur de musique canadien.",
+      "explain": "« Smells Like Teen Spirit » ouvre Nevermind, paru en 1991.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Bob_Rock"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Nevermind"
+      ]
+    }
   },
   {
-    "answer": "Irlande",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Michael Jones",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-288d55c8f0ef76a4",
-      "family": "fact:music:vanillaninja",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « The Cranberries » sur la scène musicale ?",
-      "answer": "Irlande",
+      "family": "pop-history:goldman-1985",
+      "prompt": "Avec qui Jean-Jacques Goldman chante-t-il « Je te donne » ?",
+      "answer": "Michael Jones",
       "options": [
-        "États-Unis",
-        "Australie",
-        "Canada",
-        "Irlande"
+        "Michael Jones",
+        "Francis Cabrel",
+        "Daniel Balavoine",
+        "Michel Berger"
       ],
-      "explain": "The Cranberries — Groupe de rock irlandais.",
+      "explain": "Goldman et Jones alternent le français et l’anglais dans ce duo de 1985.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/The_Cranberries"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Je_te_donne_(song)"
+      ]
+    }
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Michael Jackson",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-f03bac6390254311",
-      "family": "fact:music:johnwetton",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Dani » sur la scène musicale ?",
-      "answer": "France",
+      "family": "pop-history:jackson-1983",
+      "prompt": "Qui sort « Billie Jean » en single en 1983 ?",
+      "answer": "Michael Jackson",
       "options": [
-        "France",
-        "Belgique",
-        "Espagne",
-        "Allemagne"
+        "Michael Jackson",
+        "Prince",
+        "Lionel Richie",
+        "Stevie Wonder"
       ],
-      "explain": "Dani — Actrice et chanteuse française.",
+      "explain": "Ce titre figure sur l’album Thriller.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Dani_(artiste)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Billie_Jean"
+      ]
+    }
   },
   {
-    "answer": "Paul Weller",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Blondie",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-588f2b233bb25fde",
-      "family": "fact:music:paulweller",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur, guitariste, bassiste, pianiste de pop-rock.",
-      "answer": "Paul Weller",
+      "family": "pop-history:blondie-1979",
+      "prompt": "Quel groupe mêle new wave et disco dans « Heart of Glass » ?",
+      "answer": "Blondie",
       "options": [
-        "Paul Weller",
-        "Brian May",
-        "Robbie Williams",
-        "Pete Townshend"
+        "Blondie",
+        "Talking Heads",
+        "The B-52’s",
+        "The Pretenders"
       ],
-      "explain": "Paul Weller — Chanteur, guitariste, bassiste, pianiste de pop-rock.",
+      "explain": "Le titre figure sur Parallel Lines et sort en single en 1979.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Paul_Weller"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Heart_of_Glass_(song)"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Queen",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-b3664e913b93840d",
-      "family": "fact:music:kerenann",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Namie Amuro » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "pop-history:queen-1975",
+      "prompt": "Quel groupe publie « Bohemian Rhapsody » en 1975 ?",
+      "answer": "Queen",
       "options": [
-        "Japon",
-        "Australie",
-        "Inde",
-        "Corée du Sud"
+        "Queen",
+        "Electric Light Orchestra",
+        "Supertramp",
+        "10cc"
       ],
-      "explain": "Namie Amuro — Chanteuse japonaise.",
+      "explain": "Freddie Mercury écrit ce titre pour l’album A Night at the Opera.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Namie_Amuro"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+      ]
+    }
   },
   {
-    "answer": "Autriche",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Gilbert Bécaud",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-d1880447282c781c",
-      "family": "fact:music:harryconnickjr",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Nathan Trent » sur la scène musicale ?",
-      "answer": "Autriche",
+      "family": "pop-history:becaud-1964",
+      "prompt": "Qui chante « Nathalie », une chanson de 1964 qui évoque la place Rouge ?",
+      "answer": "Gilbert Bécaud",
       "options": [
-        "Allemagne",
-        "Pays-Bas",
-        "Autriche",
-        "Espagne"
+        "Gilbert Bécaud",
+        "Charles Aznavour",
+        "Jacques Brel",
+        "Michel Polnareff"
       ],
-      "explain": "Nathan Trent — Chanteur autrichien.",
+      "explain": "Gilbert Bécaud chante cette rencontre à Moscou sur un texte de Pierre Delanoë.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Nathan_Trent"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Nathalie_(song)"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -314500,30 +314575,29 @@
     }
   },
   {
-    "answer": "Pays-Bas",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Elvis Presley",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-2b1a846236288107",
-      "family": "fact:music:annavissi",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Lenny Kuhr » sur la scène musicale ?",
-      "answer": "Pays-Bas",
+      "family": "pop-history:elvis-1956",
+      "prompt": "Qui interprète « Hound Dog » dans sa version rock de 1956 ?",
+      "answer": "Elvis Presley",
       "options": [
-        "Italie",
-        "France",
-        "Pays-Bas",
-        "Belgique"
+        "Elvis Presley",
+        "Chuck Berry",
+        "Jerry Lee Lewis",
+        "Bill Haley"
       ],
-      "explain": "Lenny Kuhr — Chanteuse néerlandaise.",
+      "explain": "Elvis Presley enregistre sa version en 1956. Big Mama Thornton avait enregistré la chanson avant lui.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Lenny_Kuhr"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://en.wikipedia.org/wiki/Hound_Dog_(song)"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -314550,238 +314624,265 @@
     }
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "The Exodus",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-a3ed146df1a128e3",
-      "family": "fact:music:alaingoraguer",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Alain Goraguer » sur la scène musicale ?",
-      "answer": "France",
+      "family": "recording:the-exodus",
+      "audio": "/quiz/music/65749f28c15892.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "The Exodus",
       "options": [
-        "Grèce",
-        "Belgique",
-        "Allemagne",
-        "France"
+        "The Exodus",
+        "Little Tomcat",
+        "Gemini",
+        "This Is Everything"
       ],
-      "explain": "Alain Goraguer — Compositeur de musique de films, pianiste de jazz et chef d'orchestre français.",
+      "explain": "« The Exodus », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Alain_Goraguer"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/the-exodus/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Zaho",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "The Climb",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-ec3c9d3c366a4520",
-      "family": "fact:music:zaho",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nAuteure-compositrice-interprète algéro-canadienne.",
-      "answer": "Zaho",
+      "family": "recording:the-climb",
+      "audio": "/quiz/music/44da37ceefaa98.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "The Climb",
       "options": [
-        "Zaho",
-        "Émilie Simon",
-        "Mentissa",
-        "Olivia Ruiz"
+        "The Climb",
+        "Water in the Creek",
+        "Golden Sunrise",
+        "I Will Not Let You Let Me Down"
       ],
-      "explain": "Zaho — Auteure-compositrice-interprète algéro-canadienne.",
+      "explain": "« The Climb », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Zaho"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/the-climb/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Amália Rodrigues",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Machina",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-a2fb3a60c4faed50",
-      "family": "fact:music:amaliarodrigues",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteuse de fado et actrice portugaise.",
-      "answer": "Amália Rodrigues",
+      "family": "recording:machina",
+      "audio": "/quiz/music/267152b885b140.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Machina",
       "options": [
-        "Amália Rodrigues",
-        "Homare Okamura",
-        "Sabrina Carpenter",
-        "Yūko Ogura"
+        "Machina",
+        "Invisible Light",
+        "Little Tomcat",
+        "Gemini"
       ],
-      "explain": "Amália Rodrigues — Chanteuse de fado et actrice portugaise (1920-1999).",
+      "explain": "« Machina », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Amália_Rodrigues"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/machina/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Belgique",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Terminus",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-aa585754bea7a19f",
-      "family": "fact:music:shawnmendes",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Hooverphonic » sur la scène musicale ?",
-      "answer": "Belgique",
+      "family": "recording:terminus",
+      "audio": "/quiz/music/5e7933e8dad4b2.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Terminus",
       "options": [
-        "Belgique",
-        "Allemagne",
-        "Italie",
-        "Espagne"
+        "Terminus",
+        "Oh Mallory",
+        "Water in the Creek",
+        "Golden Sunrise"
       ],
-      "explain": "Hooverphonic — Groupe de musique belge.",
+      "explain": "« Terminus », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Hooverphonic"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/terminus/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Signal to Noise",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-298da91c3a99bb8e",
-      "family": "fact:music:dani",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Especia » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "recording:signal-to-noise",
+      "audio": "/quiz/music/f60635b8ad9137.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Signal to Noise",
       "options": [
-        "Japon",
-        "Inde",
-        "Corée du Sud",
-        "Chine"
+        "Signal to Noise",
+        "Lafayette",
+        "Invisible Light",
+        "Little Tomcat"
       ],
-      "explain": "Especia — Groupe musical d'idoles japonaises, originaire d'Osaka, actif entre juin 2012 et mars 2017, dont la leader est Haruka Tominaga.",
+      "explain": "« Signal to Noise », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Especia"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/signal-to-noise/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Celestial",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-f18501f57ee439c5",
-      "family": "fact:music:foreigner",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Taiyō to Ciscomoon » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "recording:celestial",
+      "audio": "/quiz/music/8acc9ed3fe7788.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Celestial",
       "options": [
-        "Chine",
-        "Australie",
-        "Inde",
-        "Japon"
+        "Celestial",
+        "Crazy Glue",
+        "Oh Mallory",
+        "Water in the Creek"
       ],
-      "explain": "Taiyō to Ciscomoon — Groupe de musique japonais féminin de J-pop du Hello! Project, actif en 1999 et en 2000.",
+      "explain": "« Celestial », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Taiyō_to_Ciscomoon"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/celestial/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "David Byrne",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Neon",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-2b2b80d8745a8751",
-      "family": "fact:music:davidbyrne",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur et artiste américano-écossais.",
-      "answer": "David Byrne",
+      "family": "recording:neon",
+      "audio": "/quiz/music/809b56e9285bee.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Neon",
       "options": [
-        "David Byrne",
-        "Sébastien Tellier",
-        "Mika",
-        "George Clinton"
+        "Neon",
+        "Hollow Grove",
+        "Lafayette",
+        "Invisible Light"
       ],
-      "explain": "David Byrne — Chanteur et artiste américano-écossais.",
+      "explain": "« Neon », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/David_Byrne_(musicien)"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/neon/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Chasing Daylight",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-3ea03b24c4469076",
-      "family": "fact:music:theneptunes",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « The Neptunes » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "family": "recording:chasing-daylight",
+      "audio": "/quiz/music/37069a18dd1822.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Chasing Daylight",
       "options": [
-        "Irlande",
-        "États-Unis",
-        "Australie",
-        "Royaume-Uni"
+        "Chasing Daylight",
+        "This Is Everything",
+        "Crazy Glue",
+        "Oh Mallory"
       ],
-      "explain": "The Neptunes — Duo de producteurs de disques américain.",
+      "explain": "« Chasing Daylight », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/The_Neptunes"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/chasing-daylight/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
-    "answer": "Allemagne",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Ascension",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-63504b55b59234c3",
-      "family": "fact:music:marinakaye",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « S!sters » sur la scène musicale ?",
-      "answer": "Allemagne",
+      "family": "recording:ascension",
+      "audio": "/quiz/music/975447e8544e30.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Ascension",
       "options": [
-        "Italie",
-        "France",
-        "Allemagne",
-        "Russie"
+        "Ascension",
+        "I Will Not Let You Let Me Down",
+        "Hollow Grove",
+        "Lafayette"
       ],
-      "explain": "S!sters — Duo de pop, allemand.",
+      "explain": "« Ascension », par Scott Buckley. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/S!sters"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://www.scottbuckley.com.au/library/ascension/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -314810,212 +314911,236 @@
     }
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Gemini",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-f0e17b0c1ed3fe0e",
-      "family": "fact:music:wilsonpickett",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Wilson Pickett » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "family": "recording:josh-23",
+      "audio": "/quiz/music/6fdd14564716ca.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Gemini",
       "options": [
-        "États-Unis",
-        "Canada",
-        "Australie",
-        "Royaume-Uni"
+        "Gemini",
+        "Chasing Daylight",
+        "Celestial",
+        "Terminus"
       ],
-      "explain": "Wilson Pickett — Chanteur et compositeur américain.",
+      "explain": "« Gemini », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Wilson_Pickett"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-12-Gemini_1394/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "États-Unis",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Golden Sunrise",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-9557f21c22667110",
-      "family": "fact:music:lionelflorence",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Archie Shepp » sur la scène musicale ?",
-      "answer": "États-Unis",
+      "family": "recording:josh-19",
+      "audio": "/quiz/music/05856b1a1584f5.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Golden Sunrise",
       "options": [
-        "Australie",
-        "Royaume-Uni",
-        "États-Unis",
-        "Canada"
+        "Golden Sunrise",
+        "Ascension",
+        "Neon",
+        "Signal to Noise"
       ],
-      "explain": "Archie Shepp — Musicien de jazz américain.",
+      "explain": "« Golden Sunrise », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Archie_Shepp"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-10-GoldenSunrise_1720/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "Italie",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Little Tomcat",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-70cf8e0e9bd19cb7",
-      "family": "fact:music:catherinesauvage",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Francesca Michielin » sur la scène musicale ?",
-      "answer": "Italie",
+      "family": "recording:josh-17",
+      "audio": "/quiz/music/971a62a598657b.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Little Tomcat",
       "options": [
-        "Suisse",
-        "Autriche",
-        "Italie",
-        "Belgique"
+        "Little Tomcat",
+        "The Exodus",
+        "Chasing Daylight",
+        "Celestial"
       ],
-      "explain": "Francesca Michielin — Chanteuse italienne.",
+      "explain": "« Little Tomcat », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Francesca_Michielin"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-09-LittleTomcat_1075/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Water in the Creek",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-eac0bf73f818ba27",
-      "family": "fact:music:donaldglover",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Hōkago Princess » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "recording:josh-15",
+      "audio": "/quiz/music/a6fe55b9f8b63e.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Water in the Creek",
       "options": [
-        "Australie",
-        "Corée du Sud",
-        "Japon",
-        "Inde"
+        "Water in the Creek",
+        "The Climb",
+        "Ascension",
+        "Neon"
       ],
-      "explain": "Hōkago Princess — Groupe musical féminin japonais formé en décembre 2010 et ayant fait ses débuts en mai 2011 dont les membres sont des idoles.",
+      "explain": "« Water in the Creek », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/H%C5%8Dkago_Princess"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-08-WaterInTheCreek_1609/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "Matt Monro",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Invisible Light",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-321c5a9f6251c16f",
-      "family": "fact:music:mattmonro",
       "category": "music",
       "type": "qcm",
-      "prompt": "Qui ou quoi correspond à cet indice ?\nChanteur britannique.",
-      "answer": "Matt Monro",
+      "family": "recording:josh-13",
+      "audio": "/quiz/music/1011ec75e3307c.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Invisible Light",
       "options": [
-        "Matt Monro",
-        "Naps",
-        "Curtis Mayfield",
-        "Nate Dogg"
+        "Invisible Light",
+        "Machina",
+        "The Exodus",
+        "Chasing Daylight"
       ],
-      "explain": "Matt Monro — Chanteur britannique (1930/1932-1985).",
+      "explain": "« Invisible Light », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Matt_Monro"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-07-InvisibleLight_1012/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "Japon",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Oh Mallory",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-36aa1bc80fb7aa0c",
-      "family": "fact:music:stevecropper",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Dempagumi.inc » sur la scène musicale ?",
-      "answer": "Japon",
+      "family": "recording:josh-11",
+      "audio": "/quiz/music/abda9167057d80.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Oh Mallory",
       "options": [
-        "Chine",
-        "Corée du Sud",
-        "Japon",
-        "Australie"
+        "Oh Mallory",
+        "Terminus",
+        "The Climb",
+        "Ascension"
       ],
-      "explain": "Dempagumi.inc — Groupe de musique féminin, actuellement composé de sept idoles japonaises, originaire d'Akihabara, à Tokyo.",
+      "explain": "« Oh Mallory », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Dempagumi.inc"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-06-OhMallory/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Lafayette",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-2c76b86bf21b9ae4",
-      "family": "fact:music:jeanclaudevannier",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Jean-Claude Vannier » sur la scène musicale ?",
-      "answer": "France",
+      "family": "recording:josh-9",
+      "audio": "/quiz/music/6bf49e38beae7c.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Lafayette",
       "options": [
-        "Allemagne",
-        "Suisse",
-        "Italie",
-        "France"
+        "Lafayette",
+        "Signal to Noise",
+        "Machina",
+        "The Exodus"
       ],
-      "explain": "Jean-Claude Vannier — Auteur-compositeur-interprète et arrangeur musical français.",
+      "explain": "« Lafayette », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Jean-Claude_Vannier"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-05-Lafayette_1736/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "France",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Crazy Glue",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-df042e2a178e3d05",
-      "family": "fact:music:ethelmerman",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Alain Chamfort » sur la scène musicale ?",
-      "answer": "France",
+      "family": "recording:josh-7",
+      "audio": "/quiz/music/807cf2b9f33e04.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Crazy Glue",
       "options": [
-        "Grèce",
-        "Autriche",
-        "Belgique",
-        "France"
+        "Crazy Glue",
+        "Celestial",
+        "Terminus",
+        "The Climb"
       ],
-      "explain": "Alain Chamfort — Auteur-compositeur-interprète français.",
+      "explain": "« Crazy Glue », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Alain_Chamfort"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-04-CrazyGlue_1790/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -315048,56 +315173,62 @@
     }
   },
   {
-    "answer": "Australie",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "Hollow Grove",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-e4c19c9619b5b89d",
-      "family": "fact:music:sofianezermani",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « INXS » sur la scène musicale ?",
-      "answer": "Australie",
+      "family": "recording:josh-5",
+      "audio": "/quiz/music/e57f36f3683d70.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "Hollow Grove",
       "options": [
-        "Japon",
-        "Corée du Sud",
-        "Australie",
-        "Irlande"
+        "Hollow Grove",
+        "Neon",
+        "Signal to Noise",
+        "Machina"
       ],
-      "explain": "INXS — Groupe de musique australien.",
+      "explain": "« Hollow Grove », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/INXS"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-03-HollowGrove_1506/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
-    "answer": "Canada",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "This Is Everything",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-8ebd21191d026202",
-      "family": "fact:music:daigagnamagni",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Simple Plan » sur la scène musicale ?",
-      "answer": "Canada",
+      "family": "recording:josh-3",
+      "audio": "/quiz/music/0f1c86a2c45c5f.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "This Is Everything",
       "options": [
-        "Irlande",
-        "Canada",
-        "Royaume-Uni",
-        "Australie"
+        "This Is Everything",
+        "Chasing Daylight",
+        "Celestial",
+        "Terminus"
       ],
-      "explain": "Simple Plan — Groupe de musique canadien.",
+      "explain": "« This Is Everything », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Simple_Plan"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-02-ThisIsEverything_1255/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
     "theme": "quiz-music",
@@ -315150,30 +315281,33 @@
     }
   },
   {
-    "answer": "Pays-Bas",
     "theme": "quiz-music",
     "wiki": "",
     "hint": "",
+    "answer": "I Will Not Let You Let Me Down",
+    "aliases": [],
     "quiz": {
       "id": "bank1000-music-6f1de8ed6e14f9f1",
-      "family": "fact:music:jeezy",
       "category": "music",
       "type": "qcm",
-      "prompt": "À quel pays est associé « Teddy Scholten » sur la scène musicale ?",
-      "answer": "Pays-Bas",
+      "family": "recording:josh-1",
+      "audio": "/quiz/music/79efa085a96cd0.mp3",
+      "audioRole": "title",
+      "audioLabel": "Écouter l’extrait",
+      "prompt": "Quel morceau entends-tu ?",
+      "answer": "I Will Not Let You Let Me Down",
       "options": [
-        "Pays-Bas",
-        "Belgique",
-        "Suède",
-        "Italie"
+        "I Will Not Let You Let Me Down",
+        "Ascension",
+        "Neon",
+        "Signal to Noise"
       ],
-      "explain": "Teddy Scholten — Chanteuse néerlandaise.",
+      "explain": "« I Will Not Let You Let Me Down », par Josh Woodward. Extrait de 11 secondes avec fondus et volume ajusté.",
       "sources": [
-        "https://fr.wikipedia.org/wiki/Teddy_Scholten"
-      ],
-      "reviewRevision": 2
-    },
-    "aliases": []
+        "https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/JoshWoodward-TheWake-01-IWillNotLetYouLetMeDown_1093/",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ]
+    }
   },
   {
     "answer": "Cornet",

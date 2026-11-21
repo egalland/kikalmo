@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import ts from 'typescript';
 import {musicListeningEdition} from '../scripts/quiz-listening-edition.mjs';
+import {popAndPostersEdition} from '../scripts/quiz-pop-and-posters.mjs';
 
 const read = path=>JSON.parse(readFileSync(path, 'utf8'));
 const bank = read('lib/question-bank.json');
 assert.ok(bank.some(row=>row.quiz?.family==='blindtest:korob'),'The shipped bank must contain the revised listening edition.');
 assert.deepEqual(bank,musicListeningEdition(bank),'Listening updates must be safe to repeat.');
+assert.deepEqual(bank,popAndPostersEdition(bank),'Media updates must be safe to repeat.');
 globalThis.__quizMusicTest={bank,clues:read('lib/question-clues.json'),sources:read('lib/question-clue-sources.json')};
 const server = readFileSync('lib/game.ts','utf8')
   .replace("import questionBank from './question-catalogue';",'const questionBank = globalThis.__quizMusicTest.bank;')
@@ -19,7 +21,7 @@ delete globalThis.__quizMusicTest;
 const music=bank.map(row=>row.quiz).filter(q=>q?.category==='music');
 assert.equal(music.length,1000);
 const tracks = music.filter(q=>q.audio);
-const titleCount = tracks.filter(q=>q.audioRole==='title').length;
+const titleCount = tracks.filter(q=>q.family?.startsWith('recording:')).length;
 assert.equal(new Set(tracks.map(q=>q.audio)).size,tracks.length);
 assert.ok(titleCount>=20);
 for(const q of tracks) {
@@ -35,21 +37,23 @@ for(let game=0;game<60;game++) {
   assert.equal(questions.length,10);
   assert.equal(new Set(questions.map(q=>q.id)).size,10);
   assert.equal(questions[0].audioRole,'title','A music game opens with a real blind test');
-  assert.equal(questions.filter(q=>q.audioRole==='ear').length,1);
-  const titles=questions.filter(q=>q.audioRole==='title');
-  assert.equal(titles.length,4);
+  const titles=questions.filter(q=>q.audio);
+  assert.equal(titles.length,5);
+  assert.ok(titles.every(q=>q.family?.startsWith('recording:')));
+  assert.equal(questions.filter(q=>q.family?.startsWith('pop-history:')).length,2);
   for(let i=0;i<10;i+=2)assert.equal(questions.slice(i,i+2).filter(q=>q.audio).length,1);
   for(const q of titles)assert.ok(!lastGames.flat().includes(q.audio),'Recent title repeated prematurely '+q.answer);
   lastGames.push(titles.map(q=>q.audio));
   // The ten-game server history exceeds this title rotation.
-  if(lastGames.length >= Math.floor(titleCount/4))lastGames.shift();
+  if(lastGames.length >= Math.floor(titleCount/5))lastGames.shift();
 }
 for(const [kind,predicate] of [
  ['quiz-general',qs=>qs.some(q=>q.audioRole==='title')],
  ['quiz-general-qcm',qs=>qs.every(q=>q.type==='qcm')],
  ['quiz-general-rebus',qs=>qs.every(q=>q.type==='rebus')],
+ ['quiz-cinema',qs=>qs.filter(q=>q.poster && q.image && q.revealImage && !/^\d{4}$/.test(q.answer)).length===3],
 ]){
  const state=fresh();
  for(let i=0;i<20;i++){begin(state,kind,i*200000);assert.ok(predicate(state.deck.map(index=>bank[index].quiz)),kind);}
 }
-console.log('Verified '+tracks.length+' recordings, '+titleCount+' distinct titles, 60 music games with early playback and four rotating blind tests, and specialty-room restrictions.');
+console.log('Verified '+titleCount+' new recordings across 60 music games, rotation, three cinema poster rounds and specialty-room restrictions.');

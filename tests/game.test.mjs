@@ -208,7 +208,7 @@ const timings=[
  ['estimate',20000,q=>q.type==='estimate'],['image QCM',20000,q=>q.type==='qcm'&&q.image],
  ['image write',20000,q=>q.type==='write'&&q.image],
  ['audio QCM',25000,q=>q.type==='qcm'&&q.audio],['audio write',25000,q=>q.type==='write'&&q.audio],
- ['rebus',25000,q=>q.type==='rebus'],['order',30000,q=>q.type==='order'],['match',35000,q=>q.type==='match'],
+ ['rebus',25000,q=>q.type==='rebus'],['order',30000,q=>q.type==='order'],['match',60000,q=>q.type==='match'],
 ];
 for (const [label,duration,accept] of timings) {
  const index=QUESTIONS.findIndex(row=>row.quiz&&accept(row.quiz));assert.notEqual(index,-1,label);

@@ -171,7 +171,7 @@ export default function QuizQuestion({question: q, roundKey, sending, disabled, 
   if (reveal) return <div className="quiz-question"><QuizCorrection q={q} answer={answer} pairs={disabled ? submittedPairs : undefined} choice={disabled ? choice : undefined}/></div>;
   const picture = q.image || q.src;
   return <div className="quiz-question" data-type={q.type}>
-    <span className="category-chip">{q.audio ? q.audioRole === 'ear' ? 'À l’écoute' : 'Blind test' : QUIZ_FORMATS[q.type] || q.type}</span>
+    <span className="category-chip">{q.poster ? 'Affiche de cinéma' : q.audio ? q.audioRole === 'ear' ? 'À l’écoute' : 'Blind test' : QUIZ_FORMATS[q.type] || q.type}</span>
     <h2>{q.prompt}</h2>
     {q.visual && q.type !== 'rebus' && <div className="quiz-visual" aria-label="Énigme en emojis">{q.visual}</div>}
     {q.posterCard && <CollectionPoster key={q.posterCard} q={q}/>}
