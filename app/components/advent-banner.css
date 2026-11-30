@@ -1,0 +1,73 @@
+.advent-feature {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  color: #fff6de;
+  background: linear-gradient(90deg, #192f29 10%, #192f29ec 41%, #192f29b0 100%),
+    #192f29 url('/seasonal/advent-fresco-wool-2026.webp') center 46% / cover no-repeat;
+  border: 1px solid #87977a;
+  border-radius: 1.25rem;
+  box-shadow: inset 0 0 0 4px #fff6de14, 0 4px 0 #19382c33;
+}
+
+.advent-feature h2 {
+  margin: 0;
+  color: #fff6de;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.advent-feature p {
+  margin: .45rem 0 .8rem;
+  color: #f1e2c3;
+  font-size: .95rem;
+}
+
+.advent-feature a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border-radius: .6rem;
+  background: #f8dc99;
+  color: #283a2b;
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.advent-feature a:hover { background: #ffeab6; }
+.advent-feature a:focus-visible { outline: 2px solid #fff6de; outline-offset: 4px; }
+.advent-feature-countdown {
+  padding: .6rem .75rem;
+  border: 1px dashed #e8cf9d9c;
+  border-radius: .75rem;
+  background: #172e27eb;
+  font-size: .875rem;
+  text-align: center;
+}
+.advent-feature-countdown [role="timer"] { display: flex; gap: .4rem; margin-top: .3rem; }
+.advent-feature-countdown [role="timer"] span {
+  display: grid;
+  min-width: 2.75rem;
+  padding: .25rem;
+  border-radius: .4rem;
+  background: #fff6de14;
+}
+.advent-feature-countdown b {
+  color: #ffdea0;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.advent-feature-countdown small { font-size: .8125rem; }
+
+@media (max-width: 480px) {
+  .advent-feature { gap: .8rem; background-position: center, 66% center; }
+  .advent-feature-countdown { width: 100%; }
+  .advent-feature-countdown [role="timer"] { justify-content: center; }
+}

@@ -32,10 +32,6 @@ function softened(points:number[][]){return points.flatMap((p,i)=>{const prev=po
 function geometry(p:Prop){const xs=p.points.map(q=>q[0]),ys=p.points.map(q=>q[1]),left=Math.min(...xs),top=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-top;return {left,top,w,h,x:(left+w/2)/1672*100,y:(top+h/2)/941*100,width:w/1672*100,height:h/941*100,points:(p.shape==='round'?p.points:softened(p.points)).map(([x,y])=>[+((x-left)/w*100).toFixed(3),+((y-top)/h*100).toFixed(3)])};}
 const registeredGeometry=PROPS.map(geometry);
 export const ADVENT_SPOTS=registeredGeometry.map(({x,y})=>[x,y] as const);
-export function adventEntryVisible(now=Date.now()){
- const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
- return day>='2026-12-01'&&day<='2026-12-31';
-}
 export function frescoHatch(day:number){
  const prop=PROPS[day-1],{x,y,width,height,points:p}=registeredGeometry[day-1];
  const hingeRight=[7,14,16,21,23,24].includes(day);

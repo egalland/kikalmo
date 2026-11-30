@@ -16,7 +16,7 @@ import {THEMES} from '../lib/themes';
 import Avatar from './components/Avatar';
 import DailyWord from './components/DailyWord';
 import AdventBanner from './components/AdventBanner';
-import './avent/advent.css';
+
 import {PrivacyCard} from './components/PrivacyControls';
 import useGameViewport from './hooks/useGameViewport';
 import useSiteKeyboard from './hooks/useSiteKeyboard';
@@ -202,6 +202,7 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
    </div>
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/> Aide</button>
   </div>
+  <AdventBanner/>
   <div className="lobby-panels">
    <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
      <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={21} aria-hidden="true"/><span>Kikalmo</span></button>
@@ -209,7 +210,6 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
    </div>
    <aside className="lobby-sidebar" aria-label="Défis et événements">
     <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
-    <AdventBanner/>
    </aside>
    <div className="lobby-games">
     {error&&<div className="notice error" role="alert">{error}</div>}

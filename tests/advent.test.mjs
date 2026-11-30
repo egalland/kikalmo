@@ -94,12 +94,18 @@ const config=await configResponse.json();assert.equal(config.demoOnly,true);asse
 assert.equal((await demo.GET(new Request('https://test.local/api/admin/advent-demo',{headers:{Cookie:adminCookie+'x'}}))).status,401);
 console.log('Admin advent demo passed: authenticated/read-only, 24 simulated rewards, 25 preview phrases, no database access and no real credits.');
 
-const {ADVENT_SPOTS,adventEntryVisible}=await import(uri(compile(readFileSync('lib/advent-layout.ts','utf8'))));
+const {ADVENT_SPOTS}=await import(uri(compile(readFileSync('lib/advent-layout.ts','utf8'))));
 assert.equal(ADVENT_SPOTS.length,24);assert.equal(new Set(ADVENT_SPOTS.map(p=>p.join(','))).size,24);
 assert.ok(ADVENT_SPOTS.filter(([,y])=>y<50).length>=10,'Dates are scattered over the upper scene as well as the floor');
 for(const [x,y] of ADVENT_SPOTS)assert.ok(x>=3&&x<=97&&y>=3&&y<=97);
-assert.equal(adventEntryVisible(at('2026-11-30T22:59:59Z')),false,'No public calendar entry before opening');
-assert.equal(adventEntryVisible(at('2026-11-30T23:00:00Z')),true);
-assert.equal(adventEntryVisible(at('2026-12-31T22:59:59Z')),true);
-assert.equal(adventEntryVisible(at('2026-12-31T23:00:00Z')),false);
-console.log('Advent layout/entry passed: 24 scattered dates, safe canvas bounds and public access link limited to December in Paris time.');
+
+const {adventCountdown}=await import(uri(compile(readFileSync('lib/advent-countdown.ts','utf8'))));
+assert.equal(adventCountdown(at('2026-11-29T22:59:59Z')),null);
+assert.deepEqual(adventCountdown(at('2026-11-30T22:59:59Z')),{available:0,seconds:1});
+assert.deepEqual(adventCountdown(at('2026-11-30T23:00:00Z')),{available:1,seconds:86_400});
+assert.deepEqual(adventCountdown(at('2026-12-01T23:00:00Z')),{available:2,seconds:86_400});
+assert.deepEqual(adventCountdown(at('2026-12-23T22:59:59Z')),{available:23,seconds:1});
+assert.deepEqual(adventCountdown(at('2026-12-23T23:00:00Z')),{available:24,seconds:null});
+assert.deepEqual(adventCountdown(at('2026-12-31T22:59:59Z')),{available:24,seconds:null});
+assert.equal(adventCountdown(at('2026-12-31T23:00:00Z')),null);
+console.log('Advent layout and home countdown passed, including Paris midnight transitions.');
