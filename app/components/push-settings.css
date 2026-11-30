@@ -22,3 +22,26 @@
   font-size: .875rem;
 }
 .push-settings button:disabled { opacity: .65; cursor: wait; }
+
+.device-setting {
+  display: flex;
+  gap: .85rem;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .3rem;
+  font-size: .9rem;
+}
+.device-setting input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 .15rem 0 0;
+  accent-color: #2e4f40;
+}
+.push-settings fieldset {
+  border: 0;
+  padding: 0;
+  margin: .65rem 0 0;
+}
+.push-settings legend { font-size: .875rem; font-weight: 700; }

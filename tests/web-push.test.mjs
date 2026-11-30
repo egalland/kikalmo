@@ -9,7 +9,7 @@ const asModule = value => 'data:text/javascript;base64,' + Buffer.from(value).to
 const source = readFileSync('lib/web-push.ts', 'utf8')
   .replace("'cloudflare:workers'", JSON.stringify(asModule('export const waitUntil = promise => { globalThis.pendingPush=promise; };')))
   .replace("'@block65/webcrypto-web-push'", JSON.stringify(import.meta.resolve('@block65/webcrypto-web-push')));
-const { parseSubscription, ensurePushTable, queuePush } = await import(asModule(ts.transpileModule(source, {
+const { parseSubscription, parsePushPreferences, readPushPreferences, savePushPreferences, ensurePushTable, queuePush } = await import(asModule(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
 }).outputText));
 
@@ -32,11 +32,12 @@ assert.equal(parseSubscription({ ...subscription, keys: { ...subscription.keys, 
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec('PRAGMA foreign_keys=ON; CREATE TABLE account_sessions(token TEXT PRIMARY KEY,player TEXT NOT NULL,expires_at INTEGER NOT NULL)');
-const db = { prepare(query) {
+const db = { async batch(statements) { return Promise.all(statements.map(statement => statement.run())); }, prepare(query) {
   function bound(args = []) {
     return {
       bind(...values) { return bound(values); },
       async run() { return sqlite.prepare(query).run(...args); },
+      async first() { return sqlite.prepare(query).get(...args) ?? null; },
       async all() { return { results: sqlite.prepare(query).all(...args) }; },
     };
   }
@@ -58,6 +59,9 @@ try {
   sqlite.prepare('INSERT INTO account_sessions VALUES(?,?,?)').run('test-session', 'recipient', Date.now() + 3600000);
   sqlite.prepare('INSERT INTO browser_push(endpoint,token,p256dh,auth,updated_at) VALUES(?,?,?,?,?)')
     .run(subscription.endpoint, 'test-session', subscription.keys.p256dh, subscription.keys.auth, Date.now());
+  assert.deepEqual(await readPushPreferences(db, 'test-session'), { message: true, friend: true, quiet: false });
+  assert.equal(parsePushPreferences({ message: 'yes', friend: true, quiet: false }), null);
+  assert.equal(parsePushPreferences({ message: true, friend: true }), null);
   await send('another-player', 'friend');
   assert.equal(sent.length, 0);
   await send('recipient', 'friend');
@@ -69,6 +73,11 @@ try {
   assert.equal(sent[0].init.body.byteLength, 4096);
   await send('recipient', 'friend');
   assert.equal(sent.length, 1, 'Repeated friend notifications are throttled.');
+  await savePushPreferences(db, 'test-session', { message: false, friend: true, quiet: true });
+  assert.deepEqual(await readPushPreferences(db, 'test-session'), { message: false, friend: true, quiet: true });
+  await send('recipient', 'message');
+  assert.equal(sent.length, 1, 'A disabled category does not reach the provider.');
+  await savePushPreferences(db, 'test-session', { message: true, friend: false, quiet: true });
   await send('recipient', 'message');
   assert.equal(sent.length, 2);
   sqlite.prepare('DELETE FROM account_sessions WHERE token=?').run('test-session');
@@ -92,10 +101,11 @@ runInNewContext(readFileSync('public/sw.js', 'utf8'), {
     clients: { matchAll: async () => [], openWindow: url => { opened = url; } },
   },
 });
-handlers.push({ data: { json: () => ({ type: 'message' }) }, waitUntil: promise => { completed = promise; } });
+handlers.push({ data: { json: () => ({ type: 'message', silent: true }) }, waitUntil: promise => { completed = promise; } });
 await completed;
 assert.equal(displayed.title, 'Kikalmo');
 assert.equal(displayed.options.data.type, 'message');
+assert.equal(displayed.options.silent, true);
 handlers.notificationclick({
   notification: { data: { type: 'message' }, close() {} },
   waitUntil: promise => { completed = promise; },

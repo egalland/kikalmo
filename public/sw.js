@@ -15,8 +15,9 @@ self.addEventListener('fetch', event => {
 });
 
 self.addEventListener('push', event => {
-  let type;
-  try { type = event.data?.json()?.type; } catch { return; }
+  let payload;
+  try { payload = event.data?.json(); } catch { return; }
+  const type = payload?.type;
   if (!Object.hasOwn(notificationTypes, type)) return;
   const notification = notificationTypes[type];
   event.waitUntil(self.registration.showNotification('Kikalmo', {
@@ -24,6 +25,7 @@ self.addEventListener('push', event => {
     icon: '/app-icon-192.png',
     badge: '/favicon-32.png',
     tag: 'kikalmo-' + type,
+    ...(payload.silent === true ? { silent: true } : {}),
     data: { type },
   }));
 });

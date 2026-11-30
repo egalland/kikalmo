@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers';
 import { accountSession, sessionToken } from '../../../lib/account-identity';
 import { playerHash } from '../../../lib/analytics';
 import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
-import { detachPush, ensurePushTable, parseSubscription, vapidKeys } from '../../../lib/web-push';
+import { detachPush, ensurePushTable, parseSubscription, parsePushPreferences, readPushPreferences, savePushPreferences, vapidKeys } from '../../../lib/web-push';
 
 export const dynamic = 'force-dynamic';
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: privateHeaders });
@@ -15,8 +15,12 @@ export async function GET(req: Request) {
     const account = await accountSession(db, req);
     if (!account) return reply({ available: true, enabled: false });
     await ensurePushTable(db);
-    const active = await db.prepare('SELECT 1 FROM browser_push WHERE token=?').bind(sessionToken(req)).first();
-    return reply({ available: true, enabled: !!active, publicKey: keys.publicKey });
+    const token = sessionToken(req)!;
+    const [active, preferences] = await Promise.all([
+      db.prepare('SELECT 1 FROM browser_push WHERE token=?').bind(token).first(),
+      readPushPreferences(db, token),
+    ]);
+    return reply({ available: true, enabled: !!active, publicKey: keys.publicKey, preferences });
   } catch { return reply({ error: 'Notifications momentanément indisponibles.' }, 503); }
 }
 
@@ -35,6 +39,12 @@ export async function POST(req: Request) {
     try { data = JSON.parse(raw); } catch { return reply({ error: 'Abonnement invalide.' }, 400); }
     if (data?.scope !== await playerHash('account-view:' + token)) {
       return reply({ error: 'Le compte a changé. Recharge les réglages.' }, 409);
+    }
+    if (data?.action === 'preferences') {
+      const preferences = parsePushPreferences(data.preferences);
+      if (!preferences) return reply({ error: 'Préférences invalides.' }, 400);
+      await savePushPreferences(db, token, preferences);
+      return reply({ preferences });
     }
     if (data?.action === 'disable') {
       await detachPush(db, token);

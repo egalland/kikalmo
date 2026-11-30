@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
+import useBannerPreference from '../hooks/useBannerPreference';
 import './app-install.css';
 
 type InstallPrompt = Event & {
@@ -12,11 +13,10 @@ type InstallNavigator = Navigator & {
   standalone?: boolean;
   getInstalledRelatedApps?: () => Promise<{ platform: string }[]>;
 };
-const dismissedKey = 'kikalmo-install-dismissed';
 const installedKey = 'kikalmo-installed';
 
 export default function AppInstallBanner() {
-  const closed = useRef(false);
+  const [visible, setVisible] = useBannerPreference('install');
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [canShow, setCanShow] = useState(false);
   const [manual, setManual] = useState<'ios' | 'android' | null>(null);
@@ -36,7 +36,7 @@ export default function AppInstallBanner() {
       const standalone = mode.matches || nav.standalone;
       if (standalone) try { localStorage.setItem(installedKey, '1'); } catch {}
       const installed = standalone || knownInstalled || readFlag(installedKey);
-      setCanShow((mobile.matches || ios || android) && !installed && !closed.current && !readFlag(dismissedKey));
+      setCanShow((mobile.matches || ios || android) && !installed);
     };
     const capturePrompt = (event: Event) => {
       if (!mobile.matches && !ios && !android) return;
@@ -77,13 +77,8 @@ export default function AppInstallBanner() {
     };
   }, []);
 
-  if (!canShow || (!prompt && !manual && !instructions)) return null;
+  if (!visible || !canShow || (!prompt && !manual && !instructions)) return null;
 
-  function dismiss() {
-    closed.current = true;
-    try { localStorage.setItem(dismissedKey, '1'); } catch {}
-    setCanShow(false);
-  }
   async function install() {
     if (!prompt) { setInstructions(value => !value); return; }
     try {
@@ -111,7 +106,7 @@ export default function AppInstallBanner() {
         aria-expanded={!prompt ? instructions : undefined}>
         <Download size={16} aria-hidden="true"/> Installer
       </button>
-      <button type="button" className="app-install-close" onClick={dismiss} aria-label="Fermer le bandeau d’installation">
+      <button type="button" className="app-install-close" onClick={() => setVisible(false)} aria-label="Fermer le bandeau d’installation">
         <X size={19} aria-hidden="true"/>
       </button>
     </aside>

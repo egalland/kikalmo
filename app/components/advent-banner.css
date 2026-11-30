@@ -1,4 +1,5 @@
 .advent-feature {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -6,6 +7,7 @@
   gap: 1.25rem;
   margin: 0 0 1.5rem;
   padding: clamp(1rem, 3vw, 1.75rem);
+  padding-right: clamp(2.75rem, 5vw, 4rem);
   color: #fff6de;
   background: linear-gradient(90deg, #192f29 10%, #192f29ec 41%, #192f29b0 100%),
     #192f29 url('/seasonal/advent-fresco-wool-2026.webp') center 46% / cover no-repeat;
@@ -71,3 +73,19 @@
   .advent-feature-countdown { width: 100%; }
   .advent-feature-countdown [role="timer"] { justify-content: center; }
 }
+
+.advent-feature-close {
+  position: absolute;
+  inset: 3px 3px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.advent-feature-close:hover { background: #fff6de26; }
+.advent-feature-close:focus-visible { outline: 2px solid #fff6de; outline-offset: -3px; }

@@ -1,13 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import useBannerPreference from '../hooks/useBannerPreference';
 import { adventCountdown } from '../../lib/advent-countdown';
 import './advent-banner.css';
 
 export default function AdventBanner() {
+  const [visible, setVisible] = useBannerPreference('advent');
   const [countdown, setCountdown] = useState<ReturnType<typeof adventCountdown>>(null);
 
   useEffect(() => {
+    if (!visible) return;
     const update = () => setCountdown(previous => {
       const current = adventCountdown(Date.now());
       return previous?.available === current?.available && previous?.seconds === current?.seconds
@@ -21,9 +25,9 @@ export default function AdventBanner() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', update);
     };
-  }, []);
+  }, [visible]);
 
-  if (!countdown) return null;
+  if (!visible || !countdown) return null;
 
   const { available, seconds } = countdown;
   const status = available === 0
@@ -39,6 +43,9 @@ export default function AdventBanner() {
 
   return (
     <section className="advent-feature" aria-labelledby="advent-feature-title">
+      <button type="button" className="advent-feature-close" aria-label="Masquer le bandeau du calendrier" onClick={() => setVisible(false)}>
+        <X size={19} aria-hidden="true" />
+      </button>
       <div className="advent-feature-copy">
         <h2 id="advent-feature-title">Calendrier de l’Avent</h2>
         <p>{status}</p>

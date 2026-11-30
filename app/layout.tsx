@@ -2,7 +2,7 @@ import SeasonTheme from './components/SeasonTheme';
 import AccountProvider from './components/AccountProvider';
 import './account.css';
 import type { Metadata } from 'next';
-import { publicMetadata, SITE_DESCRIPTION } from '../lib/seo';
+import { publicMetadata, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE } from '../lib/seo';
 import './seo.css';
 import './globals.css';
 import './privacy.css';
@@ -35,7 +35,8 @@ import './christmas.css';
 import './christmas-logo.css';
 import './lobby-home.css';
 export const metadata: Metadata = {
-  ...publicMetadata('Kikalmo — Jeu de mots sans voyelles gratuit et multijoueur', SITE_DESCRIPTION),
+  metadataBase: new URL(SITE_ORIGIN),
+  ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Kikalmo' },
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
