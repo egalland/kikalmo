@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import { generateKeyPairSync, randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
+
+const asModule = value => 'data:text/javascript;base64,' + Buffer.from(value).toString('base64');
+const source = readFileSync('lib/web-push.ts', 'utf8')
+  .replace("'cloudflare:workers'", JSON.stringify(asModule('export const waitUntil = promise => { globalThis.pendingPush=promise; };')))
+  .replace("'@block65/webcrypto-web-push'", JSON.stringify(import.meta.resolve('@block65/webcrypto-web-push')));
+const { parseSubscription, ensurePushTable, queuePush } = await import(asModule(ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+}).outputText));
+
+function keyPair() {
+  const key = generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).privateKey.export({ format: 'jwk' });
+  return {
+    public: Buffer.concat([Buffer.from([4]), Buffer.from(key.x, 'base64url'), Buffer.from(key.y, 'base64url')]).toString('base64url'),
+    private: key.d,
+  };
+}
+
+const server = keyPair();
+const subscription = {
+  endpoint: 'https://fcm.googleapis.com/fcm/send/test-device',
+  keys: { p256dh: keyPair().public, auth: randomBytes(16).toString('base64url') },
+};
+assert.equal(parseSubscription(subscription).endpoint, subscription.endpoint);
+assert.equal(parseSubscription({ ...subscription, endpoint: 'https://test.local/' }), null);
+assert.equal(parseSubscription({ ...subscription, keys: { ...subscription.keys, auth: '' } }), null);
+
+const sqlite = new DatabaseSync(':memory:');
+sqlite.exec('PRAGMA foreign_keys=ON; CREATE TABLE account_sessions(token TEXT PRIMARY KEY,player TEXT NOT NULL,expires_at INTEGER NOT NULL)');
+const db = { prepare(query) {
+  function bound(args = []) {
+    return {
+      bind(...values) { return bound(values); },
+      async run() { return sqlite.prepare(query).run(...args); },
+      async all() { return { results: sqlite.prepare(query).all(...args) }; },
+    };
+  }
+  return bound();
+} };
+await ensurePushTable(db);
+const sent = [];
+const originalFetch = globalThis.fetch;
+globalThis.fetch = async (url, init) => {
+  sent.push({ url, init });
+  return new Response(null, { status: 201 });
+};
+const env = { DB: db, KIKALMO_PUSH_PUBLIC_KEY: server.public, KIKALMO_PUSH_PRIVATE_KEY: server.private };
+async function send(player, type) {
+  queuePush(env, player, type);
+  await globalThis.pendingPush;
+}
+try {
+  sqlite.prepare('INSERT INTO account_sessions VALUES(?,?,?)').run('test-session', 'recipient', Date.now() + 3600000);
+  sqlite.prepare('INSERT INTO browser_push(endpoint,token,p256dh,auth,updated_at) VALUES(?,?,?,?,?)')
+    .run(subscription.endpoint, 'test-session', subscription.keys.p256dh, subscription.keys.auth, Date.now());
+  await send('another-player', 'friend');
+  assert.equal(sent.length, 0);
+  await send('recipient', 'friend');
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, subscription.endpoint);
+  assert.equal(sent[0].init.redirect, 'error');
+  assert.equal(sent[0].init.headers['content-encoding'], 'aes128gcm');
+  assert.match(sent[0].init.headers.authorization, /^vapid /);
+  assert.equal(sent[0].init.body.byteLength, 4096);
+  await send('recipient', 'friend');
+  assert.equal(sent.length, 1, 'Repeated friend notifications are throttled.');
+  await send('recipient', 'message');
+  assert.equal(sent.length, 2);
+  sqlite.prepare('DELETE FROM account_sessions WHERE token=?').run('test-session');
+  assert.equal(sqlite.prepare('SELECT count(*) n FROM browser_push').get().n, 0);
+  await send('recipient', 'message');
+  assert.equal(sent.length, 2);
+} finally {
+  globalThis.fetch = originalFetch;
+  delete globalThis.pendingPush;
+  sqlite.close();
+}
+
+const handlers = {};
+let displayed, opened, completed;
+runInNewContext(readFileSync('public/sw.js', 'utf8'), {
+  URL,
+  self: {
+    location: { origin: 'https://kikalmo.test' },
+    addEventListener: (name, handler) => { handlers[name] = handler; },
+    registration: { showNotification: (title, options) => { displayed = { title, options }; } },
+    clients: { matchAll: async () => [], openWindow: url => { opened = url; } },
+  },
+});
+handlers.push({ data: { json: () => ({ type: 'message' }) }, waitUntil: promise => { completed = promise; } });
+await completed;
+assert.equal(displayed.title, 'Kikalmo');
+assert.equal(displayed.options.data.type, 'message');
+handlers.notificationclick({
+  notification: { data: { type: 'message' }, close() {} },
+  waitUntil: promise => { completed = promise; },
+});
+await completed;
+assert.equal(opened, 'https://kikalmo.test/?messages=1');

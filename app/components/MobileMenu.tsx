@@ -52,6 +52,7 @@ export default function MobileMenu({children,shopLabel="Boutique"}:{children:Rea
    </summary>
    {inboxOpen
     ? <section id={id} className="notifications-dropdown" aria-label="Notifications" tabIndex={-1}>
+       <a className="notification-device-settings" href="/notifications">Notifications sur cet appareil</a>
        <NotificationInbox onBack={returnToMenu}/>
       </section>
     : <nav id={id} aria-label="Navigation principale" onClick={e=>{

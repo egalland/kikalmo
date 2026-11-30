@@ -172,3 +172,13 @@
   .textile-ui .mobile-menu > .notifications-dropdown { width: min(27rem, calc(100vw - 24px)); }
   .notifications-dropdown .notification-read-all { width: 100%; justify-content: center; }
 }
+
+.notification-device-settings {
+ display: inline-flex;
+ align-items: center;
+ min-height: 44px;
+ padding: .35rem .8rem;
+ color: #34513e;
+ font-size: .875rem;
+ font-weight: 700;
+}

@@ -1,0 +1,55 @@
+import { env } from 'cloudflare:workers';
+import { accountSession, sessionToken } from '../../../lib/account-identity';
+import { playerHash } from '../../../lib/analytics';
+import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
+import { detachPush, ensurePushTable, parseSubscription, vapidKeys } from '../../../lib/web-push';
+
+export const dynamic = 'force-dynamic';
+const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: privateHeaders });
+
+export async function GET(req: Request) {
+  const keys = vapidKeys(env);
+  if (!keys) return reply({ available: false, enabled: false });
+  try {
+    const db = env.DB!;
+    const account = await accountSession(db, req);
+    if (!account) return reply({ available: true, enabled: false });
+    await ensurePushTable(db);
+    const active = await db.prepare('SELECT 1 FROM browser_push WHERE token=?').bind(sessionToken(req)).first();
+    return reply({ available: true, enabled: !!active, publicKey: keys.publicKey });
+  } catch { return reply({ error: 'Notifications momentanément indisponibles.' }, 503); }
+}
+
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return reply({ error: 'Origine refusée.' }, 403);
+  if (!vapidKeys(env)) return reply({ error: 'Notifications momentanément indisponibles.' }, 503);
+  try {
+    const db = env.DB!;
+    const account = await accountSession(db, req);
+    if (!account) return reply({ error: 'Connecte ton compte Kikalmo.' }, 401);
+    const token = sessionToken(req)!;
+    if (Number(req.headers.get('Content-Length')) > 4096) return reply({ error: 'Abonnement invalide.' }, 413);
+    const raw = await req.text();
+    if (raw.length > 4096) return reply({ error: 'Abonnement invalide.' }, 413);
+    let data;
+    try { data = JSON.parse(raw); } catch { return reply({ error: 'Abonnement invalide.' }, 400); }
+    if (data?.scope !== await playerHash('account-view:' + token)) {
+      return reply({ error: 'Le compte a changé. Recharge les réglages.' }, 409);
+    }
+    if (data?.action === 'disable') {
+      await detachPush(db, token);
+      return reply({ enabled: false });
+    }
+    const subscription = data?.action === 'enable' && parseSubscription(data.subscription);
+    if (!subscription) return reply({ error: 'Abonnement invalide.' }, 400);
+    await ensurePushTable(db);
+    await db.batch([
+      db.prepare('DELETE FROM browser_push WHERE token=? AND endpoint<>?').bind(token, subscription.endpoint),
+      db.prepare(`INSERT INTO browser_push(endpoint,token,p256dh,auth,updated_at) VALUES(?,?,?,?,?)
+        ON CONFLICT(endpoint) DO UPDATE SET token=excluded.token,p256dh=excluded.p256dh,
+        auth=excluded.auth,updated_at=excluded.updated_at`)
+        .bind(subscription.endpoint, token, subscription.keys.p256dh, subscription.keys.auth, Date.now()),
+    ]);
+    return reply({ enabled: true });
+  } catch { return reply({ error: 'Le réglage des notifications n’a pas été enregistré.' }, 503); }
+}

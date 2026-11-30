@@ -16,6 +16,7 @@ import {THEMES} from '../lib/themes';
 import Avatar from './components/Avatar';
 import DailyWord from './components/DailyWord';
 import AdventBanner from './components/AdventBanner';
+import AppInstallBanner from './components/AppInstallBanner';
 
 import {PrivacyCard} from './components/PrivacyControls';
 import useGameViewport from './hooks/useGameViewport';
@@ -52,7 +53,7 @@ const rulesDialog=useRef<HTMLElement>(null);
 function openPrivate(code:string){setPrivatePeer(code);setPrivateOpen(true);setFriendsOpen(false);}
 const keyboard=useSiteKeyboard(!!room&&!privateOpen&&!editorOpen&&!rules&&!friendsOpen);const [verdict,setVerdict]=useState<Feedback|null>(null),[sending,setSending]=useState(false);const sendLock=useRef(false);
 useGameViewport(room);
-useEffect(()=>{if(!account.ready)return;const saved=account.profile;setProfile(saved);setName(saved?.name||'');setProfileReady(true);if(initialized.current)return;initialized.current=true;const requested=new URLSearchParams(location.search).get('room');if(THEMES.some(t=>t.id===requested)){pendingRoom.current=requested!;setQuizMode(requested!.startsWith('quiz-'));}if(new URLSearchParams(location.search).has('character'))setEditorOpen(true);if(!saved&&pendingRoom.current)setEditorOpen(true);else if(saved&&pendingRoom.current){const r=pendingRoom.current;pendingRoom.current='';void join(r,saved);}},[account.ready,JSON.stringify(account.profile)]);
+useEffect(()=>{if(!account.ready)return;const saved=account.profile;setProfile(saved);setName(saved?.name||'');setProfileReady(true);if(initialized.current)return;initialized.current=true;const requested=new URLSearchParams(location.search).get('room');if(THEMES.some(t=>t.id===requested)){pendingRoom.current=requested!;setQuizMode(requested!.startsWith('quiz-'));}if(new URLSearchParams(location.search).has('character'))setEditorOpen(true);if(new URLSearchParams(location.search).get('messages')==='1')setPrivateOpen(true);if(!saved&&pendingRoom.current)setEditorOpen(true);else if(saved&&pendingRoom.current){const r=pendingRoom.current;pendingRoom.current='';void join(r,saved);}},[account.ready,JSON.stringify(account.profile)]);
 useEffect(()=>watchRoomDirectory(room?10000:3000,(updated:typeof rooms)=>{
  setRooms(updated);setRoomsLoaded(true);setDirectoryError(false);
 },()=>setDirectoryError(true)),[room]);
@@ -202,6 +203,7 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
    </div>
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/> Aide</button>
   </div>
+  <AppInstallBanner/>
   <AdventBanner/>
   <div className="lobby-panels">
    <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">

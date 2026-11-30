@@ -49,7 +49,12 @@ export async function POST(req:Request){try{
   const total=await db.prepare('SELECT count(*) AS n FROM friend_links WHERE requester=? OR recipient=?').bind(player,player).first<{n:number}>();if((total?.n||0)>=100)return response({error:'Votre liste est pleine. Retirez une demande ou un ami.'},409);
   // One canonical direction per pair, even when both players send a request simultaneously.
   const [first,second]=[player,other].sort();const reverse=await db.prepare('SELECT requester,status FROM friend_links WHERE (requester=? AND recipient=?) OR (requester=? AND recipient=?)').bind(first,second,second,first).first<{requester:string;status:string}>();
-  if(!reverse)await db.prepare(`INSERT OR IGNORE INTO friend_links(requester,recipient,status,created_at) SELECT ?,?,'pending',? WHERE NOT EXISTS(SELECT 1 FROM friend_links WHERE requester=? AND recipient=?) AND NOT EXISTS(SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)) AND (SELECT count(*) FROM friend_links WHERE requester=? OR recipient=?)<100`).bind(player,other,Date.now(),other,player,player,other,other,player,player,player).run();
+  if(!reverse){
+   const inserted=await db.prepare(`INSERT OR IGNORE INTO friend_links(requester,recipient,status,created_at) SELECT ?,?,'pending',? WHERE NOT EXISTS(SELECT 1 FROM friend_links WHERE requester=? AND recipient=?) AND NOT EXISTS(SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)) AND (SELECT count(*) FROM friend_links WHERE requester=? OR recipient=?)<100`).bind(player,other,Date.now(),other,player,player,other,other,player,player,player).run();
+   if(inserted.meta.changes&&env.KIKALMO_PUSH_PRIVATE_KEY){
+    try { (await import('../../../lib/web-push')).queuePush(env,other,'friend'); } catch {}
+   }
+  }
  }else if(b.action==='accept'||b.action==='decline'){
   const {requestedAt}=b;
   if(requestedAt!==undefined && (!Number.isSafeInteger(requestedAt)||requestedAt<0))return response({error:'Date de demande invalide.'},400);

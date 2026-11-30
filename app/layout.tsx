@@ -36,6 +36,8 @@ import './christmas-logo.css';
 import './lobby-home.css';
 export const metadata: Metadata = {
   ...publicMetadata('Kikalmo — Jeu de mots sans voyelles gratuit et multijoueur', SITE_DESCRIPTION),
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'Kikalmo' },
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
   icons: { icon: [{ url: '/favicon.svg?v=5', type: 'image/svg+xml' }, { url: '/favicon-32.png?v=5', type: 'image/png', sizes: '32x32' }], shortcut: '/favicon.ico?v=5', apple: { url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' } }
 };

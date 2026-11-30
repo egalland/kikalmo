@@ -43,6 +43,13 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   const guest=!current?await resolvePlayer(db,req):undefined,newToken=crypto.randomUUID();
   const added=await db.prepare('INSERT INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=? AND (SELECT count(*) FROM account_sessions WHERE player=? AND expires_at>?)<100').bind(newToken,now,now+395*86400000,target.player,hash,target.player,now).run();
   if(!added.meta.changes)return response({error:'Clé renouvelée ou limite de 100 appareils atteinte. Vérifiez la clé ou renouvelez-la depuis un appareil connecté.'},409);
+  if(current&&token&&env.KIKALMO_PUSH_PRIVATE_KEY){
+   try { await (await import('../../../lib/web-push')).detachPush(db,token); }
+   catch {
+    await db.prepare('DELETE FROM account_sessions WHERE token=?').bind(newToken).run();
+    return response({error:'Impossible de désactiver les notifications du compte précédent. Réessaie.'},503);
+   }
+  }
   const headers=[accountCookie(newToken),keyCookie(key)];if(guest)headers.push(`kk_guest=${guest}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=2592000`);
   const next=new Request(req.url,{headers:{cookie:'sv_player='+newToken+'; kk_account_key='+key}});return response({...await snapshot(next),key},200,headers);
  }
