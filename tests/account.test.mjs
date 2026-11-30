@@ -24,7 +24,7 @@ const personalURI=uri(compile(readFileSync('lib/player-stats.ts','utf8'))),stats
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8').replace("'./cosmetics'",JSON.stringify(cosmeticsURI))));
 const outfitURI=uri(compile(readFileSync('lib/favorite-outfits.ts','utf8').replace("'./profile'",JSON.stringify(profileURI))));
 const modules={'favorite-outfits':outfitURI,'match-history':uri(compile(readFileSync('lib/match-history.ts','utf8'))),recovery:uri(compile(readFileSync('lib/recovery.ts','utf8'))),moderation:moderationURI,gifts:giftsURI,'player-stats':personalURI,'stats':statsURI,'account-identity':identityURI,'analytics':analyticsURI,'game':gameURI,'profile':profileURI,'economy':economyURI,'cosmetics':cosmeticsURI,'daily':dailyURI,'daily-ranking':rankingURI,'daily-bank':dailyBankURI,'friends':friendsURI,'themes':themesURI,'admin-auth':authURI,'privacy':privacyURI};
-async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB,KIKALMO_ADMIN_SESSION_SECRET:"test-only"};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v)).replaceAll("'../../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
+async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB,KIKALMO_ADMIN_SESSION_SECRET:"test-only",KIKALMO_RECOVERY_SECRET:"test-recovery-only"};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v)).replaceAll("'../../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
 const history=await route('history');
 const api=await route('account'),economy=await route('economy'),friends=await route('friends'),messages=await route('messages'),daily=await route('daily'),game=await route('game'),privacy=await route('privacy'),statistics=await route('player-stats');const {playerHash}=await import(analyticsURI),{QUESTIONS}=await import(gameURI),{DEFAULT_AVATAR}=await import(profileURI),{resolvePlayer}=await import(identityURI);
 const owner=crypto.randomUUID(),guest=crypto.randomUUID(),peer=crypto.randomUUID(),blocked=crypto.randomUUID(),now=Date.now(),day=(await import(calendarURI)).dailyDate(now),legacyKey='KK1_'+'A'.repeat(43),vault=await playerHash('stats-key:'+legacyKey),hash=await playerHash(owner),profile={version:1,name:'Original',avatar:{...DEFAULT_AVATAR,costume:39}};
@@ -112,6 +112,11 @@ const recovered=await (await adminAccounts.POST(adminRequest({action:'replace',v
 assert.ok(recovered.key.startsWith('KK1_'));
 assert.equal((await adminAccounts.POST(adminRequest({action:'replace',version:oldHash}))).status,409);
 assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',version:recovered.version}))).json()).key,recovered.key);
+const legacySealedRecovery=await (await import(modules.recovery)).seal(recovered.key,recovered.version,'test-only');
+sql.prepare('UPDATE player_accounts SET sealed_key=? WHERE key_hash=?').run(legacySealedRecovery,recovered.version);
+assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',version:recovered.version}))).json()).key,recovered.key);
+assert.match(sql.prepare('SELECT sealed_key FROM player_accounts WHERE key_hash=?').get(recovered.version).sealed_key,/^v2:/);
+
 assert.equal((await call(api,new Map(),{action:'import',key:recovered.key})).status,200);
 assert.equal((await call(api,new Map(),{action:'import',key:legacyKey})).status,400);
 assert.ok(!JSON.stringify(await (await adminAccounts.GET(adminRequest())).json()).includes(recovered.key));

@@ -1,0 +1,104 @@
+.advent-public {
+  padding-inline: clamp(.75rem, 3vw, 2rem);
+}
+
+.calendar-hero,
+.calendar-scene,
+.advent-public > .advent-error,
+.advent-public > .fresco-result-note {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.calendar-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .7rem 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.125rem) 0 1.1rem;
+}
+
+.calendar-hero h1 {
+  margin: 0;
+  color: #203e35;
+  font-size: clamp(1.85rem, 5vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+.calendar-hero p {
+  margin: .4rem 0 0;
+  color: #4d6359;
+  font-size: .95rem;
+}
+
+.calendar-progress,
+.calendar-signin {
+  color: #365446;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.calendar-scene {
+  border: 1px solid #63543e;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #302a25;
+  box-shadow: 0 4px 0 #d9cfb7;
+}
+
+.advent-public .advent-fresco {
+  display: flex;
+  flex-direction: column;
+}
+
+.advent-public .fresco-controls {
+  order: 1;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding: .4rem .65rem;
+}
+
+.advent-public .fresco-controls button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: .875rem;
+}
+
+.advent-public .fresco-controls button:hover {
+  background: #fff8e51a;
+}
+
+.advent-public .advent-days {
+  margin: 1rem auto 0;
+}
+
+.advent-public .advent-days summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: .65rem .5rem;
+  color: #365446;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.advent-public .advent-day-grid {
+  margin-top: .5rem;
+}
+
+.advent-public .advent-card h2 {
+  margin-top: .65rem;
+}
+
+.advent-public .advent-card h2 ~ p {
+  font-size: .9rem;
+  color: #4d6359;
+}
+
+@media (max-width: 560px) {
+  .calendar-scene {
+    border-radius: .65rem;
+  }
+}

@@ -11,7 +11,7 @@ const guestCookie=(token:string)=>`sv_player=${token}; HttpOnly; Secure; SameSit
 const keyCookie=(key:string)=>`kk_account_key=${key}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=34128000`;
 const cookie=(req:Request,name:string)=>req.headers.get('cookie')?.match(new RegExp('(?:^|;\\s*)'+name+'=([^;]+)'))?.[1];
 const expire=(name:string)=>`${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
-import {makeKey,seal} from '../../../lib/recovery';
+import {makeKey,sealRecovery} from '../../../lib/recovery';
 function response(body:unknown,status=200,cookies:string[]=[]){const headers=new Headers(privateHeaders);for(const c of cookies)headers.append('Set-Cookie',c);return Response.json(body,{status,headers});}
 const viewScope=(req:Request)=>playerHash('account-view:'+sessionToken(req));
 async function snapshot(req:Request){
@@ -19,9 +19,9 @@ async function snapshot(req:Request){
  if(!account)return {connected:false,profile:null,revision:0,devices:0,hasKey:false};
  const key=cookie(req,'kk_account_key')||cookie(req,'kk_stats');
  const hasKey=validKey(key)&&await playerHash('stats-key:'+key)===account.key_hash;
- if(hasKey&&!account.key_saved){
-  const encrypted=await seal(key,account.key_hash,env.KIKALMO_ADMIN_SESSION_SECRET!);
-  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key IS NULL')
+ if(hasKey&&!account.key_v2){
+  const encrypted=await sealRecovery(key,account.key_hash,env);
+  await db.prepare("UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND (sealed_key IS NULL OR substr(sealed_key,1,3)<>'v2:')")
    .bind(encrypted,account.player,account.key_hash).run();
  }
  const devices=await db.prepare('SELECT count(*) AS n FROM account_sessions WHERE player=? AND expires_at>?')
@@ -38,7 +38,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   const key=typeof b.key==='string'?b.key.trim():undefined;if(!validKey(key))return response({error:'Clé Kikalmo invalide.'},400);
   const hash=await playerHash('stats-key:'+key),target=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();
   if(!target)return response({error:'Cette clé n’ouvre pas encore de compte joueur. Si elle servait aux statistiques, liez-la au compte depuis l’appareil qui possède votre personnage et vos achats.'},400);
-  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE key_hash=? AND sealed_key IS NULL').bind(await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!),hash).run();
+  await db.prepare("UPDATE player_accounts SET sealed_key=? WHERE key_hash=? AND (sealed_key IS NULL OR substr(sealed_key,1,3)<>'v2:')").bind(await sealRecovery(key,hash,env),hash).run();
   if(current?.player===target.player)return response({...await snapshot(req),hasKey:true,key},200,[keyCookie(key)]);
   const guest=!current?await resolvePlayer(db,req):undefined,newToken=crypto.randomUUID();
   const added=await db.prepare('INSERT INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=? AND (SELECT count(*) FROM account_sessions WHERE player=? AND expires_at>?)<100').bind(newToken,now,now+395*86400000,target.player,hash,target.player,now).run();
@@ -72,7 +72,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   }
   const browser=token&&await resolvePlayer(db,req)?token:player;
   await db.batch([
-   db.prepare('INSERT OR IGNORE INTO player_accounts(player,key_hash,vault,profile,created_at,sealed_key) VALUES(?,?,?,?,?,?)').bind(player,hash,vault,JSON.stringify(profile),now,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!)),
+   db.prepare('INSERT OR IGNORE INTO player_accounts(player,key_hash,vault,profile,created_at,sealed_key) VALUES(?,?,?,?,?,?)').bind(player,hash,vault,JSON.stringify(profile),now,await sealRecovery(key,hash,env)),
    ...outfitWrites,
    db.prepare('INSERT OR IGNORE INTO personal_stat_keys(id,created_at,last_seen) VALUES(?,?,?)').bind(vault,now,now),
    db.prepare('INSERT OR IGNORE INTO player_stat_links(player,vault,linked_at) VALUES(?,?,?)').bind(await playerHash(player),vault,now),
@@ -91,11 +91,11 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
  }
  if(b.action==='export'){
   const key=(cookie(req,'kk_account_key')||cookie(req,'kk_stats'));if(!validKey(key)||await playerHash('stats-key:'+key)!==current.key_hash)return response({error:'La clé n’est plus disponible ici. Renouvelez-la depuis ce compte connecté.'},409);
-  await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key IS NULL').bind(await seal(key,current.key_hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();
+  await db.prepare("UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND (sealed_key IS NULL OR substr(sealed_key,1,3)<>'v2:')").bind(await sealRecovery(key,current.key_hash,env),current.player,current.key_hash).run();
   return response({key,scope:await viewScope(req)});
  }
  if(b.action==='rotate'){
-  const key=makeKey(),hash=await playerHash('stats-key:'+key);const updated=await db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await seal(key,hash,env.KIKALMO_ADMIN_SESSION_SECRET!),current.player,current.key_hash).run();
+  const key=makeKey(),hash=await playerHash('stats-key:'+key);const updated=await db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await sealRecovery(key,hash,env),current.player,current.key_hash).run();
   if(!updated.meta.changes)return response({error:'La clé vient de changer sur un autre appareil. Rechargez le compte.'},409);
   await db.batch([db.prepare('DELETE FROM account_sessions WHERE player=? AND token<>?').bind(current.player,token),db.prepare('DELETE FROM personal_stat_keys WHERE id=? OR id=?').bind(current.key_hash,current.vault)]);
   return response({...await snapshot(req),hasKey:true,key},200,[keyCookie(key)]);

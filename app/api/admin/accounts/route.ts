@@ -1,6 +1,6 @@
 import {env} from 'cloudflare:workers';
 import {isAdmin,privateHeaders,sameOrigin} from '../../../../lib/admin-auth';
-import {makeKey,seal,unseal} from '../../../../lib/recovery';
+import {makeKey,sealRecovery,openRecovery} from '../../../../lib/recovery';
 import {playerHash} from '../../../../lib/analytics';
 
 export const dynamic='force-dynamic';
@@ -46,12 +46,20 @@ export async function POST(req:Request){
   if(!row) return reply({error:'Ce compte a changé. Relance la recherche.'},409);
   if(action==='reveal'){
     if(!row.sealed_key) return reply({error:'Clé historique indisponible.'},409);
-    try {return reply({key:await unseal(row.sealed_key,version,secret)});}
+    try {
+      const key=await openRecovery(row.sealed_key,version,env);
+      if(!row.sealed_key.startsWith('v2:')){
+        const upgraded=await db.prepare('UPDATE player_accounts SET sealed_key=? WHERE player=? AND key_hash=? AND sealed_key=?')
+          .bind(await sealRecovery(key,version,env),row.player,version,row.sealed_key).run();
+        if(!upgraded.meta.changes)return reply({error:'Ce compte a changé. Relance la recherche.'},409);
+      }
+      return reply({key});
+    }
     catch {return reply({error:'Clé illisible. Tu peux en émettre une nouvelle.'},409);}
   }
   const key=makeKey(),hash=await playerHash('stats-key:'+key);
   const updated=await db.batch([
-    db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await seal(key,hash,secret),row.player,version),
+    db.prepare('UPDATE player_accounts SET key_hash=?,sealed_key=? WHERE player=? AND key_hash=?').bind(hash,await sealRecovery(key,hash,env),row.player,version),
     db.prepare('DELETE FROM account_sessions WHERE player=? AND EXISTS(SELECT 1 FROM player_accounts WHERE player=? AND key_hash=?)').bind(row.player,row.player,hash),
     db.prepare('DELETE FROM personal_stat_keys WHERE id IN (?,?) AND EXISTS(SELECT 1 FROM player_accounts WHERE player=? AND key_hash=?)').bind(version,row.vault,row.player,hash),
   ]);

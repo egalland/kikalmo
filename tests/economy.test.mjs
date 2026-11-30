@@ -9,6 +9,8 @@ const {wallet,settleDailyStatement,allowedCosmetic,ownedAppearance,roomPrizeStat
 const {COSMETICS,HALLOWEEN,CHRISTMAS,CHRISTMAS_IDS,catalogue,isAdventCostume,availableItem,eventRemaining,isSeasonal}=await import(cosmeticsURI),{DAILY_QUESTIONS}=await import(dailyBankURI);
 const sql=new DatabaseSync(':memory:');for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
 const db={async batch(list){sql.exec('BEGIN');try{const out=[];for(const s of list)out.push(await s.run());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}},prepare(q){let values=[];return{bind(...v){values=v;return this;},async first(){return sql.prepare(q).get(...values)||null;},async all(){return{results:sql.prepare(q).all(...values)};},async run(){const r=sql.prepare(q).run(...values);return{meta:{changes:Number(r.changes)}};}}}};
+// This fixture verifies historical ranking rules. SQLite retention uses its own wall clock.
+sql.exec('DROP TRIGGER privacy_daily_retention');
 globalThis.economyTestDB=db;
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8').replace("'./cosmetics'",JSON.stringify(cosmeticsURI))));
 let source=readFileSync('app/api/economy/route.ts','utf8').replace("'../../../lib/gifts'",JSON.stringify(giftsURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.economyTestDB};').replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("'../../../lib/daily'",JSON.stringify(calendarURI));

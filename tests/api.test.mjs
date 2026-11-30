@@ -24,6 +24,13 @@ const {POST,GET}=await import(uri(compile(source)));
 // Start inside the retention window enforced by SQLite’s real clock.
 let now=Date.now();Date.now=()=>now;
 async function post(action,cookie='',extra={}){const r=await POST(new Request('https://test.local/api/game',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://test.local',Cookie:cookie+'; kk_consent=v1-yes'},body:JSON.stringify({action,room:'cinema',...extra})}));return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]||cookie}}
+
+const gameURL='https://test.local/api/game';
+const gameHeaders={Origin:'https://test.local','Content-Type':'application/json'};
+assert.equal((await POST(new Request(gameURL,{method:'POST',body:'{}'}))).status,403);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:{Origin:gameHeaders.Origin},body:'{}'}))).status,415);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:'null'}))).status,400);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:JSON.stringify({name:'é'.repeat(4500)})}))).status,413);
 let a=await post('join','',{name:'Alice'}),b=await post('join','',{name:'Bob'});assert.equal(a.status,200);assert.equal(a.body.phase,'countdown');assert.ok(a.cookie.startsWith('sv_player='));assert.equal(b.body.players.length,2);
 now+=10000;let snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'guess');assert.equal(snap.question.answer,undefined);
 const {QUESTIONS}=await import(game);const state=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get('cinema').state);const answer=QUESTIONS[state.deck[0]].answer;
