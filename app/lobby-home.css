@@ -194,6 +194,7 @@ body.textile-ui .lobby-home .daily-launch:focus-visible { outline: 2px solid #ff
 body.textile-ui .lobby-home .daily-top-three { padding: 14px 16px 10px; border: 0; }
 .textile-ui .lobby-home .daily-top-three li { min-width: 0; }
 .textile-ui .lobby-home .daily-top-three ol { margin-top: 6px; }
+.daily-podium-placeholder { display: none; }
 .lobby-sidebar .advent-banner { margin-bottom: 0; }
 .lobby-home .privacy-card { margin-top: 24px; }
 
@@ -321,20 +322,80 @@ body.textile-ui .daily-dialog-close {
  .textile-ui .lobby-home .daily-top-three ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin: 5px 0 0;
+  align-items: end;
+  gap: 6px;
+  margin: 14px 0 6px;
  }
  .textile-ui .lobby-home .daily-top-three li {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2px 4px;
+  grid-template-rows: 45px auto 22px;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
   min-height: 0;
-  padding: 4px 3px;
+  padding: 7px 4px 5px;
+  border: 1px solid #e0d8d0;
+  border-radius: 11px;
+  background: #f7f2ed;
+  text-align: center;
  }
- .lobby-home .daily-top-three li .felt-avatar { display: none; }
- .textile-ui .lobby-home .daily-podium-name { min-width: 0; grid-column: 1 / -1; grid-row: 2; }
- .textile-ui .lobby-home .daily-podium-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
- .lobby-home .daily-podium-name small { display: none; }
+ .textile-ui .lobby-home .daily-top-three li[data-rank="1"] {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 14px;
+  border-color: #d8b66d;
+  background: #fff1d0;
+ }
+ .textile-ui .lobby-home .daily-top-three li[data-rank="2"] { grid-column: 1; grid-row: 1; }
+ .textile-ui .lobby-home .daily-top-three li[data-rank="3"] { grid-column: 3; grid-row: 1; }
+ .textile-ui .lobby-home .daily-top-three li[data-empty] { background: #faf8f5; border-style: dashed; }
+ .textile-ui .lobby-home .daily-podium-rank {
+  position: absolute;
+  inset: 5px auto auto 5px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+ }
+ .textile-ui .lobby-home .daily-top-three li > .felt-avatar {
+  display: block;
+  width: 44px;
+  height: 44px;
+  grid-row: 1;
+ }
+ .lobby-home .daily-podium-placeholder {
+  display: block;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 1px dashed #c9bdb2;
+  border-radius: 50%;
+  align-self: center;
+ }
+ .textile-ui .lobby-home .daily-podium-name {
+  grid-row: 2;
+  min-width: 0;
+  width: 100%;
+ }
+ .textile-ui .lobby-home .daily-podium-name strong {
+  font-size: .75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+ }
+ .textile-ui .lobby-home .daily-podium-name small {
+  font-size: .6875rem;
+  line-height: 1.2;
+ }
+ .textile-ui .lobby-home .daily-top-three li > .wool-amount {
+  grid-row: 3;
+  margin: 0;
+  font-size: .75rem;
+ }
+ .textile-ui .lobby-home .daily-top-three li > .wool-amount .wool-token { width: 19px; height: 19px; }
  .lobby-sidebar .advent-banner { margin-top: 9px; }
 }
 @media (max-width: 680px) {

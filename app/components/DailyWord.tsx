@@ -27,14 +27,16 @@ function DailyPodium({data}:{data:Daily|null}){
   </div>
   <ol>{podiumPrizes.map((prize,index)=>{
    const rank=index+1, leader=data?.podium?.find(player=>player.rank===rank);
-   return <li key={rank}>
+   return <li key={rank} data-rank={rank} data-empty={!leader || undefined}>
     <span className={'daily-podium-rank rank-'+rank} aria-label={'Place '+rank}>{rank}</span>
-    {leader&&<Avatar value={leader.avatar} animated={false} label={leader.name}/>}
+    {leader
+     ? <Avatar value={leader.avatar} animated={false} label={leader.name}/>
+     : <span className="daily-podium-placeholder" aria-hidden="true"/>}
     <span className="daily-podium-name">
      <strong>{leader?.name||'Place libre'}</strong>
      {leader&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
     </span>
-    <CurrencyAmount currency="daily" amount={prize}/>
+    {leader&&<CurrencyAmount currency="daily" amount={prize}/>}
    </li>;
   })}</ol>
   <p>Étoiles créditées après minuit, heure de Paris.</p>

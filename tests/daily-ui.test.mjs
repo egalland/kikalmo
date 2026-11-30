@@ -20,7 +20,8 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
 const {default:Daily}=await import(uri(source));
 const saved={fetch:globalThis.fetch,now:Date.now,setInterval:globalThis.setInterval,clearInterval:globalThis.clearInterval,setTimeout:globalThis.setTimeout,clearTimeout:globalThis.clearTimeout,document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame};
 const values=[],deps=[],cleanups=[],effects=[],timers=new Map(),timeouts=new Map(),requests=[];let cursor=0,timerId=0,tree,now=Date.parse('2026-11-03T10:00:00Z'),started=null,solved=null,tries=0,day='2026-11-03';
-const snapshot=()=>({day,page:1,total:solved?1:0,champion:null,podium:[],theme:'daily',category:'Poésie',masked:started?'DMN DS L B':undefined,serverNow:now,startedAt:started,solvedAt:solved,elapsedMs:started?(solved??now)-started:0,score:solved?Math.ceil((solved-started)/1000):null,hints:[],tries,errors:0,solved:!!solved,answer:solved?'Demain dès l’aube':undefined,rank:solved?1:undefined,guesses:solved?[{text:'Demain dès l’aube',result:'correct'}]:[],leaders:[]});
+let publicPodium=[];
+const snapshot=()=>({day,page:1,total:Math.max(publicPodium.length,solved?1:0),champion:null,podium:publicPodium,theme:'daily',category:'Poésie',masked:started?'DMN DS L B':undefined,serverNow:now,startedAt:started,solvedAt:solved,elapsedMs:started?(solved??now)-started:0,score:solved?Math.ceil((solved-started)/1000):null,hints:[],tries,errors:0,solved:!!solved,answer:solved?'Demain dès l’aube':undefined,rank:solved?1:undefined,guesses:solved?[{text:'Demain dès l’aube',result:'correct'}]:[],leaders:[]});
 const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
 const nodes=()=>flatten(tree),button=needle=>nodes().find(n=>n.type==='button'&&text(n).includes(needle));
@@ -34,6 +35,20 @@ try{
  const render=()=>{cursor=0;tree=Daily(props);};
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
  await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(text(tree).includes('Poésie'));
+ const renderPodium=()=>{const podium=nodes().find(n=>n.type?.name==='DailyPodium');return podium.type(podium.props);};
+ assert.equal(renderPodium().props['aria-label'],'Top 3 du mot du jour');
+ publicPodium=[
+  {rank:1,name:'Première joueuse',avatar:{},tries:1,elapsedMs:12300},
+  {rank:2,name:'Deuxième joueur',avatar:{},tries:2,elapsedMs:14300},
+ ];
+ timers.forEach(t=>{if(t.ms===30000)t.fn();});await settle();
+ const podiumEntries=flatten(renderPodium()).filter(n=>n.type==='li'&&n.props['data-rank']);
+ assert.deepEqual(podiumEntries.map(n=>n.props['data-rank']),[1,2,3]);
+ assert.deepEqual(podiumEntries.map(n=>flatten(n).find(c=>c.type==='currency')?.props.amount),[5,3,undefined]);
+ assert.deepEqual(podiumEntries.map(n=>flatten(n).some(c=>c.type==='avatar')),[true,true,false]);
+ assert.ok(text(podiumEntries[0]).includes('00:13'));
+ assert.ok(text(podiumEntries[2]).includes('Place libre'));
+ publicPodium=[];
  button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(nodes().some(n=>n.type==='dialog'&&n.props['aria-labelledby']==='daily-dialog-title'));assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
  const firstStart=started;now+=15000;timers.forEach(t=>{if(t.ms===1000)t.fn();});render();assert.ok(text(tree).includes('00:15'));
  nodes().find(n=>n.type==='button'&&n.props['aria-label']==='Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
