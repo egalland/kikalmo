@@ -68,9 +68,8 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
 }
 .lobby-toolbar {
  display: grid;
- grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
- align-items: center;
- gap: 10px 24px;
+ grid-template-columns: minmax(0, 1fr);
+ gap: 10px;
  margin-bottom: 17px;
 }
 .lobby-mode {
@@ -115,7 +114,6 @@ body.textile-ui .lobby-home .lobby-mode[data-mode=quiz] button[aria-pressed="tru
 .lobby-shortcuts {
  display: flex;
  align-items: stretch;
- justify-content: flex-end;
  gap: 8px;
 }
 .textile-ui .lobby-home .daily-shortcut {
@@ -298,7 +296,6 @@ body.textile-ui .daily-dialog-close {
 
 @media (max-width: 760px) {
  .lobby-toolbar {
-  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-bottom: 14px;
  }
