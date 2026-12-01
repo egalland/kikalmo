@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { resolvePlayer } from '../../../lib/account-identity';
+import { resolvePlayer, sessionToken } from '../../../lib/account-identity';
 import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
 import { deviceNotificationSummary, notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
 
@@ -11,9 +11,14 @@ export async function GET(request: Request) {
     const db = env.DB!;
     const player = await resolvePlayer(db, request);
     const params = new URL(request.url).searchParams;
-    if (params.get('summary') !== '1') return reply(await notificationFeed(db, player));
-    return reply(params.get('device') === '1'
-      ? await deviceNotificationSummary(db, player) : await notificationSummary(db, player));
+    const result = params.get('summary') !== '1' ? await notificationFeed(db, player)
+      : params.get('device') === '1' ? await deviceNotificationSummary(db, player) : await notificationSummary(db, player);
+    if (env.KIKALMO_PUSH_PUBLIC_KEY && player && 'unreadCount' in result && result.unreadCount) {
+      const { queueRewardPush } = await import('../../../lib/web-push');
+      const token = sessionToken(request);
+      if (token) queueRewardPush(env, token);
+    }
+    return reply(result);
   } catch {
     return reply({ error: 'Les notifications sont momentanément indisponibles.' }, 503);
   }

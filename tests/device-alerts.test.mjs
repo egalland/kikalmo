@@ -12,18 +12,24 @@ function setup(userAgent = 'Android') {
   const storage = new Map();
   const alerts = new Map();
   const shown = [];
+  const migrations = [];
   const badges = [];
   const exports = {};
   const notification = {permission: 'granted'};
   const registration = {
-    active: {},
+    active: { scriptURL: "https://kikalmo.test/sw.js?v=reward-push" },
     getNotifications: async ({tag}) => alerts.has(tag) ? [alerts.get(tag)] : [],
     async showNotification(_title, {tag, data, silent}) {
       shown.push({tag, data, silent});
       alerts.set(tag, {data, close: () => alerts.delete(tag)});
     },
   };
-  runInNewContext(source, {exports, Notification: notification,
+  runInNewContext(source, {exports, Notification: notification, AbortSignal, Event,
+    window: {dispatchEvent() {}},
+    fetch: async (_url, request) => {
+      migrations.push(JSON.parse(request.body));
+      return {ok: true};
+    },
     localStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key)},
     navigator: {
@@ -34,43 +40,37 @@ function setup(userAgent = 'Android') {
     },
   });
   const scope = 'account';
-  return {exports, shown, alerts, badges, notification, scope,
+  return {exports, shown, alerts, badges, notification, scope, migrations,
     sync: (summary, currentScope = scope) => exports.updateDeviceAlerts(currentScope, summary, () => true)};
 }
 
 const reward = {unreadCount: 1, rewards: 1, latestReward: '2026-11-30', friends: 0};
 const cleared = {unreadCount: 0, rewards: 0, latestReward: null, friends: 0};
 
-test('Android mirrors a reward once after opt-in, even after dismissal, and clears it when read', async () => {
-  const {exports, shown, alerts, scope, sync} = setup();
+test('Android upgrades the old local opt-in once and clears the push after marking rewards read', async () => {
+  const {exports, shown, alerts, scope, sync, migrations} = setup();
   await sync(reward);
-  assert.equal(shown.length, 0);
+  assert.equal(migrations.length, 0);
   exports.setRewardAlertsEnabled(scope, true);
   await Promise.all([sync(reward), sync(reward)]);
-  assert.equal(shown.length, 1);
-  assert.equal(shown[0].tag, 'kikalmo-reward');
-  assert.equal(shown[0].silent, true);
-  alerts.get('kikalmo-reward').close();
+  assert.deepEqual(migrations, [{action: 'legacyReward', enabled: true, scope}]);
+  assert.equal(shown.length, 0, 'server push is the only reward delivery');
+  alerts.set('kikalmo-reward', {close: () => alerts.delete('kikalmo-reward')});
   await sync(reward);
-  assert.equal(shown.length, 1);
-  await sync({...reward, latestReward: '2026-12-01'});
-  assert.equal(shown.length, 2);
+  assert.equal(alerts.size, 1);
   await sync(cleared);
   assert.equal(alerts.size, 0);
 });
 
-test('rewards follow the local preference and the active account', async () => {
-  const {exports, shown, alerts, scope, sync, notification} = setup();
+test('legacy opt-in must match the active account and permission', async () => {
+  const {exports, scope, sync, notification, migrations} = setup();
   exports.setRewardAlertsEnabled(scope, true);
   notification.permission = 'denied';
   await sync(reward);
-  assert.equal(shown.length, 0);
+  assert.equal(migrations.length, 0);
   notification.permission = 'granted';
-  await sync(reward);
-  assert.equal(shown.length, 1);
   await sync(reward, 'other');
-  assert.equal(alerts.size, 0);
-  assert.equal(shown.length, 1);
+  assert.equal(migrations.length, 0);
   assert.equal(exports.rewardAlertsEnabled('other'), false);
 });
 

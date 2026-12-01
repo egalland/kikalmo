@@ -9,7 +9,7 @@ const asModule = value => 'data:text/javascript;base64,' + Buffer.from(value).to
 const source = readFileSync('lib/web-push.ts', 'utf8')
   .replace("'cloudflare:workers'", JSON.stringify(asModule('export const waitUntil = promise => { globalThis.pendingPush=promise; };')))
   .replace("'@block65/webcrypto-web-push'", JSON.stringify(import.meta.resolve('@block65/webcrypto-web-push')));
-const { parseSubscription, parsePushPreferences, readPushPreferences, savePushPreferences, ensurePushTable, queuePush } = await import(asModule(ts.transpileModule(source, {
+const { parseSubscription, parsePushPreferences, readPushPreferences, savePushPreferences, ensurePushTable, queuePush, queueRewardPush, saveRewardPush, readRewardPush, sendTestPush } = await import(asModule(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
 }).outputText));
 
@@ -31,7 +31,12 @@ assert.equal(parseSubscription({ ...subscription, endpoint: 'https://test.local/
 assert.equal(parseSubscription({ ...subscription, keys: { ...subscription.keys, auth: '' } }), null);
 
 const sqlite = new DatabaseSync(':memory:');
-sqlite.exec('PRAGMA foreign_keys=ON; CREATE TABLE account_sessions(token TEXT PRIMARY KEY,player TEXT NOT NULL,expires_at INTEGER NOT NULL)');
+sqlite.exec(`
+  PRAGMA foreign_keys=ON;
+  CREATE TABLE account_sessions(token TEXT PRIMARY KEY,player TEXT NOT NULL,expires_at INTEGER NOT NULL);
+  CREATE TABLE economy_ledger(id TEXT PRIMARY KEY,player TEXT,currency TEXT,delta INTEGER,item INTEGER);
+  CREATE TABLE notification_reads(player TEXT,notification_id TEXT,PRIMARY KEY(player,notification_id));
+`);
 const db = { async batch(statements) { return Promise.all(statements.map(statement => statement.run())); }, prepare(query) {
   function bound(args = []) {
     return {
@@ -45,10 +50,11 @@ const db = { async batch(statements) { return Promise.all(statements.map(stateme
 } };
 await ensurePushTable(db);
 const sent = [];
+let providerStatus = 201;
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
   sent.push({ url, init });
-  return new Response(null, { status: 201 });
+  return new Response(null, { status: providerStatus });
 };
 const env = { DB: db, KIKALMO_PUSH_PUBLIC_KEY: server.public, KIKALMO_PUSH_PRIVATE_KEY: server.private };
 async function send(player, type) {
@@ -80,10 +86,53 @@ try {
   await savePushPreferences(db, 'test-session', { message: true, friend: false, quiet: true });
   await send('recipient', 'message');
   assert.equal(sent.length, 2);
+  const day = offset => new Date(Date.now() - offset * 86400000).toISOString().slice(0,10);
+  const credit = offset => sqlite.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,NULL)')
+    .run('daily:' + day(offset) + ':recipient','recipient','daily',3);
+  async function reward(token) {
+    queueRewardPush(env, token);
+    await globalThis.pendingPush;
+  }
+  credit(2);
+  await reward('test-session');
+  assert.equal(sent.length, 2, 'a device has to opt in to stars');
+  assert.equal(await readRewardPush(db, 'test-session'), null);
+  await saveRewardPush(db, 'test-session', true, true);
+  await reward('test-session');
+  assert.equal(sent.length, 3, 'an existing unread star is recovered by the push path');
+  await reward('test-session');
+  assert.equal(sent.length, 3, 'no second delivery for the same day');
+  credit(1);
+  sqlite.prepare('INSERT INTO notification_reads VALUES(?,?)').run('recipient', 'reward:'+day(1));
+  await reward();
+  assert.equal(sent.length, 3, 'background sweep skips rewards already read');
+  sqlite.prepare('DELETE FROM notification_reads').run();
+  await saveRewardPush(db, 'test-session', false);
+  await saveRewardPush(db, 'test-session', true, true);
+  assert.equal(await readRewardPush(db, 'test-session'), false, 'migration cannot override an explicit opt-out');
+  await reward('test-session');
+  assert.equal(sent.length, 3);
+  await saveRewardPush(db, 'test-session', true);
+  providerStatus = 503;
+  await reward('test-session');
+  assert.equal(sent.length, 4);
+  const delivery = () => sqlite.prepare('SELECT last_day,retry_at FROM browser_push_rewards WHERE token=?').get('test-session');
+  assert.equal(delivery().last_day, day(2), 'a failed push must remain eligible');
+  assert.ok(delivery().retry_at > Date.now());
+  await reward('test-session');
+  assert.equal(sent.length, 4, 'there is a retry delay after a provider failure');
+  sqlite.prepare('UPDATE browser_push_rewards SET retry_at=0').run();
+  providerStatus = 201;
+  await reward('test-session');
+  assert.equal(delivery().last_day, day(1));
+  assert.equal(sent.length, 5);
+  assert.equal(await sendTestPush(env, 'test-session'), 'accepted');
+  assert.equal(await sendTestPush(env, 'test-session'), 'cooldown');
+  assert.equal(sent.length, 6);
   sqlite.prepare('DELETE FROM account_sessions WHERE token=?').run('test-session');
   assert.equal(sqlite.prepare('SELECT count(*) n FROM browser_push').get().n, 0);
   await send('recipient', 'message');
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 6);
 } finally {
   globalThis.fetch = originalFetch;
   delete globalThis.pendingPush;
@@ -112,3 +161,11 @@ handlers.notificationclick({
 });
 await completed;
 assert.equal(opened, 'https://kikalmo.test/?messages=1');
+
+handlers.push({ data: { json: () => ({ type: 'reward' }) }, waitUntil: promise => { completed = promise; } });
+await completed;
+assert.equal(displayed.options.tag, 'kikalmo-reward');
+assert.match(displayed.options.body, /étoiles du mot du jour/);
+handlers.push({ data: { json: () => ({ type: 'test' }) }, waitUntil: promise => { completed = promise; } });
+await completed;
+assert.equal(displayed.options.tag, 'kikalmo-test');

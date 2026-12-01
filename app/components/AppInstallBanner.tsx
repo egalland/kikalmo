@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import useBannerPreference from '../hooks/useBannerPreference';
+import { notificationWorkerScript } from '../notifications/device-alerts';
 import './app-install.css';
 
 type InstallPrompt = Event & {
@@ -56,7 +57,7 @@ export default function AppInstallBanner() {
     window.addEventListener('storage', update);
     mode.addEventListener('change', update);
     mobile.addEventListener('change', update);
-    if ('serviceWorker' in nav) void nav.serviceWorker.register('/sw.js').catch(() => {});
+    if ('serviceWorker' in nav) void nav.serviceWorker.register(notificationWorkerScript).catch(() => {});
     update();
     if (ios) setManual('ios');
     if (nav.getInstalledRelatedApps) {

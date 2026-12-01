@@ -10,9 +10,9 @@ export type DeviceSummary = {
   friends: number;
 };
 
+export const notificationWorkerScript = '/sw.js?v=reward-push';
 export const androidDevice = () => /Android/i.test(navigator.userAgent);
 const rewardPreferenceKey = 'kikalmo-device-rewards';
-const rewardTag = 'kikalmo-reward';
 
 export function rewardAlertsEnabled(scope?: string) {
   try { return !!scope && localStorage.getItem(rewardPreferenceKey) === scope; }
@@ -55,34 +55,23 @@ export function updateDeviceAlerts(scope: string | undefined, summary: DeviceSum
 
     const registration = await deviceNotificationWorker();
     if (!registration || !active()) return;
-    const latestReward = summary.latestReward;
-    const showRewards = scope && rewardAlertsEnabled(scope) && summary.rewards > 0 && latestReward;
-    if (!showRewards || !summary.friends) {
-      const tags: string[] = [];
-      if (!showRewards) tags.push('reward');
-      if (!summary.friends) tags.push('friend');
-      await closeDeviceAlerts(registration, tags);
-    }
-    if (!scope || !showRewards || !latestReward || !active()) return;
+    const tags: string[] = [];
+    if (summary.rewards === 0) tags.push('reward');
+    if (summary.friends === 0) tags.push('friend');
+    await closeDeviceAlerts(registration, tags);
 
-    const key = 'kikalmo-device-reward-shown:' + scope;
-    const lastShown = localStorage.getItem(key) || '';
-    const [current] = await registration.getNotifications({ tag: rewardTag });
-    const latest = latestReward;
-    if (!active() || !rewardAlertsEnabled(scope)) return;
-    if (latest <= lastShown && (!current ||
-        (current.data?.scope === scope && current.data?.count === summary.rewards && current.data?.day === latest))) return;
-
-    await registration.showNotification('Kikalmo', {
-      body: summary.rewards === 1 ? 'Des étoiles du mot du jour ont été créditées.'
-        : summary.rewards + ' récompenses du mot du jour à retrouver dans tes notifications.',
-      icon: '/app-icon-192.png',
-      badge: '/favicon-32.png',
-      tag: rewardTag,
-      silent: true,
-      data: { type: 'reward', scope, count: summary.rewards, day: latest },
+    if (!scope || !rewardAlertsEnabled(scope) || !active() ||
+        !registration.active?.scriptURL.endsWith(notificationWorkerScript)) return;
+    // Upgrade an existing local opt-in only after this device has a server subscription.
+    const response = await fetch('/api/push', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'legacyReward', enabled: true, scope }),
+      signal: AbortSignal.timeout(8000),
     });
-    if (latest > lastShown) localStorage.setItem(key, latest);
+    if (response.ok) {
+      setRewardAlertsEnabled(scope, false);
+      window.dispatchEvent(new Event('kikalmo-reward-preference-migrated'));
+    }
   });
   return pendingSync.catch(() => {});
 }

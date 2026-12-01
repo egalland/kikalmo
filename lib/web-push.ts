@@ -2,6 +2,8 @@ import { buildPushPayload, type PushSubscription, type VapidKeys } from '@block6
 import { waitUntil } from 'cloudflare:workers';
 
 export type PushType = 'message' | 'friend';
+type PushNotice = PushType | 'reward' | 'test';
+type PushDevice = { endpoint: string; p256dh: string; auth: string; quiet: number };
 export type PushPreferences = { message: boolean; friend: boolean; quiet: boolean };
 const defaults: PushPreferences = { message: true, friend: true, quiet: false };
 
@@ -50,6 +52,10 @@ export function ensurePushTable(db: D1Database) {
     )`), db.prepare(`CREATE TABLE IF NOT EXISTS browser_push_options (
       token TEXT PRIMARY KEY NOT NULL REFERENCES account_sessions(token) ON DELETE CASCADE,
       message INTEGER NOT NULL, friend INTEGER NOT NULL, quiet INTEGER NOT NULL
+    )`), db.prepare(`CREATE TABLE IF NOT EXISTS browser_push_rewards (
+      token TEXT PRIMARY KEY NOT NULL REFERENCES account_sessions(token) ON DELETE CASCADE,
+      enabled INTEGER, last_day TEXT NOT NULL DEFAULT '', retry_at INTEGER NOT NULL DEFAULT 0,
+      last_test INTEGER NOT NULL DEFAULT 0
     )`)]).catch(error => { tables.delete(db); throw error; });
     tables.set(db, ready);
   }
@@ -90,17 +96,102 @@ async function notify(db: D1Database, player: string, type: PushType, keys: Vapi
       COALESCE((SELECT quiet FROM browser_push_options p WHERE p.token=browser_push.token),0) AS quiet`).bind(now, player, now, now - cooldown)
     .all<{ endpoint: string; p256dh: string; auth: string; quiet: number }>();
 
-  await Promise.allSettled(rows.results.map(async row => {
-    const subscription = parseSubscription({ endpoint: row.endpoint, keys: row });
-    if (!subscription) return;
-    const request = await buildPushPayload({ data: { type, silent: !!row.quiet }, options: { ttl: 900, topic: type } }, subscription, keys);
-    const response = await fetch(row.endpoint, { ...request, redirect: 'error', signal: AbortSignal.timeout(5000) });
-    await response.body?.cancel();
-    if (response.status === 404 || response.status === 410) {
-      await db.prepare('DELETE FROM browser_push WHERE endpoint=? AND p256dh=? AND auth=?')
-        .bind(row.endpoint, row.p256dh, row.auth).run();
-    }
+  await Promise.allSettled(rows.results.map(row => deliver(db, row, type, keys)));
+}
+
+async function deliver(db: D1Database, row: PushDevice, type: PushNotice, keys: VapidKeys) {
+  const subscription = parseSubscription({ endpoint: row.endpoint, keys: row });
+  if (!subscription) return false;
+  const request = await buildPushPayload({
+    data: { type, silent: !!row.quiet }, options: { ttl: type === 'reward' ? 86400 : 900, topic: type },
+  }, subscription, keys);
+  const response = await fetch(row.endpoint, { ...request, redirect: 'error', signal: AbortSignal.timeout(5000) });
+  await response.body?.cancel();
+  if (response.status === 404 || response.status === 410) {
+    await db.prepare('DELETE FROM browser_push WHERE endpoint=? AND p256dh=? AND auth=?')
+      .bind(row.endpoint, row.p256dh, row.auth).run();
+  }
+  return response.ok;
+}
+
+export async function readRewardPush(db: D1Database, token: string) {
+  await ensurePushTable(db);
+  const row = await db.prepare('SELECT enabled FROM browser_push_rewards WHERE token=?')
+    .bind(token).first<{ enabled: number }>();
+  return row?.enabled == null ? null : row.enabled === 1;
+}
+
+export async function saveRewardPush(db: D1Database, token: string, enabled: boolean, legacy = false) {
+  await ensurePushTable(db);
+  await db.prepare(`INSERT INTO browser_push_rewards(token,enabled) VALUES(?,?)
+    ON CONFLICT(token) DO UPDATE SET enabled=excluded.enabled${legacy ? ' WHERE browser_push_rewards.enabled IS NULL' : ''}`)
+    .bind(token, Number(enabled)).run();
+  return await readRewardPush(db, token);
+}
+
+const parisDay = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit'});
+let nextSweep = 0;
+
+async function sendUnreadRewards(db: D1Database, keys: VapidKeys, token?: string) {
+  await ensurePushTable(db);
+  const now = Date.now(), today = parisDay.format(now);
+  const firstDay = new Date(Date.parse(today + 'T00:00:00Z') - (token ? 90 : 3) * 86400000)
+    .toISOString().slice(0, 10);
+  const { results } = await db.prepare(`SELECT p.token, b.endpoint, b.p256dh, b.auth,
+    COALESCE(o.quiet,0) AS quiet, max(substr(e.id,7,10)) AS day
+    FROM browser_push_rewards p JOIN browser_push b ON b.token=p.token
+    JOIN account_sessions s ON s.token=p.token
+    JOIN economy_ledger e ON e.player=s.player AND e.currency='daily'
+      AND e.id>='daily:'||?||':' AND e.id<'daily:'||?||':'
+    LEFT JOIN browser_push_options o ON o.token=p.token
+    LEFT JOIN notification_reads r ON r.player=s.player AND r.notification_id='reward:'||substr(e.id,7,10)
+    WHERE p.enabled=1 AND p.retry_at<=? AND s.expires_at>?
+      AND e.delta>0 AND e.item IS NULL AND e.id='daily:'||substr(e.id,7,10)||':'||s.player
+      AND substr(e.id,7,10)>p.last_day AND r.notification_id IS NULL
+      ${token ? 'AND p.token=?' : ''}
+    GROUP BY p.token ORDER BY p.retry_at,p.token LIMIT 30`)
+    .bind(firstDay, today, now, now, ...(token ? [token] : []))
+    .all<PushDevice & {token: string; day: string}>();
+  await Promise.allSettled(results.map(async row => {
+    // Claim the delivery before making the network call. An outage leaves it eligible for retry.
+    const retryAt = now + 5 * 60_000;
+    const claimed = await db.prepare(`UPDATE browser_push_rewards SET retry_at=? WHERE token=?
+      AND enabled=1 AND last_day<? AND retry_at<=?
+      AND EXISTS (SELECT 1 FROM browser_push b JOIN account_sessions s ON b.token=s.token
+        WHERE b.token=browser_push_rewards.token AND b.endpoint=? AND s.expires_at>?
+        AND NOT EXISTS (SELECT 1 FROM notification_reads r WHERE r.player=s.player AND r.notification_id=?))
+      RETURNING token`).bind(retryAt, row.token, row.day, now, row.endpoint, now, 'reward:' + row.day).first();
+    if (!claimed || !await deliver(db, row, 'reward', keys)) return;
+    await db.prepare('UPDATE browser_push_rewards SET last_day=?,retry_at=0 WHERE token=? AND retry_at=?')
+      .bind(row.day, row.token, retryAt).run();
   }));
+}
+
+export function queueRewardPush(env: Cloudflare.Env, token?: string) {
+  const keys = vapidKeys(env);
+  if (!keys || !env.DB) return;
+  if (!token) {
+    const now = Date.now();
+    if (nextSweep > now) return;
+    nextSweep = now + 60_000;
+  }
+  waitUntil(sendUnreadRewards(env.DB, keys, token).catch(() => {}));
+}
+
+export async function sendTestPush(env: Cloudflare.Env, token: string) {
+  const keys = vapidKeys(env), db = env.DB;
+  if (!keys || !db) return 'unavailable';
+  await ensurePushTable(db);
+  const row = await db.prepare('SELECT endpoint,p256dh,auth,0 AS quiet FROM browser_push WHERE token=?')
+    .bind(token).first<PushDevice>();
+  if (!row) return 'missing';
+  const now = Date.now();
+  const claimed = await db.prepare(`INSERT INTO browser_push_rewards(token,enabled,last_test) VALUES(?,NULL,?)
+    ON CONFLICT(token) DO UPDATE SET last_test=excluded.last_test
+    WHERE browser_push_rewards.last_test<=? RETURNING token`)
+    .bind(token, now, now - 60_000).first();
+  if (!claimed) return 'cooldown';
+  return await deliver(db, row, 'test', keys) ? 'accepted' : 'unavailable';
 }
 
 export function queuePush(env: Cloudflare.Env, player: string, type: PushType) {
