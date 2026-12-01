@@ -19,16 +19,9 @@ export default function AdventBanner() {
   }, []);
 
   if (available === null) return null;
-  const status = available === 0
-    ? 'La première case s’ouvre à minuit, heure de Paris.'
-    : available === 24
-      ? 'Les 24 cases sont ouvertes. Rattrapage jusqu’au 31 décembre.'
-      : `Case du ${available}${available === 1 ? 'er' : ''} décembre disponible.`;
-
   return (
     <section className="advent-feature" aria-labelledby="advent-feature-title">
       <h2 id="advent-feature-title">Calendrier de l’Avent</h2>
-      <p>{status}</p>
       <a href="/avent">{available === 0 ? 'Découvrir la fresque' : 'Ouvrir le calendrier'}</a>
     </section>
   );
