@@ -71,23 +71,6 @@
   background: #fff8e51a;
 }
 
-.advent-public .advent-days {
-  margin: 1rem auto 0;
-}
-
-.advent-public .advent-days summary {
-  cursor: pointer;
-  width: fit-content;
-  padding: .65rem .5rem;
-  color: #365446;
-  font-size: .95rem;
-  font-weight: 700;
-}
-
-.advent-public .advent-day-grid {
-  margin-top: .5rem;
-}
-
 .advent-public .advent-card h2 {
   margin-top: .65rem;
 }
@@ -100,5 +83,58 @@
 @media (max-width: 560px) {
   .calendar-scene {
     border-radius: .65rem;
+  }
+}
+
+.fresco-minimap {
+  display: none;
+}
+
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  .advent-public .fresco-controls {
+    order: -1;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .advent-public .fresco-controls > div {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+
+  .fresco-minimap:not([hidden]) {
+    position: relative;
+    display: block;
+    flex: 0 0 clamp(4.5rem, 24vw, 6.5rem);
+    margin-right: auto;
+    overflow: hidden;
+    border: 1px solid #bca27e;
+    border-radius: .35rem;
+    line-height: 0;
+    pointer-events: none;
+  }
+
+  .fresco-minimap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .fresco-minimap-window {
+    position: absolute;
+    inset-block: 0;
+    left: var(--fresco-map-left);
+    width: var(--fresco-map-width);
+    box-sizing: border-box;
+    border: 2px solid #ffe2a2;
+    border-radius: .2rem;
+    box-shadow: 0 0 0 100px #1d161591, inset 0 0 0 1px #35271fa8;
+  }
+}
+
+@media (max-width: 360px) {
+  .advent-public .fresco-controls button {
+    font-size: .8rem;
+    padding-inline: .35rem;
   }
 }

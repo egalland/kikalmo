@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,Gift,Sparkles,Check,Lock} from 'lucide-react';
+import {ArrowLeft,Sparkles} from 'lucide-react';
 import {useAccount} from '../components/AccountProvider';
 import AdventFresco,{type AdventDay} from '../components/AdventFresco';
 import {GIFT_REVEAL_MS} from '../components/WoolGiftReveal';
@@ -82,20 +82,6 @@ export default function Advent(){
      <button type="button" onClick={()=>{setSelected(reward.day);setShowCard(true);}}>Revoir le cadeau</button>
     </div>
    )}
-
-   <details className="advent-days" aria-label="Choisir une case">
-    <summary>Les 24 cases</summary>
-    <div className="advent-day-grid">
-     {days.map(day=>(
-      <button type="button" key={day.day} onClick={()=>select(day.day)} disabled={busy}
-       aria-pressed={selected===day.day} className={day.claimed?'claimed':day.unlocked?'available':'locked'}
-       aria-label={`${day.day} décembre · ${day.claimed?'cadeau récupéré':day.unlocked?'disponible':'verrouillé'}`}>
-       <span>{String(day.day).padStart(2,'0')}</span>
-       {day.claimed?<Check size={15} aria-hidden="true"/>:day.unlocked?<Gift size={15} aria-hidden="true"/>:<Lock size={12} aria-hidden="true"/>}
-      </button>
-     ))}
-    </div>
-   </details>
 
    {showCard && <AdventGiftDialog onClose={()=>setShowCard(false)} locked={busy}>
     <aside className={'advent-card'+(visibleReward?' revealed':'')} aria-live="polite">

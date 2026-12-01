@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 const changed = 'kikalmo-banner-preference';
-const keys = { install: 'kikalmo-install-dismissed', advent: 'kikalmo-advent-dismissed' } as const;
+const keys = { install: 'kikalmo-install-dismissed' } as const;
 const memory = new Map<string, boolean>();
 
 function subscribe(update: () => void) {
