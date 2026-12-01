@@ -51,6 +51,7 @@ function request(player, query='', body, origin=base) {
 }
 const feed = async token => (await api.GET(request(token))).json();
 const summary = async token => (await api.GET(request(token, '?summary=1'))).json();
+const device = async token => (await api.GET(request(token, '?summary=1&device=1'))).json();
 const mark = async (token, ids, view) => api.POST(request(token, '', {action:'read', ids, view:view ?? (await feed(token)).view}));
 const insertDaily = sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,tries,started_at,solved_at,last_seen) VALUES(?,?,?,?,?,?,?,?,?,?)');
 const insertCredit = sql.prepare('INSERT INTO economy_ledger(id,player,currency,delta,item,created_at) VALUES(?,?,?,?,NULL,?)');
@@ -73,6 +74,7 @@ const initial = await feed(firstDevice);
 assert.match(initial.view,/^[a-f0-9]{64}$/);
 assert.deepEqual(initial,{view:initial.view,items:[{id:reqId,kind:'friend_request',createdAt:old,read:false,code:'CCCCCCCCCCCCCCCC',name:'Clara'}],unreadCount:1});
 assert.deepEqual(await summary(firstDevice),{unreadCount:1});
+assert.deepEqual(await device(firstDevice),{unreadCount:1,rewards:0,latestReward:null,friends:1});
 const peerView = (await feed(peer)).view;
 assert.notEqual(peerView,initial.view);
 assert.deepEqual(await feed(peer),{view:peerView,items:[],unreadCount:0},'outgoing request does not notify sender');
@@ -81,6 +83,7 @@ assert.equal((await api.GET(request(firstDevice))).headers.get('Cache-Control'),
 assert.equal(settlements,0);
 now += 1000; // 00:00 Europe/Paris. The badge alone must trigger any outstanding credit.
 assert.deepEqual(await summary(secondDevice),{unreadCount:2});
+assert.deepEqual(await device(secondDevice),{unreadCount:2,rewards:1,latestReward:day,friends:1});
 assert.equal(settlements,1);
 const closed = await feed(firstDevice);
 const reward = closed.items[0];
@@ -101,6 +104,7 @@ const read = await (await mark(firstDevice,[reqId,reward.id,'invented'])).json()
 assert.equal(read.unreadCount,0);
 assert.equal(read.items.length,2,'marking read keeps the request actionable and the reward visible');
 assert.deepEqual(await summary(secondDevice),{unreadCount:0},'read state follows account across devices');
+assert.deepEqual(await device(secondDevice),{unreadCount:0,rewards:0,latestReward:null,friends:0});
 await mark(secondDevice,[reqId,reward.id]);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM notification_reads').get().n,2);
 assert.deepEqual(await summary(peer),{unreadCount:1});

@@ -2,6 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import {useAccount} from '../components/AccountProvider';
+import {androidDevice, hasNotificationPermission, updateDeviceAlerts, type DeviceSummary} from '../notifications/device-alerts';
 
 export default function useNotificationCount() {
  const {ready, connected, scope, error} = useAccount();
@@ -10,6 +11,7 @@ export default function useNotificationCount() {
 
  useEffect(() => {
   if (!view) return;
+  const deviceScope = connected ? scope : undefined;
   const requestedView = view;
   let active = true;
   let request: AbortController | undefined;
@@ -26,13 +28,16 @@ export default function useNotificationCount() {
    request = new AbortController();
    const timer = window.setTimeout(() => request?.abort(), 12000);
    try {
-    const result = await fetch('/api/notifications?summary=1', {
+    const deviceQuery = androidDevice() && hasNotificationPermission() ? '&device=1' : '';
+    const result = await fetch('/api/notifications?summary=1' + deviceQuery, {
      cache: 'no-store', signal: request.signal,
     });
     if (!result.ok) return;
-    const {unreadCount} = await result.json() as {unreadCount: number};
+    const summary = await result.json() as DeviceSummary;
+    const {unreadCount} = summary;
     if (active && Number.isSafeInteger(unreadCount) && unreadCount >= 0) {
      setSnapshot({view: requestedView, count: unreadCount});
+     void updateDeviceAlerts(deviceScope, summary, () => active);
     }
    } catch {
     // A temporary outage should not change the last confirmed count.
@@ -46,13 +51,15 @@ export default function useNotificationCount() {
   const timer = window.setInterval(refresh, 90000);
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('kikalmo-notifications-changed', refresh);
+  navigator.serviceWorker?.addEventListener('controllerchange', refresh);
   return () => {
    active = false;
    request?.abort();
    window.clearInterval(timer);
    document.removeEventListener('visibilitychange', refresh);
    window.removeEventListener('kikalmo-notifications-changed', refresh);
+   navigator.serviceWorker?.removeEventListener('controllerchange', refresh);
   };
- }, [view]);
+ }, [view, connected, scope]);
  return snapshot && snapshot.view === view ? snapshot.count : 0;
 }

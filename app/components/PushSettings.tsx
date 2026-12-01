@@ -3,6 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useAccount } from './AccountProvider';
 import type { PushPreferences } from '../../lib/web-push';
+import useNotificationCount from '../hooks/useNotificationCount';
+import {
+  androidDevice, closeDeviceAlerts, hasNotificationPermission, rewardAlertsEnabled, setRewardAlertsEnabled,
+} from '../notifications/device-alerts';
 import './push-settings.css';
 
 type Settings = { available: boolean; enabled: boolean; publicKey?: string; preferences?: PushPreferences; error?: string };
@@ -14,6 +18,7 @@ function pushKey(key: string) {
 
 export default function PushSettings() {
   const { ready, connected, scope } = useAccount();
+  useNotificationCount();
   const [supported, setSupported] = useState<boolean | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
@@ -21,10 +26,21 @@ export default function PushSettings() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
+  const [android, setAndroid] = useState(false);
+  const [standalone, setStandalone] = useState(false);
+  const [permission, setPermission] = useState<NotificationPermission>('default');
+  const [rewards, setRewards] = useState(false);
 
   useEffect(() => {
     const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     setSupported(supported);
+    setAndroid(androidDevice());
+    setStandalone(matchMedia('(display-mode: standalone)').matches);
+    const updatePermission = () => {
+      if (typeof Notification !== 'undefined') setPermission(Notification.permission);
+    };
+    updatePermission();
+    setRewards(rewardAlertsEnabled(scope));
     setSettings(null);
     setRegistration(null);
     setSubscription(null);
@@ -52,15 +68,57 @@ export default function PushSettings() {
       }
     }
     void load();
-    return () => { active = false; controller.abort(); };
+    document.addEventListener('visibilitychange', updatePermission);
+    return () => {
+      active = false;
+      controller.abort();
+      document.removeEventListener('visibilitychange', updatePermission);
+    };
   }, [ready, connected, scope]);
 
-  async function clearAlerts(types: ('friend' | 'message')[]) {
-    if (!registration) return;
-    await Promise.allSettled(types.map(async type => {
-      const alerts = await registration.getNotifications({ tag: 'kikalmo-' + type });
-      alerts.forEach(alert => alert.close());
-    }));
+  async function changeRewardAlerts(enabled: boolean) {
+    if (!scope || !registration || busy) return;
+    setError('');
+    setStatus('');
+    setBusy(true);
+    try {
+      if (enabled && !hasNotificationPermission()) {
+        const next = await Notification.requestPermission();
+        setPermission(next);
+        if (next !== 'granted') throw Error('Autorise les notifications de Kikalmo dans les réglages de ton téléphone.');
+      }
+      setRewardAlertsEnabled(scope, enabled);
+      setRewards(enabled);
+      if (!enabled) await closeDeviceAlerts(registration, ['reward']);
+      window.dispatchEvent(new Event('kikalmo-notifications-changed'));
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Cette préférence n’a pas pu être enregistrée.');
+    } finally { setBusy(false); }
+  }
+
+  async function testAlert() {
+    if (!registration || busy) return;
+    setBusy(true);
+    setError('');
+    setStatus('');
+    try {
+      if (!hasNotificationPermission()) {
+        const next = await Notification.requestPermission();
+        setPermission(next);
+        if (next !== 'granted') throw Error('Autorise les notifications de Kikalmo dans les réglages de ton téléphone.');
+      }
+      await registration.showNotification('Kikalmo', {
+        body: 'Notification de test. Vérifie le volet des notifications et la pastille sur l’icône.',
+        icon: '/app-icon-192.png',
+        badge: '/favicon-32.png',
+        tag: 'kikalmo-test',
+        silent: true,
+        data: { type: 'test' },
+      });
+      setStatus('Test envoyé. Regarde le volet des notifications et l’icône de Kikalmo.');
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'L’appareil n’a pas affiché la notification.');
+    } finally { setBusy(false); }
   }
 
   async function save(action: 'enable' | 'disable' | 'preferences', preferences?: PushPreferences) {
@@ -93,13 +151,15 @@ export default function PushSettings() {
       } : previous);
       if (action === 'preferences' && saved.preferences) {
         const disabled = (['message', 'friend'] as const).filter(type => !saved.preferences?.[type]);
-        await clearAlerts([...disabled]);
+        if (registration) await closeDeviceAlerts(registration, [...disabled]);
         setStatus('Préférences enregistrées.');
         return;
       }
       setSubscription(current);
       if (action === 'disable') {
-        await clearAlerts(['friend', 'message']);
+        if (registration) await closeDeviceAlerts(registration, ['friend', 'message', 'reward', 'test']);
+        if (scope && rewardAlertsEnabled(scope)) setRewardAlertsEnabled(scope, false);
+        setRewards(false);
         try { await current?.unsubscribe(); setSubscription(null); } catch {}
       }
       setStatus(saved.enabled ? 'Notifications activées sur cet appareil.' : 'Notifications désactivées sur cet appareil.');
@@ -108,11 +168,15 @@ export default function PushSettings() {
       setError(action === 'enable' && Notification.permission === 'denied'
         ? 'Autorise les notifications de Kikalmo dans les réglages du navigateur ou de l’appareil.'
         : failure instanceof DOMException ? 'L’appareil n’a pas autorisé les notifications.' : (failure as Error).message);
-    } finally { setBusy(false); }
+    } finally {
+      if (typeof Notification !== 'undefined') setPermission(Notification.permission);
+      setBusy(false);
+    }
   }
 
   const enabled = settings?.enabled === true;
   const preferences = settings?.preferences;
+  const subscriptionMissing = enabled && !!registration && !subscription;
   const options = [
     ['message', 'Messages privés'],
     ['friend', 'Demandes d’amis'],
@@ -126,10 +190,12 @@ export default function PushSettings() {
       {supported && ready && !connected && <a href="/compte">Connecter mon compte Kikalmo</a>}
       {supported && ready && connected && settings?.available === false && <p>Les notifications sont momentanément indisponibles.</p>}
       {(registration || enabled) && settings?.publicKey && (
-        <button type="button" disabled={busy} onClick={() => void save(enabled ? 'disable' : 'enable')}>
-          {busy ? 'Enregistrement…' : enabled ? 'Désactiver les notifications' : 'Activer les notifications'}
+        <button type="button" disabled={busy} onClick={() => void save(enabled && !subscriptionMissing ? 'disable' : 'enable')}>
+          {busy ? 'Enregistrement…' : subscriptionMissing ? 'Réactiver les notifications' : enabled ? 'Désactiver les notifications' : 'Activer les notifications'}
         </button>
       )}
+      {subscriptionMissing && <p>L’abonnement de ce navigateur a expiré ou a été supprimé.</p>}
+      {permission === 'denied' && <p>Les notifications sont bloquées. Vérifie les autorisations du site et du téléphone.</p>}
       {preferences && (
         <fieldset disabled={busy}>
           <legend>Alertes à recevoir</legend>
@@ -142,7 +208,16 @@ export default function PushSettings() {
           ))}
         </fieldset>
       )}
-      <p>L’affichage des alertes en haut de l’écran ou sur l’écran verrouillé se règle dans les paramètres du téléphone.</p>
+      {android && registration && connected && <fieldset disabled={busy}>
+        <legend>Pastille sur l’écran d’accueil</legend>
+        <label className="device-setting">
+          <span>Étoiles du mot du jour à l’ouverture de Kikalmo</span>
+          <input type="checkbox" checked={rewards} onChange={event => void changeRewardAlerts(event.currentTarget.checked)} />
+        </label>
+        <button type="button" onClick={() => void testAlert()}>Envoyer une notification de test</button>
+        <p>Android affiche la pastille selon les notifications présentes dans le volet et les réglages du téléphone.</p>
+        {!standalone && <p>Pour vérifier la pastille, ouvre Kikalmo depuis son icône. Si la barre d’adresse s’affiche encore, essaie d’installer Kikalmo depuis le menu de Chrome.</p>}
+      </fieldset>}
       {error && <p role="alert">{error}</p>}
       {status && <p role="status">{status}</p>}
     </section>

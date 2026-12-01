@@ -64,6 +64,21 @@ export async function notificationSummary(db: D1Database, player?: string, now =
   return { unreadCount: result?.unreadCount ?? 0 };
 }
 
+export async function deviceNotificationSummary(db: D1Database, player?: string, now = Date.now()) {
+  if (!player) return { unreadCount: 0, rewards: 0, latestReward: null, friends: 0 };
+  const params = eventParams(player, now);
+  await settleIfNeeded(db, player, params[2], now);
+  const counts = await db.prepare(`${visibleEvents}
+    SELECT count(*) AS unreadCount,
+      count(CASE WHEN e.kind = 'daily_reward' THEN 1 END) AS rewards,
+      max(CASE WHEN e.kind = 'daily_reward' THEN e.day END) AS latestReward,
+      count(CASE WHEN e.kind = 'friend_request' THEN 1 END) AS friends
+    ${receiptJoin} WHERE r.notification_id IS NULL`).bind(...params).first<{
+      unreadCount: number; rewards: number; latestReward: string | null; friends: number;
+    }>();
+  return counts ?? { unreadCount: 0, rewards: 0, latestReward: null, friends: 0 };
+}
+
 export async function notificationFeed(db: D1Database, player?: string, now = Date.now()): Promise<NotificationFeed> {
   if (!player) return { view: null, items: [], unreadCount: 0 };
   const params = eventParams(player, now);

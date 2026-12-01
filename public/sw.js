@@ -1,6 +1,8 @@
 const notificationTypes = {
   message: { body: 'Tu as reçu un nouveau message privé.', url: '/?messages=1' },
   friend: { body: 'Tu as reçu une demande d’ami.', url: '/notifications' },
+  reward: { url: '/notifications' },
+  test: { url: '/notifications' },
 };
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
@@ -18,7 +20,7 @@ self.addEventListener('push', event => {
   let payload;
   try { payload = event.data?.json(); } catch { return; }
   const type = payload?.type;
-  if (!Object.hasOwn(notificationTypes, type)) return;
+  if (type !== 'message' && type !== 'friend') return;
   const notification = notificationTypes[type];
   event.waitUntil(self.registration.showNotification('Kikalmo', {
     body: notification.body,

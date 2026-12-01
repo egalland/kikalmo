@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { resolvePlayer } from '../../../lib/account-identity';
 import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
-import { notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
+import { deviceNotificationSummary, notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
 
 export const dynamic = 'force-dynamic';
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: privateHeaders });
@@ -10,8 +10,10 @@ export async function GET(request: Request) {
   try {
     const db = env.DB!;
     const player = await resolvePlayer(db, request);
-    const summary = new URL(request.url).searchParams.get('summary') === '1';
-    return reply(summary ? await notificationSummary(db, player) : await notificationFeed(db, player));
+    const params = new URL(request.url).searchParams;
+    if (params.get('summary') !== '1') return reply(await notificationFeed(db, player));
+    return reply(params.get('device') === '1'
+      ? await deviceNotificationSummary(db, player) : await notificationSummary(db, player));
   } catch {
     return reply({ error: 'Les notifications sont momentanément indisponibles.' }, 503);
   }
