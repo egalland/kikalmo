@@ -209,16 +209,18 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
     <AdventBanner/>
     <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
    </div>
-   <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
-     <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={16} aria-hidden="true"/><span>Kikalmo</span></button>
-     <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={16} aria-hidden="true"/><span>Quiz</span></button>
-   </div>
   </div>
   <div className="lobby-games">
    {error&&<div className="notice error" role="alert">{error}</div>}
    {feedback&&<div className="notice">{feedback}</div>}
    <LobbyRooms themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
-    disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}/>
+    disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}
+    modeControl={
+     <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
+      <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={16} aria-hidden="true"/><span>Kikalmo</span></button>
+      <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={16} aria-hidden="true"/><span>Quiz</span></button>
+     </div>
+    }/>
   </div>
   <AppInstallBanner/>
   <PrivacyCard/>
