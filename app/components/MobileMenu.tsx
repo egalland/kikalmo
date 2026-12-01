@@ -5,7 +5,7 @@ import useNotificationCount from '../hooks/useNotificationCount';
 import GiftCodeModal from './GiftCodeModal';
 import NotificationInbox from './NotificationInbox';
 
-export default function MobileMenu({children,shopLabel="Boutique"}:{children:ReactNode;shopLabel?:string}){
+export default function MobileMenu({children,shopLabel="Boutique",activityHref="/statistiques"}:{children:ReactNode;shopLabel?:string;activityHref?:string|null}){
  const [giftOpen,setGiftOpen]=useState(false);
  const [inboxOpen,setInboxOpen]=useState(false);
  const unread=useNotificationCount();
@@ -64,7 +64,7 @@ export default function MobileMenu({children,shopLabel="Boutique"}:{children:Rea
         <Bell size={18} aria-hidden="true"/>Notifications{unread>0&&<b aria-hidden="true">{badge}</b>}
        </button>
        <a href="/compte" className="account-menu-link">Mon compte</a>
-       <a href="/historique" className="account-menu-link">Mes parties</a>
+       {activityHref&&<a href={activityHref} className="account-menu-link">Mon activité</a>}
        <div className="menu-shop-row">
         <a href="/boutique">{shopLabel}</a>
         <button type="button" className="gift-menu-button" onClick={()=>setGiftOpen(true)}>Code cadeau</button>

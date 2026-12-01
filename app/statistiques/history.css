@@ -1,13 +1,9 @@
 .match-history {
   box-sizing: border-box;
-  width: min(740px, 100%);
-  margin: 0 auto;
-  padding: clamp(20px, 5vw, 54px) clamp(16px, 4vw, 32px) 96px;
   color: #43382c;
 }
-.match-history h1 { margin: 20px 0 5px; font-size: clamp(34px, 7vw, 54px); line-height: 1.1; }
 .history-intro { max-width: 60ch; margin: 8px 0 26px; color: #645a47; line-height: 1.6; }
-.history-back, .history-link { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; color: #42573c; font-weight: 700; }
+.history-link { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; color: #42573c; font-weight: 700; }
 .history-list { display: grid; gap: 12px; }
 .history-match, .history-state { border: 1px solid #d9cdb5; border-radius: 16px; background: #fffaf0; }
 .history-match { border-inline-start: 6px solid var(--room-color); box-shadow: 0 3px 0 #d6c9b244; }
@@ -25,4 +21,4 @@
 .history-state p { margin: 6px 0 12px; }
 .history-pages { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 18px 0; }
 .history-pages button, .history-state button { min-height: 44px; padding: 6px 12px; }
-.history-match > summary:focus-visible, .history-back:focus-visible, .history-link:focus-visible { outline: 3px solid #416846; outline-offset: 2px; border-radius: 8px; }
+.history-match > summary:focus-visible, .history-link:focus-visible { outline: 3px solid #416846; outline-offset: 2px; border-radius: 8px; }

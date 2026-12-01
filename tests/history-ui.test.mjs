@@ -82,14 +82,15 @@ test('history retries failed requests, shows empty results and opens word and qu
     react: report.hooks, 'react-dom': { createPortal: child => child },
     '../../lib/reporting': load('lib/reporting.ts', {}, api),
   }, api).default;
-  const history = load('app/historique/page.tsx', {
+  const history = load('app/statistiques/History.tsx', {
     react: page.hooks, 'next/link': { default: 'a' }, '../../lib/themes': load('lib/themes.ts', {}, api),
     '../components/AccountProvider': { useAccount: () => ({ ready: true, scope: 'my-account' }) },
     '../components/PersonalRecap': load('app/components/PersonalRecap.tsx', {}, api),
     '../components/ReportControl': { default: ReportControl },
   }, api).default;
 
-  const list = elements(history()).find(el => el.key === 'my-account').type;
+  const historyList = elements(history({lobby:'/quiz'})).find(el => el.key === 'my-account');
+  const list = () => historyList.type(historyList.props);
   assert.match(markup(page.render(list)), /Chargement de vos parties/);
   await page.flush();
   const error = page.render(list);
@@ -98,6 +99,7 @@ test('history retries failed requests, shows empty results and opens word and qu
   page.render(list);
   await page.flush();
   assert.match(markup(page.render(list)), /Aucune partie pour le moment/);
+  assert.match(markup(page.render(list)), /href="\/quiz"/);
 
   page.reset();
   page.render(list);
@@ -110,7 +112,7 @@ test('history retries failed requests, shows empty results and opens word and qu
     page.reset();
     const closed = page.render(entry.type, entry.props);
     const summary = markup(closed);
-    assert.match(summary, index === 0 ? /Sans voyelles/ : /Quiz/);
+    assert.match(summary, index === 0 ? /Kikalmo · Animaux/ : /Quiz · Animaux/);
     assert.match(summary, index === 0 ? /2ᵉ place/ : /1ʳᵉ place/);
     assert.match(summary, /4 pts/);
     assert.doesNotMatch(summary, /Votre meilleur coup/);
