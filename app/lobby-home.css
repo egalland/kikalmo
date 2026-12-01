@@ -74,21 +74,22 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
 }
 .lobby-mode {
  display: grid;
- grid-template-columns: 1fr 1fr;
- gap: 5px;
- width: min(100%, 430px);
- padding: 4px;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 3px;
+ justify-self: start;
+ width: min(100%, 203px);
+ padding: 2px;
  border: 1px solid #d8ded9;
- border-radius: 13px;
+ border-radius: 11px;
  background: #ffffff9c;
 }
 .textile-ui .lobby-mode button {
  display: flex;
  align-items: center;
  justify-content: center;
- gap: 8px;
- min-height: 44px;
- padding: 6px 9px;
+ gap: 5px;
+ min-height: 40px;
+ padding: 4px 8px;
  border: 1px solid transparent;
  border-radius: 9px;
  outline: 0;
@@ -113,7 +114,8 @@ body.textile-ui .lobby-home .lobby-mode[data-mode=quiz] button[aria-pressed="tru
 }
 .lobby-shortcuts {
  display: flex;
- align-items: stretch;
+ flex-wrap: wrap;
+ align-items: center;
  gap: 8px;
 }
 .textile-ui .lobby-home .daily-shortcut {
@@ -164,6 +166,49 @@ body.textile-ui .lobby-shortcut:focus-visible {
 .lobby-shortcut :is(svg, .wool-token) { flex-shrink: 0; }
 .lobby-shortcut .wool-token { width: 23px; height: 23px; }
 .daily-shortcut-check { color: #59476f; }
+.textile-ui .lobby-home .daily-podium-compact {
+ flex: 1 1 330px;
+ max-width: 485px;
+ padding: 6px 8px;
+ border: 1px solid #e0d9e7;
+ border-radius: 10px;
+ background: #fbf8fd;
+}
+.textile-ui .lobby-home .daily-podium-compact .daily-top-heading {
+ min-height: 0;
+ color: #4b3b5f;
+ font-size: .75rem;
+}
+.textile-ui .lobby-home .daily-podium-compact ol {
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 5px;
+ margin: 4px 0 0;
+}
+.textile-ui .lobby-home .daily-podium-compact li {
+ min-height: 25px;
+ min-width: 0;
+ gap: 4px;
+ padding: 2px 3px;
+ border: 1px solid #eee6f0;
+ border-radius: 6px;
+ background: #fff;
+}
+.textile-ui .lobby-home .daily-podium-compact li[data-rank="1"]:not([data-empty]) {
+ border-color: #e4d3ab;
+ background: #fff8e4;
+}
+.textile-ui .lobby-home .daily-podium-compact .daily-podium-rank {
+ width: 15px;
+ height: 15px;
+ font-size: .63rem;
+}
+.textile-ui .lobby-home .daily-podium-compact li > .felt-avatar {
+ flex: none;
+ width: 20px;
+ height: 22px;
+}
+.textile-ui .lobby-home .daily-podium-compact .daily-podium-name strong { font-size: .75rem; }
+.textile-ui .lobby-home .daily-podium-compact li[data-empty] strong { color: #675c6c; }
 .lobby-home .lobby-games + .app-install-banner { margin-top: 18px; }
 .lobby-home .privacy-card { margin-top: 24px; }
 
@@ -299,12 +344,12 @@ body.textile-ui .daily-dialog-close {
   gap: 8px;
   margin-bottom: 14px;
  }
- .lobby-mode { width: 100%; }
  .lobby-shortcuts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
   gap: 7px;
  }
+ .textile-ui .lobby-home .daily-podium-compact { grid-column: 1 / -1; max-width: none; }
  .textile-ui .lobby-home .lobby-heading { margin-bottom: 10px; }
  .textile-ui .lobby-home .daily-shortcut > .lobby-shortcut { width: 100%; }
 }

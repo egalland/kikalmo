@@ -16,27 +16,27 @@ const plural=(n:number)=>`${n} essai${n>1?'s':''}`;
 
 const podiumPrizes = [5,3,2];
 
-function DailyPodium({data}:{data:Daily|null}){
- return <aside className="daily-top-three" aria-label="Top 3 du mot du jour">
+function DailyPodium({data,compact=false}:{data:Daily|null;compact?:boolean}){
+ return <aside className={'daily-top-three'+(compact?' daily-podium-compact':'')} aria-label="Top 3 du mot du jour" aria-busy={!data}>
   <div className="daily-top-heading">
    <strong>Podium du jour</strong>
-   {data&&<small>{data.total} {data.total===1?'personne a trouvé':'personnes ont trouvé'}</small>}
+   {data&&!compact&&<small>{data.total} {data.total===1?'personne a trouvé':'personnes ont trouvé'}</small>}
   </div>
   <ol>{podiumPrizes.map((prize,index)=>{
    const rank=index+1, leader=data?.podium?.find(player=>player.rank===rank);
    return <li key={rank} data-rank={rank} data-empty={!leader || undefined}>
     <span className={'daily-podium-rank rank-'+rank} aria-label={'Place '+rank}>{rank}</span>
     {leader
-     ? <Avatar value={leader.avatar} animated={false} label={leader.name}/>
-     : <span className="daily-podium-placeholder" aria-hidden="true"/>}
+     ? <Avatar value={leader.avatar} animated={false} label={compact?undefined:leader.name}/>
+     : !compact&&<span className="daily-podium-placeholder" aria-hidden="true"/>}
     <span className="daily-podium-name">
-     <strong>{leader?.name||'Place libre'}</strong>
-     {leader&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
+     <strong title={compact?leader?.name:undefined}>{leader?.name||(data?'Place libre':'—')}</strong>
+     {leader&&!compact&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
     </span>
-    {leader&&<CurrencyAmount currency="daily" amount={prize}/>}
+    {leader&&!compact&&<CurrencyAmount currency="daily" amount={prize}/>}
    </li>;
   })}</ol>
-  <p>Étoiles créditées après minuit, heure de Paris.</p>
+  {!compact&&<p>Étoiles créditées après minuit, heure de Paris.</p>}
  </aside>;
 }
 
@@ -65,7 +65,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  const elapsed=data?.startedAt?Math.max(0,(data.solvedAt??clock)-data.startedAt):0;
  const theme=THEMES.find(t=>t.id===data?.theme);const pages=Math.max(1,Math.ceil((data?.total||0)/10));
  const category=data?.theme==='daily'?data?.category:theme?.label;
- return <div className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
+ return <><div className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':undefined}>
    <CurrencyIcon currency="daily"/>
@@ -87,5 +87,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  <div className="daily-standings"><DailyPodium data={data}/><aside className="daily-ranking"><h3>Classement du jour</h3><p>Score = temps en secondes (arrondi au supérieur) + 60 par essai raté. Le plus petit score gagne. À égalité : moins d’essais, puis première bonne réponse. Exemple : 2 min et 2 essais donnent 180, comme 3 min en 1 essai ; le joueur en 1 essai passe devant.</p><p className="daily-prizes"><CurrencyIcon currency="daily"/> Étoiles de laine · 1er : 5 · 2e : 3 · 3e : 2 · autres participants : 1. Une proposition suffit pour participer.</p>{data.rank&&<div className="daily-my-rank" role="status">Votre position : <strong>n° {data.rank}</strong> · {plural(data.tries)} · {data.solved?dailyFinalDuration(elapsed):dailyDuration(elapsed)} · score {data.score}</div>}{!data.total?<p className="daily-empty">Personne n’a encore trouvé. À vous d’ouvrir le bal !</p>:<><ol start={(data.page-1)*10+1}>{data.leaders.map(p=><li key={p.rank} className={p.rank===1?'daily-first':''}><span>{p.rank}</span><Avatar value={p.avatar} label={'Muppet de '+p.name}/><div><strong>{p.name}</strong><small>{plural(p.tries)} · {dailyFinalDuration(p.elapsedMs)}<br/>Score : {p.score}</small></div><CurrencyAmount currency="daily" amount={p.rank===1?5:p.rank===2?3:p.rank===3?2:1}/></li>)}</ol><nav className="daily-pages" aria-label="Pages du classement"><button disabled={busy||page<=1} onClick={()=>setPage(p=>p-1)}>← Précédent</button><span>{data.page} / {pages}</span><button disabled={busy||page>=pages} onClick={()=>setPage(p=>p+1)}>Suivant →</button></nav><small>{data.total} joueur{data.total>1?'s':''} ayant trouvé</small></>}</aside></div></div>}
   </div>}
  </dialog>
- </div>;
+ </div>
+ <DailyPodium data={data} compact/>
+ </>;
 }

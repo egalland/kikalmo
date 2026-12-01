@@ -205,13 +205,13 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/> Aide</button>
   </div>
   <div className="lobby-toolbar">
-   <div className="lobby-shortcuts" role="group" aria-label="Défis et événements">
+   <div className="lobby-shortcuts">
     <AdventBanner/>
     <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
    </div>
    <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
-     <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={21} aria-hidden="true"/><span>Kikalmo</span></button>
-     <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={20} aria-hidden="true"/><span>Quiz</span></button>
+     <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={16} aria-hidden="true"/><span>Kikalmo</span></button>
+     <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={16} aria-hidden="true"/><span>Quiz</span></button>
    </div>
   </div>
   <div className="lobby-games">

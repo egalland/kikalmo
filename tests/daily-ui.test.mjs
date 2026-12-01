@@ -34,13 +34,19 @@ try{
  const props={profile:{version:1,name:'Test',avatar:{}},onProfile(){}};
  const render=()=>{cursor=0;tree=Daily(props);};
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
- await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(!text(tree).includes('Poésie'));assert.ok(!nodes().some(n=>n.type?.name==='DailyPodium'));
+ await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(!text(tree).includes('Poésie'));assert.equal(nodes().filter(n=>n.type?.name==='DailyPodium').length,1);assert.equal(nodes().find(n=>n.type?.name==='DailyPodium').props.compact,true);
  const renderPodium=()=>{const podium=flatten(nodes().find(n=>n.type==='dialog')).find(n=>n.type?.name==='DailyPodium');return podium.type(podium.props);};
  publicPodium=[
   {rank:1,name:'Première joueuse',avatar:{},tries:1,elapsedMs:12300},
   {rank:2,name:'Deuxième joueur',avatar:{},tries:2,elapsedMs:14300},
  ];
  timers.forEach(t=>{if(t.ms===30000)t.fn();});await settle();
+ const homePodium=nodes().find(n=>n.type?.name==='DailyPodium'&&n.props.compact);
+ const homeEntries=flatten(homePodium.type(homePodium.props)).filter(n=>n.type==='li');
+ assert.equal(homeEntries.length,3);
+ assert.ok(text(homeEntries[0]).includes('Première joueuse'));
+ assert.ok(text(homeEntries[2]).includes('Place libre'));
+ assert.equal(requests.length,0,'The lobby podium does not start the clock');
  button('Mot du jour').props.onClick();await settle();
  assert.equal(requests.length,1);
  assert.equal(requests[0].action,'join');
