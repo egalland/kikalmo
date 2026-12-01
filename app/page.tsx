@@ -199,28 +199,28 @@ return <><header className={room?"topbar":"topbar lobby-topbar"}><a href="/" cla
      ? (roomsLoaded?'Présence momentanément indisponible. Dernière liste affichée.':'Connexion aux salons interrompue. Nouvelle tentative en cours.')
      : roomsLoaded ? (onlinePlayers
       ? `${onlinePlayers} joueur${onlinePlayers>1?'s':''} dans ${activeRooms} salon${activeRooms>1?'s':''}`
-      : 'Choisissez un salon pour jouer en solo ou entre amis.')
+      : 'En solo ou entre amis.')
      : 'Recherche des joueurs en ligne…'}</p>
    </div>
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/> Aide</button>
   </div>
-  <AppInstallBanner/>
-  <AdventBanner/>
-  <div className="lobby-panels">
+  <div className="lobby-toolbar">
    <div className="lobby-mode" data-mode={quizMode?"quiz":"kikalmo"} role="group" aria-label="Choisir le mode de jeu">
      <button type="button" onClick={()=>selectLobbyMode(false)} aria-pressed={!quizMode} disabled={busy}><WholeWord size={21} aria-hidden="true"/><span>Kikalmo</span></button>
      <button type="button" onClick={()=>selectLobbyMode(true)} aria-pressed={quizMode} disabled={busy}><Gamepad2 size={20} aria-hidden="true"/><span>Quiz</span></button>
    </div>
-   <aside className="lobby-sidebar" aria-label="Défis et événements">
+   <div className="lobby-shortcuts" role="group" aria-label="Défis et événements">
+    <AdventBanner/>
     <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
-   </aside>
-   <div className="lobby-games">
-    {error&&<div className="notice error" role="alert">{error}</div>}
-    {feedback&&<div className="notice">{feedback}</div>}
-    <LobbyRooms themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
-     disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}/>
    </div>
   </div>
+  <div className="lobby-games">
+   {error&&<div className="notice error" role="alert">{error}</div>}
+   {feedback&&<div className="notice">{feedback}</div>}
+   <LobbyRooms themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
+    disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}/>
+  </div>
+  <AppInstallBanner/>
   <PrivacyCard/>
  </section>
 </main>:<main className={'game-wrap'+(quizMode?' quiz-game':'')} data-phase={s?.phase} onPointerDown={e=>{const target=e.target as HTMLElement;if(!quizMode&&keyboard.mobile&&snapshot.current?.phase==='guess'&&!editorOpen&&!rules&&!privateOpen&&!friendsOpen&&target.closest('.arena')&&!target.closest('button,a,input,summary,select,textarea')){e.preventDefault();input.current?.focus({preventScroll:true});}}}>{connection!=='connected'&&<div className={'connection-status '+connection} role="status" aria-live="polite">{connection==='offline'?'Hors connexion · retour automatique dès que le réseau revient.':connection==='restored'?'Connexion rétablie · partie synchronisée.':'Reconnexion au salon… Vos messages ne sont pas renvoyés automatiquement.'}</div>}<div className="game-nav"><button className="text-button game-back-button" onClick={leave}><ArrowLeft size={17}/> Les salons</button><span style={{color:theme?.color}}>{theme?.icon} {theme?.name}</span><button className="text-button" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setError('Copie le lien dans la barre d’adresse pour inviter.')}}}><Copy size={15}/>{copied?'Lien copié':'Inviter'}</button></div>{keyboard.mobile&&<MobileRoomPlayers key={room} players={ranking} phase={s?.phase||'empty'} champion={s?.champion}/>}{error&&<div className="notice error" role="alert">{error}</div>}<div className="game-layout"><aside className="leaderboard"><div className="board-title"><h2><Trophy size={19}/> Classement</h2><span>{s?.players.length} <Users size={14}/></span></div><p className="board-sub">Les plus rapides font la différence.</p>{friends.error&&<p className="notice error" role="alert">{friends.error}</p>}<ol>{ranking.map((p,i)=><li key={p.id} className={(p.id==='me'?'self ':'')+(p.solved?(p.solveRank===1?'solved-first':'solved-player'):'')}><span className="rank">{String(i+1).padStart(2,'0')}</span><div className="avatar">{p.reaction?<AvatarEmote key={p.reaction.id} avatar={p.avatar} emoji={p.reaction.text} name={p.name}/>:<Avatar value={p.avatar} label={'Avatar de '+p.name} emotion={playerExpression(s?.phase||'',s?.champion,p)}/>}{s?.champion===p.id&&<span className="champion-crown" role="img" aria-label="Vainqueur de la partie précédente" title="Vainqueur de la partie précédente">👑</span>}</div><div className="player-name"><strong title={p.name}>{p.name}{p.id==='me'&&<small> vous</small>}</strong><span>{podium&&s?.champion===p.id?'Gagne le match !':p.solved?(p.solveRank===1?'Premier à trouver !':'A trouvé !'):p.answered?'A répondu':'Dans la partie'}</span></div><b className="player-score">{p.score}<small>pts</small>{p.solved&&<Check size={14} className="solved-check"/>}</b>{p.id!=='me'&&<RoomFriendButton key={room+':'+p.id} player={p} room={room} controller={friends} onFriends={()=>setFriendsOpen(true)} onChat={openPrivate}/>}</li>)}</ol><div className="my-reactions"><button type="button" className="reaction-toggle" aria-label="Réagir avec mon personnage" aria-expanded={emotePicker} onMouseDown={e=>e.preventDefault()} onClick={()=>setEmotePicker(!emotePicker)}><Avatar value={me?.avatar||profile?.avatar} animated={false}/><span className="reaction-label">Réagir avec mon personnage</span><span className="reaction-short" aria-hidden="true">Réagir</span></button>{emotePicker&&<div className="avatar-emotes" aria-label="Choisir une émote">{EMOTE_OPTIONS.map(emoji=><button key={emoji} type="button" aria-label={'Réagir : '+EMOTE_DETAILS[emoji].label} title={EMOTE_DETAILS[emoji].label} onMouseDown={e=>e.preventDefault()} onClick={()=>sendEmote(emoji)}><AvatarEmote avatar={me?.avatar||profile?.avatar} emoji={emoji} preview/><span className="emote-option-label">{EMOTE_DETAILS[emoji].label}</span></button>)}</div>}</div><div className="board-note"><Sparkles size={17}/><p>Trouvez vite, marquez plus.<br/><strong>100 à 1 000 points par manche.</strong></p></div><div className="join-note"><i/> On peut rejoindre à tout moment.</div></aside><section className={'arena '+(reveal?'revealing':podium?'showing-podium':'')}><div className="arena-top"><span className="eyebrow">{podium?'PARTIE TERMINÉE':s?.phase==='countdown'?'ON SE PRÉPARE':`MANCHE ${s?.round||0} / 10`}</span><div className={'timer '+(remaining<4&&!reveal?'urgent':'')}>{reveal&&<span className="timer-context">Suite dans</span>}<Timer size={19}/><b>{Math.ceil(remaining)}</b><span>s</span></div></div><CountdownBar clock={countdown.current} remaining={remaining}/><div className="round-dots">{Array.from({length:10},(_,i)=><i key={i} className={i+1==s?.round?'current':i+1<(s?.round||0)?'past':''}/>)}</div>

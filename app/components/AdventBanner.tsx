@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { adventBannerDay } from '../../lib/advent-banner';
-import './advent-banner.css';
+import { Gift } from 'lucide-react';
 
 export default function AdventBanner() {
   const [available, setAvailable] = useState<number | null>(null);
@@ -20,9 +20,9 @@ export default function AdventBanner() {
 
   if (available === null) return null;
   return (
-    <section className="advent-feature" aria-labelledby="advent-feature-title">
-      <h2 id="advent-feature-title">Calendrier de l’Avent</h2>
-      <a href="/avent">{available === 0 ? 'Découvrir la fresque' : 'Ouvrir le calendrier'}</a>
-    </section>
+    <a className="lobby-shortcut advent-shortcut" href="/avent">
+      <Gift size={19} aria-hidden="true" />
+      <span>Calendrier de l’Avent</span>
+    </a>
   );
 }
