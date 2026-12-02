@@ -20,7 +20,7 @@ function DailyPodium({data,compact=false}:{data:Daily|null;compact?:boolean}){
  return <aside className={'daily-top-three'+(compact?' daily-podium-compact':'')} aria-label="Top 3 du mot du jour" aria-busy={!data}>
   <div className="daily-top-heading">
    <strong>Podium du jour</strong>
-   {data&&!compact&&<small>{data.total} {data.total===1?'personne a trouvé':'personnes ont trouvé'}</small>}
+   {data&&<small className={compact?'desktop-podium-detail':undefined}>{data.total} {data.total===1?'personne a trouvé':'personnes ont trouvé'}</small>}
   </div>
   <ol>{podiumPrizes.map((prize,index)=>{
    const rank=index+1, leader=data?.podium?.find(player=>player.rank===rank);
@@ -28,12 +28,14 @@ function DailyPodium({data,compact=false}:{data:Daily|null;compact?:boolean}){
     <span className={'daily-podium-rank rank-'+rank} aria-label={'Place '+rank}>{rank}</span>
     {leader
      ? <Avatar value={leader.avatar} animated={false} label={compact?undefined:leader.name}/>
-     : !compact&&<span className="daily-podium-placeholder" aria-hidden="true"/>}
+     : <span className="daily-podium-placeholder" aria-hidden="true"/>}
     <span className="daily-podium-name">
      <strong title={compact?leader?.name:undefined}>{leader?.name||(data?'Place libre':'—')}</strong>
-     {leader&&!compact&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
+     {leader&&<small className={compact?'desktop-podium-detail':undefined}>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
     </span>
-    {leader&&!compact&&<CurrencyAmount currency="daily" amount={prize}/>}
+    {leader&&(compact
+     ? <span className="desktop-podium-detail podium-star-prize"><CurrencyAmount currency="daily" amount={prize}/></span>
+     : <CurrencyAmount currency="daily" amount={prize}/>)}
    </li>;
   })}</ol>
   {!compact&&<p>Étoiles créditées après minuit, heure de Paris.</p>}
@@ -65,11 +67,12 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  const elapsed=data?.startedAt?Math.max(0,(data.solvedAt??clock)-data.startedAt):0;
  const theme=THEMES.find(t=>t.id===data?.theme);const pages=Math.max(1,Math.ceil((data?.total||0)/10));
  const category=data?.theme==='daily'?data?.category:theme?.label;
- return <><div className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
+ return <div className="lobby-daily-feature"><div className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':undefined}>
    <CurrencyIcon currency="daily"/>
    <span>Mot du jour</span>
+   <span className="daily-launch-action" aria-hidden="true">{data?.solved?'Voir mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
    {data?.solved&&<Check className="daily-shortcut-check" size={15} aria-hidden="true"/>}
   </button>
  <dialog ref={dialog} className="daily-dialog" aria-labelledby="daily-dialog-title"
@@ -89,5 +92,5 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  </dialog>
  </div>
  <DailyPodium data={data} compact/>
- </>;
+ </div>;
 }
