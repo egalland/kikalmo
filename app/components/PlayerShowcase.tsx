@@ -29,7 +29,7 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.id==='alpha'||badge.id==='beta';
  const index=badgeSprite[badge.id];
  const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
- return <span className="badge-patch" data-tier={tier} aria-hidden="true">
+ return <span className="badge-patch" data-tier={special?undefined:tier} data-locked={tier===0} aria-hidden="true">
   <span className="badge-wool-art" style={{backgroundPosition}}/>
   {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
@@ -88,7 +88,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    <div className="showcase-person"><h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p></div>
    {featured.length>0&&<div className="showcase-featured">
     {featured.map(({badge,progress})=><button key={badge.id} type="button" onClick={()=>{setCategory(badge.category);collection.current?.scrollIntoView({block:'start'});}}>
-     <MedalPatch badge={badge} tier={progress.tier}/><span>{badge.title}</span>
+     <MedalPatch badge={badge} tier={progress.tier}/><span>{badge.title}{badge.levels.length>1&&<small>{TIERS[progress.tier-1]}</small>}</span>
     </button>)}
    </div>}
   </header>

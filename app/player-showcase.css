@@ -76,6 +76,7 @@
  text-align: center;
 }
 .showcase-featured button:hover .badge-patch { transform: translateY(-2px); }
+.showcase-featured button small { display: block; margin-top: 3px; color: #eee2c9; font-size: .73rem; font-weight: 600; }
 .showcase-card, .showcase-settings {
  min-width: 0;
  padding: clamp(14px,2.4vw,24px);
@@ -162,6 +163,7 @@
 .showcase-content .showcase-pin { grid-column: 1/-1; min-height: 32px; }
 .badge-patch {
  --badge-stitch: #6b6354;
+ --badge-atlas: url('/branding/textile/badges-tricot.webp');
  position: relative;
  display: grid;
  justify-items: center;
@@ -177,10 +179,10 @@
  display: block;
  width: 100%;
  aspect-ratio: 1;
- background: url('/branding/textile/badges-tricot.webp') 0 0 / 400% 400% no-repeat;
+ background: var(--badge-atlas) 0 0 / 400% 400% no-repeat;
  filter: drop-shadow(0 3px 2px #38281946);
 }
-.badge-patch[data-tier="0"] .badge-wool-art {
+.badge-patch[data-locked="true"] .badge-wool-art {
  filter: saturate(.72) drop-shadow(0 3px 2px #38281938);
 }
 .badge-patch i {
@@ -197,10 +199,22 @@
  opacity: .27;
 }
 .badge-patch i span[data-earned=true] { opacity: 1; }
-.badge-patch[data-tier="1"] { --badge-stitch:#985936; }
-.badge-patch[data-tier="2"] { --badge-stitch:#596c83; }
-.badge-patch[data-tier="3"] { --badge-stitch:#926512; }
-.badge-patch[data-tier="4"] { --badge-stitch:#69548c; }
+.badge-patch[data-tier="1"] {
+ --badge-stitch: #985936;
+ --badge-atlas: url('/branding/textile/badges-tricot-bronze.webp');
+}
+.badge-patch[data-tier="2"] {
+ --badge-stitch: #596c83;
+ --badge-atlas: url('/branding/textile/badges-tricot-argent.webp');
+}
+.badge-patch[data-tier="3"] {
+ --badge-stitch: #926512;
+ --badge-atlas: url('/branding/textile/badges-tricot-or.webp');
+}
+.badge-patch[data-tier="4"] {
+ --badge-stitch: #69548c;
+ --badge-atlas: url('/branding/textile/badges-tricot-platine.webp');
+}
 .showcase-featured .badge-patch {
  width: clamp(65px, 7vw, 84px);
  min-height: 72px;
