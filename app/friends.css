@@ -6,3 +6,24 @@
 @media(max-width:650px){.friend-actions button,.friend-options button,.friend-pending button{min-height:44px}.ps-header{flex-wrap:wrap}.ps-header .mobile-menu{margin-left:auto}}
 
 @media(max-width:359px){.textile-ui .mobile-menu summary>span{display:none}.textile-ui .mobile-menu summary{width:44px;padding:0}.friends-trigger{width:44px;min-width:44px;padding:0;justify-content:center}.textile-ui .mobile-shop-shortcut{padding:0 8px;font-size:10px}}
+.friend-with-profile {
+  position: relative;
+  min-height: 112px;
+  padding-left: 82px;
+}
+.friend-with-profile .friend-profile {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.friend-profile > .felt-avatar {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 72px;
+  height: 85px;
+  pointer-events: auto;
+}
+.friend-profile i { flex-shrink: 0; }

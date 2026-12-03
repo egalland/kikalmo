@@ -20,7 +20,7 @@ export default function ProfilePeek({query,name,children,className}:{query:strin
  }
  return <>
   <a className={'profile-peek-link'+(className?' '+className:'')} href={href} onClick={show} aria-haspopup="dialog" aria-label={'Profil de '+name}>{children}</a>
-  {open&&createPortal(<dialog className="profile-peek-dialog" ref={dialog} onClose={()=>setOpen(false)} aria-labelledby={title} onClick={e=>{
+  {open&&createPortal(<dialog className="profile-peek-dialog" ref={dialog} onClose={()=>setOpen(false)} onCancel={e=>e.stopPropagation()} aria-labelledby={title} onClick={e=>{
    e.stopPropagation();
    if(e.target===e.currentTarget) dialog.current?.close();
   }}>
