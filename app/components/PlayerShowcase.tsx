@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useId,useRef,useState} from 'react';
-import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,WholeWord} from 'lucide-react';
+import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
@@ -12,6 +12,7 @@ import {CurrencyIcon} from './Currency';
 
 // Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Partial<Record<BadgeId,number>>={
+ 'quiz-cinema':3,'quiz-general-qcm':6,'quiz-general-rebus':5,'quiz-science':1,
  habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,quiz:5,'sans-faute':6,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
@@ -20,6 +21,9 @@ const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',ye
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
 const specialBadges=new Set<BadgeId>(BADGES.filter(badge=>badge.levels.length===1).map(badge=>badge.id));
+
+const points=(score:number|null)=>score==null?'—':numberFormat.format(score)+' pts';
+const accuracy=({rounds,correct}:{rounds:number;correct:number})=>rounds?Math.min(100,Math.round(100*correct/rounds))+' %':'—';
 
 function localCharacter(){
  try {return parseProfile(localStorage.getItem(PROFILE_KEY));}
@@ -32,13 +36,21 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
  const isLong=longRow!==undefined;
- const roomArt=badge.category==='Salons'?badge.art:null;
+ // The atlases have four frames. Diamond adds its own cut gem and piping.
+ const frame=Math.min(tier,4);
+ const roomArt='art' in badge?badge.art:null;
  const art=roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
- const index=roomArt??(isLong?(tier?longRow*4+(tier-1):12+longRow):badgeSprite[badge.id]??0);
+ const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+tier)}}/>}
+  {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
   <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>
-  {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
+  {tier===5&&<svg className="badge-gem" viewBox="0 0 40 32">
+   <path d="M2 11 10 2h20l8 9-18 19Z" fill="#77e4f1" stroke="#135769" strokeWidth="3.5" strokeLinejoin="round"/>
+   <path d="M2 11h36L20 30Z" fill="#249fcb"/><path d="M12 11h16l-8 19Z" fill="#abf5ff"/>
+   <path d="m2 11 8-9 2 9 8-9 8 9 2-9 8 9Z" fill="#f5ffff"/>
+   <path d="M2 11h36M10 2l2 9 8 19 8-19 2-9" stroke="#fff" strokeWidth="1.2" fill="none"/>
+  </svg>}
+  {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
  </span>;
 }
 
@@ -49,17 +61,18 @@ function BadgeReward({currency,amount}:{currency:BadgeCurrency;amount:number}){
  </span>;
 }
 
-function BadgeRooms({badge,roomsSolved}:{badge:Badge;roomsSolved:string[]|undefined}){
+function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[]|undefined;mastery:boolean}){
  if(badge.id==='salons'){
   const rooms=THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!roomsSolved?.includes(theme.id));
   if(!rooms.length) return null;
   return <div className="badge-rooms">
-   <strong>{roomsSolved?'Salons à découvrir':'Salons Kikalmo'}</strong>
+   <strong>{mastery?'Salons à compléter':roomsSolved?'Salons à découvrir':'Salons Kikalmo'}</strong>
    <div>{rooms.map(room=><a key={room.id} href={'/?room='+room.id} aria-label={'Rejoindre '+room.label}>{room.label}</a>)}</div>
   </div>;
  }
  if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
  if(badge.category==='Kikalmo') return <div className="badge-rooms"><a href="/#room-directory-title">Choisir un salon Kikalmo</a></div>;
+ if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
  if(badge.category==='Quiz') return <div className="badge-rooms"><a href="/quiz#room-directory-title">Choisir un salon Quiz</a></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><a href="/#mot-du-jour">Accéder au Mot du jour</a></div>;
  if(badge.id==='avent') return <div className="badge-rooms"><a href="/avent">Ouvrir le calendrier</a></div>;
@@ -71,18 +84,19 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
  const {tier,value}=progress;
  const next=badge.levels[tier];
  const label=tier?(limited?'Écusson historique':TIERS[tier-1]):'Non obtenu';
- return <article className="badge-card" data-earned={tier>0}>
+ return <article className="badge-card" data-earned={tier>0} data-tier={tier}>
   <MedalPatch badge={badge} tier={tier}/>
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
   <details>
    <summary><span>Critères et récompenses</span><ChevronDown size={14} aria-hidden="true"/></summary>
    <p>{badge.category==='Salons'?'Bonnes réponses dans le salon '+themeName(badge.id):badge.goal}</p>
+   {badge.id==='salons'&&<p>Pour le Diamant, trouve 5 réponses dans chacun des 13 salons. Seules les 5 premières de chaque salon comptent pour ce palier.</p>}
    <ol className="badge-milestones" aria-label="Paliers et récompenses">
     {badge.levels.map((target,index)=><li data-earned={index<tier} aria-current={index+1===tier?true:undefined} key={target}>
-     <span>{limited?'Récompense':TIERS[index]}</span>{!limited&&<b>{numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
+     <span>{limited?'Récompense':TIERS[index]}</span>{!limited&&<b>{badge.id==='salons'&&index===4?'13 × 5':numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
     </li>)}
    </ol>
-   <BadgeRooms badge={badge} roomsSolved={roomsSolved}/>
+   <BadgeRooms badge={badge} roomsSolved={roomsSolved} mastery={own&&tier>=4}/>
   </details>
   {own&&(!limited||tier>0)&&<div className="badge-progress">
    {next&&!limited?<><progress max={next} value={value} aria-label={'Progression · '+badge.title}/><small>{numberFormat.format(value)} / {numberFormat.format(next)}</small></>:<small>{limited?'Obtenu':'Palier maximal'}</small>}
@@ -100,6 +114,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const badgeListId=useId();
  const unlocked=data.badges.filter(b=>b.tier>0);
  const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
+ const masteredRooms=data.own?THEMES.filter(room=>!room.id.startsWith('quiz-')&&(data.badges.find(b=>b.id===room.id)?.value??0)>=5).map(room=>room.id):undefined;
  const visibleBadges=BADGES
   .filter(badge=>category==='Tous'||badge.category===category)
   .map(badge=>({badge,progress:progressByBadge.get(badge.id)??{id:badge.id,tier:0,value:0}}))
@@ -111,10 +126,18 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
  const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements'];
- const metrics=mode==='daily'?
-  [{label:'Mots résolus',value:data.daily.solved},{label:'Podiums',value:data.daily.podiums},{label:'Meilleur chrono',value:data.daily.bestMs===null?'—':dailyFinalDuration(data.daily.bestMs)},{label:'Record de jours d’affilée',value:data.daily.streak}]:
-  [{label:'Parties terminées',value:data[mode].games},{label:mode==='quiz'?'Taux de réussite':'Bonnes réponses',value:mode==='quiz'?(data.quiz.rounds?Math.min(100,Math.round(100*data.quiz.correct/data.quiz.rounds))+' %':'—'):data.words.correct},
-   {label:'Victoires',value:data[mode].wins},{label:mode==='quiz'?'Meilleure série':'Meilleur salon',value:mode==='quiz'?data.quiz.streak:data.words.bestRoom?themeName(data.words.bestRoom):'—'}];
+ const stats=mode==='daily'?null:data[mode];
+ const metrics=stats?[
+  {label:'Parties terminées',value:stats.games},
+  {label:'Victoires',value:stats.wins},
+  {label:'Score moyen',value:points(stats.averageScore)},
+  {label:'Bonnes réponses',value:stats.correct},
+  {label:'Taux de réussite',value:accuracy(stats)},
+  {label:'Meilleure série',value:stats.streak},
+ ]:[
+  {label:'Mots résolus',value:data.daily.solved},{label:'Record de jours d’affilée',value:data.daily.streak},
+  {label:'Podiums',value:data.daily.podiums},{label:'Premières places',value:data.daily.wins},
+ ];
  async function save(pins:BadgeId[]){
   setWorking(true);setFailure('');setNotice('');
   try {await onSave(pins);setNotice('Écussons épinglés mis à jour.');}
@@ -154,7 +177,15 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     <div className="showcase-modes" role="group" aria-label="Mode de jeu">
      {modes.map(({id,name,Icon})=><button key={id} type="button" aria-pressed={mode===id} onClick={()=>setMode(id)}><Icon size={16} aria-hidden="true"/>{name}</button>)}
     </div>
+    <div className="showcase-record">
+     {stats?<Trophy size={25} aria-hidden="true"/>:<Timer size={25} aria-hidden="true"/>}
+     <div><strong>{stats?'Meilleur score en une partie':'Meilleur chrono'}</strong>
+      {stats&&<small>{stats.highScoreRoom?themeName(stats.highScoreRoom):'Aucune partie terminée'}{stats.highScoreAt!=null&&' · '+dateFormat.format(stats.highScoreAt)}</small>}
+     </div>
+     <b>{stats?points(stats.highScore):data.daily.bestMs===null?'—':dailyFinalDuration(data.daily.bestMs)}</b>
+    </div>
     <dl>{metrics.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{typeof value==='number'?numberFormat.format(value):value}</dd></div>)}</dl>
+    {stats?.bestRoom&&<p className="showcase-favorite">Le plus de bonnes réponses <strong>{themeName(stats.bestRoom)}</strong></p>}
    </section>
    <section className="showcase-card showcase-recent">
     <h2>5 dernières parties</h2>
@@ -170,6 +201,18 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     {data.own&&!compact&&<a href="/statistiques?vue=parties">Tout mon historique</a>}
    </section>
   </div>
+  {mode==='quiz'&&<section className="showcase-card showcase-quiz-rooms">
+   <div className="showcase-collection-head"><h2>Quiz par catégorie</h2>
+    <button type="button" className="showcase-badges-toggle" onClick={()=>{setCategory('Quiz');setShowAllBadges(true);collection.current?.scrollIntoView({block:'start'});}}>Voir les écussons Quiz</button>
+   </div>
+   {data.quizRooms.length?<ul>{data.quizRooms.map(room=><li key={room.room}>
+    <a href={'/quiz?room='+room.room}>
+     <strong>{themeName(room.room)}</strong><b>{points(room.highScore)}</b>
+     <small>{numberFormat.format(room.games)} partie{room.games!==1?'s':''}{room.rounds>0&&' · '+accuracy(room)+' de réussite'}</small>
+     <small>Record</small>
+    </a>
+   </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <a href="/quiz">Découvrir les catégories</a></p>}
+  </section>}
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
    <div className="showcase-collection-controls">
@@ -182,7 +225,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    </div>
    <div id={badgeListId}>
     {visibleBadges.length>0?<div className="showcase-badges">
-     {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} roomsSolved={data.roomsSolved} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>)}
+     {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} roomsSolved={badge.id==='salons'&&progress.tier>=4?masteredRooms:data.roomsSolved} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>)}
     </div>:<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
    </div>
   </section>

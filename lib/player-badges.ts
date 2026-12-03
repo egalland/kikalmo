@@ -1,6 +1,6 @@
-export const TIERS = ['Bronze', 'Argent', 'Or', 'Platine'] as const;
+export const TIERS = ['Bronze', 'Argent', 'Or', 'Platine', 'Diamant'] as const;
 
-const roomBadgeLevels=[10,30,75,150] as const;
+const roomBadgeLevels=[10,30,75,150,300] as const;
 
 // Row order matches the four-column atlas of room illustrations.
 const roomBadgeSubjects=[
@@ -14,21 +14,34 @@ export const ROOM_BADGES=[
  ...roomBadgeSubjects.map(([id,title],art)=>({id,title,art})),
 ].map(badge=>({...badge,category:'Salons' as const,levels:roomBadgeLevels}));
 
+const quizSubjects=[
+ ['general','Général'],['general-qcm','Général · QCM'],['general-rebus','Général · Rébus'],['cinema','Cinéma'],
+ ['people','Personnalités'],['world','Voyage & lieux'],['animals','Animaux'],['videogames','Jeux vidéo'],
+ ['series','Séries & dessins animés'],['food','Cuisine & gourmandises'],['music','Musique'],['characters','Personnages cultes'],
+ ['expressions','Expressions françaises'],['objects','Objets du quotidien'],['myths','Mythes & légendes'],['science','Sciences & nature'],
+] as const;
+export const QUIZ_BADGES=quizSubjects.map(([key,subject])=>({
+ id:`quiz-${key}` as const,title:'Quiz · '+subject,category:'Quiz' as const,
+ goal:'Bonnes réponses dans le quiz « '+subject+' »',levels:roomBadgeLevels,
+ art:ROOM_BADGES.find(room=>room.id===key)?.art??null,
+}));
+
 export const BADGES = [
- {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250]},
- {id:'chasseur', title:'Chasseur de mots', category:'Kikalmo', icon:'search', goal:'Bonnes réponses dans Kikalmo', levels:[10,50,250,1000]},
- {id:'salons', title:'Tour des salons', category:'Kikalmo', icon:'compass', goal:'Salons différents avec une bonne réponse', levels:[3,6,10,13]},
- {id:'sans-pause', title:'Sans pause', category:'Kikalmo', icon:'bolt', goal:'Bonnes réponses consécutives dans un même salon', levels:[3,5,8,12]},
+ {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250,500]},
+ {id:'chasseur', title:'Chasseur de mots', category:'Kikalmo', icon:'search', goal:'Bonnes réponses dans Kikalmo', levels:[10,50,250,1000,2000]},
+ {id:'salons', title:'Tour des salons', category:'Kikalmo', icon:'compass', goal:'Salons différents avec une bonne réponse', levels:[3,6,10,13,65]},
+ {id:'sans-pause', title:'Sans pause', category:'Kikalmo', icon:'bolt', goal:'Bonnes réponses consécutives dans un même salon', levels:[3,5,8,12,20]},
  ...ROOM_BADGES,
- {id:'quiz', title:'Quiz en série', category:'Quiz', icon:'bulb', goal:'Bonnes réponses en Quiz', levels:[10,50,250,1000]},
- {id:'sans-faute', title:'Sans faute', category:'Quiz', icon:'check', goal:'Bonnes réponses consécutives dans un même salon de quiz', levels:[3,5,8,12]},
- {id:'rendez-vous', title:'Rendez-vous du jour', category:'Mot du jour', icon:'calendar', goal:'Mots du jour résolus', levels:[3,10,30,100]},
- {id:'chaque-jour', title:'Tous les jours', category:'Mot du jour', icon:'flame', goal:'Jours consécutifs avec un mot résolu', levels:[3,7,14,30]},
- {id:'podium', title:'Sur le podium', category:'Mot du jour', icon:'trophy', goal:'Places dans le top 3 final', levels:[1,5,15,40]},
- {id:'premiere-marche', title:'Première marche', category:'Mot du jour', icon:'crown', goal:'Premières places au classement final', levels:[1,3,10,25]},
- {id:'saisons-des-mots', title:'Les saisons des mots', category:'Mot du jour', icon:'book', goal:'Mots du jour résolus au total', levels:[150,250,365,500]},
- {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120]},
- {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52]},
+ {id:'quiz', title:'Quiz en série', category:'Quiz', icon:'bulb', goal:'Bonnes réponses en Quiz', levels:[10,50,250,1000,2000]},
+ {id:'sans-faute', title:'Sans faute', category:'Quiz', icon:'check', goal:'Bonnes réponses consécutives dans un même salon de quiz', levels:[3,5,8,12,20]},
+ ...QUIZ_BADGES,
+ {id:'rendez-vous', title:'Rendez-vous du jour', category:'Mot du jour', icon:'calendar', goal:'Mots du jour résolus', levels:[3,10,30,100,200]},
+ {id:'chaque-jour', title:'Tous les jours', category:'Mot du jour', icon:'flame', goal:'Jours consécutifs avec un mot résolu', levels:[3,7,14,30,60]},
+ {id:'podium', title:'Sur le podium', category:'Mot du jour', icon:'trophy', goal:'Places dans le top 3 final', levels:[1,5,15,40,80]},
+ {id:'premiere-marche', title:'Première marche', category:'Mot du jour', icon:'crown', goal:'Premières places au classement final', levels:[1,3,10,25,50]},
+ {id:'saisons-des-mots', title:'Les saisons des mots', category:'Mot du jour', icon:'book', goal:'Mots du jour résolus au total', levels:[150,250,365,500,730]},
+ {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120,180]},
+ {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52,104]},
  {id:'avent', title:'Calendrier de l’Avent 2026', category:'Événements', icon:'gift', goal:'Cases de l’Avent 2026 ouvertes', levels:[1,6,12,24]},
  {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour avant le 1er décembre 2026', levels:[1]},
  {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour en décembre 2026, même avec le badge Alpha', levels:[1]},
@@ -49,7 +62,10 @@ export function participatedInBeta(stamp:number|null|undefined) {
 
 export function badgeProgress(values:Partial<Record<BadgeId,number>>):BadgeProgress[] {
  return BADGES.map(({id,levels})=>{
-  const value = values[id] ?? 0;
+  // After visiting all 13 rooms, count at most five correct answers per room.
+  const value = id==='salons' && values.salons===ROOM_BADGES.length
+   ? Math.max(ROOM_BADGES.length,ROOM_BADGES.reduce((sum,room)=>sum+Math.min(5,values[room.id]??0),0))
+   : values[id] ?? 0;
   return {id,value,tier:levels.filter(target=>value>=target).length};
  });
 }
@@ -83,9 +99,10 @@ export type BadgeCurrency='room'|'daily';
 
 // Keep credited amounts stable for each existing palier.
 export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amount:number}{
+ if(!Number.isInteger(tier)||tier<1||tier>badge.levels.length) return {currency:badge.category==='Mot du jour'?'daily':'room',amount:0};
  if(badge.levels.length===1) return {currency:'room',amount:25};
- if(badge.category==='Mot du jour') return {currency:'daily',amount:(badge.id in longDailyBadgeArt?[10,20,40,80]:[5,10,20,40])[tier-1]??0};
- return {currency:'room',amount:(badge.id==='avent'?[15,35,70,120]:[20,50,100,200])[tier-1]??0};
+ if(badge.category==='Mot du jour') return {currency:'daily',amount:(badge.id in longDailyBadgeArt?[10,20,40,80,160]:[5,10,20,40,80])[tier-1]??0};
+ return {currency:'room',amount:(badge.id==='avent'?[15,35,70,120]:[20,50,100,200,400])[tier-1]??0};
 }
 
 export type MatchOutcome = {room:string; game:string; endedAt:number; rank:number|null; score:number; outcomes:string; current:number};

@@ -4,15 +4,18 @@ import {ownedAppearance} from './economy';
 import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
 type ShowcaseSettings = {visibility:'public';history:true;pins:BadgeId[]};
 export type PublicMatch = {room:string;endedAt:number;rank:number|null;score:number;solved:number;rounds:number};
+type ScoreRecord = {highScore:number|null;highScoreAt:number|null};
+export type ModeStats = RoomStats & ScoreRecord & {highScoreRoom:string|null;averageScore:number|null;bestRoom:string|null};
+export type QuizRoomStats = RoomStats & {room:string;highScore:number|null};
 export type Showcase = Identity & {
  own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; incomplete?:boolean;
- words:RoomStats & {bestRoom:string|null}; quiz:RoomStats;
+ words:ModeStats; quiz:ModeStats; quizRooms:QuizRoomStats[];
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
  matches:PublicMatch[]; roomsSolved?:string[];
 };
@@ -78,7 +81,7 @@ async function currentIdentity(db:D1Database,target:Target):Promise<Identity|nul
 }
 
 type DayResult={day:string;startedAt:number;solvedAt:number|null};
-type LegacyEvent={room:string;matches:number;wins:number;solved:number;rounds:number;streak:number};
+type LegacyEvent=ScoreRecord & {room:string;matches:number;wins:number;solved:number;rounds:number;streak:number;points:number};
 type Settled={day:string;reward:number};
 type ParticipationSummary<T>={first:T|null; duringBeta:number|null};
 const recapOutcomes=`coalesce((SELECT group_concat(outcome, ',') FROM (
@@ -86,17 +89,68 @@ const recapOutcomes=`coalesce((SELECT group_concat(outcome, ',') FROM (
  FROM json_each(CASE WHEN json_valid(match_history.recap) THEN match_history.recap ELSE '{}' END,'$.rounds')
  WHERE type='object' ORDER BY json_extract(value,'$.round')
  )), '')`;
-const blank=():RoomStats=>({games:0,wins:0,correct:0,rounds:0,streak:0});
-function sumRooms(stats:Map<string,RoomStats>, quiz:boolean){
- const total=blank();
- for (const [room,row] of stats) {
-  if (room.startsWith('quiz-')!==quiz) continue;
+type RoomResult=QuizRoomStats & ScoreRecord & {points:number};
+function beatsRecord(record:ScoreRecord,score:number,at:number) {
+ return record.highScore===null||score>record.highScore||(score===record.highScore&&at<(record.highScoreAt??Infinity));
+}
+
+function collectRooms(matches:MatchOutcome[],legacy:LegacyEvent[]) {
+ const stats=roomStats(matches);
+ const rooms=new Map<string,RoomResult>();
+ function roomFor(room:string) {
+  let entry=rooms.get(room);
+  if (!entry) {
+   const row=stats.get(room);
+   entry={room,games:row?.games??0,wins:row?.wins??0,correct:row?.correct??0,rounds:row?.rounds??0,
+    streak:row?.streak??0,points:0,highScore:null,highScoreAt:null};
+   rooms.set(room,entry);
+  }
+  return entry;
+ }
+ for (const match of matches) {
+  const entry=roomFor(match.room);
+  if (match.rank===null) continue;
+  entry.points+=match.score;
+  if (beatsRecord(entry,match.score,match.endedAt)) {
+   entry.highScore=match.score;
+   entry.highScoreAt=match.endedAt;
+  }
+ }
+ for (const row of legacy) {
+  if (!roomInfo.has(row.room)) continue;
+  const entry=roomFor(row.room);
+  entry.games+=row.matches;
+  entry.wins+=row.wins;
+  entry.correct+=row.solved;
+  entry.rounds+=row.rounds;
+  entry.streak=Math.max(entry.streak,row.streak);
+  entry.points+=row.points;
+  if (row.highScore!==null&&row.highScoreAt!==null&&beatsRecord(entry,row.highScore,row.highScoreAt)) {
+   entry.highScore=row.highScore;
+   entry.highScoreAt=row.highScoreAt;
+  }
+ }
+ return rooms;
+}
+
+function sumRooms(rooms:RoomResult[]):ModeStats {
+ const total:ModeStats={games:0,wins:0,correct:0,rounds:0,streak:0,highScore:null,highScoreAt:null,highScoreRoom:null,
+  averageScore:null,bestRoom:rooms.find(row=>row.correct>0)?.room??null};
+ let points=0;
+ for (const row of rooms) {
   total.games+=row.games;
   total.wins+=row.wins;
   total.correct+=row.correct;
   total.rounds+=row.rounds;
   total.streak=Math.max(total.streak,row.streak);
+  points+=row.points;
+  if (row.highScore!==null&&row.highScoreAt!==null&&beatsRecord(total,row.highScore,row.highScoreAt)) {
+   total.highScore=row.highScore;
+   total.highScoreAt=row.highScoreAt;
+   total.highScoreRoom=row.room;
+  }
  }
+ if (total.games) total.averageScore=Math.round(points/total.games);
  return total;
 }
 
@@ -109,7 +163,8 @@ async function results(db:D1Database,target:Target,now:number) {
  const player=target.player, hash=await playerHash(player), today=dailyDay(now);
  const queries=[
 
-  db.prepare(`SELECT room,game,ended_at AS endedAt,rank,score,outcomes,0 AS current FROM badge_matches WHERE player=?
+  db.prepare(`SELECT room,game,ended_at AS endedAt,rank,score,outcomes,0 AS current FROM badge_matches b WHERE player=?
+   AND NOT EXISTS (SELECT 1 FROM match_history m WHERE m.player=b.player AND m.room=b.room AND m.game=b.game)
    UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
    WHERE player=? ORDER BY endedAt,game`).bind(player,player),
   db.prepare(`SELECT day,started_at AS startedAt,solved_at AS solvedAt FROM badge_days WHERE player=?
@@ -118,10 +173,16 @@ async function results(db:D1Database,target:Target,now:number) {
    WHERE player=? AND currency='daily' AND id>='daily:' AND id<'daily;'
    AND delta IN (1,2,3,5) AND item IS NULL
    AND id='daily:'||substr(id,7,10)||':'||player ORDER BY id`).bind(player),
-  db.prepare(`SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
+  // Once recaps became available, the same scores also appeared in personal_events.
+  db.prepare(`WITH legacy AS (
+   SELECT room,kind,at,value,max(CASE WHEN kind='match_score' THEN value END) OVER (PARTITION BY room) AS best
+   FROM personal_events WHERE player=? AND source='live' AND at<?
+   AND kind IN ('match_score','victory','guess_correct','round_participation','streak'))
+   SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
+   sum(CASE WHEN kind='match_score' THEN value ELSE 0 END) AS points,max(best) AS highScore,
+   min(CASE WHEN kind='match_score' AND value=best THEN at END) AS highScoreAt,
    sum(kind='guess_correct') AS solved,sum(kind='round_participation') AS rounds,
-   max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM personal_events
-   WHERE player=? AND source='live' AND at<? GROUP BY room`).bind(hash,archiveStart),
+   max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM legacy GROUP BY room`).bind(hash,archiveStart),
   db.prepare(`SELECT min(at) AS first,max(at>=? AND at<?) AS duringBeta FROM personal_events
    WHERE player=? AND source='live' AND kind IN ('round_participation','guess_correct','guess_incorrect','match_score')`)
    .bind(ALPHA_END,BETA_END,hash),
@@ -156,14 +217,12 @@ async function results(db:D1Database,target:Target,now:number) {
  for (const {day,reward} of [...data[5] as Settled[],...settled]) {
   if(day<today&&reward>1) prizes.set(day,reward);
  }
- const stats=roomStats(matches);
- for (const row of data[3] as LegacyEvent[]) {
-  if (!roomInfo.has(row.room)) continue;
-  const entry=stats.get(row.room)??blank();
-  stats.set(row.room,{games:entry.games+row.matches,wins:entry.wins+row.wins,correct:entry.correct+row.solved,
-   rounds:entry.rounds+row.rounds,streak:Math.max(entry.streak,row.streak)});
- }
- const words=sumRooms(stats,false), quiz=sumRooms(stats,true);
+ const stats=collectRooms(matches,data[3] as LegacyEvent[]);
+ const rooms=[...stats.values()].sort((a,b)=>b.correct-a.correct||a.room.localeCompare(b.room));
+ const wordResults=rooms.filter(row=>!row.room.startsWith('quiz-'));
+ const quizResults=rooms.filter(row=>row.room.startsWith('quiz-')&&(row.games||row.rounds||row.correct));
+ const words=sumRooms(wordResults),quiz=sumRooms(quizResults);
+ const quizRooms=quizResults.map(({room,games,wins,correct,rounds,streak,highScore})=>({room,games,wins,correct,rounds,streak,highScore}));
  const solvedDays=new Set(prizes.keys());
  const rounds=data[4][0] as ParticipationSummary<number>|undefined;
  const roomRewards=data[6][0] as ParticipationSummary<number>|undefined;
@@ -186,12 +245,11 @@ async function results(db:D1Database,target:Target,now:number) {
  }
  const daily={solved:solvedDays.size,streak:longestDailyStreak([...solvedDays]),podiums:prizes.size,
   wins:[...prizes.values()].filter(reward=>reward===5).length,bestMs};
- const playedRooms=[...stats.entries()].filter(([room,row])=>!room.startsWith('quiz-')&&row.correct>0);
- playedRooms.sort((a,b)=>b[1].correct-a[1].correct||a[0].localeCompare(b[0]));
+ const roomsSolved=wordResults.filter(row=>row.correct>0).map(row=>row.room);
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
- const roomBadgeScores=Object.fromEntries(ROOM_BADGES.map(({id})=>[id,stats.get(id)?.correct??0]));
+ const roomBadgeScores=Object.fromEntries([...ROOM_BADGES,...QUIZ_BADGES].map(({id})=>[id,stats.get(id)?.correct??0]));
  const badges=badgeProgress({
-  ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:playedRooms.length,
+  ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
@@ -202,7 +260,7 @@ async function results(db:D1Database,target:Target,now:number) {
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
  });
- return {words:{...words,bestRoom:playedRooms[0]?.[0]??null},quiz,daily,badges,matches:recent,first,roomsSolved:playedRooms.map(([room])=>room),...(incomplete?{incomplete:true}:{})};
+ return {words,quiz,quizRooms,daily,badges,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
 }
 
 // The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new

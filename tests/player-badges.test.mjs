@@ -1,0 +1,39 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {BADGES,QUIZ_BADGES,ROOM_BADGES,TIERS,badgeProgress,badgeReward} from '../lib/player-badges.ts';
+import {QUIZ_THEMES} from '../lib/themes.ts';
+
+test('un écusson par salon de quiz, distinct des salons de mots',()=>{
+ assert.deepEqual(QUIZ_BADGES.map(b=>b.id),QUIZ_THEMES.map(theme=>theme.id));
+ assert.equal(new Set(BADGES.map(b=>b.id)).size,BADGES.length);
+ for(const {id} of QUIZ_BADGES){
+  const earned=badgeProgress({[id]:300}).filter(b=>b.tier);
+  assert.deepEqual(earned,[{id,tier:5,value:300}]);
+ }
+});
+
+test('Diamant s’ajoute aux quatre paliers sans changer les crédits existants',()=>{
+ assert.deepEqual(TIERS,['Bronze','Argent','Or','Platine','Diamant']);
+ for(const badge of BADGES){
+  const rewards=badge.levels.map((_,i)=>badgeReward(badge,i+1).amount);
+  if(badge.category==='Événements'){
+   assert.deepEqual(rewards,badge.id==='avent'?[15,35,70,120]:[25]);
+   continue;
+  }
+  assert.equal(badge.levels.length,5);
+  const last=badge.levels[4];
+  const tier=value=>badgeProgress({[badge.id]:value}).find(row=>row.id===badge.id).tier;
+  assert.equal(tier(last-1),4);
+  assert.equal(tier(last),5);
+  assert.deepEqual(rewards,badge.category!=='Mot du jour'?[20,50,100,200,400]:
+   ['saisons-des-mots','sans-manquer','semaines'].includes(badge.id)?[10,20,40,80,160]:[5,10,20,40,80]);
+ }
+});
+
+test('Tour des salons exige cinq bonnes réponses dans chacun des treize salons',()=>{
+ const values=Object.fromEntries(ROOM_BADGES.map(room=>[room.id,500]));
+ const tour=(salons,cinema)=>badgeProgress({...values,salons,cinema}).find(b=>b.id==='salons');
+ assert.equal(tour(12,0).tier,3);
+ assert.deepEqual(tour(13,4),{id:'salons',value:64,tier:4});
+ assert.deepEqual(tour(13,5),{id:'salons',value:65,tier:5});
+});

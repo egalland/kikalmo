@@ -28,7 +28,18 @@ export async function collectArchive(db:D1Database,players:string[]):Promise<Per
 export function summarize(a:PersonalArchive,from:string,to:string,mode:'all'|'words'|'quiz'='all'){
  const include=(room:string)=>mode==='all'||room.startsWith('quiz-')===(mode==='quiz');
  const events=a.events.filter(e=>e.day>=from&&e.day<=to&&include(e.room)),daily=(mode==='quiz'?[]:a.daily).filter(e=>e.day>=from&&e.day<=to);const sessions=a.sessions.filter(s=>{const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(s.started);return day>=from&&day<=to&&include(s.room);});
- const metrics=(es:PersonalEvent[])=>{const count=(k:string)=>es.filter(e=>e.kind===k).length,sum=(k:string)=>es.filter(e=>e.kind===k).reduce((n,e)=>n+e.value,0);return {games:count('match_participation'),completed:count('match_score'),wins:count('victory'),rounds:count('round_participation'),correct:count('guess_correct'),incorrect:count('guess_incorrect'),close:count('guess_close'),points:sum('points'),solveMs:sum('solve_ms'),solves:count('solve_ms'),bestStreak:Math.max(0,...es.filter(e=>e.kind==='streak').map(e=>e.value))};};
+ const metrics=(es:PersonalEvent[])=>{
+  const count=(k:string)=>es.filter(e=>e.kind===k).length,sum=(k:string)=>es.filter(e=>e.kind===k).reduce((n,e)=>n+e.value,0);
+  const finished=es.filter(e=>e.kind==='match_score');
+  const best=finished.reduce<PersonalEvent|null>((record,e)=>
+   !record||e.value>record.value||(e.value===record.value&&e.at<record.at)?e:record,null);
+  return {
+   games:count('match_participation'),completed:finished.length,
+   highScore:best?.value??null,highScoreRoom:best?.room??null,highScoreDay:best?.day??null,
+   averageScore:finished.length?Math.round(finished.reduce((total,e)=>total+e.value,0)/finished.length):null,
+   wins:count('victory'),rounds:count('round_participation'),correct:count('guess_correct'),incorrect:count('guess_incorrect'),close:count('guess_close'),points:sum('points'),solveMs:sum('solve_ms'),solves:count('solve_ms'),bestStreak:Math.max(0,...es.filter(e=>e.kind==='streak').map(e=>e.value))
+  };
+ };
  return {from,to,mode,totals:{...metrics(events),sessions:sessions.length,activeMs:sessions.reduce((n,s)=>n+s.active_ms,0),dailyPlayed:daily.length,dailySolved:daily.filter(d=>d.solved_at!==null).length},days:[...new Set(events.map(e=>e.day))].sort().map(day=>({day,...metrics(events.filter(e=>e.day===day))})),themes:[...new Set(events.map(e=>e.room))].map(room=>({room,...metrics(events.filter(e=>e.room===room))})),daily:daily.sort((a,b)=>b.day.localeCompare(a.day)),imported:events.filter(e=>e.source==='imported').length};
 }
 export async function importArchive(db:D1Database,player:string,a:PersonalArchive,now=Date.now()){

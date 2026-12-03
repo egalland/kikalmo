@@ -1,6 +1,28 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {roomPreview} from '../lib/lobby.mjs';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import {quizRoomGroups,roomPreview} from '../lib/lobby.mjs';
+
+const themes=ts.transpileModule(readFileSync('lib/themes.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}});
+const {QUIZ_THEMES,THEMES}=await import('data:text/javascript;base64,'+Buffer.from(themes.outputText).toString('base64'));
+
+test('Quiz categories cover each salon once and leave the word lobby alone',()=>{
+ const [all,...groups]=quizRoomGroups(QUIZ_THEMES);
+ assert.equal(all.rooms,QUIZ_THEMES);
+ assert.deepEqual(groups.map(group=>group.rooms.length),[3,4,4,3,2]);
+ assert.deepEqual(groups.flatMap(group=>group.rooms.map(room=>room.id)).sort(),QUIZ_THEMES.map(room=>room.id).sort());
+ assert.deepEqual(quizRoomGroups(THEMES.filter(room=>!room.id.startsWith('quiz-'))),[]);
+ assert.deepEqual(quizRoomGroups([]),[]);
+});
+
+test('Filtering keeps occupied and resumable rooms in directory order with their live data',()=>{
+ const rooms=[{id:'quiz-series',count:1,players:[{id:'a'}]},{id:'quiz-music'},{id:'quiz-cinema',resumable:true}];
+ const groups=quizRoomGroups(rooms);
+ assert.deepEqual(groups.map(group=>group.id),['all','screens','culture']);
+ assert.equal(groups[1].rooms[0],rooms[0]);
+ assert.equal(groups[1].rooms[1],rooms[2]);
+});
 test('Five previews prioritize friends without duplicates or mutation',()=>{
  const players=Array.from({length:12},(_,i)=>({id:String(i),name:'Joueur '+i,avatar:{shape:i%6}}));
  const friends=[{playerKey:'9',name:'Ami',hidden:false},{playerKey:'10',name:'Masqué',hidden:true}];

@@ -198,7 +198,9 @@ test('Chaque palier rétroactif des badges de longue durée est crédité une fo
   assert.deepEqual(progress.semaines,[21,1]);
   const rewards=sql.prepare("SELECT substr(id,47) AS award,delta FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*' ORDER BY award").all(player);
   assert.deepEqual(rewards.filter(r=>r.award.startsWith('sans-manquer')).map(r=>r.delta),[10,20,40,80]);
-  assert.equal(rewards.length,15);
+  assert.deepEqual(progress['chaque-jour'],[150,5]);
+  assert.deepEqual(rewards.filter(r=>r.award.startsWith('chaque-jour')).map(r=>r.delta),[5,10,20,40,80]);
+  assert.equal(rewards.length,16);
   assert.equal(qualifyingDailyWeeks(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-10','2026-12-14']),0);
  }finally{Date.now=originalNow;}
 });
@@ -316,6 +318,95 @@ test('Les écussons de salon créditent les bonnes réponses de leur seul salon,
  assert.deepEqual(credit.all(idsPrefix,idsPrefix.slice(0,-1)+';').map(row=>row.delta),[20,50]);
 });
 
+test('Les scores des parties terminées cumulent archives et événements live sans doubler les résultats',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(),hash=await playerHash(player);
+ const old=Date.parse('2026-11-15T09:00:00Z'),recent=Date.parse('2026-12-01T09:00:00Z');
+ const event=sql.prepare('INSERT INTO personal_events VALUES(?,?,?,?,?,?,?,?)');
+ const add=(id,room,kind,value,at,source='live')=>event.run(hash,id,new Date(at).toISOString().slice(0,10),room,kind,value,at,source);
+ add('a','animals','match_score',1777,old);
+ add('b','animals','match_score',150,old+1000);
+ add('c','animals','match_score',1777,old+2000);
+ add('d','animals','match_score',9999,old-1000,'imported');
+ add('e','cinema','match_score',301,recent);
+ add('f','quiz-science','match_score',550,old);
+ add('g','quiz-science','guess_correct',1,old-200);
+ add('h','quiz-science','round_participation',1,old-500);
+ const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const recap=(...values)=>JSON.stringify({rounds:values.map((solved,i)=>({round:i+1,solved}))});
+ match.run(player,'cinema','one',recent,2,301,recap(true,true));
+ match.run(player,'cinema','two',recent+1,1,701,recap(true));
+ match.run(player,'cinema','left',recent+2,null,9000,recap(true));
+ match.run(player,'quiz-animals','one',recent,1,1101,recap(true,true,false));
+ match.run(player,'quiz-science','one',recent+1,2,449,recap(true,true,false));
+ match.run(player,'quiz-general-qcm','left',recent+2,null,9999,recap(true));
+ match.run(player,'quiz-general','zero',recent+3,2,0,recap(false));
+ sql.prepare("DELETE FROM match_history WHERE room='quiz-animals' OR game='two'").run();
+ // If a game exists in both stores, the current recap takes precedence.
+ sql.prepare("INSERT INTO badge_matches VALUES(?,?,?,?,?,?,?)").run(player,'cinema','one',recent,1,5000,'1:1');
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const view=await readShowcase(db,target,player);
+ assert.deepEqual(view.words,{games:5,wins:1,correct:4,rounds:4,streak:2,bestRoom:'cinema',
+  highScore:1777,highScoreAt:old,highScoreRoom:'animals',averageScore:941});
+ assert.deepEqual(view.quiz,{games:4,wins:1,correct:6,rounds:9,streak:2,bestRoom:'quiz-science',
+  highScore:1101,highScoreAt:recent,highScoreRoom:'quiz-animals',averageScore:525});
+ assert.deepEqual(view.quizRooms,[
+  {room:'quiz-science',games:2,wins:0,correct:3,rounds:4,streak:2,highScore:550},
+  {room:'quiz-animals',games:1,wins:1,correct:2,rounds:3,streak:2,highScore:1101},
+  {room:'quiz-general-qcm',games:0,wins:0,correct:1,rounds:1,streak:1,highScore:null},
+  {room:'quiz-general',games:1,wins:0,correct:0,rounds:1,streak:0,highScore:0},
+ ]);
+ const badges=Object.fromEntries(view.badges.map(b=>[b.id,b.value]));
+ assert.equal(badges['quiz-science'],3);
+ assert.equal(badges['quiz-animals'],2);
+ assert.equal(badges['quiz-general-qcm'],1);
+ assert.equal(badges.animals,0);
+ assert.equal(badges.salons,1);
+});
+
+test('Un record à zéro se distingue d’un profil sans partie terminée',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(),now=Date.now();
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const empty=await readShowcase(db,target,player);
+ assert.deepEqual(empty.quizRooms,[]);
+ for(const mode of [empty.words,empty.quiz]){
+  assert.deepEqual([mode.highScore,mode.highScoreAt,mode.highScoreRoom,mode.averageScore,mode.bestRoom],[null,null,null,null,null]);
+ }
+ sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)').run(player,'quiz-food','zero',now,2,0,'{}');
+ const {quiz}=await readShowcase(db,target,player);
+ assert.deepEqual([quiz.highScore,quiz.highScoreAt,quiz.highScoreRoom,quiz.averageScore,quiz.bestRoom],[0,now,'quiz-food',0,null]);
+});
+
+test('Les catégories Quiz créditent une seule fois les paliers acquis dans les archives',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(),now=Date.now();
+ const ids=THEMES.filter(theme=>theme.id.startsWith('quiz-')).map(theme=>theme.id);
+ const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
+ for(const room of ids) match.run(player,room,'game',now,1,1000,recap);
+ for(let i=1;i<30;i++) match.run(player,'quiz-science','game'+i,now+i,1,1000,recap);
+ sql.prepare("DELETE FROM match_history WHERE room='quiz-science'").run();
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ await Promise.all([refreshBadgeRewards(db,player),refreshBadgeRewards(db,player)]);
+ const view=await readShowcase(db,target,player);
+ for(const room of ids){
+  const badge=view.badges.find(b=>b.id===room);
+  assert.deepEqual([badge.value,badge.tier],room==='quiz-science'?[300,5]:[10,1],room);
+ }
+ assert.equal(view.quizRooms.length,ids.length);
+ assert.equal(view.quiz.games,ids.length+29);
+ assert.equal(view.words.games,0);
+ assert.equal(view.badges.find(b=>b.id==='salons').value,0);
+ const credits=sql.prepare("SELECT delta FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*:quiz-science:*' ORDER BY id").all(player);
+ assert.deepEqual(credits.map(row=>row.delta),[20,50,100,200,400]);
+ const stored=await saveShowcase(db,player,['quiz-science'],{name:'Maille',avatar:{}});
+ assert.deepEqual(stored.settings.pins,['quiz-science']);
+ const publicView=await readShowcase(db,await resolveShowcase(db,new URLSearchParams({id:stored.slug})),undefined);
+ assert.deepEqual(publicView.quizRooms,view.quizRooms);
+ assert.deepEqual(publicView.badges.find(b=>b.id==='quiz-science'),{id:'quiz-science',value:0,tier:5});
+});
+
 test('La migration publie les anciens profils et active le résumé des parties sans changer leurs liens',async()=>{
  const {sql,db}=database(false);
  const now=Date.now();
@@ -356,6 +447,7 @@ test('La migration publie les anciens profils et active le résumé des parties 
  const after=crypto.randomUUID();
  daily.run(day+':'+after,day,after,'Nouveau','{}','{}',now,now);
  const owned=await resolveShowcase(db,new URLSearchParams(),after);
+ assert.deepEqual((await readShowcase(db,owned,after)).quizRooms,[]);
  assert.deepEqual({...sql.prepare('SELECT visibility,history FROM player_showcases WHERE player=?').get(after)},
   {visibility:'public',history:1});
 });

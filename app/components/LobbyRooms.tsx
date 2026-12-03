@@ -1,5 +1,5 @@
 'use client';
-import type {CSSProperties,ReactNode} from 'react';
+import {useState,type CSSProperties,type ReactNode} from 'react';
 import {
  ArrowRight,Box,Clapperboard,Drama,FlaskConical,Gamepad2,Globe,Grid2X2,LayoutList,
  LoaderCircle,MessageSquareQuote,Music2,PawPrint,Puzzle,ScanFace,Tv,UtensilsCrossed,WandSparkles,
@@ -8,7 +8,7 @@ import {
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES} from '../../lib/themes';
-import {roomPreview} from '../../lib/lobby.mjs';
+import {quizRoomGroups,roomPreview} from '../../lib/lobby.mjs';
 import quizBank from '../../lib/quiz-bank-info.json';
 import Avatar from './Avatar';
 
@@ -54,14 +54,23 @@ function RoomAction({waiting,label}:{waiting:boolean;label:string}){
 }
 
 export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,modeControl,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void;modeControl:ReactNode}){
+ const [category,setCategory]=useState('all');
  const ordered=themes.map(theme=>rooms.find(room=>room.id===theme.id)||theme) as Room[];
- const occupied=ordered.filter(t=>(t.count||0)>0),available=ordered.filter(t=>!t.count);
+ const groups=quizRoomGroups(ordered);
+ const selected=groups.find(group=>group.id===category)??groups[0];
+ const visible=selected?.rooms??ordered;
+ const occupied=visible.filter(t=>(t.count||0)>0),available=visible.filter(t=>!t.count);
 
  return <section aria-labelledby="room-directory-title">
   <div className="room-group-heading room-directory-heading">
-   <h2 id="room-directory-title">Choisir un salon <span>{ordered.length}</span></h2>
+   <h2 id="room-directory-title" aria-live="polite">Choisir un salon <span>{visible.length}</span></h2>
    {modeControl}
   </div>
+  {groups.length>1&&<div className="quiz-categories" role="group" aria-label="Catégories du quiz">
+   {groups.map(group=><button type="button" key={group.id} aria-pressed={selected===group} onClick={()=>setCategory(group.id)}>
+    {group.label} <span>{group.rooms.length}</span>
+   </button>)}
+  </div>}
   <div className="lobby-room-groups">
   {(occupied.length>0||!loaded)&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
    <div className="room-group-heading"><h3 id="active-rooms-title">En cours <span>{occupied.length}</span></h3><small>Rejoignez les joueurs</small></div>
