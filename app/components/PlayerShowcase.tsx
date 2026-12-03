@@ -75,7 +75,7 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
   <MedalPatch badge={badge} tier={tier}/>
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
   <details>
-   <summary>Critères et récompenses <ChevronDown size={14} aria-hidden="true"/></summary>
+   <summary><span>Critères et récompenses</span><ChevronDown size={14} aria-hidden="true"/></summary>
    <p>{badge.category==='Salons'?'Bonnes réponses dans le salon '+themeName(badge.id):badge.goal}</p>
    <ol className="badge-milestones" aria-label="Paliers et récompenses">
     {badge.levels.map((target,index)=><li data-earned={index<tier} aria-current={index+1===tier?true:undefined} key={target}>
@@ -154,7 +154,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     {data.matches.length?<ol>{data.matches.map((match,index)=><li key={match.room+'-'+match.endedAt+'-'+index}>
      <details>
       <summary><span className="showcase-match-icon">{match.room.startsWith('quiz-')?<Gamepad2 size={19}/>:<WholeWord size={19}/>}</span>
-       <span><strong>{themeName(match.room)}</strong><small>{match.room.startsWith('quiz-')?'Quiz':'Kikalmo'} · {dateFormat.format(match.endedAt)}</small></span>
+       <span className="showcase-match-name"><strong>{themeName(match.room)}</strong><small>{match.room.startsWith('quiz-')?'Quiz':'Kikalmo'} · {dateFormat.format(match.endedAt)}</small></span>
        <span className="showcase-match-score">{numberFormat.format(match.score)} pts{match.rank!==null&&<small>Place {match.rank}</small>}</span><ChevronDown size={15} aria-hidden="true"/>
       </summary>
       <p>{match.solved} bonne{match.solved!==1?'s':''} réponse{match.solved!==1?'s':''} sur {match.rounds} manche{match.rounds!==1?'s':''} jouée{match.rounds!==1?'s':''}.</p>

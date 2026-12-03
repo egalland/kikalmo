@@ -132,17 +132,19 @@
 .showcase-content details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .showcase-content .showcase-notice { margin: 0; padding: 9px 13px; border-radius: 8px; background: #f1e9d7; }
 .showcase-recent ol, .badge-milestones { margin: 0; padding: 0; list-style: none; }
-.showcase-recent ol { margin-bottom: 8px; }
+.showcase-recent ol { display: grid; grid-template-columns: minmax(0,1fr); margin-bottom: 8px; }
 .showcase-recent li + li { border-top: 1px solid #eee8dc; }
-.showcase-recent summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 7px 0; font-size: .91rem; }
+.showcase-recent summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto 15px; align-items: center; gap: 8px; padding: 7px 0; font-size: .91rem; }
+.showcase-match-name { min-width: 0; overflow-wrap: anywhere; }
 .showcase-recent summary small { display: block; color: #625e51; font-weight: 500; margin-top: 3px; }
 .showcase-recent details p { margin: 0; padding: 2px 6px 10px 43px; font-size: .85rem; }
 .showcase-match-icon { display: grid; place-items: center; width: 34px; aspect-ratio: 1; background: #e9eee5; border-radius: 8px; }
-.showcase-match-score { text-align: right; white-space: nowrap; font-weight: 800; }
+.showcase-match-score { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 .showcase-empty { margin: 12px 0 4px; color: #595b51; }
 .showcase-collection { scroll-margin-top: 18px; }
-.showcase-collection-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-.showcase-collection-head h2 { display: flex; align-items: center; gap: 7px; }
+.showcase-collection-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; column-gap: 8px; }
+.showcase-collection-head h2 { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.showcase-collection-head h2 svg { flex: none; }
 .showcase-collection-head > span { flex: none; font-size: .82rem; color: #635b50; }
 .showcase-badges { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,215px),1fr)); gap: 10px; margin-top: 14px; }
 .badge-card {
@@ -158,12 +160,15 @@
  background: #f8f7ed;
 }
 .badge-card[data-earned=true] { border-style: solid; border-color: #d7cdba; background: #fffcf4; }
+.badge-card-copy { min-width: 0; overflow-wrap: anywhere; }
 .badge-card h3 { margin: 0; font-size: .96rem; line-height: 1.2; }
 .badge-card-copy > span { display: block; margin-top: 4px; font-size: .79rem; color: #5d5d50; }
-.badge-card details,.badge-progress { grid-column: 1/-1; }
-.badge-card summary { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; font-weight: 700; font-size: .82rem; color: #425849; }
+.badge-card details,.badge-progress { grid-column: 1/-1; min-width: 0; }
+.badge-card summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 0; font-weight: 700; font-size: .82rem; color: #425849; }
+.badge-card summary > span { min-width: 0; overflow-wrap: anywhere; }
+.badge-card summary > svg { flex: none; }
 .badge-card details p { margin: 3px 0 7px; color: #525548; font-size: .82rem; }
-.badge-milestones li { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; font-size: .81rem; }
+.badge-milestones li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 6px; padding: 3px 0; font-size: .81rem; }
 .badge-milestones li[data-earned=true] { color: #365747; font-weight: 750; }
 .badge-progress { display: flex; align-items: center; gap: 6px; min-height: 21px; }
 .badge-progress progress { display: block; width: 100%; height: 9px; accent-color: #537853; }
@@ -253,15 +258,17 @@
  max-height: calc(100dvh - 26px);
  margin: auto;
  padding: 0;
+ overflow: auto;
+ overscroll-behavior: contain;
  border: 1px solid #aaad9d;
  border-radius: 18px;
  background: #f6f2e9;
  color: #2a4739;
 }
 .profile-peek-dialog::backdrop { background: #182b25bc; }
-.profile-peek-inner { padding: 10px clamp(8px,2vw,18px) 14px; }
-.profile-peek-inner > header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; font-weight: 750; }
-.profile-peek-inner > header button { display: grid; place-items: center; min-width: 36px; min-height: 36px; border: 0; border-radius: 8px; background: #e9e9d9; color: #29473a; }
+.profile-peek-inner { padding: 0 clamp(8px,2vw,18px) 14px; }
+.profile-peek-inner > header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; background: #f6f2e9; font-weight: 750; }
+.profile-peek-inner > header button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: #e9e9d9; color: #29473a; }
 .profile-peek-inner > footer { margin-top: 12px; text-align: center; }
 .profile-peek-inner > footer a { color: #304d3c; font-weight: 750; }
 .profile-peek-dialog .showcase-hero { min-height: 126px; }
@@ -273,12 +280,18 @@
  .showcase-featured { grid-column: 1/-1; justify-content: start; }
  .showcase-featured button { width: min(92px,29%); }
  .showcase-badges { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .badge-card { gap: 5px; padding: 8px; grid-template-columns: 1fr; justify-items: start; }
- .badge-card .badge-patch { justify-self: center; width: clamp(78px, 24vw, 96px); }
+ .badge-card { gap: 5px; padding: 8px; grid-template-columns: minmax(0,1fr); justify-items: start; }
+ .badge-card .badge-patch { justify-self: center; width: min(100%,clamp(72px,24vw,96px)); }
  .badge-card-copy { width: 100%; text-align: center; }
- .badge-card summary { min-height: 36px; }
+ .badge-card summary { min-height: 44px; }
  .badge-card details,.badge-progress,.showcase-content .showcase-pin { width: 100%; }
  .showcase-header > nav { gap: 8px; }
+}
+@media (max-width: 350px) {
+ .showcase-badges { grid-template-columns: minmax(0,1fr); }
+ .showcase-recent summary { grid-template-columns: auto minmax(0,1fr) 15px; row-gap: 3px; }
+ .showcase-match-score { grid-column: 2; grid-row: 2; justify-self: start; text-align: start; }
+ .showcase-recent summary > svg { grid-column: 3; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .badge-patch { transition: none; } }
 
@@ -309,6 +322,8 @@
 .badge-rooms strong { font-size: .79rem; }
 .badge-rooms a {
  width: fit-content;
+ max-width: 100%;
+ overflow-wrap: anywhere;
  padding: 5px 7px;
  border: 1px solid #d5dacb;
  border-radius: 6px;
