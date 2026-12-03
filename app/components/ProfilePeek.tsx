@@ -1,0 +1,27 @@
+'use client';
+import {lazy,Suspense,useId,useRef,useState,type MouseEvent,type ReactNode} from 'react';
+import {X} from 'lucide-react';
+
+const PlayerShowcase=lazy(()=>import('./PlayerShowcase'));
+
+export default function ProfilePeek({query,name,children,className}:{query:string;name:string;children:ReactNode;className?:string}){
+ const dialog=useRef<HTMLDialogElement>(null), title=useId();
+ const [open,setOpen]=useState(false);
+ const href='/profil'+query;
+ function show(e:MouseEvent<HTMLAnchorElement>){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.current?.showModal) return;
+  e.preventDefault();
+  dialog.current.showModal();
+  setOpen(true);
+ }
+ return <>
+  <a className={'profile-peek-link'+(className?' '+className:'')} href={href} onClick={show} aria-haspopup="dialog" aria-label={'Profil de '+name}>{children}</a>
+  <dialog className="profile-peek-dialog" ref={dialog} onClose={()=>setOpen(false)} aria-labelledby={title} onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close();}}>
+   {open&&<div className="profile-peek-inner">
+    <header><span id={title}>Profil joueur</span><button type="button" autoFocus aria-label="Fermer le profil" onClick={()=>dialog.current?.close()}><X size={21}/></button></header>
+    <Suspense fallback={<p role="status">Chargement du profil…</p>}><PlayerShowcase query={query} compact/></Suspense>
+    <footer><a href={href}>Ouvrir la fiche complète</a></footer>
+   </div>}
+  </dialog>
+ </>;
+}

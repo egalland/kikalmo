@@ -8,6 +8,7 @@ let source=ts.transpileModule(readFileSync('app/components/MobileRoomPlayers.tsx
  .replaceAll('"react/jsx-runtime"',JSON.stringify(jsx))
  .replace(/import \{[^}]+\} from 'react';/,"const useRef=v=>globalThis.rosterHooks.ref(v),useState=v=>globalThis.rosterHooks.state(v);")
  .replace(/import \{[^}]+\} from 'lucide-react';/,"const ChevronDown='chevron',Trophy='trophy',X='close-icon';")
+ .replace("import ProfilePeek from './ProfilePeek';","const ProfilePeek='profile-link';")
  .replace("import Avatar from './Avatar';","const Avatar='avatar';");
 const {default:Players,playerStatus}=await import(uri(source));
 const previous={document:globalThis.document,HTMLInputElement:globalThis.HTMLInputElement};

@@ -32,7 +32,7 @@ export default async function Activity({ searchParams }: { searchParams: Promise
         </div>
       </header>
       <main className="ps-main">
-        <h1>Mon activité</h1>
+        <div className="showcase-activity-heading"><h1>Mon activité</h1><Link href="/profil">Mon profil et mes écussons</Link></div>
         <nav className="activity-tabs" aria-label="Vues de mon activité">
           <Link href={statsHref} aria-current={showHistory ? undefined : 'page'}>
             <ChartColumn size={18} aria-hidden="true" /> Statistiques

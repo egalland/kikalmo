@@ -140,3 +140,33 @@ export const notificationReads = sqliteTable('notification_reads', {
  notificationId: text('notification_id').notNull(),
  readAt: integer('read_at').notNull(),
 }, table => [primaryKey({columns: [table.player, table.notificationId]})]);
+
+// A public profile is an explicit choice, independent of social presence.
+export const playerShowcases = sqliteTable('player_showcases', {
+ player: text('player').primaryKey(),
+ slug: text('slug').notNull().unique(),
+ visibility: text('visibility').notNull(),
+ history: integer('history').notNull(),
+ pins: text('pins').notNull().default('[]'),
+ name: text('name').notNull(),
+ avatar: text('avatar').notNull(),
+ firstPlayed: integer('first_played'),
+});
+
+// Keep outcomes for badges when the detailed, private replay archive expires.
+export const badgeMatches = sqliteTable('badge_matches', {
+ player: text('player').notNull(),
+ room: text('room').notNull(),
+ game: text('game').notNull(),
+ endedAt: integer('ended_at').notNull(),
+ rank: integer('rank'),
+ score: integer('score').notNull(),
+ outcomes: text('outcomes').notNull(),
+}, table => [primaryKey({columns: [table.player, table.room, table.game]})]);
+
+export const badgeDays = sqliteTable('badge_days', {
+ player: text('player').notNull(),
+ day: text('day').notNull(),
+ startedAt: integer('started_at').notNull(),
+ solvedAt: integer('solved_at'),
+}, table => [primaryKey({columns: [table.player, table.day]})]);

@@ -64,6 +64,7 @@ export default function MobileMenu({children,shopLabel="Boutique",activityHref="
         <Bell size={18} aria-hidden="true"/>Notifications{unread>0&&<b aria-hidden="true">{badge}</b>}
        </button>
        <a href="/compte" className="account-menu-link">Mon compte</a>
+       <a href="/profil" className="account-menu-link">Mon profil</a>
        {activityHref&&<a href={activityHref} className="account-menu-link">Mon activité</a>}
        <div className="menu-shop-row">
         <a href="/boutique">{shopLabel}</a>
