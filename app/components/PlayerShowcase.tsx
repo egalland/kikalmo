@@ -9,7 +9,7 @@ import type {Showcase,ShowcaseSettings} from '../../lib/player-showcase';
 import {THEMES} from '../../lib/themes';
 import Avatar from './Avatar';
 
-// Row-major positions in the four-column felt illustration atlas.
+// Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Record<BadgeId,number>={
  habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,quiz:5,'sans-faute':6,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
@@ -29,7 +29,7 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.id==='alpha'||badge.id==='beta';
  const index=badgeSprite[badge.id];
  const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
- return <span className="badge-patch" data-tier={tier} data-special={tier&&special?badge.id:undefined} aria-hidden="true">
+ return <span className="badge-patch" data-tier={tier} aria-hidden="true">
   <span className="badge-wool-art" style={{backgroundPosition}}/>
   {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
