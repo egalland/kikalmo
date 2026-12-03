@@ -1,7 +1,9 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
-import UltimateSprite,{UltimateStoryProp,AdventCostumeStory} from './UltimateSprite';
-import {spriteUrls,spriteProfile,ultimateMotion,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
+import {PhoenixWings,PhoenixGround} from './PhoenixFlight';
+import AdventCostumeStory from './AdventStory';
+import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
+import {phoenixFlight,spriteUrls,spriteProfile,ultimateMotion,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt,{cosmeticHeadBounds} from './CosmeticArt';
@@ -151,6 +153,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
  const maskBounds=!costume?facewearPlacement(a.facewear,a.shape,frame.body,undefined,premiumFace):undefined;
  const headBounds=!costume?cosmeticHeadBounds(a.headwear,a.shape,frame.body,premiumFace):undefined;
  const adornmentBounds=collectionAccessoryBounds(a.adornment,a.shape,frame.body,undefined,costume);
+ const flight=sprite?.atlas.id===90?phoenixFlight(sprite.progress):undefined;
  const viewport=sizing==='uniform'?uniformAvatarStage(a,costume,adornmentOffset,maskBounds,headBounds,adornmentBounds):stage;
  return <svg ref={rootRef} xmlns="http://www.w3.org/2000/svg" viewBox={`${viewport.x} ${viewport.y} ${viewport.width} ${viewport.height}`} data-sizing={sizing} width="256" height="256" preserveAspectRatio="xMidYMid meet" className={'cartoon-avatar felt-avatar '+className} role={label?'img':undefined} aria-label={label?(label+(EXPRESSION_LABELS[expression]?' — '+EXPRESSION_LABELS[expression]:'')):undefined} aria-hidden={label?undefined:true} data-puppet="felt" data-expression={expression} data-frames={`${frame.body},${frame.eyes},${frame.mouth}`} data-nose={a.nose} data-costume-slot={a.costume} data-premium-eyes={a.premiumEyes} data-ultimate={ultimate?a.costume:undefined} data-effects-motion={effectsMotion}>
   <defs>
@@ -165,8 +168,10 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {cap&&!shortHairUnderCap&&<clipPath id={id+'-hat-hair'}><path d={`M-32 ${m.forehead+46} Q128 ${m.forehead+26} 288 ${m.forehead+46} V360 H-32Z`}/></clipPath>}
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
+  {flight&&sprite&&<PhoenixGround id={id} flight={flight} pose={sprite}/>}
   <g transform={ultimate&&effectsMotion?ultimateMotion(a.costume!,motionTime,sprite?.progress):undefined}>
   {costume?<g className={ultimate?"ultimate-costume-frames":undefined}>
+   {flight&&sprite&&<PhoenixWings id={id} flight={flight} pose={sprite}/>}
    {showFace&&!costume.integratedFacewear&&<>
    <defs><radialGradient id={id+'-hood-lining'} cx="50%" cy="58%" r="65%"><stop offset="0" stopColor="#49352a"/><stop offset=".65" stopColor="#30231c"/><stop offset="1" stopColor="#100d0b"/></radialGradient><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
     <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><UltimateSprite costume={costume} pose={sprite} filter={'url(#'+id+'-face-alpha)'} mask/></mask></defs>

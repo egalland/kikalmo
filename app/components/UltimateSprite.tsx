@@ -92,28 +92,168 @@ function CostumeAccents({id,time,progress}:{id:number;time:number;progress?:numb
  }
 }
 
-function ClockSong({progress,variation}:{progress:number;variation:number}){
+function ease(p:number,start:number,end:number){
+ const t=clamp((p-start)/(end-start));
+ return t*t*(3-2*t);
+}
+const sides=[-1,1];
+
+// Each wing traces one half of the same constellation. The two strokes
+// meet at the forehead jewel just as the two wings reach full extension.
+const constellation=[[152,220],[155,152],[119,113],[132,76],[83,38],[46,61],[0,80]];
+function StarCrown({p}:{p:number}){
+ const lit=ease(p,.09,.17)*(1-ease(p,.65,.91));
+ const burst=envelope((p-.49)/.34);
+ return <g transform="translate(192 0)" opacity={lit}>
+  {sides.map(side=><g key={side} transform={`scale(${side} 1)`}>
+   {constellation.slice(1).map(([x,y],i)=>{
+    const [fromX,fromY]=constellation[i];
+    const t=clamp((p-.11)/.46*6-i);
+    if(!t)return null;
+    const cx=fromX+(x-fromX)*t,cy=fromY+(y-fromY)*t;
+    return <g key={i}>
+     <path d={`M${fromX} ${fromY}L${cx} ${cy}`} fill="none" stroke="#9d87d8" strokeWidth="3.5" strokeLinecap="round"/>
+     <path d={`M${fromX} ${fromY}L${cx} ${cy}`} fill="none" stroke="#fff2d0" strokeWidth="1.5"/>
+     <path d={glint} transform={`translate(${fromX} ${fromY}) scale(${.72+.45*envelope(t)})`} stroke="#8061b3" fill="#ffecaf" strokeWidth="1.5"/>
+    </g>;
+   })}
+  </g>)}
+  <g transform={`translate(0 80) scale(${burst})`}>
+   <circle r="30" fill="#e6a8ff" opacity=".35"/>
+   <path d={glint} fill="#fff8da" stroke="#ffd889" transform="scale(2.3)"/>
+  </g>
+ </g>;
+}
+
+// The curtains pass behind the cape. Their folds drift at different rates
+// while the lower hem rises from the shoulder jewels and then recedes.
+function AuroraCurtain({p}:{p:number}){
+ const rise=ease(p,.1,.56)*(1-ease(p,.64,.96));
+ if(!rise)return null;
+ return <g opacity={rise}>{sides.map(side=>
+  <g key={side} transform={`translate(192 0) scale(${side} 1)`}>
+   {['#6965b8','#35bfb7','#a7fadc'].map((color,i)=>{
+    const wave=Math.sin(turn*(1.45*p-.13*i)+side*.7);
+    const top=160-rise*(99+wave*22)+i*15;
+    const curve=`M56 256C94 ${top+9} 110 ${top+137} 134 ${top+80} S165 ${top+47} 177 ${top+37}`;
+    return <g key={color}>
+     <path d={`${curve} Q155 ${top-24} 118 ${top+4}T56 256Z`} fill={color} opacity=".24"/>
+     <path d={curve} stroke={color} strokeWidth={5-i} strokeLinecap="round" fill="none"/>
+     {i===1&&Array.from({length:12},(_,j)=>{
+      const x=99+j*6.3,light=1+Math.sin(j*.55+turn*p*2+side);
+      const y=top+99+29*Math.cos(j*.33)-j*3;
+      return <path key={j} d={`M${x} ${y}l${3*wave} ${-30-30*light}`} stroke="#a5ffe4" strokeWidth={3+light} strokeLinecap="round" opacity={.14+.16*light}/>;
+     })}
+    </g>;
+   })}
+  </g>)}</g>;
+}
+
+function CrownJewels({p}:{p:number}){
+ return <>{[[191,260,.07],[108,249,.19],[274,249,.19],[132,73,.34],[252,73,.34],[191,58,.46]].map(([x,y,start])=>{
+  const light=envelope((p-start)/.37);
+  if(light<.01)return null;
+  return <g key={x+'-'+y} transform={`translate(${x} ${y}) scale(${light})`}>
+   <circle r="22" fill="#a6fff2" opacity=".42"/>
+   <path d={glint} transform={`rotate(${85*light}) scale(1.65)`} fill="#effff2" stroke="#51bdac" strokeWidth="1"/>
+  </g>;
+ })}</>;
+}
+
+// Draw an illuminated seal from the book, then let the lantern pull its
+// light upward. The circle stays outside both the plain and masked hoods.
+function GrimoireSpell({p}:{p:number}){
+ const cast=ease(p,.08,.42),release=ease(p,.58,.9);
+ const x=228+77*cast-19*release,y=297-84*cast-83*release;
+ const radius=(.2+.8*cast)*(1-.6*release);
+ const shine=envelope((p-.4)/.38);
+ return <g opacity={ease(p,.07,.18)*(1-ease(p,.69,.93))}>
+  <path d={`M228 297 Q${275+18*cast} 292 ${x} ${y}`} fill="none" stroke="#ffda79" strokeWidth="3" strokeDasharray="9 5" strokeDashoffset={-p*100}/>
+  <g transform={`translate(${x} ${y}) scale(${radius}) rotate(${180*cast+120*release})`}>
+   <circle r="40" fill="#1a766e" fillOpacity=".38" stroke="#ffdb84" strokeWidth="3"/>
+   <circle r="34" stroke="#abfff0" fill="none" strokeWidth="3.5" strokeDasharray="10 5 2 5"/>
+   <path d="M-21-20L-6-10H6L21-20L16 6L0 24L-16 6ZM-16 6L0 10L16 6" stroke="#ffedba" strokeWidth="2.5" fill="#0c625b" strokeLinejoin="round"/>
+   <path d={glint} fill="#ffedb3" transform={`scale(${.65+.6*shine})`}/>
+  </g>
+ </g>;
+}
+
+function ClockSong({progress:p,variation}:{progress:number;variation:number}){
+ return <>
+  {sides.map((side,i)=>{
+   const t=clamp((p-.31-i*.21)/.28);
+   if(t<=0||t>=1)return null;
+   return <g key={side} transform={`translate(${191+side*131} 183) scale(${side} 1)`} opacity={envelope(t)} stroke="#bd782a" strokeWidth="3" strokeLinecap="round" fill="none">
+    {[0,1].map(n=><path key={n} transform={`scale(${.68+n*.31+t*.47})`} d="M8-21Q32 0 8 21"/>)}
+   </g>;
+  })}
+  {[0,1,2,3].map(i=>{
+   const t=clamp((p-.29-i*.09)/.33);
+   if(t<=0||t>=1)return null;
+   const side=(i+variation)%2?1:-1;
+   const x=191+side*(13+124*t),y=279-78*t+10*Math.sin(turn*t+i);
+   return <g key={i} transform={`translate(${x} ${y}) rotate(${side*(32*t-18)}) scale(${1+.78*envelope(t)})`} opacity={envelope(t)} fill="#fff3bf" stroke="#603522" strokeWidth="1.7">
+    <ellipse rx="6" ry="4"/><path d="M3 0v-18q13 2 7 11q0-5-4-4V0Z"/>
+   </g>;
+  })}
+ </>;
+}
+
+function TidalRelease({p}:{p:number}){
+ // First the tentacle catches the jellyfish, then its escape sends a
+ // second wave along the tentacles and a buoyant bubble trail upward.
+ return <>
+  {[.26,.56].map((start,i)=>{
+   const t=clamp((p-start)/.33);
+   if(t<=0||t>=1)return null;
+   return <g key={start} transform={`translate(57 196) rotate(${i?20:-12})`} opacity={1-t} fill="none" stroke="#81e9db">
+    <ellipse rx={12+38*t} ry={6+20*t} strokeWidth="4"/>
+    <ellipse rx={8+30*t} ry={3+15*t} strokeWidth="2" stroke="#f4ffff"/>
+   </g>;
+  })}
+  {[0,1,2].map(i=>{
+   const t=clamp((p-.57-i*.065)/.28);
+   return <circle key={i} cx={46+11*i+7*Math.sin(t*4+i)} cy={190-87*t} r={3+t*3} stroke="#b0e3da" strokeWidth="2" fill="#77b9cd" fillOpacity=".28" opacity={envelope(t)*.85}/>;
+  })}
+  {sides.map(side=>{
+   const t=clamp((p-.52-(side===1?.11:0))/.36);
+   if(t<=0||t>=1)return null;
+   const x=40+114*t,y=308-26*Math.sin(Math.PI*t);
+   return <g key={side} opacity={envelope(t)} transform={`translate(192 0) scale(${side} 1)`} fill="none" strokeLinecap="round">
+    <path d={`M${x-38} ${y+6} q31 8 41-11 t-13-12 q-7 8 0 10`} stroke="#4cb2bb" strokeWidth="8"/>
+    <path d={`M${x-38} ${y+4} q31 8 41-11 t-13-12 q-7 8 0 10`} stroke="#bcffea" strokeWidth="3"/>
+   </g>;
+  })}
+ </>;
+}
+
+function CardCascade({p}:{p:number}){
  return <>{[0,1,2].map(i=>{
-  const t=clamp((progress-.28-i*.095)/.35);
-  const x=191+(variation?-1:1)*(26+74*t),y=280-66*t+i*4;
-  return <g key={i} transform={`translate(${x} ${y}) rotate(${-12+18*t})`} opacity={envelope(t)} fill="#eec779" stroke="#684332" strokeWidth="1.5"><ellipse rx="5" ry="3.8"/><path d="M3 0v-15q10 2 6 10q0-4-4-4V0Z"/></g>;
+  const t=clamp((p-.12-i*.105)/.59);
+  if(t<=0||t>=1)return null;
+  const x=299-214*t+30*Math.sin(turn*t),y=262-(232-i*4)*4*t*(1-t);
+  const flip=Math.cos(turn*t+i*Math.PI);
+  return <g key={i} opacity={ease(t,0,.09)*(1-ease(t,.89,1))} transform={`translate(${x} ${y}) rotate(${-20-340*t+i*14}) scale(${.18+1.02*Math.abs(flip)} 1.2)`}>
+   <rect x="-13" y="-18" width="26" height="36" rx="4" fill={flip>0?'#fff0c5':'#8e244b'} stroke="#8d5021" strokeWidth="2"/>
+   <rect x="-10" y="-15" width="20" height="30" rx="2" fill="none" stroke="#eab555" strokeWidth="1.5"/>
+   <path d="M0-11L7 0L0 11L-7 0Z" fill={flip>0?'#a22849':'#ffdd8d'}/>
+  </g>;
  })}</>;
 }
 
 function StoryDetails({id,progress,variation}:{id:number;progress:number;variation:number}){
+ if(id===91)return <StarCrown p={progress}/>;
+ if(id===92)return <CrownJewels p={progress}/>;
+ if(id===93)return <GrimoireSpell p={progress}/>;
  if(id===162)return <ClockSong progress={progress} variation={variation}/>;
- if(id===163)return <>{[0,1,2].map(i=>{
-  const t=clamp((progress-.57-i*.065)/.28);
-  return <circle key={i} cx={46+11*i+7*Math.sin(t*4+i)} cy={190-67*t} r={2.8+t*1.5} stroke="#b0e3da" fill="#77b9cd" fillOpacity=".28" opacity={envelope(t)*.85}/>;
- })}</>;
- if(id===164)return null;
- const anchors:Record<number,number[][]>={90:[[176,245],[192,238],[209,245]],91:[[280,102],[246,68],[208,49]],92:[[109,248],[191,267],[274,248]],93:[[213,284],[246,266],[270,241]]};
- const points=anchors[id];if(!points)return null;
+ if(id===163)return <TidalRelease p={progress}/>;
+ if(id===164)return <CardCascade p={progress}/>;
+ if(id!==90)return null;
+ const points=[[176,245],[192,238],[209,245]];
  return <>{points.map(([x,y],i)=>{
-  const t=clamp((progress-(id===91?.46:.12)-i*.09)/.34);
-  const lift=id===90?48*t:id===93?18*t:0;
-  const size=(id===92?27:16)*(.68+.32*envelope(t));
-  return <g key={i} opacity={envelope(t)} transform={`translate(${x+(id===90?(i-1)*18*t:0)} ${y-lift})`}><circle r={size*.68} fill={id===92?'#9bffe2':'#ffd078'} opacity=".22"/><image href={star} x={-size/2} y={-size/2} width={size} height={size}/></g>;
+  const t=clamp((progress-.12-i*.09)/.34);
+  const size=16*(.68+.32*envelope(t));
+  return <g key={i} opacity={envelope(t)} transform={`translate(${x+(i-1)*18*t} ${y-48*t})`}><circle r={size*.68} fill="#ffd078" opacity=".22"/><image href={star} x={-size/2} y={-size/2} width={size} height={size}/></g>;
  })}</>;
 }
 
@@ -121,45 +261,19 @@ function StoryDetails({id,progress,variation}:{id:number;progress:number;variati
 export function UltimateStoryProp({pose,behind=false}:{pose:UltimateSpritePose;behind?:boolean}){
  if(!pose)return null;
  const {prop,atlas,progress,variation,x,y,width,height}=pose;
- const drawProp=prop && behind===(atlas.id===163);
- if(behind&&!drawProp)return null;
- const fan=atlas.id===164&&progress!==undefined?envelope((progress-.21)/.58):0;
+ // Only the grasp passes behind the tentacle. The jellyfish is fully
+ // visible on approach and once it swims away.
+ const caught=atlas.id===163&&progress!==undefined&&progress>.29&&progress<.62;
+ const drawProp=prop&&behind===caught;
+ const curtain=behind&&atlas.id===92&&progress!==undefined;
+ if(behind&&!drawProp&&!curtain)return null;
+ const ambient=progress===undefined||atlas.id===90?1:1-.9*ease(progress,0,.18)*(1-ease(progress,.79,1));
  return <svg className="ultimate-story-prop" aria-hidden="true" pointerEvents="none" x={x} y={y} width={width} height={height} viewBox={`0 0 ${atlas.frameWidth} ${atlas.frameHeight}`}>
-  {!behind&&<CostumeAccents id={atlas.id} time={pose.motionTime} progress={progress}/>}
+  {curtain&&<AuroraCurtain p={progress}/>}
+  {!behind&&<g opacity={ambient}><CostumeAccents id={atlas.id} time={pose.motionTime} progress={progress}/></g>}
   {!behind&&progress!==undefined&&<StoryDetails id={atlas.id} progress={progress} variation={variation}/>}
   {drawProp&&<g opacity={prop.opacity} transform={`translate(${prop.x} ${prop.y}) rotate(${prop.angle}) scale(${1/prop.stretch} ${prop.stretch})`}>
-   {fan>0&&[-1,1].map(side=><image key={side} href={prop.url} transform={`translate(${side*fan*22} ${-12*fan}) rotate(${side*fan*36})`} width={prop.size} height={prop.size} x={-prop.size/2} y={-prop.size/2} opacity={fan}/>)}
    <image href={prop.url} x={-prop.size/2} y={-prop.size/2} width={prop.size} height={prop.size}/>
   </g>}
- </svg>;
-}
-
-/** Props are registered to the embroidery on the approved 512px costume canvas. */
-export function AdventCostumeStory({costume,time}:{costume:Costume;time:number}){
- const progress=(time%12000)/7200;
- if(progress>=1||time<=0)return null;
- const ease=(start:number,end:number)=>{
-  const t=clamp((progress-start)/(end-start));
-  return t*t*(3-2*t);
- };
- const fade=(start:number,end:number)=>ease(start,start+.08)*(1-ease(end-.08,end));
- const flight=ease(.2,.66);
- const rise=ease(.12,.32)*(1-ease(.80,.95));
- const lid=ease(.32,.49)*(1-ease(.66,.80));
- const bounce=envelope(ease(.49,.63))*.14+envelope(ease(.80,.87))*.07;
- return <svg x={costume.x} y={costume.y} width={costume.renderWidth} height={costume.renderHeight} viewBox="0 0 512 512" aria-hidden="true" pointerEvents="none">
- {costume.id===233?<><circle cx="127" cy="416" r={15+6*flight} fill="#ffd074" opacity={.45*fade(.04,.68)}/>
- {[1,2,3].map(i=>{
-  const t=ease(.2+i*.018,.66+i*.018);
-  return <path key={i} d={glint} fill="#fff1a7" stroke="#d38933" strokeWidth="1.5" opacity={fade(.2+i*.018,.66+i*.018)}
-   transform={`translate(${135.5+142*t-85*Math.sin(t*Math.PI)} ${420.5-357*t}) scale(${1-.2*i})`}/>;
- })}
- <image href={star} x={121+142*flight-85*Math.sin(flight*Math.PI)} y={406-357*flight} width="29" height="29" opacity={fade(.17,.75)}/>
- <circle cx="269" cy="57" r={12+9*ease(.64,.75)} fill="#ffe1a3" opacity={.52*fade(.62,.96)}/></>:
- <g opacity={fade(.04,.99)} transform={`translate(255 ${432-104*rise}) scale(${.5+.5*rise})`}>
- <image href="/seasonal/wool-gift-base.webp" x="-56" y="-42" width="112" height="90"/>
- {[-1,1].map((side,i)=>{const depart=ease(.43+i*.045,.68+i*.055);return <image key={side} href={star} x={-13+side*depart*39} y={-20-77*depart} width="26" height="26" opacity={fade(.43+i*.045,.79+i*.035)}/>;})}
- <g transform={`translate(${61*lid} ${-64*(lid+bounce)}) rotate(${32*lid+40*bounce})`}><image href="/seasonal/wool-gift-lid.webp" x="-60" y="-66" width="120" height="68"/></g>
- </g>}
  </svg>;
 }
