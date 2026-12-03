@@ -1,9 +1,9 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {usePrivacySettings} from '../components/PrivacyControls';
 import {QUIZ_THEMES,THEMES} from '../../lib/themes';
 import type {StatsMode} from '../../lib/stats';
-import type {summarize} from '../../lib/player-stats';
+import type {PersonalArchive,summarize} from '../../lib/player-stats';
 type Data=ReturnType<typeof summarize>&{allowed:boolean;hasKey:boolean;linked:boolean;linkedElsewhere:boolean;devices:number};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now());
 const before=(days:number)=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);};
@@ -30,10 +30,26 @@ function CategoryStats({themes,quiz}:{themes:Data['themes'];quiz:boolean}){
  </section>;
 }
 export default function PlayerStats({initialMode}:{initialMode:StatsMode}){
- const privacy=usePrivacySettings(),[mode,setMode]=useState<StatsMode>(initialMode),[data,setData]=useState<Data|null>(null),[from,setFrom]=useState(before(29)),[to,setTo]=useState(today()),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[pending,setPending]=useState<any>(null),[confirmDelete,setConfirmDelete]=useState(false),[keyIn,setKeyIn]=useState(''),[keyOut,setKeyOut]=useState('');const input=useRef<HTMLInputElement>(null),serial=useRef(0);
- async function load(){const request=++serial.current;setLoading(true);setError('');try{const r=await fetch(`/api/player-stats?from=${from}&to=${to}&mode=${mode}`,{cache:'no-store'});const d=await r.json() as Data&{error?:string};if(!r.ok)throw Error(d.error||'Chargement impossible.');if(request===serial.current)setData(d);}catch(e){if(request===serial.current)setError((e as Error).message);}finally{if(request===serial.current)setLoading(false);}}
- useEffect(()=>{void load();return()=>{serial.current++;};},[from,to,mode,privacy?.choice]);
- async function act(action:string,extra:Record<string,unknown>={}){setBusy(true);setError('');setNotice('');try{const r=await fetch('/api/player-stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const d=await r.json() as {error?:string;key?:string};if(!r.ok)throw Error(d.error||'Opération impossible.');if(d.key)setKeyOut(d.key);if(action==='unlink-key')setKeyOut('');if(action==='import-key')setKeyIn('');setPending(null);setNotice(action==='create-key'?'Clé créée. Garde-la pour retrouver cet historique sur un autre appareil.':action==='export-key'?'Clé prête à copier ou à télécharger.':action==='import-key'?'Clé importée. Les statistiques des appareils associés sont regroupées ici.':action==='unlink-key'?'Navigateur dissocié. Son historique reste accessible depuis ce navigateur.':'Import terminé. Les entrées déjà présentes ne sont pas comptées deux fois.');await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ const privacy=usePrivacySettings(),[mode,setMode]=useState<StatsMode>(initialMode),[data,setData]=useState<Data|null>(null),[from,setFrom]=useState(before(29)),[to,setTo]=useState(today()),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[pending,setPending]=useState<PersonalArchive|null>(null),[confirmDelete,setConfirmDelete]=useState(false);const input=useRef<HTMLInputElement>(null),serial=useRef(0);
+ const load=useCallback(async(signal?:AbortSignal)=>{
+  const request=++serial.current;
+  const current=()=>!signal?.aborted&&request===serial.current;
+  setLoading(true);setError('');
+  try{
+   const response=await fetch(`/api/player-stats?from=${from}&to=${to}&mode=${mode}`,{cache:'no-store',signal});
+   const result=await response.json() as Data&{error?:string};
+   if(!response.ok)throw Error(result.error||'Chargement impossible.');
+   if(current())setData(result);
+  }catch(e){if(current())setError((e as Error).message);}
+  finally{if(current())setLoading(false);}
+ },[from,to,mode]);
+ useEffect(()=>{
+  // Group rapid date changes and cancel the previous period before showing its records.
+  const controller=new AbortController();
+  const timer=window.setTimeout(()=>void load(controller.signal),100);
+  return()=>{window.clearTimeout(timer);controller.abort();};
+ },[load,privacy?.choice]);
+ async function act(action:string,extra:Record<string,unknown>={}){setBusy(true);setError('');setNotice('');try{const r=await fetch('/api/player-stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const d=await r.json() as {error?:string;key?:string};if(!r.ok)throw Error(d.error||'Opération impossible.');setPending(null);setNotice(action==='create-key'?'Clé créée. Garde-la pour retrouver cet historique sur un autre appareil.':action==='export-key'?'Clé prête à copier ou à télécharger.':action==='import-key'?'Clé importée. Les statistiques des appareils associés sont regroupées ici.':action==='unlink-key'?'Navigateur dissocié. Son historique reste accessible depuis ce navigateur.':'Import terminé. Les entrées déjà présentes ne sont pas comptées deux fois.');await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function download(){setBusy(true);setError('');try{const r=await fetch('/api/player-stats?export=1',{cache:'no-store'});if(!r.ok){const d=await r.json() as {error?:string};throw Error(d.error||'Export impossible.');}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Kikalmo_mes_statistiques.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function preview(file?:File){setError('');setPending(null);if(!file)return;try{if(file.size>3000000)throw Error('La sauvegarde ne doit pas dépasser 3 Mo.');const archive=JSON.parse(await file.text());if(archive.format!=='kikalmo-personal-stats'||archive.version!==1||![archive.events,archive.sessions,archive.daily].every(Array.isArray))throw Error('Sélectionne un export de statistiques Kikalmo.');setPending(archive);}catch(e){setError((e as Error).message);}finally{if(input.current)input.current.value='';}}
  async function erase(){setBusy(true);setError('');try{const r=await fetch('/api/player-stats',{method:'DELETE'});if(!r.ok)throw Error('L’effacement n’a pas pu être terminé. Réessaie.');setConfirmDelete(false);setNotice('Historique statistique effacé. Les prochaines parties pourront créer de nouvelles statistiques tant que leur collecte reste acceptée sur les appareils concernés.');await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}

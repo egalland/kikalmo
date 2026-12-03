@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {useEffect,useId,useRef,useState} from 'react';
 import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
@@ -71,10 +72,10 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
   </div>;
  }
  if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
- if(badge.category==='Kikalmo') return <div className="badge-rooms"><a href="/#room-directory-title">Choisir un salon Kikalmo</a></div>;
+ if(badge.category==='Kikalmo') return <div className="badge-rooms"><Link href="/#room-directory-title">Choisir un salon Kikalmo</Link></div>;
  if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
- if(badge.category==='Quiz') return <div className="badge-rooms"><a href="/quiz#room-directory-title">Choisir un salon Quiz</a></div>;
- if(badge.category==='Mot du jour') return <div className="badge-rooms"><a href="/#mot-du-jour">Accéder au Mot du jour</a></div>;
+ if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
+ if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
  if(badge.id==='avent') return <div className="badge-rooms"><a href="/avent">Ouvrir le calendrier</a></div>;
  return null;
 }
@@ -211,7 +212,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
      <small>{numberFormat.format(room.games)} partie{room.games!==1?'s':''}{room.rounds>0&&' · '+accuracy(room)+' de réussite'}</small>
      <small>Record</small>
     </a>
-   </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <a href="/quiz">Découvrir les catégories</a></p>}
+   </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
   </section>}
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
@@ -254,7 +255,7 @@ export default function PlayerShowcase({query='',compact=false}:{query?:string;c
   if (!result.ok) throw new Error(body.error??'Enregistrement indisponible.');
   setData(prior=>prior?{...prior,...body}:prior);
  }
- if (error) return <section className="showcase-card showcase-status"><LockKeyhole size={23} aria-hidden="true"/><p>{error}</p><button type="button" onClick={retry}>Réessayer</button>{!compact&&<a href="/">Les salons</a>}</section>;
+ if (error) return <section className="showcase-card showcase-status"><LockKeyhole size={23} aria-hidden="true"/><p>{error}</p><button type="button" onClick={retry}>Réessayer</button>{!compact&&<Link href="/">Les salons</Link>}</section>;
  if (!data) return <p className="showcase-status" role="status">Chargement du profil…</p>;
  return <>{data.incomplete&&<p className="showcase-sync-note" role="status">Certains résultats sont momentanément indisponibles. <button type="button" onClick={retry}>Actualiser</button></p>}<ShowcaseContent compact={compact} data={data} onSave={save}/></>;
 }

@@ -1,6 +1,6 @@
 import {rankingURI} from './economy-modules.mjs';
 import {identityURI} from './account-modules.mjs';
-import {economyURI,dailyBankURI,calendarURI} from './economy-modules.mjs';
+import {economyURI,calendarURI} from './economy-modules.mjs';
 import ts from 'typescript';
 import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
