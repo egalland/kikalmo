@@ -12,9 +12,9 @@ console.log('Passed room switching: stale old-room expiry cannot clear a newly j
 const joinSource=source.slice(end,source.indexOf('async function saveProfile(',end));
 const compiledJoin=ts.transpileModule(joinSource,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 const ref=current=>({current});
-const modes=[],historyUpdates=[],pendingRequest=[];
+const modes=[],historyUpdates=[],pendingRequest=[],joiningRooms=[];
 const ctx={busy:false,joining:ref(false),active:ref('cinema'),profile:{name:'Test',avatar:{}},
- setBusy(){},setError(){},sound:false,session:ref(1),heardEmotes:ref(new Map()),heardSolves:ref(new Set(['previous'])),
+ setBusy(){},setError(){},setJoiningRoom:value=>joiningRooms.push(value),sound:false,session:ref(1),heardEmotes:ref(new Map()),heardSolves:ref(new Set(['previous'])),
  lastMessage:ref('draft'),lastPhase:ref('old'),countdown:ref('old'),snapshot:ref('old'),latest:ref(9),
  setAnswer(){},setFeedback(){},setQuizVerdict(){},setVerdict(){},setArt(){},setBurst(){},
  setQuizMode:value=>modes.push(value),setRoom(){},receive(){},
@@ -23,7 +23,7 @@ const ctx={busy:false,joining:ref(false),active:ref('cinema'),profile:{name:'Tes
 const join=new Function(...Object.keys(ctx),compiledJoin+';return join;')(...Object.values(ctx));
 const failed=join('quiz-mix');await join('quiz-mix');assert.equal(pendingRequest.length,1);
 pendingRequest[0].reject(Error('Salon indisponible'));await failed;
-assert.deepEqual(modes,[]);assert.equal(ctx.active.current,'cinema');assert.equal(ctx.snapshot.current,'old');
+assert.deepEqual(joiningRooms,['quiz-mix','']);assert.deepEqual(modes,[]);assert.equal(ctx.active.current,'cinema');assert.equal(ctx.snapshot.current,'old');
 const success=join('quiz-mix');pendingRequest[1].resolve({revision:1});await success;
-assert.deepEqual(modes,[true]);assert.equal(ctx.active.current,'quiz-mix');assert.equal(ctx.countdown.current,null);
+assert.deepEqual(joiningRooms,['quiz-mix','','quiz-mix','']);assert.deepEqual(modes,[true]);assert.equal(ctx.active.current,'quiz-mix');assert.equal(ctx.countdown.current,null);
 assert.equal(ctx.lastPhase.current,'');assert.equal(ctx.heardSolves.current,null);assert.equal(historyUpdates.length,1);

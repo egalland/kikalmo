@@ -1,6 +1,6 @@
 import {rankingURI} from './economy-modules.mjs';
 import ts from 'typescript';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import assert from 'node:assert/strict';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
@@ -42,7 +42,7 @@ assert.equal((await readStats(db,'2026-10-17','2026-10-17')).sessions.sessions,0
 const response=await stats.GET(req('/api/admin/stats?from=2026-10-17&to=2026-10-18','GET',null,{Cookie:cookie}));assert.equal(response.status,200);const body=await response.json();assert.equal(body.players,1);assert.ok(!JSON.stringify(body).includes('same-browser'));assert.equal(response.headers.get('Cache-Control'),'private, no-store');
 assert.equal((await stats.GET(req('/api/admin/stats?from=invalid','GET',null,{Cookie:cookie}))).status,400);
 const pdfResponse=await pdf.GET(req('/api/admin/export?from=2026-10-17&to=2026-10-18','GET',null,{Cookie:cookie}));assert.equal(pdfResponse.status,200);assert.equal(pdfResponse.headers.get('content-type'),'application/pdf');
-mkdirSync('/workspace/scratch/e31208938a97/qa-admin',{recursive:true});const bytes=Buffer.from(await pdfResponse.arrayBuffer());assert.equal(bytes.subarray(0,8).toString(),'%PDF-1.4');writeFileSync('/workspace/scratch/e31208938a97/qa-admin/stats-export.pdf',bytes);
+const bytes=Buffer.from(await pdfResponse.arrayBuffer());assert.equal(bytes.subarray(0,8).toString(),'%PDF-1.4');
 const empty=await readStats(db,'2026-01-01','2026-01-02');assert.equal(empty.players,0);assert.equal(empty.sessions.activeMs,0);assert.equal(empty.daily.length,0);assert.ok(statsPDF(empty).length>1000);
 const logout=await auth.DELETE(req('/api/admin/auth','DELETE'));assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
 // Visits are browser-bound, counted once per opening, and aggregated by Paris date.
@@ -65,7 +65,7 @@ assert.equal(quizMode.daily.length,0);assert.equal(quizMode.leaders.length,0);as
 assert.equal(quizMode.rooms.find(r=>r.room==='quiz-science').players,0,'Anonymous global games remain visible without a tracked session');
 const quizResponse=await stats.GET(req('/api/admin/stats?from=2026-10-17&to=2026-10-18&mode=quiz','GET',null,{Cookie:cookie}));assert.equal(quizResponse.status,200);assert.equal((await quizResponse.json()).totals.match_started.count,3);
 assert.equal((await stats.GET(req('/api/admin/stats?mode=bad','GET',null,{Cookie:cookie}))).status,400);
-const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');writeFileSync('/tmp/kikalmo-quiz-stats.pdf',quizPdf);
+const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');
 console.log('Passed global quiz stats: old rows, unique players across modes, sessions/time, anonymous games, legacy hint correction, visitors/daily scope, authenticated API and paginated quiz PDFs.');
 
 // Admin history uses the published archive, including days without participants.
