@@ -275,6 +275,10 @@
 @media (prefers-reduced-motion: reduce) { .badge-patch { transition: none; } }
 
 .badge-patch[data-art="daily-long"] { --badge-atlas: url('/branding/textile/badges-mot-du-jour-long.webp'); }
+.badge-patch[data-art="trex"] .badge-wool-art {
+ background-image: url('/branding/textile/badge-j-etais-la-avant.webp');
+ background-size: contain;
+}
 .badge-card .badge-reward-label {
  display: inline-flex;
  flex: none;

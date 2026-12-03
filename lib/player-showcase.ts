@@ -4,7 +4,7 @@ import {ownedAppearance} from './economy';
 import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {badgeProgress,cohort,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
+import {BADGES_LAUNCHED_AT,badgeProgress,cohort,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -174,7 +174,7 @@ async function results(db:D1Database,target:Target,now:number) {
  firstPlayed=Math.min(firstPlayed,matches[0]?.endedAt??Infinity,earliestRecordedRound??Infinity,
   earliestRoomReward??Infinity,dailyParticipationTime(firstRewardDay),dailyParticipationTime(firstDailyArchiveDay));
  for (const {day,startedAt,solvedAt} of days.values()) {
-  firstPlayed=Math.min(firstPlayed,dailyParticipationTime(day));
+  firstPlayed=Math.min(firstPlayed,startedAt>0?startedAt:dailyParticipationTime(day));
   if (!solvedAt) continue;
   solvedDays.add(day);
   if(startedAt>0) bestMs=Math.min(bestMs??Infinity,Math.max(0,solvedAt-startedAt));
@@ -191,6 +191,7 @@ async function results(db:D1Database,target:Target,now:number) {
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(foundCohort==='alpha'),beta:Number(foundCohort==='beta'),
+  'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
  });
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];

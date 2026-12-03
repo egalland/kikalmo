@@ -19,6 +19,7 @@ const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'Quiz',I
 const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
+const specialBadges=new Set<BadgeId>(BADGES.filter(badge=>badge.levels.length===1).map(badge=>badge.id));
 const visibilityLabels={private:'Moi seul',friends:'Mes amis',public:'Tout le monde'};
 
 function localCharacter(){
@@ -27,12 +28,13 @@ function localCharacter(){
 }
 
 function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
- const special=badge.id==='alpha'||badge.id==='beta';
+ const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
  const isLong=longRow!==undefined;
+ const art=badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=isLong?(tier?longRow*4+(tier-1):12+longRow):badgeSprite[badge.id]??0;
  const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
- return <span className="badge-patch" data-tier={special?undefined:tier} data-art={isLong?'daily-long':undefined} data-locked={tier===0} aria-hidden="true">
+ return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   <span className="badge-wool-art" style={{backgroundPosition}}/>
   {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
@@ -98,7 +100,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
  },[compact]);
  const pinIds=settings.pins;
- const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(b.id==='alpha'||b.id==='beta')-Number(a.id==='alpha'||a.id==='beta')||b.tier-a.tier).slice(0,3).map(b=>b.id))
+ const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
  const categories=['Tous','Kikalmo','Quiz','Mot du jour','Événements'];
  const metrics=mode==='daily'?

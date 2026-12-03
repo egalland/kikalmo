@@ -12,7 +12,7 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,cohort,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
+const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,cohort,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
@@ -159,8 +159,8 @@ test('Le premier Mot du jour lancé donne le badge historique, même sans répon
    assert.deepEqual(getCohort(await readShowcase(db,target,player)),[badge]);
    sql.prepare('DELETE FROM daily_players WHERE player=?').run(player);
    assert.deepEqual(getCohort(await readShowcase(db,target,player)),[badge]);
-   const credits=sql.prepare('SELECT delta FROM economy_ledger WHERE player=?').all(player);
-   assert.deepEqual(credits.map(row=>row.delta),[25]);
+   const credits=sql.prepare('SELECT delta FROM economy_ledger WHERE player=? ORDER BY id').all(player);
+   assert.deepEqual(credits.map(row=>row.delta),[25,25]);
   }
   for(const [source,expected] of [['live',1],['imported',0]]){
    const player=crypto.randomUUID(),hash=await playerHash(player),day='2026-11-30';
@@ -216,5 +216,34 @@ test('Le registre du Mot du jour conserve le podium et la première participatio
   assert.deepEqual(view.daily,{solved:1,streak:1,podiums:1,wins:1,bestMs:null});
   assert.equal(view.badges.find(b=>b.id==='alpha').tier,1);
   assert.equal(view.badges.find(b=>b.id==='beta').tier,0);
+ }finally{Date.now=originalNow;}
+});
+
+test('J’étais là avant utilise l’heure réelle pour le Mot du jour et coexiste avec Bêta',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ Date.now=()=>BADGES_LAUNCHED_AT+3600000;
+ try{
+  const day='2026-12-03';
+  const insert=sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,started_at,last_seen) VALUES(?,?,?,?,?,?,?,?)');
+  for(const [stamp,expected] of [[BADGES_LAUNCHED_AT-1,1],[BADGES_LAUNCHED_AT,0]]){
+   const player=crypto.randomUUID();
+   insert.run(day+':'+player,day,player,'Maille','{}','{}',stamp,stamp);
+   const target=await resolveShowcase(db,new URLSearchParams(),player);
+   const view=await readShowcase(db,target,player);
+   assert.equal(view.badges.find(b=>b.id==='j-etais-la-avant').tier,expected);
+   assert.equal(view.badges.find(b=>b.id==='beta').tier,1);
+   await readShowcase(db,target,player);
+   const prize=sql.prepare('SELECT delta FROM economy_ledger WHERE id=?')
+    .get('badge:v1:'+player+':j-etais-la-avant:1');
+   assert.equal(prize?.delta,expected?25:undefined);
+  }
+
+  const roomPlayer=crypto.randomUUID();
+  sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)')
+   .run(roomPlayer,'cinema','historique',BADGES_LAUNCHED_AT-1,1,1,'{}');
+  const target=await resolveShowcase(db,new URLSearchParams(),roomPlayer);
+  const view=await readShowcase(db,target,roomPlayer);
+  assert.equal(view.badges.find(b=>b.id==='j-etais-la-avant').tier,1);
  }finally{Date.now=originalNow;}
 });

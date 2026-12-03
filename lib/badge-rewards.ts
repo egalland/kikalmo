@@ -20,7 +20,7 @@ export function keepEarnedTiers(progress:BadgeProgress[], credited:Map<string,nu
  return progress.map(entry=>{
   const badge=badgeById.get(entry.id)!;
   // Alpha and Bêta track the earliest participation, including older evidence recovered later.
-  if(badge.levels.length===1) return entry;
+  if(badge.id==='alpha'||badge.id==='beta') return entry;
   const tier=Math.min(badge.levels.length,Math.max(entry.tier,credited.get(entry.id)??0));
   return tier>entry.tier?{...entry,tier,value:Math.max(entry.value,badge.levels[tier-1])}:entry;
  });
