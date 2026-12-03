@@ -350,29 +350,17 @@
  filter: drop-shadow(0 3px 2px #38281946);
 }
 
-/* Diamond uses the same illustration, with its own stitched bezel and faceted gem. */
-.badge-patch[data-tier="5"] {
- --badge-stitch: #08758c;
-}
+/* On room badges, dye only the knitted border. The subject keeps its own colours. */
+.badge-patch[data-tier="5"] { --badge-stitch: #08758c; }
 .badge-patch[data-tier="5"]:not([data-art]) {
  --badge-atlas: url('/branding/textile/badges-tricot-platine.webp');
 }
-.badge-patch[data-tier="5"]::before {
- content: "";
- grid-area: 1 / 1;
- width: 96%;
- aspect-ratio: 1;
- align-self: center;
- background: radial-gradient(circle, #e7fbfc 56%, transparent 58%), conic-gradient(#befcff, #3c94bc, #dbffff, #3c94bc, #befcff);
- box-shadow: 0 0 0 1px #277487, inset 0 0 0 2px #e2ffff, 0 2px 4px #0a425133;
- outline: 1px dashed #24637e;
- outline-offset: -5px;
- border-radius: 50%;
+.badge-patch[data-tier="5"]:not([data-art="room"]) .badge-wool-art {
+ filter: var(--diamond-yarn) drop-shadow(0 2px 2px #103d5261);
 }
-.badge-patch[data-tier="5"] .badge-wool-art,
-.badge-patch[data-tier="5"] .badge-room-frame { grid-area: 1 / 1; align-self: center; width: 87%; }
-.badge-patch[data-tier="5"][data-art="room"] .badge-wool-art { width: 64%; }
-.badge-gem { grid-area: 1 / 1; width: 34%; align-self: end; justify-self: end; filter: drop-shadow(0 2px 1px #123b4e52); }
+.badge-patch[data-tier="5"] .badge-room-frame {
+ filter: var(--diamond-border) drop-shadow(0 2px 2px #103d5261);
+}
 .showcase-featured .badge-patch[data-tier="5"] { --badge-stitch: #85f1ff; }
 .badge-card[data-tier="5"] { background: linear-gradient(135deg,#e3f8fa,#fbfffc 70%); border-color: #8bbfc5; }
 .badge-card[data-tier="5"] .badge-card-copy > span { color: #086478; font-weight: 800; }

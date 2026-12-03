@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useEffect,useId,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
@@ -37,7 +37,7 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
  const isLong=longRow!==undefined;
- // The atlases have four frames. Diamond adds its own cut gem and piping.
+ // Diamond dyes the existing fourth frame, keeping the same motif and atlas coordinates.
  const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
  const art=roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
@@ -45,12 +45,6 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
   <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>
-  {tier===5&&<svg className="badge-gem" viewBox="0 0 40 32">
-   <path d="M2 11 10 2h20l8 9-18 19Z" fill="#77e4f1" stroke="#135769" strokeWidth="3.5" strokeLinejoin="round"/>
-   <path d="M2 11h36L20 30Z" fill="#249fcb"/><path d="M12 11h16l-8 19Z" fill="#abf5ff"/>
-   <path d="m2 11 8-9 2 9 8-9 8 9 2-9 8 9Z" fill="#f5ffff"/>
-   <path d="M2 11h36M10 2l2 9 8 19 8-19 2-9" stroke="#fff" strokeWidth="1.2" fill="none"/>
-  </svg>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
  </span>;
 }
@@ -113,6 +107,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const [showAllBadges,setShowAllBadges]=useState(false);
  const collection=useRef<HTMLElement>(null);
  const badgeListId=useId();
+ const yarnId=useId();
  const unlocked=data.badges.filter(b=>b.tier>0);
  const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
  const masteredRooms=data.own?THEMES.filter(room=>!room.id.startsWith('quiz-')&&(data.badges.find(b=>b.id===room.id)?.value??0)>=5).map(room=>room.id):undefined;
@@ -158,7 +153,27 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   const pins=pinIds.includes(id)?pinIds.filter(value=>value!==id):[...pinIds,id];
   void save(pins);
  }
- return <div className="showcase-content">
+ const dyes={
+  '--diamond-yarn':`url("#${yarnId}")`,
+  '--diamond-border':`url("#${yarnId}-border")`,
+ } as CSSProperties;
+ return <div className="showcase-content" style={dyes}>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style={{position:'absolute'}}>
+   <defs>{[yarnId,yarnId+'-border'].map(id=><filter key={id} id={id} colorInterpolationFilters="sRGB">
+    {/* Map the stitch shading to ice blue. Mask violet yarn on multicolour emblems
+        to preserve their gold and ivory accents. Borders use the full gradient. */}
+    <feColorMatrix values={`.35 .65 0 0 0
+                            .35 .65 0 0 0
+                            .35 .65 0 0 0
+                            ${id===yarnId?'-1 -5 6 0 0':'0 0 0 1 0'}`}/>
+    <feComponentTransfer>
+     <feFuncR type="table" tableValues="0 .02 .07 .27 .69 1"/>
+     <feFuncG type="table" tableValues=".10 .38 .66 .84 .96 1"/>
+     <feFuncB type="table" tableValues=".22 .57 .82 .94 1 1"/>
+    </feComponentTransfer>
+    {id===yarnId&&<feComposite in2="SourceGraphic" operator="atop"/>}
+   </filter>)}</defs>
+  </svg>
   <header className="showcase-hero">
    <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
    <div className="showcase-person">
