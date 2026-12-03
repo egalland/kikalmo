@@ -311,3 +311,14 @@
  text-decoration: none;
 }
 .badge-rooms a:hover { background: #dce8da; text-decoration: underline; }
+
+.badge-patch[data-art="room"] { --badge-atlas: url('/branding/textile/badges-salons.webp'); }
+.badge-patch[data-art="room"] .badge-wool-art,
+.badge-room-frame { grid-area: 1 / 1; align-self: center; }
+.badge-patch[data-art="room"][data-locked="false"] .badge-wool-art { width: 73%; }
+.badge-room-frame {
+ width: 100%;
+ aspect-ratio: 1;
+ background: var(--badge-atlas) 0 0 / 400% 400% no-repeat;
+ filter: drop-shadow(0 3px 2px #38281946);
+}

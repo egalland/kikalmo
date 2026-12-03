@@ -12,10 +12,11 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,participatedInBeta,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
+const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
+const {THEMES}=await import(themesURI);
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
 const wardrobeURI=uri("export const ownedAppearance=async (db,player,avatar)=>avatar;");
 const {playerHash}=await import(analyticsURI);
@@ -282,4 +283,31 @@ test('Un joueur Alpha débloque Bêta grâce aux parties et défis de décembre 
    assert.deepEqual(amounts,expected?[25,25]:[25]);
   }
  }finally{Date.now=originalNow;}
+});
+
+test('Les écussons de salon créditent les bonnes réponses de leur seul salon, même archivées',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID();
+ const now=Date.now();
+ const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
+ const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const ids=THEMES.filter(theme=>!theme.id.startsWith('quiz-')).map(theme=>theme.id);
+ assert.deepEqual(ROOM_BADGES.map(b=>b.id).sort(),ids.toSorted());
+ for(const room of ids) match.run(player,room,'room-1',now-2000,1,1000,recap);
+ match.run(player,'animals','room-2',now-1000,1,1000,recap);
+ match.run(player,'animals','room-3',now,1,1000,recap);
+ match.run(player,'quiz-animals','quiz-1',now,1,1000,recap);
+ sql.prepare("DELETE FROM match_history WHERE room='animals' AND game='room-2'").run();
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const view=await readShowcase(db,target,player);
+ for(const room of ids){
+  const progress=view.badges.find(b=>b.id===room);
+  assert.deepEqual([progress.value,progress.tier],room==='animals'?[30,2]:[10,1],room);
+ }
+ assert.equal(view.quiz.correct,10);
+ const stored=await saveShowcase(db,player,{visibility:'public',history:true,pins:['animals']}, {name:'Maille',avatar:{}});
+ assert.deepEqual(stored.settings.pins,['animals']);
+ const idsPrefix='badge:v1:'+player+':animals:';
+ const credit=sql.prepare('SELECT delta FROM economy_ledger WHERE id>=? AND id<? ORDER BY id');
+ assert.deepEqual(credit.all(idsPrefix,idsPrefix.slice(0,-1)+';').map(row=>row.delta),[20,50]);
 });

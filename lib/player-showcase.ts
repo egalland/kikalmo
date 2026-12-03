@@ -4,7 +4,7 @@ import {ownedAppearance} from './economy';
 import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
+import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -193,8 +193,9 @@ async function results(db:D1Database,target:Target,now:number) {
  const playedRooms=[...stats.entries()].filter(([room,row])=>!room.startsWith('quiz-')&&row.correct>0);
  playedRooms.sort((a,b)=>b[1].correct-a[1].correct||a[0].localeCompare(b[0]));
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
+ const roomBadgeScores=Object.fromEntries(ROOM_BADGES.map(({id})=>[id,stats.get(id)?.correct??0]));
  const badges=badgeProgress({
-  habitue:words.games,chasseur:words.correct,salons:playedRooms.length,cinema:stats.get('cinema')?.correct,
+  ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:playedRooms.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),

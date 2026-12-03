@@ -27,15 +27,18 @@ function localCharacter(){
  catch {return null;}
 }
 
+const atlasPosition=(index:number)=>`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
+
 function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
  const isLong=longRow!==undefined;
- const art=badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
- const index=isLong?(tier?longRow*4+(tier-1):12+longRow):badgeSprite[badge.id]??0;
- const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
+ const roomArt=badge.category==='Salons'?badge.art:null;
+ const art=roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
+ const index=roomArt??(isLong?(tier?longRow*4+(tier-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  <span className="badge-wool-art" style={{backgroundPosition}}/>
+  {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+tier)}}/>}
+  <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>
   {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
 }
@@ -56,7 +59,7 @@ function BadgeRooms({badge,roomsSolved}:{badge:Badge;roomsSolved:string[]|undefi
    <div>{rooms.map(room=><a key={room.id} href={'/?room='+room.id} aria-label={'Rejoindre '+room.label}>{room.label}</a>)}</div>
   </div>;
  }
- if(badge.id==='cinema') return <div className="badge-rooms"><a href="/?room=cinema">Rejoindre Cinéma</a></div>;
+ if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
  if(badge.category==='Kikalmo') return <div className="badge-rooms"><a href="/#room-directory-title">Choisir un salon Kikalmo</a></div>;
  if(badge.category==='Quiz') return <div className="badge-rooms"><a href="/quiz#room-directory-title">Choisir un salon Quiz</a></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><a href="/#mot-du-jour">Accéder au Mot du jour</a></div>;
@@ -74,7 +77,7 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
   <details>
    <summary>Critères et récompenses <ChevronDown size={14} aria-hidden="true"/></summary>
-   <p>{badge.goal}</p>
+   <p>{badge.category==='Salons'?'Bonnes réponses dans le salon '+themeName(badge.id):badge.goal}</p>
    <ol className="badge-milestones" aria-label="Paliers et récompenses">
     {badge.levels.map((target,index)=><li data-earned={index<tier} aria-current={index+1===tier?true:undefined} key={target}>
      <span>{limited?'Récompense':TIERS[index]}</span>{!limited&&<b>{numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
@@ -102,7 +105,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const pinIds=settings.pins;
  const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
- const categories=['Tous','Kikalmo','Quiz','Mot du jour','Événements'];
+ const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements'];
  const metrics=mode==='daily'?
   [{label:'Mots résolus',value:data.daily.solved},{label:'Podiums',value:data.daily.podiums},{label:'Meilleur chrono',value:data.daily.bestMs===null?'—':dailyFinalDuration(data.daily.bestMs)},{label:'Record de jours d’affilée',value:data.daily.streak}]:
   [{label:'Parties terminées',value:data[mode].games},{label:mode==='quiz'?'Taux de réussite':'Bonnes réponses',value:mode==='quiz'?(data.quiz.rounds?Math.min(100,Math.round(100*data.quiz.correct/data.quiz.rounds))+' %':'—'):data.words.correct},

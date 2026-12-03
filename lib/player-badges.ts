@@ -1,11 +1,25 @@
 export const TIERS = ['Bronze', 'Argent', 'Or', 'Platine'] as const;
 
+const roomBadgeLevels=[10,30,75,150] as const;
+
+// Row order matches the four-column atlas of room illustrations.
+const roomBadgeSubjects=[
+ ['general','Le grand mélange'],['people','Voix célèbres'],['world','Tour du monde'],['animals','Drôles de bêtes'],
+ ['videogames','À vos manettes'],['series','Encore un épisode'],['food','À table !'],['music','Sur la bonne piste'],
+ ['characters','Têtes d’affiche'],['expressions','Façon de parler'],['objects','Sous votre nez'],['myths','Il était une légende'],
+] as const;
+
+export const ROOM_BADGES=[
+ {id:'cinema',title:'Salle obscure',art:null},
+ ...roomBadgeSubjects.map(([id,title],art)=>({id,title,art})),
+].map(badge=>({...badge,category:'Salons' as const,levels:roomBadgeLevels}));
+
 export const BADGES = [
  {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250]},
  {id:'chasseur', title:'Chasseur de mots', category:'Kikalmo', icon:'search', goal:'Bonnes réponses dans Kikalmo', levels:[10,50,250,1000]},
  {id:'salons', title:'Tour des salons', category:'Kikalmo', icon:'compass', goal:'Salons différents avec une bonne réponse', levels:[3,6,10,13]},
- {id:'cinema', title:'Salle obscure', category:'Kikalmo', icon:'film', goal:'Bonnes réponses dans le salon Cinéma', levels:[10,30,75,150]},
  {id:'sans-pause', title:'Sans pause', category:'Kikalmo', icon:'bolt', goal:'Bonnes réponses consécutives dans un même salon', levels:[3,5,8,12]},
+ ...ROOM_BADGES,
  {id:'quiz', title:'Quiz en série', category:'Quiz', icon:'bulb', goal:'Bonnes réponses en Quiz', levels:[10,50,250,1000]},
  {id:'sans-faute', title:'Sans faute', category:'Quiz', icon:'check', goal:'Bonnes réponses consécutives dans un même salon de quiz', levels:[3,5,8,12]},
  {id:'rendez-vous', title:'Rendez-vous du jour', category:'Mot du jour', icon:'calendar', goal:'Mots du jour résolus', levels:[3,10,30,100]},
