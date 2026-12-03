@@ -2,15 +2,16 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Settings2,Sparkles,WholeWord} from 'lucide-react';
-import {BADGES,TIERS,type Badge,type BadgeId,type BadgeProgress,type ProfileVisibility} from '../../lib/player-badges';
+import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress,type ProfileVisibility} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
 import type {Showcase,ShowcaseSettings} from '../../lib/player-showcase';
 import {THEMES} from '../../lib/themes';
 import Avatar from './Avatar';
+import {CurrencyIcon} from './Currency';
 
 // Row-major positions in the four-column knitted illustration atlas.
-const badgeSprite:Record<BadgeId,number>={
+const badgeSprite:Partial<Record<BadgeId,number>>={
  habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,quiz:5,'sans-faute':6,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
@@ -27,15 +28,41 @@ function localCharacter(){
 
 function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.id==='alpha'||badge.id==='beta';
- const index=badgeSprite[badge.id];
+ const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
+ const isLong=longRow!==undefined;
+ const index=isLong?(tier?longRow*4+(tier-1):12+longRow):badgeSprite[badge.id]??0;
  const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
- return <span className="badge-patch" data-tier={special?undefined:tier} data-locked={tier===0} aria-hidden="true">
+ return <span className="badge-patch" data-tier={special?undefined:tier} data-art={isLong?'daily-long':undefined} data-locked={tier===0} aria-hidden="true">
   <span className="badge-wool-art" style={{backgroundPosition}}/>
   {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
 }
 
-function BadgeCard({badge,progress,own,pinned,onPin,disabled}:{badge:Badge;progress:BadgeProgress;own:boolean;pinned:boolean;onPin:()=>void;disabled:boolean}){
+function BadgeReward({currency,amount}:{currency:BadgeCurrency;amount:number}){
+ return <span className="badge-reward-label" title={currency==='daily'?'Étoiles de laine':'Pièces de laine'}>
+  <CurrencyIcon currency={currency}/><span>+{numberFormat.format(amount)}</span>
+  <span className="badge-reward-unit">{currency==='daily'?' étoiles de laine':' pièces de laine'}</span>
+ </span>;
+}
+
+function BadgeRooms({badge,roomsSolved}:{badge:Badge;roomsSolved:string[]|undefined}){
+ if(badge.id==='salons'){
+  const rooms=THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!roomsSolved?.includes(theme.id));
+  if(!rooms.length) return null;
+  return <div className="badge-rooms">
+   <strong>{roomsSolved?'Salons à découvrir':'Salons Kikalmo'}</strong>
+   <div>{rooms.map(room=><a key={room.id} href={'/?room='+room.id} aria-label={'Rejoindre '+room.label}>{room.label}</a>)}</div>
+  </div>;
+ }
+ if(badge.id==='cinema') return <div className="badge-rooms"><a href="/?room=cinema">Rejoindre Cinéma</a></div>;
+ if(badge.category==='Kikalmo') return <div className="badge-rooms"><a href="/#room-directory-title">Choisir un salon Kikalmo</a></div>;
+ if(badge.category==='Quiz') return <div className="badge-rooms"><a href="/quiz#room-directory-title">Choisir un salon Quiz</a></div>;
+ if(badge.category==='Mot du jour') return <div className="badge-rooms"><a href="/#mot-du-jour">Accéder au Mot du jour</a></div>;
+ if(badge.id==='avent') return <div className="badge-rooms"><a href="/avent">Ouvrir le calendrier</a></div>;
+ return null;
+}
+
+function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge:Badge;progress:BadgeProgress;own:boolean;pinned:boolean;onPin:()=>void;disabled:boolean;roomsSolved?:string[]}){
  const limited=badge.levels.length===1;
  const {tier,value}=progress;
  const next=badge.levels[tier];
@@ -44,11 +71,14 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled}:{badge:Badge;progr
   <MedalPatch badge={badge} tier={tier}/>
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
   <details>
-   <summary>Critères <ChevronDown size={14} aria-hidden="true"/></summary>
+   <summary>Critères et récompenses <ChevronDown size={14} aria-hidden="true"/></summary>
    <p>{badge.goal}</p>
-   {!limited&&<ol className="badge-milestones" aria-label="Paliers">
-    {badge.levels.map((target,index)=><li data-earned={index<tier} key={target}><span>{TIERS[index]}</span><b>{numberFormat.format(target)}</b></li>)}
-   </ol>}
+   <ol className="badge-milestones" aria-label="Paliers et récompenses">
+    {badge.levels.map((target,index)=><li data-earned={index<tier} aria-current={index+1===tier?true:undefined} key={target}>
+     <span>{limited?'Récompense':TIERS[index]}</span>{!limited&&<b>{numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
+    </li>)}
+   </ol>
+   <BadgeRooms badge={badge} roomsSolved={roomsSolved}/>
   </details>
   {own&&(!limited||tier>0)&&<div className="badge-progress">
    {next&&!limited?<><progress max={next} value={value} aria-label={'Progression · '+badge.title}/><small>{numberFormat.format(value)} / {numberFormat.format(next)}</small></>:<small>{limited?'Obtenu':'Palier maximal'}</small>}
@@ -64,6 +94,9 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const [category,setCategory]=useState<string>('Tous');
  const collection=useRef<HTMLElement>(null);
  const unlocked=data.badges.filter(b=>b.tier>0);
+ useEffect(()=>{
+  if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
+ },[compact]);
  const pinIds=settings.pins;
  const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(b.id==='alpha'||b.id==='beta')-Number(a.id==='alpha'||a.id==='beta')||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
@@ -127,7 +160,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     {data.own&&!compact&&<a href="/statistiques?vue=parties">Tout mon historique</a>}
    </section>}
   </div>
-  <section className="showcase-card showcase-collection" ref={collection}>
+  <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
    <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
     {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
@@ -135,7 +168,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    <div className="showcase-badges">
     {data.badges.flatMap(progress=>{
      const badge=BADGES.find(item=>item.id===progress.id);
-     return badge&&(category==='Tous'||badge.category===category)?[<BadgeCard key={badge.id} badge={badge} progress={progress} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>]:[];
+     return badge&&(category==='Tous'||badge.category===category)?[<BadgeCard key={badge.id} badge={badge} progress={progress} roomsSolved={data.roomsSolved} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>]:[];
     })}
    </div>
    {!data.badges.some(b=>category==='Tous'||BADGES.find(item=>item.id===b.id)?.category===category)&&<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
@@ -152,7 +185,9 @@ export default function PlayerShowcase({query='',compact=false}:{query?:string;c
    const body=await response.json() as Showcase&{error?:string};
    if (!response.ok) throw new Error(body.error??'Profil indisponible.');
    const local=body.own&&!body.slug&&body.name==='Mon profil'?localCharacter():null;
+   if(controller.signal.aborted) return;
    setData(local?{...body,name:local.name,avatar:local.avatar}:body);
+   if(body.own) window.dispatchEvent(new Event('kikalmo-notifications-changed'));
   }).catch(reason=>{if (!controller.signal.aborted) setError(reason instanceof Error?reason.message:'Profil indisponible.');});
   return ()=>controller.abort();
  },[query,attempt]);

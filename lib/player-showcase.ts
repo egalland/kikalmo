@@ -1,9 +1,10 @@
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance} from './economy';
+import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {badgeProgress,cohort,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
+import {badgeProgress,cohort,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -13,7 +14,7 @@ export type Showcase = Identity & {
  own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; incomplete?:boolean;
  words:RoomStats & {bestRoom:string|null}; quiz:RoomStats;
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
- matches:PublicMatch[]|null;
+ matches:PublicMatch[]|null; roomsSolved?:string[];
 };
 type ShowcaseRow = {player:string;slug:string;visibility:ProfileVisibility;history:number;pins:string;name:string;avatar:string;firstPlayed:number|null};
 export type Target = {player:string; profile:ShowcaseRow|null};
@@ -102,6 +103,11 @@ function sumRooms(stats:Map<string,RoomStats>, quiz:boolean){
  return total;
 }
 
+function dailyParticipationTime(day:string|null|undefined) {
+ const time=day?Date.parse(day+'T12:00:00Z'):NaN;
+ return Number.isFinite(time)?time:Infinity;
+}
+
 async function results(db:D1Database,target:Target,now:number) {
  const player=target.player, hash=await playerHash(player), today=dailyDay(now);
  const queries=[
@@ -110,7 +116,7 @@ async function results(db:D1Database,target:Target,now:number) {
    UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
    WHERE player=? ORDER BY endedAt,game`).bind(player,player),
   db.prepare(`SELECT day,started_at AS startedAt,solved_at AS solvedAt FROM badge_days WHERE player=?
-   UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND tries>0`).bind(player,player),
+   UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND (tries>0 OR started_at>0)`).bind(player,player),
   db.prepare(`SELECT substr(id,7,10) AS day,delta AS reward FROM economy_ledger
    WHERE player=? AND currency='daily' AND delta IN (2,3,5) AND id GLOB 'daily:????-??-??:' || ?`).bind(player,player),
   db.prepare(`SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
@@ -130,8 +136,11 @@ async function results(db:D1Database,target:Target,now:number) {
    AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(player),
   db.prepare(`SELECT min(substr(id,7,10)) AS day FROM economy_ledger WHERE player=? AND currency='daily'
    AND id GLOB 'daily:????-??-??:' || ?`).bind(player,player),
+  // An import cannot change the date of an existing server-created daily record.
+  db.prepare(`SELECT min(day) AS day FROM personal_daily
+   WHERE player=? AND source='live' AND id=day||':'||?`).bind(hash,hash),
  ];
- const sections=['parties','défis','podiums crédités','anciennes statistiques','première manche','classements clos','première pièce','premier défi crédité','Avent'];
+ const sections=['parties','défis','podiums crédités','anciennes statistiques','première manche','classements clos','première pièce','premier défi crédité','anciens défis','Avent'];
  let incomplete=false;
  const sources=await Promise.allSettled([...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player)]);
  const data=sources.map((source,index)=>{
@@ -158,12 +167,13 @@ async function results(db:D1Database,target:Target,now:number) {
  const solvedDays=new Set(prizes.keys());
  let bestMs:number|null=null, firstPlayed=target.profile?.firstPlayed??Infinity;
  const firstRewardDay=(data[7][0] as {day:string|null}|undefined)?.day;
+ const firstDailyArchiveDay=(data[8][0] as {day:string|null}|undefined)?.day;
  const earliestRoomReward=(data[6][0] as {stamp:number|null}|undefined)?.stamp;
  const earliestRecordedRound=(data[4][0] as {stamp:number|null}|undefined)?.stamp;
  firstPlayed=Math.min(firstPlayed,matches[0]?.endedAt??Infinity,earliestRecordedRound??Infinity,
-  earliestRoomReward??Infinity,firstRewardDay?Date.parse(firstRewardDay+'T12:00:00Z'):Infinity);
+  earliestRoomReward??Infinity,dailyParticipationTime(firstRewardDay),dailyParticipationTime(firstDailyArchiveDay));
  for (const {day,startedAt,solvedAt} of days.values()) {
-  firstPlayed=Math.min(firstPlayed,startedAt>0?startedAt:Date.parse(day+'T00:00:00+01:00'));
+  firstPlayed=Math.min(firstPlayed,dailyParticipationTime(day));
   if (!solvedAt) continue;
   solvedDays.add(day);
   if(startedAt>0) bestMs=Math.min(bestMs??Infinity,Math.max(0,solvedAt-startedAt));
@@ -177,14 +187,26 @@ async function results(db:D1Database,target:Target,now:number) {
  const badges=badgeProgress({
   habitue:words.games,chasseur:words.correct,salons:playedRooms.length,cinema:stats.get('cinema')?.correct,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
-  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
+  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[9].length,
+  'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(foundCohort==='alpha'),beta:Number(foundCohort==='beta'),
  });
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
  });
- return {words:{...words,bestRoom:playedRooms[0]?.[0]??null},quiz,daily,badges,matches:recent,first,...(incomplete?{incomplete:true}:{})};
+ return {words:{...words,bestRoom:playedRooms[0]?.[0]??null},quiz,daily,badges,matches:recent,first,roomsSolved:playedRooms.map(([room])=>room),...(incomplete?{incomplete:true}:{})};
+}
+
+// The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
+// Paris date always prompts another check for rankings settled after midnight.
+export async function refreshBadgeRewards(db:D1Database,player:string,now=Date.now()) {
+ const checked=await db.prepare('SELECT checked_at AS time FROM badge_reward_checks WHERE player=?')
+  .bind(player).first<{time:number}>();
+ if(checked&&now-checked.time<900000&&dailyDay(checked.time)===dailyDay(now)) return;
+ const target={player,profile:await lookup(db,player)};
+ const data=await results(db,target,now);
+ if(!data.incomplete) await creditBadgeRewards(db,player,data.badges,now);
 }
 
 export async function readShowcase(db:D1Database,target:Target,viewer:string|undefined):Promise<Showcase>{
@@ -196,15 +218,25 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  });
  if (!own&&!current) throw invalid();
  const identity=current??{name:'Mon profil',avatar:cleanAvatar({})};
- const {first,...data}=await results(db,target,Date.now());
+ const now=Date.now();
+ const {first,...data}=await results(db,target,now);
+ if(own&&!data.incomplete) await creditBadgeRewards(db,target.player,data.badges,now).catch(error=>showcaseError('récompenses',error));
+ const credited=await creditedBadgeTiers(db,target.player).catch(error=>{
+  showcaseError('paliers acquis',error);
+  return new Map<string,number>();
+ });
+ const badges=keepEarnedTiers(data.badges,credited);
  const row=target.profile;
  if (own&&row&&first!==null&&(row.firstPlayed===null||first<row.firstPlayed)){
   await db.prepare('UPDATE player_showcases SET first_played=min(coalesce(first_played,?),?) WHERE player=?')
    .bind(first,first,target.player).run().catch(error=>showcaseError('date historique',error));
  }
- const settings:ShowcaseSettings=row?{visibility:row.visibility,history:!!row.history,pins:JSON.parse(row.pins)}:initial;
+ const pins:BadgeId[]=row?JSON.parse(row.pins):[];
+ const settings:ShowcaseSettings=row?{visibility:row.visibility,history:!!row.history,
+  pins:data.incomplete?pins:pins.filter(id=>badges.some(b=>b.id===id&&b.tier>0))}:initial;
  return {...data,...identity,own,slug:row?.slug??null,settings,
-  badges:own?data.badges:data.badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
+  badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
+  roomsSolved:own?data.roomsSolved:undefined,
   matches:own||settings.history?data.matches:null};
 }
 
@@ -217,7 +249,8 @@ export async function saveShowcase(db:D1Database,player:string,settings:Showcase
  if (!identity) return null;
  const data=await results(db,target,Date.now());
  const savedPins:BadgeId[]=target.profile?JSON.parse(target.profile.pins):[];
- if (settings.pins.some(id=>!data.badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
+ const badges=keepEarnedTiers(data.badges,await creditedBadgeTiers(db,player));
+ if (settings.pins.some(id=>!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
  const avatar=await ownedAppearance(db,player,identity.avatar);
  const slug=target.profile?.slug??crypto.randomUUID().replaceAll('-','');
  await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,?,?,?,?,?,?)

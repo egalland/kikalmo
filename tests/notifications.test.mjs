@@ -18,7 +18,8 @@ const route = source('app/api/notifications/route.ts')
  .replace("import { env } from 'cloudflare:workers';", 'const env = {DB:globalThis.notificationTestDB};')
  .replace("'../../../lib/account-identity'", JSON.stringify(identityURI))
  .replace("'../../../lib/admin-auth'", JSON.stringify(uri(source('lib/admin-auth.ts'))))
- .replace("'../../../lib/notifications'", JSON.stringify(notificationsURI));
+ .replace("'../../../lib/notifications'", JSON.stringify(notificationsURI))
+ .replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
 
 const sql = new DatabaseSync(':memory:');
 for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sql.exec(source('drizzle/' + file));
@@ -116,3 +117,16 @@ assert.deepEqual(await summary(firstDevice),{unreadCount:1},'a new request from 
 sql.prepare('INSERT INTO friend_blocks(owner,target) VALUES(?,?)').run(peer,owner);
 assert.deepEqual(await summary(firstDevice),{unreadCount:0});
 console.log('Verified Paris rollover, exact earned stars, duplicate settlement, guest/account privacy, scope of reads, cross-device receipts, stale invitations and 90-day reward history.');
+
+insertCredit.run('badge:v1:'+owner+':sans-manquer:2',owner,'daily',20,now);
+insertCredit.run('badge:v1:'+owner+':cinema:1',owner,'room',20,now);
+const badgeFeed=await feed(firstDevice);
+const badgeItems=badgeFeed.items.filter(item=>item.kind==='badge_reward');
+assert.deepEqual(badgeItems,[
+ {id:'badge:sans-manquer:2',kind:'badge_reward',badgeId:'sans-manquer',tier:2,currency:'daily',amount:20,read:false,createdAt:now},
+ {id:'badge:cinema:1',kind:'badge_reward',badgeId:'cinema',tier:1,currency:'room',amount:20,read:false,createdAt:now},
+]);
+assert.ok(!JSON.stringify(badgeFeed).includes(owner));
+assert.ok(!(await feed(peer)).items.some(item=>item.kind==='badge_reward'));
+assert.equal((await device(secondDevice)).unreadCount,2);
+assert.equal((await (await mark(secondDevice,badgeItems.map(item=>item.id))).json()).unreadCount,0);

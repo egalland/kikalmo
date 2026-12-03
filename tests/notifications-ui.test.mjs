@@ -40,6 +40,7 @@ function mount(responses, onBack) {
     react: hooks,
     './AccountProvider': {useAccount: () => ({ready:true, scope:'test-player'})},
     './Currency': {CurrencyIcon: () => null},
+    '../../lib/player-badges': {BADGES:[{id:'cinema',title:'Salle obscure',levels:[10,30,75,150]}],TIERS:['Bronze','Argent','Or','Platine']},
     '../notifications/notifications.css': {},
   };
   const listeners = {addEventListener() {}, removeEventListener() {}};

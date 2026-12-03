@@ -68,7 +68,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  const elapsed=data?.startedAt?Math.max(0,(data.solvedAt??clock)-data.startedAt):0;
  const theme=THEMES.find(t=>t.id===data?.theme);const pages=Math.max(1,Math.ceil((data?.total||0)/10));
  const category=data?.theme==='daily'?data?.category:theme?.label;
- return <div className="lobby-daily-feature"><div className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
+ return <div className="lobby-daily-feature"><div id="mot-du-jour" className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':undefined}>
    <CurrencyIcon currency="daily"/>

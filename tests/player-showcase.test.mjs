@@ -12,17 +12,19 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,cohort,badgeProgress,longestDailyStreak}=await import(badgesURI);
+const {ALPHA_END,BETA_END,cohort,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
 const wardrobeURI=uri("export const ownedAppearance=async (db,player,avatar)=>avatar;");
 const {playerHash}=await import(analyticsURI);
-const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase}=await import(load('lib/player-showcase.ts',{
+const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI)});
+const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards}=await import(load('lib/player-showcase.ts',{
  "'./advent'":JSON.stringify(adventURI),"'./analytics'":JSON.stringify(analyticsURI),
  "'./daily-ranking'":JSON.stringify(rankingURI),"'./profile'":JSON.stringify(profileURI),"'./economy'":JSON.stringify(wardrobeURI),
  "'./player-badges'":JSON.stringify(badgesURI),"'./themes'":JSON.stringify(themesURI),
+ "'./badge-rewards'":JSON.stringify(badgeRewardsURI),
 }));
 const {settleDailyStatement}=await import(economyURI);
 
@@ -137,4 +139,61 @@ test('Une source indisponible ou un ancien récapitulatif invalide n’empêche 
  assert.equal(view.matches[0].score,2100);
  assert.equal(view.matches[0].solved,0);
  assert.equal(view.badges.find(b=>b.id==='avent').tier,1);
+});
+
+test('Le premier Mot du jour lancé donne le badge historique, même sans réponse',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ Date.now=()=>Date.parse('2026-12-03T11:00:00Z');
+ try {
+  const cases=[
+   ['2026-11-30',ALPHA_END-1,'alpha'],
+   ['2026-12-01',ALPHA_END,'beta'],
+  ];
+  for (const [day,started,badge] of cases){
+   const player=crypto.randomUUID();
+   sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,started_at,last_seen) VALUES(?,?,?,?,?,?,?,?)')
+    .run(day+':'+player,day,player,'Maille','{}','{}',started,started);
+   const target=await resolveShowcase(db,new URLSearchParams(),player);
+   const getCohort=view=>view.badges.filter(b=>['alpha','beta'].includes(b.id)&&b.tier).map(b=>b.id);
+   assert.deepEqual(getCohort(await readShowcase(db,target,player)),[badge]);
+   sql.prepare('DELETE FROM daily_players WHERE player=?').run(player);
+   assert.deepEqual(getCohort(await readShowcase(db,target,player)),[badge]);
+   const credits=sql.prepare('SELECT delta FROM economy_ledger WHERE player=?').all(player);
+   assert.deepEqual(credits.map(row=>row.delta),[25]);
+  }
+  for(const [source,expected] of [['live',1],['imported',0]]){
+   const player=crypto.randomUUID(),hash=await playerHash(player),day='2026-11-30';
+   sql.prepare('INSERT INTO personal_daily VALUES(?,?,?,?,?,?,?)').run(hash,day+':'+hash,day,0,null,ALPHA_END-1,source);
+   const target=await resolveShowcase(db,new URLSearchParams(),player);
+   const view=await readShowcase(db,target,player);
+   assert.equal(view.badges.find(b=>b.id==='alpha').tier,expected);
+  }
+ } finally {Date.now=originalNow;}
+});
+
+test('Chaque palier rétroactif des badges de longue durée est crédité une fois',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ const start=Date.parse('2026-12-07T08:00:00Z');
+ Date.now=()=>start+240*86400000;
+ try{
+  const player=crypto.randomUUID();
+  const insert=sql.prepare('INSERT INTO badge_days(player,day,started_at,solved_at) VALUES(?,?,?,?)');
+  for(let i=0;i<150;i++){
+   const stamp=start+i*86400000;
+   insert.run(player,new Date(stamp).toISOString().slice(0,10),stamp,stamp+10000);
+  }
+  const target=await resolveShowcase(db,new URLSearchParams(),player);
+  await Promise.all([refreshBadgeRewards(db,player),refreshBadgeRewards(db,player)]);
+  const view=await readShowcase(db,target,player);
+  const progress=Object.fromEntries(view.badges.map(b=>[b.id,[b.value,b.tier]]));
+  assert.deepEqual(progress['saisons-des-mots'],[150,1]);
+  assert.deepEqual(progress['sans-manquer'],[150,4]);
+  assert.deepEqual(progress.semaines,[21,1]);
+  const rewards=sql.prepare("SELECT substr(id,47) AS award,delta FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*' ORDER BY award").all(player);
+  assert.deepEqual(rewards.filter(r=>r.award.startsWith('sans-manquer')).map(r=>r.delta),[10,20,40,80]);
+  assert.equal(rewards.length,15);
+  assert.equal(qualifyingDailyWeeks(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-10','2026-12-14']),0);
+ }finally{Date.now=originalNow;}
 });

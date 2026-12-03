@@ -170,3 +170,8 @@ export const badgeDays = sqliteTable('badge_days', {
  startedAt: integer('started_at').notNull(),
  solvedAt: integer('solved_at'),
 }, table => [primaryKey({columns: [table.player, table.day]})]);
+
+export const badgeRewardChecks = sqliteTable('badge_reward_checks', {
+ player: text('player').primaryKey(),
+ checkedAt: integer('checked_at').notNull(),
+});

@@ -273,3 +273,37 @@
  .showcase-header > nav { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .badge-patch { transition: none; } }
+
+.badge-patch[data-art="daily-long"] { --badge-atlas: url('/branding/textile/badges-mot-du-jour-long.webp'); }
+.badge-card .badge-reward-label {
+ display: inline-flex;
+ flex: none;
+ align-items: center;
+ gap: 3px;
+ margin-inline-start: auto;
+ white-space: nowrap;
+}
+.badge-reward-label .wool-token { width: 17px; height: 17px; flex: none; }
+.badge-reward-unit {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ overflow: hidden;
+ clip-path: inset(50%);
+ white-space: nowrap;
+}
+.badge-rooms { display: grid; gap: 5px; margin-top: 8px; }
+.badge-rooms > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge-rooms strong { font-size: .79rem; }
+.badge-rooms a {
+ width: fit-content;
+ padding: 5px 7px;
+ border: 1px solid #d5dacb;
+ border-radius: 6px;
+ background: #eaf0e6;
+ color: #355747;
+ font-size: .8rem;
+ line-height: 1.15;
+ text-decoration: none;
+}
+.badge-rooms a:hover { background: #dce8da; text-decoration: underline; }

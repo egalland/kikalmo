@@ -1,11 +1,13 @@
 import { playerHash } from './analytics';
 import { dailyDay } from './daily-ranking';
 import { REWARDS_FROM, settleDailyStatement } from './economy';
+import type {BadgeCurrency} from './player-badges';
 
 type NotificationBase = { id: string; createdAt: number; read: boolean };
 export type NotificationItem = NotificationBase & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
+  | { kind: 'badge_reward'; badgeId: string; tier: number; currency: BadgeCurrency; amount: number }
 );
 export type NotificationFeed = { view: string | null; items: NotificationItem[]; unreadCount: number };
 
@@ -15,6 +17,7 @@ export const notificationView = (player: string) => playerHash('notification-vie
 type EventRow = Omit<NotificationBase, 'read'> & { isRead: number } & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
+  | { kind: 'badge_reward'; day: null; stars: number; currency: BadgeCurrency }
 );
 
 const rewardHistoryDays = 90;
@@ -24,17 +27,23 @@ const dayMs = 86400000;
 // the private player token and must never be returned to a guest or signed-in browser.
 const visibleEvents = `WITH viewer(player, first_day, today) AS (VALUES (?, ?, ?)), events AS (
   SELECT 'friend:' || p.code || ':' || l.created_at AS id, 'friend_request' AS kind,
-    l.created_at AS createdAt, p.code, p.name, NULL AS day, NULL AS stars
+    l.created_at AS createdAt, p.code, p.name, NULL AS day, NULL AS stars, NULL AS currency
   FROM viewer v JOIN friend_links l ON l.recipient = v.player AND l.status = 'pending'
   JOIN friend_profiles p ON p.player = l.requester
   WHERE NOT EXISTS (SELECT 1 FROM friend_blocks b
     WHERE (b.owner = v.player AND b.target = l.requester) OR (b.owner = l.requester AND b.target = v.player))
   UNION ALL
   SELECT 'reward:' || substr(e.id, 7, 10), 'daily_reward', e.created_at,
-    NULL, NULL, substr(e.id, 7, 10), e.delta
+    NULL, NULL, substr(e.id, 7, 10), e.delta, e.currency
   FROM viewer v JOIN economy_ledger e ON e.player = v.player AND e.currency = 'daily'
     AND e.id >= 'daily:' || v.first_day || ':' AND e.id < 'daily:' || v.today || ':'
   WHERE e.delta > 0 AND e.item IS NULL AND e.id = 'daily:' || substr(e.id, 7, 10) || ':' || v.player
+  UNION ALL
+  SELECT 'badge:' || substr(e.id, length(v.player) + 11), 'badge_reward', e.created_at,
+    NULL, NULL, NULL, e.delta, e.currency
+  FROM viewer v JOIN economy_ledger e ON e.player = v.player
+    AND e.id >= 'badge:v1:' || v.player || ':' AND e.id < 'badge:v1:' || v.player || ';'
+  WHERE e.delta > 0 AND e.item IS NULL AND e.created_at >= unixepoch(v.first_day) * 1000
 )`;
 
 function eventParams(player: string, now: number): [string, string, string] {
@@ -88,6 +97,10 @@ export async function notificationFeed(db: D1Database, player?: string, now = Da
     ORDER BY e.createdAt DESC, e.id DESC`).bind(...params).all<EventRow>();
   const items: NotificationItem[] = rows.results.map(row => {
     const base = { id: row.id, createdAt: row.createdAt, read: !!row.isRead };
+    if (row.kind === 'badge_reward') {
+      const [,badgeId,tier]=row.id.split(':');
+      return { ...base, kind: row.kind, badgeId, tier:Number(tier), currency:row.currency, amount:row.stars };
+    }
     return row.kind === 'friend_request'
       ? { ...base, kind: row.kind, code: row.code, name: row.name }
       : { ...base, kind: row.kind, day: row.day, stars: row.stars };

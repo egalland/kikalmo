@@ -134,6 +134,13 @@
       "when": 1796276934536,
       "tag": "0018_player_showcases",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796280742367,
+      "tag": "0019_badge_rewards",
+      "breakpoints": true
     }
   ]
 }

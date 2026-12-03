@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { resolvePlayer, sessionToken } from '../../../lib/account-identity';
 import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
+import {refreshBadgeRewards,showcaseError} from '../../../lib/player-showcase';
 import { deviceNotificationSummary, notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +12,9 @@ export async function GET(request: Request) {
     const db = env.DB!;
     const player = await resolvePlayer(db, request);
     const params = new URL(request.url).searchParams;
+    if (player) {
+      await refreshBadgeRewards(db,player).catch(error=>showcaseError('récompenses',error));
+    }
     const result = params.get('summary') !== '1' ? await notificationFeed(db, player)
       : params.get('device') === '1' ? await deviceNotificationSummary(db, player) : await notificationSummary(db, player);
     if (env.KIKALMO_PUSH_PUBLIC_KEY && player && 'unreadCount' in result && result.unreadCount) {

@@ -12,9 +12,12 @@ export const BADGES = [
  {id:'chaque-jour', title:'Tous les jours', category:'Mot du jour', icon:'flame', goal:'Jours consécutifs avec un mot résolu', levels:[3,7,14,30]},
  {id:'podium', title:'Sur le podium', category:'Mot du jour', icon:'trophy', goal:'Places dans le top 3 final', levels:[1,5,15,40]},
  {id:'premiere-marche', title:'Première marche', category:'Mot du jour', icon:'crown', goal:'Premières places au classement final', levels:[1,3,10,25]},
+ {id:'saisons-des-mots', title:'Les saisons des mots', category:'Mot du jour', icon:'book', goal:'Mots du jour résolus au total', levels:[150,250,365,500]},
+ {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120]},
+ {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52]},
  {id:'avent', title:'Calendrier de l’Avent 2026', category:'Événements', icon:'gift', goal:'Cases de l’Avent 2026 ouvertes', levels:[1,6,12,24]},
- {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Première partie avant le 1er décembre 2026', levels:[1]},
- {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Première partie en décembre 2026', levels:[1]},
+ {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Première partie jouée ou premier Mot du jour lancé avant le 1er décembre 2026', levels:[1]},
+ {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Première partie jouée ou premier Mot du jour lancé en décembre 2026', levels:[1]},
 ] as const;
 
 export type BadgeId = typeof BADGES[number]['id'];
@@ -46,6 +49,29 @@ export function longestDailyStreak(days:string[]) {
   previous=stamp;
  }
  return best;
+}
+
+export function qualifyingDailyWeeks(days:Iterable<string>) {
+ const byMonday=new Map<number,number>();
+ const dayMs=86400000;
+ for(const day of new Set(days)) {
+  const stamp=Date.parse(day+'T00:00:00Z');
+  if(!Number.isFinite(stamp)) continue;
+  const weekday=(new Date(stamp).getUTCDay()+6)%7;
+  const monday=stamp-weekday*dayMs;
+  byMonday.set(monday,(byMonday.get(monday)??0)+1);
+ }
+ return [...byMonday.values()].filter(count=>count>=5).length;
+}
+
+export const longDailyBadgeArt={'saisons-des-mots':0,'sans-manquer':1,semaines:2} as const;
+export type BadgeCurrency='room'|'daily';
+
+// Keep credited amounts stable for each existing palier.
+export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amount:number}{
+ if(badge.levels.length===1) return {currency:'room',amount:25};
+ if(badge.category==='Mot du jour') return {currency:'daily',amount:(badge.id in longDailyBadgeArt?[10,20,40,80]:[5,10,20,40])[tier-1]??0};
+ return {currency:'room',amount:(badge.id==='avent'?[15,35,70,120]:[20,50,100,200])[tier-1]??0};
 }
 
 export type MatchOutcome = {room:string; game:string; endedAt:number; rank:number|null; score:number; outcomes:string; current:number};

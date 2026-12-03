@@ -1,8 +1,9 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCheck, ChevronLeft, MailOpen, UserRoundPlus } from 'lucide-react';
+import { CheckCheck, ChevronLeft, MailOpen, Medal, UserRoundPlus } from 'lucide-react';
 import type { NotificationFeed, NotificationItem } from '../../lib/notifications';
 import { useAccount } from './AccountProvider';
+import {BADGES,TIERS} from '../../lib/player-badges';
 import { CurrencyIcon } from './Currency';
 import '../notifications/notifications.css';
 
@@ -27,13 +28,19 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   onReply: (item: FriendRequest, action: 'accept' | 'decline') => void;
 }) {
   const isFriend = item.kind === 'friend_request';
+  const badge=item.kind==='badge_reward'?BADGES.find(entry=>entry.id===item.badgeId):undefined;
+  const badgeLabel=badge?.title??'Écusson';
+  const tierLabel=item.kind==='badge_reward'&&badge?.levels.length!==1?TIERS[item.tier-1]:undefined;
+  const readLabel=isFriend?'Marquer comme lue la demande de '+item.name
+    :item.kind==='daily_reward'?'Marquer comme lue la récompense du '+challengeDate.format(new Date(item.day+'T12:00:00Z'))
+      :'Marquer comme lu le badge '+badgeLabel;
   return <li className={'notification-card ' + (item.read ? 'is-read' : 'is-unread')}>
     <div className={'notification-emblem ' + (isFriend ? 'is-social' : 'is-reward')} aria-hidden="true">
-      {isFriend ? <UserRoundPlus size={24} /> : <CurrencyIcon currency="daily" />}
+      {isFriend ? <UserRoundPlus size={24} /> : item.kind==='badge_reward' ? <Medal size={24}/> : <CurrencyIcon currency="daily" />}
     </div>
     <div className="notification-content">
       <div className="notification-meta">
-        <span>{isFriend ? 'Reçue le ' : 'Crédité le '}<time dateTime={new Date(item.createdAt).toISOString()}>{when.format(item.createdAt)}</time></span>
+        <span>{isFriend ? 'Reçue le ' : item.kind==='badge_reward'?'Obtenu le ':'Crédité le '}<time dateTime={new Date(item.createdAt).toISOString()}>{when.format(item.createdAt)}</time></span>
         {!item.read && <span className="notification-new">Non lue</span>}
       </div>
       {isFriend ? <>
@@ -44,13 +51,17 @@ function NotificationCard({ item, busy, onRead, onReply }: {
           <button disabled={busy} onClick={() => onReply(item, 'decline')}
             aria-label={'Refuser la demande de ' + item.name}>Refuser</button>
         </div>
+      </> : item.kind==='badge_reward' ? <>
+        <h2>{badgeLabel}{tierLabel&&' · '+tierLabel}</h2>
+        <p>+{item.amount} {item.currency==='daily'?'étoiles':'pièces'} de laine</p>
+        <a href="/profil#ecussons">Voir mes écussons</a>
       </> : <>
         <h2>+{item.stars} {item.stars === 1 ? 'étoile de laine' : 'étoiles de laine'}</h2>
         <p>Mot du jour du <time dateTime={item.day}>{challengeDate.format(new Date(item.day + 'T12:00:00Z'))}</time></p>
       </>}
     </div>
     {!item.read && <button className="notification-read" disabled={busy} onClick={() => onRead([item.id])}
-      aria-label={isFriend ? 'Marquer comme lue la demande de ' + item.name : 'Marquer comme lue la récompense du ' + challengeDate.format(new Date(item.day + 'T12:00:00Z'))}
+      aria-label={readLabel}
       title="Marquer comme lue"><MailOpen size={17} aria-hidden="true" /></button>}
   </li>;
 }
@@ -192,7 +203,7 @@ function NotificationList({ onBack }: { onBack?: () => void }) {
       </> : <section className="notification-empty">
         <span className="notification-yarn" aria-hidden="true" />
         <h2>Aucune notification pour le moment</h2>
-        <p>Vous retrouverez ici vos demandes d’amis et les étoiles gagnées au mot du jour après minuit, heure de Paris.</p>
+        <p>Vous retrouverez ici vos demandes d’amis, vos nouveaux écussons et les étoiles gagnées au mot du jour.</p>
       </section>)}
     </div>
   </>;
