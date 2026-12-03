@@ -117,3 +117,24 @@ test('Les archives existantes produisent les écussons et le partage applique le
   assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM badge_matches').all()),/interne/);
  } finally {Date.now=originalNow;}
 });
+
+test('Une source indisponible ou un ancien récapitulatif invalide n’empêche pas d’ouvrir son profil',async()=>{
+ const {sql,db}=database();
+ const originalPrepare=db.prepare;
+ const player=crypto.randomUUID(),now=Date.now();
+ sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(player,'CCCCCCCCCCCCCCCC','Mailles', 'ancienne valeur',now);
+ sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)').run(player,'cinema','ancien',now-1000,2,2100,'{');
+ sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('advent:2026:1:'+player+':claim',player,'room',0,null,now);
+ db.prepare=function(query){
+  const stmt=originalPrepare(query);
+  if(query.includes('WITH days AS')) stmt.all=async()=>{throw new Error('D1_ERROR: timed out');};
+  return stmt;
+ };
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const view=await readShowcase(db,target,player);
+ assert.equal(view.name,'Mailles');
+ assert.equal(view.incomplete,true);
+ assert.equal(view.matches[0].score,2100);
+ assert.equal(view.matches[0].solved,0);
+ assert.equal(view.badges.find(b=>b.id==='avent').tier,1);
+});

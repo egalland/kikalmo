@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {Armchair,CalendarDays,Check,ChevronDown,Clapperboard,Compass,Copy,Crown,Flag,Flame,Gamepad2,Gift,Lightbulb,LockKeyhole,Medal,Search,Settings2,Sparkles,Trophy,WholeWord,Zap} from 'lucide-react';
+import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Settings2,Sparkles,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,type Badge,type BadgeId,type BadgeProgress,type ProfileVisibility} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
@@ -9,19 +9,29 @@ import type {Showcase,ShowcaseSettings} from '../../lib/player-showcase';
 import {THEMES} from '../../lib/themes';
 import Avatar from './Avatar';
 
-const icons={sofa:Armchair,search:Search,compass:Compass,film:Clapperboard,bolt:Zap,bulb:Lightbulb,check:Check,calendar:CalendarDays,flame:Flame,trophy:Trophy,crown:Crown,gift:Gift,flag:Flag};
+// Row-major positions in the four-column felt illustration atlas.
+const badgeSprite:Record<BadgeId,number>={
+ habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,quiz:5,'sans-faute':6,'rendez-vous':7,
+ 'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
+};
 const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'Quiz',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
 const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
 const visibilityLabels={private:'Moi seul',friends:'Mes amis',public:'Tout le monde'};
 
+function localCharacter(){
+ try {return parseProfile(localStorage.getItem(PROFILE_KEY));}
+ catch {return null;}
+}
+
 function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.id==='alpha'||badge.id==='beta';
- const Icon=icons[badge.icon];
+ const index=badgeSprite[badge.id];
+ const backgroundPosition=`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
  return <span className="badge-patch" data-tier={tier} data-special={tier&&special?badge.id:undefined} aria-hidden="true">
-  <Icon size={28} strokeWidth={2.2}/>
-  {special&&tier>0?<b>{badge.id==='alpha'?'α':'β'}</b>:<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
+  <span className="badge-wool-art" style={{backgroundPosition}}/>
+  {!special&&<i>{[1,2,3,4].map(level=><span key={level} data-earned={level<=tier}/>)}</i>}
  </span>;
 }
 
@@ -134,26 +144,27 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
 }
 
 export default function PlayerShowcase({query='',compact=false}:{query?:string;compact?:boolean}){
- const [data,setData]=useState<Showcase|null>(null),[error,setError]=useState('');
+ const [data,setData]=useState<Showcase|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
+ const retry=()=>{setError('');setData(null);setAttempt(value=>value+1);};
  useEffect(()=>{
   const controller=new AbortController();
   fetch('/api/profil'+query,{cache:'no-store',signal:controller.signal}).then(async response=>{
    const body=await response.json() as Showcase&{error?:string};
    if (!response.ok) throw new Error(body.error??'Profil indisponible.');
-   const local=body.own&&!body.slug&&body.name==='Mon profil'?parseProfile(localStorage.getItem(PROFILE_KEY)):null;
+   const local=body.own&&!body.slug&&body.name==='Mon profil'?localCharacter():null;
    setData(local?{...body,name:local.name,avatar:local.avatar}:body);
   }).catch(reason=>{if (!controller.signal.aborted) setError(reason instanceof Error?reason.message:'Profil indisponible.');});
   return ()=>controller.abort();
- },[query]);
+ },[query,attempt]);
  async function save(settings:ShowcaseSettings){
-  const character=parseProfile(localStorage.getItem(PROFILE_KEY));
+  const character=localCharacter();
   const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,character})});
   const body=await result.json() as Pick<Showcase,'slug'|'settings'|'name'|'avatar'>&{error?:string};
   if (!result.ok) throw new Error(body.error??'Enregistrement indisponible.');
   setData(prior=>prior?{...prior,...body}:prior);
  }
- if (error) return <section className="showcase-card showcase-status"><LockKeyhole size={23} aria-hidden="true"/><p>{error}</p>{!compact&&<a href="/">Les salons</a>}</section>;
+ if (error) return <section className="showcase-card showcase-status"><LockKeyhole size={23} aria-hidden="true"/><p>{error}</p><button type="button" onClick={retry}>Réessayer</button>{!compact&&<a href="/">Les salons</a>}</section>;
  if (!data) return <p className="showcase-status" role="status">Chargement du profil…</p>;
- return <ShowcaseContent compact={compact} data={data} onSave={save}/>;
+ return <>{data.incomplete&&<p className="showcase-sync-note" role="status">Certains résultats sont momentanément indisponibles. <button type="button" onClick={retry}>Actualiser</button></p>}<ShowcaseContent compact={compact} data={data} onSave={save}/></>;
 }
 

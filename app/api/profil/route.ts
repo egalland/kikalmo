@@ -2,7 +2,7 @@ import {env} from 'cloudflare:workers';
 import {resolvePlayer} from '../../../lib/account-identity';
 import {privateHeaders,sameOrigin} from '../../../lib/admin-auth';
 import {BADGES,profileVisibilities} from '../../../lib/player-badges';
-import {canSeeShowcase,readShowcase,resolveShowcase,saveShowcase,type ShowcaseSettings} from '../../../lib/player-showcase';
+import {canSeeShowcase,readShowcase,resolveShowcase,saveShowcase,showcaseError,type ShowcaseSettings} from '../../../lib/player-showcase';
 
 export const dynamic='force-dynamic';
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:privateHeaders});
@@ -15,7 +15,8 @@ export async function GET(req:Request) {
   if (!target && own && !viewer) return reply({error:'Joue une partie pour commencer à remplir ton profil.'},401);
   if (!target || !await canSeeShowcase(db,target,viewer)) return reply({error:'Ce profil est privé ou indisponible.'},404);
   return reply(await readShowcase(db,target,viewer));
- } catch {
+ } catch(error) {
+  showcaseError('lecture',error);
   return reply({error:'Le profil est momentanément indisponible.'},503);
  }
 }
@@ -42,7 +43,8 @@ export async function POST(req:Request) {
    ||!body.pins.every(id=>BADGES.some(b=>b.id===id))) return reply({error:'Réglages invalides.'},400);
   const saved=await saveShowcase(db,player,{visibility:body.visibility,history:body.history,pins:body.pins},body.character);
   return saved?reply(saved):reply({error:'Crée ton personnage et choisis des badges déjà obtenus.'},422);
- } catch {
+ } catch(error) {
+  showcaseError('enregistrement',error);
   return reply({error:'Les réglages n’ont pas pu être enregistrés.'},503);
  }
 }

@@ -10,7 +10,7 @@ type Identity = {name:string;avatar:Avatar};
 export type ShowcaseSettings = {visibility:ProfileVisibility;history:boolean;pins:BadgeId[]};
 export type PublicMatch = {room:string;endedAt:number;rank:number|null;score:number;solved:number;rounds:number};
 export type Showcase = Identity & {
- own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[];
+ own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; incomplete?:boolean;
  words:RoomStats & {bestRoom:string|null}; quiz:RoomStats;
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
  matches:PublicMatch[]|null;
@@ -25,6 +25,14 @@ const historyWindow=90*86400000;
 const roomInfo=new Map(THEMES.map(theme=>[theme.id,theme]));
 const initial:ShowcaseSettings={visibility:'private',history:true,pins:[]};
 const invalid=()=>new Error('Invalid public profile');
+
+export function showcaseError(section:string,error:unknown){
+ const messages=[error,error instanceof Error?error.cause:null]
+  .map(reason=>reason instanceof Error?reason.message:'').join(' ');
+ // The provider may include SQL or data in an error. Log only the failure category.
+ const reason=messages.match(/no such (?:table|column)|malformed JSON|SQLITE_[A-Z_]+|too (?:large|many)|timed? out|overloaded|reset|authorization/i)?.[0]??'unclassified';
+ console.error('Kikalmo · profil · '+section+' · '+reason);
+}
 
 export async function resolveShowcase(db:D1Database, query:URLSearchParams, viewer:string|undefined):Promise<Target|null>{
  const slug=query.get('id'), code=query.get('ami'), room=query.get('salon'), seat=query.get('joueur');
@@ -67,7 +75,9 @@ async function currentIdentity(db:D1Database,target:Target):Promise<Identity|nul
  const saved=target.profile??await db.prepare(`SELECT name,avatar FROM friend_profiles WHERE player=?
   UNION ALL SELECT name,avatar FROM (SELECT name,avatar FROM daily_players WHERE player=? ORDER BY day DESC LIMIT 1) LIMIT 1`).bind(target.player,target.player).first<{name:string;avatar:string}>();
  if (!saved) return null;
- return {name:saved.name,avatar:cleanAvatar(JSON.parse(saved.avatar))};
+ let avatar:unknown;
+ try {avatar=JSON.parse(saved.avatar);} catch {avatar=null;}
+ return {name:saved.name,avatar:cleanAvatar(avatar)};
 }
 
 type DayResult={day:string;startedAt:number;solvedAt:number|null};
@@ -75,7 +85,8 @@ type LegacyEvent={room:string;matches:number;wins:number;solved:number;rounds:nu
 type Settled={day:string;reward:number};
 const recapOutcomes=`coalesce((SELECT group_concat(outcome, ',') FROM (
  SELECT json_extract(value,'$.round') || ':' || coalesce(json_extract(value,'$.solved'),0) AS outcome
- FROM json_each(match_history.recap,'$.rounds') ORDER BY json_extract(value,'$.round')
+ FROM json_each(CASE WHEN json_valid(match_history.recap) THEN match_history.recap ELSE '{}' END,'$.rounds')
+ WHERE type='object' ORDER BY json_extract(value,'$.round')
  )), '')`;
 const blank=():RoomStats=>({games:0,wins:0,correct:0,rounds:0,streak:0});
 function sumRooms(stats:Map<string,RoomStats>, quiz:boolean){
@@ -93,7 +104,8 @@ function sumRooms(stats:Map<string,RoomStats>, quiz:boolean){
 
 async function results(db:D1Database,target:Target,now:number) {
  const player=target.player, hash=await playerHash(player), today=dailyDay(now);
- const data=await db.batch([
+ const queries=[
+
   db.prepare(`SELECT room,game,ended_at AS endedAt,rank,score,outcomes,0 AS current FROM badge_matches WHERE player=?
    UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
    WHERE player=? ORDER BY endedAt,game`).bind(player,player),
@@ -107,25 +119,36 @@ async function results(db:D1Database,target:Target,now:number) {
    WHERE player=? AND source='live' AND at<? GROUP BY room`).bind(hash,archiveStart),
   db.prepare(`SELECT min(at) AS stamp FROM personal_events WHERE player=? AND source='live'
    AND kind IN ('round_participation','guess_correct','guess_incorrect','match_score')`).bind(hash),
-  db.prepare(`WITH days AS (SELECT day FROM daily_players WHERE player=? AND solved_at IS NOT NULL AND day<?),
-   ranked AS (SELECT player,day,ROW_NUMBER() OVER (PARTITION BY day ORDER BY ${DAILY_RANK_ORDER}) AS place
-    FROM daily_players WHERE day IN (SELECT day FROM days) AND solved_at IS NOT NULL AND tries>0)
+  db.prepare(`WITH days AS (SELECT day AS closed_day FROM daily_players WHERE player=? AND solved_at IS NOT NULL AND day<?),
+   ranked AS (SELECT all_players.player,all_players.day,ROW_NUMBER() OVER (PARTITION BY all_players.day ORDER BY ${DAILY_RANK_ORDER}) AS place
+    FROM days JOIN daily_players AS all_players
+      ON all_players.id>=days.closed_day||':' AND all_players.id<days.closed_day||';'
+    WHERE solved_at IS NOT NULL AND tries>0)
    SELECT day, CASE place WHEN 1 THEN 5 WHEN 2 THEN 3 ELSE 2 END AS reward
    FROM ranked WHERE player=? AND place<=3`).bind(player,today,player),
   db.prepare(`SELECT min(created_at) AS stamp FROM economy_ledger WHERE player=? AND currency='room'
    AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(player),
   db.prepare(`SELECT min(substr(id,7,10)) AS day FROM economy_ledger WHERE player=? AND currency='daily'
    AND id GLOB 'daily:????-??-??:' || ?`).bind(player,player),
- ]);
- const matches=data[0].results as MatchOutcome[];
+ ];
+ const sections=['parties','défis','podiums crédités','anciennes statistiques','première manche','classements clos','première pièce','premier défi crédité','Avent'];
+ let incomplete=false;
+ const sources=await Promise.allSettled([...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player)]);
+ const data=sources.map((source,index)=>{
+  if(source.status==='fulfilled') return source.value;
+  showcaseError(sections[index],source.reason);
+  incomplete=true;
+  return [];
+ });
+ const matches=data[0] as MatchOutcome[];
  const days=new Map<string,DayResult>();
- for (const entry of data[1].results as DayResult[]) days.set(entry.day,entry);
+ for (const entry of data[1] as DayResult[]) days.set(entry.day,entry);
  const prizes=new Map<string,number>();
- for (const {day,reward} of [...data[5].results as Settled[],...data[2].results as Settled[]]) {
+ for (const {day,reward} of [...data[5] as Settled[],...data[2] as Settled[]]) {
   if(day<today) prizes.set(day,reward);
  }
  const stats=roomStats(matches);
- for (const row of data[3].results as LegacyEvent[]) {
+ for (const row of data[3] as LegacyEvent[]) {
   if (!roomInfo.has(row.room)) continue;
   const entry=stats.get(row.room)??blank();
   stats.set(row.room,{games:entry.games+row.matches,wins:entry.wins+row.wins,correct:entry.correct+row.solved,
@@ -134,9 +157,9 @@ async function results(db:D1Database,target:Target,now:number) {
  const words=sumRooms(stats,false), quiz=sumRooms(stats,true);
  const solvedDays=new Set(prizes.keys());
  let bestMs:number|null=null, firstPlayed=target.profile?.firstPlayed??Infinity;
- const firstRewardDay=(data[7].results[0] as {day:string|null}|undefined)?.day;
- const earliestRoomReward=(data[6].results[0] as {stamp:number|null}|undefined)?.stamp;
- const earliestRecordedRound=(data[4].results[0] as {stamp:number|null}|undefined)?.stamp;
+ const firstRewardDay=(data[7][0] as {day:string|null}|undefined)?.day;
+ const earliestRoomReward=(data[6][0] as {stamp:number|null}|undefined)?.stamp;
+ const earliestRecordedRound=(data[4][0] as {stamp:number|null}|undefined)?.stamp;
  firstPlayed=Math.min(firstPlayed,matches[0]?.endedAt??Infinity,earliestRecordedRound??Infinity,
   earliestRoomReward??Infinity,firstRewardDay?Date.parse(firstRewardDay+'T12:00:00Z'):Infinity);
  for (const {day,startedAt,solvedAt} of days.values()) {
@@ -154,25 +177,30 @@ async function results(db:D1Database,target:Target,now:number) {
  const badges=badgeProgress({
   habitue:words.games,chasseur:words.correct,salons:playedRooms.length,cinema:stats.get('cinema')?.correct,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
-  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:(await adventClaims(db,player)).length,
+  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   alpha:Number(foundCohort==='alpha'),beta:Number(foundCohort==='beta'),
  });
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
  });
- return {words:{...words,bestRoom:playedRooms[0]?.[0]??null},quiz,daily,badges,matches:recent,first};
+ return {words:{...words,bestRoom:playedRooms[0]?.[0]??null},quiz,daily,badges,matches:recent,first,...(incomplete?{incomplete:true}:{})};
 }
 
 export async function readShowcase(db:D1Database,target:Target,viewer:string|undefined):Promise<Showcase>{
  const own=target.player===viewer;
- const current=await currentIdentity(db,target);
+ const current=await currentIdentity(db,target).catch(error=>{
+  showcaseError('identité',error);
+  if (!own) throw error;
+  return null;
+ });
  if (!own&&!current) throw invalid();
  const identity=current??{name:'Mon profil',avatar:cleanAvatar({})};
  const {first,...data}=await results(db,target,Date.now());
  const row=target.profile;
  if (own&&row&&first!==null&&(row.firstPlayed===null||first<row.firstPlayed)){
-  await db.prepare('UPDATE player_showcases SET first_played=min(coalesce(first_played,?),?) WHERE player=?').bind(first,first,target.player).run();
+  await db.prepare('UPDATE player_showcases SET first_played=min(coalesce(first_played,?),?) WHERE player=?')
+   .bind(first,first,target.player).run().catch(error=>showcaseError('date historique',error));
  }
  const settings:ShowcaseSettings=row?{visibility:row.visibility,history:!!row.history,pins:JSON.parse(row.pins)}:initial;
  return {...data,...identity,own,slug:row?.slug??null,settings,
@@ -188,7 +216,8 @@ export async function saveShowcase(db:D1Database,player:string,settings:Showcase
   ? {name:supplied.name.trim(),avatar:cleanAvatar(supplied.avatar)}:null);
  if (!identity) return null;
  const data=await results(db,target,Date.now());
- if (settings.pins.some(id=>!data.badges.some(b=>b.id===id&&b.tier>0))) return null;
+ const savedPins:BadgeId[]=target.profile?JSON.parse(target.profile.pins):[];
+ if (settings.pins.some(id=>!data.badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
  const avatar=await ownedAppearance(db,player,identity.avatar);
  const slug=target.profile?.slug??crypto.randomUUID().replaceAll('-','');
  await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,?,?,?,?,?,?)
