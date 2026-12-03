@@ -45,6 +45,10 @@ assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),4500,'found
 assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),12600,'victory',true).atlas.mode,'reaction','A podium can replay its celebration after a short rest');
 const abyss=spriteProfile(costumePlacement(163));
 assert.equal(ultimateSpritePose(abyss,3000,'idle',true).atlas.mode,'idle');
+assert.equal(ultimateSpritePose(abyss,2601,'idle',true).frame,2,'Breathing continues beyond the first eight poses');
+assert.equal(ultimateSpritePose(abyss,4400+2601,'found',true).frame,2,'Breathing resumes after a single celebration');
+assert.equal(ultimateSpritePose(abyss,0,'preview',true).atlas.mode,'reaction','The shop can replay the gesture immediately');
+assert.equal(ultimateSpritePose(abyss,12500,'idle',true).frame,ultimateSpritePose(abyss,12499,'idle',true).frame,'A loop boundary must not reset an ongoing idle cycle');
 const grip=ultimateSpritePose(abyss,5250,'idle',true);
 assert.equal(grip.frame,3);
 assert.ok(grip.prop.opacity>.9&&grip.prop.x>=53&&grip.prop.x<=60&&grip.prop.stretch<.9,'The jellyfish meets the raised tentacle during the hold');

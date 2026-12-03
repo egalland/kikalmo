@@ -1,12 +1,12 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
 import UltimateSprite,{UltimateStoryProp,AdventCostumeStory} from './UltimateSprite';
-import {spriteProfile,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
+import {spriteUrls,spriteProfile,ultimateMotion,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt,{cosmeticHeadBounds} from './CosmeticArt';
 import {COSMETICS} from '../../lib/cosmetics';
-import {costumePlacement,costumeIdentityFit,costumeFeaturesTransform} from '../../lib/costumes';
+import {costumeAsset,costumePlacement,costumeIdentityFit,costumeFeaturesTransform} from '../../lib/costumes';
 import {facewearPlacement} from '../../lib/facewear';
 import {useEffect,useId,useRef,useState,useSyncExternalStore,type Ref} from 'react';
 import {cleanAvatar,PREMIUM_FACE_FORMS,type Avatar as AvatarData} from '../../lib/profile';
@@ -14,19 +14,89 @@ import {feltColor,puppetPose,EXPRESSION_LABELS} from '../../lib/puppet';
 import {puppetPlacement} from '../../lib/puppet-registration';
 import {morphology,outfitPlacement,accessoryTarget,premiumHairPlacement,PUPPET_STAGE} from '../../lib/puppet-morphology';
 
-const listeners=new Set<()=>void>();let timer:ReturnType<typeof setInterval>|undefined;let time=0;let motion:MediaQueryList|undefined;
-const zero=()=>0;const read=()=>time;const noSubscribe=()=>()=>{};
-function updateClock(){if(timer){clearInterval(timer);timer=undefined;}if(listeners.size&&!document.hidden&&!motion?.matches){time=performance.now();timer=setInterval(()=>{time=performance.now();listeners.forEach(f=>f());},100);}else if(motion?.matches){time=0;listeners.forEach(f=>f());}}
-function subscribe(listener:()=>void){listeners.add(listener);if(listeners.size===1){motion=window.matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('visibilitychange',updateClock);motion.addEventListener('change',updateClock);updateClock();}return()=>{listeners.delete(listener);if(!listeners.size){if(timer)clearInterval(timer);timer=undefined;document.removeEventListener('visibilitychange',updateClock);motion?.removeEventListener('change',updateClock);}};}
-export default function Avatar({value,className='',label,animated=true,effectsMotion=animated,emotion,sizing='uniform'}:{value?:AvatarData;className?:string;label?:string;animated?:boolean;effectsMotion?:boolean;emotion?:string;sizing?:'uniform'|'standard'}){
+const zero=()=>0;
+const noSubscribe=()=>()=>{};
+function animationClock(fps:number){
+ const listeners=new Set<()=>void>();
+ let time=0,previous=0,request=0,motion:MediaQueryList;
+ const interval=1000/fps;
+ function tick(now:number){
+  const delta=now-previous;
+  if(delta>=interval){
+   previous=now-delta%interval;
+   time=previous;
+   listeners.forEach(f=>f());
+  }
+  request=requestAnimationFrame(tick);
+ }
+ function update(){
+  cancelAnimationFrame(request);
+  if(motion.matches){time=0;listeners.forEach(f=>f());}
+  else if(!document.hidden){
+   time=previous=performance.now();
+   request=requestAnimationFrame(tick);
+  }
+ }
+ function subscribe(listener:()=>void){
+  listeners.add(listener);
+  if(listeners.size===1){
+   motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+   document.addEventListener('visibilitychange',update);
+   motion.addEventListener('change',update);
+   update();
+  }
+  return ()=>{
+   listeners.delete(listener);
+   if(!listeners.size){
+    time=0;
+    cancelAnimationFrame(request);
+    document.removeEventListener('visibilitychange',update);
+    motion.removeEventListener('change',update);
+   }
+  };
+ }
+ return {subscribe,read:()=>time};
+}
+// Keep ordinary portraits at their existing cadence even when a skin is moving.
+const portraits=animationClock(10),ultimates=animationClock(30);
+// Do not expose the rectangular face under an unloaded costume. Keep the
+// still illustration in place until both sprite sheets can be played through.
+function useCostumeImages(key:string|undefined,url:string|undefined,animate:boolean){
+ const [still,setStill]=useState<string>(),[sheets,setSheets]=useState<string>();
+ useEffect(()=>{
+  if(!key||!url)return;
+  let active=true;
+  const image=new Image();
+  image.onload=()=>{if(active)setStill(key);};
+  image.src=url;
+  if(animate){
+   const frames=spriteUrls(key).map(src=>{
+    const sheet=new Image();
+    sheet.src=src;
+    return sheet.decode();
+   });
+   if(frames.length)Promise.all(frames).then(()=>{if(active)setSheets(key);}).catch(()=>{/* Keep the still costume on network errors. */});
+  }
+  return ()=>{active=false;};
+ },[key,url,animate]);
+ return {ready:!!key&&sheets===key,showFace:!key||still===key||sheets===key};
+}
+export default function Avatar({value,className='',label,animated=true,effectsMotion=animated,previewAnimation=false,emotion,sizing='uniform'}:{value?:AvatarData;className?:string;label?:string;animated?:boolean;effectsMotion?:boolean;previewAnimation?:boolean;emotion?:string;sizing?:'uniform'|'standard'}){
  const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(true),ultimate=(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]));
  useEffect(()=>{if(!ultimate||!root.current||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{rootMargin:'80px'});observer.observe(root.current);return()=>observer.disconnect();},[ultimate]);
- const moving=visible&&(animated||effectsMotion&&ultimate),tick=useSyncExternalStore(moving?subscribe:noSubscribe,moving?read:zero,zero),seed=Array.from(id).reduce((sum,c)=>sum+c.charCodeAt(0),a.shape*11+a.hair*7),expression=emotion||'idle';
- const reaction=useRef({expression,at:tick});if(reaction.current.expression!==expression||reaction.current.at===0&&tick>0)reaction.current={expression,at:tick};
- const motionTime=tick>0?(expression==='idle'?tick+seed*37:Math.max(0,tick-reaction.current.at)):0,frame=puppetPose(a.premiumEyes===36?0:a.premiumEyes===37?2:a.premiumEyes===38?1:a.eyes,a.mouth,expression,tick,seed,animated&&tick>0);
- return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={expression} effectsMotion={effectsMotion&&visible} motionTime={motionTime} sizing={sizing} rootRef={root}/>;
+ const clock=ultimate&&effectsMotion?ultimates:portraits;
+ const moving=(!ultimate||visible)&&(animated||effectsMotion&&ultimate);
+ const tick=useSyncExternalStore(moving?clock.subscribe:noSubscribe,moving?clock.read:zero,zero);
+ const seed=Array.from(id).reduce((sum,c)=>sum+c.charCodeAt(0),a.shape*11+a.hair*7),expression=emotion||'idle';
+ const asset=ultimate?costumeAsset(a.costume,a.facewear):undefined;
+ const images=useCostumeImages(asset?.key,asset?.url,effectsMotion&&tick>0);
+ const play=effectsMotion&&moving&&tick>0&&(!ultimate||images.ready||a.costume===233||a.costume===234);
+ const reaction=useRef({expression,at:tick});
+ if(reaction.current.expression!==expression||reaction.current.at===0&&tick>0||previewAnimation&&!play)reaction.current={expression,at:tick};
+ const motionTime=tick>0?(expression==='idle'&&!previewAnimation?tick+seed*37+(a.costume??0)*431:Math.max(0,tick-reaction.current.at)):0,frame=puppetPose(a.premiumEyes===36?0:a.premiumEyes===37?2:a.premiumEyes===38?1:a.eyes,a.mouth,expression,tick,seed,animated&&tick>0);
+ return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={previewAnimation?'preview':expression} effectsMotion={play} showFace={images.showFace} motionTime={motionTime} sizing={sizing} rootRef={root}/>;
 }
-export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
+export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false,showFace=true,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;showFace?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
  const a=cleanAvatar(value),ultimate=!!a.costume&&(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number])),presetFilter=feltColor(a.color),color=presetFilter==='none'?'url(#'+id+'-yarn-tint)':presetFilter,m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep tint filters inside the cropped SVG viewport so adjacent atlas frames stay hidden.
  // Keep atlas coordinates intact while fetching only this character's animation strip.
@@ -95,8 +165,9 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {cap&&!shortHairUnderCap&&<clipPath id={id+'-hat-hair'}><path d={`M-32 ${m.forehead+46} Q128 ${m.forehead+26} 288 ${m.forehead+46} V360 H-32Z`}/></clipPath>}
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
+  <g transform={ultimate&&effectsMotion?ultimateMotion(a.costume!,motionTime,sprite?.progress):undefined}>
   {costume?<g className={ultimate?"ultimate-costume-frames":undefined}>
-   {!costume.integratedFacewear&&<>
+   {showFace&&!costume.integratedFacewear&&<>
    <defs><radialGradient id={id+'-hood-lining'} cx="50%" cy="58%" r="65%"><stop offset="0" stopColor="#49352a"/><stop offset=".65" stopColor="#30231c"/><stop offset="1" stopColor="#100d0b"/></radialGradient><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
     <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><UltimateSprite costume={costume} pose={sprite} filter={'url(#'+id+'-face-alpha)'} mask/></mask></defs>
    <defs><clipPath id={id+'-hood-face'}><rect x={fit!.clipX} y={fit!.clipY} width={fit!.clipWidth} height={fit!.clipHeight}/></clipPath></defs>
@@ -115,5 +186,6 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
 
   </g>:identity}
   <CosmeticArt id={a.adornment} shape={a.shape} body={frame.body} offsetY={adornmentOffset} costume={costume}/>
+  </g>
  </svg>;
 }
