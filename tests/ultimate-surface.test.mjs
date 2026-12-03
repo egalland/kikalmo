@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {readFileSync} from 'node:fs';
-import {renderPuppet,renderPuppetMarkup,puppetPose,costumePlacement,costumeIdentityFit,costumeFeaturesTransform,spriteProfile,ultimateSpritePose,spriteFrameIndex,phoenixFlight,ultimateMotion} from '../scripts/puppet-render.mjs';
+import {renderPuppet,renderPuppetMarkup,puppetPose,costumePlacement,costumeIdentityFit,costumeFeaturesTransform,spriteProfile,ultimateSpritePose,spriteFrameIndex,phoenixFlight} from '../scripts/puppet-render.mjs';
 const manifest=JSON.parse(readFileSync('lib/ultimate-sprites.json','utf8')),morphs=JSON.parse(readFileSync('lib/puppet-morphologies.json','utf8')).shapes;
 assert.equal(manifest.atlases.length,16);assert.equal(manifest.profiles.length,8);assert.equal(new Set(manifest.atlases.map(a=>a.id)).size,7);
 const forms=[...Array.from({length:6},(_,shape)=>({shape,sx:1,sy:1})),{shape:0,sx:1.2,sy:.88,id:80},{shape:2,sx:.81,sy:1.08,id:81},{shape:3,sx:1.16,sy:1.03,id:82},{shape:1,sx:1.16,sy:.92,id:83}];
@@ -45,27 +45,48 @@ assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),4500,'found
 assert.equal(ultimateSpritePose(spriteProfile(costumePlacement(162)),12600,'victory',true).atlas.mode,'reaction','A podium can replay its celebration after a short rest');
 const ids=[90,91,92,93,162,163,164,233,234],poseAtRest=puppetPose(0,0,'idle',0,0,false);
 assert.equal(phoenixFlight(undefined),undefined);
-assert.ok(phoenixFlight(.105).y>0&&phoenixFlight(.46).y<-60,'The phoenix crouches before leaving the ground');
 assert.ok(phoenixFlight(.46).spread>.99&&phoenixFlight(.97).spread===0);
 assert.equal([.37,.58,.78].filter(t=>phoenixFlight(t).stroke>.6).length,3,'Three distinct downstrokes');
-const signatures=new Set();
+// Ignore the changing cell within each atlas. Its outer placement and the
+// face registration must stay identical during idle, reaction and replay.
+function placement(svg,id){
+ const anchor=svg.match(/<g\b[^>]*data-ultimate-anchor="\d+"[^>]*>/)?.[0];
+ assert.ok(anchor?.includes(`data-ultimate-anchor="${id}"`),'Missing fixed anchor for '+id);
+ const face=svg.match(/<g\b[^>]*data-costume-face-fit="\d+"[^>]*>/)?.[0];
+ const group=svg.match(/<g\b[^>]*class="ultimate-costume-frames"[^>]*>/)?.[0];
+ const costume=svg.match(/<(?:svg|image)\b[^>]*class="puppet-costume(?: ultimate-sprite)?"[^>]*>/)?.[0];
+ assert.ok(group&&face&&costume,'Missing costume or face for '+id);
+ const bounds=costume.match(/\b(?:x|y|width|height|transform)="[^"]*"/g);
+ assert.ok(bounds?.length>=4);
+ return [svg.match(/<svg\b[^>]*viewBox="([^"]+)"/)[1],anchor,group,face,bounds];
+}
 for(const id of ids){
  const duration=id>=233?7200:4400;
- const samples=Array.from({length:61},(_,i)=>ultimateMotion(id,duration*i/60,i/60));
- assert.ok(samples.every(t=>!/(NaN|Infinity)/.test(t)),'Finite motion for '+id);
- assert.equal(samples.at(-1),ultimateMotion(id,duration,0),'No jump at the end of scene '+id);
- signatures.add(samples.join('|'));
+ for(const sizing of ['uniform','standard']){
+  const render=t=>renderPuppetMarkup({...base,costume:id},puppetPose(0,0,'idle',t,0,true),'anchor-'+id,'preview',180,sizing,t,true);
+  const rest=placement(render(duration+600),id),effects=new Set();
+  for(const t of [0,.12,.25,.38,.5,.63,.75,.88,1,1.2].map(p=>p*duration).concat(12600)){
+   const svg=render(t);
+   assert.doesNotMatch(svg,/NaN|Infinity/);
+   assert.match(svg,/data-frames="0,/, 'Breathing must not shift the head inside costume '+id);
+   assert.deepEqual(placement(svg,id),rest,`Costume ${id} moved in ${sizing} framing at ${t} ms`);
+   // These nested, non-interactive SVGs contain the local props, not the
+   // sprite cell. A fully frozen character must not satisfy this check.
+   for(const [layer] of svg.matchAll(/<svg\b[^>]*pointer-events="none"[^>]*>[\s\S]*?<\/svg>/g))effects.add(layer);
+  }
+  assert.ok(effects.size>=3,'Local effects must still animate for '+id);
+ }
  const still=renderPuppetMarkup({...base,costume:id},poseAtRest,'static-'+id,'preview',180,'uniform',duration/2,false);
  assert.doesNotMatch(still,/data-phoenix-wings|ultimate-story-prop|wool-gift-lid|data-sprite-frame/);
 }
-assert.equal(signatures.size,ids.length,'Each costume has its own choreography');
-// Sample between atlas changes as well. Only the moving vector layers are
-// needed here, so the per-frame check above remains the sole atlas decode.
-for(const sizing of ['uniform','standard']){
- for(let t=100;t<4400;t+=50){
-  const svg=renderPuppetMarkup({...base,costume:90},poseAtRest,'flight','preview',180,sizing,t,true);
-  if(t>1200&&t<3400)assert.match(svg,/data-phoenix-wings/);
-  await raster(svg.replace(/<image\b[^>]*\/>/g,''),'flight '+sizing+' at '+t);
+// Catch the tips of the wings, cards and ripples between atlas poses.
+// The full raster check above already covers the costume and prop images.
+for(const id of ids)for(const sizing of ['uniform','standard']){
+ const duration=id>=233?7200:4400;
+ for(let t=50;t<duration;t+=50){
+  const svg=renderPuppetMarkup({...base,costume:id},poseAtRest,'effects','preview',180,sizing,t,true);
+  if(id===90&&t>1200&&t<3400)assert.match(svg,/data-phoenix-wings/);
+  await raster(svg.replace(/<image\b[^>]*\/>/g,''),'effects '+id+' '+sizing+' at '+t);
  }
 }
 const abyss=spriteProfile(costumePlacement(163));

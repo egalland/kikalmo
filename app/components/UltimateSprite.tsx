@@ -207,8 +207,8 @@ function TidalRelease({p}:{p:number}){
    const t=clamp((p-start)/.33);
    if(t<=0||t>=1)return null;
    return <g key={start} transform={`translate(57 196) rotate(${i?20:-12})`} opacity={1-t} fill="none" stroke="#81e9db">
-    <ellipse rx={12+38*t} ry={6+20*t} strokeWidth="4"/>
-    <ellipse rx={8+30*t} ry={3+15*t} strokeWidth="2" stroke="#f4ffff"/>
+    <ellipse rx={12+28*t} ry={6+20*t} strokeWidth="4"/>
+    <ellipse rx={8+23*t} ry={3+15*t} strokeWidth="2" stroke="#f4ffff"/>
    </g>;
   })}
   {[0,1,2].map(i=>{
@@ -231,7 +231,7 @@ function CardCascade({p}:{p:number}){
  return <>{[0,1,2].map(i=>{
   const t=clamp((p-.12-i*.105)/.59);
   if(t<=0||t>=1)return null;
-  const x=299-214*t+30*Math.sin(turn*t),y=262-(232-i*4)*4*t*(1-t);
+  const x=299-214*t+30*Math.sin(turn*t),y=262-(214-i*4)*4*t*(1-t);
   const flip=Math.cos(turn*t+i*Math.PI);
   return <g key={i} opacity={ease(t,0,.09)*(1-ease(t,.89,1))} transform={`translate(${x} ${y}) rotate(${-20-340*t+i*14}) scale(${.18+1.02*Math.abs(flip)} 1.2)`}>
    <rect x="-13" y="-18" width="26" height="36" rx="4" fill={flip>0?'#fff0c5':'#8e244b'} stroke="#8d5021" strokeWidth="2"/>

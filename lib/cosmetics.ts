@@ -262,8 +262,8 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  160:{"title":"Au-delà du voile","description":"Robe cérémonielle turquoise et prune, capuche et tentacules de laine."},
  161:{"title":"Au-delà du voile","description":"Couronne spiralée violette, manteau nocturne et gemmes d’un autre monde."},
  162:{"title":"Les ultimes vivants","description":"Brocart ivoire et turquoise, haut-de-forme mécanique et horloge ouvragée au torse.","effect":"L’Horloger marque les deux coups du carillon. Les portes s’ouvrent et son coucou fait danser les notes."},
- 163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Le Monarque plonge pour attraper une méduse. Il la soulève et la relâche dans un tourbillon de bulles."},
- 164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"L’Arlequin bondit d’un côté à l’autre et fait tournoyer trois cartes au-dessus de sa tête."},
+ 163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Le Monarque attrape une méduse du bout de son tentacule. Il la soulève et la relâche dans un tourbillon de bulles."},
+ 164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"L’Arlequin jongle avec trois cartes qui tournoient au-dessus de sa tête."},
  200:{"title":"Les voyageurs du firmament","description":"Diadème argenté, petit globe bleu suspendu et détails orbitaux brodés."},
  201:{"title":"Les voyageurs du firmament","description":"Petit robot volant ivoire et turquoise, avec une lentille bleue et deux antennes."},
  202:{"title":"Les dunes d’épice","description":"Turban ivoire et indigo, fermoir de bronze et voile arrière."},
@@ -322,10 +322,10 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  81:{title:'Forme de collection',description:'Profil étiré, joues fines et grand front. Une silhouette élancée.'},
  82:{title:'Forme de collection',description:'Joues généreuses et menton en poire, avec une base plus ample.'},
  83:{title:'Forme de collection',description:'Mâchoire large, visage compact et angles arrondis bien marqués.'},
- 93:{title:'Personnel · Renard mage',description:'Capuche de renard roux, chapeau turquoise, broderies dorées et petit grimoire en laine.',effect:'Rune se penche sur son grimoire, trace un sceau de renard et libère sa lanterne magique.'},
- 90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Le Phénix prend son élan, déploie ses ailes de feu et s’envole. Trois battements plus tard, il se pose dans un cercle de braises.'},
- 91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Le Dragon vire sur l’aile. Deux constellations se dessinent et se rejoignent sur le cristal de son front.'},
- 92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Le Souverain s’élève dans une aurore boréale. Les joyaux de son manteau s’illuminent un à un jusqu’à sa couronne.'},
+ 93:{title:'Personnel · Renard mage',description:'Capuche de renard roux, chapeau turquoise, broderies dorées et petit grimoire en laine.',effect:'Du grimoire de Rune jaillit un sceau de renard qui libère une lanterne magique.'},
+ 90:{title:'Ultime · Feu solaire',description:'Plumes de laine écarlates, fil d’or, ailes sculptées et cœur d’ambre.',effect:'Le Phénix déploie ses ailes de feu, les bat trois fois puis les replie dans une pluie de braises.'},
+ 91:{title:'Ultime · Ciel vivant',description:'Écailles indigo, cornes dorées, cristaux violets et broderies d’argent.',effect:'Deux constellations se dessinent sur les ailes du Dragon et se rejoignent sur le cristal de son front.'},
+ 92:{title:'Ultime · Aurore royale',description:'Couronne de cristal, manteau en laine bleu nuit et gemmes boréales.',effect:'Une aurore boréale se déploie derrière le Souverain. Les joyaux de son manteau s’illuminent un à un jusqu’à sa couronne.'},
 };
 
 export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};

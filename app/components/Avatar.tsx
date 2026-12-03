@@ -1,9 +1,9 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
-import {PhoenixWings,PhoenixGround} from './PhoenixFlight';
+import {PhoenixWings} from './PhoenixFlight';
 import AdventCostumeStory from './AdventStory';
 import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
-import {phoenixFlight,spriteUrls,spriteProfile,ultimateMotion,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
+import {phoenixFlight,spriteUrls,spriteProfile,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt,{cosmeticHeadBounds} from './CosmeticArt';
@@ -98,8 +98,12 @@ export default function Avatar({value,className='',label,animated=true,effectsMo
  const motionTime=tick>0?(expression==='idle'&&!previewAnimation?tick+seed*37+(a.costume??0)*431:Math.max(0,tick-reaction.current.at)):0,frame=puppetPose(a.premiumEyes===36?0:a.premiumEyes===37?2:a.premiumEyes===38?1:a.eyes,a.mouth,expression,tick,seed,animated&&tick>0);
  return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={previewAnimation?'preview':expression} effectsMotion={play} showFace={images.showFace} motionTime={motionTime} sizing={sizing} rootRef={root}/>;
 }
-export function PuppetArt({value,frame,id,className='',label,expression='idle',effectsMotion=false,showFace=true,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;showFace?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
- const a=cleanAvatar(value),ultimate=!!a.costume&&(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number])),presetFilter=feltColor(a.color),color=presetFilter==='none'?'url(#'+id+'-yarn-tint)':presetFilter,m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
+export function PuppetArt({value,frame:pose,id,className='',label,expression='idle',effectsMotion=false,showFace=true,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;showFace?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
+ const a=cleanAvatar(value),ultimate=!!a.costume&&(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]));
+ // The costume has its own animated poses. Keep the head and attached
+ // accessories registered to the same body while the eyes and mouth react.
+ const frame=ultimate?{...pose,body:0}:pose;
+ const presetFilter=feltColor(a.color),color=presetFilter==='none'?'url(#'+id+'-yarn-tint)':presetFilter,m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep tint filters inside the cropped SVG viewport so adjacent atlas frames stay hidden.
  // Keep atlas coordinates intact while fetching only this character's animation strip.
  const art=(name:string,file:string,col:number,row:number,columns:number,rows:number,x=0,y=0,scaleX=1,scaleY=1,tint=false)=>{
@@ -168,8 +172,7 @@ export function PuppetArt({value,frame,id,className='',label,expression='idle',e
    {cap&&!shortHairUnderCap&&<clipPath id={id+'-hat-hair'}><path d={`M-32 ${m.forehead+46} Q128 ${m.forehead+26} 288 ${m.forehead+46} V360 H-32Z`}/></clipPath>}
    {a.premiumEyes&&<filter id={id+'-iris'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`${1-iris[0]} 0 0 0 ${iris[0]} 0 ${1-iris[1]} 0 0 ${iris[1]} 0 0 ${1-iris[2]} 0 ${iris[2]} 0 0 0 1 0`}/></filter>}
   </defs>
-  {flight&&sprite&&<PhoenixGround id={id} flight={flight} pose={sprite}/>}
-  <g transform={ultimate&&effectsMotion?ultimateMotion(a.costume!,motionTime,sprite?.progress):undefined}>
+  <g data-ultimate-anchor={ultimate?costume?.id:undefined}>
   {costume?<g className={ultimate?"ultimate-costume-frames":undefined}>
    {flight&&sprite&&<PhoenixWings id={id} flight={flight} pose={sprite}/>}
    {showFace&&!costume.integratedFacewear&&<>

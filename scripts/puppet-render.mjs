@@ -34,7 +34,7 @@ export {Avatar};
 export const {costumePlacement,costumeIdentityFit,costumeFeaturesTransform}=await import(costumes);
 export const {cosmeticHeadBounds}=await import(cosmeticArt);
 export const {puppetPose}=await import(puppet);
-export const {spriteProfile,ultimateSpritePose,spriteFrameIndex,phoenixFlight,ultimateMotion}=await import(spriteModel);
+export const {spriteProfile,ultimateSpritePose,spriteFrameIndex,phoenixFlight}=await import(spriteModel);
 const assets={};for(const name of ['body','eyes','mouth','parts'])assets[name]=(await sharp('public/puppets/'+name+'.webp').png().toBuffer()).toString('base64');
 const v2={};for(const name of ['heads','outfits','noses','neck','hair','tuft'])v2[name]=(await sharp('public/puppets/v2/'+name+'.webp').png().toBuffer()).toString('base64');
 const costumeImages={};for(const a of [...JSON.parse(readFileSync('lib/costume-assets.json','utf8')),...JSON.parse(readFileSync('lib/costume-mask-assets.json','utf8'))])costumeImages[a.key]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
