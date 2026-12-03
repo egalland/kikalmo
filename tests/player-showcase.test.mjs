@@ -21,17 +21,18 @@ const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{
 const wardrobeURI=uri("export const ownedAppearance=async (db,player,avatar)=>avatar;");
 const {playerHash}=await import(analyticsURI);
 const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI)});
-const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards}=await import(load('lib/player-showcase.ts',{
+const showcaseURI=load('lib/player-showcase.ts',{
  "'./advent'":JSON.stringify(adventURI),"'./analytics'":JSON.stringify(analyticsURI),
  "'./daily-ranking'":JSON.stringify(rankingURI),"'./profile'":JSON.stringify(profileURI),"'./economy'":JSON.stringify(wardrobeURI),
  "'./player-badges'":JSON.stringify(badgesURI),"'./themes'":JSON.stringify(themesURI),
  "'./badge-rewards'":JSON.stringify(badgeRewardsURI),
-}));
+});
+const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards}=await import(showcaseURI);
 const {settleDailyStatement}=await import(economyURI);
 
 function database(withPublicProfiles=true){
  const sql=new DatabaseSync(':memory:');
- for(const file of readdirSync('drizzle').filter(name=>name.endsWith('.sql')&&(withPublicProfiles||!name.startsWith('0020_'))).sort()) sql.exec(readFileSync('drizzle/'+file,'utf8'));
+ for(const file of readdirSync('drizzle').filter(name=>name.endsWith('.sql')&&(withPublicProfiles||name<'0020_')).sort()) sql.exec(readFileSync('drizzle/'+file,'utf8'));
  const db={
   async batch(statements){return Promise.all(statements.map(s=>s.query.trimStart().startsWith('INSERT')?s.run():s.all()));},
   prepare(query){
@@ -83,7 +84,8 @@ test('Les archives existantes produisent les écussons et le partage applique le
   assert.equal(await canSeeShowcase(db,self,other),true);
   const publicView=await readShowcase(db,self,undefined);
   assert.match(publicView.slug,/^[0-9a-f]{32}$/);
-  assert.equal(publicView.matches,null);
+  assert.equal(publicView.matches.length,5);
+  assert.equal(publicView.matches[0].room,'quiz-cinema');
   assert.equal(publicView.settings.visibility,'public');
   const mine=await readShowcase(db,self,player), progress=Object.fromEntries(mine.badges.map(b=>[b.id,b]));
   assert.equal(mine.matches.length,5);
@@ -98,15 +100,13 @@ test('Les archives existantes produisent les écussons et le partage applique le
   assert.equal(progress.cinema.tier,2);
   assert.ok(!JSON.stringify(mine).includes('interne'));
 
-  assert.equal(await saveShowcase(db,player,{visibility:'public',history:true,pins:['semaines']},null),null);
-  const saved=await saveShowcase(db,player,{visibility:'friends',history:false,pins:['alpha','avent']},null);
+  assert.equal(await saveShowcase(db,player,['semaines'],null),null);
+  const saved=await saveShowcase(db,player,['alpha','avent'],null);
   const query=new URLSearchParams({id:saved.slug});
   const found=await resolveShowcase(db,query,friend);
-  assert.equal(await canSeeShowcase(db,found,friend),false);
-  sql.prepare("INSERT INTO friend_links VALUES (?,?,'accepted',?)").run(player,friend,now);
   assert.equal(await canSeeShowcase(db,found,friend),true);
   const visitor=await readShowcase(db,found,friend);
-  assert.equal(visitor.matches,null);
+  assert.deepEqual(visitor.matches,mine.matches);
   assert.ok(visitor.badges.every(b=>b.tier>0&&b.value===0));
   assert.deepEqual(visitor.settings.pins,['alpha','avent']);
   assert.ok(!JSON.stringify(visitor).includes(player));
@@ -309,14 +309,14 @@ test('Les écussons de salon créditent les bonnes réponses de leur seul salon,
   assert.deepEqual([progress.value,progress.tier],room==='animals'?[30,2]:[10,1],room);
  }
  assert.equal(view.quiz.correct,10);
- const stored=await saveShowcase(db,player,{visibility:'public',history:true,pins:['animals']}, {name:'Maille',avatar:{}});
+ const stored=await saveShowcase(db,player,['animals'], {name:'Maille',avatar:{}});
  assert.deepEqual(stored.settings.pins,['animals']);
  const idsPrefix='badge:v1:'+player+':animals:';
  const credit=sql.prepare('SELECT delta FROM economy_ledger WHERE id>=? AND id<? ORDER BY id');
  assert.deepEqual(credit.all(idsPrefix,idsPrefix.slice(0,-1)+';').map(row=>row.delta),[20,50]);
 });
 
-test('La migration crée les profils publics et respecte les réglages déjà renseignés',async()=>{
+test('La migration publie les anciens profils et active le résumé des parties sans changer leurs liens',async()=>{
  const {sql,db}=database(false);
  const now=Date.now();
  const players=Object.fromEntries(['account','friend','daily','room','private'].map(key=>[key,crypto.randomUUID()]));
@@ -332,9 +332,10 @@ test('La migration crée les profils publics et respecte les réglages déjà re
   {id:players.room,name:'Salon',avatar:{},seen:now},
  ]}));
  const keptSlug='0123456789abcdef0123456789abcdef';
- sql.prepare("INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar) VALUES(?,?,'private',1,'[]','Privé','{}')")
+ sql.prepare("INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar) VALUES(?,?,'private',0,'[]','Privé','{}')")
   .run(players.private,keptSlug);
  sql.exec(readFileSync('drizzle/0020_public_player_profiles.sql','utf8'));
+ sql.exec(readFileSync('drizzle/0021_public_profile_history.sql','utf8'));
 
  for(const player of Object.values(players).filter(id=>id!==players.private)){
   const own=await resolveShowcase(db,new URLSearchParams(),player);
@@ -342,15 +343,47 @@ test('La migration crée les profils publics et respecte les réglages déjà re
   const target=await resolveShowcase(db,new URLSearchParams({id:own.profile.slug}),undefined);
   assert.equal(await canSeeShowcase(db,target,undefined),true);
   const data=await readShowcase(db,target,undefined);
-  assert.equal(data.matches,null);
+  assert.deepEqual(data.matches,[]);
+  assert.equal(data.settings.history,true);
   assert.ok(!JSON.stringify(data).includes(player));
  }
  const privateTarget=await resolveShowcase(db,new URLSearchParams({id:keptSlug}),undefined);
- assert.equal(privateTarget.profile.history,1);
- assert.equal(await canSeeShowcase(db,privateTarget,undefined),false);
+ assert.equal(privateTarget.profile.slug,keptSlug);
+ assert.deepEqual({...sql.prepare('SELECT visibility,history FROM player_showcases WHERE slug=?').get(keptSlug)},
+  {visibility:'public',history:1});
+ assert.equal(await canSeeShowcase(db,privateTarget,undefined),true);
 
  const after=crypto.randomUUID();
  daily.run(day+':'+after,day,after,'Nouveau','{}','{}',now,now);
  const owned=await resolveShowcase(db,new URLSearchParams(),after);
- assert.equal(owned.profile.visibility,'public');
+ assert.deepEqual({...sql.prepare('SELECT visibility,history FROM player_showcases WHERE player=?').get(after)},
+  {visibility:'public',history:1});
+});
+
+test('L’API épingle les écussons et garde le profil public même depuis une ancienne page',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID();
+ const now=Date.now();
+ sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(player,'AAAAAAAAAAAAAAAA','Maille','{}',now);
+ globalThis.showcaseTestDb=db;
+ const identity=uri("export const resolvePlayer=async (_db,request)=>request.headers.get('x-test-player')??undefined;");
+ const headers=uri("export const privateHeaders={},sameOrigin=()=>true;");
+ const route=await import(load('app/api/profil/route.ts',{
+  "import {env} from 'cloudflare:workers';":"const env={DB:globalThis.showcaseTestDb};",
+  "'../../../lib/account-identity'":JSON.stringify(identity),"'../../../lib/admin-auth'":JSON.stringify(headers),
+  "'../../../lib/player-badges'":JSON.stringify(badgesURI),"'../../../lib/player-showcase'":JSON.stringify(showcaseURI),
+ }));
+ try {
+  const response=await route.POST(new Request('https://kikalmo.test/api/profil',{
+   method:'POST',headers:{'x-test-player':player},body:JSON.stringify({visibility:'private',history:false,pins:[]}),
+  }));
+  assert.equal(response.status,200);
+  const updated=await response.json();
+  assert.deepEqual(updated.settings,{visibility:'public',history:true,pins:[]});
+  const guest=await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug));
+  assert.equal(guest.status,200);
+  assert.deepEqual((await guest.json()).matches,[]);
+ }finally{
+  delete globalThis.showcaseTestDb;
+ }
 });

@@ -37,7 +37,7 @@ const aliceId=a.cookie.slice('sv_player='.length);
 const aliceSlug=profileRow.get(aliceId).slug;
 assert.match(aliceSlug,/^[a-f0-9]{32}$/);
 assert.equal(profileRow.get(aliceId).visibility,'public');
-assert.equal(profileRow.get(aliceId).history,0);
+assert.equal(profileRow.get(aliceId).history,1);
 now+=10000;let snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'guess');assert.equal(snap.question.answer,undefined);
 const {QUESTIONS}=await import(game);const state=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get('cinema').state);const answer=QUESTIONS[state.deck[0]].answer;
 now+=1000;const guesses=await Promise.all([post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',b.cookie,{answer,game:snap.game,round:1})]);assert.ok(guesses.every(g=>g.status===200));snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'reveal');assert.equal(snap.players.find(p=>p.id==='me').score,964);assert.equal(snap.question.answer,answer);assert.deepEqual(snap.players.map(p=>p.solveRank).sort(),[1,2],'Concurrent submissions must award exactly one first place');

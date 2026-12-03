@@ -38,8 +38,6 @@ export const BADGES = [
 export type BadgeId = typeof BADGES[number]['id'];
 export type Badge = typeof BADGES[number];
 export type BadgeProgress = {id:BadgeId; value:number; tier:number};
-export const profileVisibilities = ['private','friends','public'] as const;
-export type ProfileVisibility = typeof profileVisibilities[number];
 export const ALPHA_END = Date.parse('2026-12-01T00:00:00+01:00');
 export const BETA_END = Date.parse('2027-01-01T00:00:00+01:00');
 // Première publication des écussons, version 185.

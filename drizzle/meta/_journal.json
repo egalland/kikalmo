@@ -148,6 +148,13 @@
       "when": 1796289382367,
       "tag": "0020_public_player_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796302371648,
+      "tag": "0021_public_profile_history",
+      "breakpoints": true
     }
   ]
 }

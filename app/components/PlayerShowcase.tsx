@@ -1,11 +1,11 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Settings2,Sparkles,WholeWord} from 'lucide-react';
-import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress,type ProfileVisibility} from '../../lib/player-badges';
+import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,WholeWord} from 'lucide-react';
+import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
-import type {Showcase,ShowcaseSettings} from '../../lib/player-showcase';
+import type {Showcase} from '../../lib/player-showcase';
 import {THEMES} from '../../lib/themes';
 import Avatar from './Avatar';
 import {CurrencyIcon} from './Currency';
@@ -20,7 +20,6 @@ const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',ye
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
 const specialBadges=new Set<BadgeId>(BADGES.filter(badge=>badge.levels.length===1).map(badge=>badge.id));
-const visibilityLabels={private:'Moi seul',friends:'Mes amis',public:'Tout le monde'};
 
 function localCharacter(){
  try {return parseProfile(localStorage.getItem(PROFILE_KEY));}
@@ -92,17 +91,16 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
  </article>;
 }
 
-function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;onSave:(settings:ShowcaseSettings)=>Promise<void>}){
+function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;onSave:(pins:BadgeId[])=>Promise<void>}){
  const [mode,setMode]=useState<typeof modes[number]['id']>('words');
  const [working,setWorking]=useState(false),[notice,setNotice]=useState(''),[failure,setFailure]=useState('');
- const [settings,setSettings]=useState(data.settings);
  const [category,setCategory]=useState<string>('Tous');
  const collection=useRef<HTMLElement>(null);
  const unlocked=data.badges.filter(b=>b.tier>0);
  useEffect(()=>{
   if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
  },[compact]);
- const pinIds=settings.pins;
+ const pinIds=data.settings.pins;
  const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
  const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements'];
@@ -110,38 +108,38 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   [{label:'Mots résolus',value:data.daily.solved},{label:'Podiums',value:data.daily.podiums},{label:'Meilleur chrono',value:data.daily.bestMs===null?'—':dailyFinalDuration(data.daily.bestMs)},{label:'Record de jours d’affilée',value:data.daily.streak}]:
   [{label:'Parties terminées',value:data[mode].games},{label:mode==='quiz'?'Taux de réussite':'Bonnes réponses',value:mode==='quiz'?(data.quiz.rounds?Math.min(100,Math.round(100*data.quiz.correct/data.quiz.rounds))+' %':'—'):data.words.correct},
    {label:'Victoires',value:data[mode].wins},{label:mode==='quiz'?'Meilleure série':'Meilleur salon',value:mode==='quiz'?data.quiz.streak:data.words.bestRoom?themeName(data.words.bestRoom):'—'}];
- async function save(next:ShowcaseSettings){
+ async function save(pins:BadgeId[]){
   setWorking(true);setFailure('');setNotice('');
-  try {await onSave(next);setSettings(next);setNotice('Profil enregistré.');}
+  try {await onSave(pins);setNotice('Écussons épinglés mis à jour.');}
   catch(error){setFailure(error instanceof Error?error.message:'Impossible d’enregistrer le profil.');}
   finally{setWorking(false);}
  }
+ async function copyProfileLink() {
+  setFailure('');setNotice('');
+  try {
+   await navigator.clipboard.writeText(new URL('/profil?id='+data.slug,location.origin).href);
+   setNotice('Lien copié.');
+  } catch {
+   setFailure('La copie du lien est indisponible.');
+  }
+ }
  function pin(id:BadgeId){
   const pins=pinIds.includes(id)?pinIds.filter(value=>value!==id):[...pinIds,id];
-  void save({...data.settings,pins});
+  void save(pins);
  }
  return <div className="showcase-content">
   <header className="showcase-hero">
    <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
-   <div className="showcase-person"><h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p></div>
+   <div className="showcase-person">
+    <h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p>
+    {data.own&&!compact&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink}><Copy size={14} aria-hidden="true"/> Copier le lien</button>}
+   </div>
    {featured.length>0&&<div className="showcase-featured">
     {featured.map(({badge,progress})=><button key={badge.id} type="button" onClick={()=>{setCategory(badge.category);collection.current?.scrollIntoView({block:'start'});}}>
      <MedalPatch badge={badge} tier={progress.tier}/><span>{badge.title}{badge.levels.length>1&&<small>{TIERS[progress.tier-1]}</small>}</span>
     </button>)}
    </div>}
   </header>
-  {data.own&&!compact&&<details className="showcase-settings">
-   <summary><Settings2 size={17} aria-hidden="true"/> Visibilité du profil <small>{visibilityLabels[data.settings.visibility]}</small><ChevronDown size={16} aria-hidden="true"/></summary>
-   <form onSubmit={e=>{e.preventDefault();void save(settings);}}>
-    <label>Qui peut voir mon profil ?<select value={settings.visibility} onChange={e=>setSettings({...settings,visibility:e.target.value as ProfileVisibility})}>
-     {Object.entries(visibilityLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-    </select></label>
-    <label className="showcase-toggle"><input type="checkbox" checked={settings.history} onChange={e=>setSettings({...settings,history:e.target.checked})}/> Afficher mes 5 dernières parties</label>
-    <div className="showcase-actions"><button type="submit" className="showcase-primary" disabled={working}>Enregistrer</button>
-     {data.slug&&data.settings.visibility!=='private'&&<button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(new URL('/profil?id='+data.slug,location.origin).href);setNotice('Lien copié.');}catch{setFailure('La copie du lien est indisponible.');}}}><Copy size={16} aria-hidden="true"/> Copier le lien</button>}
-    </div>
-   </form>
-  </details>}
   {(failure||notice)&&<p className="showcase-notice" role={failure?'alert':'status'}>{failure||notice}</p>}
   <div className="showcase-sections">
    <section className="showcase-card showcase-stats">
@@ -151,8 +149,8 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     </div>
     <dl>{metrics.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{typeof value==='number'?numberFormat.format(value):value}</dd></div>)}</dl>
    </section>
-   {data.matches&&<section className="showcase-card showcase-recent">
-    <h2>Dernières parties</h2>
+   <section className="showcase-card showcase-recent">
+    <h2>5 dernières parties</h2>
     {data.matches.length?<ol>{data.matches.map((match,index)=><li key={match.room+'-'+match.endedAt+'-'+index}>
      <details>
       <summary><span className="showcase-match-icon">{match.room.startsWith('quiz-')?<Gamepad2 size={19}/>:<WholeWord size={19}/>}</span>
@@ -163,7 +161,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
      </details>
     </li>)}</ol>:<p className="showcase-empty">{data.own?'Tes résultats apparaîtront ici après ta première partie terminée.':'Aucune partie récente.'}</p>}
     {data.own&&!compact&&<a href="/statistiques?vue=parties">Tout mon historique</a>}
-   </section>}
+   </section>
   </div>
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
@@ -196,9 +194,9 @@ export default function PlayerShowcase({query='',compact=false}:{query?:string;c
   }).catch(reason=>{if (!controller.signal.aborted) setError(reason instanceof Error?reason.message:'Profil indisponible.');});
   return ()=>controller.abort();
  },[query,attempt]);
- async function save(settings:ShowcaseSettings){
+ async function save(pins:BadgeId[]){
   const character=localCharacter();
-  const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,character})});
+  const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pins,character})});
   const body=await result.json() as Pick<Showcase,'slug'|'settings'|'name'|'avatar'>&{error?:string};
   if (!result.ok) throw new Error(body.error??'Enregistrement indisponible.');
   setData(prior=>prior?{...prior,...body}:prior);

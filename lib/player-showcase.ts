@@ -4,27 +4,26 @@ import {ownedAppearance} from './economy';
 import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
+import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
-export type ShowcaseSettings = {visibility:ProfileVisibility;history:boolean;pins:BadgeId[]};
+type ShowcaseSettings = {visibility:'public';history:true;pins:BadgeId[]};
 export type PublicMatch = {room:string;endedAt:number;rank:number|null;score:number;solved:number;rounds:number};
 export type Showcase = Identity & {
  own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; incomplete?:boolean;
  words:RoomStats & {bestRoom:string|null}; quiz:RoomStats;
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
- matches:PublicMatch[]|null; roomsSolved?:string[];
+ matches:PublicMatch[]; roomsSolved?:string[];
 };
-type ShowcaseRow = {player:string;slug:string;visibility:ProfileVisibility;history:number;pins:string;name:string;avatar:string;firstPlayed:number|null};
+type ShowcaseRow = {player:string;slug:string;pins:string;name:string;avatar:string;firstPlayed:number|null};
 export type Target = {player:string; profile:ShowcaseRow|null};
 
-const fields='player,slug,visibility,history,pins,name,avatar,first_played AS firstPlayed';
+const fields='player,slug,pins,name,avatar,first_played AS firstPlayed';
 const lookup=(db:D1Database, player:string)=>db.prepare('SELECT '+fields+' FROM player_showcases WHERE player=?').bind(player).first<ShowcaseRow>();
 const archiveStart=Date.parse('2026-11-19T06:05:48Z');
 const historyWindow=90*86400000;
 const roomInfo=new Map(THEMES.map(theme=>[theme.id,theme]));
-const initial:ShowcaseSettings={visibility:'public',history:false,pins:[]};
 const invalid=()=>new Error('Invalid public profile');
 
 export function showcaseError(section:string,error:unknown){
@@ -58,15 +57,12 @@ export async function resolveShowcase(db:D1Database, query:URLSearchParams, view
 
 export async function canSeeShowcase(db:D1Database,target:Target,viewer:string|undefined){
  if (target.player===viewer) return true;
- const access=target.profile?.visibility;
- if (!access || access==='private') return false;
- if (!viewer) return access==='public';
+ if (!target.profile) return false;
+ if (!viewer) return true;
  const other=target.player;
- const [blocked,friends]=await db.batch([
-  db.prepare('SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)').bind(viewer,other,other,viewer),
-  db.prepare("SELECT 1 FROM friend_links WHERE status='accepted' AND ((requester=? AND recipient=?) OR (requester=? AND recipient=?))").bind(viewer,other,other,viewer),
- ]);
- return !blocked.results.length&&(access==='public'||friends.results.length>0);
+ const blocked=await db.prepare('SELECT 1 FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?) LIMIT 1')
+  .bind(viewer,other,other,viewer).first();
+ return !blocked;
 }
 
 async function currentIdentity(db:D1Database,target:Target):Promise<Identity|null>{
@@ -243,15 +239,14 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
    .bind(first,first,target.player).run().catch(error=>showcaseError('date historique',error));
  }
  const pins:BadgeId[]=row?JSON.parse(row.pins):[];
- const settings:ShowcaseSettings=row?{visibility:row.visibility,history:!!row.history,
-  pins:data.incomplete?pins:pins.filter(id=>badges.some(b=>b.id===id&&b.tier>0))}:initial;
+ const settings:ShowcaseSettings={visibility:'public',history:true,
+  pins:data.incomplete?pins:pins.filter(id=>badges.some(b=>b.id===id&&b.tier>0))};
  return {...data,...identity,own,slug:row?.slug??null,settings,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
-  roomsSolved:own?data.roomsSolved:undefined,
-  matches:own||settings.history?data.matches:null};
+  roomsSolved:own?data.roomsSolved:undefined};
 }
 
-export async function saveShowcase(db:D1Database,player:string,settings:ShowcaseSettings,fallback:unknown) {
+export async function saveShowcase(db:D1Database,player:string,pins:BadgeId[],fallback:unknown) {
  const target={player,profile:await lookup(db,player)};
  const current=await currentIdentity(db,target);
  const supplied=fallback as {name?:unknown;avatar?:unknown}|null;
@@ -261,12 +256,13 @@ export async function saveShowcase(db:D1Database,player:string,settings:Showcase
  const data=await results(db,target,Date.now());
  const savedPins:BadgeId[]=target.profile?JSON.parse(target.profile.pins):[];
  const badges=keepEarnedTiers(data.badges,await creditedBadgeTiers(db,player));
- if (settings.pins.some(id=>!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
+ if (pins.some(id=>!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
  const avatar=await ownedAppearance(db,player,identity.avatar);
  const slug=target.profile?.slug??crypto.randomUUID().replaceAll('-','');
- await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,?,?,?,?,?,?)
+ await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,'public',1,?,?,?,?)
   ON CONFLICT(player) DO UPDATE SET visibility=excluded.visibility,history=excluded.history,pins=excluded.pins,
    name=excluded.name,avatar=excluded.avatar,first_played=coalesce(min(player_showcases.first_played,excluded.first_played),player_showcases.first_played,excluded.first_played)`)
-  .bind(player,slug,settings.visibility,Number(settings.history),JSON.stringify(settings.pins),identity.name,JSON.stringify(avatar),data.first).run();
+  .bind(player,slug,JSON.stringify(pins),identity.name,JSON.stringify(avatar),data.first).run();
+ const settings:ShowcaseSettings={visibility:'public',history:true,pins};
  return {slug,settings,name:identity.name,avatar};
 }
