@@ -197,3 +197,24 @@ test('Chaque palier rétroactif des badges de longue durée est crédité une fo
   assert.equal(qualifyingDailyWeeks(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-10','2026-12-14']),0);
  }finally{Date.now=originalNow;}
 });
+
+test('Le registre du Mot du jour conserve le podium et la première participation archivés',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ const now=Date.parse('2026-12-03T11:00:00Z');
+ Date.now=()=>now;
+ try {
+  const player=crypto.randomUUID(),other=crypto.randomUUID();
+  const add=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'daily',?,NULL,?)");
+  add.run('daily:2026-11-30:'+player,player,1,now);
+  add.run('daily:2026-12-01:'+player,player,5,now);
+  add.run('daily:2026-11-29:'+other,player,5,now);
+  add.run('gift:2026-11-28:'+player,player,5,now);
+  const target=await resolveShowcase(db,new URLSearchParams(),player);
+  const view=await readShowcase(db,target,player);
+  assert.equal(view.incomplete,undefined);
+  assert.deepEqual(view.daily,{solved:1,streak:1,podiums:1,wins:1,bestMs:null});
+  assert.equal(view.badges.find(b=>b.id==='alpha').tier,1);
+  assert.equal(view.badges.find(b=>b.id==='beta').tier,0);
+ }finally{Date.now=originalNow;}
+});

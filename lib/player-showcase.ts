@@ -118,7 +118,9 @@ async function results(db:D1Database,target:Target,now:number) {
   db.prepare(`SELECT day,started_at AS startedAt,solved_at AS solvedAt FROM badge_days WHERE player=?
    UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND (tries>0 OR started_at>0)`).bind(player,player),
   db.prepare(`SELECT substr(id,7,10) AS day,delta AS reward FROM economy_ledger
-   WHERE player=? AND currency='daily' AND delta IN (2,3,5) AND id GLOB 'daily:????-??-??:' || ?`).bind(player,player),
+   WHERE player=? AND currency='daily' AND id>='daily:' AND id<'daily;'
+   AND delta IN (1,2,3,5) AND item IS NULL
+   AND id='daily:'||substr(id,7,10)||':'||player ORDER BY id`).bind(player),
   db.prepare(`SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
    sum(kind='guess_correct') AS solved,sum(kind='round_participation') AS rounds,
    max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM personal_events
@@ -134,13 +136,11 @@ async function results(db:D1Database,target:Target,now:number) {
    FROM ranked WHERE player=? AND place<=3`).bind(player,today,player),
   db.prepare(`SELECT min(created_at) AS stamp FROM economy_ledger WHERE player=? AND currency='room'
    AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(player),
-  db.prepare(`SELECT min(substr(id,7,10)) AS day FROM economy_ledger WHERE player=? AND currency='daily'
-   AND id GLOB 'daily:????-??-??:' || ?`).bind(player,player),
   // An import cannot change the date of an existing server-created daily record.
   db.prepare(`SELECT min(day) AS day FROM personal_daily
    WHERE player=? AND source='live' AND id=day||':'||?`).bind(hash,hash),
  ];
- const sections=['parties','défis','podiums crédités','anciennes statistiques','première manche','classements clos','première pièce','premier défi crédité','anciens défis','Avent'];
+ const sections=['parties','défis','récompenses du Mot du jour','anciennes statistiques','première manche','classements clos','première pièce','anciens défis','Avent'];
  let incomplete=false;
  const sources=await Promise.allSettled([...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player)]);
  const data=sources.map((source,index)=>{
@@ -152,9 +152,10 @@ async function results(db:D1Database,target:Target,now:number) {
  const matches=data[0] as MatchOutcome[];
  const days=new Map<string,DayResult>();
  for (const entry of data[1] as DayResult[]) days.set(entry.day,entry);
+ const settled=data[2] as Settled[];
  const prizes=new Map<string,number>();
- for (const {day,reward} of [...data[5] as Settled[],...data[2] as Settled[]]) {
-  if(day<today) prizes.set(day,reward);
+ for (const {day,reward} of [...data[5] as Settled[],...settled]) {
+  if(day<today&&reward>1) prizes.set(day,reward);
  }
  const stats=roomStats(matches);
  for (const row of data[3] as LegacyEvent[]) {
@@ -166,8 +167,8 @@ async function results(db:D1Database,target:Target,now:number) {
  const words=sumRooms(stats,false), quiz=sumRooms(stats,true);
  const solvedDays=new Set(prizes.keys());
  let bestMs:number|null=null, firstPlayed=target.profile?.firstPlayed??Infinity;
- const firstRewardDay=(data[7][0] as {day:string|null}|undefined)?.day;
- const firstDailyArchiveDay=(data[8][0] as {day:string|null}|undefined)?.day;
+ const firstRewardDay=settled[0]?.day;
+ const firstDailyArchiveDay=(data[7][0] as {day:string|null}|undefined)?.day;
  const earliestRoomReward=(data[6][0] as {stamp:number|null}|undefined)?.stamp;
  const earliestRecordedRound=(data[4][0] as {stamp:number|null}|undefined)?.stamp;
  firstPlayed=Math.min(firstPlayed,matches[0]?.endedAt??Infinity,earliestRecordedRound??Infinity,
@@ -187,7 +188,7 @@ async function results(db:D1Database,target:Target,now:number) {
  const badges=badgeProgress({
   habitue:words.games,chasseur:words.correct,salons:playedRooms.length,cinema:stats.get('cinema')?.correct,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
-  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[9].length,
+  'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(foundCohort==='alpha'),beta:Number(foundCohort==='beta'),
  });
