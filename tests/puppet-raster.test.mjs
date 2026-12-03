@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {renderPuppet} from '../scripts/puppet-render.mjs';
+import {renderPuppet,renderPuppetMarkup} from '../scripts/puppet-render.mjs';
 const a={shape:1,hair:0,eyes:0,mouth:0,accessory:0,outfit:4,color:'#d8fc70'};
 let rendered=0;
 for(const size of [32,54,120,270])for(let body=0;body<3;body++)for(let col=0;col<4;col++){
@@ -18,3 +18,13 @@ for(const size of [32,54,120,270])for(let body=0;body<3;body++)for(let col=0;col
  }
 }
 console.log(`Passed ${rendered} actual SVG-to-pixel layer renders at 32, 54, 120 and 270px.`);
+
+const customTint=renderPuppetMarkup({...a,color:'#ff0000'},{body:2,eyes:1,mouth:1,eyesRow:0,mouthRow:0},'custom-tint');
+for(const part of ['neck','body','eyes','mouth']){
+ const layer=customTint.match(new RegExp('<svg[^>]*class="puppet-layer puppet-'+part+'"[^>]*>'));
+ assert.ok(layer,'The tinted '+part+' layer is present');
+ assert.match(layer[0],/overflow="hidden"/);
+ assert.doesNotMatch(layer[0],/filter:/,'Filtering a viewport in Chromium can expose adjacent atlas frames');
+ const image=customTint.slice(layer.index+layer[0].length).match(/^<image[^>]*>/);
+ assert.match(image?.[0]??'',/style="filter:url\(#custom-tint-yarn-tint\)"/);
+}
