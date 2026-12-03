@@ -4,7 +4,7 @@ import {ownedAppearance} from './economy';
 import {creditBadgeRewards,creditedBadgeTiers,keepEarnedTiers} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {BADGES_LAUNCHED_AT,badgeProgress,cohort,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
+import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type ProfileVisibility,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -84,6 +84,7 @@ async function currentIdentity(db:D1Database,target:Target):Promise<Identity|nul
 type DayResult={day:string;startedAt:number;solvedAt:number|null};
 type LegacyEvent={room:string;matches:number;wins:number;solved:number;rounds:number;streak:number};
 type Settled={day:string;reward:number};
+type ParticipationSummary<T>={first:T|null; duringBeta:number|null};
 const recapOutcomes=`coalesce((SELECT group_concat(outcome, ',') FROM (
  SELECT json_extract(value,'$.round') || ':' || coalesce(json_extract(value,'$.solved'),0) AS outcome
  FROM json_each(CASE WHEN json_valid(match_history.recap) THEN match_history.recap ELSE '{}' END,'$.rounds')
@@ -125,8 +126,9 @@ async function results(db:D1Database,target:Target,now:number) {
    sum(kind='guess_correct') AS solved,sum(kind='round_participation') AS rounds,
    max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM personal_events
    WHERE player=? AND source='live' AND at<? GROUP BY room`).bind(hash,archiveStart),
-  db.prepare(`SELECT min(at) AS stamp FROM personal_events WHERE player=? AND source='live'
-   AND kind IN ('round_participation','guess_correct','guess_incorrect','match_score')`).bind(hash),
+  db.prepare(`SELECT min(at) AS first,max(at>=? AND at<?) AS duringBeta FROM personal_events
+   WHERE player=? AND source='live' AND kind IN ('round_participation','guess_correct','guess_incorrect','match_score')`)
+   .bind(ALPHA_END,BETA_END,hash),
   db.prepare(`WITH days AS (SELECT day AS closed_day FROM daily_players WHERE player=? AND solved_at IS NOT NULL AND day<?),
    ranked AS (SELECT all_players.player,all_players.day,ROW_NUMBER() OVER (PARTITION BY all_players.day ORDER BY ${DAILY_RANK_ORDER}) AS place
     FROM days JOIN daily_players AS all_players
@@ -134,13 +136,14 @@ async function results(db:D1Database,target:Target,now:number) {
     WHERE solved_at IS NOT NULL AND tries>0)
    SELECT day, CASE place WHEN 1 THEN 5 WHEN 2 THEN 3 ELSE 2 END AS reward
    FROM ranked WHERE player=? AND place<=3`).bind(player,today,player),
-  db.prepare(`SELECT min(created_at) AS stamp FROM economy_ledger WHERE player=? AND currency='room'
-   AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(player),
+  db.prepare(`SELECT min(created_at) AS first,max(created_at>=? AND created_at<?) AS duringBeta
+   FROM economy_ledger WHERE player=? AND currency='room'
+   AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(ALPHA_END,BETA_END,player),
   // An import cannot change the date of an existing server-created daily record.
-  db.prepare(`SELECT min(day) AS day FROM personal_daily
-   WHERE player=? AND source='live' AND id=day||':'||?`).bind(hash,hash),
+  db.prepare(`SELECT min(day) AS first,max(day>=? AND day<?) AS duringBeta FROM personal_daily
+   WHERE player=? AND source='live' AND id=day||':'||?`).bind(dailyDay(ALPHA_END),dailyDay(BETA_END),hash,hash),
  ];
- const sections=['parties','défis','récompenses du Mot du jour','anciennes statistiques','première manche','classements clos','première pièce','anciens défis','Avent'];
+ const sections=['parties','défis','récompenses du Mot du jour','anciennes statistiques','participation aux manches','classements clos','récompenses des salons','anciens défis','Avent'];
  let incomplete=false;
  const sources=await Promise.allSettled([...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player)]);
  const data=sources.map((source,index)=>{
@@ -166,15 +169,21 @@ async function results(db:D1Database,target:Target,now:number) {
  }
  const words=sumRooms(stats,false), quiz=sumRooms(stats,true);
  const solvedDays=new Set(prizes.keys());
- let bestMs:number|null=null, firstPlayed=target.profile?.firstPlayed??Infinity;
- const firstRewardDay=settled[0]?.day;
- const firstDailyArchiveDay=(data[7][0] as {day:string|null}|undefined)?.day;
- const earliestRoomReward=(data[6][0] as {stamp:number|null}|undefined)?.stamp;
- const earliestRecordedRound=(data[4][0] as {stamp:number|null}|undefined)?.stamp;
- firstPlayed=Math.min(firstPlayed,matches[0]?.endedAt??Infinity,earliestRecordedRound??Infinity,
-  earliestRoomReward??Infinity,dailyParticipationTime(firstRewardDay),dailyParticipationTime(firstDailyArchiveDay));
+ const rounds=data[4][0] as ParticipationSummary<number>|undefined;
+ const roomRewards=data[6][0] as ParticipationSummary<number>|undefined;
+ const dailyArchive=data[7][0] as ParticipationSummary<string>|undefined;
+ let firstPlayed=Math.min(target.profile?.firstPlayed??Infinity,matches[0]?.endedAt??Infinity,
+  rounds?.first??Infinity,roomRewards?.first??Infinity,
+  dailyParticipationTime(settled[0]?.day),dailyParticipationTime(dailyArchive?.first));
+ let playedInBeta=participatedInBeta(target.profile?.firstPlayed)||
+  !!(rounds?.duringBeta||roomRewards?.duringBeta||dailyArchive?.duringBeta)||
+  matches.some(match=>participatedInBeta(match.endedAt))||
+  settled.some(({day})=>participatedInBeta(dailyParticipationTime(day)));
+ let bestMs:number|null=null;
  for (const {day,startedAt,solvedAt} of days.values()) {
-  firstPlayed=Math.min(firstPlayed,startedAt>0?startedAt:dailyParticipationTime(day));
+  const started=startedAt>0?startedAt:dailyParticipationTime(day);
+  firstPlayed=Math.min(firstPlayed,started);
+  playedInBeta||=participatedInBeta(started);
   if (!solvedAt) continue;
   solvedDays.add(day);
   if(startedAt>0) bestMs=Math.min(bestMs??Infinity,Math.max(0,solvedAt-startedAt));
@@ -184,13 +193,12 @@ async function results(db:D1Database,target:Target,now:number) {
  const playedRooms=[...stats.entries()].filter(([room,row])=>!room.startsWith('quiz-')&&row.correct>0);
  playedRooms.sort((a,b)=>b[1].correct-a[1].correct||a[0].localeCompare(b[0]));
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
- const foundCohort=cohort(first);
  const badges=badgeProgress({
   habitue:words.games,chasseur:words.correct,salons:playedRooms.length,cinema:stats.get('cinema')?.correct,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
-  alpha:Number(foundCohort==='alpha'),beta:Number(foundCohort==='beta'),
+  alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
  });
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{

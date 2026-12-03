@@ -12,7 +12,7 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,cohort,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
+const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,participatedInBeta,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
@@ -46,11 +46,11 @@ function database(){
 }
 
 test('Palier, coupures Alpha/Bêta en heure de Paris et série sur un changement de mois',()=>{
- assert.equal(cohort(ALPHA_END-1),'alpha');
- assert.equal(cohort(ALPHA_END),'beta');
- assert.equal(cohort(BETA_END-1),'beta');
- assert.equal(cohort(BETA_END),null);
- assert.equal(cohort(null),null);
+ assert.equal(participatedInBeta(ALPHA_END-1),false);
+ assert.equal(participatedInBeta(ALPHA_END),true);
+ assert.equal(participatedInBeta(BETA_END-1),true);
+ assert.equal(participatedInBeta(BETA_END),false);
+ assert.equal(participatedInBeta(null),false);
  assert.equal(badgeProgress({avent:12}).find(b=>b.id==='avent').tier,3);
  assert.equal(longestDailyStreak(['2026-11-30','2026-12-01','2026-12-02','2026-12-02','2026-12-05']),3);
 });
@@ -88,12 +88,12 @@ test('Les archives existantes produisent les écussons et le partage applique le
   assert.equal(mine.words.streak,60);
   assert.deepEqual(mine.daily,{solved:4,streak:4,podiums:3,wins:2,bestMs:15000});
   assert.equal(progress.alpha.tier,1);
-  assert.equal(progress.beta.tier,0);
+  assert.equal(progress.beta.tier,1);
   assert.equal(progress.avent.tier,2);
   assert.equal(progress.cinema.tier,2);
   assert.ok(!JSON.stringify(mine).includes('interne'));
 
-  assert.equal(await saveShowcase(db,player,{visibility:'public',history:true,pins:['beta']},null),null);
+  assert.equal(await saveShowcase(db,player,{visibility:'public',history:true,pins:['semaines']},null),null);
   const saved=await saveShowcase(db,player,{visibility:'friends',history:false,pins:['alpha','avent']},null);
   const query=new URLSearchParams({id:saved.slug});
   const found=await resolveShowcase(db,query,friend);
@@ -215,7 +215,7 @@ test('Le registre du Mot du jour conserve le podium et la première participatio
   assert.equal(view.incomplete,undefined);
   assert.deepEqual(view.daily,{solved:1,streak:1,podiums:1,wins:1,bestMs:null});
   assert.equal(view.badges.find(b=>b.id==='alpha').tier,1);
-  assert.equal(view.badges.find(b=>b.id==='beta').tier,0);
+  assert.equal(view.badges.find(b=>b.id==='beta').tier,1);
  }finally{Date.now=originalNow;}
 });
 
@@ -245,5 +245,41 @@ test('J’étais là avant utilise l’heure réelle pour le Mot du jour et coex
   const target=await resolveShowcase(db,new URLSearchParams(),roomPlayer);
   const view=await readShowcase(db,target,roomPlayer);
   assert.equal(view.badges.find(b=>b.id==='j-etais-la-avant').tier,1);
+ }finally{Date.now=originalNow;}
+});
+
+test('Un joueur Alpha débloque Bêta grâce aux parties et défis de décembre conservés',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ Date.now=()=>BETA_END+3600000;
+ try{
+  const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+  const event=sql.prepare('INSERT INTO personal_events VALUES(?,?,?,?,?,?,?,?)');
+  const archived=sql.prepare('INSERT INTO personal_daily VALUES(?,?,?,?,?,?,?)');
+  const reward=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',1,NULL,?)");
+  const cases=[
+   ['une partie',player=>match.run(player,'cinema','beta',ALPHA_END,1,1,'{}'),true],
+   ['une manche enregistrée',(_,hash)=>event.run(hash,'beta','2026-12-01','cinema','round_participation',1,ALPHA_END,'live'),true],
+   ['une pièce gagnée en salon',player=>reward.run('solo:cinema:'+player,player,BETA_END-1),true],
+   ['un Mot du jour archivé',(_,hash)=>archived.run(hash,'2026-12-31:'+hash,'2026-12-31',0,null,BETA_END-1,'live'),true],
+   ['un Mot du jour importé',(_,hash)=>archived.run(hash,'2026-12-31:'+hash,'2026-12-31',0,null,BETA_END-1,'imported'),false],
+   ['une partie en janvier',player=>match.run(player,'cinema','janvier',BETA_END,1,1,'{}'),false],
+  ];
+  for (const [source,record,expected] of cases){
+   const player=crypto.randomUUID();
+   match.run(player,'cinema','alpha',ALPHA_END-1000,1,1,'{}');
+   const target=await resolveShowcase(db,new URLSearchParams(),player);
+   const earlier=await readShowcase(db,target,player);
+   assert.equal(earlier.badges.find(b=>b.id==='alpha').tier,1);
+   assert.equal(earlier.badges.find(b=>b.id==='beta').tier,0);
+   record(player,await playerHash(player));
+   const view=await readShowcase(db,target,player);
+   assert.equal(view.badges.find(b=>b.id==='alpha').tier,1);
+   assert.equal(view.badges.find(b=>b.id==='beta').tier,Number(expected),source);
+   await readShowcase(db,target,player);
+   const amounts=sql.prepare("SELECT delta FROM economy_ledger WHERE id IN (?,?) ORDER BY id")
+    .all('badge:v1:'+player+':alpha:1','badge:v1:'+player+':beta:1').map(row=>row.delta);
+   assert.deepEqual(amounts,expected?[25,25]:[25]);
+  }
  }finally{Date.now=originalNow;}
 });

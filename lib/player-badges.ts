@@ -16,8 +16,8 @@ export const BADGES = [
  {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120]},
  {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52]},
  {id:'avent', title:'Calendrier de l’Avent 2026', category:'Événements', icon:'gift', goal:'Cases de l’Avent 2026 ouvertes', levels:[1,6,12,24]},
- {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Première partie jouée ou premier Mot du jour lancé avant le 1er décembre 2026', levels:[1]},
- {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Première partie jouée ou premier Mot du jour lancé en décembre 2026', levels:[1]},
+ {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour avant le 1er décembre 2026', levels:[1]},
+ {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour en décembre 2026, même avec le badge Alpha', levels:[1]},
  {id:'j-etais-la-avant', title:'J’étais là avant', category:'Événements', icon:'trex', goal:'Avoir joué une partie ou lancé un Mot du jour avant la sortie des écussons, le 3 décembre 2026 à 7 h 01 min 30 s (heure de Paris).', levels:[1]},
 ] as const;
 
@@ -31,9 +31,8 @@ export const BETA_END = Date.parse('2027-01-01T00:00:00+01:00');
 // Première publication des écussons, version 185.
 export const BADGES_LAUNCHED_AT = Date.parse('2026-12-03T06:01:30.155Z');
 
-export function cohort(first:number|null) {
- if (first === null) return null;
- return first < ALPHA_END ? 'alpha' : first < BETA_END ? 'beta' : null;
+export function participatedInBeta(stamp:number|null|undefined) {
+ return stamp!=null&&stamp>=ALPHA_END&&stamp<BETA_END;
 }
 
 export function badgeProgress(values:Partial<Record<BadgeId,number>>):BadgeProgress[] {
