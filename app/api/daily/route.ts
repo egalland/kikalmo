@@ -9,7 +9,7 @@ import {cleanAvatar} from '../../../lib/profile';
 import {dailyDate,dailyClues,dailyMasked,dailyGuess,type DailyState} from '../../../lib/daily';
 export const dynamic='force-dynamic';
 const respond=(data:unknown,status=200,token?:string)=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...(token?{'Set-Cookie':`sv_player=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`}:{})}});
-type Row={id:string;name:string;avatar:string;state:string;revision:number;tries:number;started_at:number;solved_at:number|null;position:number};
+type Row={profile_id?:string;id:string;name:string;avatar:string;state:string;revision:number;tries:number;started_at:number;solved_at:number|null;position:number};
 async function load(day:string){
  let row=await env.DB!.prepare('SELECT question FROM daily_challenges WHERE day=?').bind(day).first<{question:string}>();
  if(!row){
@@ -28,10 +28,11 @@ async function snapshot(day:string,q:Question,player?:string,page=1){
  const ranked=`WITH ranked AS (SELECT *,ROW_NUMBER() OVER(ORDER BY ${DAILY_RANK_ORDER}) AS position FROM daily_players WHERE day=? AND solved_at IS NOT NULL AND tries>0)`;
  const count=await env.DB!.prepare('SELECT COUNT(*) AS n FROM daily_players WHERE day=? AND solved_at IS NOT NULL AND tries>0').bind(day).first<{n:number}>();
  page=Math.min(page,Math.max(1,Math.ceil((count?.n||0)/10)));
- const entries=await env.DB!.prepare(`${ranked} SELECT * FROM ranked ORDER BY position LIMIT 10 OFFSET ?`).bind(day,(page-1)*10).all<Row>();
- const top=await env.DB!.prepare(`${ranked} SELECT * FROM ranked ORDER BY position LIMIT 3`).bind(day).all<Row>();
+ const selection="ranked.*,(SELECT slug FROM player_showcases s WHERE s.player=ranked.player) AS profile_id";
+ const entries=await env.DB!.prepare(`${ranked} SELECT ${selection} FROM ranked ORDER BY position LIMIT 10 OFFSET ?`).bind(day,(page-1)*10).all<Row>();
+ const top=await env.DB!.prepare(`${ranked} SELECT ${selection} FROM ranked ORDER BY position LIMIT 3`).bind(day).all<Row>();
  const rank=me?.solved_at?await env.DB!.prepare(`${ranked} SELECT position AS n FROM ranked WHERE id=?`).bind(day,me.id).first<{n:number}>():null;
- const publicPlayer=(p:Row)=>({rank:p.position,name:p.name,avatar:cleanAvatar(JSON.parse(p.avatar)),tries:p.tries,solvedAt:p.solved_at,elapsedMs:dailyElapsed(p.started_at,p.solved_at,now),score:dailyScore(dailyElapsed(p.started_at,p.solved_at,now),p.tries)});
+ const publicPlayer=(p:Row)=>({rank:p.position,profileId:p.profile_id??undefined,name:p.name,avatar:cleanAvatar(JSON.parse(p.avatar)),tries:p.tries,solvedAt:p.solved_at,elapsedMs:dailyElapsed(p.started_at,p.solved_at,now),score:dailyScore(dailyElapsed(p.started_at,p.solved_at,now),p.tries)});
  const state:DailyState=me?JSON.parse(me.state):{guesses:[]},errors=state.guesses.filter(g=>g.result!=='correct').length;
  const details=q as Question&{category?:string;attribution?:string};
  return {day,page,total:count?.n||0,champion:top.results[0]?publicPlayer(top.results[0]):null,podium:top.results.map(publicPlayer),serverNow:now,startedAt:me?.started_at??null,solvedAt:me?.solved_at??null,elapsedMs:dailyElapsed(me?.started_at??null,me?.solved_at??null,now),score:me?.solved_at?dailyScore(dailyElapsed(me.started_at,me.solved_at,now),me.tries):null,theme:q.theme,category:details.category||'Expression ou proverbe',masked:me?dailyMasked(q,errors):undefined,hints:me?dailyClues(q,errors):[],tries:me?.tries||0,errors,solved:!!me?.solved_at,answer:me?.solved_at?q.answer:undefined,attribution:me?.solved_at?details.attribution:undefined,source:me?.solved_at&&q.wiki.startsWith('https://')?q.wiki:undefined,rank:rank?.n,guesses:state.guesses.map(({text,result})=>({text,result})),leaders:entries.results.map(publicPlayer)};

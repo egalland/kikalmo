@@ -52,5 +52,8 @@ export async function POST(req:Request){try{
  if(existing)return existing.sender===player&&existing.recipient===peer.player&&existing.text===text?response({sent:true,id:body.requestId}):response({error:'Cet envoi ne correspond pas au message initial.'},409);
  const result=await db.prepare(`INSERT OR IGNORE INTO direct_messages(id,sender,recipient,text,created_at,read_at) SELECT ?,?,?,?,?,NULL WHERE ${permission} AND (SELECT count(*) FROM direct_messages WHERE sender=? AND created_at>?)<20`).bind(body.requestId,player,peer.player,text,Date.now(),...pair(player,peer.player),player,Date.now()-60000).run();
  if(!result.meta.changes){const saved=await db.prepare('SELECT sender,recipient,text FROM direct_messages WHERE id=?').bind(body.requestId).first<{sender:string;recipient:string;text:string}>();if(saved&&saved.sender===player&&saved.recipient===peer.player&&saved.text===text)return response({sent:true,id:body.requestId});return response({error:'Envoi impossible pour le moment. Vérifiez la relation ou patientez un instant.'},429);}
+ if(env.KIKALMO_PUSH_PRIVATE_KEY){
+  try { (await import('../../../lib/web-push')).queuePush(env,peer.player,'message'); } catch {}
+ }
  return response({sent:true,id:body.requestId});
  }catch{return response({error:'Message non envoyé. Réessayez sans effacer votre texte.'},503);}}

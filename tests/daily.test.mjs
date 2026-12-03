@@ -17,6 +17,7 @@ sql.exec(readFileSync('drizzle/0003_natural_polaris.sql','utf8'));
 for(const f of ['0007_boring_jack_murdock.sql'])sql.exec(readFileSync('drizzle/'+f,'utf8'));
 sql.exec(readFileSync('drizzle/0011_damp_yellowjacket.sql','utf8'));
 sql.exec(readFileSync('drizzle/0014_account_recovery.sql','utf8'));
+for(const file of ['0015_personal_history_and_outfits.sql','0018_player_showcases.sql'])sql.exec(readFileSync('drizzle/'+file,'utf8'));
 let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 

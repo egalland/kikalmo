@@ -1,0 +1,41 @@
+.personal-recap {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  color: #384936;
+  border: 1px solid #cec3a6;
+  border-radius: 14px;
+  background-color: #fcf7e9;
+  outline: 1px dashed #d9cfb7;
+  outline-offset: -5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.podium > .personal-recap { max-width: 420px; margin-top: 8px; }
+.personal-recap-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 12px; }
+.personal-recap-header h3 { font-size: 17px; margin: 0; }
+.personal-recap-header > span, .personal-recap p { font-size: 13px; color: #52634d; }
+.personal-recap-best { display: flex; align-items: center; gap: 9px; margin: 9px 0 6px; padding: 8px 10px; border-radius: 8px; background-color: #f2e8cf; }
+.personal-recap-best > svg { flex: 0 0 auto; color: #8b6534; }
+.personal-recap-best > div, .personal-recap-round { display: grid; gap: 1px; min-width: 0; }
+.personal-recap-best small, .personal-recap-round small { color: #685b45; font-size: 12px; }
+.personal-recap-best strong { font-size: 16px; line-height: 1.3; }
+.personal-recap-best span, .personal-recap-round span, .personal-recap-round strong { font-size: 14px; line-height: 1.45; }
+.personal-recap-list { margin-top: 5px; border-top: 1px dashed #c8ba98; }
+.personal-recap-list > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  font-size: 14px;
+}
+.personal-recap-list > summary::-webkit-details-marker { display: none; }
+.personal-recap-list > summary > svg { flex: none; }
+.personal-recap-list[open] > summary > svg { transform: rotate(180deg); }
+.personal-recap-list > ul { list-style: none; margin: 0; padding: 0; }
+.personal-recap-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #e6dcc6; }
+.podium-history-link { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: #435f3c; }

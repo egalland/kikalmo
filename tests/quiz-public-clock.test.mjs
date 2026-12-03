@@ -21,7 +21,7 @@ const participants = ['alice','bob'].map(id => ({id,name:id,seen:1000,score:0,so
 const room = {...fresh(),phase:'countdown',deadline:1000,game:'mobile-session',deck:[photo,board],players:participants};
 let lastPoll = 1000;
 function syncBoth(at) {
-  // The room's normal heartbeat keeps both clients active even on a 35-second board.
+  // The room's normal heartbeat keeps both clients active even on a 60-second board.
   while (lastPoll + 5000 < at) {
     lastPoll += 5000;
     advance(room,lastPoll);
@@ -61,18 +61,41 @@ assert.equal(room.coinProgress.bob.first.length,0);
 
 [alice] = syncBoth(24500);
 assert.equal(alice.question.quiz.type,'match');
-checkTime(alice,35000);
-[alice,bob] = syncBoth(52500);
+checkTime(alice,60000);
+[alice,bob] = syncBoth(77500);
 assert.equal(alice.phase,'guess');
 checkTime(bob,7000);
 const matches = QUESTIONS[board].quiz.pairs.map(pair=>pair[1]);
-assert.equal(submit(room,'bob',JSON.stringify(matches.slice(1)),52500),'invalid');
-assert.equal(submit(room,'bob',JSON.stringify(matches),52500),'correct');
+assert.equal(submit(room,'bob',JSON.stringify(matches.slice(1)),77500),'invalid');
+assert.equal(submit(room,'bob',JSON.stringify(matches),77500),'correct');
 assert.equal(participants[1].solveRank,1);
-assert.equal(participants[1].gain,280);
-assert.equal(submit(room,'alice',JSON.stringify([...matches.slice(1),matches[0]]),53000),'incorrect');
-[alice,bob] = syncBoth(53000);
+assert.equal(participants[1].gain,205);
+assert.equal(submit(room,'alice',JSON.stringify([...matches.slice(1),matches[0]]),78000),'incorrect');
+[alice,bob] = syncBoth(78000);
 assert.equal(bob.phase,'reveal', 'The last locked answer can end a long round before its timer');
 assert.deepEqual(alice.question.quiz.solutionPairs,QUESTIONS[board].quiz.pairs);
 assert.deepEqual(room.coinProgress.bob.first,[2]);
+const coverIndex = QUESTIONS.findIndex(({quiz:q})=>q?.revealVideo?.id==='t_vOhQL1soU');
+assert.ok(coverIndex>=0);
+for(const early of [true,false]){
+  const at=100000;
+  const solo={...fresh(),game:'cover',phase:'countdown',deadline:at,deck:[coverIndex,photo],
+    players:[{id:'alice',name:'Alice',seen:at,score:0,solved:false,gain:0,tries:0}]};
+  advance(solo,at);
+  assert.equal(view(solo,'alice',at).question.quiz.revealVideo,undefined);
+  const revealedAt=early?at+1500:solo.deadline;
+  solo.players[0].seen=revealedAt;
+  if(early) assert.equal(submit(solo,'alice',QUESTIONS[coverIndex].quiz.answer,revealedAt),'correct');
+  advance(solo,revealedAt);
+  const correction=view(solo,'alice',revealedAt);
+  assert.equal(correction.phase,'reveal');
+  assert.equal(correction.question.quiz.revealVideo.id,'t_vOhQL1soU');
+  checkTime(correction,15000);
+  solo.players[0].seen=revealedAt+14999;
+  assert.equal(advance(solo,revealedAt+14999).phase,'reveal');
+  advance(solo,revealedAt+15000);
+  assert.equal(solo.phase,'guess');
+  assert.equal(solo.round,2);
+  assert.equal(view(solo,'alice',revealedAt+15000).question.quiz.revealVideo,undefined);
+}
 console.log('Passed two-player portrait and five-pair board through actual game view, browser timer, input validation, scaled scoring and early reveal.');

@@ -11,6 +11,8 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
  .replace("'../../lib/daily-ranking'",JSON.stringify(rankingURI))
  .replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency',CurrencyIcon='currency-icon';")
  .replace(/import \{[^}]+\} from '\.\.\/\.\.\/lib\/themes';/,"const THEMES=[];")
+ .replace(/import \{[^}]+\} from 'lucide-react';/, "const X='icon',Check='icon';")
+ .replace("import ProfilePeek from './ProfilePeek';","const ProfilePeek='profile-link';")
  .replace("import Avatar from './Avatar';","const Avatar='avatar';")
  .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:false});")
  .replace(/import MobileKeyboard[^;]+;/,"const MobileKeyboard='keyboard',physicalSiteKey=()=>{},applyKeyboardKey=()=>{};")
@@ -19,7 +21,8 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
 const {default:Daily}=await import(uri(source));
 const saved={fetch:globalThis.fetch,now:Date.now,setInterval:globalThis.setInterval,clearInterval:globalThis.clearInterval,setTimeout:globalThis.setTimeout,clearTimeout:globalThis.clearTimeout,document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame};
 const values=[],deps=[],cleanups=[],effects=[],timers=new Map(),timeouts=new Map(),requests=[];let cursor=0,timerId=0,tree,now=Date.parse('2026-11-03T10:00:00Z'),started=null,solved=null,tries=0,day='2026-11-03';
-const snapshot=()=>({day,page:1,total:solved?1:0,champion:null,podium:[],theme:'daily',category:'Poésie',masked:started?'DMN DS L B':undefined,serverNow:now,startedAt:started,solvedAt:solved,elapsedMs:started?(solved??now)-started:0,score:solved?Math.ceil((solved-started)/1000):null,hints:[],tries,errors:0,solved:!!solved,answer:solved?'Demain dès l’aube':undefined,rank:solved?1:undefined,guesses:solved?[{text:'Demain dès l’aube',result:'correct'}]:[],leaders:[]});
+let publicPodium=[];
+const snapshot=()=>({day,page:1,total:Math.max(publicPodium.length,solved?1:0),champion:null,podium:publicPodium,theme:'daily',category:'Poésie',masked:started?'DMN DS L B':undefined,serverNow:now,startedAt:started,solvedAt:solved,elapsedMs:started?(solved??now)-started:0,score:solved?Math.ceil((solved-started)/1000):null,hints:[],tries,errors:0,solved:!!solved,answer:solved?'Demain dès l’aube':undefined,rank:solved?1:undefined,guesses:solved?[{text:'Demain dès l’aube',result:'correct'}]:[],leaders:[]});
 const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
 const nodes=()=>flatten(tree),button=needle=>nodes().find(n=>n.type==='button'&&text(n).includes(needle));
@@ -32,11 +35,37 @@ try{
  const props={profile:{version:1,name:'Test',avatar:{}},onProfile(){}};
  const render=()=>{cursor=0;tree=Daily(props);};
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
- await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));
- button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.length,1);assert.equal(requests[0].action,'join');assert.ok(text(tree).includes('Chrono en cours'));assert.ok(text(tree).includes('DMN DS L B'));assert.ok(text(tree).includes('00:00'));
+ await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(!text(tree).includes('Poésie'));assert.equal(nodes().filter(n=>n.type?.name==='DailyPodium').length,1);assert.equal(nodes().find(n=>n.type?.name==='DailyPodium').props.compact,true);
+ const renderPodium=()=>{const podium=flatten(nodes().find(n=>n.type==='dialog')).find(n=>n.type?.name==='DailyPodium');return podium.type(podium.props);};
+ publicPodium=[
+  {rank:1,name:'Première joueuse',avatar:{},tries:1,elapsedMs:12300},
+  {rank:2,name:'Deuxième joueur',avatar:{},tries:2,elapsedMs:14300},
+ ];
+ timers.forEach(t=>{if(t.ms===30000)t.fn();});await settle();
+ const homePodium=nodes().find(n=>n.type?.name==='DailyPodium'&&n.props.compact);
+ const homeEntries=flatten(homePodium.type(homePodium.props)).filter(n=>n.type==='li');
+ assert.equal(homeEntries.length,3);
+ assert.ok(text(homeEntries[0]).includes('Première joueuse'));
+ assert.ok(text(homeEntries[2]).includes('Place libre'));
+ assert.equal(requests.length,0,'The lobby podium does not start the clock');
+ button('Mot du jour').props.onClick();await settle();
+ assert.equal(requests.length,1);
+ assert.equal(requests[0].action,'join');
+ assert.ok(nodes().some(n=>n.type==='dialog'&&n.props['aria-labelledby']==='daily-dialog-title'));
+ assert.ok(text(tree).includes('Chrono en cours'));
+ assert.ok(text(tree).includes('DMN DS L B'));
+ assert.ok(text(tree).includes('00:00'));
+ assert.equal(renderPodium().props['aria-label'],'Top 3 du mot du jour');
+ const podiumEntries=flatten(renderPodium()).filter(n=>n.type==='li'&&n.props['data-rank']);
+ assert.deepEqual(podiumEntries.map(n=>n.props['data-rank']),[1,2,3]);
+ assert.deepEqual(podiumEntries.map(n=>flatten(n).find(c=>c.type==='currency')?.props.amount),[5,3,undefined]);
+ assert.deepEqual(podiumEntries.map(n=>flatten(n).some(c=>c.type==='avatar')),[true,true,false]);
+ assert.ok(text(podiumEntries[0]).includes('00:13'));
+ assert.ok(text(podiumEntries[2]).includes('Place libre'));
+ publicPodium=[];
  const firstStart=started;now+=15000;timers.forEach(t=>{if(t.ms===1000)t.fn();});render();assert.ok(text(tree).includes('00:15'));
- button('Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
- now+=120000;button('Reprendre le défi').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
+ nodes().find(n=>n.type==='button'&&n.props['aria-label']==='Fermer le défi').props.onClick();await settle();assert.ok(![...timers.values()].some(t=>t.ms===1000),'No display timer runs while closed');
+ now+=120000;button('Mot du jour').props.onClick();await settle();assert.equal(started,firstStart);assert.ok(text(tree).includes('02:15'),'Reopening includes the entire absence');assert.equal(requests.filter(r=>r.action==='join').length,2);
  const ordinaryFetch=globalThis.fetch;let firstAttempt;
  globalThis.fetch=async(url,opts)=>{
   if(opts&&JSON.parse(opts.body).action==='answer'&&!firstAttempt){firstAttempt=JSON.parse(opts.body);throw Error('Connexion perdue');}
@@ -45,12 +74,12 @@ try{
  nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Demain dès l’aube'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();
  assert.ok(button('Réessayer'));button('Réessayer').props.onClick();await settle();
  assert.equal(requests.at(-1).requestId,firstAttempt.requestId,'Retry uses the original answer id');
- assert.ok(text(tree).includes('Temps final'));assert.ok(text(tree).includes('score 135'));assert.ok(![...timers.values()].some(t=>t.ms===1000),'A solved clock stops rendering updates');
+ assert.ok(text(tree).includes('Temps final'));assert.equal(button('Mot du jour').props['aria-label'],'Mot du jour · voir mon résultat');assert.ok(text(tree).includes('score 135'));assert.ok(![...timers.values()].some(t=>t.ms===1000),'A solved clock stops rendering updates');
  const answerRequest=requests.find(r=>r.action==='answer');assert.equal(answerRequest.startedAt,undefined);assert.equal(answerRequest.elapsedMs,undefined);assert.equal(answerRequest.score,undefined);assert.ok(answerRequest.requestId);
  now+=600000;render();assert.ok(text(tree).includes('02:15'),'The final duration stays frozen');
  const joins=requests.filter(r=>r.action==='join').length;values[2]='Une ancienne proposition';day='2026-11-04';started=solved=null;tries=0;now=Date.parse('2026-11-03T23:00:00.100Z');
  assert.equal(timeouts.size,1,'One next-day wakeup is scheduled even after solving');for(const t of [...timeouts.values()])t.fn();await settle();
- assert.equal(values[2],'','A new day clears the previous draft');assert.equal(values[5],1,'Ranking returns to the first page');assert.ok(button('Trouver le mot du jour'),'Midnight closes the previous challenge so the next timer starts on deliberate opening');assert.equal(requests.filter(r=>r.action==='join').length,joins);button('Trouver le mot du jour').props.onClick();await settle();assert.equal(requests.filter(r=>r.action==='join').length,joins+1);assert.equal(nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.value,'');
+ assert.equal(values[2],'','A new day clears the previous draft');assert.equal(values[5],1,'Ranking returns to the first page');assert.ok(button('Mot du jour'),'Midnight closes the previous challenge so the next timer starts on deliberate opening');assert.equal(requests.filter(r=>r.action==='join').length,joins);button('Mot du jour').props.onClick();await settle();assert.equal(requests.filter(r=>r.action==='join').length,joins+1);assert.equal(nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.value,'');
  const normalFetch=globalThis.fetch;let releaseOld;
  globalThis.fetch=async(url,opts)=>{if(opts&&JSON.parse(opts.body).action==='answer'){const old={...snapshot(),solved:true,solvedAt:now,answer:'Ancienne solution',tries:1};return new Promise(resolve=>{releaseOld=()=>resolve(Response.json(old));});}return normalFetch(url,opts);};
  nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Ancienne réponse en vol'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();

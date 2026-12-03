@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin">
+  <meta name="theme-color" content="#222b28">
+  <title>Mon personnage dans Maille City · Kikalmo</title>
+  <link rel="icon" href="/favicon-32.png">
+  <style>
+    @font-face{font-family:Archivo;src:url('/branding/fonts/archivo-black.woff2') format('woff2');font-display:swap}
+    *{box-sizing:border-box}html{font:100%/1.45 system-ui,sans-serif;color:#fff2db;background:#222b28}
+    body{min-height:100vh;min-height:100svh;margin:0;display:grid;place-items:center;padding:1rem;background:radial-gradient(ellipse at top,#42534b,transparent 70%)}
+    main{width:min(100%,30rem);background:#2c3630;border:1px solid #6b7567;border-radius:1.25rem;box-shadow:0 1rem 2.2rem #10221f80;padding:clamp(1.25rem,6vw,2.2rem)}
+    main>img{display:block;width:8rem;height:auto;margin:0 0 1.5rem}
+    h1{font:clamp(1.6rem,6vw,2.35rem)/1.06 Archivo,system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 1rem}
+    p{color:#e3dfc9;margin:.6rem 0 1rem}
+    #profile{display:flex;align-items:center;gap:.8rem;border-block:1px dashed #839078;padding:.95rem 0;margin:1.2rem 0}
+    #color{display:block;flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid #fff2db;box-shadow:inset -.2rem -.2rem .3rem #20221e45}
+    #name{overflow-wrap:anywhere;font-size:1.25rem}button,a{font:inherit}button{cursor:pointer;border-radius:.6rem;padding:.8rem 1rem;font-weight:750;border:0}
+    #share,#back,#retry{color:#23362a;background:#eed88d}#actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 0}
+    #cancel,#dismiss{color:#e6e3d8;background:transparent;text-decoration:underline;text-underline-offset:.2rem}
+    a{color:#edd98e}button:focus-visible,a:focus-visible{outline:3px solid #f6e9aa;outline-offset:3px}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/branding/kikalmo-stitched.webp" width="288" height="104" alt="Kikalmo">
+    <h1>Mon personnage dans Maille City</h1>
+    <p id="detail" role="status" aria-live="polite">Recherche de ton personnage Kikalmo…</p>
+    <div id="profile" hidden><span id="color" aria-hidden="true"></span><strong id="name"></strong></div>
+    <div id="actions">
+      <button id="share" type="button" hidden>Partager ce personnage</button>
+      <button id="back" type="button" hidden>Continuer dans Maille City</button>
+      <button id="retry" type="button" hidden>Réessayer</button>
+      <button id="cancel" type="button" hidden>Annuler</button>
+    </div>
+    <p id="account" hidden><a href="/compte" target="_blank" rel="noopener">Ouvrir mon compte Kikalmo</a></p>
+    <noscript>Active JavaScript pour partager ton personnage.</noscript>
+  </main>
+  <script type="module" src="/maille-city-link.js"></script>
+</body>
+</html>

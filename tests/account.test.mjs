@@ -22,8 +22,10 @@ const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').fil
 let queue=Promise.resolve();const db={batch(statements){const task=queue.then(async()=>{sql.exec('BEGIN');try{const out=[];for(const s of statements)out.push(await s.all());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}});queue=task.catch(()=>{});return task;},prepare(q){let values=[];return{bind(...v){values=v;return this},async first(){return sql.prepare(q).get(...values)||null},async all(){const s=sql.prepare(q);if(s.columns().length)return{results:s.all(...values)};const r=s.run(...values);return{results:[],meta:{changes:Number(r.changes)}}},async run(){const r=sql.prepare(q).run(...values);return{meta:{changes:Number(r.changes)}}}}}};globalThis.accountDB=db;
 const personalURI=uri(compile(readFileSync('lib/player-stats.ts','utf8'))),statsURI=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./daily-ranking'",JSON.stringify(rankingURI)).replace("'./analytics'",JSON.stringify(analyticsURI))));
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8').replace("'./cosmetics'",JSON.stringify(cosmeticsURI))));
-const modules={recovery:uri(compile(readFileSync('lib/recovery.ts','utf8'))),moderation:moderationURI,gifts:giftsURI,'player-stats':personalURI,'stats':statsURI,'account-identity':identityURI,'analytics':analyticsURI,'game':gameURI,'profile':profileURI,'economy':economyURI,'cosmetics':cosmeticsURI,'daily':dailyURI,'daily-ranking':rankingURI,'daily-bank':dailyBankURI,'friends':friendsURI,'themes':themesURI,'admin-auth':authURI,'privacy':privacyURI};
-async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB,KIKALMO_ADMIN_SESSION_SECRET:"test-only"};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v)).replaceAll("'../../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
+const outfitURI=uri(compile(readFileSync('lib/favorite-outfits.ts','utf8').replace("'./profile'",JSON.stringify(profileURI))));
+const modules={'favorite-outfits':outfitURI,'match-history':uri(compile(readFileSync('lib/match-history.ts','utf8'))),recovery:uri(compile(readFileSync('lib/recovery.ts','utf8'))),moderation:moderationURI,gifts:giftsURI,'player-stats':personalURI,'stats':statsURI,'account-identity':identityURI,'analytics':analyticsURI,'game':gameURI,'profile':profileURI,'economy':economyURI,'cosmetics':cosmeticsURI,'daily':dailyURI,'daily-ranking':rankingURI,'daily-bank':dailyBankURI,'friends':friendsURI,'themes':themesURI,'admin-auth':authURI,'privacy':privacyURI};
+async function route(name){let s=readFileSync('app/api/'+name+'/route.ts','utf8').replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.accountDB,KIKALMO_ADMIN_SESSION_SECRET:"test-only",KIKALMO_RECOVERY_SECRET:"test-recovery-only"};');for(const [k,v]of Object.entries(modules))s=s.replaceAll("'../../../lib/"+k+"'",JSON.stringify(v)).replaceAll("'../../../../lib/"+k+"'",JSON.stringify(v));return await import(uri(compile(s)));}
+const history=await route('history');
 const api=await route('account'),economy=await route('economy'),friends=await route('friends'),messages=await route('messages'),daily=await route('daily'),game=await route('game'),privacy=await route('privacy'),statistics=await route('player-stats');const {playerHash}=await import(analyticsURI),{QUESTIONS}=await import(gameURI),{DEFAULT_AVATAR}=await import(profileURI),{resolvePlayer}=await import(identityURI);
 const owner=crypto.randomUUID(),guest=crypto.randomUUID(),peer=crypto.randomUUID(),blocked=crypto.randomUUID(),now=Date.now(),day=(await import(calendarURI)).dailyDate(now),legacyKey='KK1_'+'A'.repeat(43),vault=await playerHash('stats-key:'+legacyKey),hash=await playerHash(owner),profile={version:1,name:'Original',avatar:{...DEFAULT_AVATAR,costume:39}};
 for(const [id,name,code]of[[owner,'Original','A'.repeat(16)],[guest,'Invité','B'.repeat(16)],[peer,'Ami','C'.repeat(16)],[blocked,'Bloqué','D'.repeat(16)]])sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(id,code,name,JSON.stringify(DEFAULT_AVATAR),now);
@@ -35,9 +37,22 @@ const puzzle={answer:'Ratatouille',theme:'cinema',wiki:'Ratatouille',hint:'Un ch
 const jarA=new Map([['sv_player',owner],['kk_stats',legacyKey],['kk_consent','v1-yes']]),jarB=new Map([['sv_player',guest]]);
 function request(jar,method='GET',body,path='/api/account',origin='https://test.local'){return new Request('https://test.local'+path,{method,headers:{Origin:origin,'Content-Type':'application/json',Cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')},...(body?{body:JSON.stringify(body)}:{})});}
 async function call(api,jar,body,path='/api/account',origin){const req=request(jar,body?'POST':'GET',body,path,origin),res=await api[body?'POST':'GET'](req),data=await res.json();for(const c of res.headers.getSetCookie()){const [part]=c.split(';'),i=part.indexOf('='),key=part.slice(0,i),value=part.slice(i+1);if(value)jar.set(key,value);else jar.delete(key);}return{status:res.status,data,headers:res.headers};}
+const seedMatch=sql.prepare("INSERT INTO match_history(player,room,game,ended_at,rank,score,recap) VALUES(?,'cinema',?,?,1,8,'{\"rounds\":[]}')");
+seedMatch.run(owner,'guest-before-registration',now);
+seedMatch.run(guest,'second-device-guest',now);
+const gamesFor=async jar=>(await call(history,jar,undefined,'/api/history')).data.matches.map(match=>match.game);
+assert.deepEqual(await gamesFor(jarA),['guest-before-registration']);
 assert.equal((await call(api,jarA)).data.connected,false);
 assert.equal((await call(api,jarA,{action:'create',profile},undefined,'https://other.local')).status,403);
-jarA.delete('kk_stats');const created=await call(api,jarA,{action:'create',profile,key:legacyKey});assert.equal(created.status,200);assert.equal(created.data.key,legacyKey);assert.equal(created.data.profile.avatar.costume,39);assert.equal(created.data.connected,true);assert.ok(!JSON.stringify(created.data).includes(owner));assert.ok(!JSON.stringify(sql.prepare('SELECT * FROM player_accounts').get()).includes(legacyKey));
+jarA.delete('kk_stats');
+const guestLook={id:crypto.randomUUID(),name:'Mes mailles',avatar:{...DEFAULT_AVATAR,costume:39}};
+const guestOutfitScope=await playerHash('guest-outfits:'+owner);
+assert.equal((await call(api,jarA,{action:'create',profile,key:legacyKey,outfits:[guestLook],guestOutfitScope:'wrong-account'})).status,409);
+assert.equal((await call(api,jarA,{action:'create',profile,key:legacyKey,outfits:[{...guestLook,avatar:{...DEFAULT_AVATAR,premiumHair:34}}],guestOutfitScope})).status,409);
+const created=await call(api,jarA,{action:'create',profile,key:legacyKey,outfits:[guestLook],guestOutfitScope});
+assert.equal(created.data.guestOutfitsImported,true);
+assert.equal(sql.prepare('SELECT name FROM favorite_outfits WHERE player=? AND id=?').get(owner,guestLook.id).name,guestLook.name);
+assert.equal(created.status,200);assert.equal(created.data.key,legacyKey);assert.equal(created.data.profile.avatar.costume,39);assert.equal(created.data.connected,true);assert.ok(!JSON.stringify(created.data).includes(owner));assert.ok(!JSON.stringify(sql.prepare('SELECT * FROM player_accounts').get()).includes(legacyKey));
 assert.equal((await call(api,new Map(),{action:'import',key:'KK1_'+'Z'.repeat(43)})).status,400);
 sql.prepare('UPDATE player_accounts SET sealed_key=NULL WHERE player=?').run(owner);
 const noKeyJar=new Map(jarA);
@@ -51,6 +66,7 @@ const restoredSeal=sql.prepare('SELECT sealed_key FROM player_accounts WHERE pla
 assert.ok(restoredSeal && restoredSeal!==legacyKey);
 const restored=await call(api,jarB,{action:'import',key:legacyKey});assert.equal(restored.status,200);
 assert.ok(created.data.scope&&created.data.scope!==restored.data.scope,'A new browser session has its own display scope');
+assert.deepEqual(await gamesFor(jarB),['guest-before-registration']);
 assert.equal((await call(api,jarB)).data.scope,restored.data.scope);
 assert.equal((await call(api,jarB,{action:'export'})).data.scope,restored.data.scope);
 assert.ok(!JSON.stringify(restored.data).includes(jarB.get('sv_player')),'Account view must never expose a session cookie');assert.equal(restored.data.profile.name,'Original');assert.notEqual(jarB.get('sv_player'),owner);assert.equal(restored.data.devices,2);
@@ -70,9 +86,13 @@ const rotated=await call(api,jarB,{action:'rotate'});assert.equal(rotated.status
 assert.equal((await call(api,jarA,{action:'import',key:legacyKey})).status,400);assert.equal((await call(api,jarA,{action:'import',key:rotated.data.key})).status,200);
 assert.equal((await call(privacy,jarA,{statistics:false},'/api/privacy')).status,200);assert.equal((await call(api,jarA)).data.connected,true);assert.equal((await call(api,jarA,{action:'export'})).data.key,rotated.data.key,'Optional statistics consent does not control functional account access');
 sql.prepare("INSERT INTO gift_codes(id,code,label,room,daily,skins,max_uses,used,created_at) VALUES('account-gift','ACCOUNT-GIFT','Cadeau compte',1,0,'[]',1,1,?)").run(Date.now());sql.prepare("INSERT INTO gift_redemptions(id,coupon,account,room,daily,skins,created_at) VALUES('account-redeem','account-gift',?,1,0,'[]',?)").run(owner,Date.now());sql.prepare('INSERT INTO gift_attempts(account,attempts,window) VALUES(?,1,?)').run(owner,Date.now());
-const exported=await call(privacy,jarA,undefined,'/api/privacy?export=1');assert.equal(exported.status,200);assert.equal(exported.data.gifts[0].label,'Cadeau compte');assert.equal(exported.data.account.profile.name,'Retrouvé');assert.ok(!JSON.stringify(exported.data).includes(rotated.data.key));assert.ok(exported.data.progression.some(e=>e.item===39));
+const exported=await call(privacy,jarA,undefined,'/api/privacy?export=1');assert.equal(exported.status,200);assert.equal(exported.data.gifts[0].label,'Cadeau compte');assert.equal(exported.data.account.profile.name,'Retrouvé');assert.ok(exported.data.favoriteOutfits.some(o=>o.id===guestLook.id&&o.avatar.costume===39));assert.ok(!JSON.stringify(exported.data).includes(rotated.data.key));assert.ok(exported.data.progression.some(e=>e.item===39));
+assert.deepEqual(exported.data.matchHistory.map(match=>match.game),['guest-before-registration']);
 const logout=await call(api,jarB,{action:'logout'});assert.equal(logout.status,200);assert.equal(logout.data.restoredGuest,true);assert.equal(jarB.get('sv_player'),guest);assert.equal((await call(economy,jarB,undefined,'/api/economy')).data.room,20,'Guest and account balances are never added together');
+assert.deepEqual(await gamesFor(jarB),['second-device-guest']);
 const deleted=await privacy.DELETE(request(jarA,'DELETE',undefined,'/api/privacy'));assert.equal(deleted.status,200);assert.equal(sql.prepare('SELECT count(*) AS n FROM player_accounts').get().n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM account_sessions').get().n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE player=?').get(guest).n,1);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_profiles WHERE player=?').get(peer).n,1);
+assert.equal(sql.prepare('SELECT count(*) AS n FROM match_history WHERE player=?').get(owner).n,0);
+assert.deepEqual(await gamesFor(jarB),['second-device-guest']);
 console.log('Passed account integration: legacy key upgrade, shared profile/wallet/ownership/friends/blocks/messages/daily/stats, unique sessions, no forged cosmetics, one score across two devices, profile conflicts, key rotation/revocation, consent isolation, guest restoration, private export and deletion.');
 
 assert.equal(sql.prepare('SELECT count(*) AS n FROM gift_redemptions WHERE account=?').get(owner).n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM gift_attempts WHERE account=?').get(owner).n,0);assert.equal(sql.prepare("SELECT used FROM gift_codes WHERE id='account-gift'").get().used,1,'Anonymous global use count survives account erasure');
@@ -92,6 +112,11 @@ const recovered=await (await adminAccounts.POST(adminRequest({action:'replace',v
 assert.ok(recovered.key.startsWith('KK1_'));
 assert.equal((await adminAccounts.POST(adminRequest({action:'replace',version:oldHash}))).status,409);
 assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',version:recovered.version}))).json()).key,recovered.key);
+const legacySealedRecovery=await (await import(modules.recovery)).seal(recovered.key,recovered.version,'test-only');
+sql.prepare('UPDATE player_accounts SET sealed_key=? WHERE key_hash=?').run(legacySealedRecovery,recovered.version);
+assert.equal((await (await adminAccounts.POST(adminRequest({action:'reveal',version:recovered.version}))).json()).key,recovered.key);
+assert.match(sql.prepare('SELECT sealed_key FROM player_accounts WHERE key_hash=?').get(recovered.version).sealed_key,/^v2:/);
+
 assert.equal((await call(api,new Map(),{action:'import',key:recovered.key})).status,200);
 assert.equal((await call(api,new Map(),{action:'import',key:legacyKey})).status,400);
 assert.ok(!JSON.stringify(await (await adminAccounts.GET(adminRequest())).json()).includes(recovered.key));

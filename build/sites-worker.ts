@@ -2,8 +2,40 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
+const policy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  // Vinext emits inline bootstrap scripts and styles for the server-rendered application.
+  "script-src 'self' 'unsafe-inline'",
+  "script-src-attr 'none'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "frame-src https://www.youtube-nocookie.com",
+  "connect-src 'self'",
+  "form-action 'self'",
+].join('; ');
+
+function secureResponse(response: Response) {
+  if (response.status === 101 || import.meta.env.DEV) return response;
+  const result = new Response(response.body, response);
+  result.headers.set('X-Content-Type-Options', 'nosniff');
+  result.headers.set('Strict-Transport-Security', 'max-age=31536000');
+  if (!result.headers.has('Referrer-Policy')) {
+    result.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  }
+  if (result.headers.get('Content-Type')?.startsWith('text/html')) {
+    result.headers.set('Content-Security-Policy', policy);
+    result.headers.set('X-Frame-Options', 'DENY');
+  }
+  return result;
+}
+
 export default {
-  fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
@@ -23,6 +55,6 @@ export default {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    return secureResponse(await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx)));
   },
 };

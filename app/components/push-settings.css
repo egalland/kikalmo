@@ -1,0 +1,47 @@
+.push-settings {
+  margin: .8rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid #b4c3af;
+  border-radius: .8rem;
+  background: #edf3ea;
+  color: #263d33;
+}
+.push-settings h2 { margin: 0 0 .35rem; font-size: 1rem; }
+.push-settings p { margin: .35rem 0; font-size: .875rem; line-height: 1.4; }
+.push-settings a { color: inherit; font-size: .9rem; font-weight: 700; }
+.push-settings button {
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .4rem .75rem;
+  border: 1px solid #2e4f40;
+  border-radius: .5rem;
+  color: #fff;
+  background: #2e4f40;
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+}
+.push-settings button:disabled { opacity: .65; cursor: wait; }
+
+.device-setting {
+  display: flex;
+  gap: .85rem;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .3rem;
+  font-size: .9rem;
+}
+.device-setting input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 .15rem 0 0;
+  accent-color: #2e4f40;
+}
+.push-settings fieldset {
+  border: 0;
+  padding: 0;
+  margin: .65rem 0 0;
+}
+.push-settings legend { font-size: .875rem; font-weight: 700; }

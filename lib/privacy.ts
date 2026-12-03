@@ -27,7 +27,7 @@ export async function scrubRooms(db:D1Database,player:string,erase:boolean){
   const row=await db.prepare('SELECT state,revision FROM rooms WHERE id=?').bind(room.id).first<{state:string;revision:number}>();if(!row){done=true;break;}
   const s=JSON.parse(row.state) as State;
   for(const list of [s.players,s.vacancy?.players||[]])for(const p of list)if(p.id===player)delete p.tracking;
-  if(erase){if(s.coinProgress)delete s.coinProgress[player];s.players=s.players.filter(p=>p.id!==player);if(s.vacancy)s.vacancy.players=s.vacancy.players.filter(p=>p.id!==player);s.messages=s.messages?.filter(m=>m.player!==player&&m.player!==player.slice(0,8));if(s.champion===player)delete s.champion;if(!s.players.length&&!s.vacancy?.players.length)Object.assign(s,fresh(),{vacancy:undefined,messages:[]});}
+  if(erase){if(s.matchRounds)delete s.matchRounds[player];if(s.coinProgress)delete s.coinProgress[player];s.players=s.players.filter(p=>p.id!==player);if(s.vacancy)s.vacancy.players=s.vacancy.players.filter(p=>p.id!==player);s.messages=s.messages?.filter(m=>m.player!==player&&m.player!==player.slice(0,8));if(s.champion===player)delete s.champion;if(!s.players.length&&!s.vacancy?.players.length)Object.assign(s,fresh(),{vacancy:undefined,messages:[]});}
   const r=await db.prepare('UPDATE rooms SET state=?,revision=revision+1 WHERE id=? AND revision=?').bind(JSON.stringify(s),room.id,row.revision).run();if(r.meta.changes){done=true;break;}
  }if(!done)throw Error('Un salon est occupé. Réessaie dans un instant.');}
 }
@@ -37,6 +37,13 @@ export async function purgeExpired(db:D1Database,now=Date.now()){
  await db.batch([
   db.prepare('DELETE FROM account_sessions WHERE expires_at<?').bind(now),
   db.prepare('DELETE FROM direct_messages WHERE created_at<?').bind(now-90*86400000),
+  // An outstanding invitation can stay pending beyond the reward history window.
+  db.prepare(`DELETE FROM notification_reads WHERE read_at<? AND NOT EXISTS (
+   SELECT 1 FROM friend_links f JOIN friend_profiles sender ON sender.player=f.requester
+   WHERE f.recipient=notification_reads.player AND f.status='pending'
+    AND notification_id='friend:' || sender.code || ':' || f.created_at
+  )`).bind(now-91*86400000),
+  db.prepare('DELETE FROM match_history WHERE ended_at<?').bind(now-90*86400000),
   db.prepare('DELETE FROM moderation_actions WHERE created_at<?').bind(now-90*86400000),
   db.prepare('DELETE FROM personal_events WHERE at<?').bind(now-395*86400000),
   db.prepare('DELETE FROM personal_sessions WHERE last_seen<?').bind(now-395*86400000),

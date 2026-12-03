@@ -2,7 +2,7 @@
 export const sessionToken=(req:Request)=>req.headers.get('cookie')?.match(/(?:^|;\s*)sv_player=([a-f0-9-]{36})(?:;|$)/)?.[1];
 export async function accountSession(db:D1Database,req:Request){
  const token=sessionToken(req);if(!token)return null;
- return await db.prepare('SELECT a.player,a.key_hash,a.vault,a.profile,a.revision,a.sealed_key IS NOT NULL AS key_saved FROM account_sessions s JOIN player_accounts a ON a.player=s.player WHERE s.token=? AND s.expires_at>?').bind(token,Date.now()).first<{player:string;key_hash:string;vault:string;profile:string;revision:number;key_saved:number}>();
+ return await db.prepare("SELECT a.player,a.key_hash,a.vault,a.profile,a.revision,COALESCE(substr(a.sealed_key,1,3)='v2:',0) AS key_v2 FROM account_sessions s JOIN player_accounts a ON a.player=s.player WHERE s.token=? AND s.expires_at>?").bind(token,Date.now()).first<{player:string;key_hash:string;vault:string;profile:string;revision:number;key_v2:number}>();
 }
 export async function resolvePlayer(db:D1Database,req:Request):Promise<string|undefined>{
  const token=sessionToken(req);if(!token)return undefined;

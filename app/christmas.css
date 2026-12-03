@@ -31,33 +31,8 @@ body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outl
 .christmas-village-window::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,#ffe5a442,transparent 65%);animation:christmas-window-glow 6s ease-in-out infinite}
 .christmas-village-window img {display:block;width:100%;height:100%;object-fit:cover;object-position:77% 53%}
 @keyframes christmas-window-glow {50%{opacity:.25}}
-/* Small seasonal details keep the challenge and room selection in view. */
-.christmas-shop-note {
- display:flex;align-items:center;gap:10px;width:fit-content;min-height:42px;
- margin:0 0 20px;padding:6px 12px;border:1px solid #dfc8ae;border-radius:10px;
- background:#faebda;color:#703b38;font-size:13px;font-weight:650;text-decoration:none;
-}
-.christmas-shop-note:hover {background:#f6dfcb;color:#5f2c2c}
-.christmas-shop-note img {object-fit:contain;flex:none}
-.christmas-shop-note svg {flex:none;margin-left:2px}
 .christmas-home .section-top {scroll-margin-top:24px;flex-direction:row;align-items:flex-end;gap:12px}
 .christmas-home .section-top h1 {color:#55372a;font-family:Georgia,serif;font-size:clamp(30px,3.5vw,42px)}
-.christmas-lobby-decor {
- display:flex;align-items:end;flex:none;padding:0 8px;gap:2px;pointer-events:none;
- background:url('/puppets/christmas/snowflake.webp') 0 4px/18px no-repeat,
-            url('/puppets/christmas/snowflake.webp') 100% 3px/20px no-repeat,
-            radial-gradient(ellipse at 50% 89%,#d6aa7c4d,transparent 66%);
-}
-.christmas-lobby-decor .cartoon-avatar {width:clamp(39px,7vw,84px);height:clamp(52px,8vw,92px)}
-.christmas-lobby-decor .cartoon-avatar:first-child {transform:rotate(-6deg)}
-.christmas-lobby-decor .cartoon-avatar:last-child {transform:rotate(7deg)}
-body.textile-ui[data-season=christmas] .christmas-home .daily-section {border-color:#ddc9aa}
-body.textile-ui[data-season=christmas] .christmas-home .daily-banner {
- background-color:#f4e5d2;background-image:linear-gradient(111deg,#f0dec4d9,#fff7e8e6 74%),var(--wool-fibre);
-}
-body.textile-ui[data-season=christmas] .christmas-home .daily-intro h2 {color:#56392b}
-body.textile-ui[data-season=christmas] .christmas-home .daily-intro p {color:#655241}
-body.textile-ui[data-season=christmas] .christmas-home .daily-top-three {border-color:#d8c4a9}
 .christmas-home .room-group-heading h2 {color:#5d4433}
 
 body.textile-ui[data-season=christmas] .christmas-seasonal-banner {display:flex;align-items:center;gap:20px;min-height:112px;margin:24px 0;padding:14px;background-color:#eef2e7;background-image:linear-gradient(105deg,#edf3e9,#fcf9f0);border:1px solid #d2ddcc;border-radius:18px;outline:none;box-shadow:none}
@@ -68,13 +43,6 @@ body.textile-ui[data-season=christmas] .christmas-seasonal-banner small {font-si
 body.textile-ui[data-season=christmas] .christmas-seasonal-banner .season-link {display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;min-height:44px;padding:10px 14px;margin:0 4px 0 0;border:1px solid #ccd6c4;border-radius:12px;background:#fffdf4;color:#47634d;outline:none;font-size:12px;font-weight:650;box-shadow:none}
 
 /* Little stitched stars sit at the edge of the panels. */
-body.textile-ui[data-season=christmas] .daily-section {position:relative;background:#fffcf3;border-color:#dce0cf;box-shadow:0 5px 22px #314b4005}
-body.textile-ui[data-season=christmas] .daily-banner {background-color:#f5f5e9;background-image:linear-gradient(120deg,#f5f7edf5,#fff9edec),var(--wool-fibre);background-size:auto,260px;background-blend-mode:normal}
-body.textile-ui[data-season=christmas] .daily-intro h2 {color:#344f40;letter-spacing:-.7px}
-body.textile-ui[data-season=christmas] .daily-intro p {color:#65705d;line-height:1.7}
-body.textile-ui[data-season=christmas] .daily-top-three {border-color:#d9dfca}
-body.textile-ui[data-season=christmas] .daily-section::after {content:'';position:absolute;top:15px;right:15px;width:17px;height:17px;background:#c7ac70;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;animation:christmas-star 7s ease-in-out infinite}
-@keyframes christmas-star {50%{opacity:.35}}
 /* Shelves use the same materials, without the old oversized promotion. */
 body.textile-ui[data-season=christmas] .yarn-boutique {color:#3d5344}
 body.textile-ui[data-season=christmas] .boutique-top {border-color:#d5d9c7;padding-top:9px}
@@ -121,7 +89,7 @@ body.textile-ui[data-season=christmas] :is(.shop-collections button,.christmas-s
  body.textile-ui[data-season=christmas] .topbar {padding-top:10px}
 }
 @media(prefers-reduced-motion:reduce) {
- .christmas-village-window::after,body.textile-ui[data-season=christmas] .daily-section::after {animation:none}
+ .christmas-village-window::after {animation:none}
 }
 
 /* A seasonal stitch frames the room artwork. */

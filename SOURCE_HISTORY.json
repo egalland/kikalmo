@@ -1,7 +1,7 @@
 {
   "source": "Sites",
-  "source_head": "39af3721ddd6da513ecb2b2629e3c7f72d7671d7",
-  "note": "Commits recreated through GitHub API; original source references retained. Initial import preserves original blob/tree hashes; subsequent changes preserve GitHub-specific documentation on top. Native Git push credentials are not exposed by the connected GitHub tool.",
+  "source_head": "ed19747cde07ed88f3fb75a6341aa54bca4e9f85",
+  "note": "The first 164 Sites commits were recreated through the GitHub API and are listed with their original IDs. The native Git import joins the original Sites history to main and preserves the GitHub-specific files.",
   "commits": [
     {
       "source_sha": "f4bc2b2f733377705a6878b741896e5d5e2ee236",
@@ -1348,6 +1348,16 @@
       ],
       "recovered_earlier_commit": "a694c582b7d8b4d9d4a72617bb08fc3f48d99627",
       "recovered_github_commit": "4f325d6b0980d37b9b238975001a241288d7f5b1"
+    }
+  ],
+  "native_imports": [
+    {
+      "previous_source": "39af3721ddd6da513ecb2b2629e3c7f72d7671d7",
+      "first_new_source": "f51cc1d4bcbfe40187873ad696def95717ae8047",
+      "source_sha": "ed19747cde07ed88f3fb75a6341aa54bca4e9f85",
+      "site_version": 198,
+      "source_count": 39,
+      "total_source_commits": 203
     }
   ]
 }

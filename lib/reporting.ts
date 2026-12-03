@@ -2,7 +2,7 @@ export const REPORT_LABELS:Record<string,string>={error:'Erreur',category:'Mauva
 export type ReportMessage={id:string;player:string;name:string;text:string;kind:string;round?:number;at?:number;private?:boolean};
 export type ReportQuestion={answer:string;hint?:string;theme?:string;masked?:string};
 export type ReportActor={name:string;key:string;source:'snapshot'|'profile'|'unknown'};
-export type ReportSnapshot={version:2;capturedAt:number;reporter:ReportActor;game:{id:string;round:number;phase:string};subject?:ReportMessage;question?:ReportQuestion;messages:ReportMessage[]};
+export type ReportSnapshot={version:2;capturedAt:number;reporter:ReportActor;game:{id:string;round:number;phase:string;endedAt?:number};subject?:ReportMessage;question?:ReportQuestion;messages:ReportMessage[]};
 export type StoredReport={id:string;kind:string;room:string;item_key:string;reason:string;detail:string;context:string;created_at:number;status:string;reporter_key?:string;reporter_name?:string|null;target_player?:string|null};
 export type AdminReport={id:string;kind:string;room:string;reason:string;detail:string;created_at:number;status:string;reporter:ReportActor;subject:ReportMessage|null;question:ReportQuestion|null;messages:ReportMessage[];capture:'snapshot'|'partial'|'missing';game:ReportSnapshot['game']|null;moderation?:{available:boolean;actions:import('./moderation-shared').ModerationAction[]}};
 const str=(v:unknown,max=200)=>typeof v==='string'?v.slice(0,max):'';
@@ -24,7 +24,7 @@ export function adminReports(rows:StoredReport[]):AdminReport[]{
  return rows.map((row,i)=>{
   const c=contexts[i],actor=obj(c.reporter),snapshot=c.version===2,subject=subjects[i];
   const actorName=snapshot?str(actor.name,40):str(row.reporter_name,40);
-  const reporter:ReportActor={name:actorName||'Pseudo non conservé',key:snapshot?key(actor.key):key(row.reporter_key),source:snapshot&&actorName?'snapshot':actorName?'profile':'unknown'};
+  const reporter:ReportActor={name:actorName||'Pseudo non conservé',key:snapshot?key(actor.key):key(row.reporter_key),source:actorName?(snapshot&&actor.source!=='profile'?'snapshot':'profile'):'unknown'};
   const q=obj(snapshot?c.question:c),question=row.kind==='question'?{answer:str(q.answer,500)||'Question non conservée',hint:str(q.hint,1200)||undefined,theme:str(q.theme,80)||undefined,masked:str(q.masked,500)||undefined}:null;
   let messages:ReportMessage[]=[];
   if(snapshot&&Array.isArray(c.messages))messages=c.messages.slice(0,16).map(m=>reportMessage(m,reporter.key));
@@ -36,7 +36,7 @@ export function adminReports(rows:StoredReport[]):AdminReport[]{
    messages=ordered.slice(Math.max(0,index-8),index+5);
   }
   if(!messages.length&&subject)messages=[subject];
-  const g=obj(c.game),game=snapshot?{id:str(g.id,100),round:time(g.round)||0,phase:str(g.phase,30)}:null;
+  const g=obj(c.game),game=snapshot?{id:str(g.id,100),round:time(g.round)||0,phase:str(g.phase,30),endedAt:time(g.endedAt)}:null;
   return {id:row.id,kind:row.kind,room:row.room,reason:row.reason,detail:row.detail,created_at:row.created_at,status:row.status,reporter,subject,question,messages,capture:snapshot?'snapshot':messages.length>1?'partial':'missing',game};
  });
 }

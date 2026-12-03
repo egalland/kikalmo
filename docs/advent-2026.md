@@ -67,8 +67,9 @@ en mode sans WebGL.
 Le navigateur de contrôle désactive WebGL : les effets Three.js ne sont pas
 vérifiables visuellement dans cet environnement.
 
-Le lien public sur l’accueil est masqué avant le 1er décembre et après le
-31 décembre (heure de Paris). Avant décembre, l’entrée de test est dans
+L’accueil met en avant la fresque à partir du 30 novembre avec un compte à rebours
+jusqu’à la prochaine ouverture à minuit, heure de Paris. L’encart reste visible
+jusqu’au 31 décembre inclus. L’entrée de test est dans
 **Admin → Noël · Démo**. Recommencer la démo remet les 24 cases disponibles,
 sans créditer le compte et sans modifier les données des joueurs.
 

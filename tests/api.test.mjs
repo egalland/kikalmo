@@ -8,17 +8,36 @@ import assert from 'node:assert/strict';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const profile=uri(compile(readFileSync('lib/profile.ts','utf8')));
-const game=uri(compile(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank='+readFileSync('lib/question-bank.json','utf8')+';').replace("import questionClues from './question-clues.json';",'const questionClues='+readFileSync('lib/question-clues.json','utf8')+';').replace("import clueSources from './question-clue-sources.json';",'const clueSources='+readFileSync('lib/question-clue-sources.json','utf8')+';'))),themes=uri(compile(readFileSync('lib/themes.ts','utf8')));
+globalThis.gameFixtures={
+ bank:JSON.parse(readFileSync('lib/question-bank.json','utf8')),
+ clues:JSON.parse(readFileSync('lib/question-clues.json','utf8')),
+ sources:JSON.parse(readFileSync('lib/question-clue-sources.json','utf8')),
+};
+const game=uri(compile(readFileSync('lib/game.ts','utf8').replace("import questionBank from './question-catalogue';",'const questionBank=globalThis.gameFixtures.bank;').replace("import questionClues from './question-clues.json';",'const questionClues=globalThis.gameFixtures.clues;').replace("import clueSources from './question-clue-sources.json';",'const clueSources=globalThis.gameFixtures.sources;'))),themes=uri(compile(readFileSync('lib/themes.ts','utf8')));
 const analytics=uri(compile(readFileSync('lib/analytics.ts','utf8').replace("'./game'",JSON.stringify(game))));
 const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+f,'utf8'));
 let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
-let source=readFileSync('app/api/game/route.ts','utf8').replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
+const historyURI=uri(compile(readFileSync('lib/match-history.ts','utf8')));
+let source=readFileSync('app/api/game/route.ts','utf8').replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
 const {POST,GET}=await import(uri(compile(source)));
 // Start inside the retention window enforced by SQLite’s real clock.
 let now=Date.now();Date.now=()=>now;
 async function post(action,cookie='',extra={}){const r=await POST(new Request('https://test.local/api/game',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://test.local',Cookie:cookie+'; kk_consent=v1-yes'},body:JSON.stringify({action,room:'cinema',...extra})}));return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]||cookie}}
+
+const gameURL='https://test.local/api/game';
+const gameHeaders={Origin:'https://test.local','Content-Type':'application/json'};
+assert.equal((await POST(new Request(gameURL,{method:'POST',body:'{}'}))).status,403);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:{Origin:gameHeaders.Origin},body:'{}'}))).status,415);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:'null'}))).status,400);
+assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:JSON.stringify({name:'é'.repeat(4500)})}))).status,413);
 let a=await post('join','',{name:'Alice'}),b=await post('join','',{name:'Bob'});assert.equal(a.status,200);assert.equal(a.body.phase,'countdown');assert.ok(a.cookie.startsWith('sv_player='));assert.equal(b.body.players.length,2);
+const profileRow=sql.prepare('SELECT slug,visibility,history,name FROM player_showcases WHERE player=?');
+const aliceId=a.cookie.slice('sv_player='.length);
+const aliceSlug=profileRow.get(aliceId).slug;
+assert.match(aliceSlug,/^[a-f0-9]{32}$/);
+assert.equal(profileRow.get(aliceId).visibility,'public');
+assert.equal(profileRow.get(aliceId).history,1);
 now+=10000;let snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'guess');assert.equal(snap.question.answer,undefined);
 const {QUESTIONS}=await import(game);const state=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get('cinema').state);const answer=QUESTIONS[state.deck[0]].answer;
 now+=1000;const guesses=await Promise.all([post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',b.cookie,{answer,game:snap.game,round:1})]);assert.ok(guesses.every(g=>g.status===200));snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'reveal');assert.equal(snap.players.find(p=>p.id==='me').score,964);assert.equal(snap.question.answer,answer);assert.deepEqual(snap.players.map(p=>p.solveRank).sort(),[1,2],'Concurrent submissions must award exactly one first place');
@@ -26,6 +45,8 @@ assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE currency='
 const forged=await post('profile',a.cookie,{name:'Alice',avatar:{cosmetic:24}});assert.equal(forged.body.players.find(p=>p.id==='me').avatar.cosmetic,undefined,'Unowned cosmetics cannot be equipped by a forged request');
 const avatar={shape:4,hair:7,eyes:2,nose:6,mouth:5,accessory:1,outfit:4,color:'#c8b9ff'};
 const edited=await post('profile',a.cookie,{name:'KiwiCosmique',avatar});assert.equal(edited.status,200);const editedMe=edited.body.players.find(p=>p.id==='me');assert.equal(editedMe.score,964);assert.equal(editedMe.name,'KiwiCosmique');assert.deepEqual(editedMe.avatar,avatar);
+assert.equal(profileRow.get(aliceId).slug,aliceSlug);
+assert.equal(profileRow.get(aliceId).name,'KiwiCosmique');
 const otherView=(await post('sync',b.cookie)).body;assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.color,'#c8b9ff');assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.nose,6,'Custom nose propagates to remote players');
 const blank=await post('profile',a.cookie,{name:'   ',avatar});assert.equal(blank.status,400);
 const refresh=await post('join',a.cookie,{name:'KiwiCosmique',avatar});assert.deepEqual(refresh.body.players.find(p=>p.id==='me').avatar,avatar);assert.equal(refresh.body.players.find(p=>p.id==='me').score,964);
@@ -246,3 +267,58 @@ const ledger=sql.prepare('SELECT SUM(delta) total FROM economy_ledger WHERE id L
 assert.equal(ledger.total,16,'Wallet receives exactly ten first-place coins and two completion bonuses');
 assert.ok((await GET()).status===200);
 console.log('Passed quiz API: real two-player room, ten shared rounds, hidden solutions, locked choices, early reveal, concurrent duplicate answers, same wallet coins and completion rewards.');
+
+// A finished match belongs to each participant from the podium commit onward, even after they leave.
+const archiveRoute = await import(uri(compile(readFileSync('app/api/history/route.ts','utf8')
+ .replace("import {env} from 'cloudflare:workers';", 'const env={DB:globalThis.__testDB};')
+ .replace("'../../../lib/account-identity'",JSON.stringify(identityURI))
+ .replace("'../../../lib/admin-auth'",JSON.stringify(uri(compile(readFileSync('lib/admin-auth.ts','utf8')))))
+ .replace("'../../../lib/match-history'",JSON.stringify(historyURI)))));
+async function history(cookie='', query='') {
+ const response = await archiveRoute.GET(new Request('https://test.local/api/history'+query, {headers:{cookie}}));
+ assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+ return {status:response.status, data:await response.json()};
+}
+const participantHistory = await history(racers[0].cookie);
+assert.equal(participantHistory.data.total,1);
+const participantMatch = participantHistory.data.matches[0];
+assert.equal(participantMatch.game,rewardGame);
+assert.equal(participantMatch.rank,1);
+assert.equal(participantMatch.recap.rounds.length,10);
+assert.equal(participantMatch.score,participantMatch.recap.rounds.reduce((total,r)=>total+r.points,0));
+assert.ok(participantMatch.recap.rounds.every(r=>!('questionIndex' in r)));
+const storedRounds=JSON.parse(sql.prepare('SELECT recap FROM match_history WHERE player=? AND game=?')
+ .get(idOf(racers[0]),rewardGame).recap).rounds;
+assert.ok(storedRounds.every(r=>Number.isInteger(r.questionIndex) && r.solution===QUESTIONS[r.questionIndex].answer));
+const leftMatch = (await history(racers[3].cookie)).data.matches[0];
+assert.equal(leftMatch.rank,null);
+assert.deepEqual(leftMatch.recap.rounds.map(r=>r.round),[1,2,3,4,5]);
+assert.equal(leftMatch.recap.rounds.every(r=>!r.solved),true);
+assert.equal((await history(racers[4].cookie)).data.matches[0].recap.rounds[0].round,7);
+assert.equal((await history(racers[2].cookie,'?room=general&game='+rewardGame)).data.match.score,0);
+const foreignMatch = await history(solo.cookie,'?room=general&game='+rewardGame+'&player='+idOf(racers[0]));
+assert.equal(foreignMatch.status,404);
+assert.deepEqual((await history()).data,{page:1,pages:1,total:0,matches:[]});
+assert.equal((await history(solo.cookie,'?room=animals')).status,400);
+assert.equal(JSON.stringify(participantHistory.data).includes(idOf(racers[0])),false);
+
+const owner = idOf(racers[0]);
+const insertHistory = sql.prepare('INSERT INTO match_history(player,room,game,ended_at,score,recap) VALUES(?,?,?,?,0,?)');
+for(let n=0;n<10;n++)insertHistory.run(owner,'food','fixture-'+n,now-1000+n,'{"rounds":[]}');
+const cutoff = now-90*86400000;
+insertHistory.run(owner,'food','expired',cutoff-1,'{"rounds":[]}');
+const newest = (await history(racers[0].cookie,'?page=-1')).data;
+assert.deepEqual([newest.total,newest.page,newest.pages,newest.matches.length],[11,1,2,10]);
+assert.equal(newest.matches[0].game,'fixture-9');
+assert.deepEqual((await history(racers[0].cookie,'?page=999')).data.matches.map(m=>m.game),[rewardGame]);
+assert.equal((await history(racers[0].cookie,'?room=food&game=expired')).status,404);
+
+const {archiveMatchStatements} = await import(historyURI);
+const {personalRecap} = await import(game);
+const previous = JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get(quizRoom).state);
+previous.game='uncommitted-match';
+const lostUpdate = archiveMatchStatements(globalThis.__testDB,quizRoom,previous,now,999,'stale',personalRecap);
+await globalThis.__testDB.batch(lostUpdate);
+assert.equal(sql.prepare("SELECT count(*) AS n FROM match_history WHERE game='uncommitted-match'").get().n,0);
+assert.equal(sql.prepare("SELECT count(*) AS n FROM match_history WHERE game='expired'").get().n,0);
+console.log('Passed match history: podium commit, departed and late participants, final rank, question context, unique archives, owner-only lookup, stable pagination, stale transaction and 90-day expiry.');

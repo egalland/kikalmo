@@ -106,6 +106,55 @@
       "when": 1794507099017,
       "tag": "0014_account_recovery",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1795067800437,
+      "tag": "0015_personal_history_and_outfits",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1795076115995,
+      "tag": "0016_maille_avatar_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1795130472963,
+      "tag": "0017_notification_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1796276934536,
+      "tag": "0018_player_showcases",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796280742367,
+      "tag": "0019_badge_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796289382367,
+      "tag": "0020_public_player_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796302371648,
+      "tag": "0021_public_profile_history",
+      "breakpoints": true
     }
   ]
 }
