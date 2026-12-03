@@ -24,7 +24,7 @@ const lookup=(db:D1Database, player:string)=>db.prepare('SELECT '+fields+' FROM 
 const archiveStart=Date.parse('2026-11-19T06:05:48Z');
 const historyWindow=90*86400000;
 const roomInfo=new Map(THEMES.map(theme=>[theme.id,theme]));
-const initial:ShowcaseSettings={visibility:'private',history:true,pins:[]};
+const initial:ShowcaseSettings={visibility:'public',history:false,pins:[]};
 const invalid=()=>new Error('Invalid public profile');
 
 export function showcaseError(section:string,error:unknown){

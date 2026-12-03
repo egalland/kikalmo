@@ -141,7 +141,7 @@ export const notificationReads = sqliteTable('notification_reads', {
  readAt: integer('read_at').notNull(),
 }, table => [primaryKey({columns: [table.player, table.notificationId]})]);
 
-// A public profile is an explicit choice, independent of social presence.
+// Profile visibility and shared match summaries are independent of social presence.
 export const playerShowcases = sqliteTable('player_showcases', {
  player: text('player').primaryKey(),
  slug: text('slug').notNull().unique(),

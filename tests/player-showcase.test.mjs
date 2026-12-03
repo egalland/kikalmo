@@ -29,9 +29,9 @@ const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewa
 }));
 const {settleDailyStatement}=await import(economyURI);
 
-function database(){
+function database(withPublicProfiles=true){
  const sql=new DatabaseSync(':memory:');
- for(const file of readdirSync('drizzle').filter(name=>name.endsWith('.sql')).sort()) sql.exec(readFileSync('drizzle/'+file,'utf8'));
+ for(const file of readdirSync('drizzle').filter(name=>name.endsWith('.sql')&&(withPublicProfiles||!name.startsWith('0020_'))).sort()) sql.exec(readFileSync('drizzle/'+file,'utf8'));
  const db={
   async batch(statements){return Promise.all(statements.map(s=>s.query.trimStart().startsWith('INSERT')?s.run():s.all()));},
   prepare(query){
@@ -80,7 +80,11 @@ test('Les archives existantes produisent les écussons et le partage applique le
   const ledger=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',0,NULL,?)");
   for(let i=1;i<=6;i++) ledger.run('advent:2026:'+i+':'+player+':claim',player,now);
   const self=await resolveShowcase(db,new URLSearchParams(),player);
-  assert.equal(await canSeeShowcase(db,self,other),false);
+  assert.equal(await canSeeShowcase(db,self,other),true);
+  const publicView=await readShowcase(db,self,undefined);
+  assert.match(publicView.slug,/^[0-9a-f]{32}$/);
+  assert.equal(publicView.matches,null);
+  assert.equal(publicView.settings.visibility,'public');
   const mine=await readShowcase(db,self,player), progress=Object.fromEntries(mine.badges.map(b=>[b.id,b]));
   assert.equal(mine.matches.length,5);
   assert.equal(mine.matches[0].room,'quiz-cinema');
@@ -310,4 +314,43 @@ test('Les écussons de salon créditent les bonnes réponses de leur seul salon,
  const idsPrefix='badge:v1:'+player+':animals:';
  const credit=sql.prepare('SELECT delta FROM economy_ledger WHERE id>=? AND id<? ORDER BY id');
  assert.deepEqual(credit.all(idsPrefix,idsPrefix.slice(0,-1)+';').map(row=>row.delta),[20,50]);
+});
+
+test('La migration crée les profils publics et respecte les réglages déjà renseignés',async()=>{
+ const {sql,db}=database(false);
+ const now=Date.now();
+ const players=Object.fromEntries(['account','friend','daily','room','private'].map(key=>[key,crypto.randomUUID()]));
+ sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES(?,?,?,?,?)')
+  .run(players.account,'key','vault',JSON.stringify({name:'Compte',avatar:{}}),now);
+ const friend=sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)');
+ friend.run(players.friend,'AAAAAAAAAAAAAAAA','Compagnon','{}',now);
+ friend.run(players.private,'BBBBBBBBBBBBBBBB','Privé','{}',now);
+ const day='2026-12-03';
+ const daily=sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,started_at,last_seen) VALUES(?,?,?,?,?,?,?,?)');
+ daily.run(day+':'+players.daily,day,players.daily,'Défi','{}','{}',now,now);
+ sql.prepare('INSERT INTO rooms(id,state) VALUES(?,?)').run('cinema',JSON.stringify({players:[
+  {id:players.room,name:'Salon',avatar:{},seen:now},
+ ]}));
+ const keptSlug='0123456789abcdef0123456789abcdef';
+ sql.prepare("INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar) VALUES(?,?,'private',1,'[]','Privé','{}')")
+  .run(players.private,keptSlug);
+ sql.exec(readFileSync('drizzle/0020_public_player_profiles.sql','utf8'));
+
+ for(const player of Object.values(players).filter(id=>id!==players.private)){
+  const own=await resolveShowcase(db,new URLSearchParams(),player);
+  assert.match(own.profile.slug,/^[a-f0-9]{32}$/);
+  const target=await resolveShowcase(db,new URLSearchParams({id:own.profile.slug}),undefined);
+  assert.equal(await canSeeShowcase(db,target,undefined),true);
+  const data=await readShowcase(db,target,undefined);
+  assert.equal(data.matches,null);
+  assert.ok(!JSON.stringify(data).includes(player));
+ }
+ const privateTarget=await resolveShowcase(db,new URLSearchParams({id:keptSlug}),undefined);
+ assert.equal(privateTarget.profile.history,1);
+ assert.equal(await canSeeShowcase(db,privateTarget,undefined),false);
+
+ const after=crypto.randomUUID();
+ daily.run(day+':'+after,day,after,'Nouveau','{}','{}',now,now);
+ const owned=await resolveShowcase(db,new URLSearchParams(),after);
+ assert.equal(owned.profile.visibility,'public');
 });

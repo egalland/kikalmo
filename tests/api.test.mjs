@@ -32,6 +32,12 @@ assert.equal((await POST(new Request(gameURL,{method:'POST',headers:{Origin:game
 assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:'null'}))).status,400);
 assert.equal((await POST(new Request(gameURL,{method:'POST',headers:gameHeaders,body:JSON.stringify({name:'é'.repeat(4500)})}))).status,413);
 let a=await post('join','',{name:'Alice'}),b=await post('join','',{name:'Bob'});assert.equal(a.status,200);assert.equal(a.body.phase,'countdown');assert.ok(a.cookie.startsWith('sv_player='));assert.equal(b.body.players.length,2);
+const profileRow=sql.prepare('SELECT slug,visibility,history,name FROM player_showcases WHERE player=?');
+const aliceId=a.cookie.slice('sv_player='.length);
+const aliceSlug=profileRow.get(aliceId).slug;
+assert.match(aliceSlug,/^[a-f0-9]{32}$/);
+assert.equal(profileRow.get(aliceId).visibility,'public');
+assert.equal(profileRow.get(aliceId).history,0);
 now+=10000;let snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'guess');assert.equal(snap.question.answer,undefined);
 const {QUESTIONS}=await import(game);const state=JSON.parse(sql.prepare('SELECT state FROM rooms WHERE id=?').get('cinema').state);const answer=QUESTIONS[state.deck[0]].answer;
 now+=1000;const guesses=await Promise.all([post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',a.cookie,{answer,game:snap.game,round:1}),post('answer',b.cookie,{answer,game:snap.game,round:1})]);assert.ok(guesses.every(g=>g.status===200));snap=(await post('sync',a.cookie)).body;assert.equal(snap.phase,'reveal');assert.equal(snap.players.find(p=>p.id==='me').score,964);assert.equal(snap.question.answer,answer);assert.deepEqual(snap.players.map(p=>p.solveRank).sort(),[1,2],'Concurrent submissions must award exactly one first place');
@@ -39,6 +45,8 @@ assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE currency='
 const forged=await post('profile',a.cookie,{name:'Alice',avatar:{cosmetic:24}});assert.equal(forged.body.players.find(p=>p.id==='me').avatar.cosmetic,undefined,'Unowned cosmetics cannot be equipped by a forged request');
 const avatar={shape:4,hair:7,eyes:2,nose:6,mouth:5,accessory:1,outfit:4,color:'#c8b9ff'};
 const edited=await post('profile',a.cookie,{name:'KiwiCosmique',avatar});assert.equal(edited.status,200);const editedMe=edited.body.players.find(p=>p.id==='me');assert.equal(editedMe.score,964);assert.equal(editedMe.name,'KiwiCosmique');assert.deepEqual(editedMe.avatar,avatar);
+assert.equal(profileRow.get(aliceId).slug,aliceSlug);
+assert.equal(profileRow.get(aliceId).name,'KiwiCosmique');
 const otherView=(await post('sync',b.cookie)).body;assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.color,'#c8b9ff');assert.equal(otherView.players.find(p=>p.name==='KiwiCosmique').avatar.nose,6,'Custom nose propagates to remote players');
 const blank=await post('profile',a.cookie,{name:'   ',avatar});assert.equal(blank.status,400);
 const refresh=await post('join',a.cookie,{name:'KiwiCosmique',avatar});assert.deepEqual(refresh.body.players.find(p=>p.id==='me').avatar,avatar);assert.equal(refresh.body.players.find(p=>p.id==='me').score,964);
