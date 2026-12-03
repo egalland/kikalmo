@@ -16,13 +16,20 @@ for(const input of inputs){
  for(const n of [x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1])if(n>=0&&!seen[n]&&alpha(n)<16){seen[n]=1;queue[tail++]=n;}}
  if(x0===0||y0===0||x1===w-1||y1===h-1||tail<5000)throw Error(input.key+': face aperture is not enclosed');
  const face={x:x0,y:y0,width:x1-x0+1,height:y1-y0+1,pixels:tail};
- let bx0=w,by0=h,bx1=0,by1=0;
- for(let i=0;i<w*h;i++)if(alpha(i)>128){const x=i%w,y=Math.floor(i/w);bx0=Math.min(bx0,x);by0=Math.min(by0,y);bx1=Math.max(bx1,x);by1=Math.max(by1,y);}
- const bounds={x:bx0,y:by0,width:bx1-bx0+1,height:by1-by0+1};
+ function alphaBounds(threshold){
+  let left=w,top=h,right=-1,bottom=-1;
+  for(let i=0;i<w*h;i++){
+   if(alpha(i)<threshold)continue;
+   const x=i%w,y=Math.floor(i/w);
+   left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);
+  }
+  return {x:left,y:top,width:right-left+1,height:bottom-top+1};
+ }
+ const bounds=alphaBounds(129),visibleBounds=alphaBounds(12);
  const scale=Math.min(460/bounds.height,400/bounds.width),x=128-(face.x+face.width/2)*scale,y=122-(face.y+face.height/2)*scale;
  const stage={x:Math.floor(x+bounds.x*scale)-8,y:Math.floor(y+bounds.y*scale)-8,width:Math.ceil(bounds.width*scale)+16,height:Math.ceil(bounds.height*scale)+16};
  const url='/puppets/costumes/'+input.key+'.webp';writeFileSync('public'+url,webp);
- output.push({id:input.id,key:input.key,url,width:w,height:h,face,bounds,stage,sourceSha256:createHash('sha256').update(raw).digest('hex')});
+ output.push({id:input.id,key:input.key,url,width:w,height:h,face,bounds,visibleBounds,stage,sourceSha256:createHash('sha256').update(raw).digest('hex')});
  console.log(input.key+': '+webp.length+' bytes, alpha face '+face.width+'×'+face.height+', stage '+JSON.stringify(stage));
 }
 // Shared viewport keeps costumes consistent in the shop and remote-player cards.

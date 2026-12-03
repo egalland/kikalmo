@@ -1,7 +1,7 @@
 import assets from './costume-assets.json';
 import maskAssets from './costume-mask-assets.json';
 type CostumeLayout={features:number[];glasses:number[];masks:Record<string,number[]>};
-type CostumeArt=Omit<(typeof assets)[number],'layout'>&{integratedFacewear?:number;layout?:CostumeLayout};
+type CostumeArt=Omit<(typeof assets)[number],'layout'|'visibleBounds'>&{integratedFacewear?:number;layout?:CostumeLayout;visibleBounds?:(typeof assets)[number]['bounds']};
 export const COSTUME_IDS=[25,26,27,28,29,30,31,32,39,40,41,50,51,52,53,54,55,56,57,90,91,92,93,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,230,231,232,233,234] as const;
 export function costumeAsset(id?:number,facewear?:number):CostumeArt|undefined{return maskAssets.find(asset=>asset.id===id&&asset.integratedFacewear===facewear)||assets.find(asset=>asset.id===id);}
 /** Uniform asset scale: no stretching of the felt, regardless of the original sprite size. */
