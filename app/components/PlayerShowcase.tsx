@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
@@ -70,7 +70,7 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
  const limited=badge.levels.length===1;
  const {tier,value}=progress;
  const next=badge.levels[tier];
- const label=tier?(limited?'Écusson historique':TIERS[tier-1]):'À débloquer';
+ const label=tier?(limited?'Écusson historique':TIERS[tier-1]):'Non obtenu';
  return <article className="badge-card" data-earned={tier>0}>
   <MedalPatch badge={badge} tier={tier}/>
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
@@ -95,8 +95,15 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const [mode,setMode]=useState<typeof modes[number]['id']>('words');
  const [working,setWorking]=useState(false),[notice,setNotice]=useState(''),[failure,setFailure]=useState('');
  const [category,setCategory]=useState<string>('Tous');
+ const [showAllBadges,setShowAllBadges]=useState(false);
  const collection=useRef<HTMLElement>(null);
+ const badgeListId=useId();
  const unlocked=data.badges.filter(b=>b.tier>0);
+ const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
+ const visibleBadges=BADGES
+  .filter(badge=>category==='Tous'||badge.category===category)
+  .map(badge=>({badge,progress:progressByBadge.get(badge.id)??{id:badge.id,tier:0,value:0}}))
+  .filter(({progress})=>showAllBadges||progress.tier>0);
  useEffect(()=>{
   if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
  },[compact]);
@@ -165,16 +172,19 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   </div>
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
-   <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
-    {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
+   <div className="showcase-collection-controls">
+    <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
+     {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
+    </div>
+    <button type="button" className="showcase-badges-toggle" aria-controls={badgeListId} aria-expanded={showAllBadges} onClick={()=>setShowAllBadges(value=>!value)}>
+     {showAllBadges?'Voir les écussons obtenus':'Voir tous les écussons'}
+    </button>
    </div>
-   <div className="showcase-badges">
-    {data.badges.flatMap(progress=>{
-     const badge=BADGES.find(item=>item.id===progress.id);
-     return badge&&(category==='Tous'||badge.category===category)?[<BadgeCard key={badge.id} badge={badge} progress={progress} roomsSolved={data.roomsSolved} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>]:[];
-    })}
+   <div id={badgeListId}>
+    {visibleBadges.length>0?<div className="showcase-badges">
+     {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} roomsSolved={data.roomsSolved} own={data.own&&!compact} pinned={pinIds.includes(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>)}
+    </div>:<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
    </div>
-   {!data.badges.some(b=>category==='Tous'||BADGES.find(item=>item.id===b.id)?.category===category)&&<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
   </section>
  </div>;
 }

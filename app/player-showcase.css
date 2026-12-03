@@ -106,7 +106,7 @@
 .showcase-card a, .showcase-status a { color: #395e4a; font-weight: 750; }
 .showcase-sections { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 14px; align-items: start; }
 .showcase-modes, .showcase-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.showcase-content :is(.showcase-modes button,.showcase-filters button,.showcase-pin) {
+.showcase-content :is(.showcase-modes button,.showcase-filters button,.showcase-pin,.showcase-badges-toggle) {
  display: inline-flex;
  justify-content: center;
  align-items: center;
@@ -146,6 +146,9 @@
 .showcase-collection-head h2 { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .showcase-collection-head h2 svg { flex: none; }
 .showcase-collection-head > span { flex: none; font-size: .82rem; color: #635b50; }
+.showcase-collection-controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.showcase-content .showcase-badges-toggle { min-height: 44px; border-color: #b7c8b3; background: #eaf0e5; }
+.showcase-content .showcase-badges-toggle:hover { background: #dde8d9; }
 .showcase-badges { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,215px),1fr)); gap: 10px; margin-top: 14px; }
 .badge-card {
  display: grid;
@@ -155,9 +158,9 @@
  align-content: start;
  padding: 12px;
  min-width: 0;
- border: 1px dashed #c9c8b7;
+ border: 1px dashed #c7c7bf;
  border-radius: 13px;
- background: #f8f7ed;
+ background: #f2f2ef;
 }
 .badge-card[data-earned=true] { border-style: solid; border-color: #d7cdba; background: #fffcf4; }
 .badge-card-copy { min-width: 0; overflow-wrap: anywhere; }
@@ -195,8 +198,9 @@
  background: var(--badge-atlas) 0 0 / 400% 400% no-repeat;
  filter: drop-shadow(0 3px 2px #38281946);
 }
+.badge-patch[data-locked="true"] { --badge-stitch: #6b6b66; }
 .badge-patch[data-locked="true"] .badge-wool-art {
- filter: saturate(.72) drop-shadow(0 3px 2px #38281938);
+ filter: grayscale(1) drop-shadow(0 3px 2px #26262638);
 }
 .badge-patch i {
  display: flex;
