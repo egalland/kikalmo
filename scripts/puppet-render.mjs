@@ -16,15 +16,16 @@ const collectionArt=uri(compile(readFileSync('app/components/CollectionArt.tsx',
 const collectionEffects=uri(compile(readFileSync('app/components/CollectionEffects.tsx','utf8').replace("import accessories from '../../lib/collection-accessories.json';",'const accessories='+readFileSync('lib/collection-accessories.json','utf8')+';')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))));
 const cosmeticArt=uri(compile(readFileSync('app/components/CosmeticArt.tsx','utf8').replace("import assets from '../../lib/accessory-assets.json';",'const assets='+readFileSync('lib/accessory-assets.json','utf8')+';')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))).replace("'./CollectionArt'",JSON.stringify(collectionArt)).replace("'../../lib/cosmetics'",JSON.stringify(cosmetics)).replace("'../../lib/puppet-morphology'",JSON.stringify(morph)).replace("'../../lib/facewear'",JSON.stringify(facewear)).replace("'./CrownLayers'",JSON.stringify(crownLayers)));
 const costumes=uri(compile(readFileSync('lib/costumes.ts','utf8').replace("import assets from './costume-assets.json';",'const assets='+readFileSync('lib/costume-assets.json','utf8')+';').replace("import maskAssets from './costume-mask-assets.json';",'const maskAssets='+readFileSync('lib/costume-mask-assets.json','utf8')+';')));
-const spriteModel=uri(compile(readFileSync('lib/ultimate-sprites.ts','utf8').replace("import manifest from './ultimate-sprites.json';",'const manifest='+readFileSync('lib/ultimate-sprites.json','utf8')+';')));
+const timingModel=uri(compile(readFileSync('lib/ultimate-timing.ts','utf8')));
+const spriteModel=uri(compile(readFileSync('lib/ultimate-sprites.ts','utf8')).replace("'./ultimate-timing'",JSON.stringify(timingModel)));
 const spriteArt=uri(compile(readFileSync('app/components/UltimateSprite.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))));
 const sizing=uri(compile(readFileSync('lib/avatar-sizing.ts','utf8').replace("'./profile'",JSON.stringify(profile)).replace("import framing from './avatar-framing.json';",'const framing='+readFileSync('lib/avatar-framing.json','utf8')+';')));
 let source=compile(readFileSync('app/components/Avatar.tsx','utf8').replace("import hairstyles from '../../lib/hair-assets.json';",'const hairstyles='+readFileSync('lib/hair-assets.json','utf8')+';')).replace("'../../lib/costumes'",JSON.stringify(costumes)).replace("'./CosmeticArt'",JSON.stringify(cosmeticArt));
 source=source.replace("'./CollectionArt'",JSON.stringify(collectionArt)).replace("'./CollectionEffects'",JSON.stringify(collectionEffects));
 const sceneModule=name=>uri(compile(readFileSync('app/components/'+name+'.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))));
 source=source.replace("'./CostumeBeard'",JSON.stringify(sceneModule('CostumeBeard')));
-source=source.replace("'./AdventStory'",JSON.stringify(sceneModule('AdventStory')));
-source=source.replace("'./PhoenixFlight'",JSON.stringify(sceneModule('PhoenixFlight')));
+
+
 source=source.replace("'./UltimateSprite'",JSON.stringify(spriteArt)).replace("'../../lib/ultimate-sprites'",JSON.stringify(spriteModel));
 source=source.replace("'../../lib/avatar-sizing'",JSON.stringify(sizing));
 source=source.replace("'../../lib/facewear'",JSON.stringify(facewear));
@@ -35,7 +36,7 @@ export {Avatar};
 export const {costumePlacement,costumeIdentityFit,costumeFeaturesTransform}=await import(costumes);
 export const {cosmeticHeadBounds}=await import(cosmeticArt);
 export const {puppetPose}=await import(puppet);
-export const {spriteProfile,ultimateSpritePose,spriteFrameIndex,phoenixFlight}=await import(spriteModel);
+export const {ultimateSpritePose,spriteUrls,ULTIMATE_SPRITE_IDS}=await import(spriteModel);
 const assets={};for(const name of ['body','eyes','mouth','parts'])assets[name]=(await sharp('public/puppets/'+name+'.webp').png().toBuffer()).toString('base64');
 const v2={};for(const name of ['heads','outfits','noses','neck','hair','tuft'])v2[name]=(await sharp('public/puppets/v2/'+name+'.webp').png().toBuffer()).toString('base64');
 const costumeImages={};for(const a of [...JSON.parse(readFileSync('lib/costume-assets.json','utf8')),...JSON.parse(readFileSync('lib/costume-mask-assets.json','utf8'))])costumeImages[a.key]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
@@ -44,7 +45,7 @@ const hairImages={};for(const a of JSON.parse(readFileSync('lib/hair-assets.json
 const strips={};for(const name of readdirSync('public/puppets/strips-v1').filter(n=>n.endsWith('.webp')))strips[name.slice(0,-5)]=(await sharp('public/puppets/strips-v1/'+name).png().toBuffer()).toString('base64');
 const giftImages={};
 for(const part of ['base','lid'])giftImages[part]=(await sharp('public/seasonal/wool-gift-'+part+'.webp').png().toBuffer()).toString('base64');
-const spriteImages={};for(const a of JSON.parse(readFileSync('lib/ultimate-sprites.json','utf8')).atlases)spriteImages[a.url]=(await sharp('public'+a.url).png().toBuffer()).toString('base64');
+const spriteImages={};for(const url of new Set(ULTIMATE_SPRITE_IDS.flatMap(spriteUrls)))spriteImages[url]=(await sharp('public'+url).png().toBuffer()).toString('base64');
 export function renderPuppetMarkup(value,frame,id='qa',expression='idle',size=256,sizing='standard',motionTime=0,effectsMotion=false){return renderToStaticMarkup(createElement(PuppetArt,{value,frame,id,expression,sizing,motionTime,effectsMotion,label:'Avatar de contrôle'})).replace('width="256" height="256"',`width="${size}" height="${size}"`);}
 export function renderPuppet(value,frame,id='qa',expression='idle',size=256,sizing='standard',motionTime=0,effectsMotion=false){
  const svg=renderPuppetMarkup(value,frame,id,expression,size,sizing,motionTime,effectsMotion);

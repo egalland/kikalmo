@@ -1,10 +1,8 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
 import {BeardInfill,CostumeMoustache} from './CostumeBeard';
-import {PhoenixWings} from './PhoenixFlight';
-import AdventCostumeStory from './AdventStory';
-import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
-import {phoenixFlight,spriteUrls,spriteProfile,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
+import UltimateSprite,{UltimateEffects} from './UltimateSprite';
+import {spriteUrls,ultimateSpritePose,ULTIMATE_SPRITE_IDS} from '../../lib/ultimate-sprites';
 import {uniformAvatarStage} from '../../lib/avatar-sizing';
 import hairstyles from '../../lib/hair-assets.json';
 import CosmeticArt,{cosmeticHeadBounds} from './CosmeticArt';
@@ -34,8 +32,8 @@ function animationClock(fps:number){
  }
  function update(){
   cancelAnimationFrame(request);
-  if(motion.matches){time=0;listeners.forEach(f=>f());}
-  else if(!document.hidden){
+  if(motion.matches||document.hidden){time=0;listeners.forEach(f=>f());}
+  else{
    time=previous=performance.now();
    request=requestAnimationFrame(tick);
   }
@@ -62,49 +60,72 @@ function animationClock(fps:number){
 }
 // Keep ordinary portraits at their existing cadence even when a skin is moving.
 const portraits=animationClock(10),ultimates=animationClock(30);
-// Do not expose the rectangular face under an unloaded costume. Keep the
-// still illustration in place until both sprite sheets can be played through.
-function useCostumeImages(key:string|undefined,url:string|undefined,animate:boolean){
- const [still,setStill]=useState<string>(),[sheets,setSheets]=useState<string>();
+const decoded=new Map<string,Promise<void>>();
+function preload(url:string){
+ const cached=decoded.get(url);
+ if(cached)return cached;
+ const image=new Image();
+ image.src=url;
+ const loading=image.decode().catch(error=>{decoded.delete(url);throw error;});
+ decoded.set(url,loading);
+ return loading;
+}
+// The face mask always needs the still costume, even when effects are disabled.
+function useCostumeImages(costumeId:number|undefined,url:string|undefined,animate:boolean){
+ const [still,setStill]=useState<string>(),[sheets,setSheets]=useState<number>();
  useEffect(()=>{
-  if(!key||!url)return;
+  if(!url)return;
   let active=true;
-  const image=new Image();
-  image.onload=()=>{if(active)setStill(key);};
-  image.src=url;
-  if(animate){
-   const frames=spriteUrls(key).map(src=>{
-    const sheet=new Image();
-    sheet.src=src;
-    return sheet.decode();
-   });
-   if(frames.length)Promise.all(frames).then(()=>{if(active)setSheets(key);}).catch(()=>{/* Keep the still costume on network errors. */});
-  }
+  preload(url).then(()=>{if(active)setStill(url);}).catch(()=>{/* Leave the face hidden. */});
   return ()=>{active=false;};
- },[key,url,animate]);
- return {ready:!!key&&sheets===key,showFace:!key||still===key||sheets===key};
+ },[url]);
+ useEffect(()=>{
+  if(!costumeId||!animate)return;
+  let active=true;
+  Promise.all(spriteUrls(costumeId).map(preload)).then(()=>{if(active)setSheets(costumeId);})
+   .catch(()=>{/* Keep the still costume on network errors. */});
+  return ()=>{active=false;};
+ },[costumeId,animate]);
+ const showFace=!url||still===url;
+ return {ready:showFace&&!!costumeId&&sheets===costumeId,showFace};
+}
+function instanceSeed(id:string){
+ let seed=2166136261;
+ for(let i=0;i<id.length;i++)seed=Math.imul(seed^id.charCodeAt(i),16777619);
+ return seed>>>0;
 }
 export default function Avatar({value,className='',label,animated=true,effectsMotion=animated,previewAnimation=false,emotion,sizing='uniform'}:{value?:AvatarData;className?:string;label?:string;animated?:boolean;effectsMotion?:boolean;previewAnimation?:boolean;emotion?:string;sizing?:'uniform'|'standard'}){
- const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(true),ultimate=(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]));
- useEffect(()=>{if(!ultimate||!root.current||typeof IntersectionObserver==='undefined')return;const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{rootMargin:'80px'});observer.observe(root.current);return()=>observer.disconnect();},[ultimate]);
+ const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(false),ultimate=!!a.costume&&ULTIMATE_SPRITE_IDS.includes(a.costume);
+ useEffect(()=>{
+  if(!ultimate||!root.current||typeof IntersectionObserver==='undefined')return;
+  const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
+  observer.observe(root.current);
+  return()=>{observer.disconnect();setVisible(false);};
+ },[ultimate]);
  const clock=ultimate&&effectsMotion?ultimates:portraits;
- const moving=(!ultimate||visible)&&(animated||effectsMotion&&ultimate);
+ const moving=(!ultimate||visible||typeof IntersectionObserver==='undefined')&&(animated||effectsMotion&&ultimate);
  const tick=useSyncExternalStore(moving?clock.subscribe:noSubscribe,moving?clock.read:zero,zero);
  const seed=Array.from(id).reduce((sum,c)=>sum+c.charCodeAt(0),a.shape*11+a.hair*7),expression=emotion||'idle';
  const asset=ultimate?costumeAsset(a.costume,a.facewear):undefined;
- const images=useCostumeImages(asset?.key,asset?.url,effectsMotion&&tick>0);
- const play=effectsMotion&&moving&&tick>0&&(!ultimate||images.ready||a.costume===233||a.costume===234);
- const reaction=useRef({expression,at:tick});
- if(reaction.current.expression!==expression||reaction.current.at===0&&tick>0||previewAnimation&&!play)reaction.current={expression,at:tick};
- const motionTime=tick>0?(expression==='idle'&&!previewAnimation?tick+seed*37+(a.costume??0)*431:Math.max(0,tick-reaction.current.at)):0,frame=puppetPose(a.premiumEyes===36?0:a.premiumEyes===37?2:a.premiumEyes===38?1:a.eyes,a.mouth,expression,tick,seed,animated&&tick>0);
- return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={previewAnimation?'preview':expression} effectsMotion={play} showFace={images.showFace} motionTime={motionTime} sizing={sizing} rootRef={root}/>;
+ const images=useCostumeImages(asset?.id,asset?.url,effectsMotion&&moving&&tick>0);
+ const play=effectsMotion&&moving&&tick>0&&(!ultimate||images.ready);
+ const motionExpression=previewAnimation?'preview':expression;
+ // Start the first gesture only once it can actually be drawn.
+ const key=ultimate&&play?a.costume+'-'+motionExpression:'';
+ const [gesture,setGesture]=useState({key,start:tick});
+ if(gesture.key!==key)setGesture({key,start:tick});
+ const motionTime=key&&gesture.key===key?Math.max(0,tick-gesture.start):0;
+ const frame=puppetPose(a.premiumEyes===36?0:a.premiumEyes===37?2:a.premiumEyes===38?1:a.eyes,a.mouth,expression,tick,seed,animated&&tick>0);
+ return <PuppetArt value={a} frame={frame} id={id} className={className} label={label} expression={motionExpression} effectsMotion={play} showFace={images.showFace} motionTime={motionTime} motionSeed={Math.floor(gesture.start*13)} sizing={sizing} rootRef={root}/>;
 }
-export function PuppetArt({value,frame:pose,id,className='',label,expression='idle',effectsMotion=false,showFace=true,motionTime=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;showFace?:boolean;motionTime?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
- const a=cleanAvatar(value),ultimate=!!a.costume&&(a.costume===233||a.costume===234||ULTIMATE_SPRITE_IDS.includes(a.costume as typeof ULTIMATE_SPRITE_IDS[number]));
+export function PuppetArt({value,frame:pose,id,className='',label,expression='idle',effectsMotion=false,showFace=true,motionTime=0,motionSeed=0,sizing='standard',rootRef}:{value:AvatarData;frame:ReturnType<typeof puppetPose>;id:string;className?:string;label?:string;expression?:string;effectsMotion?:boolean;showFace?:boolean;motionTime?:number;motionSeed?:number;sizing?:'uniform'|'standard';rootRef?:Ref<SVGSVGElement>}){
+ const a=cleanAvatar(value),ultimate=!!a.costume&&ULTIMATE_SPRITE_IDS.includes(a.costume);
  // The costume has its own animated poses. Keep the head and attached
  // accessories registered to the same body while the eyes and mouth react.
  const frame=ultimate?{...pose,body:0}:pose;
- const presetFilter=feltColor(a.color),color=presetFilter==='none'?'url(#'+id+'-yarn-tint)':presetFilter,m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),baseCostume=costumePlacement(a.costume,a.facewear),costume=baseCostume&&ultimate&&effectsMotion?spriteProfile(baseCostume):baseCostume,sprite=ultimateSpritePose(costume,motionTime,expression,effectsMotion),stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
+ const presetFilter=feltColor(a.color),color=presetFilter==='none'?'url(#'+id+'-yarn-tint)':presetFilter,m=morphology(a.shape,frame.body),outfit=outfitPlacement(a.shape,frame.body),costume=costumePlacement(a.costume,a.facewear);
+ const sprite=ultimate&&effectsMotion?ultimateSpritePose(costume,motionTime,expression,effectsMotion,instanceSeed(id)^motionSeed):undefined;
+ const stage=costume?(ultimate?{x:costume.stage.x-24,y:costume.stage.y-24,width:costume.stage.width+48,height:costume.stage.height+48}:costume.stage):(a.headwear||a.adornment||a.premiumHair)?{...PUPPET_STAGE,y:-128,height:464}:a.hair===7?{...PUPPET_STAGE,y:-128,height:464}:PUPPET_STAGE;
  // Keep tint filters inside the cropped SVG viewport so adjacent atlas frames stay hidden.
  // Keep atlas coordinates intact while fetching only this character's animation strip.
  const art=(name:string,file:string,col:number,row:number,columns:number,rows:number,x=0,y=0,scaleX=1,scaleY=1,tint=false)=>{
@@ -159,7 +180,6 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
  const maskBounds=!costume?facewearPlacement(a.facewear,a.shape,frame.body,undefined,premiumFace):undefined;
  const headBounds=!costume?cosmeticHeadBounds(a.headwear,a.shape,frame.body,premiumFace):undefined;
  const adornmentBounds=collectionAccessoryBounds(a.adornment,a.shape,frame.body,undefined,costume);
- const flight=sprite?.atlas.id===90?phoenixFlight(sprite.progress):undefined;
  const viewport=sizing==='uniform'?uniformAvatarStage(a,costume,adornmentOffset,maskBounds,headBounds,adornmentBounds):stage;
  return <svg ref={rootRef} xmlns="http://www.w3.org/2000/svg" viewBox={`${viewport.x} ${viewport.y} ${viewport.width} ${viewport.height}`} data-sizing={sizing} width="256" height="256" preserveAspectRatio="xMidYMid meet" className={'cartoon-avatar felt-avatar '+className} role={label?'img':undefined} aria-label={label?(label+(EXPRESSION_LABELS[expression]?' — '+EXPRESSION_LABELS[expression]:'')):undefined} aria-hidden={label?undefined:true} data-puppet="felt" data-expression={expression} data-frames={`${frame.body},${frame.eyes},${frame.mouth}`} data-nose={a.nose} data-costume-slot={a.costume} data-premium-eyes={a.premiumEyes} data-ultimate={ultimate?a.costume:undefined} data-effects-motion={effectsMotion}>
   <defs>
@@ -176,10 +196,10 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
   </defs>
   <g data-ultimate-anchor={ultimate?costume?.id:undefined}>
   {costume?<g className={ultimate?"ultimate-costume-frames":undefined}>
-   {flight&&sprite&&<PhoenixWings id={id} flight={flight} pose={sprite}/>}
+   {sprite&&<UltimateEffects id={id} costume={costume} pose={sprite} behind/>}
    {showFace&&!costume.integratedFacewear&&<>
    <defs><radialGradient id={id+'-hood-lining'} cx="50%" cy="58%" r="65%"><stop offset="0" stopColor="#49352a"/><stop offset=".65" stopColor="#30231c"/><stop offset="1" stopColor="#100d0b"/></radialGradient><filter id={id+'-face-alpha'} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1 1"/></filter>
-    <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><UltimateSprite costume={costume} pose={sprite} filter={'url(#'+id+'-face-alpha)'} mask/></mask></defs>
+    <mask id={id+'-face-window'} maskUnits="userSpaceOnUse" x={128-costume.faceWidth/2-1} y={122-costume.faceHeight/2-1} width={costume.faceWidth+2} height={costume.faceHeight+2} style={{maskType:'alpha'}}><UltimateSprite costume={costume} filter={'url(#'+id+'-face-alpha)'} mask/></mask></defs>
    <defs><clipPath id={id+'-hood-face'}><rect x={fit!.clipX} y={fit!.clipY} width={fit!.clipWidth} height={fit!.clipHeight}/></clipPath></defs>
    <g mask={'url(#'+id+'-face-window)'}><g data-costume-face-fit={a.shape} transform={`translate(128 122) scale(${fit!.scale}) translate(${-fit!.centerX} ${-fit!.centerY})`}><g clipPath={'url(#'+id+'-hood-face)'}>
 
@@ -189,11 +209,9 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
     <CosmeticArt id={a.facewear} shape={a.shape} body={frame.body} costumeFace={costume}/>
    </g>
    </>}
-   <UltimateStoryProp pose={sprite} behind/>
-   <UltimateSprite costume={costume} pose={sprite}/>
+   <UltimateSprite costume={costume}/>
    <BeardInfill costume={costume} id={id}/>
-   <UltimateStoryProp pose={sprite}/>
-   {effectsMotion&&(costume.id===233||costume.id===234)&&<AdventCostumeStory costume={costume} time={motionTime}/>}
+   {sprite&&<UltimateEffects id={id} costume={costume} pose={sprite}/>}
 
   </g>:identity}
   <CosmeticArt id={a.adornment} shape={a.shape} body={frame.body} offsetY={adornmentOffset} costume={costume}/>
