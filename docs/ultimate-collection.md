@@ -17,7 +17,7 @@ Les traits du visage restent personnalisables sous le costume. La peau remplit s
 | 162 | L’Horloger éternel | 1 200 pièces |
 | 163 | Le Monarque des abysses | 1 400 pièces |
 | 164 | L’Arlequin des songes | 1 500 pièces |
-| 165 | Morgath, le Roi des Cendres | 3 000 pièces |
+| 165 | Le Roi des Cendres | 2 000 pièces |
 | 233 | Allumeuse d’étoiles | Calendrier de l’Avent |
 | 234 | Maître des paquets | Calendrier de l’Avent |
 
@@ -31,11 +31,11 @@ Les quinze planches transparentes de `public/puppets/ultimate-sprites/` contienn
 
 Les positions des bijoux et les trajectoires se trouvent dans `lib/ultimate-sprites.ts`. La hauteur de référence est de 1 024 unités. Chaque portrait utilise une graine et plusieurs horloges indépendantes pour les gestes, les objets secondaires et les reflets. Le mouvement se calcule à partir du temps écoulé à chaque rafraîchissement. Les planches sont chargées à la demande. Le mode de réduction des animations affiche l’illustration fixe.
 
-## Morgath, le Roi des Cendres
+## Le Roi des Cendres
 
 Ses quatre planches ajoutent 64 sprites pour le dragon, le souffle, les flammes et les particules de laine. Le dragon et son souffle partagent le même repère au museau. Les éruptions, les volutes de cendre et les battements suivent des rythmes distincts. Les reflets de lave suivent les coutures de la cape. Le personnage conserve sa taille et le centre du visage reste fixe.
 
-Les trajectoires sont calculées dans `lib/morgath.ts`. L’animation de Morgath peut atteindre 60 images par seconde lorsque le portrait est visible. Le mode de réduction des animations conserve le costume seul.
+Les trajectoires sont calculées dans `lib/morgath.ts`. L’animation du Roi des Cendres peut atteindre 60 images par seconde lorsque le portrait est visible. Le mode de réduction des animations conserve le costume seul.
 
 ## Vérifications
 

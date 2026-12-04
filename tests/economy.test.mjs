@@ -169,12 +169,12 @@ console.log('Passed three permanent desert costumes: authoritative purchases, id
 
 // An ultimate can be previewed at any time, but only a paid owner can wear it.
 const morgath=catalogue().find(item=>item.id===165);
-assert.equal(morgath.name,'Morgath, le Roi des Cendres');
+assert.equal(morgath.name,'Le Roi des Cendres');
 assert.equal(morgath.asset,'morgath');
 assert.equal(morgath.kind,'costume');
 assert.equal(morgath.mode,'shop');
 assert.equal(morgath.currency,'room');
-assert.equal(morgath.price,3000);
+assert.equal(morgath.price,2000);
 assert.equal(isSeasonal(morgath.id),false);
 const buyer=crypto.randomUUID();
 const buyMorgath=()=>api.POST(new Request('https://test.local/api/economy',{
@@ -182,7 +182,7 @@ const buyMorgath=()=>api.POST(new Request('https://test.local/api/economy',{
  body:JSON.stringify({item:morgath.id,price:1,currency:'daily'}),
 }));
 const credit=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
-credit.run('morgath-room',buyer,'room',2999,null,now);
+credit.run('morgath-room',buyer,'room',1999,null,now);
 credit.run('morgath-stars',buyer,'daily',3000,null,now);
 const insufficient=await wallet(db,buyer);
 assert.equal((await buyMorgath()).status,409);

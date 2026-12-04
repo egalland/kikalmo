@@ -38,13 +38,14 @@ try{
  props.focusId=undefined;render();props.visible=false;render();assert.equal(tree,null,'Closed shop must not mount its catalogue of avatars');props.visible=true;render();assert.ok(text(tree).includes('Regards lagon'),'Reopening preserves the selected shelf');
  props.focusId=39;render();render();assert.ok(text(tree).includes('Encore 16 jours'));assert.ok(text(tree).includes('Citrouille des veillées'));assert.equal(JSON.stringify(avatar),original);
  button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,8);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));const replay=flatten(tree).find(n=>n.props?.['aria-label']==='Rejouer l’animation');
- const morgath=catalog().find(n=>n.props['aria-label']==='Examiner Morgath, le Roi des Cendres');
+ const morgath=catalog().find(n=>n.props['aria-label']==='Examiner Le Roi des Cendres');
  assert.ok(morgath,'Morgath belongs on the ultimate shelf');
  morgath.props.onClick();render();
  const morgathFeature=flatten(tree).find(n=>n.props?.['aria-label']==='Fiche de l’article');
  assert.ok(flatten(morgathFeature).some(n=>n.type==='avatar'&&n.props.previewAnimation&&n.props.value.costume===165));
- assert.ok(flatten(morgathFeature).some(n=>n.type==='currency-amount'&&n.props.amount===3000&&n.props.currency==='room'));
- assert.ok(button('Acheter').props.disabled,'3000 room coins are required');
+ assert.doesNotMatch(text(morgathFeature),/Morgath|parties terminées|hors bonus/);
+ assert.ok(flatten(morgathFeature).some(n=>n.type==='currency-amount'&&n.props.amount===2000&&n.props.currency==='room'));
+ assert.ok(button('Acheter').props.disabled,'2000 room coins are required');
  assert.equal(JSON.stringify(avatar),original,'Previewing Morgath must leave the current character intact');
  assert.ok(replay);replay.props.onClick();render();
  assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.previewAnimation));

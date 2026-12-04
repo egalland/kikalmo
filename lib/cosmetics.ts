@@ -181,7 +181,7 @@ export const COSMETICS=[
  {"id":162,"name":"L’Horloger éternel","kind":"costume","asset":"eternalclockmaker","color":"#a47a4e","currency":"room","price":1200},
  {"id":163,"name":"Le Monarque des abysses","kind":"costume","asset":"abyssmonarch","color":"#a47a4e","currency":"room","price":1400},
  {"id":164,"name":"L’Arlequin des songes","kind":"costume","asset":"dreamharlequin","color":"#a47a4e","currency":"room","price":1500},
- {"id":165,"name":"Morgath, le Roi des Cendres","kind":"costume","asset":"morgath","color":"#d94b20","currency":"room","price":3000},
+ {"id":165,"name":"Le Roi des Cendres","kind":"costume","asset":"morgath","color":"#d94b20","currency":"room","price":2000},
  {"id":200,"name":"Diadème orbital","kind":"collectionHeadwear","asset":"orbitaldiadem","color":"#477e8b","currency":"room","price":90},
  {"id":201,"name":"Drone de poche","kind":"collectionAdornment","asset":"pocketdrone","color":"#477e8b","currency":"room","price":120},
  {"id":202,"name":"Voile des traversées","kind":"collectionHeadwear","asset":"crossingveil","color":"#b48c55","currency":"room","price":90},
@@ -219,7 +219,7 @@ export const COSMETICS=[
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
 export const ULTIMATE_IDS:number[]=[90,91,92,93,162,163,164,165,233,234];
-export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string}>={
+export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string;hideEffort?:boolean}>={
  120:{"title":"Les voyageurs du firmament","description":"Cape ivoire matelassée, fermoir de bronze et petite lame turquoise au côté."},
  121:{"title":"Les voyageurs du firmament","description":"Grande cape noire plissée, armure de graphite et coutures rubis."},
  122:{"title":"Les voyageurs du firmament","description":"Capuche rapiécée, écharpe ocre, lunettes de récupération et petits outils cousus."},
@@ -265,7 +265,7 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  162:{"title":"Les ultimes vivants","description":"Brocart ivoire et turquoise, haut-de-forme mécanique et horloge ouvragée au torse.","effect":"Le coucou de l’Horloger bat des ailes au-dessus du chapeau. Les rouages en laine tournent en sens inverse."},
  163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Une petite méduse remonte entre les bulles. Des reflets turquoise parcourent la couronne de corail."},
  164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"Deux cartes de feutre virevoltent de chaque côté du bonnet. L’une se retourne et dévoile son dos brodé d’or."},
- 165:{"title":"Les ultimes vivants","description":"Morgath porte une couronne de fer sertie de trois joyaux. Des coulées de lave sillonnent les flancs des volcans brodés sur sa cape.","effect":"Les joyaux s’illuminent et les braises s’élèvent autour d’un petit dragon de feu en laine."},
+ 165:{"hideEffort":true,"title":"Les ultimes vivants","description":"Le Roi des Cendres porte une couronne de fer sertie de trois joyaux. Des coulées de lave sillonnent les flancs des volcans brodés sur sa cape.","effect":"Les joyaux s’illuminent et les braises s’élèvent autour d’un petit dragon de feu en laine."},
  200:{"title":"Les voyageurs du firmament","description":"Diadème argenté, petit globe bleu suspendu et détails orbitaux brodés."},
  201:{"title":"Les voyageurs du firmament","description":"Petit robot volant ivoire et turquoise, avec une lentille bleue et deux antennes."},
  202:{"title":"Les dunes d’épice","description":"Turban ivoire et indigo, fermoir de bronze et voile arrière."},
