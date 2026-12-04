@@ -22,6 +22,7 @@ const sizing=uri(compile(readFileSync('lib/avatar-sizing.ts','utf8').replace("'.
 let source=compile(readFileSync('app/components/Avatar.tsx','utf8').replace("import hairstyles from '../../lib/hair-assets.json';",'const hairstyles='+readFileSync('lib/hair-assets.json','utf8')+';')).replace("'../../lib/costumes'",JSON.stringify(costumes)).replace("'./CosmeticArt'",JSON.stringify(cosmeticArt));
 source=source.replace("'./CollectionArt'",JSON.stringify(collectionArt)).replace("'./CollectionEffects'",JSON.stringify(collectionEffects));
 const sceneModule=name=>uri(compile(readFileSync('app/components/'+name+'.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(import.meta.resolve('react/jsx-runtime'))));
+source=source.replace("'./CostumeBeard'",JSON.stringify(sceneModule('CostumeBeard')));
 source=source.replace("'./AdventStory'",JSON.stringify(sceneModule('AdventStory')));
 source=source.replace("'./PhoenixFlight'",JSON.stringify(sceneModule('PhoenixFlight')));
 source=source.replace("'./UltimateSprite'",JSON.stringify(spriteArt)).replace("'../../lib/ultimate-sprites'",JSON.stringify(spriteModel));

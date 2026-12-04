@@ -1,5 +1,6 @@
 'use client';
 import {collectionAccessoryBounds,collectionRearHeadwear} from './CollectionArt';
+import {BeardInfill,CostumeMoustache} from './CostumeBeard';
 import {PhoenixWings} from './PhoenixFlight';
 import AdventCostumeStory from './AdventStory';
 import UltimateSprite,{UltimateStoryProp} from './UltimateSprite';
@@ -142,6 +143,7 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
   {a.accessory===4&&accessory()}
   <g filter={a.premiumEyes?'url(#'+id+'-iris)':undefined}>{face('eyes',frame.eyes,frame.eyesRow)}</g>{face('mouth',frame.mouth,frame.mouthRow)}
   {[1,2,5].includes(a.accessory)&&accessory()}
+  {costume&&!a.facewear&&a.accessory!==5&&<CostumeMoustache costume={costume} id={id}/>}
   {a.nose>0&&art('nose','noses',a.nose-1,0,6,1)}
   </g>
   <g data-hair-under-headwear={cap?(shortHairUnderCap?'covered':'lengths'):undefined} clipPath={cap&&!shortHairUnderCap?'url(#'+id+'-hat-hair)':undefined}>{!shortHairUnderCap&&hair()}</g>
@@ -189,6 +191,7 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
    </>}
    <UltimateStoryProp pose={sprite} behind/>
    <UltimateSprite costume={costume} pose={sprite}/>
+   <BeardInfill costume={costume} id={id}/>
    <UltimateStoryProp pose={sprite}/>
    {effectsMotion&&(costume.id===233||costume.id===234)&&<AdventCostumeStory costume={costume} time={motionTime}/>}
 
