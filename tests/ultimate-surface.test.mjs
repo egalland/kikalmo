@@ -164,12 +164,12 @@ function checkWings(svg) {
     const transform = tag.match(/\btransform="([^"]+)"/)?.[1] ?? '';
     if (!wingTransforms.has(side)) wingTransforms.set(side,transform);
     assert.equal(transform,wingTransforms.get(side),'Wing joint moved');
-    const frame = svg.slice(svg.indexOf(tag)+tag.length).match(/<svg\b[^>]*data-textile-frame="(\d+)"/);
-    assert.ok(frame,side+' wing has no sprite');
-    wingFrames[side].add(Number(frame[1]));
-    const section=svg.slice(svg.indexOf(tag)+tag.length).split(/<g data-wing=|<mask /)[0];
-    for(const match of section.matchAll(/<svg data-textile-frame="(\d+)"[^>]*><use href="#wings-wool-0"/g)) {
-      primaryFrames[side].add(Number(match[1]));
+    // Both neighbours stay mounted. Only count a cell at a visible opacity.
+    const section = svg.slice(svg.indexOf(tag)+tag.length).split(/<g data-wing=|<mask /)[0];
+    const layers = [...section.matchAll(/<g opacity="([^"]+)"><svg data-textile-frame="(\d+)"[^>]*><use href="#wings-wool-([02])"/g)];
+    assert.equal(layers.length,4,side+' wing needs two independently exposed layers');
+    for (const [,opacity,frame,sheet] of layers) {
+      if (Number(opacity)>.48) (sheet==='0'?primaryFrames:wingFrames)[side].add(Number(frame));
     }
   }
 }
