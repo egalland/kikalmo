@@ -1,3 +1,4 @@
+import {morgathPose} from './morgath';
 import {eventAt,noiseAt} from './ultimate-timing';
 
 type Point = readonly [number,number];
@@ -19,6 +20,8 @@ const designs:Record<number,Design> = {
   jewels:[[516,178],[513,689],[309,303],[721,303],[515,943]]},
  164: {sheet:'brocade',hue:'#c73675',glow:'#ffbf53',
   jewels:[[511,171],[223,218],[798,218],[114,441],[901,441],[355,670],[513,668],[661,676]]},
+ 165: {sheet:'caldera-drake',hue:'#ab190c',glow:'#ffab34',
+  jewels:[[513,188],[378,217],[654,218],[513,633],[369,655],[658,655],[513,940]]},
  233: {sheet:'starlight',hue:'#9d6cec',glow:'#ffc04c',charms:true,
   jewels:[[542,104],[542,210],[540,620],[810,714],[804,884]]},
  234: {sheet:'surprise',hue:'#e24e52',glow:'#ffcd67',charms:true,
@@ -29,6 +32,7 @@ export const ULTIMATE_SPRITE_IDS:readonly number[]=Object.keys(designs).map(Numb
 const url=(name:string)=>'/puppets/ultimate-sprites/'+name+'.webp';
 export function spriteUrls(id:number){
  const design=designs[id];
+ if(id===165)return [design.sheet,'caldera-flame','caldera-ash','caldera-breath'].map(url);
  return design?[url(design.sheet),...(design.charms?[url('charms')]:[]),...(id===90?[url('sunwings')]:[])]:[];
 }
 
@@ -55,7 +59,8 @@ export function ultimateSpritePose(costume:Costume|undefined,time:number,express
  const salt=seed^Math.imul(id,1259);
  const noise=(lane:number,ms:number)=>noiseAt(t,salt,lane,ms);
  const reaction=['victory','preview','found'].includes(expression);
- const leading=eventAt(t,salt,0,reaction?1100:2100,reaction?3900:6300,4050,5750,true);
+ const volcano=id===165?morgathPose(t,salt,reaction):undefined;
+ const leading=volcano?undefined:eventAt(t,salt,0,reaction?1100:2100,reaction?3900:6300,4050,5750,true);
  const details:Detail[]=[],lights:Light[]=[];
  const add=(frame:number,x:number,y:number,size:number,opacity:number,angle=0,shared=false,flip=false)=>{
   if(opacity>.005)details.push({frame,x,y,size,opacity,angle,shared,flip});
@@ -69,7 +74,7 @@ export function ultimateSpritePose(costume:Costume|undefined,time:number,express
   const peak=flash?Math.sin(Math.PI*flash.progress)**3:0;
   light(x,y,id===233&&i===1?27:i<2?58:42,.18+.11*noise(70+i,910)+.7*peak,true);
  });
- const strength=.5+.16*noise(1,1350)+.17*noise(2,2340)+.16*(leading?.intensity??0);
+ const strength=volcano?volcano.fire*1.16:.5+.16*noise(1,1350)+.17*noise(2,2340)+.16*(leading?.intensity??0);
  const aura=[-1,1].map((side,i)=>({
   x:width/2+side*(width*.29+noise(5+i,1830)*24),
   y:390+noise(7+i,1970)*103,opacity:strength*(.64+noise(10+i,980)*.19)
@@ -150,7 +155,7 @@ export function ultimateSpritePose(costume:Costume|undefined,time:number,express
   pearls.forEach(([x,y],i)=>light(x,y,35,.12+.73*wave(t/3250+noise(12,2350)*.12-i*.072)**3));
  }
  if(id===233&&!leading)light(258,846,99,.42+.13*noise(21,300));
- for(let i=0;i<(id===163?3:2);i++){
+ for(let i=0;!volcano&&i<(id===163?3:2);i++){
   const mote=eventAt(t,salt,90+i,1100+i*550,4600,2200,3900);
   if(!mote)continue;
   const {progress:p,intensity:a,variant:v}=mote;
@@ -170,6 +175,6 @@ export function ultimateSpritePose(costume:Costume|undefined,time:number,express
    case 234:add(v<.55?13:10,x,742-y,80,a,tilt,true);break;
   }
  }
- return {width,aura,lights,details,wing,underwing,wingOpacity:leading?.intensity??0,design,urls:spriteUrls(id)};
+ return {width,aura,lights,details,volcano,wing,underwing,wingOpacity:leading?.intensity??0,design,urls:spriteUrls(id)};
 }
 export type UltimateSpritePose=NonNullable<ReturnType<typeof ultimateSpritePose>>;

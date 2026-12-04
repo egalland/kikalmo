@@ -19,13 +19,15 @@ const zero=()=>0;
 const noSubscribe=()=>()=>{};
 function animationClock(fps:number){
  const listeners=new Set<()=>void>();
- let time=0,previous=0,request=0,motion:MediaQueryList;
+ let time=0,origin=0,slot=0,request=0,motion:MediaQueryList;
  const interval=1000/fps;
  function tick(now:number){
-  const delta=now-previous;
-  if(delta>=interval){
-   previous=now-delta%interval;
-   time=previous;
+  // Quantize against one origin. A rounded 16.66 ms rAF interval
+  // must not cause alternating dropped and duplicate exposures.
+  const next=Math.floor((now-origin+.5)/interval);
+  if(next>slot){
+   slot=next;
+   time=now;
    listeners.forEach(f=>f());
   }
   request=requestAnimationFrame(tick);
@@ -34,7 +36,8 @@ function animationClock(fps:number){
   cancelAnimationFrame(request);
   if(motion.matches||document.hidden){time=0;listeners.forEach(f=>f());}
   else{
-   time=previous=performance.now();
+   time=origin=performance.now();
+   slot=0;
    request=requestAnimationFrame(tick);
   }
  }
@@ -59,7 +62,7 @@ function animationClock(fps:number){
  return {subscribe,read:()=>time};
 }
 // Keep ordinary portraits at their existing cadence even when a skin is moving.
-const portraits=animationClock(10),ultimates=animationClock(30);
+const portraits=animationClock(10),ultimates=animationClock(30),volcanic=animationClock(60);
 const decoded=new Map<string,Promise<void>>();
 function preload(url:string){
  const cached=decoded.get(url);
@@ -102,7 +105,7 @@ export default function Avatar({value,className='',label,animated=true,effectsMo
   observer.observe(root.current);
   return()=>{observer.disconnect();setVisible(false);};
  },[ultimate]);
- const clock=ultimate&&effectsMotion?ultimates:portraits;
+ const clock=ultimate&&effectsMotion?(a.costume===165?volcanic:ultimates):portraits;
  const moving=(!ultimate||visible||typeof IntersectionObserver==='undefined')&&(animated||effectsMotion&&ultimate);
  const tick=useSyncExternalStore(moving?clock.subscribe:noSubscribe,moving?clock.read:zero,zero);
  const seed=Array.from(id).reduce((sum,c)=>sum+c.charCodeAt(0),a.shape*11+a.hair*7),expression=emotion||'idle';

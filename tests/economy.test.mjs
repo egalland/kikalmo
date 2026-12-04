@@ -39,9 +39,9 @@ sql.prepare('INSERT INTO rooms VALUES(?,?,?)').run('cinema',JSON.stringify({tele
 await roomPrizeStatement(db,p,'cinema','game',1,3,'rejected').run();assert.equal((await wallet(db,p)).room,2);
 await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();await roomPrizeStatement(db,p,'cinema','game',1,4,'accepted').run();assert.equal((await wallet(db,p)).room,3);
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('costume-credit',p,'room',COSMETICS.find(c=>c.id===25).price,null,now);assert.equal((await api.POST(req('POST',{item:25}))).status,200);assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
-assert.equal(COSMETICS.length,191);
-assert.equal(new Set(COSMETICS.map(c=>c.id)).size,191);
-assert.equal(catalogue().length,186,'Calendar-only costumes never enter the ordinary catalogue');
+assert.equal(COSMETICS.length,192);
+assert.equal(new Set(COSMETICS.map(c=>c.id)).size,192);
+assert.equal(catalogue().length,187,'Calendar-only costumes never enter the ordinary catalogue');
 const adventCostumes=COSMETICS.filter(c=>isAdventCostume(c.id));
 assert.deepEqual(adventCostumes.map(c=>c.id),[230,231,232,233,234]);
 const beforeAdvent=await wallet(db,p);
@@ -167,8 +167,35 @@ for(const id of Array.from({length:23},(_,i)=>97+i)){
 }
 console.log('Passed three permanent desert costumes: authoritative purchases, idempotent charges and owned equipment.');
 
-const expansion=COSMETICS.filter(c=>c.id>=120&&c.id<=164||c.id>=200&&c.id<=227);
-assert.equal(expansion.length,73);
+// An ultimate can be previewed at any time, but only a paid owner can wear it.
+const morgath=catalogue().find(item=>item.id===165);
+assert.equal(morgath.name,'Morgath, le Roi des Cendres');
+assert.equal(morgath.asset,'morgath');
+assert.equal(morgath.kind,'costume');
+assert.equal(morgath.mode,'shop');
+assert.equal(morgath.currency,'room');
+assert.equal(morgath.price,3000);
+assert.equal(isSeasonal(morgath.id),false);
+const buyer=crypto.randomUUID();
+const buyMorgath=()=>api.POST(new Request('https://test.local/api/economy',{
+ method:'POST',headers:{Cookie:'sv_player='+buyer,Origin:'https://test.local','Content-Type':'application/json'},
+ body:JSON.stringify({item:morgath.id,price:1,currency:'daily'}),
+}));
+const credit=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+credit.run('morgath-room',buyer,'room',2999,null,now);
+credit.run('morgath-stars',buyer,'daily',3000,null,now);
+const insufficient=await wallet(db,buyer);
+assert.equal((await buyMorgath()).status,409);
+assert.deepEqual(await wallet(db,buyer),insufficient);
+assert.equal((await ownedAppearance(db,buyer,{costume:165})).costume,undefined);
+credit.run('morgath-last-coin',buyer,'room',1,null,now);
+assert.equal((await buyMorgath()).status,200);
+assert.equal((await buyMorgath()).status,200);
+assert.deepEqual(await wallet(db,buyer),{room:0,daily:3000,owned:[165]});
+assert.equal((await ownedAppearance(db,buyer,{costume:165})).costume,165);
+
+const expansion=COSMETICS.filter(c=>c.id>=120&&c.id<=165||c.id>=200&&c.id<=227);
+assert.equal(expansion.length,74);
 now=Date.parse('2027-07-01T12:00:00Z');
 sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('expansion-budget',p,'room',100000,null,now);
 for(const item of expansion){
@@ -182,4 +209,4 @@ for(const item of expansion){
  assert.equal((await wallet(db,p)).room,before-item.price,'Repeated purchase never debits twice');
  assert.equal((await ownedAppearance(db,p,{[slot]:item.id}))[slot],item.id,'Owned article restores its independent equipment slot');
 }
-console.log('Passed73 collection purchases, authoritative prices, independent equipment, durable ownership and idempotent debit.');
+console.log('Passed 74 collection purchases, authoritative prices, independent equipment, durable ownership and idempotent debit.');

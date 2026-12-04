@@ -6,7 +6,7 @@ import {
   costumeFeaturesTransform, ultimateSpritePose, spriteUrls, ULTIMATE_SPRITE_IDS,
 } from '../scripts/puppet-render.mjs';
 
-const ids = [90, 91, 92, 93, 162, 163, 164, 233, 234];
+const ids = [90, 91, 92, 93, 162, 163, 164, 165, 233, 234];
 assert.deepEqual([...ULTIMATE_SPRITE_IDS].sort((a,b) => a-b), ids);
 const morphs = JSON.parse(readFileSync('lib/puppet-morphologies.json','utf8')).shapes;
 const maskAssets = JSON.parse(readFileSync('lib/accessory-assets.json','utf8'));
@@ -247,6 +247,37 @@ for (const id of ids) {
       assert.equal(primaryFrames[side].size,16,side+' outer wing should articulate through all 16 poses');
     }
   }
+}
+
+// Sample the moving companion at display cadence. A frozen parent, a
+// 15-to-0 jump, a re-seeded trajectory and a noisy prop each fail differently.
+const king=costumePlacement(165);
+for(const fps of [30,60])for(const seed of [1,17,189,404,3015]){
+  const at=t=>ultimateSpritePose(king,t,'preview',true,seed).volcano;
+  const seen=new Set();
+  let previous=at(0), jets=0, rest=0;
+  for(let i=1;i<fps*26;i++){
+    const pose=at(i*1000/fps), a=previous.dragon, b=pose.dragon;
+    assert.ok(pose.rear.some(p=>p.key==='vent1') && pose.rear.some(p=>p.key==='vent-1'));
+    assert.ok(Math.abs(pose.flow-previous.flow)<1/fps);
+    assert.ok(Math.abs(pose.fire-previous.fire)<4/fps);
+    if(!b)rest++;
+    if(b){
+      seen.add(Math.floor(b.frame));
+      if(b.blowing>.85)jets++;
+    }
+    if(a&&b){
+      assert.equal(a.mirror,b.mirror);
+      const distance=Math.hypot(a.x-b.x,a.y-b.y);
+      assert.ok(distance<425/fps,'Dragon position jumped');
+      const delta=(16+b.frame-a.frame)%16;
+      assert.ok(delta>0&&delta<21/fps,'Irregular wingbeat');
+      assert.ok(Math.abs(b.jet-a.jet)<11/fps,'Flame skipped a pose');
+    }else assert.ok((a??b)?.opacity<.04||(!a&&!b),'Abrupt appearance or disappearance');
+    previous=pose;
+  }
+  assert.equal(seen.size,16);
+  assert.ok(jets>fps&&rest>fps);
 }
 
 const css = readFileSync('app/avatar-catalog.css','utf8'), avatar = readFileSync('app/components/Avatar.tsx','utf8');

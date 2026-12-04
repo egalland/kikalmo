@@ -20,7 +20,7 @@ try{
  render();render();
  const checks=()=>flatten(tree).filter(n=>n.type==='input'&&n.props.type==='checkbox');
  const catalog=()=>flatten(tree).filter(n=>n.props?.['aria-label']?.startsWith('Examiner '));
- const permanentItems = 144; // Includes all73 approved collection costumes and separate accessories.
+ const permanentItems = 145;
  const halloweenItems = permanentItems + 11;
  assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
  for(const name of ['Émir des dunes','Officier des sables','Nomade du désert'])assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner '+name),'New permanent costume is visible: '+name);
@@ -37,7 +37,15 @@ try{
  const rayon=flatten(tree).find(n=>n.type==='select');rayon.props.onChange({target:{value:'premiumEyes'}});render();assert.ok(text(tree).includes('Regards lagon'));assert.equal(JSON.stringify(avatar),original,'Mobile category picker changes only the shop preview');
  props.focusId=undefined;render();props.visible=false;render();assert.equal(tree,null,'Closed shop must not mount its catalogue of avatars');props.visible=true;render();assert.ok(text(tree).includes('Regards lagon'),'Reopening preserves the selected shelf');
  props.focusId=39;render();render();assert.ok(text(tree).includes('Encore 16 jours'));assert.ok(text(tree).includes('Citrouille des veillées'));assert.equal(JSON.stringify(avatar),original);
- button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,7);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));const replay=flatten(tree).find(n=>n.props?.['aria-label']==='Rejouer l’animation');
+ button('Skins ultimes').props.onClick();render();assert.equal(catalog().length,8);assert.ok(text(tree).includes('signature animée'));assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.animated===true));const replay=flatten(tree).find(n=>n.props?.['aria-label']==='Rejouer l’animation');
+ const morgath=catalog().find(n=>n.props['aria-label']==='Examiner Morgath, le Roi des Cendres');
+ assert.ok(morgath,'Morgath belongs on the ultimate shelf');
+ morgath.props.onClick();render();
+ const morgathFeature=flatten(tree).find(n=>n.props?.['aria-label']==='Fiche de l’article');
+ assert.ok(flatten(morgathFeature).some(n=>n.type==='avatar'&&n.props.previewAnimation&&n.props.value.costume===165));
+ assert.ok(flatten(morgathFeature).some(n=>n.type==='currency-amount'&&n.props.amount===3000&&n.props.currency==='room'));
+ assert.ok(button('Acheter').props.disabled,'3000 room coins are required');
+ assert.equal(JSON.stringify(avatar),original,'Previewing Morgath must leave the current character intact');
  assert.ok(replay);replay.props.onClick();render();
  assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.previewAnimation));
  assert.equal(requests.length,1,'Replaying a skin must not make a purchase');
