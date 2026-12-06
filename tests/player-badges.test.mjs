@@ -20,6 +20,7 @@ test('Diamant s’ajoute aux quatre paliers sans changer les crédits existants'
    assert.deepEqual(rewards,badge.id==='avent'?[15,35,70,120]:[25]);
    continue;
   }
+  if(badge.id==='oeuf-365') continue;
   assert.equal(badge.levels.length,5);
   const last=badge.levels[4];
   const tier=value=>badgeProgress({[badge.id]:value}).find(row=>row.id===badge.id).tier;
@@ -36,4 +37,14 @@ test('Tour des salons exige cinq bonnes réponses dans chacun des treize salons'
  assert.equal(tour(12,0).tier,3);
  assert.deepEqual(tour(13,4),{id:'salons',value:64,tier:4});
  assert.deepEqual(tour(13,5),{id:'salons',value:65,tier:5});
+});
+
+test('l’œuf fait l’objet d’un seul palier au 365e mot du jour',()=>{
+ const badge=BADGES.find(item=>item.id==='oeuf-365');
+ const progress=total=>badgeProgress({'oeuf-365':total}).find(item=>item.id===badge.id);
+ assert.equal(progress(364).tier,0);
+ assert.equal(progress(365).tier,1);
+ assert.equal(progress(730).tier,1);
+ assert.deepEqual(badgeReward(badge,1),{currency:'daily',amount:80});
+ assert.equal(badgeReward(badge,2).amount,0);
 });

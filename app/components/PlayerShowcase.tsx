@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
-import {ChevronDown,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord} from 'lucide-react';
+import {BookOpen,ChefHat,ChevronDown,Clapperboard,Copy,Egg,FlaskConical,Gamepad2,Globe2,Images,Lightbulb,ListChecks,LockKeyhole,Medal,Mic,Music,PawPrint,Puzzle,Sparkles,Theater,Timer,Trophy,Tv,Watch,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
@@ -13,10 +13,17 @@ import {CurrencyIcon} from './Currency';
 
 // Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Partial<Record<BadgeId,number>>={
- 'quiz-cinema':3,'quiz-general-qcm':6,'quiz-general-rebus':5,'quiz-science':1,
- habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,quiz:5,'sans-faute':6,'rendez-vous':7,
+ habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
+const quizBadgeIcons={
+ quiz:Lightbulb,'sans-faute':ListChecks,'quiz-general':Puzzle,'quiz-general-qcm':ListChecks,
+ 'quiz-general-rebus':Images,'quiz-cinema':Clapperboard,'quiz-people':Mic,'quiz-world':Globe2,
+ 'quiz-animals':PawPrint,'quiz-videogames':Gamepad2,'quiz-series':Tv,'quiz-food':ChefHat,
+ 'quiz-music':Music,'quiz-characters':Theater,'quiz-expressions':WholeWord,'quiz-objects':Watch,
+ 'quiz-myths':BookOpen,'quiz-science':FlaskConical,
+} satisfies Record<Extract<Badge,{category:'Quiz'}>['id'],typeof Puzzle>;
+
 const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'Quiz',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
 const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
 const numberFormat=new Intl.NumberFormat('fr-FR');
@@ -40,11 +47,15 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  // Diamond dyes the existing fourth frame, keeping the same motif and atlas coordinates.
  const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
- const art=roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
+ const QuizIcon=badge.category==='Quiz'?quizBadgeIcons[badge.id]:null;
+ const egg=badge.id==='oeuf-365';
+ const art=QuizIcon?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
-  <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>
+  {QuizIcon?<span className="badge-quiz-art"><QuizIcon strokeWidth={2}/></span>:
+   egg?<span className="badge-egg-art"><Egg strokeWidth={1.7}/><Sparkles className="badge-egg-spark" strokeWidth={1.8}/></span>:
+   <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
  </span>;
 }
@@ -76,9 +87,10 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
 
 function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge:Badge;progress:BadgeProgress;own:boolean;pinned:boolean;onPin:()=>void;disabled:boolean;roomsSolved?:string[]}){
  const limited=badge.levels.length===1;
+ const historical=limited&&badge.category==='Événements';
  const {tier,value}=progress;
  const next=badge.levels[tier];
- const label=tier?(limited?'Écusson historique':TIERS[tier-1]):'Non obtenu';
+ const label=tier?(historical?'Écusson historique':limited?'Obtenu':TIERS[tier-1]):'Non obtenu';
  return <article className="badge-card" data-earned={tier>0} data-tier={tier}>
   <MedalPatch badge={badge} tier={tier}/>
   <div className="badge-card-copy"><h3>{badge.title}</h3><span>{label}</span></div>
@@ -88,13 +100,13 @@ function BadgeCard({badge,progress,own,pinned,onPin,disabled,roomsSolved}:{badge
    {badge.id==='salons'&&<p>Pour le Diamant, trouve 5 réponses dans chacun des 13 salons. Seules les 5 premières de chaque salon comptent pour ce palier.</p>}
    <ol className="badge-milestones" aria-label="Paliers et récompenses">
     {badge.levels.map((target,index)=><li data-earned={index<tier} aria-current={index+1===tier?true:undefined} key={target}>
-     <span>{limited?'Récompense':TIERS[index]}</span>{!limited&&<b>{badge.id==='salons'&&index===4?'13 × 5':numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
+     <span>{historical?'Récompense':limited?'Objectif':TIERS[index]}</span>{!historical&&<b>{badge.id==='salons'&&index===4?'13 × 5':numberFormat.format(target)}</b>}<BadgeReward {...badgeReward(badge,index+1)}/>
     </li>)}
    </ol>
    <BadgeRooms badge={badge} roomsSolved={roomsSolved} mastery={own&&tier>=4}/>
   </details>
-  {own&&(!limited||tier>0)&&<div className="badge-progress">
-   {next&&!limited?<><progress max={next} value={value} aria-label={'Progression · '+badge.title}/><small>{numberFormat.format(value)} / {numberFormat.format(next)}</small></>:<small>{limited?'Obtenu':'Palier maximal'}</small>}
+  {own&&(!historical||tier>0)&&<div className="badge-progress">
+   {next?<><progress max={next} value={value} aria-label={'Progression · '+badge.title}/><small>{numberFormat.format(value)} / {numberFormat.format(next)}</small></>:<small>{limited?'Obtenu':'Palier maximal'}</small>}
   </div>}
   {own&&tier>0&&<button type="button" className="showcase-pin" aria-pressed={pinned} disabled={disabled&&!pinned} onClick={onPin}>{pinned?'Épinglé':'Épingler'}</button>}
  </article>;

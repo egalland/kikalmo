@@ -1,3 +1,4 @@
+import {ipWindowLimit,rateLimitResponse,readJsonObject} from '../../../lib/request-guards';
 import {playerModeration,moderationError} from '../../../lib/moderation';
 import {resolvePlayer,accountSession} from '../../../lib/account-identity';
 import {ownedAppearance,coinPrizeStatement} from '../../../lib/economy';
@@ -9,61 +10,13 @@ import {collector,telemetryStatements,operational} from '../../../lib/analytics'
 import {THEMES} from '../../../lib/themes';
 export const dynamic='force-dynamic';
 const json=(data:any,status=200,token?:string)=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...(token?{'Set-Cookie':`sv_player=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`}:{})}});
-const MAX_GAME_BODY = 8192;
-const GAME_RATE_WINDOW_MS = 10_000;
-const gameRequestCounts = new Map<string, number>();
-let gameRequestWindow = -1;
+const lobbyRateLimited = ipWindowLimit(120);
+const gameRateLimited = ipWindowLimit(300);
 
-// Local to the Worker isolate. Bound memory and allow normal lobby polling behind shared IPs.
-function gameRateLimited(req: Request, now: number) {
-  const ip = req.headers.get('cf-connecting-ip');
-  if (!ip) return false;
-  const window = Math.floor(now / GAME_RATE_WINDOW_MS);
-  if (window !== gameRequestWindow) {
-    gameRequestCounts.clear();
-    gameRequestWindow = window;
-  }
-  const count = gameRequestCounts.get(ip) ?? 0;
-  if (count >= 300 || (count === 0 && gameRequestCounts.size >= 10_000)) return true;
-  gameRequestCounts.set(ip, count + 1);
-  return false;
-}
-
-async function readGameRequest(req: Request): Promise<{status: 400|413|415} | {body: Record<string, any>}> {
-  if (req.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') return {status:415};
-  if (Number(req.headers.get('content-length')) > MAX_GAME_BODY) return {status:413};
-  if (!req.body) return {status:400};
-
-  const reader = req.body.getReader();
-  const decoder = new TextDecoder('utf-8', {fatal:true});
-  let length = 0;
-  let raw = '';
-  try {
-    while (true) {
-      const {done, value} = await reader.read();
-      if (done) break;
-      length += value.byteLength;
-      if (length > MAX_GAME_BODY) {
-        void reader.cancel().catch(() => {});
-        return {status:413};
-      }
-      raw += decoder.decode(value, {stream:true});
-    }
-    const body: unknown = JSON.parse(raw + decoder.decode());
-    return body && typeof body === 'object' && !Array.isArray(body)
-      ? {body:body as Record<string, any>}
-      : {status:400};
-  } catch {
-    void reader.cancel().catch(() => {});
-    return {status:400};
-  } finally {
-    reader.releaseLock();
-  }
-}
-export async function GET(){try{const rows=await env.DB!.prepare('SELECT id,state FROM rooms').all<{id:string;state:string}>();return json({rooms:THEMES.map(t=>{const s=rows.results.find(r=>r.id===t.id);const state=advance(s?JSON.parse(s.state):fresh(),Date.now());const present=state.players.filter((p:any)=>Date.now()-p.seen<12000);const count=present.length;const players=present.map(p=>({id:p.id.slice(0,8),name:p.name,avatar:p.avatar}));return {...t,count,players,resumable:!!state.vacancy,round:count?state.round:0};})});}catch{return json({error:'Les salons sont momentanément indisponibles.'},503);}}
+export async function GET(req:Request){if(lobbyRateLimited(req))return rateLimitResponse();try{const rows=await env.DB!.prepare('SELECT id,state FROM rooms').all<{id:string;state:string}>();return json({rooms:THEMES.map(t=>{const s=rows.results.find(r=>r.id===t.id);const state=advance(s?JSON.parse(s.state):fresh(),Date.now());const present=state.players.filter((p:any)=>Date.now()-p.seen<12000);const count=present.length;const players=present.map(p=>({id:p.id.slice(0,8),name:p.name,avatar:p.avatar}));return {...t,count,players,resumable:!!state.vacancy,round:count?state.round:0};})});}catch{return json({error:'Les salons sont momentanément indisponibles.'},503);}}
 export async function POST(req:Request){const requestStarted=Date.now();try{if(req.headers.get('origin')!==new URL(req.url).origin)return json({error:'Origine refusée'},403);
-if(gameRateLimited(req,requestStarted))return Response.json({error:'Trop de requêtes. Réessaie dans un instant.'},{status:429,headers:{'Cache-Control':'no-store','Retry-After':'10'}});
-const input=await readGameRequest(req);
+if(gameRateLimited(req,requestStarted))return rateLimitResponse();
+const input=await readJsonObject(req,8192);
 if('status' in input)return json({error:input.status===413?'Requête trop volumineuse.':input.status===415?'Format JSON requis.':'Requête invalide.'},input.status);
 const b=input.body;if(!THEMES.some(t=>t.id===b.room))return json({error:'Salon inconnu.'},400);let token=await resolvePlayer(env.DB!,req);const allowed=/(?:^|;\s*)kk_consent=v1-yes(?:;|$)/.test(req.headers.get('cookie')||'');const newToken=!token;if(!token)token=crypto.randomUUID();if(!['join','sync','answer','leave','profile','chat','emote','skip'].includes(b.action))return json({error:'Action inconnue'},400);if(['join','profile'].includes(b.action)&&(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>20))return json({error:'Choisis un pseudo de 1 à 20 caractères.'},400);
 const moderation=await playerModeration(env.DB!,token),restriction=moderationError(moderation,['chat','emote'].includes(b.action)?'chat':'room');if(b.action!=='leave'&&restriction)return json({error:restriction,moderation,suspended:!!moderation.suspendedUntil},403);

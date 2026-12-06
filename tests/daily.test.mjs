@@ -22,7 +22,7 @@ let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 
 const daily=uri(compile(readFileSync('lib/daily.ts','utf8').replace("'./game'",JSON.stringify(game)).replace("import clues from './question-clues.json';",'const clues='+readFileSync('lib/question-clues.json','utf8')+';')));
-let source=readFileSync('app/api/daily/route.ts','utf8').replace("'../../../lib/daily-ranking'",JSON.stringify(rankingURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/profile'",JSON.stringify(profile)).replace("'../../../lib/daily'",JSON.stringify(daily)).replace("'../../../lib/analytics'",JSON.stringify(analytics));
+let source=readFileSync('app/api/daily/route.ts','utf8').replace("'../../../lib/request-guards'",JSON.stringify(uri(compile(readFileSync('lib/request-guards.ts','utf8'))))).replace("'../../../lib/daily-ranking'",JSON.stringify(rankingURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/profile'",JSON.stringify(profile)).replace("'../../../lib/daily'",JSON.stringify(daily)).replace("'../../../lib/analytics'",JSON.stringify(analytics));
 const {POST,GET}=await import(uri(compile(source)));
 let now=Date.parse('2026-10-17T10:00:00Z');Date.now=()=>now;
 const day='2026-10-17';
@@ -30,6 +30,18 @@ const q={answer:'Ratatouille',theme:'cinema',wiki:'Ratatouille',hint:'Un chef in
 sql.prepare('INSERT INTO daily_challenges(day,question) VALUES (?,?)').run(day,JSON.stringify(q));
 async function get(cookie='',page=1){const r=await GET(new Request('https://test.local/api/daily?page='+page,{headers:{Cookie:cookie}}));return {status:r.status,body:await r.json()};}
 async function post(cookie='',extra={}){const r=await POST(new Request('https://test.local/api/daily',{method:'POST',headers:{Origin:'https://test.local','Content-Type':'application/json',Cookie:cookie},body:JSON.stringify({day,action:'join',name:'Test Muppet',avatar:{shape:3,hair:4},...extra})}));return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]||cookie};}
+const endpoint='https://test.local/api/daily';
+const jsonHeaders={Origin:'https://test.local','Content-Type':'application/json'};
+const request=options=>POST(new Request(endpoint,{method:'POST',...options}));
+assert.equal((await request({body:'{}'})).status,403);
+assert.equal((await request({headers:{Origin:jsonHeaders.Origin},body:'{}'})).status,415);
+assert.equal((await request({headers:jsonHeaders,body:'['})).status,400);
+assert.equal((await request({headers:jsonHeaders,body:JSON.stringify({name:'x'.repeat(8192)})})).status,413);
+const limited=()=>request({headers:{...jsonHeaders,'cf-connecting-ip':'192.0.2.1'},body:'{}'});
+for(let i=0;i<90;i++)assert.equal((await limited()).status,400);
+const rejected=await limited();
+assert.equal(rejected.status,429);
+assert.equal(rejected.headers.get('retry-after'),'10');
 const start=await get();assert.equal(start.status,200);assert.equal(start.body.answer,undefined);assert.equal(start.body.theme,'cinema');assert.ok(!JSON.stringify(start.body).includes('Ratatouille'));assert.equal(start.body.masked,undefined,'No phrase preview before clock starts');assert.equal(start.body.startedAt,null);
 const alice=await post('',{name:'Alice'});const bob=await post('',{name:'Bob'});assert.notEqual(alice.cookie,bob.cookie);
 for(let i=0;i<9;i++){const request={action:'answer',answer:'Erreur'+i,requestId:'request-unique-id-'+i};const results=await Promise.all([post(alice.cookie,request),post(alice.cookie,request)]);assert.ok(results.every(r=>r.status===200),JSON.stringify(results));const current=await get(alice.cookie);assert.equal(current.body.tries,i+1);assert.equal(current.body.hints.length,i<2?0:i<5?1:2);assert.equal(current.body.answer,undefined);}

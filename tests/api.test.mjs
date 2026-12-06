@@ -19,7 +19,7 @@ const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').fil
 let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 const historyURI=uri(compile(readFileSync('lib/match-history.ts','utf8')));
-let source=readFileSync('app/api/game/route.ts','utf8').replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
+let source=readFileSync('app/api/game/route.ts','utf8').replace("'../../../lib/request-guards'",JSON.stringify(uri(compile(readFileSync('lib/request-guards.ts','utf8'))))).replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
 const {POST,GET}=await import(uri(compile(source)));
 // Start inside the retention window enforced by SQLite’s real clock.
 let now=Date.now();Date.now=()=>now;
@@ -51,7 +51,7 @@ const otherView=(await post('sync',b.cookie)).body;assert.equal(otherView.player
 const blank=await post('profile',a.cookie,{name:'   ',avatar});assert.equal(blank.status,400);
 const refresh=await post('join',a.cookie,{name:'KiwiCosmique',avatar});assert.deepEqual(refresh.body.players.find(p=>p.id==='me').avatar,avatar);assert.equal(refresh.body.players.find(p=>p.id==='me').score,964);
 await post('leave',a.cookie);const empty=await post('leave',b.cookie);assert.equal(empty.body.phase,'reveal');assert.equal(empty.body.players.length,0);assert.equal(empty.body.vacancy,undefined);
-const list=await GET();assert.equal((await list.json()).rooms.find(r=>r.id==='cinema').count,0);
+const list=await GET(new Request(gameURL));assert.equal((await list.json()).rooms.find(r=>r.id==='cinema').count,0);
 now+=100000;const restart=await post('join',a.cookie,{name:'Alice'});assert.equal(restart.body.phase,'countdown');assert.equal(restart.body.players.find(p=>p.id==='me').score,0);
 // Chat visibility is enforced by the server, survives DB reloads and keeps late joiners out.
 const third=await post('join','',{name:'Carol'});now+=10000;const start=(await post('sync',a.cookie)).body;
@@ -143,7 +143,7 @@ const deadline=beforeLeave.body.deadline;
 const words=beforeLeave.body.question.masked;
 const abandonedBefore=allEvents().filter(e=>e.kind==='match_abandoned').length;
 await post('leave',grace.cookie,{room:'food'});
-let listing=await GET();assert.equal((await listing.json()).rooms.find(r=>r.id==='food').resumable,true);
+let listing=await GET(new Request(gameURL));assert.equal((await listing.json()).rooms.find(r=>r.id==='food').resumable,true);
 now+=9999;
 const recovered=await post('join',grace.cookie,{room:'food',name:'Retour'});
 assert.equal(recovered.body.game,graceGame);assert.equal(recovered.body.round,1);
@@ -161,7 +161,7 @@ assert.equal(scoreRecovered.body.players[0].solved,true);assert.equal(scoreRecov
 // Exactly ten seconds is the expiry boundary, including repeated leave requests.
 await post('leave',grace.cookie,{room:'food'});now+=5000;
 await post('leave',grace.cookie,{room:'food'});now+=5000;
-listing=await GET();assert.equal((await listing.json()).rooms.find(r=>r.id==='food').resumable,false);
+listing=await GET(new Request(gameURL));assert.equal((await listing.json()).rooms.find(r=>r.id==='food').resumable,false);
 const replacement=await post('join',grace.cookie,{room:'food',name:'Retour'});
 assert.notEqual(replacement.body.game,graceGame);assert.equal(replacement.body.phase,'countdown');
 assert.equal(replacement.body.players[0].score,0);
@@ -265,7 +265,7 @@ assert.equal(quizFinal.roomCoinProgress.earned,13);
 assert.equal((await post('sync',qb.cookie,{room:quizRoom})).body.roomCoinProgress.earned,3);
 const ledger=sql.prepare('SELECT SUM(delta) total FROM economy_ledger WHERE id LIKE ?').get('%:'+quizFinal.game+':%');
 assert.equal(ledger.total,16,'Wallet receives exactly ten first-place coins and two completion bonuses');
-assert.ok((await GET()).status===200);
+assert.ok((await GET(new Request(gameURL))).status===200);
 console.log('Passed quiz API: real two-player room, ten shared rounds, hidden solutions, locked choices, early reveal, concurrent duplicate answers, same wallet coins and completion rewards.');
 
 // A finished match belongs to each participant from the podium commit onward, even after they leave.

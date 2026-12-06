@@ -205,6 +205,31 @@ test('Chaque palier rétroactif des badges de longue durée est crédité une fo
  }finally{Date.now=originalNow;}
 });
 
+test('Le 365e jour résolu débloque et crédite une seule fois l’œuf',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ const start=Date.parse('2026-12-07T08:00:00Z');
+ Date.now=()=>start+370*86400000;
+ try{
+  const player=crypto.randomUUID();
+  const insert=sql.prepare('INSERT INTO badge_days(player,day,started_at,solved_at) VALUES(?,?,?,?)');
+  for(let i=0;i<364;i++){
+   const stamp=start+i*86400000;
+   insert.run(player,new Date(stamp).toISOString().slice(0,10),stamp,stamp+10000);
+  }
+  const live=sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,started_at,last_seen,solved_at) VALUES(?,?,?,?,?,?,?,?,?)');
+  live.run('2026-12-07:'+player,'2026-12-07',player,'Maille','{}','{}',start,start,null);
+  const target=await resolveShowcase(db,new URLSearchParams(),player);
+  const egg=async()=>(await readShowcase(db,target,player)).badges.find(b=>b.id==='oeuf-365');
+  assert.deepEqual(await egg(),{id:'oeuf-365',value:364,tier:0});
+  const stamp=start+364*86400000;
+  insert.run(player,new Date(stamp).toISOString().slice(0,10),stamp,stamp+10000);
+  assert.deepEqual(await Promise.all([egg(),egg()]),Array(2).fill({id:'oeuf-365',value:365,tier:1}));
+  assert.deepEqual(sql.prepare('SELECT currency,delta FROM economy_ledger WHERE id=?').all('badge:v1:'+player+':oeuf-365:1')
+   .map(({currency,delta})=>[currency,delta]),[['daily',80]]);
+ }finally{Date.now=originalNow;}
+});
+
 test('Le registre du Mot du jour conserve le podium et la première participation archivés',async()=>{
  const {sql,db}=database();
  const originalNow=Date.now;

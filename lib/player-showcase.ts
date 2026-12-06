@@ -167,8 +167,10 @@ async function results(db:D1Database,target:Target,now:number) {
    AND NOT EXISTS (SELECT 1 FROM match_history m WHERE m.player=b.player AND m.room=b.room AND m.game=b.game)
    UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
    WHERE player=? ORDER BY endedAt,game`).bind(player,player),
-  db.prepare(`SELECT day,started_at AS startedAt,solved_at AS solvedAt FROM badge_days WHERE player=?
-   UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND (tries>0 OR started_at>0)`).bind(player,player),
+  db.prepare(`SELECT day,coalesce(min(nullif(started_at,0)),0) AS startedAt,min(solved_at) AS solvedAt FROM (
+   SELECT day,started_at,solved_at FROM badge_days WHERE player=?
+   UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND (tries>0 OR started_at>0)
+  ) GROUP BY day`).bind(player,player),
   db.prepare(`SELECT substr(id,7,10) AS day,delta AS reward FROM economy_ledger
    WHERE player=? AND currency='daily' AND id>='daily:' AND id<'daily;'
    AND delta IN (1,2,3,5) AND item IS NULL
@@ -252,7 +254,7 @@ async function results(db:D1Database,target:Target,now:number) {
   ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
-  'saisons-des-mots':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
+  'saisons-des-mots':daily.solved,'oeuf-365':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
  });
