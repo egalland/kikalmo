@@ -8,7 +8,7 @@ export const isAdventCostume=(id:number)=>id>=230&&id<=234;
 export const MASK_IDS=[94,95,96] as const;
 const parisEventDate=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'});
 export function anonymousActive(now=Date.now()){return Number.isFinite(now)&&parisEventDate.format(new Date(now))==='05/11';}
-export const CHRISTMAS_IDS=Array.from({length:30},(_,i)=>50+i);
+export const CHRISTMAS_IDS=[...Array.from({length:30},(_,i)=>50+i),166];
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
 export function isSeasonal(id:number){return id===ANONYMOUS_MASK_ID||(SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
 export function itemSeason(id:number){return id===ANONYMOUS_MASK_ID?ANONYMOUS:CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
@@ -79,6 +79,7 @@ export const COSMETICS=[
  {id:55,name:"Sapin des veillées",kind:'costume',asset:'firbust',color:'#34684d',currency:'daily',price:8},
  {id:56,name:"Pingouin des banquises",kind:'costume',asset:'penguinbust',color:'#344957',currency:'room',price:75},
  {id:57,name:"Casse-noisette royal",kind:'costume',asset:'nutcrackerbust',color:'#a33c45',currency:'daily',price:10},
+ {id:166,name:'Le Grognon de Noël',kind:'costume',asset:'grognonbust',color:'#99b821',currency:'room',price:70},
  {id:58,name:"Bonnet du Père Noël",kind:'santahat',color:'#b73b40',currency:'room',price:12},
  {id:59,name:"Bonnet de Mère Noël",kind:'santahat',color:'#86475c',currency:'room',price:12},
  {id:60,name:"Chapeau du petit lutin",kind:'elfhat',color:'#376d50',currency:'room',price:15},
@@ -265,6 +266,7 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
  162:{"title":"Les ultimes vivants","description":"Brocart ivoire et turquoise, haut-de-forme mécanique et horloge ouvragée au torse.","effect":"Le coucou de l’Horloger bat des ailes au-dessus du chapeau. Les rouages en laine tournent en sens inverse."},
  163:{"title":"Les ultimes vivants","description":"Couronne de corail lumineuse, velours bleu nuit et grands tentacules violets.","effect":"Une petite méduse remonte entre les bulles. Des reflets turquoise parcourent la couronne de corail."},
  164:{"title":"Les ultimes vivants","description":"Velours à losanges, couronne de bouffon et trois masques de théâtre suspendus.","effect":"Deux cartes de feutre virevoltent de chaque côté du bonnet. L’une se retourne et dévoile son dos brodé d’or."},
+ 166:{title:'Costume classique',description:'Une mèche vert pomme dépasse de son bonnet. Il a déjà glissé un cadeau dans sa hotte, mais le petit cœur cousu sur sa veste le trahit.',hideEffort:true},
  165:{"hideEffort":true,"title":"Les ultimes vivants","description":"Le Roi des Cendres porte une couronne de fer sertie de trois joyaux. Des coulées de lave sillonnent les flancs des volcans brodés sur sa cape.","effect":"Les joyaux s’illuminent et les braises s’élèvent autour d’un petit dragon de feu en laine."},
  200:{"title":"Les voyageurs du firmament","description":"Diadème argenté, petit globe bleu suspendu et détails orbitaux brodés."},
  201:{"title":"Les voyageurs du firmament","description":"Petit robot volant ivoire et turquoise, avec une lentille bleue et deux antennes."},

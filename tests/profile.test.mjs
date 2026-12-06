@@ -50,7 +50,7 @@ for(const id of [94,95,96]){
 assert.equal(shopCategory(23),'accessories');assert.equal(shopCategory(5),'headwear');
 console.log('Passed mask accessories: shared browsing category, existing saved/owned IDs, and base-accessory changes without removing the hat or adornment.');
 
-const collectionIds=[...Array.from({length:46},(_,i)=>120+i),...Array.from({length:28},(_,i)=>200+i)];
+const collectionIds=[...Array.from({length:47},(_,i)=>120+i),...Array.from({length:28},(_,i)=>200+i)];
 const complete={...DEFAULT_AVATAR,headwear:5,adornment:23,costume:25,facewear:95,premiumFace:80};
 for(const id of collectionIds){
  const slot=id<200?'costume':id%2===0?'headwear':'adornment',equipped=equipItem(complete,id);
@@ -59,4 +59,4 @@ for(const id of collectionIds){
  for(const other of ['costume','headwear','adornment','facewear','premiumFace'])if(other!==slot)assert.equal(equipped[other],complete[other],'Equipping '+id+' removed '+other);
  assert.deepEqual(parseProfile(JSON.stringify({version:1,name:'Collection',avatar:equipped})).avatar,equipped);
 }
-console.log('Passed 74 approved collection items: independent slots, preserved masks and complete saved-profile round trips.');
+console.log('Passed 75 approved collection items: independent slots, preserved masks and complete saved-profile round trips.');

@@ -56,7 +56,16 @@ try{
  resetAt('2026-11-08T00:00:00+01:00');assert.ok(!button('Halloween · éphémère'));assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,permanentItems);
  resetAt('2026-11-14T23:59:59+01:00');assert.ok(!text(tree).includes('Noël'),'No Christmas promotion before season');assert.equal(catalog().length,permanentItems);
  props.focusId=50;render();render();assert.equal(catalog().length,permanentItems,'Future item deep link does not reveal or promote collection');
- resetAt('2026-11-15T00:00:00+01:00');assert.ok(button('Noël · éphémère'));assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Noël'),'Normal collection title');button('Noël · éphémère').props.onClick();render();assert.equal(catalog().length,30);assert.equal(JSON.stringify(avatar),original);assert.equal(requests.length,1);
+ resetAt('2026-11-15T00:00:00+01:00');assert.ok(button('Noël · éphémère'));assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Noël'),'Normal collection title');button('Noël · éphémère').props.onClick();render();assert.equal(catalog().length,31);assert.equal(JSON.stringify(avatar),original);assert.equal(requests.length,1);
+ const grognon=catalog().find(n=>n.props['aria-label']==='Examiner Le Grognon de Noël');
+ assert.ok(grognon,'The regular costume is listed on the Christmas shelf');
+ grognon.props.onClick();render();
+ const grognonFeature=flatten(tree).find(n=>n.props?.['aria-label']==='Fiche de l’article');
+ assert.ok(flatten(grognonFeature).some(n=>n.type==='avatar'&&n.props.value.costume===166&&!n.props.previewAnimation));
+ assert.ok(flatten(grognonFeature).some(n=>n.type==='currency-amount'&&n.props.amount===70&&n.props.currency==='room'));
+ assert.equal(button('Acheter').props.disabled,false);
+ button('Skins ultimes').props.onClick();render();
+ assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Le Grognon de Noël'));
  resetAt('2027-01-07T00:00:00+01:00');assert.ok(!button('Noël · éphémère'));assert.equal(catalog().length,permanentItems);
  props.wallet={room:500,daily:500,owned:[],catalogue:{91:{price:123,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};props.focusId=91;render();render();assert.ok(text(tree).includes('À gagner au tournoi.'));assert.ok(!flatten(tree).some(n=>n.type==='button'&&n.props.className==='primary'&&text(n)==='Acheter'),'Coupon-only feature has no purchase control');
  console.log('Passed shop UI: all items by default, two independent currency checkboxes, empty filters, correct currency balances,  locked-item deep link, purchase-only request, wallet unlock, no automatic equip, independent preview and return to character.');

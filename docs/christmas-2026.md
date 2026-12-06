@@ -1,6 +1,8 @@
 # Noël 2026
 
-30 articles : 8 costumes, 8 couvre-chefs, 8 broches/effets, 6 mailles.
+La collection comprend 31 articles, dont 9 costumes, 8 couvre-chefs, 8 broches et effets et 6 mailles.
+
+Le Grognon de Noël (166) est un costume classique à 70 pièces de laine, vendu pendant la même période que les huit costumes d’origine. Il conserve le visage et les expressions du joueur.
 
 Halloween se termine le 7 novembre inclus (fermeture le 8 novembre 2026 à 00 h à Paris). Noël ouvre le 15 novembre 2026 à 00 h et se termine le 6 janvier inclus (fermeture le 7 janvier 2027 à 00 h à Paris).
 

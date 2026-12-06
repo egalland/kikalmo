@@ -5660,5 +5660,62 @@
         ]
       }
     }
+  },
+  {
+    "id": 166,
+    "key": "grognonbust",
+    "faceOverscan": 1.3,
+    "url": "/puppets/costumes/grognonbust.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 301,
+      "y": 279,
+      "width": 386,
+      "height": 320,
+      "pixels": 92558
+    },
+    "bounds": {
+      "x": 114,
+      "y": 9,
+      "width": 858,
+      "height": 1005
+    },
+    "stage": {
+      "x": -81,
+      "y": -107,
+      "width": 438,
+      "height": 577
+    },
+    "sourceSha256": "bcd2d4c789a6e0545c6df08f7c945223742e752165cf01a2e80873e7984f8dda",
+    "layout": {
+      "features": [
+        494,
+        442.2,
+        2.2654
+      ],
+      "glasses": [
+        494,
+        466.2,
+        2.0147
+      ],
+      "masks": {
+        "94": [
+          347.7216,
+          263.0088,
+          0.5714
+        ],
+        "95": [
+          343.024,
+          263.0186,
+          0.4718
+        ],
+        "96": [
+          317.2176,
+          193.7437,
+          0.5648
+        ]
+      }
+    }
   }
 ]
