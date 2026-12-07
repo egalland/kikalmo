@@ -33,6 +33,18 @@ function localCharacter(){
 
 const atlasPosition=(index:number)=>`${(index%4)*100/3}% ${Math.floor(index/4)*100/3}%`;
 
+// Shade the yarn itself, keeping its stitch relief and transparent silhouette.
+const badgeDyes = {
+ bronze: ['29150e','542a1c','985737','c5825f','e3b58a','fff4d8'],
+ silver: ['151c2a','304057','546782','7f92ab','bec9d5','f5f4ed'],
+ gold: ['322008','624008','a37012','d5a840','f3d37a','fff6d8'],
+ platinum: ['24162d','463053','775390','a183bb','d0bbe5','faf2fc'],
+ diamond: ['06273b','10516a','137f9c','51b9cf','a2e3ed','effdff'],
+} as const;
+const channelRamp=(palette:readonly string[],offset:number)=>palette
+ .map(color=>(parseInt(color.slice(offset,offset+2),16)/255).toFixed(3)).join(' ');
+const yarnLuminance='.2126 .7152 .0722 0 0';
+
 function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
@@ -45,7 +57,6 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const art=quiz?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  {(roomArt!==null||quiz)&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
   {quiz?<span className="badge-quiz-art"><QuizWoolArt id={badge.id}/><span className="badge-quiz-label">Quiz</span></span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
@@ -159,24 +170,30 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  }
  const dyes={
   '--diamond-yarn':`url("#${yarnId}")`,
-  '--diamond-border':`url("#${yarnId}-border")`,
+  ...Object.fromEntries(Object.keys(badgeDyes).map(name=>[`--dye-${name}`,`url("#${yarnId}-${name}")`])),
  } as CSSProperties;
  return <div className="showcase-content" style={dyes}>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style={{position:'absolute'}}>
-   <defs>{[yarnId,yarnId+'-border'].map(id=><filter key={id} id={id} colorInterpolationFilters="sRGB">
-    {/* Map the stitch shading to ice blue. Mask violet yarn on multicolour emblems
-        to preserve their gold and ivory accents. Borders use the full gradient. */}
-    <feColorMatrix values={`.35 .65 0 0 0
-                            .35 .65 0 0 0
-                            .35 .65 0 0 0
-                            ${id===yarnId?'-1 -5 6 0 0':'0 0 0 1 0'}`}/>
-    <feComponentTransfer>
-     <feFuncR type="table" tableValues="0 .02 .07 .27 .69 1"/>
-     <feFuncG type="table" tableValues=".10 .38 .66 .84 .96 1"/>
-     <feFuncB type="table" tableValues=".22 .57 .82 .94 1 1"/>
-    </feComponentTransfer>
-    {id===yarnId&&<feComposite in2="SourceGraphic" operator="atop"/>}
-   </filter>)}</defs>
+   <defs>
+    {/* Recolor violet stitches on the existing platinum illustrations for Diamond. */}
+    <filter id={yarnId} colorInterpolationFilters="sRGB">
+     <feColorMatrix values={'.35 .65 0 0 0 .35 .65 0 0 0 .35 .65 0 0 0 -1 -5 6 0 0'}/>
+     <feComponentTransfer>
+      <feFuncR type="table" tableValues="0 .02 .07 .27 .69 1"/>
+      <feFuncG type="table" tableValues=".10 .38 .66 .84 .96 1"/>
+      <feFuncB type="table" tableValues=".22 .57 .82 .94 1 1"/>
+     </feComponentTransfer>
+     <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
+    {Object.entries(badgeDyes).map(([name,palette])=><filter key={name} id={`${yarnId}-${name}`} colorInterpolationFilters="sRGB">
+     <feColorMatrix values={`${yarnLuminance} ${yarnLuminance} ${yarnLuminance} 0 0 0 1 0`}/>
+     <feComponentTransfer>
+      <feFuncR type="table" tableValues={channelRamp(palette,0)}/>
+      <feFuncG type="table" tableValues={channelRamp(palette,2)}/>
+      <feFuncB type="table" tableValues={channelRamp(palette,4)}/>
+     </feComponentTransfer>
+    </filter>)}
+   </defs>
   </svg>
   <header className="showcase-hero">
    <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>

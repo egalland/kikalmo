@@ -217,18 +217,22 @@
 }
 .badge-patch i span[data-earned=true] { opacity: 1; }
 .badge-patch[data-tier="1"] {
+ --motif-dye: var(--dye-bronze);
  --badge-stitch: #985936;
  --badge-atlas: url('/branding/textile/badges-tricot-bronze.webp');
 }
 .badge-patch[data-tier="2"] {
+ --motif-dye: var(--dye-silver);
  --badge-stitch: #596c83;
  --badge-atlas: url('/branding/textile/badges-tricot-argent.webp');
 }
 .badge-patch[data-tier="3"] {
+ --motif-dye: var(--dye-gold);
  --badge-stitch: #926512;
  --badge-atlas: url('/branding/textile/badges-tricot-or.webp');
 }
 .badge-patch[data-tier="4"] {
+ --motif-dye: var(--dye-platinum);
  --badge-stitch: #69548c;
  --badge-atlas: url('/branding/textile/badges-tricot-platine.webp');
 }
@@ -340,28 +344,20 @@
 }
 .badge-rooms a:hover { background: #dce8da; text-decoration: underline; }
 
-.badge-patch:is([data-art="room"],[data-art="quiz"]) { --badge-atlas: url('/branding/textile/badges-salons.webp'); }
-.badge-patch[data-art="room"] .badge-wool-art,
-.badge-quiz-art,
-.badge-room-frame { grid-area: 1 / 1; align-self: center; }
-.badge-patch[data-art="room"][data-locked="false"] .badge-wool-art { width: 73%; }
-.badge-room-frame {
- width: 100%;
- aspect-ratio: 1;
- background: var(--badge-atlas) 0 0 / 400% 400% no-repeat;
- filter: drop-shadow(0 3px 2px #38281946);
+.badge-patch[data-art="room"] { --badge-atlas: url('/branding/textile/badges-salons.webp'); }
+.badge-patch[data-tier="5"] {
+ --badge-stitch: #08758c;
+ --motif-dye: var(--dye-diamond);
 }
-
-/* On room badges, dye only the knitted border. The subject keeps its own colours. */
-.badge-patch[data-tier="5"] { --badge-stitch: #08758c; }
 .badge-patch[data-tier="5"]:not([data-art]) {
  --badge-atlas: url('/branding/textile/badges-tricot-platine.webp');
 }
 .badge-patch[data-tier="5"]:not([data-art="room"]) .badge-wool-art {
  filter: var(--diamond-yarn) drop-shadow(0 2px 2px #103d5261);
 }
-.badge-patch[data-tier="5"] .badge-room-frame {
- filter: var(--diamond-border) drop-shadow(0 2px 2px #103d5261);
+.badge-patch[data-art="room"][data-locked="false"] .badge-wool-art,
+.badge-patch[data-art="quiz"][data-locked="false"] .badge-quiz-art img {
+ filter: var(--motif-dye) drop-shadow(0 3px 2px #38281946);
 }
 .showcase-featured .badge-patch[data-tier="5"] { --badge-stitch: #85f1ff; }
 .badge-card[data-tier="5"] { background: linear-gradient(135deg,#e3f8fa,#fbfffc 70%); border-color: #8bbfc5; }
@@ -424,7 +420,6 @@
  object-fit: contain;
  filter: drop-shadow(0 3px 2px #38281946);
 }
-.badge-patch[data-art="quiz"][data-locked="false"] .badge-quiz-art img { width: 73%; }
 .badge-quiz-label {
  position: absolute;
  right: 0;
