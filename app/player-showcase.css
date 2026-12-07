@@ -491,7 +491,7 @@ body:has(.badge-detail-dialog[open]) { overflow: hidden; }
 .badge-detail-milestones { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .badge-detail-milestones li {
  display: grid;
- grid-template-columns: 31px minmax(0,1fr) auto;
+ grid-template-columns: auto minmax(0,1fr) auto;
  align-items: center;
  gap: 8px;
  padding: 7px 8px;
@@ -501,11 +501,23 @@ body:has(.badge-detail-dialog[open]) { overflow: hidden; }
 }
 .badge-detail-milestones li[data-earned=true] { border-color: #cbd9c7; background: #edf4e9; }
 .badge-detail-milestones li[aria-current] { border-color: #83a48d; }
+.badge-detail-step-art { position: relative; display: grid; place-items: center; }
+.badge-detail-step-art .badge-patch { width: clamp(42px,12vw,56px); min-height: 0; }
+.badge-detail-step-art .badge-quiz-label {
+ right: auto;
+ left: 0;
+ font-size: .45rem;
+ padding: 1px 2px;
+}
 .badge-detail-step-icon {
+ position: absolute;
+ right: -2px;
+ bottom: -2px;
  display: grid;
  place-items: center;
- width: 30px;
- height: 30px;
+ width: 18px;
+ height: 18px;
+ border: 1px solid #fffdf7;
  color: #66665d;
  background: #e8e5da;
  border-radius: 50%;

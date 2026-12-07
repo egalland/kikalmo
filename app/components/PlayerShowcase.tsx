@@ -45,7 +45,7 @@ const channelRamp=(palette:readonly string[],offset:number)=>palette
  .map(color=>(parseInt(color.slice(offset,offset+2),16)/255).toFixed(3)).join(' ');
 const yarnLuminance='.2126 .7152 .0722 0 0';
 
-function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
+function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;showMilestones?:boolean}){
  const special=badge.levels.length===1;
  const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
  const isLong=longRow!==undefined;
@@ -64,7 +64,7 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
    {quiz&&<span className="badge-quiz-label">Quiz</span>}
   </span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
-  {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
+  {!special&&showMilestones&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
  </span>;
 }
 
@@ -164,7 +164,10 @@ function BadgeDetail({badge,progress,dates,own,roomsSolved,onClose}:{badge:Badge
       {badge.levels.map((target,index)=>{
        const earned=index<tier, day=dates?.[index];
        return <li key={target} data-earned={earned} aria-current={index+1===tier?'step':undefined}>
-        <span className="badge-detail-step-icon" aria-hidden="true">{earned?<Check size={17}/>:<LockKeyhole size={15}/>}</span>
+        <span className="badge-detail-step-art" aria-hidden="true">
+         <MedalPatch badge={badge} tier={index+1} showMilestones={false}/>
+         <span className="badge-detail-step-icon">{earned?<Check size={11}/>:<LockKeyhole size={10}/>}</span>
+        </span>
         <div><strong>{limited?'Écusson':TIERS[index]}</strong>
          {!historical&&<small>{badge.id==='salons'&&index===4?'Objectif · 13 × 5':'Objectif · '+numberFormat.format(target)}</small>}
          <small>{earned?(day?<>Enregistré le <BadgeDate day={day}/></>:'Obtenu · date indisponible'):'À débloquer'}</small>
