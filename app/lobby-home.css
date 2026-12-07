@@ -295,7 +295,7 @@ body.textile-ui .lobby-shortcut:focus-visible {
  --tile-detail: #454650;
  --tile-rule: color-mix(in srgb, var(--accent) 45%, #e9dac4);
  --tile-base: color-mix(in srgb, var(--accent) 16%, #f9f2e6);
- min-height: 155px;
+ --quiz-illustration-size: clamp(70px, 6vw, 102px);
  isolation: isolate;
  border-color: var(--tile-rule);
  background: linear-gradient(118deg, #fff5df74, #e3c9c228), var(--wool-fibre) 0 0 / 185px var(--tile-base);
@@ -311,9 +311,14 @@ body.textile-ui .lobby-shortcut:focus-visible {
 }
 .textile-ui .lobby-home .lobby-room[data-room-mode=quiz]::after { display: none; }
 .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] .room-tile-name {
+ width: 100%;
  max-width: 100%;
- padding-inline-end: 2px;
 }
+.textile-ui .lobby-home .lobby-room[data-room-mode=quiz] .room-tile-name small {
+ display: block;
+ max-width: calc(100% - var(--quiz-illustration-size));
+}
+.textile-ui .lobby-home .lobby-room.available[data-room-mode=quiz] { min-height: 150px; }
 .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] .room-tile-name strong { text-shadow: none; }
 .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] .room-tile-action {
  border: 1px solid #938578;
@@ -327,7 +332,7 @@ body.textile-ui .lobby-shortcut:focus-visible {
  bottom: 8px;
  display: grid;
  place-items: center;
- width: clamp(70px, 6vw, 102px);
+ width: var(--quiz-illustration-size);
  aspect-ratio: 1;
  rotate: 8deg;
  pointer-events: none;
@@ -528,7 +533,8 @@ body.textile-ui .daily-dialog-close {
  .textile-ui .lobby-home .lobby-room.available { min-height: 123px; }
  .textile-ui .lobby-home .room-tile-name strong { font-size: clamp(.87rem, 4vw, 1.08rem); }
  .textile-ui .lobby-home .lobby-room.available[data-room-mode=quiz] { min-height: 138px; }
- .quiz-tile-emblem { width: clamp(47px, 15vw, 68px); right: 7px; bottom: 7px; }
+ .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] { --quiz-illustration-size: clamp(47px, 15vw, 68px); }
+ .quiz-tile-emblem { right: 7px; bottom: 7px; }
  .textile-ui .daily-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
  .textile-ui .daily-dialog .daily-layout { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 10px; }
  .textile-ui .daily-dialog .daily-puzzle { min-width: 0; padding: 13px; }
