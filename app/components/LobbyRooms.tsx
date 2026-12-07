@@ -3,9 +3,10 @@ import {useState,type CSSProperties,type ReactNode} from 'react';
 import {ArrowRight,LoaderCircle} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
-import {THEMES} from '../../lib/themes';
+import {THEMES,isChristmasRoom} from '../../lib/themes';
 import {quizRoomGroups,roomPreview} from '../../lib/lobby.mjs';
 import quizBank from '../../lib/quiz-bank-info.json';
+import {QUESTION_COUNTS} from '../../lib/bank-info';
 import Avatar from './Avatar';
 import QuizWoolArt from './QuizWoolArt';
 
@@ -19,6 +20,7 @@ const illustratedThemes=new Set([
 
 function RoomArt({id}:{id:string}){
  const theme=roomTheme(id);
+ if(isChristmasRoom(id))return <span className="quiz-tile-emblem"><img src={`/branding/noel/${id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/></span>;
  if(id.startsWith('quiz-')){
   return <span className="quiz-tile-emblem"><QuizWoolArt id={id}/></span>;
  }
@@ -27,10 +29,11 @@ function RoomArt({id}:{id:string}){
 }
 
 function RoomName({room}:{room:Room}){
- const size=(quizBank.counts as Record<string,number>)[room.id];
+ const size=room.id==='noel'?QUESTION_COUNTS.noel:(quizBank.counts as Record<string,number>)[room.id];
  return <span className="room-tile-name">
   <strong>{room.label}</strong>
   <small>{room.name}</small>
+  {isChristmasRoom(room.id)&&<small>Éphémère · jusqu’au 6 janvier</small>}
   {!!size&&<small className="quiz-bank-size">{size.toLocaleString('fr-FR')} questions{room.id==='quiz-music'?' · 5 extraits par partie':room.id==='quiz-cinema'?' · Affiches de cinéma':''}</small>}
  </span>;
 }
@@ -68,7 +71,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
      const count=t.count||0;
      const here=friends.filter(f=>f.room===t.id&&!f.hidden);
      const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
+     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
       <RoomArt id={t.id}/>
       <RoomName room={t}/>
       <span className="lobby-room-count">● {count}/30</span>
@@ -83,7 +86,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
   <div className="room-group available-room-group">
    {occupied.length>0&&available.length>0&&<div className="room-group-heading"><h3>Salons libres <span>{available.length}</span></h3></div>}
    <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
+    {available.map(t=><button key={t.id} className="lobby-room available" data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
      <RoomArt id={t.id}/>
      <RoomName room={t}/>
      <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':'Entrer'}/>

@@ -57,3 +57,10 @@ test('Room directory serializes refreshes, skips background tabs and cancels on 
   delays.shift()(Response.json({rooms:[]}));await new Promise(resolve=>setImmediate(resolve));assert.equal(received.length,2);
  }finally{stop();for(const [key,value] of Object.entries(previous))if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
 });
+
+test('Le salon éphémère Quiz Noël figure dans Général',()=>{
+ const quiz=THEMES.filter(theme=>theme.id.startsWith('quiz-'));
+ const general=quizRoomGroups(quiz).find(group=>group.id==='general');
+ assert.ok(general.rooms.some(room=>room.id==='quiz-noel'));
+ assert.equal(THEMES[1].id,'noel','Le salon suit le Généraliste dans Kikalmo.');
+});

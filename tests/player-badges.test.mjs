@@ -16,11 +16,11 @@ test('Diamant s’ajoute aux quatre paliers sans changer les crédits existants'
  assert.deepEqual(TIERS,['Bronze','Argent','Or','Platine','Diamant']);
  for(const badge of BADGES){
   const rewards=badge.levels.map((_,i)=>badgeReward(badge,i+1).amount);
-  if(badge.category==='Événements'){
+  if(badge.category==='Événements'&&!['noel','quiz-noel','collection-noel'].includes(badge.id)){
    assert.deepEqual(rewards,badge.id==='avent'?[15,35,70,120]:[25]);
    continue;
   }
-  if(badge.id==='oeuf-365') continue;
+  if(badge.id==='oeuf-365'||badge.id==='collection-noel') continue;
   assert.equal(badge.levels.length,5);
   const last=badge.levels[4];
   const tier=value=>badgeProgress({[badge.id]:value}).find(row=>row.id===badge.id).tier;
@@ -47,4 +47,15 @@ test('l’œuf fait l’objet d’un seul palier au 365e mot du jour',()=>{
  assert.equal(progress(730).tier,1);
  assert.deepEqual(badgeReward(badge,1),{currency:'daily',amount:80});
  assert.equal(badgeReward(badge,2).amount,0);
+});
+
+test('La collection de Noël compte les écussons distincts et ne remplit pas le Tour des salons',()=>{
+ const get=(values,id)=>badgeProgress(values).find(item=>item.id===id);
+ const values={noel:100,'quiz-noel':65,avent:24,salons:12};
+ assert.equal(get(values,'collection-noel').tier,3);
+ assert.equal(get({noel:100,'quiz-noel':4,avent:0},'collection-noel').value,1);
+ assert.equal(get({noel:4,'quiz-noel':4,avent:0},'collection-noel').tier,0);
+ assert.equal(get(values,'noel').tier,5);
+ assert.equal(get(values,'quiz-noel').tier,4);
+ assert.equal(get(values,'salons').value,12);
 });

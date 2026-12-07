@@ -322,7 +322,7 @@ test('Les écussons de salon créditent les bonnes réponses de leur seul salon,
  const now=Date.now();
  const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
  const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
- const ids=THEMES.filter(theme=>!theme.id.startsWith('quiz-')).map(theme=>theme.id);
+ const ids=THEMES.filter(theme=>theme.id!=='noel'&&!theme.id.startsWith('quiz-')).map(theme=>theme.id);
  assert.deepEqual(ROOM_BADGES.map(b=>b.id).sort(),ids.toSorted());
  for(const room of ids) match.run(player,room,'room-1',now-2000,1,1000,recap);
  match.run(player,'animals','room-2',now-1000,1,1000,recap);
@@ -503,4 +503,19 @@ test('L’API épingle les écussons et garde le profil public même depuis une 
  }finally{
   delete globalThis.showcaseTestDb;
  }
+});
+
+test('Les deux salons de Noël conservent leurs écussons sans compter dans le tour permanent',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(),now=Date.now();
+ const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
+ const add=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ add.run(player,'noel','noel-1',now,1,1000,recap);
+ add.run(player,'quiz-noel','noel-2',now,1,1000,recap);
+ const result=await readShowcase(db,await resolveShowcase(db,new URLSearchParams(),player),player);
+ assert.equal(result.badges.find(b=>b.id==='noel').tier,1);
+ assert.equal(result.badges.find(b=>b.id==='quiz-noel').tier,1);
+ assert.equal(result.badges.find(b=>b.id==='collection-noel').tier,2);
+ assert.equal(result.badges.find(b=>b.id==='salons').value,0);
+ assert.deepEqual(result.roomsSolved,[]);
 });

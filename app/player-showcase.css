@@ -356,7 +356,7 @@
  filter: var(--diamond-yarn) drop-shadow(0 2px 2px #103d5261);
 }
 .badge-patch[data-art="room"][data-locked="false"] .badge-wool-art,
-.badge-patch[data-art="quiz"][data-locked="false"] .badge-quiz-art img {
+.badge-patch:is([data-art="quiz"],[data-art="seasonal-motif"])[data-locked="false"] .badge-quiz-art img {
  filter: var(--motif-dye) drop-shadow(0 3px 2px #38281946);
 }
 .showcase-featured .badge-patch[data-tier="5"] { --badge-stitch: #85f1ff; }

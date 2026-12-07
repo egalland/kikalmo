@@ -1,6 +1,6 @@
 import {moderationURI} from './moderation-modules.mjs';
 import {identityURI} from './account-modules.mjs';
-import {economyURI,dailyBankURI,calendarURI} from './economy-modules.mjs';
+import {cosmeticsURI,economyURI,dailyBankURI,calendarURI} from './economy-modules.mjs';
 import ts from 'typescript';
 import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
@@ -19,7 +19,7 @@ const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').fil
 let batchTail=Promise.resolve();
 globalThis.__testDB={batch(statements){const task=batchTail.then(async()=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}});batchTail=task.catch(()=>{});return task;},prepare(query){let values=[];return {bind(...v){values=v;return this},async first(){return sql.prepare(query).get(...values)||null},async all(){return {results:sql.prepare(query).all(...values)}},async run(){const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}}}}}};
 const historyURI=uri(compile(readFileSync('lib/match-history.ts','utf8')));
-let source=readFileSync('app/api/game/route.ts','utf8').replace("'../../../lib/request-guards'",JSON.stringify(uri(compile(readFileSync('lib/request-guards.ts','utf8'))))).replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
+let source=readFileSync('app/api/game/route.ts','utf8').replace("'../../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("'../../../lib/request-guards'",JSON.stringify(uri(compile(readFileSync('lib/request-guards.ts','utf8'))))).replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/daily-bank'",JSON.stringify(dailyBankURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.__testDB};').replace("'../../../lib/analytics'",JSON.stringify(analytics)).replace("'../../../lib/game'",JSON.stringify(game)).replace("'../../../lib/themes'",JSON.stringify(themes)).replace("'../../../lib/profile'",JSON.stringify(profile));
 const {POST,GET}=await import(uri(compile(source)));
 // Start inside the retention window enforced by SQLite’s real clock.
 let now=Date.now();Date.now=()=>now;
@@ -322,3 +322,22 @@ await globalThis.__testDB.batch(lostUpdate);
 assert.equal(sql.prepare("SELECT count(*) AS n FROM match_history WHERE game='uncommitted-match'").get().n,0);
 assert.equal(sql.prepare("SELECT count(*) AS n FROM match_history WHERE game='expired'").get().n,0);
 console.log('Passed match history: podium commit, departed and late participants, final rank, question context, unique archives, owner-only lookup, stable pagination, stale transaction and 90-day expiry.');
+
+const beforeSeasonCheck=now;
+const seasonDirectory=async()=>(await (await GET(new Request(gameURL))).json()).rooms.map(room=>room.id);
+now=Date.parse('2026-12-07T08:00:00+01:00');
+for(const room of ['noel','quiz-noel']){
+ assert.ok((await seasonDirectory()).includes(room));
+ const join=await post('join','',{room,name:'Noël test'});
+ assert.equal(join.status,200);
+ await post('leave',join.cookie,{room});
+}
+now=Date.parse('2027-01-07T00:00:00+01:00');
+const closed=await seasonDirectory();
+for(const room of ['noel','quiz-noel']){
+ assert.ok(!closed.includes(room));
+ const result=await post('join','',{room,name:'Noël test'});
+ assert.equal(result.status,410);
+ assert.equal(result.body.seasonClosed,true);
+}
+now=beforeSeasonCheck;

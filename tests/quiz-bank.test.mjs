@@ -15,12 +15,12 @@ assert.equal(digest(unpacked), packed.sha256);
 assert.deepEqual(JSON.parse(unpacked), bank, 'Worker payload matches editable source');
 
 // Room state stores indexes. V116 already shipped these word rows and quiz identities.
-const wordRows = bank.flatMap((entry, i) => entry.quiz ? [] : [[i, entry]]);
-const identities = bank.flatMap((entry, i) => entry.quiz ? [[i, entry.quiz.id, entry.quiz.category]] : []);
+const wordRows = bank.flatMap((entry, i) => entry.quiz || entry.theme==='noel' ? [] : [[i, entry]]);
+const identities = bank.flatMap((entry, i) => entry.quiz && entry.theme!=='quiz-noel' ? [[i, entry.quiz.id, entry.quiz.category]] : []);
 assert.equal(digest(JSON.stringify(wordRows)), '5404baa5adc74b3f4b2d894f0c01017d7ef3b4a6b8de8987597adb0ebb0a705a');
 assert.equal(digest(JSON.stringify(identities)), 'ba4a3d652599647da80fa08ed3e5dccff4c71e4279cf1a43b4b2420457f58961');
 
-const quizRows = bank.filter(entry => entry.quiz);
+const quizRows = bank.filter(entry => entry.quiz && entry.theme!=='quiz-noel');
 const formats = new Map(), categories = new Map(), signatures = new Set(), families = new Set();
 const rebuses = new Set(), images = new Set(), clips = new Set();
 const mediaChecked = new Set();
@@ -102,3 +102,23 @@ assert.equal(info.counts['quiz-general-qcm'], formats.get('qcm'));
 assert.equal(info.counts['quiz-general-rebus'], formats.get('rebus'));
 assert.ok(rebuses.size >= 20 && images.size > 2 && clips.size > 6, 'distinct local media for each new question format');
 console.log(`Passed catalogue: 13 × 1000, durable indexes, matching compressed payload, 5-way associations, ${rebuses.size} rebus boards, ${images.size} other illustrations and ${clips.size} audio files.`);
+
+const christmasWords=bank.filter(row=>row.theme==='noel');
+const christmasQuiz=bank.filter(row=>row.theme==='quiz-noel').map(row=>row.quiz);
+const tunes=readJson('lib/quiz-tunes.json');
+assert.equal(christmasWords.length,146);
+assert.equal(new Set(christmasWords.map(q=>normalize(q.answer))).size,christmasWords.length);
+assert.equal(christmasQuiz.length,info.counts['quiz-noel']);
+assert.equal(new Set(christmasQuiz.map(q=>q.id)).size,christmasQuiz.length);
+assert.equal(christmasQuiz.filter(q=>q.poster).length,8);
+assert.equal(christmasQuiz.filter(q=>q.tune).length,8);
+for(const q of christmasQuiz){
+ assert.ok(q.prompt?.trim()&&q.answer?.trim(),q.id);
+ if(q.image)checkAsset(q.image,/\.webp$/,q.id);
+ if(q.tune)assert.ok(tunes[q.tune]?.notes.length,q.id);
+ if(q.options){
+  assert.equal(q.options.length,q.type==='tf'?2:4,q.id);
+  assert.equal(new Set(q.options.map(normalize)).size,q.options.length,q.id);
+  assert.ok(q.options.includes(q.answer),q.id);
+ }
+}

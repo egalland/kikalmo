@@ -43,11 +43,12 @@ for(const [index,question] of QUESTIONS.entries()){
  known.add(NORMALIZED_ANSWERS[index]);ANSWERS_BY_THEME.set(question.theme,known);
 }
 const QUIZ_POOLS=new Map<string,number[]>();
+const CHRISTMAS_WORDS=QUESTIONS.flatMap((question,index)=>question.theme==='noel'&&!question.quiz?[index]:[]);
 for(const [index,q] of QUESTIONS.entries())if(q.quiz){
  const quiz=q.quiz;
  // Keep legacy recordings addressable for existing decks and exclude them from new draws.
  if(quiz.category==='music' && (quiz.audio||quiz.tune) && !quiz.family?.startsWith('recording:'))continue;
- for(const room of ['quiz-general','quiz-'+quiz.category,...(quiz.type==='qcm'?['quiz-general-qcm']:[]),...(quiz.type==='rebus'?['quiz-general-rebus']:[])]){
+ for(const room of quiz.category==='noel'?['quiz-noel']:['quiz-general','quiz-'+quiz.category,...(quiz.type==='qcm'?['quiz-general-qcm']:[]),...(quiz.type==='rebus'?['quiz-general-rebus']:[])]){
   const pool=QUIZ_POOLS.get(room)||[];pool.push(index);QUIZ_POOLS.set(room,pool);
  }
 }
@@ -119,15 +120,16 @@ export function roomCoinAwards(before:State,after:State):CoinAward[]{
  return awards;
 }
 export const fresh=():State=>({players:[],phase:'empty',deadline:0,started:0,round:0,deck:[],game:''});
-export function begin(s:State,room:string,now:number){
+export function begin(s:State,room:string,now:number,christmas=false){
  delete s.vacancy;delete s.coinProgress;delete s.skipVotes;delete s.matchRounds;
  const recent=[...new Set([...(s.recentQuestions||[]),...s.deck].reverse())].reverse().filter(i=>Number.isInteger(i)&&!!QUESTIONS[i]).slice(-100);
  // Preserve legacy question indices for active matches; new matches use the reviewed pool.
  const quizRoom=room.startsWith('quiz-');
- const pool=quizRoom?(QUIZ_POOLS.get(room)||[]):ACCESSIBLE_QUESTION_INDEXES.filter(i=>room==='general'||QUESTIONS[i].theme===room);
+ const pool=quizRoom?(QUIZ_POOLS.get(room)||[]):room==='noel'?CHRISTMAS_WORDS:ACCESSIBLE_QUESTION_INDEXES.filter(i=>room==='general'||QUESTIONS[i].theme===room);
  const window=[...recent];
  const rotationKey=(index:number)=>{
   const record=QUESTIONS[index].quiz;
+  if(record?.category==='noel')return record.family??NORMALIZED_ANSWERS[index];
   return record?.posterCard||record?.image||record?.audio||record?.family||NORMALIZED_ANSWERS[index];
  };
  const available=()=>{
@@ -139,9 +141,19 @@ export function begin(s:State,room:string,now:number){
  const random=new Uint32Array(candidates.length);for(let offset=0;offset<random.length;offset+=16384)crypto.getRandomValues(random.subarray(offset,Math.min(random.length,offset+16384)));
  for(let i=candidates.length-1;i>0;i--){const j=random[i]%(i+1);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
  const reserved:number[]=[];
+ const seasonalPool=christmas&&room==='general'?CHRISTMAS_WORDS:
+  christmas&&room==='quiz-general'?(QUIZ_POOLS.get('quiz-noel')||[]).filter(i=>{
+   const quiz=QUESTIONS[i].quiz!;
+   return !quiz.poster&&!quiz.audio&&!quiz.tune;
+  }):[];
+ if(seasonalPool.length){
+  const excluded=new Set(window.map(rotationKey));
+  const freshSeasonal=seasonalPool.filter(i=>!excluded.has(rotationKey(i)));
+  if(freshSeasonal.length)reserved.push(freshSeasonal[crypto.getRandomValues(new Uint32Array(1))[0]%freshSeasonal.length]);
+ }
  let musicFeatures:number[]=[];
- const musicMix=room==='quiz-music', generalMix=room==='quiz-general', cinemaMix=room==='quiz-cinema';
- if(musicMix||generalMix||cinemaMix){
+ const musicMix=room==='quiz-music', generalMix=room==='quiz-general', cinemaMix=room==='quiz-cinema', christmasMix=room==='quiz-noel';
+ if(musicMix||generalMix||cinemaMix||christmasMix){
   // Rotate featured media independently of the text bank, reusing the oldest when necessary.
   const recency=new Map(window.map((index,position)=>[rotationKey(index),position]));
   const featured=(index:number)=>{
@@ -159,19 +171,23 @@ export function begin(s:State,room:string,now:number){
    return fresh.slice(0,quantity);
   }
   reserved.push(...rotate(featured,cinemaMix?3:musicMix?5:1));
+  if(christmasMix)reserved.push(...rotate(i=>Boolean(QUESTIONS[i].quiz?.poster),1));
   if(musicMix){
    const isHit=(i:number)=>QUESTIONS[i].quiz?.family?.startsWith('pop-history:')===true;
    const hasCover=(i:number)=>Boolean(QUESTIONS[i].quiz?.revealVideo);
    musicFeatures=[...rotate(isHit,2),...rotate(hasCover,1)];
    candidates=candidates.filter(i=>!isHit(i)&&!hasCover(i));
   }
-  candidates=candidates.filter(i=>cinemaMix?!QUESTIONS[i].quiz?.poster:!QUESTIONS[i].quiz?.audio);
+  candidates=candidates.filter(i=>{
+   const quiz=QUESTIONS[i].quiz!;
+   return christmasMix?!quiz.poster&&!quiz.audio&&!quiz.tune:cinemaMix?!quiz.poster:!quiz.audio;
+  });
  }
  if(quizRoom&&!['quiz-general-qcm','quiz-general-rebus'].includes(room)){
   const firstByFormat=new Map<string,number>();
   for(const index of candidates){
    const quiz=QUESTIONS[index].quiz!;
-   const format=quiz.audio?'audio':quiz.type==='rebus'?'rebus':quiz.poster?'poster':quiz.image?'image':quiz.type;
+   const format=quiz.audio||quiz.tune?'audio':quiz.type==='rebus'?'rebus':quiz.poster?'poster':quiz.image?'image':quiz.type;
    if(!firstByFormat.has(format))firstByFormat.set(format,index);
   }
   const featured=new Set(firstByFormat.values());
@@ -191,7 +207,7 @@ export function begin(s:State,room:string,now:number){
   const listening=reserved.slice(), other=s.deck.slice(5);
   for(let i=listening.length-1;i>0;i--){const j=mixRandom[i]%(i+1);[listening[i],listening[j]]=[listening[j],listening[i]];}
   s.deck=listening.flatMap((track,i)=>i===0||mixRandom[i+5]%2===0?[track,other[i]]:[other[i],track]);
- }else if(quizRoom){
+ }else if(quizRoom||seasonalPool.length){
   // Vary the order too, so the same format does not always open the match.
   const roundRandom=crypto.getRandomValues(new Uint32Array(s.deck.length));
   for(let i=s.deck.length-1;i>0;i--){const j=roundRandom[i]%(i+1);[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]];}

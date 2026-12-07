@@ -452571,5 +452571,6369 @@
       "imageAlt": "De gauche à droite, des arbustes taillés en ligne, puis un oiseau noir et blanc à longue queue, puis un cube à points, puis l’intérieur tendre d’une miche.",
       "explain": "haie + pie + dé + mie → Épidémie."
     }
+  },
+  {
+    "answer": "Sapin de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel conifère décore-t-on traditionnellement de boules et de guirlandes ?",
+    "aliases": [
+      "Sapin de Noel"
+    ]
+  },
+  {
+    "answer": "Guirlande lumineuse",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle décoration est constituée d’une succession de petites lampes accrochées à un fil ?",
+    "aliases": [
+      "Guirlande électrique"
+    ]
+  },
+  {
+    "answer": "Boule de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel ornement sphérique attache-t-on aux branches du sapin ?"
+  },
+  {
+    "answer": "Cimier de sapin",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom donne-t-on à la décoration posée à la pointe d’un sapin, qu’elle ressemble à une étoile ou à une flèche ?",
+    "aliases": [
+      "Cimier"
+    ]
+  },
+  {
+    "answer": "Couronne de l’Avent",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel cercle de feuillage porte traditionnellement quatre bougies, allumées au fil des dimanches de décembre ?"
+  },
+  {
+    "answer": "Couronne de porte",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle décoration ronde faite de branches de sapin accueille les visiteurs à l’entrée ?"
+  },
+  {
+    "answer": "Crèche de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle scène miniature représente la naissance de Jésus avec plusieurs figurines ?"
+  },
+  {
+    "answer": "Santon de Provence",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment appelle-t-on la petite figurine d’argile typique des crèches provençales ?",
+    "aliases": [
+      "Santon"
+    ]
+  },
+  {
+    "answer": "Boule à neige",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel objet transparent fait tomber des flocons sur une scène miniature quand on le secoue ?"
+  },
+  {
+    "answer": "Casse-noisette",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel soldat de bois sert traditionnellement à briser la coque des fruits secs ?"
+  },
+  {
+    "answer": "Ange de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle figure ailée remplace parfois l’étoile au sommet du sapin ?"
+  },
+  {
+    "answer": "Poinsettia",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle plante aux bractées rouges est surnommée « étoile de Noël » ?"
+  },
+  {
+    "answer": "Houx",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel arbuste aux feuilles piquantes et aux baies rouges sert à décorer en hiver ?"
+  },
+  {
+    "answer": "Gui",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Sous quelle plante à baies blanches la tradition veut-elle qu’on s’embrasse ?"
+  },
+  {
+    "answer": "Lierre",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle plante grimpante à feuilles persistantes se mêle au houx dans les décorations ?"
+  },
+  {
+    "answer": "Marron glacé",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel fruit d’hiver confit dans du sirop de sucre offre-t-on dans des boîtes à Noël ?"
+  },
+  {
+    "answer": "Ruban cadeau",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle bande se noue autour d’un paquet pour faire un joli nœud ?"
+  },
+  {
+    "answer": "Papier cadeau",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel matériau décoratif cache le contenu d’un paquet placé sous le sapin ?"
+  },
+  {
+    "answer": "Chaussette de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel accessoire suspendu près de la cheminée est rempli de petites surprises ?",
+    "aliases": [
+      "Bas de Noël"
+    ]
+  },
+  {
+    "answer": "Village de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel décor miniature réunit des maisonnettes, des lampadaires et des personnages sous la neige ?"
+  },
+  {
+    "answer": "Bougie de l’Avent",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle petite flamme fait avancer d’une semaine le compte à rebours traditionnel ?"
+  },
+  {
+    "answer": "Réveillon de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel repas festif se déroule le soir du 24 décembre ?"
+  },
+  {
+    "answer": "Calendrier de l’Avent",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel objet permet d’ouvrir une petite case chaque jour du 1er au 24 décembre ?"
+  },
+  {
+    "answer": "Messe de minuit",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment appelle-t-on l’office traditionnel célébré dans la nuit du 24 au 25 décembre ?"
+  },
+  {
+    "answer": "Marché de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel rassemblement hivernal de chalets propose des décorations, des douceurs et des boissons chaudes ?"
+  },
+  {
+    "answer": "Christkindelsmärik",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel est le nom alsacien du célèbre marché de Noël historique de Strasbourg ?",
+    "aliases": [
+      "Christkindelmarik"
+    ]
+  },
+  {
+    "answer": "Échange de cadeaux",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle activité consiste à offrir puis recevoir des présents lors de la fête ?"
+  },
+  {
+    "answer": "Père Noël secret",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel jeu de groupe attribue discrètement à chacun une personne à qui offrir un cadeau ?",
+    "aliases": [
+      "Secret Santa"
+    ]
+  },
+  {
+    "answer": "Pull moche de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel vêtement volontairement kitsch s’affiche avec rennes, sapins et pompons ?",
+    "aliases": [
+      "Pull de Noël"
+    ]
+  },
+  {
+    "answer": "Carte de vœux",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel courrier illustré transmet les souhaits des fêtes ?"
+  },
+  {
+    "answer": "Chants de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Que viennent parfois entonner de petits groupes en allant de porte en porte ?"
+  },
+  {
+    "answer": "Boxing Day",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment s’appelle le 26 décembre au Royaume-Uni ?",
+    "aliases": [
+      "Jour des boîtes"
+    ]
+  },
+  {
+    "answer": "Las Posadas",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom portent les célébrations mexicaines qui rejouent la recherche d’un hébergement par Marie et Joseph ?",
+    "aliases": [
+      "Posadas"
+    ]
+  },
+  {
+    "answer": "Sainte-Lucie",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom porte la fête des processions avec une couronne de bougies en Suède le 13 décembre ?",
+    "aliases": [
+      "Sainte Lucie",
+      "Lucia"
+    ]
+  },
+  {
+    "answer": "Tió de Nadal",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle bûche catalane à visage souriant donne symboliquement des friandises aux enfants ?",
+    "aliases": [
+      "Caga Tió",
+      "Tio de Nadal"
+    ]
+  },
+  {
+    "answer": "Chausson au pied du sapin",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel petit soulier d’intérieur pose-t-on parfois près de l’arbre pour recevoir un cadeau ?"
+  },
+  {
+    "answer": "Cracker de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel petit tube en papier claque lorsqu’on le tire à deux autour d’un repas britannique ?",
+    "aliases": [
+      "Christmas cracker"
+    ]
+  },
+  {
+    "answer": "Jour de l’Épiphanie",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle fête chrétienne commémore la visite des Rois mages à l’enfant Jésus ?"
+  },
+  {
+    "answer": "Galette des rois",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel dessert de début janvier renferme une fève et se partage avec une couronne en papier ?"
+  },
+  {
+    "answer": "Père Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Qui traverse le ciel en traîneau pour livrer les cadeaux dans les récits de fête ?",
+    "aliases": [
+      "Santa Claus"
+    ]
+  },
+  {
+    "answer": "Mère Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment appelle-t-on l’épouse du Père Noël dans les histoires modernes ?",
+    "aliases": [
+      "Madame Noël"
+    ]
+  },
+  {
+    "answer": "Lutins de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quels petits assistants fabriquent les jouets dans l’atelier du Père Noël ?",
+    "aliases": [
+      "Lutins"
+    ]
+  },
+  {
+    "answer": "Rodolphe le renne au nez rouge",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel renne éclaire la route du traîneau avec son museau lumineux ?",
+    "aliases": [
+      "Rodolphe",
+      "Rudolph"
+    ]
+  },
+  {
+    "answer": "Saint Nicolas",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel évêque légendaire distribue traditionnellement des friandises le 6 décembre ?"
+  },
+  {
+    "answer": "Père Fouettard",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel compagnon sévère de Saint Nicolas apparaît dans le folklore de l’Est de la France ?"
+  },
+  {
+    "answer": "Krampus",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle créature cornue accompagne Saint Nicolas dans le folklore alpin ?"
+  },
+  {
+    "answer": "La Befana",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle vieille femme sur un balai apporte des cadeaux en Italie pour l’Épiphanie ?",
+    "aliases": [
+      "Befana"
+    ]
+  },
+  {
+    "answer": "Joulupukki",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel est le nom finlandais du Père Noël ?"
+  },
+  {
+    "answer": "Olentzero",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel charbonnier du folklore basque apporte des cadeaux à Noël ?",
+    "aliases": [
+      "Olentzero"
+    ]
+  },
+  {
+    "answer": "Ebenezer Scrooge",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel avare reçoit la visite de trois esprits dans le conte de Charles Dickens ?",
+    "aliases": [
+      "Scrooge"
+    ]
+  },
+  {
+    "answer": "Tiny Tim",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel jeune garçon de la famille Cratchit touche le cœur de Scrooge dans le récit de Dickens ?",
+    "aliases": [
+      "Tim Cratchit"
+    ]
+  },
+  {
+    "answer": "Bob Cratchit",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment s’appelle l’employé d’Ebenezer Scrooge dans le conte de Noël de Dickens ?"
+  },
+  {
+    "answer": "Fantôme des Noëls passés",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel esprit ramène Scrooge dans les souvenirs de sa propre enfance ?",
+    "aliases": [
+      "Esprit des Noëls passés"
+    ]
+  },
+  {
+    "answer": "La Petite Fille aux allumettes",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel récit d’Andersen suit une enfant qui allume des bâtonnets pour se réchauffer ?"
+  },
+  {
+    "answer": "La Reine des neiges",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel conte d’Andersen suit Gerda à la recherche de son ami Kay ?",
+    "aliases": [
+      "Reine des neiges"
+    ]
+  },
+  {
+    "answer": "Un chant de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel récit de Dickens met en scène un homme avare et trois visiteurs surnaturels ?",
+    "aliases": [
+      "A Christmas Carol",
+      "Un conte de Noël"
+    ]
+  },
+  {
+    "answer": "Jack Skellington",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel seigneur d’Halloween découvre une ville de Noël dans un film d’animation en stop motion ?",
+    "aliases": [
+      "Jack"
+    ]
+  },
+  {
+    "answer": "Le Grinch",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel personnage vert tente de voler Noël aux habitants de Chouville ?",
+    "aliases": [
+      "Grinch"
+    ]
+  },
+  {
+    "answer": "Kevin McCallister",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel enfant est oublié par sa famille avant un départ à Paris ?",
+    "aliases": [
+      "Kevin"
+    ]
+  },
+  {
+    "answer": "Kris Kringle",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom porte le personnage qui se présente comme le vrai Père Noël dans Le Miracle de la 34e rue ?"
+  },
+  {
+    "answer": "Bonhomme de neige",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle silhouette d’hiver porte parfois une écharpe et une carotte à la place du nez ?"
+  },
+  {
+    "answer": "Bûche de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel dessert du réveillon imite un morceau de bois ?",
+    "aliases": [
+      "Bûche"
+    ]
+  },
+  {
+    "answer": "Dinde aux marrons",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel plat de fête associe une grande volaille à des châtaignes ?"
+  },
+  {
+    "answer": "Pain d’épices",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel gâteau parfumé au miel et aux épices sert aussi à faire des maisonnettes ?"
+  },
+  {
+    "answer": "Sablé de Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel biscuit friable découpe-t-on en forme d’étoile ou de sapin ?"
+  },
+  {
+    "answer": "Bredele",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom alsacien désigne les petits biscuits préparés pour les fêtes ?",
+    "aliases": [
+      "Bredle",
+      "Bredala"
+    ]
+  },
+  {
+    "answer": "Kouglof",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel gâteau alsacien se cuit traditionnellement dans un grand moule cannelé avec un trou au milieu ?",
+    "aliases": [
+      "Kugelhopf"
+    ]
+  },
+  {
+    "answer": "Mannele",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel petit bonhomme de brioche mange-t-on en Alsace autour de la Saint-Nicolas ?",
+    "aliases": [
+      "Mannala"
+    ]
+  },
+  {
+    "answer": "Stollen",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel pain-gâteau allemand aux fruits confits est souvent couvert de sucre glace à Noël ?",
+    "aliases": [
+      "Christstollen"
+    ]
+  },
+  {
+    "answer": "Panettone",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle grande brioche milanaise contient traditionnellement des raisins et des écorces d’agrumes confites ?"
+  },
+  {
+    "answer": "Pandoro",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle brioche de Vérone, saupoudrée de sucre glace, a une base en étoile ?"
+  },
+  {
+    "answer": "Turrón",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle confiserie espagnole de Noël est préparée notamment à base d’amandes et de miel ?",
+    "aliases": [
+      "Touron"
+    ]
+  },
+  {
+    "answer": "Joulutorttu",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel feuilleté finlandais de Noël a la forme d’un moulin et contient souvent de la confiture de prunes ?"
+  },
+  {
+    "answer": "Mince pie",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle tartelette britannique de Noël est garnie d’un mélange de fruits secs et d’épices ?",
+    "aliases": [
+      "Mince pies"
+    ]
+  },
+  {
+    "answer": "Christmas pudding",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel dessert britannique dense aux fruits secs est traditionnellement cuit à la vapeur et servi à Noël ?",
+    "aliases": [
+      "Pudding de Noël"
+    ]
+  },
+  {
+    "answer": "Vin chaud",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle boisson mêle du vin chauffé à de la cannelle, des clous de girofle et des agrumes ?"
+  },
+  {
+    "answer": "Lait de poule",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle boisson de fête mélange des œufs, du lait ou de la crème et du sucre ?",
+    "aliases": [
+      "Eggnog"
+    ]
+  },
+  {
+    "answer": "Sucre d’orge",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle confiserie rayée de Noël a souvent la forme d’une canne ?",
+    "aliases": [
+      "Canne en sucre"
+    ]
+  },
+  {
+    "answer": "Treize desserts",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle tradition provençale prévoit une table de douceurs dont le nombre évoque les convives de la Cène ?",
+    "aliases": [
+      "13 desserts"
+    ]
+  },
+  {
+    "answer": "Pompe à l’huile",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel pain sucré à l’huile d’olive figure parmi les desserts de Noël en Provence ?"
+  },
+  {
+    "answer": "Chapon",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel coq castré est élevé pour donner une volaille de fête à chair tendre ?"
+  },
+  {
+    "answer": "Huître",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel coquillage à deux valves est souvent dégusté cru au réveillon ?",
+    "aliases": [
+      "Huitre"
+    ]
+  },
+  {
+    "answer": "Foie gras",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle spécialité à base de foie de canard ou d’oie se sert souvent en entrée au réveillon ?"
+  },
+  {
+    "answer": "Cannelle",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle épice issue d’une écorce parfume les sablés et le vin chaud ?"
+  },
+  {
+    "answer": "Clou de girofle",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel bouton floral séché pique-t-on dans une orange pour fabriquer une pomme d’ambre ?"
+  },
+  {
+    "answer": "Maman, j’ai raté l’avion !",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel film de 1990 Kevin défend-il seul sa maison contre deux cambrioleurs ?",
+    "aliases": [
+      "Home Alone",
+      "Maman j'ai raté l'avion"
+    ]
+  },
+  {
+    "answer": "Maman, j’ai encore raté l’avion !",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle suite Kevin se retrouve-t-il seul à New York ?",
+    "aliases": [
+      "Home Alone 2",
+      "Perdu dans New York"
+    ]
+  },
+  {
+    "answer": "La vie est belle",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film de Frank Capra montre à George Bailey ce que serait sa ville s’il n’avait jamais existé ?",
+    "aliases": [
+      "It's a Wonderful Life",
+      "La vie est belle de Capra"
+    ]
+  },
+  {
+    "answer": "Le Pôle express",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film d’animation de Robert Zemeckis emmène des enfants au pôle Nord en train ?",
+    "aliases": [
+      "The Polar Express"
+    ]
+  },
+  {
+    "answer": "Klaus",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel long métrage d’animation suit un facteur nommé Jesper dans une ville du Grand Nord ?"
+  },
+  {
+    "answer": "L’Étrange Noël de monsieur Jack",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film en stop motion met en scène la rencontre entre Halloween et Noël ?",
+    "aliases": [
+      "The Nightmare Before Christmas",
+      "L'étrange Noël de M. Jack"
+    ]
+  },
+  {
+    "answer": "Piège de cristal",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film suit John McClane dans un gratte-ciel le soir du réveillon ?",
+    "aliases": [
+      "Die Hard"
+    ]
+  },
+  {
+    "answer": "Le Père Noël est une ordure",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle comédie de la troupe du Splendid se déroule dans une permanence de SOS Détresse Amitié ?"
+  },
+  {
+    "answer": "Love Actually",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle comédie romantique chorale de Richard Curtis les histoires londoniennes convergent-elles vers Noël ?"
+  },
+  {
+    "answer": "Les Muppets chantent Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel film Kermit incarne-t-il Bob Cratchit face au Scrooge de Michael Caine ?",
+    "aliases": [
+      "The Muppet Christmas Carol"
+    ]
+  },
+  {
+    "answer": "Tokyo Godfathers",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film d’animation de Satoshi Kon suit trois personnes sans abri ayant trouvé un bébé la veille de Noël ?"
+  },
+  {
+    "answer": "Le Miracle sur la 34e rue",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film de 1947 met en scène un Père Noël de grand magasin dont l’identité est examinée par la justice ?",
+    "aliases": [
+      "Miracle on 34th Street",
+      "Le Miracle de la 34e rue"
+    ]
+  },
+  {
+    "answer": "La Course au jouet",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle comédie Arnold Schwarzenegger cherche-t-il désespérément une figurine de Turbo Man ?",
+    "aliases": [
+      "Jingle All the Way"
+    ]
+  },
+  {
+    "answer": "Le Drôle de Noël de Scrooge",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle adaptation animée par capture de mouvement Jim Carrey joue-t-il le vieil avare imaginé par Dickens ?",
+    "aliases": [
+      "A Christmas Carol 2009"
+    ]
+  },
+  {
+    "answer": "Elfe",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel film Will Ferrell incarne-t-il Buddy, élevé parmi les assistants du Père Noël ?",
+    "aliases": [
+      "Elf"
+    ]
+  },
+  {
+    "answer": "Gremlins",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel film de Joe Dante le cadeau de Billy s’appelle-t-il Gizmo ?"
+  },
+  {
+    "answer": "Le Sapin a les boules",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle comédie Clark Griswold couvre-t-il sa maison de décorations lumineuses ?",
+    "aliases": [
+      "Christmas Vacation"
+    ]
+  },
+  {
+    "answer": "A Christmas Story",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel film américain suit le jeune Ralphie, qui rêve d’un modèle précis de carabine à air pour Noël ?",
+    "aliases": [
+      "Une histoire de Noël"
+    ]
+  },
+  {
+    "answer": "Un Noël de Charlie Brown",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel spécial animé de 1965 Charlie Brown choisit-il un petit sapin chétif ?",
+    "aliases": [
+      "A Charlie Brown Christmas"
+    ]
+  },
+  {
+    "answer": "Noël chez les Simpson",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel premier épisode diffusé de la série les Simpson adoptent-ils Petit Papa Noël ?",
+    "aliases": [
+      "Simpsons Roasting on an Open Fire"
+    ]
+  },
+  {
+    "answer": "Super Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel film Tim Allen endosse-t-il malgré lui le rôle du Père Noël ?",
+    "aliases": [
+      "The Santa Clause"
+    ]
+  },
+  {
+    "answer": "Vive le vent",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Sous quel titre français connaît-on la chanson anglophone Jingle Bells ?"
+  },
+  {
+    "answer": "Jingle Bells",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant de James Lord Pierpont évoque une promenade en traîneau à grelots ?",
+    "aliases": [
+      "One Horse Open Sleigh"
+    ]
+  },
+  {
+    "answer": "Douce nuit",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant de Noël créé en Autriche porte en allemand le titre Stille Nacht ?",
+    "aliases": [
+      "Stille Nacht",
+      "Silent Night"
+    ]
+  },
+  {
+    "answer": "Mon beau sapin",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant français est adapté de la chanson allemande O Tannenbaum ?",
+    "aliases": [
+      "O Tannenbaum"
+    ]
+  },
+  {
+    "answer": "Il est né le divin enfant",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel cantique français invite à jouer du hautbois et à faire résonner la musette ?"
+  },
+  {
+    "answer": "Les Anges dans nos campagnes",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant français comporte le refrain latin « Gloria in excelsis Deo » ?"
+  },
+  {
+    "answer": "Minuit, chrétiens",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel cantique d’Adolphe Adam est connu en anglais sous le titre O Holy Night ?",
+    "aliases": [
+      "O Holy Night"
+    ]
+  },
+  {
+    "answer": "Petit Papa Noël",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant enregistré par Tino Rossi demande de ne pas oublier le petit soulier ?"
+  },
+  {
+    "answer": "Noël blanc",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom français porte la chanson White Christmas popularisée par Bing Crosby ?",
+    "aliases": [
+      "White Christmas"
+    ]
+  },
+  {
+    "answer": "Last Christmas",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel titre de Wham! raconte un cœur offert à Noël puis aussitôt déçu ?"
+  },
+  {
+    "answer": "All I Want for Christmas Is You",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel tube de Mariah Carey place la personne aimée au-dessus de tous les cadeaux ?"
+  },
+  {
+    "answer": "Feliz Navidad",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant bilingue espagnol et anglais a été lancé par José Feliciano ?"
+  },
+  {
+    "answer": "Happy Xmas (War Is Over)",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle chanson de John Lennon et Yoko Ono associe Noël à un message de paix ?",
+    "aliases": [
+      "Happy Christmas War Is Over"
+    ]
+  },
+  {
+    "answer": "We Wish You a Merry Christmas",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant traditionnel anglais souhaite à la fois un joyeux Noël et une bonne année ?"
+  },
+  {
+    "answer": "Deck the Halls",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant anglophone reprend un air traditionnel gallois avec de nombreux « fa la la » ?"
+  },
+  {
+    "answer": "Carol of the Bells",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant à quatre notes répétées adapte le morceau ukrainien Chtchedryk ?",
+    "aliases": [
+      "Shchedryk",
+      "Chtchedryk"
+    ]
+  },
+  {
+    "answer": "Casse-Noisette de Tchaïkovski",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel ballet de Noël comporte la Danse de la fée Dragée ?",
+    "aliases": [
+      "Casse-Noisette"
+    ]
+  },
+  {
+    "answer": "Le Messie",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel oratorio de Haendel, souvent joué autour de Noël, contient le célèbre Hallelujah ?",
+    "aliases": [
+      "Messiah"
+    ]
+  },
+  {
+    "answer": "We Three Kings",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel chant de John Henry Hopkins Jr. est consacré aux trois visiteurs venus d’Orient ?",
+    "aliases": [
+      "We Three Kings of Orient Are"
+    ]
+  },
+  {
+    "answer": "Rovaniemi",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle ville de Laponie finlandaise abrite le village touristique du Père Noël ?"
+  },
+  {
+    "answer": "Laponie",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment appelle-t-on cette région du nord de la Scandinavie associée aux rennes et aux voyages de Noël ?"
+  },
+  {
+    "answer": "Pôle Nord",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans de nombreux contes anglophones, où se trouve l’atelier du Père Noël ?"
+  },
+  {
+    "answer": "Bethléem",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle ville les récits bibliques situent-ils la naissance de Jésus ?",
+    "aliases": [
+      "Bethlehem"
+    ]
+  },
+  {
+    "answer": "Strasbourg",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle ville alsacienne accueille le Christkindelsmärik ?"
+  },
+  {
+    "answer": "Oberndorf",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quelle localité autrichienne Douce nuit a-t-il été chanté pour la première fois en 1818 ?",
+    "aliases": [
+      "Oberndorf bei Salzburg"
+    ]
+  },
+  {
+    "answer": "Arbre du Rockefeller Center",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel grand sapin est illuminé chaque année sur une place célèbre de New York ?",
+    "aliases": [
+      "Sapin du Rockefeller Center"
+    ]
+  },
+  {
+    "answer": "Étoile de Bethléem",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel astre guide les Rois mages dans le récit de la Nativité ?"
+  },
+  {
+    "answer": "Flocon de neige",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel petit cristal de glace descend du ciel, avec généralement une symétrie à six branches ?",
+    "aliases": [
+      "Flocon"
+    ]
+  },
+  {
+    "answer": "Traîneau",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel véhicule monté sur des patins glisse sur la neige ?",
+    "aliases": [
+      "Traineau"
+    ]
+  },
+  {
+    "answer": "Renne",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel cervidé nordique est aussi appelé caribou en Amérique du Nord ?"
+  },
+  {
+    "answer": "Solstice d’hiver",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel événement astronomique de décembre correspond à la journée la plus courte dans l’hémisphère Nord ?"
+  },
+  {
+    "answer": "Noël orthodoxe",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Comment désigne-t-on la célébration du 7 janvier dans les Églises qui suivent encore le calendrier julien pour cette fête ?"
+  },
+  {
+    "answer": "Animal Crossing: New Horizons",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel jeu de Nintendo aide-t-on un renne à distribuer des cadeaux aux habitants d’une île le 24 décembre ?",
+    "aliases": [
+      "Animal Crossing"
+    ]
+  },
+  {
+    "answer": "Jingle",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel renne d’Animal Crossing reçoit un coup de main pour livrer les cadeaux pendant Toy Day ?",
+    "aliases": [
+      "Rodolphe"
+    ]
+  },
+  {
+    "answer": "Jour des cadeaux",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom français porte Toy Day, la fête du 24 décembre dans Animal Crossing ?",
+    "aliases": [
+      "Toy Day"
+    ]
+  },
+  {
+    "answer": "Stardew Valley",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Dans quel jeu de ferme se déroule le festival Feast of the Winter Star, avec un cadeau à offrir en secret ?"
+  },
+  {
+    "answer": "Fête de l’Étoile hivernale",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quelle fête de Stardew Valley a lieu le 25 de l’hiver et comprend un échange de cadeaux secret ?",
+    "aliases": [
+      "Feast of the Winter Star",
+      "Fête de l'étoile de l'hiver"
+    ]
+  },
+  {
+    "answer": "Cadoizo",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel Pokémon rouge et blanc de type Glace et Vol est classé dans la catégorie Livraison ?",
+    "aliases": [
+      "Delibird"
+    ]
+  },
+  {
+    "answer": "Voile d’hiver",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel nom porte l’événement de World of Warcraft pendant lequel des cadeaux apparaissent au pied du sapin ?",
+    "aliases": [
+      "Fête du Voile d'hiver",
+      "Winter Veil"
+    ]
+  },
+  {
+    "answer": "Père Hiver",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Quel personnage incarne l’esprit de la fête du Voile d’hiver dans World of Warcraft ?",
+    "aliases": [
+      "Grand-père Hiver",
+      "Greatfather Winter"
+    ]
+  },
+  {
+    "answer": "Sapin de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c785e5b11a8a5d",
+      "category": "noel",
+      "family": "noel26:answer:sapindenoel",
+      "type": "write",
+      "prompt": "Quel conifère décore-t-on traditionnellement de boules et de guirlandes ?",
+      "answer": "Sapin de Noël",
+      "aliases": [
+        "Sapin de Noel"
+      ]
+    }
+  },
+  {
+    "answer": "Guirlande lumineuse",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ec77f15d877f53",
+      "category": "noel",
+      "family": "noel26:answer:guirlandelumineuse",
+      "type": "qcm",
+      "prompt": "Quelle décoration est constituée d’une succession de petites lampes accrochées à un fil ?",
+      "answer": "Guirlande lumineuse",
+      "options": [
+        "Guirlande lumineuse",
+        "Boule à neige",
+        "Casse-noisette",
+        "Ange de Noël"
+      ],
+      "aliases": [
+        "Guirlande électrique"
+      ]
+    }
+  },
+  {
+    "answer": "Boule de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-45336b87dda598",
+      "category": "noel",
+      "family": "noel26:answer:bouledenoel",
+      "type": "qcm",
+      "prompt": "Quel ornement sphérique attache-t-on aux branches du sapin ?",
+      "answer": "Boule de Noël",
+      "options": [
+        "Boule de Noël",
+        "Marron glacé",
+        "Ruban cadeau",
+        "Papier cadeau"
+      ]
+    }
+  },
+  {
+    "answer": "Cimier de sapin",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-561081e1ca92d7",
+      "category": "noel",
+      "family": "noel26:answer:cimierdesapin",
+      "type": "write",
+      "prompt": "Quel nom donne-t-on à la décoration posée à la pointe d’un sapin, qu’elle ressemble à une étoile ou à une flèche ?",
+      "answer": "Cimier de sapin",
+      "aliases": [
+        "Cimier"
+      ]
+    }
+  },
+  {
+    "answer": "Couronne de l’Avent",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e878e1e1660891",
+      "category": "noel",
+      "family": "noel26:answer:couronnedelavent",
+      "type": "qcm",
+      "prompt": "Quel cercle de feuillage porte traditionnellement quatre bougies, allumées au fil des dimanches de décembre ?",
+      "answer": "Couronne de l’Avent",
+      "options": [
+        "Couronne de l’Avent",
+        "Casse-noisette",
+        "Ange de Noël",
+        "Poinsettia"
+      ]
+    }
+  },
+  {
+    "answer": "Couronne de porte",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d0f7187761838c",
+      "category": "noel",
+      "family": "noel26:answer:couronnedeporte",
+      "type": "qcm",
+      "prompt": "Quelle décoration ronde faite de branches de sapin accueille les visiteurs à l’entrée ?",
+      "answer": "Couronne de porte",
+      "options": [
+        "Couronne de porte",
+        "Ruban cadeau",
+        "Papier cadeau",
+        "Chaussette de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Crèche de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4600d8a5521e79",
+      "category": "noel",
+      "family": "noel26:answer:crechedenoel",
+      "type": "write",
+      "prompt": "Quelle scène miniature représente la naissance de Jésus avec plusieurs figurines ?",
+      "answer": "Crèche de Noël"
+    }
+  },
+  {
+    "answer": "Santon de Provence",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-aa889979debca7",
+      "category": "noel",
+      "family": "noel26:answer:santondeprovence",
+      "type": "qcm",
+      "prompt": "Comment appelle-t-on la petite figurine d’argile typique des crèches provençales ?",
+      "answer": "Santon de Provence",
+      "options": [
+        "Santon de Provence",
+        "Ange de Noël",
+        "Poinsettia",
+        "Houx"
+      ],
+      "aliases": [
+        "Santon"
+      ]
+    }
+  },
+  {
+    "answer": "Boule à neige",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c28d74880dff4b",
+      "category": "noel",
+      "family": "noel26:answer:bouleaneige",
+      "type": "qcm",
+      "prompt": "Quel objet transparent fait tomber des flocons sur une scène miniature quand on le secoue ?",
+      "answer": "Boule à neige",
+      "options": [
+        "Boule à neige",
+        "Papier cadeau",
+        "Chaussette de Noël",
+        "Village de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Casse-noisette",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7187dd94f394fa",
+      "category": "noel",
+      "family": "noel26:answer:cassenoisette",
+      "type": "write",
+      "prompt": "Quel soldat de bois sert traditionnellement à briser la coque des fruits secs ?",
+      "answer": "Casse-noisette"
+    }
+  },
+  {
+    "answer": "Ange de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-be2bcd6d6ba8f3",
+      "category": "noel",
+      "family": "noel26:answer:angedenoel",
+      "type": "qcm",
+      "prompt": "Quelle figure ailée remplace parfois l’étoile au sommet du sapin ?",
+      "answer": "Ange de Noël",
+      "options": [
+        "Ange de Noël",
+        "Poinsettia",
+        "Houx",
+        "Gui"
+      ]
+    }
+  },
+  {
+    "answer": "Poinsettia",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3ea5935069d659",
+      "category": "noel",
+      "family": "noel26:answer:poinsettia",
+      "type": "qcm",
+      "prompt": "Quelle plante aux bractées rouges est surnommée « étoile de Noël » ?",
+      "answer": "Poinsettia",
+      "options": [
+        "Poinsettia",
+        "Chaussette de Noël",
+        "Village de Noël",
+        "Bougie de l’Avent"
+      ]
+    }
+  },
+  {
+    "answer": "Houx",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7b78288d7b9cbb",
+      "category": "noel",
+      "family": "noel26:answer:houx",
+      "type": "write",
+      "prompt": "Quel arbuste aux feuilles piquantes et aux baies rouges sert à décorer en hiver ?",
+      "answer": "Houx"
+    }
+  },
+  {
+    "answer": "Gui",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-bf8b4c987cef97",
+      "category": "noel",
+      "family": "noel26:answer:gui",
+      "type": "qcm",
+      "prompt": "Sous quelle plante à baies blanches la tradition veut-elle qu’on s’embrasse ?",
+      "answer": "Gui",
+      "options": [
+        "Gui",
+        "Poinsettia",
+        "Houx",
+        "Lierre"
+      ]
+    }
+  },
+  {
+    "answer": "Lierre",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f8cebeeb3e0120",
+      "category": "noel",
+      "family": "noel26:answer:lierre",
+      "type": "qcm",
+      "prompt": "Quelle plante grimpante à feuilles persistantes se mêle au houx dans les décorations ?",
+      "answer": "Lierre",
+      "options": [
+        "Lierre",
+        "Village de Noël",
+        "Bougie de l’Avent",
+        "Sapin de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Marron glacé",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d61e41a6d5773b",
+      "category": "noel",
+      "family": "noel26:answer:marronglace",
+      "type": "write",
+      "prompt": "Quel fruit d’hiver confit dans du sirop de sucre offre-t-on dans des boîtes à Noël ?",
+      "answer": "Marron glacé"
+    }
+  },
+  {
+    "answer": "Ruban cadeau",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f360dd4520587a",
+      "category": "noel",
+      "family": "noel26:answer:rubancadeau",
+      "type": "qcm",
+      "prompt": "Quelle bande se noue autour d’un paquet pour faire un joli nœud ?",
+      "answer": "Ruban cadeau",
+      "options": [
+        "Ruban cadeau",
+        "Houx",
+        "Gui",
+        "Lierre"
+      ]
+    }
+  },
+  {
+    "answer": "Papier cadeau",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3e9c1e6360fb6e",
+      "category": "noel",
+      "family": "noel26:answer:papiercadeau",
+      "type": "qcm",
+      "prompt": "Quel matériau décoratif cache le contenu d’un paquet placé sous le sapin ?",
+      "answer": "Papier cadeau",
+      "options": [
+        "Papier cadeau",
+        "Bougie de l’Avent",
+        "Sapin de Noël",
+        "Guirlande lumineuse"
+      ]
+    }
+  },
+  {
+    "answer": "Chaussette de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-43206da41f9b99",
+      "category": "noel",
+      "family": "noel26:answer:chaussettedenoel",
+      "type": "write",
+      "prompt": "Quel accessoire suspendu près de la cheminée est rempli de petites surprises ?",
+      "answer": "Chaussette de Noël",
+      "aliases": [
+        "Bas de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Village de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9a9a1f6cc70000",
+      "category": "noel",
+      "family": "noel26:answer:villagedenoel",
+      "type": "qcm",
+      "prompt": "Quel décor miniature réunit des maisonnettes, des lampadaires et des personnages sous la neige ?",
+      "answer": "Village de Noël",
+      "options": [
+        "Village de Noël",
+        "Gui",
+        "Lierre",
+        "Marron glacé"
+      ]
+    }
+  },
+  {
+    "answer": "Bougie de l’Avent",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-24f4e8817c6d27",
+      "category": "noel",
+      "family": "noel26:answer:bougiedelavent",
+      "type": "qcm",
+      "prompt": "Quelle petite flamme fait avancer d’une semaine le compte à rebours traditionnel ?",
+      "answer": "Bougie de l’Avent",
+      "options": [
+        "Bougie de l’Avent",
+        "Sapin de Noël",
+        "Guirlande lumineuse",
+        "Boule de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Réveillon de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-6ec859451ecc43",
+      "category": "noel",
+      "family": "noel26:answer:reveillondenoel",
+      "type": "write",
+      "prompt": "Quel repas festif se déroule le soir du 24 décembre ?",
+      "answer": "Réveillon de Noël"
+    }
+  },
+  {
+    "answer": "Calendrier de l’Avent",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-faf625fd020a48",
+      "category": "noel",
+      "family": "noel26:answer:calendrierdelavent",
+      "type": "qcm",
+      "prompt": "Quel objet permet d’ouvrir une petite case chaque jour du 1er au 24 décembre ?",
+      "answer": "Calendrier de l’Avent",
+      "options": [
+        "Calendrier de l’Avent",
+        "Messe de minuit",
+        "Marché de Noël",
+        "Christkindelsmärik"
+      ]
+    }
+  },
+  {
+    "answer": "Messe de minuit",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-48e7984a0dd175",
+      "category": "noel",
+      "family": "noel26:answer:messedeminuit",
+      "type": "qcm",
+      "prompt": "Comment appelle-t-on l’office traditionnel célébré dans la nuit du 24 au 25 décembre ?",
+      "answer": "Messe de minuit",
+      "options": [
+        "Messe de minuit",
+        "Chants de Noël",
+        "Boxing Day",
+        "Las Posadas"
+      ]
+    }
+  },
+  {
+    "answer": "Marché de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3504b6bb0b3702",
+      "category": "noel",
+      "family": "noel26:answer:marchedenoel",
+      "type": "write",
+      "prompt": "Quel rassemblement hivernal de chalets propose des décorations, des douceurs et des boissons chaudes ?",
+      "answer": "Marché de Noël"
+    }
+  },
+  {
+    "answer": "Christkindelsmärik",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ff6682e9664e23",
+      "category": "noel",
+      "family": "noel26:answer:christkindelsmarik",
+      "type": "qcm",
+      "prompt": "Quel est le nom alsacien du célèbre marché de Noël historique de Strasbourg ?",
+      "answer": "Christkindelsmärik",
+      "options": [
+        "Christkindelsmärik",
+        "Père Noël secret",
+        "Pull moche de Noël",
+        "Carte de vœux"
+      ],
+      "aliases": [
+        "Christkindelmarik"
+      ]
+    }
+  },
+  {
+    "answer": "Échange de cadeaux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-eb5de47d5feabc",
+      "category": "noel",
+      "family": "noel26:answer:echangedecadeaux",
+      "type": "qcm",
+      "prompt": "Quelle activité consiste à offrir puis recevoir des présents lors de la fête ?",
+      "answer": "Échange de cadeaux",
+      "options": [
+        "Échange de cadeaux",
+        "Tió de Nadal",
+        "Chausson au pied du sapin",
+        "Cracker de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Père Noël secret",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d5413d4db04118",
+      "category": "noel",
+      "family": "noel26:answer:perenoelsecret",
+      "type": "write",
+      "prompt": "Quel jeu de groupe attribue discrètement à chacun une personne à qui offrir un cadeau ?",
+      "answer": "Père Noël secret",
+      "aliases": [
+        "Secret Santa"
+      ]
+    }
+  },
+  {
+    "answer": "Pull moche de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a89647c8817397",
+      "category": "noel",
+      "family": "noel26:answer:pullmochedenoel",
+      "type": "qcm",
+      "prompt": "Quel vêtement volontairement kitsch s’affiche avec rennes, sapins et pompons ?",
+      "answer": "Pull moche de Noël",
+      "options": [
+        "Pull moche de Noël",
+        "Boxing Day",
+        "Las Posadas",
+        "Sainte-Lucie"
+      ],
+      "aliases": [
+        "Pull de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Carte de vœux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-547e10dcc3ef1c",
+      "category": "noel",
+      "family": "noel26:answer:cartedevoeux",
+      "type": "qcm",
+      "prompt": "Quel courrier illustré transmet les souhaits des fêtes ?",
+      "answer": "Carte de vœux",
+      "options": [
+        "Carte de vœux",
+        "Galette des rois",
+        "Réveillon de Noël",
+        "Calendrier de l’Avent"
+      ]
+    }
+  },
+  {
+    "answer": "Chants de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-06f22ed16ffa92",
+      "category": "noel",
+      "family": "noel26:answer:chantsdenoel",
+      "type": "write",
+      "prompt": "Que viennent parfois entonner de petits groupes en allant de porte en porte ?",
+      "answer": "Chants de Noël"
+    }
+  },
+  {
+    "answer": "Boxing Day",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-fed52075bd42da",
+      "category": "noel",
+      "family": "noel26:answer:boxingday",
+      "type": "qcm",
+      "prompt": "Comment s’appelle le 26 décembre au Royaume-Uni ?",
+      "answer": "Boxing Day",
+      "options": [
+        "Boxing Day",
+        "Chausson au pied du sapin",
+        "Cracker de Noël",
+        "Jour de l’Épiphanie"
+      ],
+      "aliases": [
+        "Jour des boîtes"
+      ]
+    }
+  },
+  {
+    "answer": "Las Posadas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7dc0b240e3f077",
+      "category": "noel",
+      "family": "noel26:answer:lasposadas",
+      "type": "qcm",
+      "prompt": "Quel nom portent les célébrations mexicaines qui rejouent la recherche d’un hébergement par Marie et Joseph ?",
+      "answer": "Las Posadas",
+      "options": [
+        "Las Posadas",
+        "Marché de Noël",
+        "Christkindelsmärik",
+        "Échange de cadeaux"
+      ],
+      "aliases": [
+        "Posadas"
+      ]
+    }
+  },
+  {
+    "answer": "Sainte-Lucie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-fc86bf2ae6597a",
+      "category": "noel",
+      "family": "noel26:answer:saintelucie",
+      "type": "write",
+      "prompt": "Quel nom porte la fête des processions avec une couronne de bougies en Suède le 13 décembre ?",
+      "answer": "Sainte-Lucie",
+      "aliases": [
+        "Sainte Lucie",
+        "Lucia"
+      ]
+    }
+  },
+  {
+    "answer": "Tió de Nadal",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-acd9b61a892628",
+      "category": "noel",
+      "family": "noel26:answer:tiodenadal",
+      "type": "qcm",
+      "prompt": "Quelle bûche catalane à visage souriant donne symboliquement des friandises aux enfants ?",
+      "answer": "Tió de Nadal",
+      "options": [
+        "Tió de Nadal",
+        "Réveillon de Noël",
+        "Calendrier de l’Avent",
+        "Messe de minuit"
+      ],
+      "aliases": [
+        "Caga Tió",
+        "Tio de Nadal"
+      ]
+    }
+  },
+  {
+    "answer": "Chausson au pied du sapin",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ddfd731c133ddd",
+      "category": "noel",
+      "family": "noel26:answer:chaussonaupieddusapin",
+      "type": "qcm",
+      "prompt": "Quel petit soulier d’intérieur pose-t-on parfois près de l’arbre pour recevoir un cadeau ?",
+      "answer": "Chausson au pied du sapin",
+      "options": [
+        "Chausson au pied du sapin",
+        "Pull moche de Noël",
+        "Carte de vœux",
+        "Chants de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Cracker de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5a06cc9a901c8f",
+      "category": "noel",
+      "family": "noel26:answer:crackerdenoel",
+      "type": "write",
+      "prompt": "Quel petit tube en papier claque lorsqu’on le tire à deux autour d’un repas britannique ?",
+      "answer": "Cracker de Noël",
+      "aliases": [
+        "Christmas cracker"
+      ]
+    }
+  },
+  {
+    "answer": "Jour de l’Épiphanie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7f3c95b51a14ee",
+      "category": "noel",
+      "family": "noel26:answer:jourdelepiphanie",
+      "type": "qcm",
+      "prompt": "Quelle fête chrétienne commémore la visite des Rois mages à l’enfant Jésus ?",
+      "answer": "Jour de l’Épiphanie",
+      "options": [
+        "Jour de l’Épiphanie",
+        "Christkindelsmärik",
+        "Échange de cadeaux",
+        "Père Noël secret"
+      ]
+    }
+  },
+  {
+    "answer": "Galette des rois",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-31afd37d384a0f",
+      "category": "noel",
+      "family": "noel26:answer:galettedesrois",
+      "type": "qcm",
+      "prompt": "Quel dessert de début janvier renferme une fève et se partage avec une couronne en papier ?",
+      "answer": "Galette des rois",
+      "options": [
+        "Galette des rois",
+        "Las Posadas",
+        "Sainte-Lucie",
+        "Tió de Nadal"
+      ]
+    }
+  },
+  {
+    "answer": "Père Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5439e8ac0dc9d9",
+      "category": "noel",
+      "family": "noel26:answer:perenoel",
+      "type": "write",
+      "prompt": "Qui traverse le ciel en traîneau pour livrer les cadeaux dans les récits de fête ?",
+      "answer": "Père Noël",
+      "aliases": [
+        "Santa Claus"
+      ]
+    }
+  },
+  {
+    "answer": "Mère Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ce825107fbc846",
+      "category": "noel",
+      "family": "noel26:answer:merenoel",
+      "type": "qcm",
+      "prompt": "Comment appelle-t-on l’épouse du Père Noël dans les histoires modernes ?",
+      "answer": "Mère Noël",
+      "options": [
+        "Mère Noël",
+        "Joulupukki",
+        "Olentzero",
+        "Ebenezer Scrooge"
+      ],
+      "aliases": [
+        "Madame Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Lutins de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-6c285c048b121c",
+      "category": "noel",
+      "family": "noel26:answer:lutinsdenoel",
+      "type": "qcm",
+      "prompt": "Quels petits assistants fabriquent les jouets dans l’atelier du Père Noël ?",
+      "answer": "Lutins de Noël",
+      "options": [
+        "Lutins de Noël",
+        "La Reine des neiges",
+        "Un chant de Noël",
+        "Jack Skellington"
+      ],
+      "aliases": [
+        "Lutins"
+      ]
+    }
+  },
+  {
+    "answer": "Rodolphe le renne au nez rouge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-36b5eafc2fdc17",
+      "category": "noel",
+      "family": "noel26:answer:rodolphelerenneaunezrouge",
+      "type": "write",
+      "prompt": "Quel renne éclaire la route du traîneau avec son museau lumineux ?",
+      "answer": "Rodolphe le renne au nez rouge",
+      "aliases": [
+        "Rodolphe",
+        "Rudolph"
+      ]
+    }
+  },
+  {
+    "answer": "Saint Nicolas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a5f25549e359fd",
+      "category": "noel",
+      "family": "noel26:answer:saintnicolas",
+      "type": "qcm",
+      "prompt": "Quel évêque légendaire distribue traditionnellement des friandises le 6 décembre ?",
+      "answer": "Saint Nicolas",
+      "options": [
+        "Saint Nicolas",
+        "Joulupukki",
+        "Olentzero",
+        "Ebenezer Scrooge"
+      ]
+    }
+  },
+  {
+    "answer": "Père Fouettard",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8f26082e5adda6",
+      "category": "noel",
+      "family": "noel26:answer:perefouettard",
+      "type": "qcm",
+      "prompt": "Quel compagnon sévère de Saint Nicolas apparaît dans le folklore de l’Est de la France ?",
+      "answer": "Père Fouettard",
+      "options": [
+        "Père Fouettard",
+        "La Reine des neiges",
+        "Un chant de Noël",
+        "Jack Skellington"
+      ]
+    }
+  },
+  {
+    "answer": "Krampus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9baea04fb35788",
+      "category": "noel",
+      "family": "noel26:answer:krampus",
+      "type": "write",
+      "prompt": "Quelle créature cornue accompagne Saint Nicolas dans le folklore alpin ?",
+      "answer": "Krampus"
+    }
+  },
+  {
+    "answer": "La Befana",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7d6b58a21fb78a",
+      "category": "noel",
+      "family": "noel26:answer:labefana",
+      "type": "qcm",
+      "prompt": "Quelle vieille femme sur un balai apporte des cadeaux en Italie pour l’Épiphanie ?",
+      "answer": "La Befana",
+      "options": [
+        "La Befana",
+        "Joulupukki",
+        "Olentzero",
+        "Ebenezer Scrooge"
+      ],
+      "aliases": [
+        "Befana"
+      ]
+    }
+  },
+  {
+    "answer": "Joulupukki",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-17f74a2ac0ab25",
+      "category": "noel",
+      "family": "noel26:answer:joulupukki",
+      "type": "qcm",
+      "prompt": "Quel est le nom finlandais du Père Noël ?",
+      "answer": "Joulupukki",
+      "options": [
+        "Joulupukki",
+        "La Reine des neiges",
+        "Un chant de Noël",
+        "Jack Skellington"
+      ]
+    }
+  },
+  {
+    "answer": "Olentzero",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-6af2a9a2910c29",
+      "category": "noel",
+      "family": "noel26:answer:olentzero",
+      "type": "write",
+      "prompt": "Quel charbonnier du folklore basque apporte des cadeaux à Noël ?",
+      "answer": "Olentzero",
+      "aliases": [
+        "Olentzero"
+      ]
+    }
+  },
+  {
+    "answer": "Ebenezer Scrooge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-397d0d88a87045",
+      "category": "noel",
+      "family": "noel26:answer:ebenezerscrooge",
+      "type": "qcm",
+      "prompt": "Quel avare reçoit la visite de trois esprits dans le conte de Charles Dickens ?",
+      "answer": "Ebenezer Scrooge",
+      "options": [
+        "Ebenezer Scrooge",
+        "La Befana",
+        "Joulupukki",
+        "Olentzero"
+      ],
+      "aliases": [
+        "Scrooge"
+      ]
+    }
+  },
+  {
+    "answer": "Tiny Tim",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c617e68c3797d8",
+      "category": "noel",
+      "family": "noel26:answer:tinytim",
+      "type": "qcm",
+      "prompt": "Quel jeune garçon de la famille Cratchit touche le cœur de Scrooge dans le récit de Dickens ?",
+      "answer": "Tiny Tim",
+      "options": [
+        "Tiny Tim",
+        "La Reine des neiges",
+        "Un chant de Noël",
+        "Jack Skellington"
+      ],
+      "aliases": [
+        "Tim Cratchit"
+      ]
+    }
+  },
+  {
+    "answer": "Bob Cratchit",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8f406e0957c2be",
+      "category": "noel",
+      "family": "noel26:answer:bobcratchit",
+      "type": "write",
+      "prompt": "Comment s’appelle l’employé d’Ebenezer Scrooge dans le conte de Noël de Dickens ?",
+      "answer": "Bob Cratchit"
+    }
+  },
+  {
+    "answer": "Fantôme des Noëls passés",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a3cae993243ab3",
+      "category": "noel",
+      "family": "noel26:answer:fantomedesnoelspasses",
+      "type": "qcm",
+      "prompt": "Quel esprit ramène Scrooge dans les souvenirs de sa propre enfance ?",
+      "answer": "Fantôme des Noëls passés",
+      "options": [
+        "Fantôme des Noëls passés",
+        "La Befana",
+        "Joulupukki",
+        "Olentzero"
+      ],
+      "aliases": [
+        "Esprit des Noëls passés"
+      ]
+    }
+  },
+  {
+    "answer": "La Petite Fille aux allumettes",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ed76cb2081b310",
+      "category": "noel",
+      "family": "noel26:answer:lapetitefilleauxallumettes",
+      "type": "qcm",
+      "prompt": "Quel récit d’Andersen suit une enfant qui allume des bâtonnets pour se réchauffer ?",
+      "answer": "La Petite Fille aux allumettes",
+      "options": [
+        "La Petite Fille aux allumettes",
+        "La Reine des neiges",
+        "Un chant de Noël",
+        "Jack Skellington"
+      ]
+    }
+  },
+  {
+    "answer": "La Reine des neiges",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-773065c0c01765",
+      "category": "noel",
+      "family": "noel26:answer:lareinedesneiges",
+      "type": "write",
+      "prompt": "Quel conte d’Andersen suit Gerda à la recherche de son ami Kay ?",
+      "answer": "La Reine des neiges",
+      "aliases": [
+        "Reine des neiges"
+      ]
+    }
+  },
+  {
+    "answer": "Un chant de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ce81b4b2590163",
+      "category": "noel",
+      "family": "noel26:answer:unchantdenoel",
+      "type": "qcm",
+      "prompt": "Quel récit de Dickens met en scène un homme avare et trois visiteurs surnaturels ?",
+      "answer": "Un chant de Noël",
+      "options": [
+        "Un chant de Noël",
+        "La Befana",
+        "Joulupukki",
+        "Olentzero"
+      ],
+      "aliases": [
+        "A Christmas Carol",
+        "Un conte de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Jack Skellington",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3d748d55c0dfa6",
+      "category": "noel",
+      "family": "noel26:answer:jackskellington",
+      "type": "qcm",
+      "prompt": "Quel seigneur d’Halloween découvre une ville de Noël dans un film d’animation en stop motion ?",
+      "answer": "Jack Skellington",
+      "options": [
+        "Jack Skellington",
+        "La Petite Fille aux allumettes",
+        "La Reine des neiges",
+        "Un chant de Noël"
+      ],
+      "aliases": [
+        "Jack"
+      ]
+    }
+  },
+  {
+    "answer": "Le Grinch",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-575758b4ec441b",
+      "category": "noel",
+      "family": "noel26:answer:legrinch",
+      "type": "write",
+      "prompt": "Quel personnage vert tente de voler Noël aux habitants de Chouville ?",
+      "answer": "Le Grinch",
+      "aliases": [
+        "Grinch"
+      ]
+    }
+  },
+  {
+    "answer": "Kevin McCallister",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ec50014392744f",
+      "category": "noel",
+      "family": "noel26:answer:kevinmccallister",
+      "type": "qcm",
+      "prompt": "Quel enfant est oublié par sa famille avant un départ à Paris ?",
+      "answer": "Kevin McCallister",
+      "options": [
+        "Kevin McCallister",
+        "La Befana",
+        "Joulupukki",
+        "Olentzero"
+      ],
+      "aliases": [
+        "Kevin"
+      ]
+    }
+  },
+  {
+    "answer": "Kris Kringle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-468a5001ce1f9e",
+      "category": "noel",
+      "family": "noel26:answer:kriskringle",
+      "type": "qcm",
+      "prompt": "Quel nom porte le personnage qui se présente comme le vrai Père Noël dans Le Miracle de la 34e rue ?",
+      "answer": "Kris Kringle",
+      "options": [
+        "Kris Kringle",
+        "La Petite Fille aux allumettes",
+        "La Reine des neiges",
+        "Un chant de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Bonhomme de neige",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-678b43b9c6f4f0",
+      "category": "noel",
+      "family": "noel26:answer:bonhommedeneige",
+      "type": "write",
+      "prompt": "Quelle silhouette d’hiver porte parfois une écharpe et une carotte à la place du nez ?",
+      "answer": "Bonhomme de neige"
+    }
+  },
+  {
+    "answer": "Bûche de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1bf0de2741f7ff",
+      "category": "noel",
+      "family": "noel26:answer:buchedenoel",
+      "type": "qcm",
+      "prompt": "Quel dessert du réveillon imite un morceau de bois ?",
+      "answer": "Bûche de Noël",
+      "options": [
+        "Bûche de Noël",
+        "Vin chaud",
+        "Lait de poule",
+        "Sucre d’orge"
+      ],
+      "aliases": [
+        "Bûche"
+      ]
+    }
+  },
+  {
+    "answer": "Dinde aux marrons",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3333a578561b9c",
+      "category": "noel",
+      "family": "noel26:answer:dindeauxmarrons",
+      "type": "qcm",
+      "prompt": "Quel plat de fête associe une grande volaille à des châtaignes ?",
+      "answer": "Dinde aux marrons",
+      "options": [
+        "Dinde aux marrons",
+        "Foie gras",
+        "Cannelle",
+        "Clou de girofle"
+      ]
+    }
+  },
+  {
+    "answer": "Pain d’épices",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e3fcf7289f8e71",
+      "category": "noel",
+      "family": "noel26:answer:paindepices",
+      "type": "write",
+      "prompt": "Quel gâteau parfumé au miel et aux épices sert aussi à faire des maisonnettes ?",
+      "answer": "Pain d’épices"
+    }
+  },
+  {
+    "answer": "Sablé de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9373edfd4439d6",
+      "category": "noel",
+      "family": "noel26:answer:sabledenoel",
+      "type": "qcm",
+      "prompt": "Quel biscuit friable découpe-t-on en forme d’étoile ou de sapin ?",
+      "answer": "Sablé de Noël",
+      "options": [
+        "Sablé de Noël",
+        "Mince pie",
+        "Christmas pudding",
+        "Vin chaud"
+      ]
+    }
+  },
+  {
+    "answer": "Bredele",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-92daf81555bcd2",
+      "category": "noel",
+      "family": "noel26:answer:bredele",
+      "type": "qcm",
+      "prompt": "Quel nom alsacien désigne les petits biscuits préparés pour les fêtes ?",
+      "answer": "Bredele",
+      "options": [
+        "Bredele",
+        "Chapon",
+        "Huître",
+        "Foie gras"
+      ],
+      "aliases": [
+        "Bredle",
+        "Bredala"
+      ]
+    }
+  },
+  {
+    "answer": "Kouglof",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f76e28c838d7a5",
+      "category": "noel",
+      "family": "noel26:answer:kouglof",
+      "type": "write",
+      "prompt": "Quel gâteau alsacien se cuit traditionnellement dans un grand moule cannelé avec un trou au milieu ?",
+      "answer": "Kouglof",
+      "aliases": [
+        "Kugelhopf"
+      ]
+    }
+  },
+  {
+    "answer": "Mannele",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9ee26b5fee1e32",
+      "category": "noel",
+      "family": "noel26:answer:mannele",
+      "type": "qcm",
+      "prompt": "Quel petit bonhomme de brioche mange-t-on en Alsace autour de la Saint-Nicolas ?",
+      "answer": "Mannele",
+      "options": [
+        "Mannele",
+        "Turrón",
+        "Joulutorttu",
+        "Mince pie"
+      ],
+      "aliases": [
+        "Mannala"
+      ]
+    }
+  },
+  {
+    "answer": "Stollen",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1de32d42a92dd8",
+      "category": "noel",
+      "family": "noel26:answer:stollen",
+      "type": "qcm",
+      "prompt": "Quel pain-gâteau allemand aux fruits confits est souvent couvert de sucre glace à Noël ?",
+      "answer": "Stollen",
+      "options": [
+        "Stollen",
+        "Treize desserts",
+        "Pompe à l’huile",
+        "Chapon"
+      ],
+      "aliases": [
+        "Christstollen"
+      ]
+    }
+  },
+  {
+    "answer": "Panettone",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-db33e79fd8f000",
+      "category": "noel",
+      "family": "noel26:answer:panettone",
+      "type": "write",
+      "prompt": "Quelle grande brioche milanaise contient traditionnellement des raisins et des écorces d’agrumes confites ?",
+      "answer": "Panettone"
+    }
+  },
+  {
+    "answer": "Pandoro",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-dba3c04a8e8889",
+      "category": "noel",
+      "family": "noel26:answer:pandoro",
+      "type": "qcm",
+      "prompt": "Quelle brioche de Vérone, saupoudrée de sucre glace, a une base en étoile ?",
+      "answer": "Pandoro",
+      "options": [
+        "Pandoro",
+        "Stollen",
+        "Panettone",
+        "Turrón"
+      ]
+    }
+  },
+  {
+    "answer": "Turrón",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e88ca5dd06f9c3",
+      "category": "noel",
+      "family": "noel26:answer:turron",
+      "type": "qcm",
+      "prompt": "Quelle confiserie espagnole de Noël est préparée notamment à base d’amandes et de miel ?",
+      "answer": "Turrón",
+      "options": [
+        "Turrón",
+        "Lait de poule",
+        "Sucre d’orge",
+        "Treize desserts"
+      ],
+      "aliases": [
+        "Touron"
+      ]
+    }
+  },
+  {
+    "answer": "Joulutorttu",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a7a08531df3ff0",
+      "category": "noel",
+      "family": "noel26:answer:joulutorttu",
+      "type": "write",
+      "prompt": "Quel feuilleté finlandais de Noël a la forme d’un moulin et contient souvent de la confiture de prunes ?",
+      "answer": "Joulutorttu"
+    }
+  },
+  {
+    "answer": "Mince pie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-cf66d6d83e4e0c",
+      "category": "noel",
+      "family": "noel26:answer:mincepie",
+      "type": "qcm",
+      "prompt": "Quelle tartelette britannique de Noël est garnie d’un mélange de fruits secs et d’épices ?",
+      "answer": "Mince pie",
+      "options": [
+        "Mince pie",
+        "Kouglof",
+        "Mannele",
+        "Stollen"
+      ],
+      "aliases": [
+        "Mince pies"
+      ]
+    }
+  },
+  {
+    "answer": "Christmas pudding",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f9c3a27c0d95f9",
+      "category": "noel",
+      "family": "noel26:answer:christmaspudding",
+      "type": "qcm",
+      "prompt": "Quel dessert britannique dense aux fruits secs est traditionnellement cuit à la vapeur et servi à Noël ?",
+      "answer": "Christmas pudding",
+      "options": [
+        "Christmas pudding",
+        "Mince pie",
+        "Vin chaud",
+        "Lait de poule"
+      ],
+      "aliases": [
+        "Pudding de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Vin chaud",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d368ac1d8d3fb7",
+      "category": "noel",
+      "family": "noel26:answer:vinchaud",
+      "type": "write",
+      "prompt": "Quelle boisson mêle du vin chauffé à de la cannelle, des clous de girofle et des agrumes ?",
+      "answer": "Vin chaud"
+    }
+  },
+  {
+    "answer": "Lait de poule",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d6bb9996c95d34",
+      "category": "noel",
+      "family": "noel26:answer:laitdepoule",
+      "type": "qcm",
+      "prompt": "Quelle boisson de fête mélange des œufs, du lait ou de la crème et du sucre ?",
+      "answer": "Lait de poule",
+      "options": [
+        "Lait de poule",
+        "Sablé de Noël",
+        "Bredele",
+        "Kouglof"
+      ],
+      "aliases": [
+        "Eggnog"
+      ]
+    }
+  },
+  {
+    "answer": "Sucre d’orge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ab0f3612455416",
+      "category": "noel",
+      "family": "noel26:answer:sucredorge",
+      "type": "qcm",
+      "prompt": "Quelle confiserie rayée de Noël a souvent la forme d’une canne ?",
+      "answer": "Sucre d’orge",
+      "options": [
+        "Sucre d’orge",
+        "Turrón",
+        "Joulutorttu",
+        "Mince pie"
+      ],
+      "aliases": [
+        "Canne en sucre"
+      ]
+    }
+  },
+  {
+    "answer": "Treize desserts",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-337204e757cf6e",
+      "category": "noel",
+      "family": "noel26:answer:treizedesserts",
+      "type": "write",
+      "prompt": "Quelle tradition provençale prévoit une table de douceurs dont le nombre évoque les convives de la Cène ?",
+      "answer": "Treize desserts",
+      "aliases": [
+        "13 desserts"
+      ]
+    }
+  },
+  {
+    "answer": "Pompe à l’huile",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1f674c2e97b9a5",
+      "category": "noel",
+      "family": "noel26:answer:pompealhuile",
+      "type": "qcm",
+      "prompt": "Quel pain sucré à l’huile d’olive figure parmi les desserts de Noël en Provence ?",
+      "answer": "Pompe à l’huile",
+      "options": [
+        "Pompe à l’huile",
+        "Dinde aux marrons",
+        "Pain d’épices",
+        "Sablé de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Chapon",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5876040f308475",
+      "category": "noel",
+      "family": "noel26:answer:chapon",
+      "type": "qcm",
+      "prompt": "Quel coq castré est élevé pour donner une volaille de fête à chair tendre ?",
+      "answer": "Chapon",
+      "options": [
+        "Chapon",
+        "Panettone",
+        "Pandoro",
+        "Turrón"
+      ]
+    }
+  },
+  {
+    "answer": "Huître",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8629dccd2cc202",
+      "category": "noel",
+      "family": "noel26:answer:huitre",
+      "type": "write",
+      "prompt": "Quel coquillage à deux valves est souvent dégusté cru au réveillon ?",
+      "answer": "Huître",
+      "aliases": [
+        "Huitre"
+      ]
+    }
+  },
+  {
+    "answer": "Foie gras",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2e5212228c4e19",
+      "category": "noel",
+      "family": "noel26:answer:foiegras",
+      "type": "qcm",
+      "prompt": "Quelle spécialité à base de foie de canard ou d’oie se sert souvent en entrée au réveillon ?",
+      "answer": "Foie gras",
+      "options": [
+        "Foie gras",
+        "Clou de girofle",
+        "Bûche de Noël",
+        "Dinde aux marrons"
+      ]
+    }
+  },
+  {
+    "answer": "Cannelle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c6cb3547b53399",
+      "category": "noel",
+      "family": "noel26:answer:cannelle",
+      "type": "qcm",
+      "prompt": "Quelle épice issue d’une écorce parfume les sablés et le vin chaud ?",
+      "answer": "Cannelle",
+      "options": [
+        "Cannelle",
+        "Mannele",
+        "Stollen",
+        "Panettone"
+      ]
+    }
+  },
+  {
+    "answer": "Clou de girofle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-771f0f2507a220",
+      "category": "noel",
+      "family": "noel26:answer:cloudegirofle",
+      "type": "write",
+      "prompt": "Quel bouton floral séché pique-t-on dans une orange pour fabriquer une pomme d’ambre ?",
+      "answer": "Clou de girofle"
+    }
+  },
+  {
+    "answer": "Maman, j’ai raté l’avion !",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-b081eba3e6e0d7",
+      "category": "noel",
+      "family": "noel26:answer:mamanjairatelavion",
+      "type": "qcm",
+      "prompt": "Dans quel film de 1990 Kevin défend-il seul sa maison contre deux cambrioleurs ?",
+      "answer": "Maman, j’ai raté l’avion !",
+      "options": [
+        "Maman, j’ai raté l’avion !",
+        "Le Sapin a les boules",
+        "A Christmas Story",
+        "Un Noël de Charlie Brown"
+      ],
+      "aliases": [
+        "Home Alone",
+        "Maman j'ai raté l'avion"
+      ]
+    }
+  },
+  {
+    "answer": "Maman, j’ai encore raté l’avion !",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7a6d56d6a35e16",
+      "category": "noel",
+      "family": "noel26:answer:mamanjaiencoreratelavion",
+      "type": "qcm",
+      "prompt": "Dans quelle suite Kevin se retrouve-t-il seul à New York ?",
+      "answer": "Maman, j’ai encore raté l’avion !",
+      "options": [
+        "Maman, j’ai encore raté l’avion !",
+        "Le Pôle express",
+        "Klaus",
+        "L’Étrange Noël de monsieur Jack"
+      ],
+      "aliases": [
+        "Home Alone 2",
+        "Perdu dans New York"
+      ]
+    }
+  },
+  {
+    "answer": "La vie est belle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-56b1f8295bb45d",
+      "category": "noel",
+      "family": "noel26:answer:lavieestbelle",
+      "type": "write",
+      "prompt": "Quel film de Frank Capra montre à George Bailey ce que serait sa ville s’il n’avait jamais existé ?",
+      "answer": "La vie est belle",
+      "aliases": [
+        "It's a Wonderful Life",
+        "La vie est belle de Capra"
+      ]
+    }
+  },
+  {
+    "answer": "Le Pôle express",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a4a3f17382382f",
+      "category": "noel",
+      "family": "noel26:answer:lepoleexpress",
+      "type": "qcm",
+      "prompt": "Quel film d’animation de Robert Zemeckis emmène des enfants au pôle Nord en train ?",
+      "answer": "Le Pôle express",
+      "options": [
+        "Le Pôle express",
+        "A Christmas Story",
+        "Un Noël de Charlie Brown",
+        "Noël chez les Simpson"
+      ],
+      "aliases": [
+        "The Polar Express"
+      ]
+    }
+  },
+  {
+    "answer": "Klaus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7a6b7f35bf6ba3",
+      "category": "noel",
+      "family": "noel26:answer:klaus",
+      "type": "qcm",
+      "prompt": "Quel long métrage d’animation suit un facteur nommé Jesper dans une ville du Grand Nord ?",
+      "answer": "Klaus",
+      "options": [
+        "Klaus",
+        "Le Pôle express",
+        "L’Étrange Noël de monsieur Jack",
+        "Piège de cristal"
+      ]
+    }
+  },
+  {
+    "answer": "L’Étrange Noël de monsieur Jack",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2f7c7ce3038dea",
+      "category": "noel",
+      "family": "noel26:answer:letrangenoeldemonsieurjack",
+      "type": "write",
+      "prompt": "Quel film en stop motion met en scène la rencontre entre Halloween et Noël ?",
+      "answer": "L’Étrange Noël de monsieur Jack",
+      "aliases": [
+        "The Nightmare Before Christmas",
+        "L'étrange Noël de M. Jack"
+      ]
+    }
+  },
+  {
+    "answer": "Piège de cristal",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d96c5bdc7ff6a4",
+      "category": "noel",
+      "family": "noel26:answer:piegedecristal",
+      "type": "qcm",
+      "prompt": "Quel film suit John McClane dans un gratte-ciel le soir du réveillon ?",
+      "answer": "Piège de cristal",
+      "options": [
+        "Piège de cristal",
+        "Un Noël de Charlie Brown",
+        "Noël chez les Simpson",
+        "Super Noël"
+      ],
+      "aliases": [
+        "Die Hard"
+      ]
+    }
+  },
+  {
+    "answer": "Le Père Noël est une ordure",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-affdc29d59cbb1",
+      "category": "noel",
+      "family": "noel26:answer:leperenoelestuneordure",
+      "type": "qcm",
+      "prompt": "Quelle comédie de la troupe du Splendid se déroule dans une permanence de SOS Détresse Amitié ?",
+      "answer": "Le Père Noël est une ordure",
+      "options": [
+        "Le Père Noël est une ordure",
+        "Klaus",
+        "L’Étrange Noël de monsieur Jack",
+        "Piège de cristal"
+      ]
+    }
+  },
+  {
+    "answer": "Love Actually",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-736c57d3c91539",
+      "category": "noel",
+      "family": "noel26:answer:loveactually",
+      "type": "write",
+      "prompt": "Dans quelle comédie romantique chorale de Richard Curtis les histoires londoniennes convergent-elles vers Noël ?",
+      "answer": "Love Actually"
+    }
+  },
+  {
+    "answer": "Les Muppets chantent Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-68a84c98b7a659",
+      "category": "noel",
+      "family": "noel26:answer:lesmuppetschantentnoel",
+      "type": "qcm",
+      "prompt": "Dans quel film Kermit incarne-t-il Bob Cratchit face au Scrooge de Michael Caine ?",
+      "answer": "Les Muppets chantent Noël",
+      "options": [
+        "Les Muppets chantent Noël",
+        "Noël chez les Simpson",
+        "Super Noël",
+        "Maman, j’ai raté l’avion !"
+      ],
+      "aliases": [
+        "The Muppet Christmas Carol"
+      ]
+    }
+  },
+  {
+    "answer": "Tokyo Godfathers",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f6f851995ed2df",
+      "category": "noel",
+      "family": "noel26:answer:tokyogodfathers",
+      "type": "qcm",
+      "prompt": "Quel film d’animation de Satoshi Kon suit trois personnes sans abri ayant trouvé un bébé la veille de Noël ?",
+      "answer": "Tokyo Godfathers",
+      "options": [
+        "Tokyo Godfathers",
+        "L’Étrange Noël de monsieur Jack",
+        "Piège de cristal",
+        "Le Père Noël est une ordure"
+      ]
+    }
+  },
+  {
+    "answer": "Le Miracle sur la 34e rue",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-53d953964843ca",
+      "category": "noel",
+      "family": "noel26:answer:lemiraclesurla34erue",
+      "type": "write",
+      "prompt": "Quel film de 1947 met en scène un Père Noël de grand magasin dont l’identité est examinée par la justice ?",
+      "answer": "Le Miracle sur la 34e rue",
+      "aliases": [
+        "Miracle on 34th Street",
+        "Le Miracle de la 34e rue"
+      ]
+    }
+  },
+  {
+    "answer": "La Course au jouet",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ec605011b8ffc4",
+      "category": "noel",
+      "family": "noel26:answer:lacourseaujouet",
+      "type": "qcm",
+      "prompt": "Dans quelle comédie Arnold Schwarzenegger cherche-t-il désespérément une figurine de Turbo Man ?",
+      "answer": "La Course au jouet",
+      "options": [
+        "La Course au jouet",
+        "Super Noël",
+        "Maman, j’ai raté l’avion !",
+        "Maman, j’ai encore raté l’avion !"
+      ],
+      "aliases": [
+        "Jingle All the Way"
+      ]
+    }
+  },
+  {
+    "answer": "Le Drôle de Noël de Scrooge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1f88bc5fca4450",
+      "category": "noel",
+      "family": "noel26:answer:ledroledenoeldescrooge",
+      "type": "qcm",
+      "prompt": "Dans quelle adaptation animée par capture de mouvement Jim Carrey joue-t-il le vieil avare imaginé par Dickens ?",
+      "answer": "Le Drôle de Noël de Scrooge",
+      "options": [
+        "Le Drôle de Noël de Scrooge",
+        "Piège de cristal",
+        "Le Père Noël est une ordure",
+        "Love Actually"
+      ],
+      "aliases": [
+        "A Christmas Carol 2009"
+      ]
+    }
+  },
+  {
+    "answer": "Elfe",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1b501e38084cfe",
+      "category": "noel",
+      "family": "noel26:answer:elfe",
+      "type": "write",
+      "prompt": "Dans quel film Will Ferrell incarne-t-il Buddy, élevé parmi les assistants du Père Noël ?",
+      "answer": "Elfe",
+      "aliases": [
+        "Elf"
+      ]
+    }
+  },
+  {
+    "answer": "Gremlins",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d929f4979a4355",
+      "category": "noel",
+      "family": "noel26:answer:gremlins",
+      "type": "qcm",
+      "prompt": "Dans quel film de Joe Dante le cadeau de Billy s’appelle-t-il Gizmo ?",
+      "answer": "Gremlins",
+      "options": [
+        "Gremlins",
+        "Maman, j’ai raté l’avion !",
+        "Maman, j’ai encore raté l’avion !",
+        "La vie est belle"
+      ]
+    }
+  },
+  {
+    "answer": "Le Sapin a les boules",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a2d798d408592f",
+      "category": "noel",
+      "family": "noel26:answer:lesapinalesboules",
+      "type": "qcm",
+      "prompt": "Dans quelle comédie Clark Griswold couvre-t-il sa maison de décorations lumineuses ?",
+      "answer": "Le Sapin a les boules",
+      "options": [
+        "Le Sapin a les boules",
+        "Le Père Noël est une ordure",
+        "Love Actually",
+        "Les Muppets chantent Noël"
+      ],
+      "aliases": [
+        "Christmas Vacation"
+      ]
+    }
+  },
+  {
+    "answer": "A Christmas Story",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a527a9d3dbac0d",
+      "category": "noel",
+      "family": "noel26:answer:achristmasstory",
+      "type": "write",
+      "prompt": "Quel film américain suit le jeune Ralphie, qui rêve d’un modèle précis de carabine à air pour Noël ?",
+      "answer": "A Christmas Story",
+      "aliases": [
+        "Une histoire de Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Un Noël de Charlie Brown",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-776e03d81bef69",
+      "category": "noel",
+      "family": "noel26:answer:unnoeldecharliebrown",
+      "type": "qcm",
+      "prompt": "Dans quel spécial animé de 1965 Charlie Brown choisit-il un petit sapin chétif ?",
+      "answer": "Un Noël de Charlie Brown",
+      "options": [
+        "Un Noël de Charlie Brown",
+        "Maman, j’ai encore raté l’avion !",
+        "La vie est belle",
+        "Le Pôle express"
+      ],
+      "aliases": [
+        "A Charlie Brown Christmas"
+      ]
+    }
+  },
+  {
+    "answer": "Noël chez les Simpson",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-28afd8f0c1e4e9",
+      "category": "noel",
+      "family": "noel26:answer:noelchezlessimpson",
+      "type": "qcm",
+      "prompt": "Dans quel premier épisode diffusé de la série les Simpson adoptent-ils Petit Papa Noël ?",
+      "answer": "Noël chez les Simpson",
+      "options": [
+        "Noël chez les Simpson",
+        "Love Actually",
+        "Les Muppets chantent Noël",
+        "Tokyo Godfathers"
+      ],
+      "aliases": [
+        "Simpsons Roasting on an Open Fire"
+      ]
+    }
+  },
+  {
+    "answer": "Super Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ab448ee4be2c1f",
+      "category": "noel",
+      "family": "noel26:answer:supernoel",
+      "type": "write",
+      "prompt": "Dans quel film Tim Allen endosse-t-il malgré lui le rôle du Père Noël ?",
+      "answer": "Super Noël",
+      "aliases": [
+        "The Santa Clause"
+      ]
+    }
+  },
+  {
+    "answer": "Vive le vent",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ec49b5c6ef595f",
+      "category": "noel",
+      "family": "noel26:answer:vivelevent",
+      "type": "qcm",
+      "prompt": "Sous quel titre français connaît-on la chanson anglophone Jingle Bells ?",
+      "answer": "Vive le vent",
+      "options": [
+        "Vive le vent",
+        "Les Anges dans nos campagnes",
+        "Minuit, chrétiens",
+        "Petit Papa Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Jingle Bells",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-0503edf8273e30",
+      "category": "noel",
+      "family": "noel26:answer:jinglebells",
+      "type": "qcm",
+      "prompt": "Quel chant de James Lord Pierpont évoque une promenade en traîneau à grelots ?",
+      "answer": "Jingle Bells",
+      "options": [
+        "Jingle Bells",
+        "Happy Xmas (War Is Over)",
+        "We Wish You a Merry Christmas",
+        "Deck the Halls"
+      ],
+      "aliases": [
+        "One Horse Open Sleigh"
+      ]
+    }
+  },
+  {
+    "answer": "Douce nuit",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-b8bf837e7ffa57",
+      "category": "noel",
+      "family": "noel26:answer:doucenuit",
+      "type": "write",
+      "prompt": "Quel chant de Noël créé en Autriche porte en allemand le titre Stille Nacht ?",
+      "answer": "Douce nuit",
+      "aliases": [
+        "Stille Nacht",
+        "Silent Night"
+      ]
+    }
+  },
+  {
+    "answer": "Mon beau sapin",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-83d3d1dc73df11",
+      "category": "noel",
+      "family": "noel26:answer:monbeausapin",
+      "type": "qcm",
+      "prompt": "Quel chant français est adapté de la chanson allemande O Tannenbaum ?",
+      "answer": "Mon beau sapin",
+      "options": [
+        "Mon beau sapin",
+        "Noël blanc",
+        "Last Christmas",
+        "All I Want for Christmas Is You"
+      ],
+      "aliases": [
+        "O Tannenbaum"
+      ]
+    }
+  },
+  {
+    "answer": "Il est né le divin enfant",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d492568143cd69",
+      "category": "noel",
+      "family": "noel26:answer:ilestneledivinenfant",
+      "type": "qcm",
+      "prompt": "Quel cantique français invite à jouer du hautbois et à faire résonner la musette ?",
+      "answer": "Il est né le divin enfant",
+      "options": [
+        "Il est né le divin enfant",
+        "Carol of the Bells",
+        "Casse-Noisette de Tchaïkovski",
+        "Le Messie"
+      ]
+    }
+  },
+  {
+    "answer": "Les Anges dans nos campagnes",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a6628a6580dcbc",
+      "category": "noel",
+      "family": "noel26:answer:lesangesdansnoscampagnes",
+      "type": "write",
+      "prompt": "Quel chant français comporte le refrain latin « Gloria in excelsis Deo » ?",
+      "answer": "Les Anges dans nos campagnes"
+    }
+  },
+  {
+    "answer": "Minuit, chrétiens",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-078b2f4b432e3d",
+      "category": "noel",
+      "family": "noel26:answer:minuitchretiens",
+      "type": "qcm",
+      "prompt": "Quel cantique d’Adolphe Adam est connu en anglais sous le titre O Holy Night ?",
+      "answer": "Minuit, chrétiens",
+      "options": [
+        "Minuit, chrétiens",
+        "Feliz Navidad",
+        "Happy Xmas (War Is Over)",
+        "We Wish You a Merry Christmas"
+      ],
+      "aliases": [
+        "O Holy Night"
+      ]
+    }
+  },
+  {
+    "answer": "Petit Papa Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-080771b963c1cb",
+      "category": "noel",
+      "family": "noel26:answer:petitpapanoel",
+      "type": "qcm",
+      "prompt": "Quel chant enregistré par Tino Rossi demande de ne pas oublier le petit soulier ?",
+      "answer": "Petit Papa Noël",
+      "options": [
+        "Petit Papa Noël",
+        "We Three Kings",
+        "Vive le vent",
+        "Jingle Bells"
+      ]
+    }
+  },
+  {
+    "answer": "Noël blanc",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-74f4d89f8597e1",
+      "category": "noel",
+      "family": "noel26:answer:noelblanc",
+      "type": "write",
+      "prompt": "Quel nom français porte la chanson White Christmas popularisée par Bing Crosby ?",
+      "answer": "Noël blanc",
+      "aliases": [
+        "White Christmas"
+      ]
+    }
+  },
+  {
+    "answer": "Last Christmas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3c0fc4ac16e1cf",
+      "category": "noel",
+      "family": "noel26:answer:lastchristmas",
+      "type": "qcm",
+      "prompt": "Quel titre de Wham! raconte un cœur offert à Noël puis aussitôt déçu ?",
+      "answer": "Last Christmas",
+      "options": [
+        "Last Christmas",
+        "Deck the Halls",
+        "Carol of the Bells",
+        "Casse-Noisette de Tchaïkovski"
+      ]
+    }
+  },
+  {
+    "answer": "All I Want for Christmas Is You",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5cdbc828ff33cc",
+      "category": "noel",
+      "family": "noel26:answer:alliwantforchristmasisyou",
+      "type": "qcm",
+      "prompt": "Quel tube de Mariah Carey place la personne aimée au-dessus de tous les cadeaux ?",
+      "answer": "All I Want for Christmas Is You",
+      "options": [
+        "All I Want for Christmas Is You",
+        "Douce nuit",
+        "Mon beau sapin",
+        "Il est né le divin enfant"
+      ]
+    }
+  },
+  {
+    "answer": "Feliz Navidad",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-85ef33cf4e60be",
+      "category": "noel",
+      "family": "noel26:answer:feliznavidad",
+      "type": "write",
+      "prompt": "Quel chant bilingue espagnol et anglais a été lancé par José Feliciano ?",
+      "answer": "Feliz Navidad"
+    }
+  },
+  {
+    "answer": "Happy Xmas (War Is Over)",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a70a8074914b5c",
+      "category": "noel",
+      "family": "noel26:answer:happyxmaswarisover",
+      "type": "qcm",
+      "prompt": "Quelle chanson de John Lennon et Yoko Ono associe Noël à un message de paix ?",
+      "answer": "Happy Xmas (War Is Over)",
+      "options": [
+        "Happy Xmas (War Is Over)",
+        "Le Messie",
+        "We Three Kings",
+        "Vive le vent"
+      ],
+      "aliases": [
+        "Happy Christmas War Is Over"
+      ]
+    }
+  },
+  {
+    "answer": "We Wish You a Merry Christmas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5c6bd476c37971",
+      "category": "noel",
+      "family": "noel26:answer:wewishyouamerrychristmas",
+      "type": "qcm",
+      "prompt": "Quel chant traditionnel anglais souhaite à la fois un joyeux Noël et une bonne année ?",
+      "answer": "We Wish You a Merry Christmas",
+      "options": [
+        "We Wish You a Merry Christmas",
+        "Les Anges dans nos campagnes",
+        "Minuit, chrétiens",
+        "Petit Papa Noël"
+      ]
+    }
+  },
+  {
+    "answer": "Deck the Halls",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-aeaee4400cad87",
+      "category": "noel",
+      "family": "noel26:answer:deckthehalls",
+      "type": "write",
+      "prompt": "Quel chant anglophone reprend un air traditionnel gallois avec de nombreux « fa la la » ?",
+      "answer": "Deck the Halls"
+    }
+  },
+  {
+    "answer": "Carol of the Bells",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2037a6e67c35b6",
+      "category": "noel",
+      "family": "noel26:answer:carolofthebells",
+      "type": "qcm",
+      "prompt": "Quel chant à quatre notes répétées adapte le morceau ukrainien Chtchedryk ?",
+      "answer": "Carol of the Bells",
+      "options": [
+        "Carol of the Bells",
+        "Jingle Bells",
+        "Douce nuit",
+        "Mon beau sapin"
+      ],
+      "aliases": [
+        "Shchedryk",
+        "Chtchedryk"
+      ]
+    }
+  },
+  {
+    "answer": "Casse-Noisette de Tchaïkovski",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ff1a40d9d2e627",
+      "category": "noel",
+      "family": "noel26:answer:cassenoisettedetchaikovski",
+      "type": "qcm",
+      "prompt": "Quel ballet de Noël comporte la Danse de la fée Dragée ?",
+      "answer": "Casse-Noisette de Tchaïkovski",
+      "options": [
+        "Casse-Noisette de Tchaïkovski",
+        "Noël blanc",
+        "Last Christmas",
+        "All I Want for Christmas Is You"
+      ],
+      "aliases": [
+        "Casse-Noisette"
+      ]
+    }
+  },
+  {
+    "answer": "Le Messie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5172718947be00",
+      "category": "noel",
+      "family": "noel26:answer:lemessie",
+      "type": "write",
+      "prompt": "Quel oratorio de Haendel, souvent joué autour de Noël, contient le célèbre Hallelujah ?",
+      "answer": "Le Messie",
+      "aliases": [
+        "Messiah"
+      ]
+    }
+  },
+  {
+    "answer": "We Three Kings",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ef6c19a562ae51",
+      "category": "noel",
+      "family": "noel26:answer:wethreekings",
+      "type": "qcm",
+      "prompt": "Quel chant de John Henry Hopkins Jr. est consacré aux trois visiteurs venus d’Orient ?",
+      "answer": "We Three Kings",
+      "options": [
+        "We Three Kings",
+        "Il est né le divin enfant",
+        "Les Anges dans nos campagnes",
+        "Minuit, chrétiens"
+      ],
+      "aliases": [
+        "We Three Kings of Orient Are"
+      ]
+    }
+  },
+  {
+    "answer": "Rovaniemi",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-442dc1d887a895",
+      "category": "noel",
+      "family": "noel26:answer:rovaniemi",
+      "type": "qcm",
+      "prompt": "Quelle ville de Laponie finlandaise abrite le village touristique du Père Noël ?",
+      "answer": "Rovaniemi",
+      "options": [
+        "Rovaniemi",
+        "Noël orthodoxe",
+        "Laponie",
+        "Pôle Nord"
+      ]
+    }
+  },
+  {
+    "answer": "Laponie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-85c58f662c0a7f",
+      "category": "noel",
+      "family": "noel26:answer:laponie",
+      "type": "write",
+      "prompt": "Comment appelle-t-on cette région du nord de la Scandinavie associée aux rennes et aux voyages de Noël ?",
+      "answer": "Laponie"
+    }
+  },
+  {
+    "answer": "Pôle Nord",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c3fb7753502458",
+      "category": "noel",
+      "family": "noel26:answer:polenord",
+      "type": "qcm",
+      "prompt": "Dans de nombreux contes anglophones, où se trouve l’atelier du Père Noël ?",
+      "answer": "Pôle Nord",
+      "options": [
+        "Pôle Nord",
+        "Laponie",
+        "Bethléem",
+        "Strasbourg"
+      ]
+    }
+  },
+  {
+    "answer": "Bethléem",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-90dd7c44426999",
+      "category": "noel",
+      "family": "noel26:answer:bethleem",
+      "type": "qcm",
+      "prompt": "Dans quelle ville les récits bibliques situent-ils la naissance de Jésus ?",
+      "answer": "Bethléem",
+      "options": [
+        "Bethléem",
+        "Traîneau",
+        "Renne",
+        "Solstice d’hiver"
+      ],
+      "aliases": [
+        "Bethlehem"
+      ]
+    }
+  },
+  {
+    "answer": "Strasbourg",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-bc125c0f416e87",
+      "category": "noel",
+      "family": "noel26:answer:strasbourg",
+      "type": "write",
+      "prompt": "Quelle ville alsacienne accueille le Christkindelsmärik ?",
+      "answer": "Strasbourg"
+    }
+  },
+  {
+    "answer": "Oberndorf",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-ffb84755e1d817",
+      "category": "noel",
+      "family": "noel26:answer:oberndorf",
+      "type": "qcm",
+      "prompt": "Dans quelle localité autrichienne Douce nuit a-t-il été chanté pour la première fois en 1818 ?",
+      "answer": "Oberndorf",
+      "options": [
+        "Oberndorf",
+        "Solstice d’hiver",
+        "Noël orthodoxe",
+        "Rovaniemi"
+      ],
+      "aliases": [
+        "Oberndorf bei Salzburg"
+      ]
+    }
+  },
+  {
+    "answer": "Arbre du Rockefeller Center",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-07822a98756939",
+      "category": "noel",
+      "family": "noel26:answer:arbredurockefellercenter",
+      "type": "qcm",
+      "prompt": "Quel grand sapin est illuminé chaque année sur une place célèbre de New York ?",
+      "answer": "Arbre du Rockefeller Center",
+      "options": [
+        "Arbre du Rockefeller Center",
+        "Oberndorf",
+        "Étoile de Bethléem",
+        "Flocon de neige"
+      ],
+      "aliases": [
+        "Sapin du Rockefeller Center"
+      ]
+    }
+  },
+  {
+    "answer": "Étoile de Bethléem",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5d85760e2c7e68",
+      "category": "noel",
+      "family": "noel26:answer:etoiledebethleem",
+      "type": "write",
+      "prompt": "Quel astre guide les Rois mages dans le récit de la Nativité ?",
+      "answer": "Étoile de Bethléem"
+    }
+  },
+  {
+    "answer": "Flocon de neige",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3648e8b9072cd1",
+      "category": "noel",
+      "family": "noel26:answer:flocondeneige",
+      "type": "qcm",
+      "prompt": "Quel petit cristal de glace descend du ciel, avec généralement une symétrie à six branches ?",
+      "answer": "Flocon de neige",
+      "options": [
+        "Flocon de neige",
+        "Étoile de Bethléem",
+        "Traîneau",
+        "Renne"
+      ],
+      "aliases": [
+        "Flocon"
+      ]
+    }
+  },
+  {
+    "answer": "Traîneau",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7ee912f7b1e1b8",
+      "category": "noel",
+      "family": "noel26:answer:traineau",
+      "type": "qcm",
+      "prompt": "Quel véhicule monté sur des patins glisse sur la neige ?",
+      "answer": "Traîneau",
+      "options": [
+        "Traîneau",
+        "Pôle Nord",
+        "Bethléem",
+        "Strasbourg"
+      ],
+      "aliases": [
+        "Traineau"
+      ]
+    }
+  },
+  {
+    "answer": "Renne",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-86ff09361c3674",
+      "category": "noel",
+      "family": "noel26:answer:renne",
+      "type": "write",
+      "prompt": "Quel cervidé nordique est aussi appelé caribou en Amérique du Nord ?",
+      "answer": "Renne"
+    }
+  },
+  {
+    "answer": "Solstice d’hiver",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-48fd2adfe28675",
+      "category": "noel",
+      "family": "noel26:answer:solsticedhiver",
+      "type": "qcm",
+      "prompt": "Quel événement astronomique de décembre correspond à la journée la plus courte dans l’hémisphère Nord ?",
+      "answer": "Solstice d’hiver",
+      "options": [
+        "Solstice d’hiver",
+        "Strasbourg",
+        "Oberndorf",
+        "Arbre du Rockefeller Center"
+      ]
+    }
+  },
+  {
+    "answer": "Noël orthodoxe",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-49f74ad8258749",
+      "category": "noel",
+      "family": "noel26:answer:noelorthodoxe",
+      "type": "qcm",
+      "prompt": "Comment désigne-t-on la célébration du 7 janvier dans les Églises qui suivent encore le calendrier julien pour cette fête ?",
+      "answer": "Noël orthodoxe",
+      "options": [
+        "Noël orthodoxe",
+        "Solstice d’hiver",
+        "Rovaniemi",
+        "Laponie"
+      ]
+    }
+  },
+  {
+    "answer": "Animal Crossing: New Horizons",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d77d627d62f963",
+      "category": "noel",
+      "family": "noel26:answer:animalcrossingnewhorizons",
+      "type": "write",
+      "prompt": "Dans quel jeu de Nintendo aide-t-on un renne à distribuer des cadeaux aux habitants d’une île le 24 décembre ?",
+      "answer": "Animal Crossing: New Horizons",
+      "aliases": [
+        "Animal Crossing"
+      ],
+      "sources": [
+        "https://play.nintendo.com/news-tips/news/acnh-in-game-holiday-events/"
+      ]
+    }
+  },
+  {
+    "answer": "Jingle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-48ac9357f8ba04",
+      "category": "noel",
+      "family": "noel26:answer:jingle",
+      "type": "qcm",
+      "prompt": "Quel renne d’Animal Crossing reçoit un coup de main pour livrer les cadeaux pendant Toy Day ?",
+      "answer": "Jingle",
+      "options": [
+        "Jingle",
+        "Animal Crossing: New Horizons",
+        "Jour des cadeaux",
+        "Stardew Valley"
+      ],
+      "aliases": [
+        "Rodolphe"
+      ],
+      "sources": [
+        "https://play.nintendo.com/news-tips/news/acnh-in-game-holiday-events/"
+      ]
+    }
+  },
+  {
+    "answer": "Jour des cadeaux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-acc6576371bb04",
+      "category": "noel",
+      "family": "noel26:answer:jourdescadeaux",
+      "type": "qcm",
+      "prompt": "Quel nom français porte Toy Day, la fête du 24 décembre dans Animal Crossing ?",
+      "answer": "Jour des cadeaux",
+      "options": [
+        "Jour des cadeaux",
+        "Animal Crossing: New Horizons",
+        "Jingle",
+        "Stardew Valley"
+      ],
+      "aliases": [
+        "Toy Day"
+      ],
+      "sources": [
+        "https://nookipedia.com/wiki/Events/New_Horizons"
+      ]
+    }
+  },
+  {
+    "answer": "Stardew Valley",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f667c709739d41",
+      "category": "noel",
+      "family": "noel26:answer:stardewvalley",
+      "type": "write",
+      "prompt": "Dans quel jeu de ferme se déroule le festival Feast of the Winter Star, avec un cadeau à offrir en secret ?",
+      "answer": "Stardew Valley",
+      "sources": [
+        "https://stardewvalleywiki.com/Feast_of_the_Winter_Star"
+      ]
+    }
+  },
+  {
+    "answer": "Fête de l’Étoile hivernale",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d3681dbaf40231",
+      "category": "noel",
+      "family": "noel26:answer:fetedeletoilehivernale",
+      "type": "qcm",
+      "prompt": "Quelle fête de Stardew Valley a lieu le 25 de l’hiver et comprend un échange de cadeaux secret ?",
+      "answer": "Fête de l’Étoile hivernale",
+      "options": [
+        "Fête de l’Étoile hivernale",
+        "Animal Crossing: New Horizons",
+        "Jingle",
+        "Jour des cadeaux"
+      ],
+      "aliases": [
+        "Feast of the Winter Star",
+        "Fête de l'étoile de l'hiver"
+      ],
+      "sources": [
+        "https://stardewvalleywiki.com/Feast_of_the_Winter_Star"
+      ]
+    }
+  },
+  {
+    "answer": "Cadoizo",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d6a2bd94943067",
+      "category": "noel",
+      "family": "noel26:answer:cadoizo",
+      "type": "qcm",
+      "prompt": "Quel Pokémon rouge et blanc de type Glace et Vol est classé dans la catégorie Livraison ?",
+      "answer": "Cadoizo",
+      "options": [
+        "Cadoizo",
+        "Animal Crossing: New Horizons",
+        "Jingle",
+        "Jour des cadeaux"
+      ],
+      "aliases": [
+        "Delibird"
+      ],
+      "sources": [
+        "https://www.pokemon.com/fr/pokedex/cadoizo"
+      ]
+    }
+  },
+  {
+    "answer": "Voile d’hiver",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-27a00383842e77",
+      "category": "noel",
+      "family": "noel26:answer:voiledhiver",
+      "type": "write",
+      "prompt": "Quel nom porte l’événement de World of Warcraft pendant lequel des cadeaux apparaissent au pied du sapin ?",
+      "answer": "Voile d’hiver",
+      "aliases": [
+        "Fête du Voile d'hiver",
+        "Winter Veil"
+      ],
+      "sources": [
+        "https://warcraft.wiki.gg/wiki/Winter_Veil_presents"
+      ]
+    }
+  },
+  {
+    "answer": "Père Hiver",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8b9c3422c12173",
+      "category": "noel",
+      "family": "noel26:answer:perehiver",
+      "type": "qcm",
+      "prompt": "Quel personnage incarne l’esprit de la fête du Voile d’hiver dans World of Warcraft ?",
+      "answer": "Père Hiver",
+      "options": [
+        "Père Hiver",
+        "Animal Crossing: New Horizons",
+        "Jingle",
+        "Jour des cadeaux"
+      ],
+      "aliases": [
+        "Grand-père Hiver",
+        "Greatfather Winter"
+      ],
+      "sources": [
+        "https://warcraft.wiki.gg/wiki/Winter_Veil_presents"
+      ]
+    }
+  },
+  {
+    "answer": "1er décembre",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-14de7fb21ca858",
+      "category": "noel",
+      "family": "noel26:fact:d595b30247c300",
+      "type": "qcm",
+      "prompt": "Quel jour ouvre-t-on traditionnellement la première case d’un calendrier de l’Avent ?",
+      "answer": "1er décembre",
+      "options": [
+        "1er décembre",
+        "6 décembre",
+        "24 novembre",
+        "25 décembre"
+      ]
+    }
+  },
+  {
+    "answer": "4",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-34b81aac69e5e0",
+      "category": "noel",
+      "family": "noel26:fact:18ce052b55d3da",
+      "type": "qcm",
+      "prompt": "Combien de bougies comporte la couronne traditionnelle de l’Avent ?",
+      "answer": "4",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "7"
+      ]
+    }
+  },
+  {
+    "answer": "6 décembre",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-602728b8a7b5b7",
+      "category": "noel",
+      "family": "noel26:fact:1e297092329692",
+      "type": "qcm",
+      "prompt": "Quel jour fête-t-on la Saint-Nicolas dans le calendrier occidental ?",
+      "answer": "6 décembre",
+      "options": [
+        "6 décembre",
+        "8 décembre",
+        "13 décembre",
+        "24 décembre"
+      ]
+    }
+  },
+  {
+    "answer": "9",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-0dd62835008ebd",
+      "category": "noel",
+      "family": "noel26:fact:afa2ea5e149a86",
+      "type": "qcm",
+      "prompt": "Combien de nuits de célébrations compte traditionnellement Las Posadas ?",
+      "answer": "9",
+      "options": [
+        "9",
+        "4",
+        "7",
+        "12"
+      ]
+    }
+  },
+  {
+    "answer": "Les Jólasveinar",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-fc545e7d05ce75",
+      "category": "noel",
+      "family": "noel26:fact:cfca78b16497ad",
+      "type": "qcm",
+      "prompt": "Comment s’appellent les treize visiteurs farceurs du folklore de Noël islandais ?",
+      "answer": "Les Jólasveinar",
+      "options": [
+        "Les Jólasveinar",
+        "Les Valkyries",
+        "Les Nisser",
+        "Les Rois mages"
+      ]
+    }
+  },
+  {
+    "answer": "Espagne",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3845a6a0cfcd5b",
+      "category": "noel",
+      "family": "noel26:fact:0021e2ca7f35ee",
+      "type": "qcm",
+      "prompt": "De quel pays vient la tradition du Tió de Nadal ?",
+      "answer": "Espagne",
+      "options": [
+        "Espagne",
+        "Italie",
+        "France",
+        "Portugal"
+      ]
+    }
+  },
+  {
+    "answer": "Italie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-af9b9f75919f52",
+      "category": "noel",
+      "family": "noel26:fact:37ae70e890565b",
+      "type": "qcm",
+      "prompt": "Dans quel pays la Befana livre-t-elle traditionnellement des cadeaux à l’Épiphanie ?",
+      "answer": "Italie",
+      "options": [
+        "Italie",
+        "Espagne",
+        "Grèce",
+        "Roumanie"
+      ]
+    }
+  },
+  {
+    "answer": "Suède",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-71e05920ffa79a",
+      "category": "noel",
+      "family": "noel26:fact:915b5ce7484219",
+      "type": "qcm",
+      "prompt": "Quel pays associe l’illumination de sa Sainte-Lucie à des processions de jeunes en blanc ?",
+      "answer": "Suède",
+      "options": [
+        "Suède",
+        "Portugal",
+        "Irlande",
+        "Grèce"
+      ]
+    }
+  },
+  {
+    "answer": "Provence",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f2182ae01d5278",
+      "category": "noel",
+      "family": "noel26:fact:8fe51299de98a8",
+      "type": "qcm",
+      "prompt": "Quelle région française est connue pour ses santons d’argile ?",
+      "answer": "Provence",
+      "options": [
+        "Provence",
+        "Bretagne",
+        "Normandie",
+        "Picardie"
+      ]
+    }
+  },
+  {
+    "answer": "Strasbourg",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-b4f84c2b5f5a54",
+      "category": "noel",
+      "family": "noel26:fact:555a2a4bce6642",
+      "type": "qcm",
+      "prompt": "Dans quelle ville se tient le Christkindelsmärik ?",
+      "answer": "Strasbourg",
+      "options": [
+        "Strasbourg",
+        "Nancy",
+        "Rouen",
+        "Lille"
+      ]
+    }
+  },
+  {
+    "answer": "Dresde",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2c3cb005e1883f",
+      "category": "noel",
+      "family": "noel26:fact:d107168cfd5957",
+      "type": "qcm",
+      "prompt": "Quelle ville d’Allemagne est particulièrement associée au Christstollen ?",
+      "answer": "Dresde",
+      "options": [
+        "Dresde",
+        "Hambourg",
+        "Brême",
+        "Düsseldorf"
+      ]
+    }
+  },
+  {
+    "answer": "Des agrumes confits",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-21b9bf390339af",
+      "category": "noel",
+      "family": "noel26:fact:2de8707a5f96b0",
+      "type": "qcm",
+      "prompt": "Quel fruit retrouve-t-on traditionnellement dans la pâte de l’authentique panettone en plus des raisins ?",
+      "answer": "Des agrumes confits",
+      "options": [
+        "Des agrumes confits",
+        "Des fraises fraîches",
+        "Des poires pochées",
+        "Des framboises"
+      ]
+    }
+  },
+  {
+    "answer": "La prune",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3d029db0308861",
+      "category": "noel",
+      "family": "noel26:fact:a0c4c6368c0353",
+      "type": "qcm",
+      "prompt": "Quel fruit sert souvent de garniture au feuilleté finlandais joulutorttu ?",
+      "answer": "La prune",
+      "options": [
+        "La prune",
+        "La pêche",
+        "La figue",
+        "La fraise"
+      ]
+    }
+  },
+  {
+    "answer": "L’amande",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-944e0ce3ba2bb8",
+      "category": "noel",
+      "family": "noel26:fact:aba9f446056847",
+      "type": "qcm",
+      "prompt": "Quel ingrédient caractérise le turrón espagnol classique ?",
+      "answer": "L’amande",
+      "options": [
+        "L’amande",
+        "La pistache",
+        "Le cacao",
+        "La noix de coco"
+      ]
+    }
+  },
+  {
+    "answer": "La pompe à l’huile",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d267ba642a7362",
+      "category": "noel",
+      "family": "noel26:fact:17b435c1f00786",
+      "type": "qcm",
+      "prompt": "Dans quel gâteau des fêtes provençales trouve-t-on de l’huile d’olive ?",
+      "answer": "La pompe à l’huile",
+      "options": [
+        "La pompe à l’huile",
+        "Le kouglof",
+        "Le stollen",
+        "Le pandoro"
+      ]
+    }
+  },
+  {
+    "answer": "Une fève",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-86c46a3b8bbe99",
+      "category": "noel",
+      "family": "noel26:fact:a027b9052786bd",
+      "type": "qcm",
+      "prompt": "Que renferme une galette des rois qu’on espère trouver en mangeant sa part ?",
+      "answer": "Une fève",
+      "options": [
+        "Une fève",
+        "Une noisette",
+        "Une bille de sucre",
+        "Un grain de café"
+      ]
+    }
+  },
+  {
+    "answer": "Une couronne",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-6ca6acc9bd8f3a",
+      "category": "noel",
+      "family": "noel26:fact:c6b9f966a0bc77",
+      "type": "qcm",
+      "prompt": "Quel objet place-t-on traditionnellement sur la tête de la personne qui trouve la fève ?",
+      "answer": "Une couronne",
+      "options": [
+        "Une couronne",
+        "Un bonnet de laine",
+        "Un serre-tête",
+        "Un chapeau de paille"
+      ]
+    }
+  },
+  {
+    "answer": "Cannelle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-814ce4c8162c1f",
+      "category": "noel",
+      "family": "noel26:fact:a44e076b4df5ea",
+      "type": "qcm",
+      "prompt": "Quelle épice est obtenue à partir de la couche interne de l’écorce d’un arbre ?",
+      "answer": "Cannelle",
+      "options": [
+        "Cannelle",
+        "Anis étoilé",
+        "Muscade",
+        "Cardamome"
+      ]
+    }
+  },
+  {
+    "answer": "Le gui",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3f1245285c0d4f",
+      "category": "noel",
+      "family": "noel26:fact:81486179ddf656",
+      "type": "qcm",
+      "prompt": "Lequel de ces végétaux de décoration a des baies généralement blanches ?",
+      "answer": "Le gui",
+      "options": [
+        "Le gui",
+        "Le houx",
+        "L’églantier",
+        "Le pyracantha"
+      ]
+    }
+  },
+  {
+    "answer": "Ses bractées",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3cd9b6ddb844a6",
+      "category": "noel",
+      "family": "noel26:fact:158bb31c4ad65c",
+      "type": "qcm",
+      "prompt": "Quelle partie du poinsettia est communément rouge et prise pour ses pétales ?",
+      "answer": "Ses bractées",
+      "options": [
+        "Ses bractées",
+        "Ses tiges",
+        "Ses étamines",
+        "Ses racines"
+      ]
+    }
+  },
+  {
+    "answer": "6",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-39ed20094d20dc",
+      "category": "noel",
+      "family": "noel26:fact:1e9b5ed3a5977b",
+      "type": "qcm",
+      "prompt": "De combien de branches la symétrie d’un flocon typique est-elle constituée ?",
+      "answer": "6",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "8"
+      ]
+    }
+  },
+  {
+    "answer": "Norvège",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-b91ab7acc148d8",
+      "category": "noel",
+      "family": "noel26:fact:6b6e8b05a5a8c0",
+      "type": "qcm",
+      "prompt": "Quel pays offre chaque année à Londres le grand sapin de Trafalgar Square ?",
+      "answer": "Norvège",
+      "options": [
+        "Norvège",
+        "Finlande",
+        "Canada",
+        "Islande"
+      ]
+    }
+  },
+  {
+    "answer": "Sud",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-61b10e2003a33c",
+      "category": "noel",
+      "family": "noel26:fact:7bedc10478026a",
+      "type": "qcm",
+      "prompt": "Dans quel hémisphère Noël survient-il en été ?",
+      "answer": "Sud",
+      "options": [
+        "Sud",
+        "Nord",
+        "Est",
+        "Ouest"
+      ]
+    }
+  },
+  {
+    "answer": "8",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-56b5dd0850f8a8",
+      "category": "noel",
+      "family": "noel26:fact:c506893842ae02",
+      "type": "qcm",
+      "prompt": "Combien de rennes tirent le traîneau dans le poème de 1823 A Visit from St. Nicholas ?",
+      "answer": "8",
+      "options": [
+        "8",
+        "6",
+        "9",
+        "12"
+      ]
+    }
+  },
+  {
+    "answer": "Charles Dickens",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9dd95f376af9e5",
+      "category": "noel",
+      "family": "noel26:fact:e422ff556c1785",
+      "type": "qcm",
+      "prompt": "Qui a écrit Un chant de Noël ?",
+      "answer": "Charles Dickens",
+      "options": [
+        "Charles Dickens",
+        "Hans Christian Andersen",
+        "Oscar Wilde",
+        "Jules Verne"
+      ]
+    }
+  },
+  {
+    "answer": "Hans Christian Andersen",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4ad00458a041b0",
+      "category": "noel",
+      "family": "noel26:fact:764fddac2eb62e",
+      "type": "qcm",
+      "prompt": "Qui a écrit La Petite Fille aux allumettes ?",
+      "answer": "Hans Christian Andersen",
+      "options": [
+        "Hans Christian Andersen",
+        "Charles Dickens",
+        "Charles Perrault",
+        "Lewis Carroll"
+      ]
+    }
+  },
+  {
+    "answer": "Ebenezer",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2b101bd15fcb0b",
+      "category": "noel",
+      "family": "noel26:fact:b782ff740b6c6b",
+      "type": "qcm",
+      "prompt": "Quel est le prénom de Scrooge dans le récit de Dickens ?",
+      "answer": "Ebenezer",
+      "options": [
+        "Ebenezer",
+        "Jacob",
+        "Arthur",
+        "Edgar"
+      ]
+    }
+  },
+  {
+    "answer": "Jacob Marley",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e739f11a0335a1",
+      "category": "noel",
+      "family": "noel26:fact:96cba5312913fd",
+      "type": "qcm",
+      "prompt": "Qui est le premier visiteur surnaturel de Scrooge, avant les trois esprits de Noël ?",
+      "answer": "Jacob Marley",
+      "options": [
+        "Jacob Marley",
+        "Bob Cratchit",
+        "Tiny Tim",
+        "Son neveu Fred"
+      ]
+    }
+  },
+  {
+    "answer": "Rodolphe",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-6aef9ab94f0c21",
+      "category": "noel",
+      "family": "noel26:fact:68752fc9564236",
+      "type": "qcm",
+      "prompt": "Quel personnage le Père Noël laisse-t-il en tête de son attelage grâce à son nez lumineux ?",
+      "answer": "Rodolphe",
+      "options": [
+        "Rodolphe",
+        "Tornade",
+        "Cupidon",
+        "Comète"
+      ]
+    }
+  },
+  {
+    "answer": "Piotr Ilitch Tchaïkovski",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-48608297db845c",
+      "category": "noel",
+      "family": "noel26:fact:152df37f8c4461",
+      "type": "qcm",
+      "prompt": "Qui a composé la musique du ballet Casse-Noisette ?",
+      "answer": "Piotr Ilitch Tchaïkovski",
+      "options": [
+        "Piotr Ilitch Tchaïkovski",
+        "Igor Stravinsky",
+        "Sergueï Prokofiev",
+        "Modeste Moussorgski"
+      ]
+    }
+  },
+  {
+    "answer": "Le célesta",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-cac21f01268c8a",
+      "category": "noel",
+      "family": "noel26:fact:27ae752ce3f826",
+      "type": "qcm",
+      "prompt": "Quel instrument à clavier donne son timbre caractéristique à la Danse de la fée Dragée ?",
+      "answer": "Le célesta",
+      "options": [
+        "Le célesta",
+        "L’orgue",
+        "Le clavecin",
+        "L’accordéon"
+      ]
+    }
+  },
+  {
+    "answer": "Henry Selick",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-38a5708bad7545",
+      "category": "noel",
+      "family": "noel26:fact:cd9a0ad03a00c1",
+      "type": "qcm",
+      "prompt": "Qui a réalisé L’Étrange Noël de monsieur Jack ?",
+      "answer": "Henry Selick",
+      "options": [
+        "Henry Selick",
+        "Tim Burton",
+        "Robert Zemeckis",
+        "Brad Bird"
+      ]
+    }
+  },
+  {
+    "answer": "Chris Columbus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-83715c775175b9",
+      "category": "noel",
+      "family": "noel26:fact:4494d0035d55a9",
+      "type": "qcm",
+      "prompt": "Qui a réalisé le premier Maman, j’ai raté l’avion ! ?",
+      "answer": "Chris Columbus",
+      "options": [
+        "Chris Columbus",
+        "John Hughes",
+        "Joe Dante",
+        "John McTiernan"
+      ]
+    }
+  },
+  {
+    "answer": "Macaulay Culkin",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-18d1b4bd0b9682",
+      "category": "noel",
+      "family": "noel26:fact:a4aea7a050f24e",
+      "type": "qcm",
+      "prompt": "Qui interprète Kevin dans Maman, j’ai raté l’avion ! ?",
+      "answer": "Macaulay Culkin",
+      "options": [
+        "Macaulay Culkin",
+        "Elijah Wood",
+        "Haley Joel Osment",
+        "Freddie Highmore"
+      ]
+    }
+  },
+  {
+    "answer": "New York",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3d8b71642d7a03",
+      "category": "noel",
+      "family": "noel26:fact:42a44381859b9f",
+      "type": "qcm",
+      "prompt": "Dans quelle ville Kevin se retrouve-t-il dans le deuxième Maman, j’ai raté l’avion ! ?",
+      "answer": "New York",
+      "options": [
+        "New York",
+        "Boston",
+        "Chicago",
+        "Philadelphie"
+      ]
+    }
+  },
+  {
+    "answer": "James Stewart",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5da779953d336f",
+      "category": "noel",
+      "family": "noel26:fact:083d502f4b1cf9",
+      "type": "qcm",
+      "prompt": "Quel acteur joue George Bailey dans La vie est belle de Frank Capra ?",
+      "answer": "James Stewart",
+      "options": [
+        "James Stewart",
+        "Cary Grant",
+        "Henry Fonda",
+        "Gregory Peck"
+      ]
+    }
+  },
+  {
+    "answer": "Michael Caine",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e9c2b5274ef77e",
+      "category": "noel",
+      "family": "noel26:fact:3761aa67b65410",
+      "type": "qcm",
+      "prompt": "Quel acteur interprète Scrooge dans Les Muppets chantent Noël ?",
+      "answer": "Michael Caine",
+      "options": [
+        "Michael Caine",
+        "Jim Carrey",
+        "Bill Murray",
+        "Albert Finney"
+      ]
+    }
+  },
+  {
+    "answer": "Emma Thompson",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4d833243f9aeff",
+      "category": "noel",
+      "family": "noel26:fact:f1dc64c4183981",
+      "type": "qcm",
+      "prompt": "Quelle actrice joue Karen dans Love Actually ?",
+      "answer": "Emma Thompson",
+      "options": [
+        "Emma Thompson",
+        "Kate Winslet",
+        "Keira Knightley",
+        "Kristin Scott Thomas"
+      ]
+    }
+  },
+  {
+    "answer": "Elfe",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5f0ccce6f0ebe1",
+      "category": "noel",
+      "family": "noel26:fact:8f116a67fc6c8c",
+      "type": "qcm",
+      "prompt": "Dans lequel de ces films le héros s’appelle Buddy ?",
+      "answer": "Elfe",
+      "options": [
+        "Elfe",
+        "Super Noël",
+        "Klaus",
+        "La Course au jouet"
+      ]
+    }
+  },
+  {
+    "answer": "Facteur",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c041252a38b91d",
+      "category": "noel",
+      "family": "noel26:fact:0fac26fb99c5cf",
+      "type": "qcm",
+      "prompt": "Quel est le métier de Jesper dans Klaus ?",
+      "answer": "Facteur",
+      "options": [
+        "Facteur",
+        "Horloger",
+        "Charpentier",
+        "Instituteur"
+      ]
+    }
+  },
+  {
+    "answer": "Nakatomi Plaza",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-55b3d5d8c33e12",
+      "category": "noel",
+      "family": "noel26:fact:e688572df19960",
+      "type": "qcm",
+      "prompt": "Quel est le nom du gratte-ciel de Piège de cristal ?",
+      "answer": "Nakatomi Plaza",
+      "options": [
+        "Nakatomi Plaza",
+        "Rockefeller Center",
+        "Empire State Building",
+        "La Tour Infernale"
+      ]
+    }
+  },
+  {
+    "answer": "Bruce Willis",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8aba30bf02089c",
+      "category": "noel",
+      "family": "noel26:fact:8c360743c12949",
+      "type": "qcm",
+      "prompt": "Quel acteur incarne John McClane ?",
+      "answer": "Bruce Willis",
+      "options": [
+        "Bruce Willis",
+        "Arnold Schwarzenegger",
+        "Mel Gibson",
+        "Sylvester Stallone"
+      ]
+    }
+  },
+  {
+    "answer": "SOS Détresse Amitié",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3bf033a26d0a91",
+      "category": "noel",
+      "family": "noel26:fact:74ae06abd34eb0",
+      "type": "qcm",
+      "prompt": "Quel nom porte l’association téléphonique du Père Noël est une ordure ?",
+      "answer": "SOS Détresse Amitié",
+      "options": [
+        "SOS Détresse Amitié",
+        "SOS Amitié Noël",
+        "Détresse Sans Frontières",
+        "Le Téléphone du Réveillon"
+      ]
+    }
+  },
+  {
+    "answer": "Gizmo",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7caba04b066abf",
+      "category": "noel",
+      "family": "noel26:fact:69ab1a3c48386f",
+      "type": "qcm",
+      "prompt": "Quel est le nom de la créature offerte à Billy dans Gremlins ?",
+      "answer": "Gizmo",
+      "options": [
+        "Gizmo",
+        "Stripe",
+        "Mog",
+        "Gromit"
+      ]
+    }
+  },
+  {
+    "answer": "Satoshi Kon",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d48ab1d1788814",
+      "category": "noel",
+      "family": "noel26:fact:8ecbec8dbacdc9",
+      "type": "qcm",
+      "prompt": "Qui a réalisé Tokyo Godfathers ?",
+      "answer": "Satoshi Kon",
+      "options": [
+        "Satoshi Kon",
+        "Hayao Miyazaki",
+        "Makoto Shinkai",
+        "Isao Takahata"
+      ]
+    }
+  },
+  {
+    "answer": "Allemand",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-62c0ba39493765",
+      "category": "noel",
+      "family": "noel26:fact:aa9a93694c92e9",
+      "type": "qcm",
+      "prompt": "En quelle langue Douce nuit a-t-il été chanté pour la première fois ?",
+      "answer": "Allemand",
+      "options": [
+        "Allemand",
+        "Anglais",
+        "Français",
+        "Latin"
+      ]
+    }
+  },
+  {
+    "answer": "Autriche",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-84d3baf097d4f8",
+      "category": "noel",
+      "family": "noel26:fact:aa05da8ccc77f3",
+      "type": "qcm",
+      "prompt": "Dans quel pays le chant Douce nuit a-t-il été chanté pour la première fois ?",
+      "answer": "Autriche",
+      "options": [
+        "Autriche",
+        "Allemagne",
+        "Suisse",
+        "Belgique"
+      ]
+    }
+  },
+  {
+    "answer": "Mariah Carey",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-06c2612bb70075",
+      "category": "noel",
+      "family": "noel26:fact:145dc810d34656",
+      "type": "qcm",
+      "prompt": "Quelle interprète a lancé All I Want for Christmas Is You en 1994 ?",
+      "answer": "Mariah Carey",
+      "options": [
+        "Mariah Carey",
+        "Céline Dion",
+        "Whitney Houston",
+        "Kylie Minogue"
+      ]
+    }
+  },
+  {
+    "answer": "Wham!",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8639caebf29d61",
+      "category": "noel",
+      "family": "noel26:fact:b5d9c63ea37375",
+      "type": "qcm",
+      "prompt": "Quel duo britannique a lancé Last Christmas en 1984 ?",
+      "answer": "Wham!",
+      "options": [
+        "Wham!",
+        "Pet Shop Boys",
+        "Eurythmics",
+        "Erasure"
+      ]
+    }
+  },
+  {
+    "answer": "Tino Rossi",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d93e4e6c7d5964",
+      "category": "noel",
+      "family": "noel26:fact:d5cd4e3c208e45",
+      "type": "qcm",
+      "prompt": "Qui a popularisé Petit Papa Noël dans le film Destins ?",
+      "answer": "Tino Rossi",
+      "options": [
+        "Tino Rossi",
+        "Charles Trenet",
+        "Yves Montand",
+        "Luis Mariano"
+      ]
+    }
+  },
+  {
+    "answer": "White Christmas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a93e06ff80b3df",
+      "category": "noel",
+      "family": "noel26:fact:9ddda0bc949972",
+      "type": "qcm",
+      "prompt": "Lequel de ces titres interprétés par Bing Crosby vient du film Holiday Inn ?",
+      "answer": "White Christmas",
+      "options": [
+        "White Christmas",
+        "Silver Bells",
+        "Winter Wonderland",
+        "Have Yourself a Merry Little Christmas"
+      ]
+    }
+  },
+  {
+    "answer": "Porto Rico",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a838997dcbd5fa",
+      "category": "noel",
+      "family": "noel26:fact:b6da8f96a4fc88",
+      "type": "qcm",
+      "prompt": "Dans quel territoire est né José Feliciano, l’auteur de Feliz Navidad ?",
+      "answer": "Porto Rico",
+      "options": [
+        "Porto Rico",
+        "Mexique",
+        "Espagne",
+        "Argentine"
+      ]
+    }
+  },
+  {
+    "answer": "Ukraine",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-12ca8b6d4fb2a6",
+      "category": "noel",
+      "family": "noel26:fact:78cc46392bb67e",
+      "type": "qcm",
+      "prompt": "De quel pays vient Chtchedryk, la mélodie adaptée dans Carol of the Bells ?",
+      "answer": "Ukraine",
+      "options": [
+        "Ukraine",
+        "Pologne",
+        "Hongrie",
+        "Lettonie"
+      ]
+    }
+  },
+  {
+    "answer": "Galloise",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2c5e75388491e9",
+      "category": "noel",
+      "family": "noel26:fact:2afa05fe60384f",
+      "type": "qcm",
+      "prompt": "De quelle tradition musicale vient la mélodie utilisée dans Deck the Halls ?",
+      "answer": "Galloise",
+      "options": [
+        "Galloise",
+        "Écossaise",
+        "Irlandaise",
+        "Autrichienne"
+      ]
+    }
+  },
+  {
+    "answer": "John Lennon et Yoko Ono",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-50e49566346318",
+      "category": "noel",
+      "family": "noel26:fact:8a9d68bb682339",
+      "type": "qcm",
+      "prompt": "Quel duo a signé Happy Xmas (War Is Over) ?",
+      "answer": "John Lennon et Yoko Ono",
+      "options": [
+        "John Lennon et Yoko Ono",
+        "Paul et Linda McCartney",
+        "Sonny et Cher",
+        "Simon et Garfunkel"
+      ]
+    }
+  },
+  {
+    "answer": "Le Messie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-93048ced573bbc",
+      "category": "noel",
+      "family": "noel26:fact:08b10e120f0315",
+      "type": "qcm",
+      "prompt": "Dans quel oratorio trouve-t-on le chœur Hallelujah ?",
+      "answer": "Le Messie",
+      "options": [
+        "Le Messie",
+        "La Création",
+        "Samson et Dalila",
+        "Les Saisons"
+      ]
+    }
+  },
+  {
+    "answer": "Adolphe Adam",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e40013a10a4c2e",
+      "category": "noel",
+      "family": "noel26:fact:27a31023357d90",
+      "type": "qcm",
+      "prompt": "Quel compositeur a signé le cantique Minuit, chrétiens ?",
+      "answer": "Adolphe Adam",
+      "options": [
+        "Adolphe Adam",
+        "Hector Berlioz",
+        "Charles Gounod",
+        "Gabriel Fauré"
+      ]
+    }
+  },
+  {
+    "answer": "Le hautbois",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-56f84ea58c27af",
+      "category": "noel",
+      "family": "noel26:fact:7ce4d49ae78318",
+      "type": "qcm",
+      "prompt": "Quel instrument est explicitement nommé dans Il est né le divin enfant ?",
+      "answer": "Le hautbois",
+      "options": [
+        "Le hautbois",
+        "Le violon",
+        "La trompette",
+        "La clarinette"
+      ]
+    }
+  },
+  {
+    "answer": "Rodolphe",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-795ce661a8b6ba",
+      "category": "noel",
+      "family": "noel26:fact:c2dce30dbc35bb",
+      "type": "qcm",
+      "prompt": "Quel renne n’appartient pas aux huit originaux du poème de 1823 ?",
+      "answer": "Rodolphe",
+      "options": [
+        "Rodolphe",
+        "Cupidon",
+        "Comète",
+        "Danseur"
+      ]
+    }
+  },
+  {
+    "answer": "24 décembre",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-88de31cc836818",
+      "category": "noel",
+      "family": "noel26:fact:3ade415f877a76",
+      "type": "qcm",
+      "prompt": "Quel jour Nintendo organise-t-il Toy Day dans Animal Crossing: New Horizons ?",
+      "answer": "24 décembre",
+      "options": [
+        "24 décembre",
+        "6 décembre",
+        "13 décembre",
+        "31 décembre"
+      ]
+    }
+  },
+  {
+    "answer": "Un renne",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-f1ee009f4430b9",
+      "category": "noel",
+      "family": "noel26:fact:92eb5be4c36506",
+      "type": "qcm",
+      "prompt": "Quel animal est Jingle dans Animal Crossing ?",
+      "answer": "Un renne",
+      "options": [
+        "Un renne",
+        "Un lapin",
+        "Un chat",
+        "Un hibou"
+      ]
+    }
+  },
+  {
+    "answer": "Animal Crossing: New Horizons",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-dbef8d99f2626d",
+      "category": "noel",
+      "family": "noel26:fact:57a63b144864e7",
+      "type": "qcm",
+      "prompt": "Dans quel jeu peut-on former un bonhomme de neige en roulant deux boules sur son île en hiver ?",
+      "answer": "Animal Crossing: New Horizons",
+      "options": [
+        "Animal Crossing: New Horizons",
+        "Hades",
+        "Super Mario Odyssey",
+        "Portal 2"
+      ]
+    }
+  },
+  {
+    "answer": "Le 25 de l’hiver",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7e075f1f745f10",
+      "category": "noel",
+      "family": "noel26:fact:d4603250509c5d",
+      "type": "qcm",
+      "prompt": "Quel jour du calendrier de Stardew Valley a lieu la Fête de l’Étoile hivernale ?",
+      "answer": "Le 25 de l’hiver",
+      "options": [
+        "Le 25 de l’hiver",
+        "Le 1er de l’hiver",
+        "Le 15 de l’automne",
+        "Le 28 de l’hiver"
+      ]
+    }
+  },
+  {
+    "answer": "Le villageois est attribué au hasard",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-8c8a4b15a4f21c",
+      "category": "noel",
+      "family": "noel26:fact:c291c831162021",
+      "type": "qcm",
+      "prompt": "Comment les habitants de Stardew Valley déterminent-ils à qui offrir un cadeau lors de la fête hivernale ?",
+      "answer": "Le villageois est attribué au hasard",
+      "options": [
+        "Le villageois est attribué au hasard",
+        "Ils choisissent le maire",
+        "Ils offrent tous au même enfant",
+        "Ils prennent le voisin le plus proche"
+      ]
+    }
+  },
+  {
+    "answer": "Glace et Vol",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-82553576d015f4",
+      "category": "noel",
+      "family": "noel26:fact:a0bb7db5ce9c52",
+      "type": "qcm",
+      "prompt": "De quels types est Cadoizo, le Pokémon Livraison ?",
+      "answer": "Glace et Vol",
+      "options": [
+        "Glace et Vol",
+        "Feu et Vol",
+        "Eau et Glace",
+        "Normal et Vol"
+      ]
+    }
+  },
+  {
+    "answer": "World of Warcraft",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4d1fc7723fabcc",
+      "category": "noel",
+      "family": "noel26:fact:aa58cf72a01d96",
+      "type": "qcm",
+      "prompt": "Dans quel MMO célèbre-t-on le Voile d’hiver ?",
+      "answer": "World of Warcraft",
+      "options": [
+        "World of Warcraft",
+        "Guild Wars 2",
+        "RuneScape",
+        "Lost Ark"
+      ]
+    }
+  },
+  {
+    "answer": "Maman, j’ai raté l’avion !",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d89d9f730a9fc1",
+      "category": "noel",
+      "family": "noel26:answer:mamanjairatelavion",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "Maman, j’ai raté l’avion !",
+      "poster": true,
+      "image": "/quiz/noel/affiche-1.webp",
+      "imageAlt": "Une maison de banlieue dans la neige, deux silhouettes à l’extérieur et des jouets piégés près de la porte.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "Home Alone",
+        "Maman j'ai raté l'avion"
+      ],
+      "explain": "Le film à retrouver était « Maman, j’ai raté l’avion ! »."
+    }
+  },
+  {
+    "answer": "La vie est belle",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a3c209e65c38c3",
+      "category": "noel",
+      "family": "noel26:answer:lavieestbelle",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "La vie est belle",
+      "poster": true,
+      "image": "/quiz/noel/affiche-2.webp",
+      "imageAlt": "Une cloche, des ailes de laine et le pont d’une petite ville enneigée.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "It's a Wonderful Life",
+        "La vie est belle de Capra"
+      ],
+      "explain": "Le film à retrouver était « La vie est belle ».",
+      "sources": [
+        "https://southbank.london/whats-on/bfi-christmas-films"
+      ]
+    }
+  },
+  {
+    "answer": "Le Pôle express",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-9ea6dd97ae40e6",
+      "category": "noel",
+      "family": "noel26:answer:lepoleexpress",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "Le Pôle express",
+      "poster": true,
+      "image": "/quiz/noel/affiche-3.webp",
+      "imageAlt": "Un train à vapeur arrive de nuit sur des voies couvertes de neige.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "The Polar Express"
+      ],
+      "explain": "Le film à retrouver était « Le Pôle express ».",
+      "sources": [
+        "https://southbank.london/whats-on/bfi-christmas-films"
+      ]
+    }
+  },
+  {
+    "answer": "Klaus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-60267c62f51a2d",
+      "category": "noel",
+      "family": "noel26:answer:klaus",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "Klaus",
+      "poster": true,
+      "image": "/quiz/noel/affiche-4.webp",
+      "imageAlt": "Une sacoche de facteur pleine de lettres, des jouets en bois et un village du Grand Nord.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [],
+      "explain": "Le film à retrouver était « Klaus »."
+    }
+  },
+  {
+    "answer": "A Christmas Story",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-aa1d9fb9d60141",
+      "category": "noel",
+      "family": "noel26:answer:achristmasstory",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "A Christmas Story",
+      "poster": true,
+      "image": "/quiz/noel/affiche-5.webp",
+      "imageAlt": "Un pyjama de lapin rose et une lampe dont le pied imite une jambe.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "Une histoire de Noël"
+      ],
+      "explain": "Le film à retrouver était « A Christmas Story »."
+    }
+  },
+  {
+    "answer": "Le Drôle de Noël de Scrooge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-25647a6737e830",
+      "category": "noel",
+      "family": "noel26:answer:ledroledenoeldescrooge",
+      "type": "image",
+      "prompt": "Quelle adaptation animée de Dickens avec Jim Carrey évoque cette affiche en laine ?",
+      "answer": "Le Drôle de Noël de Scrooge",
+      "poster": true,
+      "image": "/quiz/noel/affiche-6.webp",
+      "imageAlt": "Une horloge victorienne, trois lueurs fantomatiques et une bougie dans une rue enneigée.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "A Christmas Carol 2009"
+      ],
+      "explain": "Le film à retrouver était « Le Drôle de Noël de Scrooge »."
+    }
+  },
+  {
+    "answer": "Piège de cristal",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2a86c62d9f113b",
+      "category": "noel",
+      "family": "noel26:answer:piegedecristal",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "Piège de cristal",
+      "poster": true,
+      "image": "/quiz/noel/affiche-7.webp",
+      "imageAlt": "Un gratte-ciel nocturne, un bonnet rouge et un cadeau au premier plan.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [
+        "Die Hard"
+      ],
+      "explain": "Le film à retrouver était « Piège de cristal »."
+    }
+  },
+  {
+    "answer": "Love Actually",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-32c261e21c92b3",
+      "category": "noel",
+      "family": "noel26:answer:loveactually",
+      "type": "image",
+      "prompt": "Quel film de Noël évoque cette affiche en laine ?",
+      "answer": "Love Actually",
+      "poster": true,
+      "image": "/quiz/noel/affiche-8.webp",
+      "imageAlt": "Des cartons blancs tenus à la main dans une rue décorée aux fêtes.",
+      "imageCredit": "Affiche-jeu originale en laine pour Kikalmo",
+      "aliases": [],
+      "explain": "Le film à retrouver était « Love Actually ».",
+      "sources": [
+        "https://southbank.london/whats-on/bfi-christmas-films"
+      ]
+    }
+  },
+  {
+    "answer": "Jingle Bells",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-629b47683983eb",
+      "category": "noel",
+      "family": "noel26:answer:jinglebells",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Jingle Bells",
+      "tune": "yule26-1",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Vive le vent"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Douce nuit",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d9c84c0a28091b",
+      "category": "noel",
+      "family": "noel26:answer:doucenuit",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Douce nuit",
+      "tune": "yule26-2",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Silent Night",
+        "Stille Nacht"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Mon beau sapin",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-32dcd0b9ce80a8",
+      "category": "noel",
+      "family": "noel26:answer:monbeausapin",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Mon beau sapin",
+      "tune": "yule26-3",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "O Tannenbaum"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Deck the Halls",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-452196ff416d60",
+      "category": "noel",
+      "family": "noel26:answer:deckthehalls",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Deck the Halls",
+      "tune": "yule26-4",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Deck the Hall"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "We Wish You a Merry Christmas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c815113566b48d",
+      "category": "noel",
+      "family": "noel26:answer:wewishyouamerrychristmas",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "We Wish You a Merry Christmas",
+      "tune": "yule26-5",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Carol of the Bells",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d60c2ebb7c6f97",
+      "category": "noel",
+      "family": "noel26:answer:carolofthebells",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Carol of the Bells",
+      "tune": "yule26-6",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Shchedryk",
+        "Chtchedryk"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Joy to the World",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5b077f2db87fec",
+      "category": "noel",
+      "family": "noel26:answer:joytotheworld",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Joy to the World",
+      "tune": "yule26-7",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Joie dans le monde"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "Good King Wenceslas",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-63d3fca2e4e943",
+      "category": "noel",
+      "family": "noel26:answer:goodkingwenceslas",
+      "type": "audio",
+      "prompt": "Quel chant de Noël reconnais-tu ?",
+      "answer": "Good King Wenceslas",
+      "tune": "yule26-8",
+      "audioRole": "title",
+      "audioLabel": "Écouter la mélodie",
+      "aliases": [
+        "Le Bon Roi Venceslas"
+      ],
+      "explain": "Mélodie traditionnelle ou du domaine public, jouée par le synthétiseur Kikalmo."
+    }
+  },
+  {
+    "answer": "La vie est belle (Frank Capra) → Maman, j’ai raté l’avion ! → Le Pôle express → Klaus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-c076455702882c",
+      "category": "noel",
+      "family": "noel26:answer:lavieestbellefrankcapramamanjairatelavionlepoleexpressklaus",
+      "type": "order",
+      "prompt": "Range ces films de Noël du plus ancien au plus récent.",
+      "answer": "La vie est belle (Frank Capra) → Maman, j’ai raté l’avion ! → Le Pôle express → Klaus",
+      "items": [
+        "La vie est belle (Frank Capra)",
+        "Maman, j’ai raté l’avion !",
+        "Le Pôle express",
+        "Klaus"
+      ],
+      "explain": "1946, 1990, 2004 et 2019."
+    }
+  },
+  {
+    "answer": "Douce nuit · création à Oberndorf → Petit Papa Noël · Tino Rossi → Last Christmas · Wham! → All I Want for Christmas Is You · Mariah Carey",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4ba12eaa7f6bf6",
+      "category": "noel",
+      "family": "noel26:answer:doucenuitcreationaoberndorfpetitpapanoeltinorossilastchristmaswhamalliwantforchristmasisyoumariahcarey",
+      "type": "order",
+      "prompt": "Range ces sorties de chansons de Noël dans l’ordre chronologique.",
+      "answer": "Douce nuit · création à Oberndorf → Petit Papa Noël · Tino Rossi → Last Christmas · Wham! → All I Want for Christmas Is You · Mariah Carey",
+      "items": [
+        "Douce nuit · création à Oberndorf",
+        "Petit Papa Noël · Tino Rossi",
+        "Last Christmas · Wham!",
+        "All I Want for Christmas Is You · Mariah Carey"
+      ],
+      "explain": "1818, 1946, 1984 et 1994."
+    }
+  },
+  {
+    "answer": "Saint-Nicolas → Sainte-Lucie en Suède → Noël → Épiphanie",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d8035e98cb650a",
+      "category": "noel",
+      "family": "noel26:answer:saintnicolassaintelucieensuedenoelepiphanie",
+      "type": "order",
+      "prompt": "Remets ces fêtes dans l’ordre, du début de décembre au début de janvier.",
+      "answer": "Saint-Nicolas → Sainte-Lucie en Suède → Noël → Épiphanie",
+      "items": [
+        "Saint-Nicolas",
+        "Sainte-Lucie en Suède",
+        "Noël",
+        "Épiphanie"
+      ],
+      "explain": "6 décembre, 13 décembre, 25 décembre, 6 janvier."
+    }
+  },
+  {
+    "answer": "Le Miracle sur la 34e rue (version originale) → Les Muppets chantent Noël → Le Drôle de Noël de Scrooge → Klaus",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e97ff2d9b83fbd",
+      "category": "noel",
+      "family": "noel26:answer:lemiraclesurla34erueversionoriginalelesmuppetschantentnoelledroledenoeldescroogeklaus",
+      "type": "order",
+      "prompt": "Range ces adaptations de Noël de la plus ancienne à la plus récente.",
+      "answer": "Le Miracle sur la 34e rue (version originale) → Les Muppets chantent Noël → Le Drôle de Noël de Scrooge → Klaus",
+      "items": [
+        "Le Miracle sur la 34e rue (version originale)",
+        "Les Muppets chantent Noël",
+        "Le Drôle de Noël de Scrooge",
+        "Klaus"
+      ],
+      "explain": "1947, 1992, 2009 et 2019."
+    }
+  },
+  {
+    "answer": "Apparition de Jacob Marley → Visite du fantôme des Noëls passés → Visite du fantôme du Noël présent → Visite du fantôme des Noëls futurs",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-0cf065ee247cfe",
+      "category": "noel",
+      "family": "noel26:answer:apparitiondejacobmarleyvisitedufantomedesnoelspassesvisitedufantomedunoelpresentvisitedufantomedesnoelsfuturs",
+      "type": "order",
+      "prompt": "Range ces moments du récit de Scrooge dans le bon ordre.",
+      "answer": "Apparition de Jacob Marley → Visite du fantôme des Noëls passés → Visite du fantôme du Noël présent → Visite du fantôme des Noëls futurs",
+      "items": [
+        "Apparition de Jacob Marley",
+        "Visite du fantôme des Noëls passés",
+        "Visite du fantôme du Noël présent",
+        "Visite du fantôme des Noëls futurs"
+      ],
+      "explain": "Marley annonce les trois visites qui vont changer Scrooge."
+    }
+  },
+  {
+    "answer": "Panettone → Italie · Stollen → Allemagne · Turrón → Espagne · Bredele → Alsace",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-60c6dfa2461354",
+      "category": "noel",
+      "family": "noel26:answer:panettoneitaliestollenallemagneturronespagnebredelealsace",
+      "type": "match",
+      "prompt": "Associe chaque douceur à son pays ou à sa région.",
+      "answer": "Panettone → Italie · Stollen → Allemagne · Turrón → Espagne · Bredele → Alsace",
+      "pairs": [
+        [
+          "Panettone",
+          "Italie"
+        ],
+        [
+          "Stollen",
+          "Allemagne"
+        ],
+        [
+          "Turrón",
+          "Espagne"
+        ],
+        [
+          "Bredele",
+          "Alsace"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "La Befana → Italie · Olentzero → Pays basque · Joulupukki → Finlande · Les Jólasveinar → Islande",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-a62aec5269b1dd",
+      "category": "noel",
+      "family": "noel26:answer:labefanaitalieolentzeropaysbasquejoulupukkifinlandelesjolasveinarislande",
+      "type": "match",
+      "prompt": "Associe chaque personnage de Noël à sa tradition.",
+      "answer": "La Befana → Italie · Olentzero → Pays basque · Joulupukki → Finlande · Les Jólasveinar → Islande",
+      "pairs": [
+        [
+          "La Befana",
+          "Italie"
+        ],
+        [
+          "Olentzero",
+          "Pays basque"
+        ],
+        [
+          "Joulupukki",
+          "Finlande"
+        ],
+        [
+          "Les Jólasveinar",
+          "Islande"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Frank Capra → La vie est belle · Satoshi Kon → Tokyo Godfathers · Richard Curtis → Love Actually · Chris Columbus → Maman, j’ai raté l’avion !",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-0ace6aa706db6e",
+      "category": "noel",
+      "family": "noel26:answer:frankcapralavieestbellesatoshikontokyogodfathersrichardcurtisloveactuallychriscolumbusmamanjairatelavion",
+      "type": "match",
+      "prompt": "Relie chaque réalisateur à son film.",
+      "answer": "Frank Capra → La vie est belle · Satoshi Kon → Tokyo Godfathers · Richard Curtis → Love Actually · Chris Columbus → Maman, j’ai raté l’avion !",
+      "pairs": [
+        [
+          "Frank Capra",
+          "La vie est belle"
+        ],
+        [
+          "Satoshi Kon",
+          "Tokyo Godfathers"
+        ],
+        [
+          "Richard Curtis",
+          "Love Actually"
+        ],
+        [
+          "Chris Columbus",
+          "Maman, j’ai raté l’avion !"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Tino Rossi → Petit Papa Noël · Wham! → Last Christmas · Mariah Carey → All I Want for Christmas Is You · José Feliciano → Feliz Navidad",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-2b4faf2f106143",
+      "category": "noel",
+      "family": "noel26:answer:tinorossipetitpapanoelwhamlastchristmasmariahcareyalliwantforchristmasisyoujosefelicianofeliznavidad",
+      "type": "match",
+      "prompt": "Relie chaque artiste au tube de Noël correspondant.",
+      "answer": "Tino Rossi → Petit Papa Noël · Wham! → Last Christmas · Mariah Carey → All I Want for Christmas Is You · José Feliciano → Feliz Navidad",
+      "pairs": [
+        [
+          "Tino Rossi",
+          "Petit Papa Noël"
+        ],
+        [
+          "Wham!",
+          "Last Christmas"
+        ],
+        [
+          "Mariah Carey",
+          "All I Want for Christmas Is You"
+        ],
+        [
+          "José Feliciano",
+          "Feliz Navidad"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Ralphie → A Christmas Story · Buddy → Elfe · Jesper → Klaus · John McClane → Piège de cristal",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-de9dc466484bbd",
+      "category": "noel",
+      "family": "noel26:answer:ralphieachristmasstorybuddyelfejesperklausjohnmcclanepiegedecristal",
+      "type": "match",
+      "prompt": "Associe chaque personnage à son film.",
+      "answer": "Ralphie → A Christmas Story · Buddy → Elfe · Jesper → Klaus · John McClane → Piège de cristal",
+      "pairs": [
+        [
+          "Ralphie",
+          "A Christmas Story"
+        ],
+        [
+          "Buddy",
+          "Elfe"
+        ],
+        [
+          "Jesper",
+          "Klaus"
+        ],
+        [
+          "John McClane",
+          "Piège de cristal"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Saint-Nicolas → 6 décembre · Sainte-Lucie → 13 décembre · Réveillon de Noël → 24 décembre · Boxing Day → 26 décembre",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-4dd0620593cb22",
+      "category": "noel",
+      "family": "noel26:answer:saintnicolas6decembresaintelucie13decembrereveillondenoel24decembreboxingday26decembre",
+      "type": "match",
+      "prompt": "Relie chaque coutume à sa date.",
+      "answer": "Saint-Nicolas → 6 décembre · Sainte-Lucie → 13 décembre · Réveillon de Noël → 24 décembre · Boxing Day → 26 décembre",
+      "pairs": [
+        [
+          "Saint-Nicolas",
+          "6 décembre"
+        ],
+        [
+          "Sainte-Lucie",
+          "13 décembre"
+        ],
+        [
+          "Réveillon de Noël",
+          "24 décembre"
+        ],
+        [
+          "Boxing Day",
+          "26 décembre"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Prune → Joulutorttu · Amande → Turrón · Huile d’olive → Pompe à l’huile · Châtaigne → Marron glacé",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-5aff00d1541611",
+      "category": "noel",
+      "family": "noel26:answer:prunejoulutorttuamandeturronhuiledolivepompealhuilechataignemarronglace",
+      "type": "match",
+      "prompt": "Associe chaque ingrédient au dessert qui l’utilise traditionnellement.",
+      "answer": "Prune → Joulutorttu · Amande → Turrón · Huile d’olive → Pompe à l’huile · Châtaigne → Marron glacé",
+      "pairs": [
+        [
+          "Prune",
+          "Joulutorttu"
+        ],
+        [
+          "Amande",
+          "Turrón"
+        ],
+        [
+          "Huile d’olive",
+          "Pompe à l’huile"
+        ],
+        [
+          "Châtaigne",
+          "Marron glacé"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "Le Pôle express → The Polar Express · L’Étrange Noël de monsieur Jack → The Nightmare Before Christmas · Le Sapin a les boules → Christmas Vacation · Le Miracle sur la 34e rue → Miracle on 34th Street",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d3114aaf55b10f",
+      "category": "noel",
+      "family": "noel26:answer:lepoleexpressthepolarexpressletrangenoeldemonsieurjackthenightmarebeforechristmaslesapinalesbouleschristmasvacationlemiraclesurla34eruemiracleon34thstreet",
+      "type": "match",
+      "prompt": "Associe chaque titre français à son intitulé original.",
+      "answer": "Le Pôle express → The Polar Express · L’Étrange Noël de monsieur Jack → The Nightmare Before Christmas · Le Sapin a les boules → Christmas Vacation · Le Miracle sur la 34e rue → Miracle on 34th Street",
+      "pairs": [
+        [
+          "Le Pôle express",
+          "The Polar Express"
+        ],
+        [
+          "L’Étrange Noël de monsieur Jack",
+          "The Nightmare Before Christmas"
+        ],
+        [
+          "Le Sapin a les boules",
+          "Christmas Vacation"
+        ],
+        [
+          "Le Miracle sur la 34e rue",
+          "Miracle on 34th Street"
+        ]
+      ]
+    }
+  },
+  {
+    "answer": "364",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-59422ae8948fef",
+      "category": "noel",
+      "family": "noel26:answer:364",
+      "type": "estimate",
+      "prompt": "Combien de cadeaux reçoit-on au total si l’on additionne chaque couplet du chant The Twelve Days of Christmas ?",
+      "answer": "364",
+      "number": 364,
+      "tolerance": 12,
+      "unit": "cadeaux",
+      "explain": "Les dons se cumulent d’un couplet à l’autre : 364 en tout."
+    }
+  },
+  {
+    "answer": "1990",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-e632e429216325",
+      "category": "noel",
+      "family": "noel26:answer:1990",
+      "type": "estimate",
+      "prompt": "En quelle année est sorti le premier Maman, j’ai raté l’avion ! ?",
+      "answer": "1990",
+      "number": 1990,
+      "tolerance": 1,
+      "unit": "",
+      "explain": "Le film de Chris Columbus est sorti en 1990."
+    }
+  },
+  {
+    "answer": "1843",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-aabf1da339f1ab",
+      "category": "noel",
+      "family": "noel26:answer:1843",
+      "type": "estimate",
+      "prompt": "En quelle année est paru pour la première fois Un chant de Noël de Charles Dickens ?",
+      "answer": "1843",
+      "number": 1843,
+      "tolerance": 3,
+      "unit": "",
+      "explain": "La première édition a paru en décembre 1843."
+    }
+  },
+  {
+    "answer": "1892",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-dada28b89dd825",
+      "category": "noel",
+      "family": "noel26:answer:1892",
+      "type": "estimate",
+      "prompt": "En quelle année a eu lieu la création du ballet Casse-Noisette à Saint-Pétersbourg ?",
+      "answer": "1892",
+      "number": 1892,
+      "tolerance": 3,
+      "unit": "",
+      "explain": "Le ballet de Tchaïkovski a été créé en décembre 1892."
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-574aa487b1096a",
+      "category": "noel",
+      "family": "noel26:fact:65b0fab37db17b",
+      "type": "tf",
+      "prompt": "Le film L’Étrange Noël de monsieur Jack a été réalisé par Tim Burton.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Tim Burton est à l’origine du projet. Henry Selick a réalisé le film."
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d541d6dd631a23",
+      "category": "noel",
+      "family": "noel26:fact:d87314a1bc6613",
+      "type": "tf",
+      "prompt": "À Paris, le 25 décembre tombe toujours pendant l’hiver astronomique.",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le solstice d’hiver dans l’hémisphère Nord tombe autour du 21 décembre."
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-d7bcd5c7beb4a0",
+      "category": "noel",
+      "family": "noel26:fact:2b76a715b5ecac",
+      "type": "tf",
+      "prompt": "Le nom Boxing Day désigne à l’origine une journée consacrée à des combats de boxe.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le nom est traditionnellement associé aux boîtes ou étrennes offertes après Noël."
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-691d8a15fb7984",
+      "category": "noel",
+      "family": "noel26:fact:3b4bbab06753f9",
+      "type": "tf",
+      "prompt": "Le gui et le houx portent tous deux généralement des baies rouges.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le gui a des baies blanches, tandis que le houx commun a généralement des baies rouges."
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-da3903ff08db85",
+      "category": "noel",
+      "family": "noel26:fact:e751608a8a08f4",
+      "type": "tf",
+      "prompt": "Katharine Hepburn joue George Bailey dans La vie est belle.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "George Bailey est interprété par James Stewart."
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-046cdc1d836395",
+      "category": "noel",
+      "family": "noel26:fact:22cba32ded4936",
+      "type": "tf",
+      "prompt": "Le cinéaste de Tokyo Godfathers a également réalisé Paprika.",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Les deux films sont de Satoshi Kon."
+    }
+  },
+  {
+    "answer": "Vrai",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-3d58daf3844441",
+      "category": "noel",
+      "family": "noel26:fact:3d5a75a6e3e07e",
+      "type": "tf",
+      "prompt": "Le panettone est une spécialité historiquement associée à Milan.",
+      "answer": "Vrai",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "Le panettone est une brioche traditionnelle de Milan."
+    }
+  },
+  {
+    "answer": "Faux",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-b9d0b1c523a4a1",
+      "category": "noel",
+      "family": "noel26:fact:092b4244a6f33d",
+      "type": "tf",
+      "prompt": "La Befana distribue traditionnellement ses présents le 31 octobre.",
+      "answer": "Faux",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "explain": "La Befana passe pour l’Épiphanie, au début de janvier."
+    }
+  },
+  {
+    "answer": "Maman, j’ai raté l’avion !",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-cfcc3e4341ec94",
+      "category": "noel",
+      "family": "noel26:answer:mamanjairatelavion",
+      "type": "emoji",
+      "prompt": "Quel film de Noël évoque cette suite d’indices ?",
+      "answer": "Maman, j’ai raté l’avion !",
+      "visual": "🏠 🧒 ✈️ 🪤",
+      "aliases": [
+        "Home Alone",
+        "Maman j'ai raté l'avion"
+      ]
+    }
+  },
+  {
+    "answer": "Bûche de Noël",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-0594d1f275e43c",
+      "category": "noel",
+      "family": "noel26:answer:buchedenoel",
+      "type": "emoji",
+      "prompt": "Quel dessert de fête évoquent ces symboles ?",
+      "answer": "Bûche de Noël",
+      "visual": "🪵 🍫 🎄",
+      "aliases": [
+        "Bûche"
+      ]
+    }
+  },
+  {
+    "answer": "Rodolphe le renne au nez rouge",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-1a8824704cbaf6",
+      "category": "noel",
+      "family": "noel26:answer:rodolphelerenneaunezrouge",
+      "type": "emoji",
+      "prompt": "Quel personnage de Noël se cache derrière ces indices ?",
+      "answer": "Rodolphe le renne au nez rouge",
+      "visual": "🦌 🔴 🛷",
+      "aliases": [
+        "Rodolphe",
+        "Rudolph"
+      ]
+    }
+  },
+  {
+    "answer": "Le Pôle express",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-7bcc7081b9fe15",
+      "category": "noel",
+      "family": "noel26:answer:lepoleexpress",
+      "type": "emoji",
+      "prompt": "Quel film d’animation évoquent ces indices ?",
+      "answer": "Le Pôle express",
+      "visual": "🚂 🌨️ 🧭 🎄",
+      "aliases": [
+        "The Polar Express"
+      ]
+    }
+  },
+  {
+    "answer": "Calendrier de l’Avent",
+    "theme": "quiz-noel",
+    "wiki": "",
+    "hint": "",
+    "quiz": {
+      "id": "noel26-fcebb93ef88605",
+      "category": "noel",
+      "family": "noel26:answer:calendrierdelavent",
+      "type": "emoji",
+      "prompt": "Quel objet de fête évoquent ces indices ?",
+      "answer": "Calendrier de l’Avent",
+      "visual": "📅 🍫 🚪 🎄",
+      "aliases": []
+    }
   }
 ]

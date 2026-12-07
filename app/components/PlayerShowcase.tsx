@@ -7,7 +7,7 @@ import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
 import type {Showcase} from '../../lib/player-showcase';
-import {THEMES} from '../../lib/themes';
+import {THEMES,isChristmasRoom} from '../../lib/themes';
 import Avatar from './Avatar';
 import {CurrencyIcon} from './Currency';
 import QuizWoolArt from './QuizWoolArt';
@@ -52,12 +52,16 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  // Diamond dyes the existing fourth frame, keeping the same motif and atlas coordinates.
  const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
- const quiz=badge.category==='Quiz';
+ const quiz=badge.category==='Quiz'||badge.id==='quiz-noel';
+ const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel';
  const egg=badge.id==='oeuf-365';
- const art=quiz?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
+ const art=quiz?'quiz':christmasArt?'seasonal-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  {quiz?<span className="badge-quiz-art"><QuizWoolArt id={badge.id}/><span className="badge-quiz-label">Quiz</span></span>:
+  {quiz||christmasArt?<span className="badge-quiz-art">
+   {christmasArt?<img src={`/branding/noel/${badge.id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/>:<QuizWoolArt id={badge.id}/>}
+   {quiz&&<span className="badge-quiz-label">Quiz</span>}
+  </span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
  </span>;
@@ -72,7 +76,7 @@ function BadgeReward({currency,amount}:{currency:BadgeCurrency;amount:number}){
 
 function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[]|undefined;mastery:boolean}){
  if(badge.id==='salons'){
-  const rooms=THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!roomsSolved?.includes(theme.id));
+  const rooms=THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!isChristmasRoom(theme.id)&&!roomsSolved?.includes(theme.id));
   if(!rooms.length) return null;
   return <div className="badge-rooms">
    <strong>{mastery?'Salons à compléter':roomsSolved?'Salons à découvrir':'Salons Kikalmo'}</strong>
@@ -81,6 +85,7 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
  }
  if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
  if(badge.category==='Kikalmo') return <div className="badge-rooms"><Link href="/#room-directory-title">Choisir un salon Kikalmo</Link></div>;
+ if(isChristmasRoom(badge.id))return <div className="badge-rooms"><a href={(badge.id==='quiz-noel'?'/quiz':'/')+'?room='+badge.id}>Salon Noël · {badge.id==='quiz-noel'?'Quiz':'Kikalmo'}</a></div>;
  if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
  if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
@@ -125,7 +130,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const yarnId=useId();
  const unlocked=data.badges.filter(b=>b.tier>0);
  const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
- const masteredRooms=data.own?THEMES.filter(room=>!room.id.startsWith('quiz-')&&(data.badges.find(b=>b.id===room.id)?.value??0)>=5).map(room=>room.id):undefined;
+ const masteredRooms=data.own?THEMES.filter(room=>!room.id.startsWith('quiz-')&&!isChristmasRoom(room.id)&&(data.badges.find(b=>b.id===room.id)?.value??0)>=5).map(room=>room.id):undefined;
  const visibleBadges=BADGES
   .filter(badge=>category==='Tous'||badge.category===category)
   .map(badge=>({badge,progress:progressByBadge.get(badge.id)??{id:badge.id,tier:0,value:0}}))

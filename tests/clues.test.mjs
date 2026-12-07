@@ -5,7 +5,7 @@ const inline=(source)=>source.replace("import questionBank from './question-cata
 const source=ts.transpileModule(inline(readFileSync('lib/game.ts','utf8')),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;
 const {QUESTIONS,roundHint,view,normalize}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const edited=JSON.parse(readFileSync('lib/question-clues.json','utf8'));
-const wordQuestions=QUESTIONS.filter(entry=>!entry.quiz);
+const wordQuestions=QUESTIONS.filter(entry=>!entry.quiz&&entry.theme!=='noel');
 assert.equal(Object.keys(edited).length,wordQuestions.length,'Every word-mode entry has an offline edited clue');
 const repetitions=new Map();
 for(const [key,clue] of Object.entries(edited)){const signature=key.split(':')[0]+':'+clue;repetitions.set(signature,(repetitions.get(signature)||0)+1);}

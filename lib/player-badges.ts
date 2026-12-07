@@ -25,6 +25,12 @@ export const QUIZ_BADGES=quizSubjects.map(([key,subject])=>({
  goal:'Bonnes réponses dans le quiz « '+subject+' »',levels:roomBadgeLevels,
 }));
 
+export const CHRISTMAS_BADGES=[
+ {id:'noel',title:'Noël sans voyelles',category:'Événements',icon:'tree',goal:'Bonnes réponses dans le salon Kikalmo de Noël',levels:[5,15,35,65,100]},
+ {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses dans le salon Quiz de Noël',levels:[5,15,35,65,100]},
+] as const;
+const christmasCollectionSources=[...CHRISTMAS_BADGES.map(({id,levels})=>[id,levels[0]] as const),['avent',1] as const];
+
 export const BADGES = [
  {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250,500]},
  {id:'chasseur', title:'Chasseur de mots', category:'Kikalmo', icon:'search', goal:'Bonnes réponses dans Kikalmo', levels:[10,50,250,1000,2000]},
@@ -42,6 +48,8 @@ export const BADGES = [
  {id:'oeuf-365', title:'Il est où mon œuf ?', category:'Mot du jour', icon:'egg', goal:'Résous 365 mots du jour différents, à ton rythme.', levels:[365]},
  {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120,180]},
  {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52,104]},
+ ...CHRISTMAS_BADGES,
+ {id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',icon:'gifts',goal:'Écussons de Noël distincts obtenus : Noël sans voyelles, Le grand quiz de Noël et Calendrier de l’Avent 2026. Chaque écusson compte une fois, quel que soit son palier.',levels:[1,2,3]},
  {id:'avent', title:'Calendrier de l’Avent 2026', category:'Événements', icon:'gift', goal:'Cases de l’Avent 2026 ouvertes', levels:[1,6,12,24]},
  {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour avant le 1er décembre 2026', levels:[1]},
  {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour en décembre 2026, même avec le badge Alpha', levels:[1]},
@@ -65,6 +73,7 @@ export function badgeProgress(values:Partial<Record<BadgeId,number>>):BadgeProgr
   // After visiting all 13 rooms, count at most five correct answers per room.
   const value = id==='salons' && values.salons===ROOM_BADGES.length
    ? Math.max(ROOM_BADGES.length,ROOM_BADGES.reduce((sum,room)=>sum+Math.min(5,values[room.id]??0),0))
+   : id==='collection-noel'?christmasCollectionSources.filter(([source,firstTier])=>(values[source]??0)>=firstTier).length
    : values[id] ?? 0;
   return {id,value,tier:levels.filter(target=>value>=target).length};
  });

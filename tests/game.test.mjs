@@ -289,3 +289,24 @@ const privateAttempt = 'Tentative de réponse du joueur A';
 assert.equal(submit(writeState,'playerA',privateAttempt,now+100),'incorrect');
 assert.ok(!view(writeState,'playerB',now+100).messages.some(m=>m.text.includes(privateAttempt)), 'Another player must not receive typed attempts');
 console.log('Passed all quiz answers, media transport, hidden solutions, five-pair submissions, private guesses, deadline and early reveal.');
+
+const noelWord=fresh(),noelQuiz=fresh(),inSeason=Date.parse('2026-12-24T12:00:00+01:00');
+for(let match=0;match<15;match++){
+ begin(noelWord,'noel',inSeason);
+ assert.equal(noelWord.deck.length,10);
+ assert.ok(noelWord.deck.every(i=>QUESTIONS[i].theme==='noel'&&!QUESTIONS[i].quiz));
+ begin(noelQuiz,'quiz-noel',inSeason);
+ const quizzes=noelQuiz.deck.map(i=>QUESTIONS[i].quiz);
+ assert.equal(quizzes.length,10);
+ assert.ok(quizzes.every(q=>q.category==='noel'));
+ assert.equal(new Set(quizzes.map(q=>q.family)).size,10);
+ assert.ok(quizzes.some(q=>q.poster)&&quizzes.some(q=>q.tune),'Every Christmas quiz has an image and a melody, even after media rotation.');
+}
+for(const [id,seasonal] of [['general','noel'],['quiz-general','quiz-noel']]){
+ const room=fresh();
+ begin(room,id,inSeason,true);
+ assert.equal(room.deck.length,10);
+ assert.equal(room.deck.filter(i=>QUESTIONS[i].theme===seasonal).length,1);
+ begin(room,id,inSeason,false);
+ assert.equal(room.deck.filter(i=>QUESTIONS[i].theme===seasonal).length,0);
+}
