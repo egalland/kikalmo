@@ -1,52 +1,31 @@
-'use client';
-import {useEffect,useState} from 'react';
-import {Gift} from 'lucide-react';
-import AnimatedLogo from '../components/AnimatedLogo';
-import GiftCodeEntry from '../components/GiftCodeEntry';
-import type {Wallet} from '../../lib/cosmetics';
-import {giftCodeFromHash,giftPath} from '../../lib/gift-links';
+import {env} from 'cloudflare:workers';
+import type {Metadata} from 'next';
+import {giftContents} from '../../lib/gifts';
+import {isGiftReference} from '../../lib/gift-links';
+import {COSMETICS} from '../../lib/cosmetics';
+import {publicMetadata} from '../../lib/seo';
+import GiftPage from './GiftPage';
 
-export default function GiftPage() {
- const [code,setCode]=useState<string|null>(null);
- const [wallet,setWallet]=useState<Wallet|null>(null);
- const [error,setError]=useState('');
- const [attempt,setAttempt]=useState(0);
+type Props={searchParams:Promise<{carte?:string|string[]}>};
+export const dynamic='force-dynamic';
 
- useEffect(()=>{
-  const readLink=()=>setCode(giftCodeFromHash(window.location.hash));
-  readLink();
-  window.addEventListener('hashchange',readLink);
-  return()=>window.removeEventListener('hashchange',readLink);
- },[]);
+export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
+ const {carte}=await searchParams;
+ const id=isGiftReference(carte)?carte:undefined;
+ const reward=id&&env.DB?await giftContents(env.DB,{id}).catch(()=>null):null;
+ const description=reward?[
+  reward.room?reward.room.toLocaleString('fr-FR')+' pièces de laine':'',
+  reward.daily?reward.daily.toLocaleString('fr-FR')+' étoiles de laine':'',
+  ...reward.skins.slice(0,3).map(id=>COSMETICS.find(item=>item.id===id)?.name),
+  reward.skins.length>3?'+'+(reward.skins.length-3)+' cosmétiques':'',
+ ].filter(Boolean).join(' · '):'Ouvrez votre carte cadeau et confirmez son utilisation pour recevoir vos récompenses dans Kikalmo.';
+ return {
+  ...publicMetadata('Une carte cadeau Kikalmo',description,id?'/cadeau?carte='+id:'/cadeau','gift'),
+  robots:{index:false,follow:true},
+ };
+}
 
- useEffect(()=>{
-  const request=new AbortController();
-  setError('');
-  void fetch('/api/economy',{cache:'no-store',signal:request.signal}).then(async response=>{
-   if(!response.ok)throw Error('Portefeuille indisponible.');
-   const data=await response.json() as Wallet;
-   if(!request.signal.aborted)setWallet(data);
-  }).catch(()=>{
-   if(!request.signal.aborted)setError('Impossible de charger votre compte.');
-  });
-  return()=>request.abort();
- },[attempt]);
-
- function receiveGift(next:Wallet) {
-  setWallet(next);
-  window.history.replaceState(window.history.state,'','/cadeau');
- }
-
- return <main className="account-page">
-  <header><a href="/" aria-label="Kikalmo, retour au jeu"><AnimatedLogo/></a><a href="/" className="text-button">Retour au jeu</a></header>
-  <section className="account-card">
-   <Gift aria-hidden="true"/>
-   <h1>Votre carte cadeau Kikalmo</h1>
-   <p>{code?'Voulez-vous utiliser ce code cadeau sur votre compte ?':'Saisissez le code de votre carte cadeau pour recevoir vos récompenses.'}</p>
-   {error&&<p className="notice error" role="alert">{error} <button type="button" onClick={()=>setAttempt(a=>a+1)}>Réessayer</button></p>}
-   {!wallet&&!error&&<p role="status">Chargement du compte…</p>}
-   {code!==null&&<GiftCodeEntry key={code} initialCode={code} signInHref={code?giftPath(code,'/compte'):'/compte'} wallet={wallet} onWallet={receiveGift}/>}
-   <a href="/">Retour au jeu</a>
-  </section>
- </main>;
+export default async function Page({searchParams}:Props){
+ const {carte}=await searchParams;
+ return <GiftPage cardId={isGiftReference(carte)?carte:undefined}/>;
 }

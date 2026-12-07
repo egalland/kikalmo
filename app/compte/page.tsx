@@ -9,8 +9,8 @@ import {giftCodeFromHash,giftPath} from '../../lib/gift-links';
 import type {Wallet} from '../../lib/cosmetics';
 export default function AccountPage(){
  const account=useAccount(),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[legacyKey,setLegacyKey]=useState(''),[keyIn,setKeyIn]=useState(''),[exported,setExported]=useState<{scope:string;key:string}|null>(null),[reveal,setReveal]=useState(false),[editing,setEditing]=useState(false),[confirm,setConfirm]=useState(false),[balance,setBalance]=useState<{scope:string;wallet:Wallet}|null>(null);
- const [giftCode,setGiftCode]=useState('');
- useEffect(()=>{setGiftCode(giftCodeFromHash(window.location.hash));},[]);
+ const [gift,setGift]=useState({code:'',card:''});
+ useEffect(()=>{setGift({code:giftCodeFromHash(window.location.hash),card:new URLSearchParams(window.location.search).get('carte')??''});},[]);
  const scope=account.scope||'guest';
  const wallet=balance?.scope===scope?balance.wallet:null;
  const keyOut=exported?.scope===scope?exported.key:'';
@@ -30,7 +30,7 @@ export default function AccountPage(){
  <section className="account-card"><h2>{account.connected?'Ouvrir un autre compte':'Récupérer mon compte'}</h2><p>Collez la clé privée créée sur votre appareil d’origine. La récupération ouvre ce compte ; elle ne fusionne pas deux progressions. Sauvegardez d’abord la clé du compte actuel s’il contient des données à conserver.</p><form onSubmit={e=>{e.preventDefault();void act('import')}}><label htmlFor="account-key-in">Clé privée</label><input id="account-key-in" type="password" value={keyIn} onChange={e=>setKeyIn(e.target.value)} placeholder="KK1_…" maxLength={80} autoComplete="off" spellCheck={false}/><label className="account-key-file">Ou choisir votre fichier de clé<input type="file" accept=".txt,text/plain" disabled={busy} onChange={async e=>{const f=e.target.files?.[0];if(f){if(f.size>4096)setError('Fichier de clé trop volumineux.');else setKeyIn((await f.text()).trim());}e.target.value='';}}/></label><button className="primary" disabled={busy||!keyIn.trim()}>{busy?'Un instant…':'Récupérer mon compte'}</button></form></section>
  </>}
  {(error||account.error)&&<p role="alert" className="notice error">{error||account.error} {account.error&&<button onClick={()=>void account.refresh()}>Réessayer</button>}</p>}{notice&&<p className="notice" role="status">{notice}</p>}
- {account.connected&&giftCode&&<div className="account-actions"><a className="primary" href={giftPath(giftCode)}>Revenir à la carte cadeau</a></div>}
+ {account.connected&&gift.code&&<div className="account-actions"><a className="primary" href={giftPath(gift.code,'/cadeau',gift.card)}>Revenir à la carte cadeau</a></div>}
  <footer><a href="/confidentialite">Confidentialité</a> · <a href="/">Retour aux salons</a></footer>
  {editing&&<ProfileEditor accountRevision={account.connected?account.revision:undefined} initial={account.profile} onCancel={()=>setEditing(false)} inRoom={false} onSave={async(p,revision)=>{await account.save(p,revision);setEditing(false);}}/>}
  </main>;

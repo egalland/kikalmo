@@ -30,9 +30,20 @@ await ensureReservedGift(db);await ensureReservedGift(db);const reserved=sql.pre
 // Route authorization, canonical account identity, catalogue settings and authoritative prices.
 globalThis.giftEnv={DB:db,KIKALMO_ADMIN_SESSION_SECRET:'test-secret'};
 function route(path,extra={}){let src=compile(readFileSync(path,'utf8')).replace("import { env } from 'cloudflare:workers';","const env=globalThis.giftEnv;");for(const [key,value] of Object.entries({...extra,"../../../lib/gifts":giftsURI,"../../../../lib/gifts":giftsURI,"../../../lib/account-identity":identityURI,"../../../lib/economy":economyURI,"../../../lib/admin-auth":authURI,"../../../../lib/admin-auth":authURI,"../../../lib/cosmetics":cosmeticsURI,"../../../../lib/cosmetics":cosmeticsURI}))src=src.replace(JSON.stringify(key),JSON.stringify(value)).replace("'"+key+"'",JSON.stringify(value));return import(uri(src));}
-const gifts=await route('app/api/gifts/route.ts'),admin=await route('app/api/admin/economy/route.ts');
+const giftLinksURI=uri(compile(readFileSync('lib/gift-links.ts','utf8')));
+const gifts=await route('app/api/gifts/route.ts',{'../../../lib/gift-links':giftLinksURI}),admin=await route('app/api/admin/economy/route.ts');
 const token=crypto.randomUUID(),token2=crypto.randomUUID(),account=crypto.randomUUID();sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,revision,created_at) VALUES(?,?,?,?,0,?)').run(account,'gift-key','vault','{}',Date.now());for(const t of [token,token2])sql.prepare('INSERT INTO account_sessions(token,player,created_at,expires_at) VALUES(?,?,?,?)').run(t,account,Date.now(),Date.now()+3600000);
 const req=(path,body,cookie='',origin='https://game.test')=>new Request('https://game.test'+path,{method:'POST',headers:{origin,cookie,'Content-Type':'application/json'},body:JSON.stringify(body)});
+const share=add('PREVIEW-ONE',{maxUses:1,room:25,daily:7,skins:[90]});
+const readPreview=(body,cookie='')=>gifts.POST(req('/api/gifts',{...body,preview:true},cookie));
+const preview={card:{label:'Test PREVIEW-ONE',room:25,daily:7,skins:[90]}};
+assert.deepEqual(await (await readPreview({card:share.id})).json(),{...preview,accountConnected:false});
+assert.deepEqual(await (await readPreview({card:share.id,code:share.code},'sv_player='+token)).json(),{...preview,accountConnected:true});
+assert.equal((await readPreview({card:unlimited.id,code:share.code},'sv_player='+token)).status,409);
+assert.equal((await readPreview({code:share.code})).status,401);
+assert.equal(sql.prepare('SELECT used FROM gift_codes WHERE id=?').get(share.id).used,0,'A preview never consumes a gift');
+assert.equal((await gifts.POST(req('/api/gifts',{code:share.code},'sv_player='+token))).status,200);
+assert.equal((await readPreview({card:share.id,code:share.code},'sv_player='+token)).status,409);
 assert.equal((await gifts.POST(req('/api/gifts',{code:'FOREVER-ONE'}))).status,401);assert.equal((await gifts.POST(req('/api/gifts',{code:'FOREVER-ONE'},'sv_player='+token,'https://evil.test'))).status,403);
 assert.equal((await gifts.POST(req('/api/gifts',{code:' forever-one '},'sv_player='+token))).status,200);assert.equal((await gifts.POST(req('/api/gifts',{code:'FOREVER-ONE'},'sv_player='+token2))).status,409,'Second device cannot redeem again on the same account');
 assert.equal((await admin.GET(new Request('https://game.test/api/admin/economy'))).status,401);assert.equal((await admin.POST(req('/api/admin/economy',{action:'item'}))).status,403);

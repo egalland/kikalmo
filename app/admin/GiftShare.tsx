@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {giftPath} from '../../lib/gift-links';
 
-export default function GiftShare({code}:{code:string}) {
+export default function GiftShare({code,cardId}:{code:string;cardId:string}) {
  const [link,setLink]=useState('');
  const [qr,setQr]=useState('');
  const [notice,setNotice]=useState('');
@@ -10,7 +10,7 @@ export default function GiftShare({code}:{code:string}) {
 
  useEffect(()=>{
   let active=true;
-  const url=new URL(giftPath(code),window.location.origin).href;
+  const url=new URL(giftPath(code,'/cadeau',cardId),window.location.origin).href;
   setLink(url);
   void import('qrcode-generator').then(({default:makeQR})=>{
    if(!active)return;
@@ -31,7 +31,7 @@ export default function GiftShare({code}:{code:string}) {
    setQr(canvas.toDataURL('image/png'));
   }).catch(()=>{if(active)setNotice('Le QR code est indisponible. Le lien reste utilisable.');});
   return()=>{active=false;};
- },[code]);
+ },[code,cardId]);
 
  async function copyLink() {
   try {

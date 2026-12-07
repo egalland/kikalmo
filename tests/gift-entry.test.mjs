@@ -17,8 +17,8 @@ try{let nodes=render();assert.equal(nodes.find(n=>n.type==='button').props.disab
  const successfulFetch=globalThis.fetch;
  globalThis.fetch=(...args)=>{shares++;return successfulFetch(...args);};
  values=[];cursor=0;
- const prefilled=flatten(Entry({wallet,initialCode:code,onWallet:w=>changed=w}));
- assert.equal(prefilled.find(n=>n.type==='input').props.value,code);
+ const prefilled=flatten(Entry({wallet,initialCode:code,confirmOnly:true,onWallet:w=>changed=w}));
+ assert.ok(!prefilled.some(n=>n.type==='input'),'Gift link only shows the confirmation control');
  assert.equal(shares,0,'Opening a QR or gift link does not redeem its code');
  prefilled.find(n=>n.type==='button').props.onClick();
  await new Promise(r=>setImmediate(r));

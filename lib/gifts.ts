@@ -5,9 +5,29 @@ export function itemSettings(raw:Record<string,unknown>){const item=number(raw.i
 export function couponLimit(value:unknown){if(value===null)return null;const cap=number(value);if(!cap)throw Error('La limite doit être supérieure à zéro, ou illimitée.');return cap;}
 export function newCoupon(raw:Record<string,unknown>){const code=raw.code?normalizedCode(raw.code):'KK-'+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase();const room=number(raw.room),daily=number(raw.daily);if(!Array.isArray(raw.skins)||raw.skins.length>100)throw Error('Liste de cosmétiques invalide.');const skins=[...new Set(raw.skins.map(id=>{if(typeof id==='number'&&isDaily365Costume(id))throw Error('Costume réservé au succès des 365 mots du jour.');if(typeof id==='number'&&isAdventCostume(id))throw Error('Costume réservé au calendrier de l’Avent.');if(id===93)throw Error('Ce costume personnel possède déjà son code privé unique.');if(typeof id!=='number'||!COSMETICS.some(c=>c.id===id))throw Error('Cosmétique inconnu.');return id;}))];if(!room&&!daily&&!skins.length)throw Error('Ajoute au moins une récompense.');const label=typeof raw.label==='string'?raw.label.trim():'';if(!label||label.length>80)throw Error('Donne un nom à la carte (80 caractères maximum).');return {id:crypto.randomUUID(),code,label,room,daily,skins,maxUses:couponLimit(raw.maxUses)};}
 export async function catalogueSettings(db:D1Database):Promise<CatalogueSettings>{await ensureReservedGift(db);const rows=await db.prepare('SELECT item,price,currency,mode,message FROM cosmetic_settings').all<ItemSettings&{item:number}>();return Object.fromEntries(rows.results.map(({item,...settings})=>[item,settings]));}
+export type GiftContents={label:string;room:number;daily:number;skins:number[]};
+
+async function giftDigest(code:string) {
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+ return 'SHA256:'+Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+export async function giftContents(db:D1Database,lookup:{id:string}|{code:string;account:string;id?:string}):Promise<GiftContents|null>{
+ const row='code' in lookup
+  ?await db.prepare(`SELECT label,room,daily,skins FROM gift_codes WHERE (code=? OR code=?)
+    AND (? IS NULL OR id=?) AND enabled=1 AND (max_uses IS NULL OR used<max_uses)
+    AND NOT EXISTS(SELECT 1 FROM gift_redemptions WHERE coupon=gift_codes.id AND account=?)`)
+    .bind(lookup.code,await giftDigest(lookup.code),lookup.id??null,lookup.id??null,lookup.account)
+    .first<{label:string;room:number;daily:number;skins:string}>()
+  :await db.prepare(`SELECT label,room,daily,skins FROM gift_codes WHERE id=? AND code NOT LIKE 'SHA256:%'
+    AND enabled=1 AND (max_uses IS NULL OR used<max_uses)`).bind(lookup.id)
+    .first<{label:string;room:number;daily:number;skins:string}>();
+ return row?{...row,skins:JSON.parse(row.skins) as number[]}:null;
+}
+
 /** The claim, global counter and all rewards commit in one serial D1 transaction. */
 export async function redeemGift(db:D1Database,account:string,code:string,now=Date.now()){
- const id=crypto.randomUUID(),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code))),b=>b.toString(16).padStart(2,'0')).join(''),hashed='SHA256:'+digest;
+ const id=crypto.randomUUID(),hashed=await giftDigest(code);
  const statements=[
  db.prepare(`INSERT OR IGNORE INTO gift_redemptions(id,coupon,account,room,daily,skins,created_at)
  SELECT ?,id,?,room,daily,skins,? FROM gift_codes WHERE (code=? OR code=?) AND enabled=1
