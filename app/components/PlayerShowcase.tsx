@@ -53,13 +53,14 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
  const quiz=badge.category==='Quiz'||badge.id==='quiz-noel';
- const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel';
+ const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel'||badge.id==='vestiaire-noel';
+ const artwork=christmasArt?`/branding/noel/${badge.id}.webp`:badge.id==='collection-ecussons'?'/branding/textile/badge-collectionneur.webp':null;
  const egg=badge.id==='oeuf-365';
- const art=quiz?'quiz':christmasArt?'seasonal-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
+ const art=quiz?'quiz':artwork?'custom-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  {quiz||christmasArt?<span className="badge-quiz-art">
-   {christmasArt?<img src={`/branding/noel/${badge.id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/>:<QuizWoolArt id={badge.id}/>}
+  {quiz||artwork?<span className="badge-quiz-art">
+   {artwork?<img src={artwork} alt="" width={192} height={192} loading="lazy" decoding="async"/>:<QuizWoolArt id={badge.id}/>}
    {quiz&&<span className="badge-quiz-label">Quiz</span>}
   </span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
@@ -89,6 +90,7 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
  if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
  if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
+ if(badge.id==='vestiaire-noel') return <div className="badge-rooms"><Link href="/boutique?collection=christmas">Voir les costumes de Noël</Link></div>;
  if(badge.id==='avent') return <div className="badge-rooms"><a href="/avent">Ouvrir le calendrier</a></div>;
  return null;
 }
@@ -141,7 +143,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const pinIds=data.settings.pins;
  const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
   .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
- const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements'];
+ const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements','Collection'];
  const stats=mode==='daily'?null:data[mode];
  const metrics=stats?[
   {label:'Parties terminées',value:stats.games},

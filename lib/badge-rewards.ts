@@ -16,14 +16,6 @@ export async function creditedBadgeTiers(db:D1Database,player:string){
  return tiers;
 }
 
-export function keepEarnedTiers(progress:BadgeProgress[], credited:Map<string,number>){
- return progress.map(entry=>{
-  const badge=badgeById.get(entry.id)!;
-  const tier=Math.min(badge.levels.length,Math.max(entry.tier,credited.get(entry.id)??0));
-  return tier>entry.tier?{...entry,tier,value:Math.max(entry.value,badge.levels[tier-1])}:entry;
- });
-}
-
 export async function creditBadgeRewards(db:D1Database,player:string,progress:BadgeProgress[],now:number) {
  const prefix=prefixFor(player);
  const awards=progress.flatMap(({id,tier})=>{

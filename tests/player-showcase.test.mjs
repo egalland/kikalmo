@@ -18,7 +18,7 @@ const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
 const {THEMES}=await import(themesURI);
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
-const wardrobeURI=uri("export const ownedAppearance=async (db,player,avatar)=>avatar;");
+const wardrobeURI=uri(`export {purchasedChristmasCostumes} from ${JSON.stringify(economyURI)}; export const ownedAppearance=async (db,player,avatar)=>avatar;`);
 const {playerHash}=await import(analyticsURI);
 const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI)});
 const showcaseURI=load('lib/player-showcase.ts',{
@@ -200,7 +200,7 @@ test('Chaque palier rétroactif des badges de longue durée est crédité une fo
   assert.deepEqual(rewards.filter(r=>r.award.startsWith('sans-manquer')).map(r=>r.delta),[10,20,40,80]);
   assert.deepEqual(progress['chaque-jour'],[150,5]);
   assert.deepEqual(rewards.filter(r=>r.award.startsWith('chaque-jour')).map(r=>r.delta),[5,10,20,40,80]);
-  assert.equal(rewards.length,16);
+  assert.equal(rewards.filter(row=>!row.award.startsWith('collection-ecussons')).length,16);
   assert.equal(qualifyingDailyWeeks(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-10','2026-12-14']),0);
  }finally{Date.now=originalNow;}
 });
@@ -518,4 +518,26 @@ test('Les deux salons de Noël conservent leurs écussons sans compter dans le t
  assert.equal(result.badges.find(b=>b.id==='collection-noel').tier,2);
  assert.equal(result.badges.find(b=>b.id==='salons').value,0);
  assert.deepEqual(result.roomsSolved,[]);
+});
+
+test('Les achats rétroactifs distinguent les costumes, les cadeaux et les doublons',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(), now=Date.now();
+ const add=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ sql.prepare('INSERT INTO badge_reward_checks VALUES(?,?)').run(player,now);
+ add.run('purchase:'+player+':50',player,'room',-70,50,now-30000);
+ assert.equal(sql.prepare('SELECT checked_at FROM badge_reward_checks WHERE player=?').get(player),undefined);
+ add.run('purchase:ancien-invite:50',player,'room',-70,50,now-40000);
+ add.run('purchase:'+player+':55',player,'daily',-8,55,now-20000);
+ add.run('purchase:'+player+':58',player,'room',-12,58,now-20000);
+ add.run('purchase:'+player+':39',player,'room',-30,39,now-10000);
+ add.run('gift:code:skin:166',player,'room',0,166,now-10000);
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const [first,second]=await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
+ for(const view of [first,second]){
+  assert.deepEqual(view.badges.find(b=>b.id==='vestiaire-noel'),{id:'vestiaire-noel',value:2,tier:2});
+  assert.deepEqual(view.badges.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:1,tier:1});
+  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:2,tier:0});
+ }
+ assert.equal(sql.prepare("SELECT count(*) AS count FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*:vestiaire-noel:*'").get(player).count,2);
 });

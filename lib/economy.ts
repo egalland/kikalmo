@@ -1,7 +1,7 @@
 import {DAILY_RANK_ORDER} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
+import {COSMETICS,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -58,6 +58,15 @@ export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  const owned=await db.prepare('SELECT id FROM economy_ledger WHERE player=? AND item=? LIMIT 1').bind(player,id).first();
  return owned?id:undefined;
 }
+const christmasCostumeIds=COSMETICS.filter(item=>item.kind==='costume'&&CHRISTMAS_IDS.includes(item.id)).map(item=>item.id);
+
+export async function purchasedChristmasCostumes(db:D1Database,player:string){
+ const {count}=await db.prepare(`SELECT count(DISTINCT item) AS count FROM economy_ledger
+  WHERE player=? AND id>='purchase:' AND id<'purchase;' AND item IN (${christmasCostumeIds.map(()=>'?').join(',')})`)
+  .bind(player,...christmasCostumeIds).first<{count:number}>()??{count:0};
+ return count;
+}
+
 export function purchaseStatement(db:D1Database,player:string,item:{id:number;price:number;currency:Currency}){
  const now=Date.now(),available=availableItem(item.id,now);
  // One atomic statement, authoritative price, unique purchase ID, no negative wallet on concurrent buys.

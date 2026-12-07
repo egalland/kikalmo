@@ -16,11 +16,11 @@ test('Diamant s’ajoute aux quatre paliers sans changer les crédits existants'
  assert.deepEqual(TIERS,['Bronze','Argent','Or','Platine','Diamant']);
  for(const badge of BADGES){
   const rewards=badge.levels.map((_,i)=>badgeReward(badge,i+1).amount);
-  if(badge.category==='Événements'&&!['noel','quiz-noel','collection-noel'].includes(badge.id)){
+  if(badge.category==='Événements'&&!['noel','quiz-noel','collection-noel','vestiaire-noel'].includes(badge.id)){
    assert.deepEqual(rewards,badge.id==='avent'?[15,35,70,120]:[25]);
    continue;
   }
-  if(badge.id==='oeuf-365'||badge.id==='collection-noel') continue;
+  if(badge.id==='oeuf-365'||badge.id==='collection-noel'||badge.id==='collection-ecussons') continue;
   assert.equal(badge.levels.length,5);
   const last=badge.levels[4];
   const tier=value=>badgeProgress({[badge.id]:value}).find(row=>row.id===badge.id).tier;
@@ -58,4 +58,16 @@ test('La collection de Noël compte les écussons distincts et ne remplit pas le
  assert.equal(get(values,'noel').tier,5);
  assert.equal(get(values,'quiz-noel').tier,4);
  assert.equal(get(values,'salons').value,12);
+});
+
+test('La collection globale compte les badges acquis, y compris les quatre de Noël, sans se compter',()=>{
+ const values={noel:100,'quiz-noel':100,avent:24,'vestiaire-noel':9};
+ const entries=badgeProgress(values);
+ assert.deepEqual(entries.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:4,tier:4});
+ assert.deepEqual(entries.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:5,tier:1});
+ const credited=new Map([['vestiaire-noel',3],['collection-ecussons',1],['alpha',1]]);
+ const restored=badgeProgress({noel:5,'quiz-noel':5},credited);
+ assert.deepEqual(restored.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:3,tier:3});
+ assert.deepEqual(restored.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:5,tier:1});
+ assert.deepEqual(badgeProgress({habitue:5,'collection-ecussons':999}).find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:1,tier:0});
 });
