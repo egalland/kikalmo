@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
+import {DAILY_365_COSTUMES} from '../../lib/cosmetics';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
 import type {BadgeSlots,Showcase} from '../../lib/player-showcase';
@@ -183,7 +184,10 @@ function BadgeDetail({badge,progress,dates,own,roomsSolved,actions,onClose,busy}
          {!historical&&<small>{badge.id==='salons'&&index===4?'Objectif · 13 × 5':'Objectif · '+numberFormat.format(target)}</small>}
          <small>{earned?(day?<>Enregistré le <BadgeDate day={day}/></>:'Obtenu · date indisponible'):'À débloquer'}</small>
         </div>
-        <BadgeReward {...badgeReward(badge,index+1)}/>
+        <div>
+         <BadgeReward {...badgeReward(badge,index+1)}/>
+         {badge.id==='oeuf-365'&&DAILY_365_COSTUMES.map(costume=><small key={costume.id}>{costume.name}</small>)}
+        </div>
        </li>;
       })}
      </ol>

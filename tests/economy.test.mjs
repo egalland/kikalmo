@@ -47,9 +47,22 @@ assert.equal((await api.POST(req('POST',{item:25}))).status,200);
 assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
 assert.equal((await wallet(db,p)).room,beforeCostume.room,'Current catalogue prices must not trigger the historical progression rebate');
 now=priorDate;
-assert.equal(COSMETICS.length,193);
-assert.equal(new Set(COSMETICS.map(c=>c.id)).size,193);
+assert.equal(COSMETICS.length,195);
+assert.equal(new Set(COSMETICS.map(c=>c.id)).size,195);
 assert.equal(catalogue().length,188,'Calendar-only costumes never enter the ordinary catalogue');
+const daily365Player=crypto.randomUUID();
+for(const id of [235,236]){
+ assert.equal(availableItem(id),false);
+ assert.equal((await api.POST(req('POST',{item:id}))).status,403);
+}
+assert.deepEqual((await wallet(db,daily365Player)).owned,[]);
+sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)')
+ .run('badge:v1:'+daily365Player+':oeuf-365:1',daily365Player,'daily',80,null,now);
+const badgeWallet=await wallet(db,daily365Player);
+assert.deepEqual(badgeWallet,{room:0,daily:80,owned:[235,236]});
+assert.deepEqual(await wallet(db,daily365Player),badgeWallet,'Retroactive costume grants are idempotent');
+assert.equal(await allowedCosmetic(db,daily365Player,235),235);
+assert.equal(catalogue(badgeWallet,badgeWallet.owned).filter(item=>[235,236].includes(item.id)).length,2);
 const adventCostumes=COSMETICS.filter(c=>isAdventCostume(c.id));
 assert.deepEqual(adventCostumes.map(c=>c.id),[230,231,232,233,234]);
 const beforeAdvent=await wallet(db,p);

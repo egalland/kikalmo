@@ -1,3 +1,4 @@
+import {daily365CostumeGrant} from './economy';
 import {BADGES,badgeReward,type BadgeId,type BadgeProgress} from './player-badges';
 
 const badgeById=new Map(BADGES.map(badge=>[badge.id,badge]));
@@ -36,6 +37,7 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
   db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
    SELECT json_extract(value,'$.id'),?,json_extract(value,'$.currency'),json_extract(value,'$.amount'),NULL,?
    FROM json_each(?)`).bind(player,now,JSON.stringify(awards)),
+  daily365CostumeGrant(db,player),
   db.prepare(`INSERT INTO badge_reward_checks(player,checked_at) VALUES(?,?)
    ON CONFLICT(player) DO UPDATE SET checked_at=max(checked_at,excluded.checked_at)`).bind(player,now),
  ]);

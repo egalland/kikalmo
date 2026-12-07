@@ -1,7 +1,7 @@
 import {DAILY_RANK_ORDER} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
+import {COSMETICS,DAILY_365_COSTUMES,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -37,9 +37,19 @@ export function progressionPriceAdjustment(db:D1Database,player:string){
  FROM economy_ledger WHERE player=? AND created_at<? AND item IN (${Object.keys(prices).join(',')})
  AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player,PROGRESSION_REBATE_BEFORE);
 }
+export function daily365CostumeGrant(db:D1Database,player:string) {
+ const awardId='badge:v1:'+player+':oeuf-365:1';
+ return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
+  SELECT 'badge-costume:'||award.id||':'||reward.value,award.player,'daily',0,reward.value,award.created_at
+  FROM economy_ledger AS award CROSS JOIN json_each(?) AS reward
+  WHERE award.id=? AND award.player=? AND award.delta>0 AND award.item IS NULL`)
+  .bind(JSON.stringify(DAILY_365_COSTUMES.map(costume=>costume.id)),awardId,player);
+}
+
 export async function wallet(db:D1Database,player:string):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();
  await progressionPriceAdjustment(db,player).run();
+ await daily365CostumeGrant(db,player).run();
  const rows=await db.prepare('SELECT currency,coalesce(sum(delta),0) AS balance FROM economy_ledger WHERE player=? GROUP BY currency').bind(player).all<{currency:string;balance:number}>();
  const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item').bind(player).all<{item:number}>();
  return {room:rows.results.find(r=>r.currency==='room')?.balance||0,daily:rows.results.find(r=>r.currency==='daily')?.balance||0,owned:owned.results.map(r=>r.item)};

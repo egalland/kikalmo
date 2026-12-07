@@ -20,7 +20,7 @@ const {THEMES}=await import(themesURI);
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
 const wardrobeURI=uri(`export {purchasedChristmasCostumes} from ${JSON.stringify(economyURI)}; export const ownedAppearance=async (db,player,avatar)=>avatar;`);
 const {playerHash}=await import(analyticsURI);
-const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI)});
+const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI),"'./economy'":JSON.stringify(economyURI)});
 const showcaseURI=load('lib/player-showcase.ts',{
  "'./advent'":JSON.stringify(adventURI),"'./analytics'":JSON.stringify(analyticsURI),
  "'./daily-ranking'":JSON.stringify(rankingURI),"'./profile'":JSON.stringify(profileURI),"'./economy'":JSON.stringify(wardrobeURI),
