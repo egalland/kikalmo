@@ -27,14 +27,15 @@ export function seasonalPriceAdjustment(db:D1Database,player:string){
  AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`)
  .bind(Date.now(),player,LEGACY_HALLOWEEN_REBATE_BEFORE);
 }
-// Frozen release prices: reimburse actual excess exactly once, never alter ownership.
+const PROGRESSION_REBATE_BEFORE=Date.parse('2026-12-07T08:03:00Z');
+// The old rebate applies only to purchases made before the badge-era shop prices.
 export function progressionPriceAdjustment(db:D1Database,player:string){
  const prices:Record<number,number>={25:60,26:100,27:160,28:240,29:15,30:25,31:35,32:45,90:900,91:90,92:120};
  const cases=Object.entries(prices).map(([id,price])=>`WHEN ${id} THEN ${price}`).join(' ');
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
  SELECT 'price-adjustment:progression-v2:'||id,player,currency,-delta-(CASE item ${cases} END),NULL,?
- FROM economy_ledger WHERE player=? AND item IN (${Object.keys(prices).join(',')})
- AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player);
+ FROM economy_ledger WHERE player=? AND created_at<? AND item IN (${Object.keys(prices).join(',')})
+ AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player,PROGRESSION_REBATE_BEFORE);
 }
 export async function wallet(db:D1Database,player:string):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();

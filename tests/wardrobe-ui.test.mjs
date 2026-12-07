@@ -44,8 +44,8 @@ try{
  const morgathFeature=flatten(tree).find(n=>n.props?.['aria-label']==='Fiche de l’article');
  assert.ok(flatten(morgathFeature).some(n=>n.type==='avatar'&&n.props.previewAnimation&&n.props.value.costume===165));
  assert.doesNotMatch(text(morgathFeature),/Morgath|parties terminées|hors bonus/);
- assert.ok(flatten(morgathFeature).some(n=>n.type==='currency-amount'&&n.props.amount===2000&&n.props.currency==='room'));
- assert.ok(button('Acheter').props.disabled,'2000 room coins are required');
+ assert.ok(flatten(morgathFeature).some(n=>n.type==='currency-amount'&&n.props.amount===2400&&n.props.currency==='room'));
+ assert.ok(button('Acheter').props.disabled,'2400 room coins are required');
  assert.equal(JSON.stringify(avatar),original,'Previewing Morgath must leave the current character intact');
  assert.ok(replay);replay.props.onClick();render();
  assert.ok(flatten(tree).some(n=>n.type==='avatar'&&n.props.previewAnimation));
@@ -62,7 +62,7 @@ try{
  grognon.props.onClick();render();
  const grognonFeature=flatten(tree).find(n=>n.props?.['aria-label']==='Fiche de l’article');
  assert.ok(flatten(grognonFeature).some(n=>n.type==='avatar'&&n.props.value.costume===166&&!n.props.previewAnimation));
- assert.ok(flatten(grognonFeature).some(n=>n.type==='currency-amount'&&n.props.amount===70&&n.props.currency==='room'));
+ assert.ok(flatten(grognonFeature).some(n=>n.type==='currency-amount'&&n.props.amount===80&&n.props.currency==='room'));
  assert.equal(button('Acheter').props.disabled,false);
  button('Skins ultimes').props.onClick();render();
  assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Le Grognon de Noël'));
