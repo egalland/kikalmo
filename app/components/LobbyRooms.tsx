@@ -1,16 +1,13 @@
 'use client';
 import {useState,type CSSProperties,type ReactNode} from 'react';
-import {
- ArrowRight,Box,Clapperboard,Drama,FlaskConical,Gamepad2,Globe,Grid2X2,LayoutList,
- LoaderCircle,MessageSquareQuote,Music2,PawPrint,Puzzle,ScanFace,Tv,UtensilsCrossed,WandSparkles,
- type LucideIcon,
-} from 'lucide-react';
+import {ArrowRight,LoaderCircle} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES} from '../../lib/themes';
 import {quizRoomGroups,roomPreview} from '../../lib/lobby.mjs';
 import quizBank from '../../lib/quiz-bank-info.json';
 import Avatar from './Avatar';
+import QuizWoolArt from './QuizWoolArt';
 
 type Room=(typeof THEMES)[number]&{count?:number;resumable?:boolean;players?:{id:string;name:string;avatar?:AvatarData}[]};
 
@@ -20,18 +17,10 @@ const illustratedThemes=new Set([
  'music','characters','expressions','objects','myths',
 ]);
 
-const quizEmblems: Record<string, LucideIcon> = {
- general: Grid2X2, 'general-qcm': LayoutList, 'general-rebus': Puzzle, cinema: Clapperboard,
- people: ScanFace, world: Globe, animals: PawPrint, videogames: Gamepad2, series: Tv,
- food: UtensilsCrossed, music: Music2, characters: Drama, expressions: MessageSquareQuote,
- objects: Box, myths: WandSparkles, science: FlaskConical,
-};
-
 function RoomArt({id}:{id:string}){
  const theme=roomTheme(id);
  if(id.startsWith('quiz-')){
-  const Emblem=quizEmblems[theme]??Grid2X2;
-  return <span className="quiz-tile-emblem" aria-hidden="true"><Emblem strokeWidth={1.65}/></span>;
+  return <span className="quiz-tile-emblem"><QuizWoolArt id={id}/></span>;
  }
  if(!illustratedThemes.has(theme))return null;
  return <img className="room-tile-art" src={`/branding/rooms/${theme}.webp`} alt="" loading="lazy" decoding="async"/>;

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
-import {BookOpen,ChefHat,ChevronDown,Clapperboard,Copy,Egg,FlaskConical,Gamepad2,Globe2,Images,Lightbulb,ListChecks,LockKeyhole,Medal,Mic,Music,PawPrint,Puzzle,Sparkles,Theater,Timer,Trophy,Tv,Watch,WholeWord} from 'lucide-react';
+import {ChevronDown,Copy,Egg,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
@@ -10,20 +10,13 @@ import type {Showcase} from '../../lib/player-showcase';
 import {THEMES} from '../../lib/themes';
 import Avatar from './Avatar';
 import {CurrencyIcon} from './Currency';
+import QuizWoolArt from './QuizWoolArt';
 
 // Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Partial<Record<BadgeId,number>>={
  habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
-const quizBadgeIcons={
- quiz:Lightbulb,'sans-faute':ListChecks,'quiz-general':Puzzle,'quiz-general-qcm':ListChecks,
- 'quiz-general-rebus':Images,'quiz-cinema':Clapperboard,'quiz-people':Mic,'quiz-world':Globe2,
- 'quiz-animals':PawPrint,'quiz-videogames':Gamepad2,'quiz-series':Tv,'quiz-food':ChefHat,
- 'quiz-music':Music,'quiz-characters':Theater,'quiz-expressions':WholeWord,'quiz-objects':Watch,
- 'quiz-myths':BookOpen,'quiz-science':FlaskConical,
-} satisfies Record<Extract<Badge,{category:'Quiz'}>['id'],typeof Puzzle>;
-
 const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'Quiz',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
 const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
 const numberFormat=new Intl.NumberFormat('fr-FR');
@@ -47,13 +40,13 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  // Diamond dyes the existing fourth frame, keeping the same motif and atlas coordinates.
  const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
- const QuizIcon=badge.category==='Quiz'?quizBadgeIcons[badge.id]:null;
+ const quiz=badge.category==='Quiz';
  const egg=badge.id==='oeuf-365';
- const art=QuizIcon?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
+ const art=quiz?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
-  {QuizIcon?<span className="badge-quiz-art"><QuizIcon strokeWidth={2}/></span>:
+  {quiz?<span className="badge-quiz-art"><QuizWoolArt id={badge.id}/></span>:
    egg?<span className="badge-egg-art"><Egg strokeWidth={1.7}/><Sparkles className="badge-egg-spark" strokeWidth={1.8}/></span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}

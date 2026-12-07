@@ -418,20 +418,29 @@
  box-shadow: inset 0 0 0 2px #fff3, inset 0 -7px 12px #160c3340, 0 4px 5px #34253a45;
 }
 .badge-quiz-art {
- color: #fff3d4;
+ color: #f7ebd8;
  border: 3px solid var(--badge-stitch);
- border-radius: 25% 25% 25% 9%;
- background: repeating-linear-gradient(45deg,#fff1 0 1px,#0001 1px 3px), #452765;
+ border-radius: 30% 30% 27% 9%;
+ background: linear-gradient(145deg,#b897c92c,#20163261), var(--wool-fibre) center / 100px #4c345d;
+ background-blend-mode: normal, soft-light;
 }
 .badge-quiz-art::before,.badge-egg-art::before {
  content: '';
  position: absolute;
- inset: 5px;
+ inset: 4px;
  border: 1px dashed currentColor;
  border-radius: inherit;
  opacity: .48;
 }
-.badge-quiz-art svg,.badge-egg-art svg:first-child {
+.badge-quiz-art img {
+ z-index: 1;
+ width: 78%;
+ height: auto;
+ aspect-ratio: 1;
+ object-fit: contain;
+ filter: drop-shadow(0 2px 2px #1e153eaa);
+}
+.badge-egg-art svg:first-child {
  width: 52%;
  height: 52%;
  filter: drop-shadow(0 2px 0 #1e153e80);
