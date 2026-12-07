@@ -339,8 +339,9 @@
 }
 .badge-rooms a:hover { background: #dce8da; text-decoration: underline; }
 
-.badge-patch[data-art="room"] { --badge-atlas: url('/branding/textile/badges-salons.webp'); }
+.badge-patch:is([data-art="room"],[data-art="quiz"]) { --badge-atlas: url('/branding/textile/badges-salons.webp'); }
 .badge-patch[data-art="room"] .badge-wool-art,
+.badge-quiz-art,
 .badge-room-frame { grid-area: 1 / 1; align-self: center; }
 .badge-patch[data-art="room"][data-locked="false"] .badge-wool-art { width: 73%; }
 .badge-room-frame {
@@ -408,7 +409,7 @@
  .badge-milestones .badge-reward-label { grid-column: 1/-1; }
 }
 
-.badge-quiz-art,.badge-egg-art {
+.badge-egg-art {
  position: relative;
  display: grid;
  place-items: center;
@@ -418,13 +419,37 @@
  box-shadow: inset 0 0 0 2px #fff3, inset 0 -7px 12px #160c3340, 0 4px 5px #34253a45;
 }
 .badge-quiz-art {
- color: #f7ebd8;
- border: 3px solid var(--badge-stitch);
- border-radius: 30% 30% 27% 9%;
- background: linear-gradient(145deg,#b897c92c,#20163261), var(--wool-fibre) center / 100px #4c345d;
- background-blend-mode: normal, soft-light;
+ position: relative;
+ display: grid;
+ place-items: center;
+ width: 100%;
+ aspect-ratio: 1;
 }
-.badge-quiz-art::before,.badge-egg-art::before {
+.badge-quiz-art img {
+ width: 100%;
+ height: auto;
+ aspect-ratio: 1;
+ object-fit: contain;
+ filter: drop-shadow(0 3px 2px #38281946);
+}
+.badge-patch[data-art="quiz"][data-locked="false"] .badge-quiz-art img { width: 73%; }
+.badge-quiz-label {
+ position: absolute;
+ right: 0;
+ bottom: 1px;
+ padding: 2px 4px;
+ border: 1px dashed #d6bedf;
+ border-radius: 4px;
+ background: #4c345d;
+ color: #fff6e8;
+ font-size: .55rem;
+ font-weight: 850;
+ line-height: 1.05;
+ letter-spacing: .035em;
+ text-transform: uppercase;
+ box-shadow: 0 1px 3px #24182e70;
+}
+.badge-egg-art::before {
  content: '';
  position: absolute;
  inset: 4px;
@@ -432,25 +457,11 @@
  border-radius: inherit;
  opacity: .48;
 }
-.badge-quiz-art img {
- z-index: 1;
- width: 78%;
- height: auto;
- aspect-ratio: 1;
- object-fit: contain;
- filter: drop-shadow(0 2px 2px #1e153eaa);
-}
 .badge-egg-art svg:first-child {
  width: 52%;
  height: 52%;
  filter: drop-shadow(0 2px 0 #1e153e80);
 }
-.badge-patch[data-art="quiz"][data-tier="1"] { --badge-stitch: #bf8251; }
-.badge-patch[data-art="quiz"][data-tier="2"] { --badge-stitch: #a4b9d1; }
-.badge-patch[data-art="quiz"][data-tier="3"] { --badge-stitch: #e7b85a; }
-.badge-patch[data-art="quiz"][data-tier="4"] { --badge-stitch: #c9acf5; }
-.badge-patch[data-art="quiz"][data-tier="5"] { --badge-stitch: #62dded; }
-
 .badge-egg-art {
  color: #fff1ae;
  border: 3px solid #dcb85e;

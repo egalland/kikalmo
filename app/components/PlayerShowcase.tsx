@@ -45,8 +45,8 @@ function MedalPatch({badge,tier}:{badge:Badge;tier:number}){
  const art=quiz?'quiz':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
-  {roomArt!==null&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
-  {quiz?<span className="badge-quiz-art"><QuizWoolArt id={badge.id}/></span>:
+  {(roomArt!==null||quiz)&&tier>0&&<span className="badge-room-frame" style={{backgroundPosition:atlasPosition(11+frame)}}/>}
+  {quiz?<span className="badge-quiz-art"><QuizWoolArt id={badge.id}/><span className="badge-quiz-label">Quiz</span></span>:
    egg?<span className="badge-egg-art"><Egg strokeWidth={1.7}/><Sparkles className="badge-egg-spark" strokeWidth={1.8}/></span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
