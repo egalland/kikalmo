@@ -729,7 +729,7 @@ body.textile-ui .daily-dialog-close {
  .daily-podium-compact .daily-podium-name .desktop-podium-detail { display: none; }
 }
 
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"] {
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"] {
  --quiz-illustration-size: clamp(56px, 6vw, 94px);
  --tile-base: #ecddcd;
  --tile-ink: #322031;
@@ -738,7 +738,7 @@ body.textile-ui .daily-dialog-close {
  background: linear-gradient(120deg,#f8eadc99,#d8bac44a), var(--wool-fibre) 0 0 / 185px var(--tile-base);
  background-blend-mode: normal, soft-light;
 }
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"]::before {
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"]::before {
  display: block;
  z-index: 1;
  inset: 5px;
@@ -746,13 +746,28 @@ body.textile-ui .daily-dialog-close {
  border-radius: 10px;
  background: none;
 }
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"] .room-tile-name { width:100%; max-width:100%; }
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"] .room-tile-name strong { text-shadow:none; }
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"] .room-tile-name small {
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"] .room-tile-name { width:100%; max-width:100%; }
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"] .room-tile-name strong { text-shadow:none; }
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"] .room-tile-name small {
  display:block;
  max-width: calc(100% - var(--quiz-illustration-size));
 }
-.textile-ui .lobby-home .lobby-room[data-seasonal="true"] .room-tile-action {
+.textile-ui .lobby-home .lobby-room[data-room-mode="quiz"][data-seasonal="true"] .room-tile-action {
  border:1px solid #a87b78;
  background:#fff5e9;
+}
+
+.textile-ui .lobby-home .lobby-room[data-room-mode="kikalmo"][data-seasonal="true"] {
+ --tile-base: #211b24;
+ --tile-shade: #17151e;
+ --tile-rule: #9c6256;
+ --tile-focal-y: 43%;
+ --tile-ink: #fff5e3;
+ --tile-detail: #f5e6d1;
+}
+.textile-ui .lobby-home .lobby-room[data-room-mode="kikalmo"][data-seasonal="true"] .room-season-details {
+ color: #f4d18c;
+ font-size: .69rem;
+ font-weight: 650;
+ text-wrap: pretty;
 }

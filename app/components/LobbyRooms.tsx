@@ -14,13 +14,13 @@ type Room=(typeof THEMES)[number]&{count?:number;resumable?:boolean;players?:{id
 
 const roomTheme=(id:string)=>id.replace(/^quiz-/,'');
 const illustratedThemes=new Set([
- 'general','cinema','people','world','animals','videogames','series','food',
+ 'general','noel','cinema','people','world','animals','videogames','series','food',
  'music','characters','expressions','objects','myths',
 ]);
 
 function RoomArt({id}:{id:string}){
  const theme=roomTheme(id);
- if(isChristmasRoom(id))return <span className="quiz-tile-emblem"><img src={`/branding/noel/${id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/></span>;
+ if(id==='quiz-noel')return <span className="quiz-tile-emblem"><img src={`/branding/noel/${id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/></span>;
  if(id.startsWith('quiz-')){
   return <span className="quiz-tile-emblem"><QuizWoolArt id={id}/></span>;
  }
@@ -29,7 +29,12 @@ function RoomArt({id}:{id:string}){
 }
 
 function RoomName({room}:{room:Room}){
- const size=room.id==='noel'?QUESTION_COUNTS.noel:(quizBank.counts as Record<string,number>)[room.id];
+ if(room.id==='noel')return <span className="room-tile-name">
+  <strong>{room.label}</strong>
+  <small>Mots du réveillon</small>
+  <small className="room-season-details">{QUESTION_COUNTS.noel} mots · Jusqu’au 6 janv.</small>
+ </span>;
+ const size=(quizBank.counts as Record<string,number>)[room.id];
  return <span className="room-tile-name">
   <strong>{room.label}</strong>
   <small>{room.name}</small>
