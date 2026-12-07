@@ -300,10 +300,11 @@
 @media (prefers-reduced-motion: reduce) { .badge-patch { transition: none; } }
 
 .badge-patch[data-art="daily-long"] { --badge-atlas: url('/branding/textile/badges-mot-du-jour-long.webp'); }
-.badge-patch[data-art="trex"] .badge-wool-art {
- background-image: url('/branding/textile/badge-j-etais-la-avant.webp');
+.badge-patch:is([data-art="trex"],[data-art="egg"]) .badge-wool-art {
  background-size: contain;
 }
+.badge-patch[data-art="trex"] { --badge-atlas: url('/branding/textile/badge-j-etais-la-avant.webp'); }
+.badge-patch[data-art="egg"] { --badge-atlas: url('/branding/textile/badge-oeuf-365.webp'); }
 .badge-card .badge-reward-label {
  display: inline-flex;
  flex: none;
@@ -409,15 +410,6 @@
  .badge-milestones .badge-reward-label { grid-column: 1/-1; }
 }
 
-.badge-egg-art {
- position: relative;
- display: grid;
- place-items: center;
- margin: 8% 0;
- aspect-ratio: 1;
- width: 82%;
- box-shadow: inset 0 0 0 2px #fff3, inset 0 -7px 12px #160c3340, 0 4px 5px #34253a45;
-}
 .badge-quiz-art {
  position: relative;
  display: grid;
@@ -449,34 +441,4 @@
  text-transform: uppercase;
  box-shadow: 0 1px 3px #24182e70;
 }
-.badge-egg-art::before {
- content: '';
- position: absolute;
- inset: 4px;
- border: 1px dashed currentColor;
- border-radius: inherit;
- opacity: .48;
-}
-.badge-egg-art svg:first-child {
- width: 52%;
- height: 52%;
- filter: drop-shadow(0 2px 0 #1e153e80);
-}
-.badge-egg-art {
- color: #fff1ae;
- border: 3px solid #dcb85e;
- border-radius: 47% 47% 48% 48%;
- background: repeating-linear-gradient(-40deg,#fff1 0 1px,#0001 1px 3px), radial-gradient(circle at 50% 30%,#387659,#253d39 72%);
-}
-.badge-egg-art svg:first-child {
- fill: #e1a943;
- transform: rotate(-17deg);
-}
-.badge-egg-spark {
- position: absolute;
- width: 28%;
- height: 28%;
- right: 12%;
- top: 16%;
-}
-.badge-patch[data-locked="true"] :is(.badge-quiz-art,.badge-egg-art) { filter: grayscale(1); }
+.badge-patch[data-locked="true"] .badge-quiz-art { filter: grayscale(1); }
