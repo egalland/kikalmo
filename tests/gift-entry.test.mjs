@@ -7,5 +7,21 @@ const {default:Entry}=await import(uri(source));const flatten=n=>Array.isArray(n
 let values=[],cursor=0,wallet={room:0,daily:0,owned:[],accountConnected:false},changed;globalThis.giftEntryHooks=v=>{const i=cursor++;if(!(i in values))values[i]=v;return [values[i],next=>values[i]=next];};const render=()=>{cursor=0;return flatten(Entry({wallet,onWallet:w=>changed=w}));};const old=globalThis.fetch;
 try{let nodes=render();assert.equal(nodes.find(n=>n.type==='button').props.disabled,true);assert.ok(nodes.some(n=>n.type==='a'&&n.props.href==='/compte'));
  wallet.accountConnected=true;nodes=render();nodes.find(n=>n.type==='input').props.onChange({target:{value:'cadeau-one'}});nodes=render();assert.equal(nodes.find(n=>n.type==='input').props.value,'CADEAU-ONE');let prevented=false;globalThis.fetch=async(path,opts)=>{assert.equal(path,'/api/gifts');assert.deepEqual(JSON.parse(opts.body),{code:'CADEAU-ONE'});return Response.json({room:20,daily:3,owned:[90],accountConnected:true,reward:{room:20,daily:3,skins:[90]}});};nodes.find(n=>n.type==='input').props.onKeyDown({key:'Enter',preventDefault(){prevented=true;}});await new Promise(r=>setImmediate(r));nodes=render();assert.equal(prevented,true);assert.ok(changed.owned.includes(90));assert.ok(nodes.some(n=>n.props.role==='status'&&text(n).includes('Phénix solaire')));assert.equal(nodes.find(n=>n.type==='input').props.value,'');assert.ok(!nodes.some(n=>n.type==='form'),'Gift entry must not nest a form inside the character editor');
+ const links=await import(uri(compile(readFileSync('lib/gift-links.ts','utf8'))));
+ const code='CADEAU-ONE';
+ const link=links.giftPath(code);
+ assert.equal(link,'/cadeau#code=CADEAU-ONE');
+ assert.equal(links.giftCodeFromHash(new URL(link,'https://kikalmo.test').hash),code);
+ assert.equal(links.giftCodeFromHash('#code=%3Cscript%3E'),'');
+ let shares=0;
+ const successfulFetch=globalThis.fetch;
+ globalThis.fetch=(...args)=>{shares++;return successfulFetch(...args);};
+ values=[];cursor=0;
+ const prefilled=flatten(Entry({wallet,initialCode:code,onWallet:w=>changed=w}));
+ assert.equal(prefilled.find(n=>n.type==='input').props.value,code);
+ assert.equal(shares,0,'Opening a QR or gift link does not redeem its code');
+ prefilled.find(n=>n.type==='button').props.onClick();
+ await new Promise(r=>setImmediate(r));
+ assert.equal(shares,1,'Explicit confirmation redeems the gift');
  assert.ok(walletEvents.includes('kikalmo-wallet-updated'));console.log('Passed gift entry: connected account required, normalized code, Enter does not submit outer profile, balances and rewards refreshed without equipping.');
 }finally{globalThis.window=savedWindow;globalThis.fetch=old;delete globalThis.giftEntryHooks;}

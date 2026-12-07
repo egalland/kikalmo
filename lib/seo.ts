@@ -7,6 +7,7 @@ export const SITE_DESCRIPTION = 'Devinez les mots sans voyelles, testez votre cu
 const shareCards = {
   home: { file: 'accueil', alt: 'Kikalmo, jeu de mots sans voyelles, quiz et salons multijoueurs' },
   quiz: { file: 'quiz', alt: 'Quiz de culture générale Kikalmo, seul ou entre amis' },
+  gift: { file: 'cadeau', alt: 'Carte cadeau Kikalmo et paquet en laine' },
   advent: { file: 'avent', alt: 'Calendrier de l’Avent Kikalmo et sa fresque de Noël en laine' },
 } as const;
 
