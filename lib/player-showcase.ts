@@ -1,7 +1,7 @@
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,purchasedChristmasCostumes} from './economy';
-import {creditBadgeRewards,creditedBadgeTiers} from './badge-rewards';
+import {badgeAwardHistory,creditBadgeRewards,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
 import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
@@ -14,7 +14,7 @@ type ScoreRecord = {highScore:number|null;highScoreAt:number|null};
 export type ModeStats = RoomStats & ScoreRecord & {highScoreRoom:string|null;averageScore:number|null;bestRoom:string|null};
 export type QuizRoomStats = RoomStats & {room:string;highScore:number|null};
 export type Showcase = Identity & {
- own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; incomplete?:boolean;
+ own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; badgeDates?:Partial<Record<BadgeId,Array<string|null>>>; incomplete?:boolean;
  words:ModeStats; quiz:ModeStats; quizRooms:QuizRoomStats[];
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
  matches:PublicMatch[]; roomsSolved?:string[];
@@ -206,7 +206,7 @@ async function results(db:D1Database,target:Target,now:number) {
  let incomplete=false;
  const sources=await Promise.allSettled([
   ...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player),
-  purchasedChristmasCostumes(db,player).then(count=>[{count}]),creditedBadgeTiers(db,player).then(tiers=>[tiers]),
+  purchasedChristmasCostumes(db,player).then(count=>[{count}]),badgeAwardHistory(db,player).then(history=>[history]),
  ]);
  const data=sources.map((source,index)=>{
   if(source.status==='fulfilled') return source.value;
@@ -254,7 +254,8 @@ async function results(db:D1Database,target:Target,now:number) {
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
  const roomBadgeScores=Object.fromEntries([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(({id})=>[id,stats.get(id)?.correct??0]));
  const [purchases]=data[9] as {count:number}[];
- const [credited]=data[10] as Map<string,number>[];
+ const [badgeHistory=new Map()]=data[10] as BadgeAwardHistory[];
+ const credited=new Map([...badgeHistory].map(([id,dates])=>[id,Math.max(...dates.keys())]));
  const badges=badgeProgress({
   ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
@@ -268,7 +269,7 @@ async function results(db:D1Database,target:Target,now:number) {
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
  });
- return {words,quiz,quizRooms,daily,badges,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
+ return {words,quiz,quizRooms,daily,badges,badgeHistory,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
 }
 
 // The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
@@ -292,9 +293,24 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  if (!own&&!current) throw invalid();
  const identity=current??{name:'Mon profil',avatar:cleanAvatar({})};
  const now=Date.now();
- const {first,...data}=await results(db,target,now);
- if(own&&!data.incomplete) await creditBadgeRewards(db,target.player,data.badges,now).catch(error=>showcaseError('récompenses',error));
+ const {first,badgeHistory,...data}=await results(db,target,now);
+ let awardHistory=badgeHistory;
  const badges=data.badges;
+ if(own&&!data.incomplete&&badges.some(({id,tier})=>tier>(badgeHistory.get(id)?.size??0))){
+  try{
+   await creditBadgeRewards(db,target.player,badges,now);
+   awardHistory=await badgeAwardHistory(db,target.player);
+  }catch(error){showcaseError('récompenses',error);}
+ }
+ // Dates use the Paris calendar day, including on public profiles.
+ const badgeDates:Showcase['badgeDates']=Object.fromEntries(badges.flatMap(({id,tier})=>{
+  const dates=awardHistory.get(id);
+  if(!dates||tier===0)return [];
+  return [[id,Array.from({length:tier},(_,i)=>{
+   const stamp=dates.get(i+1);
+   return stamp===undefined?null:dailyDay(stamp);
+  })]];
+ }));
  const row=target.profile;
  if (own&&row&&first!==null&&(row.firstPlayed===null||first<row.firstPlayed)){
   await db.prepare('UPDATE player_showcases SET first_played=min(coalesce(first_played,?),?) WHERE player=?')
@@ -303,7 +319,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  const pins:BadgeId[]=row?JSON.parse(row.pins):[];
  const settings:ShowcaseSettings={visibility:'public',history:true,
   pins:data.incomplete?pins:pins.filter(id=>badges.some(b=>b.id===id&&b.tier>0))};
- return {...data,...identity,own,slug:row?.slug??null,settings,
+ return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
   roomsSolved:own?data.roomsSolved:undefined};
 }

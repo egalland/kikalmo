@@ -541,3 +541,30 @@ test('Les achats rétroactifs distinguent les costumes, les cadeaux et les doubl
  }
  assert.equal(sql.prepare("SELECT count(*) AS count FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*:vestiaire-noel:*'").get(player).count,2);
 });
+
+test('Les dates par palier sont rétroactives, stables et publiques au jour près',async()=>{
+ const {sql,db}=database();
+ const originalNow=Date.now;
+ const player=crypto.randomUUID();
+ const bronze=Date.parse('2026-12-05T23:15:00Z');
+ const silver=Date.parse('2026-12-07T08:30:00Z');
+ Date.now=()=>silver;
+ try{
+  const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+  const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
+  for(let i=0;i<3;i++)match.run(player,'cinema','cinema-'+i,silver-i*60000,1,1000,recap);
+  sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',20,NULL,?)")
+   .run('badge:v1:'+player+':cinema:1',player,bronze);
+  const saved=await saveShowcase(db,player,['cinema'],{name:'Maille',avatar:{}});
+  const target=await resolveShowcase(db,new URLSearchParams({id:saved.slug}));
+  const uncredited=await readShowcase(db,target,undefined);
+  assert.deepEqual(uncredited.badgeDates.cinema,['2026-12-06',null]);
+  assert.equal(uncredited.badgeDates.animals,undefined);
+  const own=await readShowcase(db,target,player);
+  assert.deepEqual(own.badgeDates.cinema,['2026-12-06','2026-12-07']);
+  Date.now=()=>silver+86400000;
+  const visitor=await readShowcase(db,target,undefined);
+  assert.deepEqual(visitor.badgeDates.cinema,own.badgeDates.cinema);
+  assert.equal(visitor.badges.find(b=>b.id==='cinema').value,0);
+ }finally{Date.now=originalNow;}
+});
