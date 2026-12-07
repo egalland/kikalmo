@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
-import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
+import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
+import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile} from '../../lib/profile';
-import type {Showcase} from '../../lib/player-showcase';
+import type {BadgeSlots,Showcase} from '../../lib/player-showcase';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
 import Avatar from './Avatar';
 import {CurrencyIcon} from './Currency';
@@ -110,18 +110,18 @@ function BadgeProgressLine({badge,progress}:{badge:Badge;progress:BadgeProgress}
  </div>;
 }
 
-function BadgeCard({badge,progress,own,pinned,onOpen,onPin,disabled}:{badge:Badge;progress:BadgeProgress;own:boolean;pinned:boolean;onOpen:()=>void;onPin:()=>void;disabled:boolean}){
+function BadgeCard({badge,progress,own,pinned,onOpen}:{badge:Badge;progress:BadgeProgress;own:boolean;pinned:boolean;onOpen:()=>void}){
  const tier=progress.tier;
  const label=badgeLabel(badge,tier);
  return <article className="badge-card" data-earned={tier>0} data-tier={tier}>
   <button type="button" className="badge-card-trigger" aria-haspopup="dialog"
-   aria-label={`Détails de l’écusson ${badge.title} · ${label}`} onClick={onOpen}>
+   aria-label={`Détails de l’écusson ${badge.title} · ${label}${pinned?' · Épinglé':''}`} onClick={onOpen}>
    <MedalPatch badge={badge} tier={tier}/>
+   {pinned&&<Pin className="badge-card-pin-mark" size={14} aria-hidden="true"/>}
    <span className="badge-card-copy"><strong>{badge.title}</strong><small>{label}</small></span>
    <ChevronRight className="badge-card-chevron" size={16} aria-hidden="true"/>
   </button>
   {own&&<BadgeProgressLine badge={badge} progress={progress}/>}
-  {own&&tier>0&&<button type="button" className="showcase-pin" aria-pressed={pinned} disabled={disabled&&!pinned} onClick={onPin}>{pinned?'Épinglé':'Épingler'}</button>}
  </article>;
 }
 
@@ -129,28 +129,39 @@ function BadgeDate({day}:{day:string}){
  return <time dateTime={day}>{dateFormat.format(new Date(day+'T12:00:00Z'))}</time>;
 }
 
-function BadgeDetail({badge,progress,dates,own,roomsSolved,onClose}:{badge:Badge;progress:BadgeProgress;dates?:Array<string|null>;own:boolean;roomsSolved?:string[];onClose:()=>void}){
- const dialog=useRef<HTMLDialogElement>(null),title=useId();
- const {tier}=progress;
- const limited=badge.levels.length===1;
- const historical=limited&&badge.category==='Événements';
+function BadgeDialog({labelId,children,onClose,busy=false}:{labelId:string;children:(close:()=>void)=>ReactNode;onClose:()=>void;busy?:boolean}){
+ const dialog=useRef<HTMLDialogElement>(null);
+ const close=()=>{if(!busy)dialog.current?.close();};
  useLayoutEffect(()=>{
   if(dialog.current&&!dialog.current.open)dialog.current.showModal();
  },[]);
- return <dialog className="badge-detail-dialog" ref={dialog} onClose={onClose} onCancel={event=>event.stopPropagation()}
-  aria-labelledby={title} onClick={event=>{
+ return <dialog className="badge-detail-dialog" ref={dialog} onClose={onClose} onCancel={event=>{
+  event.stopPropagation();
+  if(busy)event.preventDefault();
+ }} aria-labelledby={labelId} onClick={event=>{
    event.stopPropagation();
-   if(event.target===event.currentTarget)dialog.current?.close();
+   if(event.target===event.currentTarget)close();
   }}>
+  {children(close)}
+ </dialog>;
+}
+
+function BadgeDetail({badge,progress,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
+ const title=useId();
+ const {tier}=progress;
+ const limited=badge.levels.length===1;
+ const historical=limited&&badge.category==='Événements';
+ return <BadgeDialog labelId={title} onClose={onClose} busy={busy}>{close=>
   <div className="badge-detail-panel">
    <header className="badge-detail-header">
     <MedalPatch badge={badge} tier={tier}/>
     <div><p>{badge.category}</p><h2 id={title}>{badge.title}</h2><strong>{badgeLabel(badge,tier)}</strong>
      {dates?.[0]&&<small>Première obtention enregistrée le <BadgeDate day={dates[0]}/></small>}
     </div>
-    <button type="button" className="badge-detail-close" autoFocus aria-label="Fermer les détails" onClick={()=>dialog.current?.close()}><X size={21}/></button>
+    <button type="button" className="badge-detail-close" autoFocus disabled={busy} aria-label="Fermer les détails" onClick={close}><X size={21}/></button>
    </header>
    <div className="badge-detail-body">
+    {actions}
     <section>
      <h3>Comment l’obtenir</h3>
      <p>{badge.category==='Salons'?'Bonnes réponses dans le salon '+themeName(badge.id):badge.goal}</p>
@@ -179,15 +190,39 @@ function BadgeDetail({badge,progress,dates,own,roomsSolved,onClose}:{badge:Badge
     </section>
    </div>
   </div>
- </dialog>;
+ }</BadgeDialog>;
 }
 
-function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;onSave:(pins:BadgeId[])=>Promise<void>}){
+function BadgePicker({badges,working,failure,onChoose,onClose}:{badges:Array<{badge:Badge;progress:BadgeProgress}>;working:boolean;failure:string;onChoose:(id:BadgeId)=>void;onClose:()=>void}){
+ const title=useId();
+ return <BadgeDialog labelId={title} onClose={onClose} busy={working}>{close=>
+  <div className="badge-detail-panel">
+   <header className="badge-detail-header badge-picker-header">
+    <h2 id={title}>Choisir un écusson</h2>
+    <button type="button" className="badge-detail-close" autoFocus disabled={working} aria-label="Fermer la sélection" onClick={close}><X size={21}/></button>
+   </header>
+   <div className="badge-detail-body" aria-busy={working}>
+    {failure&&<p className="showcase-notice" role="alert">{failure}</p>}
+    {badges.length?<ul className="badge-picker-list">
+     {badges.map(({badge,progress})=><li key={badge.id}>
+      <button type="button" disabled={working} onClick={()=>onChoose(badge.id)}>
+       <MedalPatch badge={badge} tier={progress.tier} showMilestones={false}/>
+       <span><strong>{badge.title}</strong><small>{badgeLabel(badge,progress.tier)}</small></span>
+      </button>
+     </li>)}
+    </ul>:<p className="showcase-empty">Tes prochains écussons obtenus apparaîtront ici.</p>}
+   </div>
+  </div>
+ }</BadgeDialog>;
+}
+
+function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;onSave:(pins:BadgeSlots)=>Promise<void>}){
  const [mode,setMode]=useState<typeof modes[number]['id']>('words');
  const [working,setWorking]=useState(false),[notice,setNotice]=useState(''),[failure,setFailure]=useState('');
  const [category,setCategory]=useState<string>('Tous');
  const [showAllBadges,setShowAllBadges]=useState(false);
  const [selectedBadge,setSelectedBadge]=useState<BadgeId|null>(null);
+ const [pickerIndex,setPickerIndex]=useState<number|null>(null);
  const collection=useRef<HTMLElement>(null);
  const badgeListId=useId();
  const yarnId=useId();
@@ -204,8 +239,18 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
  },[compact]);
  const pinIds=data.settings.pins;
- const featured=(pinIds.length?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id))
-  .flatMap(id=>{const progress=unlocked.find(b=>b.id===id),badge=BADGES.find(b=>b.id===id);return progress&&badge?[{badge,progress}]:[];});
+ const pinCount=pinIds.filter(id=>id!==null).length;
+ const canManagePins=data.own&&!compact;
+ const featured=pinIds.length||canManagePins?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id);
+ const featuredSlots=Array.from({length:canManagePins?3:featured.length},(_,index)=>{
+  const badge=BADGES.find(entry=>entry.id===featured[index]);
+  return badge?{badge,progress:getProgress(badge.id)}:null;
+ });
+ const activePinIndex=activeBadge?pinIds.indexOf(activeBadge.id):-1;
+ const remainingBadges=BADGES.flatMap(badge=>{
+  const progress=getProgress(badge.id);
+  return progress.tier>0&&!pinIds.includes(badge.id)?[{badge,progress}]:[];
+ });
  const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements','Collection'];
  const stats=mode==='daily'?null:data[mode];
  const metrics=stats?[
@@ -219,10 +264,10 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   {label:'Mots résolus',value:data.daily.solved},{label:'Record de jours d’affilée',value:data.daily.streak},
   {label:'Podiums',value:data.daily.podiums},{label:'Premières places',value:data.daily.wins},
  ];
- async function save(pins:BadgeId[]){
+ async function save(pins:BadgeSlots){
   setWorking(true);setFailure('');setNotice('');
-  try {await onSave(pins);setNotice('Écussons épinglés mis à jour.');}
-  catch(error){setFailure(error instanceof Error?error.message:'Impossible d’enregistrer le profil.');}
+  try {await onSave(pins);setNotice('Écussons épinglés mis à jour.');return true;}
+  catch(error){setFailure(error instanceof Error?error.message:'Impossible d’enregistrer le profil.');return false;}
   finally{setWorking(false);}
  }
  async function copyProfileLink() {
@@ -234,9 +279,20 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    setFailure('La copie du lien est indisponible.');
   }
  }
- function pin(id:BadgeId){
-  const pins=pinIds.includes(id)?pinIds.filter(value=>value!==id):[...pinIds,id];
-  void save(pins);
+ function openBadge(id:BadgeId){
+  setFailure('');setSelectedBadge(id);
+ }
+ function openPicker(index:number){
+  setFailure('');setSelectedBadge(null);setPickerIndex(index);
+ }
+ async function chooseBadge(id:BadgeId){
+  if(pickerIndex===null||working)return;
+  const next=Array.from({length:Math.max(pinIds.length,pickerIndex+1)},(_,index)=>index===pickerIndex?id:pinIds[index]??null);
+  if(await save(next))setPickerIndex(null);
+ }
+ async function removeBadge(id:BadgeId){
+  if(working)return;
+  if(await save(pinIds.map(value=>value===id?null:value)))setSelectedBadge(null);
  }
  const dyes={
   '--diamond-yarn':`url("#${yarnId}")`,
@@ -266,20 +322,27 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    </defs>
   </svg>
   <header className="showcase-hero">
-   <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
-   <div className="showcase-person">
-    <h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p>
-    {data.own&&!compact&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink}><Copy size={14} aria-hidden="true"/> Copier le lien</button>}
+   <div className="showcase-identity">
+    <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
+    <div className="showcase-person">
+     <h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p>
+     {canManagePins&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink}><Copy size={14} aria-hidden="true"/> Copier le lien</button>}
+    </div>
    </div>
-   {featured.length>0&&<div className="showcase-featured">
-    {featured.map(({badge,progress})=><button key={badge.id} type="button" aria-haspopup="dialog" aria-label={'Détails de l’écusson '+badge.title} onClick={()=>setSelectedBadge(badge.id)}>
-     <MedalPatch badge={badge} tier={progress.tier}/><span>{badge.title}{badge.levels.length>1&&<small>{TIERS[progress.tier-1]}</small>}</span>
-    </button>)}
+   {(canManagePins||featuredSlots.some(slot=>slot&&slot.progress.tier>0))&&<div className="showcase-featured" role="group" aria-label={pinCount||canManagePins?'Écussons épinglés':'Écussons en vedette'}>
+    {featuredSlots.map((slot,index)=>slot&&slot.progress.tier>0?
+     <button key={index} className="showcase-featured-badge" style={{gridColumn:index+1}} type="button" aria-haspopup="dialog" aria-label={'Détails de l’écusson '+slot.badge.title} onClick={()=>openBadge(slot.badge.id)}>
+      <MedalPatch badge={slot.badge} tier={slot.progress.tier} showMilestones={false}/>
+      <strong>{slot.badge.title}</strong>
+      {slot.badge.levels.length>1&&<small data-tier={slot.progress.tier}>{TIERS[slot.progress.tier-1]}</small>}
+     </button>:canManagePins&&<button key={index} className="showcase-featured-badge showcase-featured-empty" style={{gridColumn:index+1}} type="button" aria-haspopup="dialog" aria-label={'Choisir un écusson pour l’emplacement '+(index+1)} onClick={()=>openPicker(index)}>
+      <Plus size={23} aria-hidden="true"/><span>Emplacement libre</span>
+     </button>)}
    </div>}
   </header>
-  {(failure||notice)&&<p className="showcase-notice" role={failure?'alert':'status'}>{failure||notice}</p>}
+  {pickerIndex===null&&!activeBadge&&(failure||notice)&&<p className="showcase-notice" role={failure?'alert':'status'}>{failure||notice}</p>}
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
-   <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinIds.length}/3 épinglés</span>}</div>
+   <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinCount}/3 épinglés</span>}</div>
    <div className="showcase-collection-controls">
     <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
      {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
@@ -291,7 +354,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    <div id={badgeListId}>
     {visibleBadges.length>0?<div className="showcase-badges">
      {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} own={data.own&&!compact}
-      pinned={pinIds.includes(badge.id)} onOpen={()=>setSelectedBadge(badge.id)} onPin={()=>pin(badge.id)} disabled={working||pinIds.length>=3}/>)}
+      pinned={pinIds.includes(badge.id)} onOpen={()=>openBadge(badge.id)}/>)}
     </div>:<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
    </div>
   </section>
@@ -338,8 +401,15 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
   </section>}
   {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} own={data.own}
-   dates={data.badgeDates?.[activeBadge.id]} onClose={()=>setSelectedBadge(null)}
+   dates={data.badgeDates?.[activeBadge.id]} busy={working} onClose={()=>{setFailure('');setSelectedBadge(null);}}
+   actions={canManagePins&&activePinIndex>=0&&<div className="badge-detail-pin-actions">
+    <button type="button" disabled={working||remainingBadges.length===0} onClick={()=>openPicker(activePinIndex)}>Remplacer</button>
+    <button type="button" disabled={working} onClick={()=>void removeBadge(activeBadge.id)}>Retirer du profil</button>
+    {failure&&<p className="showcase-notice" role="alert">{failure}</p>}
+   </div>}
    roomsSolved={activeBadge.id==='salons'&&getProgress(activeBadge.id).tier>=4?masteredRooms:data.roomsSolved}/>}
+  {pickerIndex!==null&&<BadgePicker badges={remainingBadges} working={working} failure={failure}
+   onChoose={id=>void chooseBadge(id)} onClose={()=>{setFailure('');setPickerIndex(null);}}/>}
  </div>;
 }
 
@@ -358,7 +428,7 @@ export default function PlayerShowcase({query='',compact=false}:{query?:string;c
   }).catch(reason=>{if (!controller.signal.aborted) setError(reason instanceof Error?reason.message:'Profil indisponible.');});
   return ()=>controller.abort();
  },[query,attempt]);
- async function save(pins:BadgeId[]){
+ async function save(pins:BadgeSlots){
   const character=localCharacter();
   const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pins,character})});
   const body=await result.json() as Pick<Showcase,'slug'|'settings'|'name'|'avatar'>&{error?:string};

@@ -2,7 +2,7 @@ import {env} from 'cloudflare:workers';
 import {resolvePlayer} from '../../../lib/account-identity';
 import {privateHeaders,sameOrigin} from '../../../lib/admin-auth';
 import {BADGES,type BadgeId} from '../../../lib/player-badges';
-import {canSeeShowcase,readShowcase,resolveShowcase,saveShowcase,showcaseError} from '../../../lib/player-showcase';
+import {canSeeShowcase,readShowcase,resolveShowcase,saveShowcase,showcaseError,type BadgeSlots} from '../../../lib/player-showcase';
 
 export const dynamic='force-dynamic';
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:privateHeaders});
@@ -36,10 +36,12 @@ export async function POST(req:Request) {
    if (size>8192) {await reader.cancel();return reply({error:'Requête trop volumineuse.'},413);}
    raw+=decoder.decode(value,{stream:true});
   }
-  let body:{pins?:BadgeId[];character?:unknown}|null;
+  let body:{pins?:BadgeSlots;character?:unknown}|null;
   try {body=JSON.parse(raw+decoder.decode());} catch {return reply({error:'Sélection d’écussons invalide.'},400);}
-  if (!Array.isArray(body?.pins)||body.pins.length>3||new Set(body.pins).size!==body.pins.length
-   ||!body.pins.every(id=>BADGES.some(b=>b.id===id))) return reply({error:'Sélection d’écussons invalide.'},400);
+  if (!Array.isArray(body?.pins)||body.pins.length>3
+   ||!body.pins.every(id=>id===null||BADGES.some(b=>b.id===id))) return reply({error:'Sélection d’écussons invalide.'},400);
+  const pinned=body.pins.filter((id):id is BadgeId=>id!==null);
+  if (new Set(pinned).size!==pinned.length) return reply({error:'Sélection d’écussons invalide.'},400);
   const saved=await saveShowcase(db,player,body.pins,body.character);
   return saved?reply(saved):reply({error:'Crée ton personnage et choisis des badges déjà obtenus.'},422);
  } catch(error) {

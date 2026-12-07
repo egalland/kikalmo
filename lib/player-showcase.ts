@@ -8,7 +8,8 @@ import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
-type ShowcaseSettings = {visibility:'public';history:true;pins:BadgeId[]};
+export type BadgeSlots = Array<BadgeId|null>;
+type ShowcaseSettings = {visibility:'public';history:true;pins:BadgeSlots};
 export type PublicMatch = {room:string;endedAt:number;rank:number|null;score:number;solved:number;rounds:number};
 type ScoreRecord = {highScore:number|null;highScoreAt:number|null};
 export type ModeStats = RoomStats & ScoreRecord & {highScoreRoom:string|null;averageScore:number|null;bestRoom:string|null};
@@ -316,15 +317,15 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
   await db.prepare('UPDATE player_showcases SET first_played=min(coalesce(first_played,?),?) WHERE player=?')
    .bind(first,first,target.player).run().catch(error=>showcaseError('date historique',error));
  }
- const pins:BadgeId[]=row?JSON.parse(row.pins):[];
+ const pins:BadgeSlots=row?JSON.parse(row.pins):[];
  const settings:ShowcaseSettings={visibility:'public',history:true,
-  pins:data.incomplete?pins:pins.filter(id=>badges.some(b=>b.id===id&&b.tier>0))};
+  pins:data.incomplete?pins:pins.map(id=>badges.some(b=>b.id===id&&b.tier>0)?id:null)};
  return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
   roomsSolved:own?data.roomsSolved:undefined};
 }
 
-export async function saveShowcase(db:D1Database,player:string,pins:BadgeId[],fallback:unknown) {
+export async function saveShowcase(db:D1Database,player:string,pins:BadgeSlots,fallback:unknown) {
  const target={player,profile:await lookup(db,player)};
  const current=await currentIdentity(db,target);
  const supplied=fallback as {name?:unknown;avatar?:unknown}|null;
@@ -332,9 +333,9 @@ export async function saveShowcase(db:D1Database,player:string,pins:BadgeId[],fa
   ? {name:supplied.name.trim(),avatar:cleanAvatar(supplied.avatar)}:null);
  if (!identity) return null;
  const data=await results(db,target,Date.now());
- const savedPins:BadgeId[]=target.profile?JSON.parse(target.profile.pins):[];
+ const savedPins:BadgeSlots=target.profile?JSON.parse(target.profile.pins):[];
  const badges=data.badges;
- if (pins.some(id=>!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
+ if (pins.some(id=>id!==null&&!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
  const avatar=await ownedAppearance(db,player,identity.avatar);
  const slug=target.profile?.slug??crypto.randomUUID().replaceAll('-','');
  await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,'public',1,?,?,?,?)

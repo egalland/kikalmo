@@ -500,6 +500,23 @@ test('L’API épingle les écussons et garde le profil public même depuis une 
   const guest=await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug));
   assert.equal(guest.status,200);
   assert.deepEqual((await guest.json()).matches,[]);
+
+  const recap=JSON.stringify({rounds:Array.from({length:10},(_,i)=>({round:i+1,solved:true}))});
+  const add=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+  add.run(player,'cinema','cinema-1',now,1,1000,recap);
+  add.run(player,'animals','animals-1',now,1,1000,recap);
+  const pin=pins=>route.POST(new Request('https://kikalmo.test/api/profil',{
+   method:'POST',headers:{'x-test-player':player},body:JSON.stringify({pins}),
+  }));
+  const choose=await pin([null,null,'cinema']);
+  assert.equal(choose.status,200);
+  assert.deepEqual((await choose.json()).settings.pins,[null,null,'cinema']);
+  assert.equal((await pin(['cinema',null,'cinema'])).status,400);
+  assert.equal((await pin([null,null,'semaines'])).status,422);
+  assert.equal((await pin(['animals',null,'cinema'])).status,200);
+  assert.equal((await pin([null,null,'cinema'])).status,200);
+  const publicProfile=await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug));
+  assert.deepEqual((await publicProfile.json()).settings.pins,[null,null,'cinema']);
  }finally{
   delete globalThis.showcaseTestDb;
  }
