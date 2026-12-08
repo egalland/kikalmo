@@ -452573,19 +452573,19 @@
     }
   },
   {
-    "answer": "Sapin de Noël",
+    "answer": "Sapin",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel conifère décore-t-on traditionnellement de boules et de guirlandes ?",
+    "hint": "On décore ses branches de boules en décembre.",
     "aliases": [
-      "Sapin de Noel"
+      "Sapin de Noël"
     ]
   },
   {
     "answer": "Guirlande lumineuse",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle décoration est constituée d’une succession de petites lampes accrochées à un fil ?",
+    "hint": "Un fil garni de petites lampes.",
     "aliases": [
       "Guirlande électrique"
     ]
@@ -452594,7 +452594,7 @@
     "answer": "Boule de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel ornement sphérique attache-t-on aux branches du sapin ?"
+    "hint": "Ornement sphérique suspendu aux branches."
   },
   {
     "answer": "Cimier de sapin",
@@ -452603,100 +452603,104 @@
     "hint": "Quel nom donne-t-on à la décoration posée à la pointe d’un sapin, qu’elle ressemble à une étoile ou à une flèche ?",
     "aliases": [
       "Cimier"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Couronne de l’Avent",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel cercle de feuillage porte traditionnellement quatre bougies, allumées au fil des dimanches de décembre ?"
+    "hint": "Quatre bougies, une à allumer chaque dimanche avant la fête."
   },
   {
     "answer": "Couronne de porte",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle décoration ronde faite de branches de sapin accueille les visiteurs à l’entrée ?"
+    "hint": "Une décoration ronde en branchages, accrochée à l’entrée."
   },
   {
-    "answer": "Crèche de Noël",
+    "answer": "Crèche",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle scène miniature représente la naissance de Jésus avec plusieurs figurines ?"
-  },
-  {
-    "answer": "Santon de Provence",
-    "theme": "noel",
-    "wiki": "",
-    "hint": "Comment appelle-t-on la petite figurine d’argile typique des crèches provençales ?",
+    "hint": "Dans cette scène miniature, un bœuf et un âne entourent un nouveau-né.",
     "aliases": [
-      "Santon"
+      "Crèche de Noël"
+    ]
+  },
+  {
+    "answer": "Santon",
+    "theme": "noel",
+    "wiki": "",
+    "hint": "Petite figurine d’argile de Provence.",
+    "aliases": [
+      "Santon de Provence"
     ]
   },
   {
     "answer": "Boule à neige",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel objet transparent fait tomber des flocons sur une scène miniature quand on le secoue ?"
+    "hint": "On la secoue pour faire tomber des flocons sur un décor miniature."
   },
   {
     "answer": "Casse-noisette",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel soldat de bois sert traditionnellement à briser la coque des fruits secs ?"
+    "hint": "Un soldat de bois qui brise des coques avec sa mâchoire."
   },
   {
     "answer": "Ange de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle figure ailée remplace parfois l’étoile au sommet du sapin ?"
+    "hint": "Une petite figure ailée, parfois au sommet du sapin."
   },
   {
     "answer": "Poinsettia",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle plante aux bractées rouges est surnommée « étoile de Noël » ?"
+    "hint": "Cette plante d’intérieur a des feuilles supérieures souvent rouge vif."
   },
   {
     "answer": "Houx",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel arbuste aux feuilles piquantes et aux baies rouges sert à décorer en hiver ?"
+    "hint": "Arbuste à baies rouges et feuilles piquantes."
   },
   {
     "answer": "Gui",
     "theme": "noel",
     "wiki": "",
-    "hint": "Sous quelle plante à baies blanches la tradition veut-elle qu’on s’embrasse ?"
+    "hint": "Une plante à baies blanches sous laquelle on s’embrasse."
   },
   {
     "answer": "Lierre",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle plante grimpante à feuilles persistantes se mêle au houx dans les décorations ?"
+    "hint": "Plante grimpante qui reste verte en hiver."
   },
   {
     "answer": "Marron glacé",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel fruit d’hiver confit dans du sirop de sucre offre-t-on dans des boîtes à Noël ?"
+    "hint": "Une châtaigne entière, confite au sucre."
   },
   {
     "answer": "Ruban cadeau",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle bande se noue autour d’un paquet pour faire un joli nœud ?"
+    "hint": "On en fait un nœud autour d’un paquet."
   },
   {
     "answer": "Papier cadeau",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel matériau décoratif cache le contenu d’un paquet placé sous le sapin ?"
+    "hint": "On emballe les surprises dans cette feuille décorée."
   },
   {
     "answer": "Chaussette de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel accessoire suspendu près de la cheminée est rempli de petites surprises ?",
+    "hint": "Suspendue à la cheminée, elle se remplit de petites surprises.",
     "aliases": [
       "Bas de Noël"
     ]
@@ -452705,37 +452709,41 @@
     "answer": "Village de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel décor miniature réunit des maisonnettes, des lampadaires et des personnages sous la neige ?"
+    "hint": "Une collection de maisonnettes miniatures, souvent éclairées."
   },
   {
     "answer": "Bougie de l’Avent",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle petite flamme fait avancer d’une semaine le compte à rebours traditionnel ?"
+    "hint": "Quelle petite flamme fait avancer d’une semaine le compte à rebours traditionnel ?",
+    "archived": true
   },
   {
-    "answer": "Réveillon de Noël",
+    "answer": "Réveillon",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel repas festif se déroule le soir du 24 décembre ?"
+    "hint": "Le repas de fête dans la soirée du 24 décembre.",
+    "aliases": [
+      "Réveillon de Noël"
+    ]
   },
   {
     "answer": "Calendrier de l’Avent",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel objet permet d’ouvrir une petite case chaque jour du 1er au 24 décembre ?"
+    "hint": "On en ouvre une case par jour du 1er au 24 décembre."
   },
   {
     "answer": "Messe de minuit",
     "theme": "noel",
     "wiki": "",
-    "hint": "Comment appelle-t-on l’office traditionnel célébré dans la nuit du 24 au 25 décembre ?"
+    "hint": "Célébration religieuse dans la nuit du 24 au 25 décembre."
   },
   {
     "answer": "Marché de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel rassemblement hivernal de chalets propose des décorations, des douceurs et des boissons chaudes ?"
+    "hint": "Chalets, illuminations et boissons chaudes en plein air."
   },
   {
     "answer": "Christkindelsmärik",
@@ -452744,43 +452752,44 @@
     "hint": "Quel est le nom alsacien du célèbre marché de Noël historique de Strasbourg ?",
     "aliases": [
       "Christkindelmarik"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Échange de cadeaux",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle activité consiste à offrir puis recevoir des présents lors de la fête ?"
+    "hint": "Chacun offre un présent et en reçoit un en retour."
   },
   {
     "answer": "Père Noël secret",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel jeu de groupe attribue discrètement à chacun une personne à qui offrir un cadeau ?",
+    "hint": "On tire au sort, en secret, la personne à qui offrir un présent.",
     "aliases": [
       "Secret Santa"
     ]
   },
   {
-    "answer": "Pull moche de Noël",
+    "answer": "Pull de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel vêtement volontairement kitsch s’affiche avec rennes, sapins et pompons ?",
+    "hint": "Un vêtement en maille, souvent kitsch, couvert de motifs festifs.",
     "aliases": [
-      "Pull de Noël"
+      "Pull moche de Noël"
     ]
   },
   {
     "answer": "Carte de vœux",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel courrier illustré transmet les souhaits des fêtes ?"
+    "hint": "Message illustré qu’on envoie à ses proches pour les fêtes."
   },
   {
     "answer": "Chants de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Que viennent parfois entonner de petits groupes en allant de porte en porte ?"
+    "hint": "On les entonne en chœur, parfois de porte en porte."
   },
   {
     "answer": "Boxing Day",
@@ -452789,7 +452798,8 @@
     "hint": "Comment s’appelle le 26 décembre au Royaume-Uni ?",
     "aliases": [
       "Jour des boîtes"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Las Posadas",
@@ -452798,13 +452808,14 @@
     "hint": "Quel nom portent les célébrations mexicaines qui rejouent la recherche d’un hébergement par Marie et Joseph ?",
     "aliases": [
       "Posadas"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Sainte-Lucie",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel nom porte la fête des processions avec une couronne de bougies en Suède le 13 décembre ?",
+    "hint": "Fête du 13 décembre en Suède, avec des défilés aux chandelles.",
     "aliases": [
       "Sainte Lucie",
       "Lucia"
@@ -452818,40 +452829,45 @@
     "aliases": [
       "Caga Tió",
       "Tio de Nadal"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Chausson au pied du sapin",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel petit soulier d’intérieur pose-t-on parfois près de l’arbre pour recevoir un cadeau ?"
+    "hint": "Quel petit soulier d’intérieur pose-t-on parfois près de l’arbre pour recevoir un cadeau ?",
+    "archived": true
   },
   {
     "answer": "Cracker de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel petit tube en papier claque lorsqu’on le tire à deux autour d’un repas britannique ?",
+    "hint": "Petit tube de papier qui claque quand deux convives le tirent.",
     "aliases": [
       "Christmas cracker"
     ]
   },
   {
-    "answer": "Jour de l’Épiphanie",
+    "answer": "Épiphanie",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle fête chrétienne commémore la visite des Rois mages à l’enfant Jésus ?"
+    "hint": "Fête de janvier qui commémore la visite des Rois mages.",
+    "aliases": [
+      "Jour de l’Épiphanie"
+    ]
   },
   {
     "answer": "Galette des rois",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel dessert de début janvier renferme une fève et se partage avec une couronne en papier ?"
+    "hint": "On la partage en janvier et une fève se cache dans une part."
   },
   {
     "answer": "Père Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Qui traverse le ciel en traîneau pour livrer les cadeaux dans les récits de fête ?",
+    "hint": "Il distribue les cadeaux dans la nuit du 24 au 25 décembre.",
     "aliases": [
       "Santa Claus"
     ]
@@ -452860,27 +452876,27 @@
     "answer": "Mère Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Comment appelle-t-on l’épouse du Père Noël dans les histoires modernes ?",
+    "hint": "L’épouse du livreur de cadeaux, dans les contes de fête.",
     "aliases": [
       "Madame Noël"
     ]
   },
   {
-    "answer": "Lutins de Noël",
+    "answer": "Lutins",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quels petits assistants fabriquent les jouets dans l’atelier du Père Noël ?",
+    "hint": "Petits assistants qui fabriquent les jouets dans l’atelier polaire.",
     "aliases": [
-      "Lutins"
+      "Lutins de Noël"
     ]
   },
   {
-    "answer": "Rodolphe le renne au nez rouge",
+    "answer": "Rodolphe",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel renne éclaire la route du traîneau avec son museau lumineux ?",
+    "hint": "Le renne au nez lumineux qui ouvre la marche.",
     "aliases": [
-      "Rodolphe",
+      "Rodolphe le renne au nez rouge",
       "Rudolph"
     ]
   },
@@ -452888,25 +452904,25 @@
     "answer": "Saint Nicolas",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel évêque légendaire distribue traditionnellement des friandises le 6 décembre ?"
+    "hint": "Il apporte des friandises aux enfants sages le 6 décembre."
   },
   {
     "answer": "Père Fouettard",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel compagnon sévère de Saint Nicolas apparaît dans le folklore de l’Est de la France ?"
+    "hint": "Le compagnon sévère de Saint Nicolas dans le folklore lorrain."
   },
   {
     "answer": "Krampus",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle créature cornue accompagne Saint Nicolas dans le folklore alpin ?"
+    "hint": "Créature cornue qui accompagne Saint Nicolas dans les Alpes."
   },
   {
     "answer": "La Befana",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle vieille femme sur un balai apporte des cadeaux en Italie pour l’Épiphanie ?",
+    "hint": "Sorcière sur un balai qui distribue des friandises en Italie le 6 janvier.",
     "aliases": [
       "Befana"
     ]
@@ -452915,7 +452931,8 @@
     "answer": "Joulupukki",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel est le nom finlandais du Père Noël ?"
+    "hint": "Quel est le nom finlandais du Père Noël ?",
+    "archived": true
   },
   {
     "answer": "Olentzero",
@@ -452924,15 +452941,16 @@
     "hint": "Quel charbonnier du folklore basque apporte des cadeaux à Noël ?",
     "aliases": [
       "Olentzero"
-    ]
+    ],
+    "archived": true
   },
   {
-    "answer": "Ebenezer Scrooge",
+    "answer": "Scrooge",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel avare reçoit la visite de trois esprits dans le conte de Charles Dickens ?",
+    "hint": "Trois esprits rendent visite à cet avare chez Dickens.",
     "aliases": [
-      "Scrooge"
+      "Ebenezer Scrooge"
     ]
   },
   {
@@ -452942,13 +452960,15 @@
     "hint": "Quel jeune garçon de la famille Cratchit touche le cœur de Scrooge dans le récit de Dickens ?",
     "aliases": [
       "Tim Cratchit"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Bob Cratchit",
     "theme": "noel",
     "wiki": "",
-    "hint": "Comment s’appelle l’employé d’Ebenezer Scrooge dans le conte de Noël de Dickens ?"
+    "hint": "Comment s’appelle l’employé d’Ebenezer Scrooge dans le conte de Noël de Dickens ?",
+    "archived": true
   },
   {
     "answer": "Fantôme des Noëls passés",
@@ -452957,19 +452977,20 @@
     "hint": "Quel esprit ramène Scrooge dans les souvenirs de sa propre enfance ?",
     "aliases": [
       "Esprit des Noëls passés"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "La Petite Fille aux allumettes",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel récit d’Andersen suit une enfant qui allume des bâtonnets pour se réchauffer ?"
+    "hint": "Dans ce conte d’Andersen, une enfant brûle de petits bâtonnets pour se réchauffer."
   },
   {
     "answer": "La Reine des neiges",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel conte d’Andersen suit Gerda à la recherche de son ami Kay ?",
+    "hint": "Dans ce conte, Gerda part à la recherche de son ami Kay.",
     "aliases": [
       "Reine des neiges"
     ]
@@ -452978,7 +452999,7 @@
     "answer": "Un chant de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel récit de Dickens met en scène un homme avare et trois visiteurs surnaturels ?",
+    "hint": "Le récit de Dickens dans lequel un avare reçoit trois visites surnaturelles.",
     "aliases": [
       "A Christmas Carol",
       "Un conte de Noël"
@@ -452988,7 +453009,7 @@
     "answer": "Jack Skellington",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel seigneur d’Halloween découvre une ville de Noël dans un film d’animation en stop motion ?",
+    "hint": "Le roi des citrouilles qui découvre la ville de Noël chez Henry Selick.",
     "aliases": [
       "Jack"
     ]
@@ -452997,37 +453018,38 @@
     "answer": "Le Grinch",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel personnage vert tente de voler Noël aux habitants de Chouville ?",
+    "hint": "Ce personnage vert veut priver les habitants de Chouville de leurs fêtes.",
     "aliases": [
       "Grinch"
     ]
   },
   {
-    "answer": "Kevin McCallister",
+    "answer": "Kevin",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel enfant est oublié par sa famille avant un départ à Paris ?",
+    "hint": "L’enfant oublié par sa famille au moment de partir à Paris.",
     "aliases": [
-      "Kevin"
+      "Kevin McCallister"
     ]
   },
   {
     "answer": "Kris Kringle",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel nom porte le personnage qui se présente comme le vrai Père Noël dans Le Miracle de la 34e rue ?"
+    "hint": "Quel nom porte le personnage qui se présente comme le vrai Père Noël dans Le Miracle de la 34e rue ?",
+    "archived": true
   },
   {
     "answer": "Bonhomme de neige",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle silhouette d’hiver porte parfois une écharpe et une carotte à la place du nez ?"
+    "hint": "Un personnage d’hiver avec une écharpe et souvent une carotte pour nez."
   },
   {
     "answer": "Bûche de Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel dessert du réveillon imite un morceau de bois ?",
+    "hint": "Dessert roulé du 24 décembre qui imite un morceau de bois.",
     "aliases": [
       "Bûche"
     ]
@@ -453036,25 +453058,28 @@
     "answer": "Dinde aux marrons",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel plat de fête associe une grande volaille à des châtaignes ?"
+    "hint": "Une volaille farcie aux châtaignes pour le repas du 24."
   },
   {
     "answer": "Pain d’épices",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel gâteau parfumé au miel et aux épices sert aussi à faire des maisonnettes ?"
+    "hint": "On emploie ce gâteau au miel et à la cannelle pour construire des maisonnettes."
   },
   {
-    "answer": "Sablé de Noël",
+    "answer": "Sablé",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel biscuit friable découpe-t-on en forme d’étoile ou de sapin ?"
+    "hint": "Biscuit friable découpé à l’emporte-pièce.",
+    "aliases": [
+      "Sablé de Noël"
+    ]
   },
   {
     "answer": "Bredele",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel nom alsacien désigne les petits biscuits préparés pour les fêtes ?",
+    "hint": "Petits biscuits alsaciens préparés pour les fêtes.",
     "aliases": [
       "Bredle",
       "Bredala"
@@ -453064,7 +453089,7 @@
     "answer": "Kouglof",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel gâteau alsacien se cuit traditionnellement dans un grand moule cannelé avec un trou au milieu ?",
+    "hint": "Gâteau alsacien cuit dans un moule cannelé, haut et troué au milieu.",
     "aliases": [
       "Kugelhopf"
     ]
@@ -453073,7 +453098,7 @@
     "answer": "Mannele",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel petit bonhomme de brioche mange-t-on en Alsace autour de la Saint-Nicolas ?",
+    "hint": "Brioche alsacienne en forme de bonhomme pour la Saint-Nicolas.",
     "aliases": [
       "Mannala"
     ]
@@ -453082,7 +453107,7 @@
     "answer": "Stollen",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel pain-gâteau allemand aux fruits confits est souvent couvert de sucre glace à Noël ?",
+    "hint": "Pain de fête allemand aux fruits secs, souvent couvert de sucre glace.",
     "aliases": [
       "Christstollen"
     ]
@@ -453091,13 +453116,13 @@
     "answer": "Panettone",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle grande brioche milanaise contient traditionnellement des raisins et des écorces d’agrumes confites ?"
+    "hint": "Grande brioche milanaise aux raisins et aux écorces confites."
   },
   {
     "answer": "Pandoro",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle brioche de Vérone, saupoudrée de sucre glace, a une base en étoile ?"
+    "hint": "Brioche de Vérone, moulée en étoile et saupoudrée de sucre glace."
   },
   {
     "answer": "Turrón",
@@ -453106,13 +453131,15 @@
     "hint": "Quelle confiserie espagnole de Noël est préparée notamment à base d’amandes et de miel ?",
     "aliases": [
       "Touron"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Joulutorttu",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel feuilleté finlandais de Noël a la forme d’un moulin et contient souvent de la confiture de prunes ?"
+    "hint": "Quel feuilleté finlandais de Noël a la forme d’un moulin et contient souvent de la confiture de prunes ?",
+    "archived": true
   },
   {
     "answer": "Mince pie",
@@ -453121,7 +453148,8 @@
     "hint": "Quelle tartelette britannique de Noël est garnie d’un mélange de fruits secs et d’épices ?",
     "aliases": [
       "Mince pies"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Christmas pudding",
@@ -453130,19 +453158,20 @@
     "hint": "Quel dessert britannique dense aux fruits secs est traditionnellement cuit à la vapeur et servi à Noël ?",
     "aliases": [
       "Pudding de Noël"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Vin chaud",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle boisson mêle du vin chauffé à de la cannelle, des clous de girofle et des agrumes ?"
+    "hint": "Boisson servie fumante sur les marchés avec des agrumes et de la cannelle."
   },
   {
     "answer": "Lait de poule",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle boisson de fête mélange des œufs, du lait ou de la crème et du sucre ?",
+    "hint": "Boisson de fête sucrée, à base d’œufs et de crème.",
     "aliases": [
       "Eggnog"
     ]
@@ -453151,7 +453180,7 @@
     "answer": "Sucre d’orge",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle confiserie rayée de Noël a souvent la forme d’une canne ?",
+    "hint": "Cette confiserie rayée a souvent la forme d’une canne.",
     "aliases": [
       "Canne en sucre"
     ]
@@ -453160,7 +453189,7 @@
     "answer": "Treize desserts",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle tradition provençale prévoit une table de douceurs dont le nombre évoque les convives de la Cène ?",
+    "hint": "En Provence, autant de gourmandises sur la table que de convives à la Cène.",
     "aliases": [
       "13 desserts"
     ]
@@ -453169,19 +453198,20 @@
     "answer": "Pompe à l’huile",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel pain sucré à l’huile d’olive figure parmi les desserts de Noël en Provence ?"
+    "hint": "Quel pain sucré à l’huile d’olive figure parmi les desserts de Noël en Provence ?",
+    "archived": true
   },
   {
     "answer": "Chapon",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel coq castré est élevé pour donner une volaille de fête à chair tendre ?"
+    "hint": "Coq castré élevé pour sa chair tendre, servi aux fêtes."
   },
   {
     "answer": "Huître",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel coquillage à deux valves est souvent dégusté cru au réveillon ?",
+    "hint": "Coquillage à deux valves souvent dégusté cru au réveillon.",
     "aliases": [
       "Huitre"
     ]
@@ -453190,25 +453220,25 @@
     "answer": "Foie gras",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle spécialité à base de foie de canard ou d’oie se sert souvent en entrée au réveillon ?"
+    "hint": "Entrée du réveillon, à base de canard ou d’oie, servie en tranches."
   },
   {
     "answer": "Cannelle",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle épice issue d’une écorce parfume les sablés et le vin chaud ?"
+    "hint": "Écorce aromatique qui parfume les biscuits et les boissons chaudes."
   },
   {
     "answer": "Clou de girofle",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel bouton floral séché pique-t-on dans une orange pour fabriquer une pomme d’ambre ?"
+    "hint": "Bouton floral séché que l’on pique dans une orange pour la parfumer."
   },
   {
     "answer": "Maman, j’ai raté l’avion !",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel film de 1990 Kevin défend-il seul sa maison contre deux cambrioleurs ?",
+    "hint": "Kevin défend sa maison contre deux cambrioleurs dans cette comédie de 1990.",
     "aliases": [
       "Home Alone",
       "Maman j'ai raté l'avion"
@@ -453218,7 +453248,7 @@
     "answer": "Maman, j’ai encore raté l’avion !",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle suite Kevin se retrouve-t-il seul à New York ?",
+    "hint": "Dans la suite de 1992, Kevin se retrouve seul à New York.",
     "aliases": [
       "Home Alone 2",
       "Perdu dans New York"
@@ -453228,7 +453258,7 @@
     "answer": "La vie est belle",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film de Frank Capra montre à George Bailey ce que serait sa ville s’il n’avait jamais existé ?",
+    "hint": "Un ange montre à George Bailey ce que serait sa ville sans lui.",
     "aliases": [
       "It's a Wonderful Life",
       "La vie est belle de Capra"
@@ -453238,7 +453268,7 @@
     "answer": "Le Pôle express",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film d’animation de Robert Zemeckis emmène des enfants au pôle Nord en train ?",
+    "hint": "Dans ce film de Zemeckis, un train emporte des enfants vers le Grand Nord.",
     "aliases": [
       "The Polar Express"
     ]
@@ -453247,13 +453277,13 @@
     "answer": "Klaus",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel long métrage d’animation suit un facteur nommé Jesper dans une ville du Grand Nord ?"
+    "hint": "Un facteur et un fabricant de jouets se rencontrent dans une petite ville du Grand Nord."
   },
   {
     "answer": "L’Étrange Noël de monsieur Jack",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film en stop motion met en scène la rencontre entre Halloween et Noël ?",
+    "hint": "Le roi des citrouilles veut organiser le réveillon dans ce film en stop motion.",
     "aliases": [
       "The Nightmare Before Christmas",
       "L'étrange Noël de M. Jack"
@@ -453263,7 +453293,7 @@
     "answer": "Piège de cristal",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film suit John McClane dans un gratte-ciel le soir du réveillon ?",
+    "hint": "John McClane affronte une bande armée dans un gratte-ciel le soir du réveillon.",
     "aliases": [
       "Die Hard"
     ]
@@ -453272,19 +453302,19 @@
     "answer": "Le Père Noël est une ordure",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle comédie de la troupe du Splendid se déroule dans une permanence de SOS Détresse Amitié ?"
+    "hint": "La troupe du Splendid passe le réveillon à la permanence de SOS Détresse Amitié."
   },
   {
     "answer": "Love Actually",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle comédie romantique chorale de Richard Curtis les histoires londoniennes convergent-elles vers Noël ?"
+    "hint": "Richard Curtis croise plusieurs histoires d’amour à Londres à l’approche des fêtes."
   },
   {
     "answer": "Les Muppets chantent Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel film Kermit incarne-t-il Bob Cratchit face au Scrooge de Michael Caine ?",
+    "hint": "Kermit et Michael Caine jouent ensemble dans cette adaptation de Dickens.",
     "aliases": [
       "The Muppet Christmas Carol"
     ]
@@ -453293,13 +453323,13 @@
     "answer": "Tokyo Godfathers",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film d’animation de Satoshi Kon suit trois personnes sans abri ayant trouvé un bébé la veille de Noël ?"
+    "hint": "Trois sans-abri trouvent un bébé à Tokyo la veille de la fête."
   },
   {
     "answer": "Le Miracle sur la 34e rue",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel film de 1947 met en scène un Père Noël de grand magasin dont l’identité est examinée par la justice ?",
+    "hint": "Dans ce film de 1947, un tribunal doit se prononcer sur l’identité d’un Père Noël.",
     "aliases": [
       "Miracle on 34th Street",
       "Le Miracle de la 34e rue"
@@ -453309,7 +453339,7 @@
     "answer": "La Course au jouet",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle comédie Arnold Schwarzenegger cherche-t-il désespérément une figurine de Turbo Man ?",
+    "hint": "Arnold Schwarzenegger y cherche coûte que coûte une figurine de Turbo Man.",
     "aliases": [
       "Jingle All the Way"
     ]
@@ -453318,7 +453348,7 @@
     "answer": "Le Drôle de Noël de Scrooge",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle adaptation animée par capture de mouvement Jim Carrey joue-t-il le vieil avare imaginé par Dickens ?",
+    "hint": "Dans cette adaptation de Dickens par Robert Zemeckis, Jim Carrey joue plusieurs personnages.",
     "aliases": [
       "A Christmas Carol 2009"
     ]
@@ -453327,7 +453357,7 @@
     "answer": "Elfe",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel film Will Ferrell incarne-t-il Buddy, élevé parmi les assistants du Père Noël ?",
+    "hint": "Will Ferrell joue Buddy, un humain élevé au milieu des lutins.",
     "aliases": [
       "Elf"
     ]
@@ -453336,13 +453366,13 @@
     "answer": "Gremlins",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel film de Joe Dante le cadeau de Billy s’appelle-t-il Gizmo ?"
+    "hint": "Dans cette comédie horrifique de Joe Dante, Billy reçoit la petite créature Gizmo."
   },
   {
     "answer": "Le Sapin a les boules",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle comédie Clark Griswold couvre-t-il sa maison de décorations lumineuses ?",
+    "hint": "Clark Griswold couvre sa maison de lumières dans cette comédie du réveillon.",
     "aliases": [
       "Christmas Vacation"
     ]
@@ -453354,7 +453384,8 @@
     "hint": "Quel film américain suit le jeune Ralphie, qui rêve d’un modèle précis de carabine à air pour Noël ?",
     "aliases": [
       "Une histoire de Noël"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Un Noël de Charlie Brown",
@@ -453363,7 +453394,8 @@
     "hint": "Dans quel spécial animé de 1965 Charlie Brown choisit-il un petit sapin chétif ?",
     "aliases": [
       "A Charlie Brown Christmas"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Noël chez les Simpson",
@@ -453372,13 +453404,14 @@
     "hint": "Dans quel premier épisode diffusé de la série les Simpson adoptent-ils Petit Papa Noël ?",
     "aliases": [
       "Simpsons Roasting on an Open Fire"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Super Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel film Tim Allen endosse-t-il malgré lui le rôle du Père Noël ?",
+    "hint": "Tim Allen endosse le rôle du Père Noël après un accident de traîneau.",
     "aliases": [
       "The Santa Clause"
     ]
@@ -453387,13 +453420,13 @@
     "answer": "Vive le vent",
     "theme": "noel",
     "wiki": "",
-    "hint": "Sous quel titre français connaît-on la chanson anglophone Jingle Bells ?"
+    "hint": "La version française de Jingle Bells."
   },
   {
     "answer": "Jingle Bells",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant de James Lord Pierpont évoque une promenade en traîneau à grelots ?",
+    "hint": "Le chant de James Lord Pierpont qui évoque une promenade en traîneau à grelots.",
     "aliases": [
       "One Horse Open Sleigh"
     ]
@@ -453402,7 +453435,7 @@
     "answer": "Douce nuit",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant de Noël créé en Autriche porte en allemand le titre Stille Nacht ?",
+    "hint": "Chant de Noël créé en Autriche et souvent repris à voix basse.",
     "aliases": [
       "Stille Nacht",
       "Silent Night"
@@ -453412,7 +453445,7 @@
     "answer": "Mon beau sapin",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant français est adapté de la chanson allemande O Tannenbaum ?",
+    "hint": "Dans ce chant, on admire un arbre qui reste vert en hiver.",
     "aliases": [
       "O Tannenbaum"
     ]
@@ -453421,19 +453454,19 @@
     "answer": "Il est né le divin enfant",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel cantique français invite à jouer du hautbois et à faire résonner la musette ?"
+    "hint": "Dans ce cantique, on joue du hautbois et on fait résonner la musette."
   },
   {
     "answer": "Les Anges dans nos campagnes",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant français comporte le refrain latin « Gloria in excelsis Deo » ?"
+    "hint": "Ce chant français a pour refrain latin Gloria in excelsis Deo."
   },
   {
     "answer": "Minuit, chrétiens",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel cantique d’Adolphe Adam est connu en anglais sous le titre O Holy Night ?",
+    "hint": "Un cantique d’Adolphe Adam qui évoque la naissance du Christ.",
     "aliases": [
       "O Holy Night"
     ]
@@ -453442,13 +453475,13 @@
     "answer": "Petit Papa Noël",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant enregistré par Tino Rossi demande de ne pas oublier le petit soulier ?"
+    "hint": "Tino Rossi y demande qu’on n’oublie pas son petit soulier."
   },
   {
     "answer": "Noël blanc",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel nom français porte la chanson White Christmas popularisée par Bing Crosby ?",
+    "hint": "Titre français de la chanson de Bing Crosby qui rêve de neige.",
     "aliases": [
       "White Christmas"
     ]
@@ -453457,26 +453490,27 @@
     "answer": "Last Christmas",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel titre de Wham! raconte un cœur offert à Noël puis aussitôt déçu ?"
+    "hint": "Dans ce tube de Wham!, le narrateur a offert son cœur pendant les fêtes."
   },
   {
     "answer": "All I Want for Christmas Is You",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel tube de Mariah Carey place la personne aimée au-dessus de tous les cadeaux ?"
+    "hint": "Ce tube de Mariah Carey dit qu’une personne vaut tous les cadeaux."
   },
   {
     "answer": "Feliz Navidad",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant bilingue espagnol et anglais a été lancé par José Feliciano ?"
+    "hint": "José Feliciano chante ses vœux en espagnol et en anglais."
   },
   {
-    "answer": "Happy Xmas (War Is Over)",
+    "answer": "Happy Xmas",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle chanson de John Lennon et Yoko Ono associe Noël à un message de paix ?",
+    "hint": "John Lennon et Yoko Ono associent les fêtes à un message de paix.",
     "aliases": [
+      "Happy Xmas (War Is Over)",
       "Happy Christmas War Is Over"
     ]
   },
@@ -453484,19 +453518,21 @@
     "answer": "We Wish You a Merry Christmas",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant traditionnel anglais souhaite à la fois un joyeux Noël et une bonne année ?"
+    "hint": "Quel chant traditionnel anglais souhaite à la fois un joyeux Noël et une bonne année ?",
+    "archived": true
   },
   {
     "answer": "Deck the Halls",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant anglophone reprend un air traditionnel gallois avec de nombreux « fa la la » ?"
+    "hint": "Quel chant anglophone reprend un air traditionnel gallois avec de nombreux « fa la la » ?",
+    "archived": true
   },
   {
     "answer": "Carol of the Bells",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel chant à quatre notes répétées adapte le morceau ukrainien Chtchedryk ?",
+    "hint": "Un air ukrainien adapté en chant anglophone, avec un motif de quatre notes.",
     "aliases": [
       "Shchedryk",
       "Chtchedryk"
@@ -453506,7 +453542,7 @@
     "answer": "Casse-Noisette de Tchaïkovski",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel ballet de Noël comporte la Danse de la fée Dragée ?",
+    "hint": "Le ballet où l’on entend la Danse de la fée Dragée.",
     "aliases": [
       "Casse-Noisette"
     ]
@@ -453515,7 +453551,7 @@
     "answer": "Le Messie",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel oratorio de Haendel, souvent joué autour de Noël, contient le célèbre Hallelujah ?",
+    "hint": "Oratorio de Haendel qui contient le chœur Hallelujah.",
     "aliases": [
       "Messiah"
     ]
@@ -453527,31 +453563,32 @@
     "hint": "Quel chant de John Henry Hopkins Jr. est consacré aux trois visiteurs venus d’Orient ?",
     "aliases": [
       "We Three Kings of Orient Are"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Rovaniemi",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle ville de Laponie finlandaise abrite le village touristique du Père Noël ?"
+    "hint": "Une ville de Finlande abrite le village touristique du Père Noël."
   },
   {
     "answer": "Laponie",
     "theme": "noel",
     "wiki": "",
-    "hint": "Comment appelle-t-on cette région du nord de la Scandinavie associée aux rennes et aux voyages de Noël ?"
+    "hint": "Région du grand nord de la Finlande et de ses voisins, connue pour ses rennes."
   },
   {
     "answer": "Pôle Nord",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans de nombreux contes anglophones, où se trouve l’atelier du Père Noël ?"
+    "hint": "C’est là que se trouve l’atelier du Père Noël dans bien des contes."
   },
   {
     "answer": "Bethléem",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quelle ville les récits bibliques situent-ils la naissance de Jésus ?",
+    "hint": "Ville où les récits bibliques situent la naissance de Jésus.",
     "aliases": [
       "Bethlehem"
     ]
@@ -453560,7 +453597,7 @@
     "answer": "Strasbourg",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quelle ville alsacienne accueille le Christkindelsmärik ?"
+    "hint": "La capitale alsacienne où se tient le marché historique du Christkindelsmärik."
   },
   {
     "answer": "Oberndorf",
@@ -453569,7 +453606,8 @@
     "hint": "Dans quelle localité autrichienne Douce nuit a-t-il été chanté pour la première fois en 1818 ?",
     "aliases": [
       "Oberndorf bei Salzburg"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Arbre du Rockefeller Center",
@@ -453578,19 +453616,21 @@
     "hint": "Quel grand sapin est illuminé chaque année sur une place célèbre de New York ?",
     "aliases": [
       "Sapin du Rockefeller Center"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Étoile de Bethléem",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel astre guide les Rois mages dans le récit de la Nativité ?"
+    "hint": "Quel astre guide les Rois mages dans le récit de la Nativité ?",
+    "archived": true
   },
   {
     "answer": "Flocon de neige",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel petit cristal de glace descend du ciel, avec généralement une symétrie à six branches ?",
+    "hint": "Petit cristal de glace, souvent à six branches, qui tombe du ciel.",
     "aliases": [
       "Flocon"
     ]
@@ -453599,7 +453639,7 @@
     "answer": "Traîneau",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel véhicule monté sur des patins glisse sur la neige ?",
+    "hint": "Véhicule à patins qui glisse sur la neige.",
     "aliases": [
       "Traineau"
     ]
@@ -453608,27 +453648,28 @@
     "answer": "Renne",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel cervidé nordique est aussi appelé caribou en Amérique du Nord ?"
+    "hint": "Le cervidé que l’on appelle aussi caribou."
   },
   {
     "answer": "Solstice d’hiver",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel événement astronomique de décembre correspond à la journée la plus courte dans l’hémisphère Nord ?"
+    "hint": "La nuit la plus longue de l’année dans l’hémisphère Nord."
   },
   {
     "answer": "Noël orthodoxe",
     "theme": "noel",
     "wiki": "",
-    "hint": "Comment désigne-t-on la célébration du 7 janvier dans les Églises qui suivent encore le calendrier julien pour cette fête ?"
+    "hint": "Comment désigne-t-on la célébration du 7 janvier dans les Églises qui suivent encore le calendrier julien pour cette fête ?",
+    "archived": true
   },
   {
-    "answer": "Animal Crossing: New Horizons",
+    "answer": "Animal Crossing",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel jeu de Nintendo aide-t-on un renne à distribuer des cadeaux aux habitants d’une île le 24 décembre ?",
+    "hint": "Dans ce jeu Nintendo, on livre des cadeaux aux habitants de son île le 24 décembre.",
     "aliases": [
-      "Animal Crossing"
+      "Animal Crossing: New Horizons"
     ]
   },
   {
@@ -453638,7 +453679,8 @@
     "hint": "Quel renne d’Animal Crossing reçoit un coup de main pour livrer les cadeaux pendant Toy Day ?",
     "aliases": [
       "Rodolphe"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Jour des cadeaux",
@@ -453647,13 +453689,14 @@
     "hint": "Quel nom français porte Toy Day, la fête du 24 décembre dans Animal Crossing ?",
     "aliases": [
       "Toy Day"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Stardew Valley",
     "theme": "noel",
     "wiki": "",
-    "hint": "Dans quel jeu de ferme se déroule le festival Feast of the Winter Star, avec un cadeau à offrir en secret ?"
+    "hint": "Jeu de ferme où l’on s’échange des cadeaux à la Fête de l’Étoile hivernale."
   },
   {
     "answer": "Fête de l’Étoile hivernale",
@@ -453663,13 +453706,14 @@
     "aliases": [
       "Feast of the Winter Star",
       "Fête de l'étoile de l'hiver"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Cadoizo",
     "theme": "noel",
     "wiki": "",
-    "hint": "Quel Pokémon rouge et blanc de type Glace et Vol est classé dans la catégorie Livraison ?",
+    "hint": "Pokémon rouge et blanc de type Glace et Vol, connu pour ses livraisons.",
     "aliases": [
       "Delibird"
     ]
@@ -453682,7 +453726,8 @@
     "aliases": [
       "Fête du Voile d'hiver",
       "Winter Veil"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Père Hiver",
@@ -453692,7 +453737,8 @@
     "aliases": [
       "Grand-père Hiver",
       "Greatfather Winter"
-    ]
+    ],
+    "archived": true
   },
   {
     "answer": "Sapin de Noël",
@@ -453732,7 +453778,8 @@
       "aliases": [
         "Guirlande électrique"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Boule de Noël",
@@ -453752,7 +453799,8 @@
         "Ruban cadeau",
         "Papier cadeau"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Cimier de sapin",
@@ -453769,7 +453817,8 @@
       "aliases": [
         "Cimier"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Couronne de l’Avent",
@@ -453789,7 +453838,8 @@
         "Ange de Noël",
         "Poinsettia"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Couronne de porte",
@@ -453809,7 +453859,8 @@
         "Papier cadeau",
         "Chaussette de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Crèche de Noël",
@@ -453846,7 +453897,8 @@
       "aliases": [
         "Santon"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Boule à neige",
@@ -453866,7 +453918,8 @@
         "Chaussette de Noël",
         "Village de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Casse-noisette",
@@ -453900,7 +453953,8 @@
         "Houx",
         "Gui"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Poinsettia",
@@ -453920,7 +453974,8 @@
         "Village de Noël",
         "Bougie de l’Avent"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Houx",
@@ -453950,9 +454005,9 @@
       "answer": "Gui",
       "options": [
         "Gui",
-        "Poinsettia",
-        "Houx",
-        "Lierre"
+        "Le houx",
+        "L’églantier",
+        "Le pyracantha"
       ]
     }
   },
@@ -453974,7 +454029,8 @@
         "Bougie de l’Avent",
         "Sapin de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Marron glacé",
@@ -454008,7 +454064,8 @@
         "Gui",
         "Lierre"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Papier cadeau",
@@ -454028,7 +454085,8 @@
         "Sapin de Noël",
         "Guirlande lumineuse"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Chaussette de Noël",
@@ -454045,7 +454103,8 @@
       "aliases": [
         "Bas de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Village de Noël",
@@ -454065,7 +454124,8 @@
         "Lierre",
         "Marron glacé"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Bougie de l’Avent",
@@ -454085,7 +454145,8 @@
         "Guirlande lumineuse",
         "Boule de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Réveillon de Noël",
@@ -454099,7 +454160,8 @@
       "type": "write",
       "prompt": "Quel repas festif se déroule le soir du 24 décembre ?",
       "answer": "Réveillon de Noël"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Calendrier de l’Avent",
@@ -454119,7 +454181,8 @@
         "Marché de Noël",
         "Christkindelsmärik"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Messe de minuit",
@@ -454139,7 +454202,8 @@
         "Boxing Day",
         "Las Posadas"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Marché de Noël",
@@ -454153,7 +454217,8 @@
       "type": "write",
       "prompt": "Quel rassemblement hivernal de chalets propose des décorations, des douceurs et des boissons chaudes ?",
       "answer": "Marché de Noël"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Christkindelsmärik",
@@ -454176,7 +454241,8 @@
       "aliases": [
         "Christkindelmarik"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Échange de cadeaux",
@@ -454196,7 +454262,8 @@
         "Chausson au pied du sapin",
         "Cracker de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Père Noël secret",
@@ -454213,7 +454280,8 @@
       "aliases": [
         "Secret Santa"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Pull moche de Noël",
@@ -454236,7 +454304,8 @@
       "aliases": [
         "Pull de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Carte de vœux",
@@ -454256,7 +454325,8 @@
         "Réveillon de Noël",
         "Calendrier de l’Avent"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Chants de Noël",
@@ -454270,7 +454340,8 @@
       "type": "write",
       "prompt": "Que viennent parfois entonner de petits groupes en allant de porte en porte ?",
       "answer": "Chants de Noël"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Boxing Day",
@@ -454286,9 +454357,9 @@
       "answer": "Boxing Day",
       "options": [
         "Boxing Day",
-        "Chausson au pied du sapin",
-        "Cracker de Noël",
-        "Jour de l’Épiphanie"
+        "Twelfth Night",
+        "New Year’s Eve",
+        "Burns Night"
       ],
       "aliases": [
         "Jour des boîtes"
@@ -454309,9 +454380,9 @@
       "answer": "Las Posadas",
       "options": [
         "Las Posadas",
-        "Marché de Noël",
-        "Christkindelsmärik",
-        "Échange de cadeaux"
+        "La Noche de Rábanos",
+        "Las Fallas",
+        "El Día de Reyes"
       ],
       "aliases": [
         "Posadas"
@@ -454334,7 +454405,8 @@
         "Sainte Lucie",
         "Lucia"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Tió de Nadal",
@@ -454346,13 +454418,13 @@
       "category": "noel",
       "family": "noel26:answer:tiodenadal",
       "type": "qcm",
-      "prompt": "Quelle bûche catalane à visage souriant donne symboliquement des friandises aux enfants ?",
+      "prompt": "Dans la tradition catalane, quel objet est censé donner des friandises aux enfants ?",
       "answer": "Tió de Nadal",
       "options": [
         "Tió de Nadal",
-        "Réveillon de Noël",
-        "Calendrier de l’Avent",
-        "Messe de minuit"
+        "Un éventail de papier",
+        "Une étoile de paille",
+        "Un panier en osier"
       ],
       "aliases": [
         "Caga Tió",
@@ -454378,7 +454450,8 @@
         "Carte de vœux",
         "Chants de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Cracker de Noël",
@@ -454395,7 +454468,8 @@
       "aliases": [
         "Christmas cracker"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Jour de l’Épiphanie",
@@ -454415,7 +454489,8 @@
         "Échange de cadeaux",
         "Père Noël secret"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Galette des rois",
@@ -454435,7 +454510,8 @@
         "Sainte-Lucie",
         "Tió de Nadal"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Père Noël",
@@ -454452,7 +454528,8 @@
       "aliases": [
         "Santa Claus"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Mère Noël",
@@ -454475,7 +454552,8 @@
       "aliases": [
         "Madame Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Lutins de Noël",
@@ -454498,7 +454576,8 @@
       "aliases": [
         "Lutins"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Rodolphe le renne au nez rouge",
@@ -454516,7 +454595,8 @@
         "Rodolphe",
         "Rudolph"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Saint Nicolas",
@@ -454532,9 +454612,9 @@
       "answer": "Saint Nicolas",
       "options": [
         "Saint Nicolas",
-        "Joulupukki",
-        "Olentzero",
-        "Ebenezer Scrooge"
+        "Saint Martin",
+        "Saint Antoine",
+        "Saint Étienne"
       ]
     }
   },
@@ -454556,7 +454636,8 @@
         "Un chant de Noël",
         "Jack Skellington"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Krampus",
@@ -454586,9 +454667,9 @@
       "answer": "La Befana",
       "options": [
         "La Befana",
-        "Joulupukki",
-        "Olentzero",
-        "Ebenezer Scrooge"
+        "Sainte-Lucie",
+        "Mère Noël",
+        "La Reine des neiges"
       ],
       "aliases": [
         "Befana"
@@ -454613,7 +454694,8 @@
         "Un chant de Noël",
         "Jack Skellington"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Olentzero",
@@ -454646,9 +454728,9 @@
       "answer": "Ebenezer Scrooge",
       "options": [
         "Ebenezer Scrooge",
-        "La Befana",
-        "Joulupukki",
-        "Olentzero"
+        "Jacob Marley",
+        "Bob Cratchit",
+        "Fezziwig"
       ],
       "aliases": [
         "Scrooge"
@@ -454669,9 +454751,9 @@
       "answer": "Tiny Tim",
       "options": [
         "Tiny Tim",
-        "La Reine des neiges",
-        "Un chant de Noël",
-        "Jack Skellington"
+        "Peter Cratchit",
+        "Fred",
+        "Jacob Marley"
       ],
       "aliases": [
         "Tim Cratchit"
@@ -454690,7 +454772,8 @@
       "type": "write",
       "prompt": "Comment s’appelle l’employé d’Ebenezer Scrooge dans le conte de Noël de Dickens ?",
       "answer": "Bob Cratchit"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Fantôme des Noëls passés",
@@ -454706,9 +454789,9 @@
       "answer": "Fantôme des Noëls passés",
       "options": [
         "Fantôme des Noëls passés",
-        "La Befana",
-        "Joulupukki",
-        "Olentzero"
+        "Fantôme du Noël présent",
+        "Fantôme des Noëls à venir",
+        "Jacob Marley"
       ],
       "aliases": [
         "Esprit des Noëls passés"
@@ -454729,9 +454812,9 @@
       "answer": "La Petite Fille aux allumettes",
       "options": [
         "La Petite Fille aux allumettes",
-        "La Reine des neiges",
-        "Un chant de Noël",
-        "Jack Skellington"
+        "Le Vilain Petit Canard",
+        "Les Cygnes sauvages",
+        "Le Sapin"
       ]
     }
   },
@@ -454766,9 +454849,9 @@
       "answer": "Un chant de Noël",
       "options": [
         "Un chant de Noël",
-        "La Befana",
-        "Joulupukki",
-        "Olentzero"
+        "Les Cloches",
+        "Le Grillon du foyer",
+        "David Copperfield"
       ],
       "aliases": [
         "A Christmas Carol",
@@ -454790,9 +454873,9 @@
       "answer": "Jack Skellington",
       "options": [
         "Jack Skellington",
-        "La Petite Fille aux allumettes",
-        "La Reine des neiges",
-        "Un chant de Noël"
+        "Oogie Boogie",
+        "Le maire d’Halloween",
+        "Le docteur Finkelstein"
       ],
       "aliases": [
         "Jack"
@@ -454814,7 +454897,8 @@
       "aliases": [
         "Grinch"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Kevin McCallister",
@@ -454830,9 +454914,9 @@
       "answer": "Kevin McCallister",
       "options": [
         "Kevin McCallister",
-        "La Befana",
-        "Joulupukki",
-        "Olentzero"
+        "Buzz McCallister",
+        "Fuller McCallister",
+        "Jeff McCallister"
       ],
       "aliases": [
         "Kevin"
@@ -454853,9 +454937,9 @@
       "answer": "Kris Kringle",
       "options": [
         "Kris Kringle",
-        "La Petite Fille aux allumettes",
-        "La Reine des neiges",
-        "Un chant de Noël"
+        "Fred Gailey",
+        "Alfred",
+        "Granville Sawyer"
       ]
     }
   },
@@ -454871,7 +454955,8 @@
       "type": "write",
       "prompt": "Quelle silhouette d’hiver porte parfois une écharpe et une carotte à la place du nez ?",
       "answer": "Bonhomme de neige"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Bûche de Noël",
@@ -454887,9 +454972,9 @@
       "answer": "Bûche de Noël",
       "options": [
         "Bûche de Noël",
-        "Vin chaud",
-        "Lait de poule",
-        "Sucre d’orge"
+        "Un roulé au citron",
+        "Un kouglof",
+        "Une charlotte aux poires"
       ],
       "aliases": [
         "Bûche"
@@ -454910,9 +454995,9 @@
       "answer": "Dinde aux marrons",
       "options": [
         "Dinde aux marrons",
-        "Foie gras",
-        "Cannelle",
-        "Clou de girofle"
+        "Oie aux pommes",
+        "Chapon aux morilles",
+        "Canard à l’orange"
       ]
     }
   },
@@ -454928,7 +455013,8 @@
       "type": "write",
       "prompt": "Quel gâteau parfumé au miel et aux épices sert aussi à faire des maisonnettes ?",
       "answer": "Pain d’épices"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Sablé de Noël",
@@ -454944,9 +455030,9 @@
       "answer": "Sablé de Noël",
       "options": [
         "Sablé de Noël",
-        "Mince pie",
-        "Christmas pudding",
-        "Vin chaud"
+        "Une tuile aux amandes",
+        "Un macaron",
+        "Un financier"
       ]
     }
   },
@@ -454964,9 +455050,9 @@
       "answer": "Bredele",
       "options": [
         "Bredele",
-        "Chapon",
-        "Huître",
-        "Foie gras"
+        "Mannele",
+        "Kouglof",
+        "Langhopf"
       ],
       "aliases": [
         "Bredle",
@@ -455005,9 +455091,9 @@
       "answer": "Mannele",
       "options": [
         "Mannele",
-        "Turrón",
-        "Joulutorttu",
-        "Mince pie"
+        "Bredele",
+        "Kouglof",
+        "Stollen"
       ],
       "aliases": [
         "Mannala"
@@ -455028,9 +455114,9 @@
       "answer": "Stollen",
       "options": [
         "Stollen",
-        "Treize desserts",
-        "Pompe à l’huile",
-        "Chapon"
+        "Pandoro",
+        "Panettone",
+        "Kouglof"
       ],
       "aliases": [
         "Christstollen"
@@ -455065,9 +455151,9 @@
       "answer": "Pandoro",
       "options": [
         "Pandoro",
-        "Stollen",
         "Panettone",
-        "Turrón"
+        "Stollen",
+        "Kouglof"
       ]
     }
   },
@@ -455085,9 +455171,9 @@
       "answer": "Turrón",
       "options": [
         "Turrón",
-        "Lait de poule",
-        "Sucre d’orge",
-        "Treize desserts"
+        "Massepain",
+        "Caramel mou",
+        "Pâte de coing"
       ],
       "aliases": [
         "Touron"
@@ -455122,9 +455208,9 @@
       "answer": "Mince pie",
       "options": [
         "Mince pie",
-        "Kouglof",
-        "Mannele",
-        "Stollen"
+        "Bakewell tart",
+        "Treacle tart",
+        "Apple turnover"
       ],
       "aliases": [
         "Mince pies"
@@ -455145,9 +455231,9 @@
       "answer": "Christmas pudding",
       "options": [
         "Christmas pudding",
-        "Mince pie",
-        "Vin chaud",
-        "Lait de poule"
+        "Fruitcake",
+        "Bread and butter pudding",
+        "Sticky toffee pudding"
       ],
       "aliases": [
         "Pudding de Noël"
@@ -455166,7 +455252,8 @@
       "type": "write",
       "prompt": "Quelle boisson mêle du vin chauffé à de la cannelle, des clous de girofle et des agrumes ?",
       "answer": "Vin chaud"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Lait de poule",
@@ -455182,9 +455269,9 @@
       "answer": "Lait de poule",
       "options": [
         "Lait de poule",
-        "Sablé de Noël",
-        "Bredele",
-        "Kouglof"
+        "Wassail",
+        "Chocolat viennois",
+        "Cidre chaud"
       ],
       "aliases": [
         "Eggnog"
@@ -455205,9 +455292,9 @@
       "answer": "Sucre d’orge",
       "options": [
         "Sucre d’orge",
-        "Turrón",
-        "Joulutorttu",
-        "Mince pie"
+        "Berlingot",
+        "Praline rose",
+        "Calisson"
       ],
       "aliases": [
         "Canne en sucre"
@@ -455229,7 +455316,8 @@
       "aliases": [
         "13 desserts"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Pompe à l’huile",
@@ -455245,9 +455333,9 @@
       "answer": "Pompe à l’huile",
       "options": [
         "Pompe à l’huile",
-        "Dinde aux marrons",
-        "Pain d’épices",
-        "Sablé de Noël"
+        "Fougasse salée",
+        "Tarte tropézienne",
+        "Brioche vendéenne"
       ]
     }
   },
@@ -455265,9 +455353,9 @@
       "answer": "Chapon",
       "options": [
         "Chapon",
-        "Panettone",
-        "Pandoro",
-        "Turrón"
+        "Poularde",
+        "Pintade",
+        "Dinde"
       ]
     }
   },
@@ -455286,7 +455374,8 @@
       "aliases": [
         "Huitre"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Foie gras",
@@ -455306,7 +455395,8 @@
         "Bûche de Noël",
         "Dinde aux marrons"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Cannelle",
@@ -455322,9 +455412,9 @@
       "answer": "Cannelle",
       "options": [
         "Cannelle",
-        "Mannele",
-        "Stollen",
-        "Panettone"
+        "Cardamome",
+        "Muscade",
+        "Anis étoilé"
       ]
     }
   },
@@ -455340,7 +455430,8 @@
       "type": "write",
       "prompt": "Quel bouton floral séché pique-t-on dans une orange pour fabriquer une pomme d’ambre ?",
       "answer": "Clou de girofle"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Maman, j’ai raté l’avion !",
@@ -455356,9 +455447,9 @@
       "answer": "Maman, j’ai raté l’avion !",
       "options": [
         "Maman, j’ai raté l’avion !",
-        "Le Sapin a les boules",
-        "A Christmas Story",
-        "Un Noël de Charlie Brown"
+        "Maman, j’ai encore raté l’avion !",
+        "La Course au jouet",
+        "Le Sapin a les boules"
       ],
       "aliases": [
         "Home Alone",
@@ -455380,9 +455471,9 @@
       "answer": "Maman, j’ai encore raté l’avion !",
       "options": [
         "Maman, j’ai encore raté l’avion !",
-        "Le Pôle express",
-        "Klaus",
-        "L’Étrange Noël de monsieur Jack"
+        "Super Noël",
+        "Maman, j’ai raté l’avion !",
+        "Le Sapin a les boules"
       ],
       "aliases": [
         "Home Alone 2",
@@ -455406,7 +455497,8 @@
         "It's a Wonderful Life",
         "La vie est belle de Capra"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Le Pôle express",
@@ -455422,9 +455514,9 @@
       "answer": "Le Pôle express",
       "options": [
         "Le Pôle express",
-        "A Christmas Story",
-        "Un Noël de Charlie Brown",
-        "Noël chez les Simpson"
+        "Klaus",
+        "Le Drôle de Noël de Scrooge",
+        "Mission : Noël"
       ],
       "aliases": [
         "The Polar Express"
@@ -455446,8 +455538,8 @@
       "options": [
         "Klaus",
         "Le Pôle express",
-        "L’Étrange Noël de monsieur Jack",
-        "Piège de cristal"
+        "Mission : Noël",
+        "Le Drôle de Noël de Scrooge"
       ]
     }
   },
@@ -455467,7 +455559,8 @@
         "The Nightmare Before Christmas",
         "L'étrange Noël de M. Jack"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Piège de cristal",
@@ -455483,9 +455576,9 @@
       "answer": "Piège de cristal",
       "options": [
         "Piège de cristal",
-        "Un Noël de Charlie Brown",
-        "Noël chez les Simpson",
-        "Super Noël"
+        "58 minutes pour vivre",
+        "L’Arme fatale",
+        "Une journée en enfer"
       ],
       "aliases": [
         "Die Hard"
@@ -455506,9 +455599,9 @@
       "answer": "Le Père Noël est une ordure",
       "options": [
         "Le Père Noël est une ordure",
-        "Klaus",
-        "L’Étrange Noël de monsieur Jack",
-        "Piège de cristal"
+        "Les Bronzés font du ski",
+        "Papy fait de la résistance",
+        "Les Bronzés"
       ]
     }
   },
@@ -455524,7 +455617,8 @@
       "type": "write",
       "prompt": "Dans quelle comédie romantique chorale de Richard Curtis les histoires londoniennes convergent-elles vers Noël ?",
       "answer": "Love Actually"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Les Muppets chantent Noël",
@@ -455540,9 +455634,9 @@
       "answer": "Les Muppets chantent Noël",
       "options": [
         "Les Muppets chantent Noël",
-        "Noël chez les Simpson",
-        "Super Noël",
-        "Maman, j’ai raté l’avion !"
+        "Fantômes en fête",
+        "Le Drôle de Noël de Scrooge",
+        "Le Noël de Mickey"
       ],
       "aliases": [
         "The Muppet Christmas Carol"
@@ -455563,9 +455657,9 @@
       "answer": "Tokyo Godfathers",
       "options": [
         "Tokyo Godfathers",
-        "L’Étrange Noël de monsieur Jack",
-        "Piège de cristal",
-        "Le Père Noël est une ordure"
+        "Perfect Blue",
+        "Millennium Actress",
+        "Paprika"
       ]
     }
   },
@@ -455585,7 +455679,8 @@
         "Miracle on 34th Street",
         "Le Miracle de la 34e rue"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "La Course au jouet",
@@ -455602,8 +455697,8 @@
       "options": [
         "La Course au jouet",
         "Super Noël",
-        "Maman, j’ai raté l’avion !",
-        "Maman, j’ai encore raté l’avion !"
+        "Elfe",
+        "Le Sapin a les boules"
       ],
       "aliases": [
         "Jingle All the Way"
@@ -455624,9 +455719,9 @@
       "answer": "Le Drôle de Noël de Scrooge",
       "options": [
         "Le Drôle de Noël de Scrooge",
-        "Piège de cristal",
-        "Le Père Noël est une ordure",
-        "Love Actually"
+        "Le Pôle express",
+        "Les Muppets chantent Noël",
+        "Fantômes en fête"
       ],
       "aliases": [
         "A Christmas Carol 2009"
@@ -455648,7 +455743,8 @@
       "aliases": [
         "Elf"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Gremlins",
@@ -455664,9 +455760,9 @@
       "answer": "Gremlins",
       "options": [
         "Gremlins",
-        "Maman, j’ai raté l’avion !",
-        "Maman, j’ai encore raté l’avion !",
-        "La vie est belle"
+        "Gremlins 2",
+        "Critters",
+        "Les Goonies"
       ]
     }
   },
@@ -455684,9 +455780,9 @@
       "answer": "Le Sapin a les boules",
       "options": [
         "Le Sapin a les boules",
-        "Le Père Noël est une ordure",
-        "Love Actually",
-        "Les Muppets chantent Noël"
+        "Super Noël",
+        "La Course au jouet",
+        "Maman, j’ai raté l’avion !"
       ],
       "aliases": [
         "Christmas Vacation"
@@ -455708,7 +455804,8 @@
       "aliases": [
         "Une histoire de Noël"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Un Noël de Charlie Brown",
@@ -455724,9 +455821,9 @@
       "answer": "Un Noël de Charlie Brown",
       "options": [
         "Un Noël de Charlie Brown",
-        "Maman, j’ai encore raté l’avion !",
-        "La vie est belle",
-        "Le Pôle express"
+        "Le Noël de Mickey",
+        "Le Grinch",
+        "Les Muppets chantent Noël"
       ],
       "aliases": [
         "A Charlie Brown Christmas"
@@ -455747,9 +455844,9 @@
       "answer": "Noël chez les Simpson",
       "options": [
         "Noël chez les Simpson",
-        "Love Actually",
-        "Les Muppets chantent Noël",
-        "Tokyo Godfathers"
+        "Marge perd la boule",
+        "Bart le génie",
+        "L’Abominable Homme des bois"
       ],
       "aliases": [
         "Simpsons Roasting on an Open Fire"
@@ -455771,7 +455868,8 @@
       "aliases": [
         "The Santa Clause"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Vive le vent",
@@ -455787,8 +455885,8 @@
       "answer": "Vive le vent",
       "options": [
         "Vive le vent",
-        "Les Anges dans nos campagnes",
-        "Minuit, chrétiens",
+        "Mon beau sapin",
+        "Douce nuit",
         "Petit Papa Noël"
       ]
     }
@@ -455807,9 +455905,9 @@
       "answer": "Jingle Bells",
       "options": [
         "Jingle Bells",
-        "Happy Xmas (War Is Over)",
-        "We Wish You a Merry Christmas",
-        "Deck the Halls"
+        "Deck the Halls",
+        "Joy to the World",
+        "Carol of the Bells"
       ],
       "aliases": [
         "One Horse Open Sleigh"
@@ -455832,7 +455930,8 @@
         "Stille Nacht",
         "Silent Night"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Mon beau sapin",
@@ -455848,9 +455947,9 @@
       "answer": "Mon beau sapin",
       "options": [
         "Mon beau sapin",
-        "Noël blanc",
-        "Last Christmas",
-        "All I Want for Christmas Is You"
+        "Douce nuit",
+        "Vive le vent",
+        "Noël blanc"
       ],
       "aliases": [
         "O Tannenbaum"
@@ -455871,9 +455970,9 @@
       "answer": "Il est né le divin enfant",
       "options": [
         "Il est né le divin enfant",
-        "Carol of the Bells",
-        "Casse-Noisette de Tchaïkovski",
-        "Le Messie"
+        "Les Anges dans nos campagnes",
+        "Minuit, chrétiens",
+        "Douce nuit"
       ]
     }
   },
@@ -455889,7 +455988,8 @@
       "type": "write",
       "prompt": "Quel chant français comporte le refrain latin « Gloria in excelsis Deo » ?",
       "answer": "Les Anges dans nos campagnes"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Minuit, chrétiens",
@@ -455905,9 +456005,9 @@
       "answer": "Minuit, chrétiens",
       "options": [
         "Minuit, chrétiens",
-        "Feliz Navidad",
-        "Happy Xmas (War Is Over)",
-        "We Wish You a Merry Christmas"
+        "Douce nuit",
+        "Il est né le divin enfant",
+        "Les Anges dans nos campagnes"
       ],
       "aliases": [
         "O Holy Night"
@@ -455928,9 +456028,9 @@
       "answer": "Petit Papa Noël",
       "options": [
         "Petit Papa Noël",
-        "We Three Kings",
+        "Noël blanc",
         "Vive le vent",
-        "Jingle Bells"
+        "Mon beau sapin"
       ]
     }
   },
@@ -455965,9 +456065,9 @@
       "answer": "Last Christmas",
       "options": [
         "Last Christmas",
-        "Deck the Halls",
-        "Carol of the Bells",
-        "Casse-Noisette de Tchaïkovski"
+        "Do They Know It’s Christmas?",
+        "Merry Christmas Everyone",
+        "Driving Home for Christmas"
       ]
     }
   },
@@ -455985,9 +456085,9 @@
       "answer": "All I Want for Christmas Is You",
       "options": [
         "All I Want for Christmas Is You",
-        "Douce nuit",
-        "Mon beau sapin",
-        "Il est né le divin enfant"
+        "Underneath the Tree",
+        "Santa Tell Me",
+        "Christmas (Baby Please Come Home)"
       ]
     }
   },
@@ -456003,7 +456103,8 @@
       "type": "write",
       "prompt": "Quel chant bilingue espagnol et anglais a été lancé par José Feliciano ?",
       "answer": "Feliz Navidad"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Happy Xmas (War Is Over)",
@@ -456019,9 +456120,9 @@
       "answer": "Happy Xmas (War Is Over)",
       "options": [
         "Happy Xmas (War Is Over)",
-        "Le Messie",
-        "We Three Kings",
-        "Vive le vent"
+        "Wonderful Christmastime",
+        "Do They Know It’s Christmas?",
+        "Merry Xmas Everybody"
       ],
       "aliases": [
         "Happy Christmas War Is Over"
@@ -456042,9 +456143,9 @@
       "answer": "We Wish You a Merry Christmas",
       "options": [
         "We Wish You a Merry Christmas",
-        "Les Anges dans nos campagnes",
-        "Minuit, chrétiens",
-        "Petit Papa Noël"
+        "Deck the Halls",
+        "Joy to the World",
+        "Jingle Bells"
       ]
     }
   },
@@ -456060,7 +456161,8 @@
       "type": "write",
       "prompt": "Quel chant anglophone reprend un air traditionnel gallois avec de nombreux « fa la la » ?",
       "answer": "Deck the Halls"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Carol of the Bells",
@@ -456076,9 +456178,9 @@
       "answer": "Carol of the Bells",
       "options": [
         "Carol of the Bells",
-        "Jingle Bells",
-        "Douce nuit",
-        "Mon beau sapin"
+        "Deck the Halls",
+        "Joy to the World",
+        "The First Noel"
       ],
       "aliases": [
         "Shchedryk",
@@ -456100,9 +456202,9 @@
       "answer": "Casse-Noisette de Tchaïkovski",
       "options": [
         "Casse-Noisette de Tchaïkovski",
-        "Noël blanc",
-        "Last Christmas",
-        "All I Want for Christmas Is You"
+        "Le Lac des cygnes",
+        "La Belle au bois dormant",
+        "Roméo et Juliette"
       ],
       "aliases": [
         "Casse-Noisette"
@@ -456124,7 +456226,8 @@
       "aliases": [
         "Messiah"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "We Three Kings",
@@ -456140,9 +456243,9 @@
       "answer": "We Three Kings",
       "options": [
         "We Three Kings",
-        "Il est né le divin enfant",
-        "Les Anges dans nos campagnes",
-        "Minuit, chrétiens"
+        "The First Noel",
+        "Joy to the World",
+        "O Come, All Ye Faithful"
       ],
       "aliases": [
         "We Three Kings of Orient Are"
@@ -456163,9 +456266,9 @@
       "answer": "Rovaniemi",
       "options": [
         "Rovaniemi",
-        "Noël orthodoxe",
-        "Laponie",
-        "Pôle Nord"
+        "Tromsø",
+        "Kiruna",
+        "Oulu"
       ]
     }
   },
@@ -456181,7 +456284,8 @@
       "type": "write",
       "prompt": "Comment appelle-t-on cette région du nord de la Scandinavie associée aux rennes et aux voyages de Noël ?",
       "answer": "Laponie"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Pôle Nord",
@@ -456197,9 +456301,9 @@
       "answer": "Pôle Nord",
       "options": [
         "Pôle Nord",
-        "Laponie",
-        "Bethléem",
-        "Strasbourg"
+        "Le pôle Sud",
+        "Le Groenland",
+        "Le Canada"
       ]
     }
   },
@@ -456217,9 +456321,9 @@
       "answer": "Bethléem",
       "options": [
         "Bethléem",
-        "Traîneau",
-        "Renne",
-        "Solstice d’hiver"
+        "Nazareth",
+        "Jérusalem",
+        "Capharnaüm"
       ],
       "aliases": [
         "Bethlehem"
@@ -456238,7 +456342,8 @@
       "type": "write",
       "prompt": "Quelle ville alsacienne accueille le Christkindelsmärik ?",
       "answer": "Strasbourg"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Oberndorf",
@@ -456254,9 +456359,9 @@
       "answer": "Oberndorf",
       "options": [
         "Oberndorf",
-        "Solstice d’hiver",
-        "Noël orthodoxe",
-        "Rovaniemi"
+        "Salzbourg",
+        "Innsbruck",
+        "Vienne"
       ],
       "aliases": [
         "Oberndorf bei Salzburg"
@@ -456277,9 +456382,9 @@
       "answer": "Arbre du Rockefeller Center",
       "options": [
         "Arbre du Rockefeller Center",
-        "Oberndorf",
-        "Étoile de Bethléem",
-        "Flocon de neige"
+        "Le sapin de Bryant Park",
+        "Le sapin de Washington Square",
+        "Le sapin de Madison Square Park"
       ],
       "aliases": [
         "Sapin du Rockefeller Center"
@@ -456298,7 +456403,8 @@
       "type": "write",
       "prompt": "Quel astre guide les Rois mages dans le récit de la Nativité ?",
       "answer": "Étoile de Bethléem"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Flocon de neige",
@@ -456314,9 +456420,9 @@
       "answer": "Flocon de neige",
       "options": [
         "Flocon de neige",
-        "Étoile de Bethléem",
-        "Traîneau",
-        "Renne"
+        "Un grêlon",
+        "Une goutte de pluie",
+        "Un grain de grésil"
       ],
       "aliases": [
         "Flocon"
@@ -456333,13 +456439,13 @@
       "category": "noel",
       "family": "noel26:answer:traineau",
       "type": "qcm",
-      "prompt": "Quel véhicule monté sur des patins glisse sur la neige ?",
+      "prompt": "Quel véhicule le Père Noël utilise-t-il traditionnellement pour livrer ses cadeaux ?",
       "answer": "Traîneau",
       "options": [
         "Traîneau",
-        "Pôle Nord",
-        "Bethléem",
-        "Strasbourg"
+        "Un carrosse",
+        "Un bateau",
+        "Un ballon"
       ],
       "aliases": [
         "Traineau"
@@ -456358,7 +456464,8 @@
       "type": "write",
       "prompt": "Quel cervidé nordique est aussi appelé caribou en Amérique du Nord ?",
       "answer": "Renne"
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Solstice d’hiver",
@@ -456374,9 +456481,9 @@
       "answer": "Solstice d’hiver",
       "options": [
         "Solstice d’hiver",
-        "Strasbourg",
-        "Oberndorf",
-        "Arbre du Rockefeller Center"
+        "L’équinoxe d’automne",
+        "Le solstice d’été",
+        "L’équinoxe de printemps"
       ]
     }
   },
@@ -456394,9 +456501,9 @@
       "answer": "Noël orthodoxe",
       "options": [
         "Noël orthodoxe",
-        "Solstice d’hiver",
-        "Rovaniemi",
-        "Laponie"
+        "L’Épiphanie",
+        "La Pentecôte",
+        "L’Ascension"
       ]
     }
   },
@@ -456418,7 +456525,8 @@
       "sources": [
         "https://play.nintendo.com/news-tips/news/acnh-in-game-holiday-events/"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Jingle",
@@ -456434,9 +456542,9 @@
       "answer": "Jingle",
       "options": [
         "Jingle",
-        "Animal Crossing: New Horizons",
-        "Jour des cadeaux",
-        "Stardew Valley"
+        "Rudolph",
+        "Tom Nook",
+        "Kéké Laglisse"
       ],
       "aliases": [
         "Rodolphe"
@@ -456460,9 +456568,9 @@
       "answer": "Jour des cadeaux",
       "options": [
         "Jour des cadeaux",
-        "Animal Crossing: New Horizons",
-        "Jingle",
-        "Stardew Valley"
+        "Le carnaval",
+        "La fête des œufs",
+        "La fête des insectes"
       ],
       "aliases": [
         "Toy Day"
@@ -456487,7 +456595,8 @@
       "sources": [
         "https://stardewvalleywiki.com/Feast_of_the_Winter_Star"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Fête de l’Étoile hivernale",
@@ -456503,9 +456612,9 @@
       "answer": "Fête de l’Étoile hivernale",
       "options": [
         "Fête de l’Étoile hivernale",
-        "Animal Crossing: New Horizons",
-        "Jingle",
-        "Jour des cadeaux"
+        "La fête des Œufs",
+        "Le Festival des glaces",
+        "La Danse des fleurs"
       ],
       "aliases": [
         "Feast of the Winter Star",
@@ -456530,9 +456639,9 @@
       "answer": "Cadoizo",
       "options": [
         "Cadoizo",
-        "Animal Crossing: New Horizons",
-        "Jingle",
-        "Jour des cadeaux"
+        "Obalie",
+        "Stalgamin",
+        "Farfuret"
       ],
       "aliases": [
         "Delibird"
@@ -456561,7 +456670,8 @@
       "sources": [
         "https://warcraft.wiki.gg/wiki/Winter_Veil_presents"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "Père Hiver",
@@ -456573,13 +456683,13 @@
       "category": "noel",
       "family": "noel26:answer:perehiver",
       "type": "qcm",
-      "prompt": "Quel personnage incarne l’esprit de la fête du Voile d’hiver dans World of Warcraft ?",
+      "prompt": "Dans World of Warcraft, quel personnage accueille les joueurs près des cadeaux du Voile d’hiver ?",
       "answer": "Père Hiver",
       "options": [
         "Père Hiver",
-        "Animal Crossing: New Horizons",
-        "Jingle",
-        "Jour des cadeaux"
+        "Le roi-liche",
+        "Le Cavalier sans tête",
+        "Lardeur"
       ],
       "aliases": [
         "Grand-père Hiver",
@@ -456588,7 +456698,8 @@
       "sources": [
         "https://warcraft.wiki.gg/wiki/Winter_Veil_presents"
       ]
-    }
+    },
+    "archived": true
   },
   {
     "answer": "1er décembre",
@@ -457600,7 +457711,7 @@
       "category": "noel",
       "family": "noel26:fact:9ddda0bc949972",
       "type": "qcm",
-      "prompt": "Lequel de ces titres interprétés par Bing Crosby vient du film Holiday Inn ?",
+      "prompt": "Quel titre Bing Crosby chante-t-il dans le film Holiday Inn ?",
       "answer": "White Christmas",
       "options": [
         "White Christmas",
@@ -457620,7 +457731,7 @@
       "category": "noel",
       "family": "noel26:fact:b6da8f96a4fc88",
       "type": "qcm",
-      "prompt": "Dans quel territoire est né José Feliciano, l’auteur de Feliz Navidad ?",
+      "prompt": "Dans quel territoire José Feliciano est-il né ?",
       "answer": "Porto Rico",
       "options": [
         "Porto Rico",
@@ -457840,7 +457951,7 @@
       "category": "noel",
       "family": "noel26:fact:d4603250509c5d",
       "type": "qcm",
-      "prompt": "Quel jour du calendrier de Stardew Valley a lieu la Fête de l’Étoile hivernale ?",
+      "prompt": "Quel jour de l’hiver a lieu la Fête de l’Étoile hivernale, dans Stardew Valley ?",
       "answer": "Le 25 de l’hiver",
       "options": [
         "Le 25 de l’hiver",
@@ -457860,7 +457971,7 @@
       "category": "noel",
       "family": "noel26:fact:c291c831162021",
       "type": "qcm",
-      "prompt": "Comment les habitants de Stardew Valley déterminent-ils à qui offrir un cadeau lors de la fête hivernale ?",
+      "prompt": "Comment le jeu attribue-t-il le destinataire du cadeau pour la Fête de l’Étoile hivernale ?",
       "answer": "Le villageois est attribué au hasard",
       "options": [
         "Le villageois est attribué au hasard",
@@ -458036,7 +458147,7 @@
       "category": "noel",
       "family": "noel26:answer:ledroledenoeldescrooge",
       "type": "image",
-      "prompt": "Quelle adaptation animée de Dickens avec Jim Carrey évoque cette affiche en laine ?",
+      "prompt": "Quel film évoque cette affiche en laine ?",
       "answer": "Le Drôle de Noël de Scrooge",
       "poster": true,
       "image": "/quiz/noel/affiche-6.webp",
@@ -458334,7 +458445,7 @@
       "category": "noel",
       "family": "noel26:answer:lemiraclesurla34erueversionoriginalelesmuppetschantentnoelledroledenoeldescroogeklaus",
       "type": "order",
-      "prompt": "Range ces adaptations de Noël de la plus ancienne à la plus récente.",
+      "prompt": "Range ces films festifs par année de sortie, du plus ancien au plus récent.",
       "answer": "Le Miracle sur la 34e rue (version originale) → Les Muppets chantent Noël → Le Drôle de Noël de Scrooge → Klaus",
       "items": [
         "Le Miracle sur la 34e rue (version originale)",

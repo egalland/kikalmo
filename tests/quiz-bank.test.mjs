@@ -104,11 +104,17 @@ assert.ok(rebuses.size >= 20 && images.size > 2 && clips.size > 6, 'distinct loc
 console.log(`Passed catalogue: 13 × 1000, durable indexes, matching compressed payload, 5-way associations, ${rebuses.size} rebus boards, ${images.size} other illustrations and ${clips.size} audio files.`);
 
 const christmasWords=bank.filter(row=>row.theme==='noel');
-const christmasQuiz=bank.filter(row=>row.theme==='quiz-noel').map(row=>row.quiz);
+const christmasQuiz=bank.filter(row=>row.theme==='quiz-noel'&&!row.archived).map(row=>row.quiz);
 const tunes=readJson('lib/quiz-tunes.json');
 assert.equal(christmasWords.length,146);
 assert.equal(new Set(christmasWords.map(q=>normalize(q.answer))).size,christmasWords.length);
 assert.equal(christmasQuiz.length,info.counts['quiz-noel']);
+for(const word of christmasWords.filter(q=>!q.archived)){
+ assert.doesNotMatch(word.answer,/[()\[\]]/u);
+ assert.ok(word.hint.length>=15,word.answer);
+ const answerForms=[word.answer,...word.aliases||[]].map(normalize).filter(form=>form.length>=3);
+ assert.ok(!answerForms.some(form=>normalize(word.hint).includes(form)),word.answer);
+}
 assert.equal(new Set(christmasQuiz.map(q=>q.id)).size,christmasQuiz.length);
 assert.equal(christmasQuiz.filter(q=>q.poster).length,8);
 assert.equal(christmasQuiz.filter(q=>q.tune).length,8);

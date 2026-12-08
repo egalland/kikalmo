@@ -294,10 +294,11 @@ const noelWord=fresh(),noelQuiz=fresh(),inSeason=Date.parse('2026-12-24T12:00:00
 for(let match=0;match<15;match++){
  begin(noelWord,'noel',inSeason);
  assert.equal(noelWord.deck.length,10);
- assert.ok(noelWord.deck.every(i=>QUESTIONS[i].theme==='noel'&&!QUESTIONS[i].quiz));
+ assert.ok(noelWord.deck.every(i=>QUESTIONS[i].theme==='noel'&&!QUESTIONS[i].quiz&&!QUESTIONS[i].archived));
  begin(noelQuiz,'quiz-noel',inSeason);
  const quizzes=noelQuiz.deck.map(i=>QUESTIONS[i].quiz);
  assert.equal(quizzes.length,10);
+ assert.ok(noelQuiz.deck.every(i=>!QUESTIONS[i].archived));
  assert.ok(quizzes.every(q=>q.category==='noel'));
  assert.equal(new Set(quizzes.map(q=>q.family)).size,10);
  assert.ok(quizzes.some(q=>q.poster)&&quizzes.some(q=>q.tune),'Every Christmas quiz has an image and a melody, even after media rotation.');

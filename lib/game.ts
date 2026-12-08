@@ -22,7 +22,7 @@ function maskGuides(s:string){return s.trim().split(/\s+/).flatMap((word,index)=
 export const ROUND_DURATION_MS=25000;
 export const ROUND_HINT_DELAY_MS=10000;
 export type QuizData={revealVideo?:{id:string;start:number};poster?:boolean;posterCard?:string;posterPublisher?:string;revealImage?:string;imageCredit?:string;image?:string;imageAlt?:string;audio?:string;audioLabel?:string;audioRole?:'title'|'ear';sources?:string[];id:string;family?:string;type:string;category:string;prompt:string;answer:string;options?:string[];items?:string[];pairs?:string[][];number?:number;tolerance?:number;unit?:string;tiles?:string[][];visual?:string;src?:string;tune?:string;hint?:string;explain?:string;aliases?:string[];clues?:string[]};
-export type Question={quiz?:QuizData;answer:string;theme:string;wiki:string;hint:string;aliases?:string[];wikiEn?:string;illustration?:{url:string|null;page:string|null;credit:string}};
+export type Question={archived?:boolean;quiz?:QuizData;answer:string;theme:string;wiki:string;hint:string;aliases?:string[];wikiEn?:string;illustration?:{url:string|null;page:string|null;credit:string}};
 function questionRevealMs(q:Question|undefined):number {
  return q?.quiz?.revealVideo?15000:5000;
 }
@@ -43,8 +43,8 @@ for(const [index,question] of QUESTIONS.entries()){
  known.add(NORMALIZED_ANSWERS[index]);ANSWERS_BY_THEME.set(question.theme,known);
 }
 const QUIZ_POOLS=new Map<string,number[]>();
-const CHRISTMAS_WORDS=QUESTIONS.flatMap((question,index)=>question.theme==='noel'&&!question.quiz?[index]:[]);
-for(const [index,q] of QUESTIONS.entries())if(q.quiz){
+const CHRISTMAS_WORDS=QUESTIONS.flatMap((question,index)=>question.theme==='noel'&&!question.quiz&&!question.archived?[index]:[]);
+for(const [index,q] of QUESTIONS.entries())if(q.quiz&&!q.archived){
  const quiz=q.quiz;
  // Keep legacy recordings addressable for existing decks and exclude them from new draws.
  if(quiz.category==='music' && (quiz.audio||quiz.tune) && !quiz.family?.startsWith('recording:'))continue;
@@ -366,9 +366,7 @@ export function roundHint(q:Question){
  const safe=(text:string)=>text.trim()&&!candidates.some(a=>normalize(text).includes(a));
  const edited=(questionClues as Record<string,string>)[clueKey(q)];if(edited&&safe(edited))return edited;
  const description=q.hint.trim();
- const mainWord=q.answer.replace(/^(?:(?:le|la|les|un|une|des|the|a|an)\s+|l[’'])/i,'');
- const prefix=mainWord.match(/[\p{L}\p{N}]/gu)?.slice(0,normalize(mainWord).length>5?2:1).join('').toUpperCase();
- return (safe(description)?description+' ':'')+'Le mot principal commence par « '+prefix+' ».';
+ return safe(description)?description:'';
 }
 export function roundHintSource(q:Question){return (clueSources as Record<string,string>)[clueKey(q)];}
 export function view(s:State,id:string,now:number,blocked:ReadonlySet<string>=new Set()){const q=QUESTIONS[s.deck[s.round-1]];const viewer=s.players.find(p=>p.id===id);const solved=viewer?.solved||viewer?.answered;const messages=(s.messages||[]).filter(m=>(!m.moderationHidden||m.player===id.slice(0,8))&&m.kind!=='emote'&&!(m.kind==='chat'&&blocked.has(m.player))&&(!m.private||m.game!==s.game||m.round!==s.round||s.phase!=='guess'||solved)).map(({moderationHidden,private:privateMessage,...m})=>({...m,player:m.player===id.slice(0,8)?'me':m.player,private:privateMessage}));const progress=s.coinProgress?.[id];const roomCoinProgress={attemptedRounds:progress?.attempts.length||0,soloSolved:progress?.solo.length||0,earned:(progress?.first.length||0)+Math.min(3,Math.floor((progress?.solo.length||0)/3))+(progress?.completed?3:0),completionEarned:progress?.completed?3:0};return {...s,matchRounds:undefined,recap:viewer?personalRecap(s,id):undefined,revealDurationMs:s.phase==='reveal'?questionRevealMs(q):undefined,roundDurationMs:s.phase==='guess'?s.deadline-s.started:questionDurationMs(q),skipVotes:undefined,skipVote:s.phase==='podium'?skipVoteStatus(s,id,now):undefined,recentQuestions:undefined,coinProgress:undefined,roomCoinProgress,vacancy:undefined,telemetryCommit:undefined,telemetryMatchStarted:undefined,champion:s.champion===id?'me':s.champion?.slice(0,8),messages,players:s.players.map(({id:pid,tracking,...p})=>({...p,reaction:!blocked.has(pid.slice(0,8))&&p.reaction&&now-p.reaction.at<4500?p.reaction:undefined,id:pid===id?'me':pid.slice(0,8)})),deck:undefined,started:undefined,serverNow:now,question:q&&s.phase!=='countdown'?{...(q.quiz?{quiz:quizView(q.quiz,s,now)}:{}),masked:q.quiz?'':mask(q.answer),guides:q.quiz?[]:maskGuides(q.answer),theme:q.theme,words:q.answer.split(/\s+/).length,...(!q.quiz&&s.phase==='guess'&&now-s.started>=ROUND_HINT_DELAY_MS?{clue:roundHint(q)}:{}),...(s.phase==='reveal'||s.phase==='podium'?{answer:q.answer,wiki:q.wiki,hint:q.quiz?q.quiz.explain:roundHint(q),...(!q.quiz&&roundHintSource(q)?{hintSource:roundHintSource(q)}:{})}:{})}:null};}
