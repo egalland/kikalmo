@@ -74,12 +74,13 @@ export default function Boutique() {
     setEditing(null);
   }
 
-  return <main className="yarn-boutique">
-    <SiteHeader menu={{
+  return <>
+  <SiteHeader menu={{
       current: 'shop',
       character: {label: 'Mon personnage', disabled: !account.ready, open: () => openCharacter()},
       friends: {pending: friends.data.incoming.length, open: () => setFriendsOpen(true)},
     }}/>
+  <main className="page-frame yarn-boutique">
     {error && <p className="notice error" role="alert">{error} <button onClick={refresh}>Réessayer</button></p>}
     <CosmeticShop avatar={profile?.avatar || DEFAULT_AVATAR} wallet={wallet} onWallet={setWallet}
       onCharacter={() => openCharacter()} onTryOn={openCharacter}/>
@@ -90,5 +91,6 @@ export default function Boutique() {
       onJoin={id => {window.location.assign(roomHref(id));}}/>}
     {editing && <ProfileEditor accountRevision={account.connected ? account.revision : undefined}
       initial={editing.draft} onSave={save} onCancel={() => setEditing(null)} inRoom={false}/>}
-  </main>;
+  </main>
+  </>;
 }

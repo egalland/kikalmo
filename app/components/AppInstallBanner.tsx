@@ -107,8 +107,8 @@ export default function AppInstallBanner() {
         aria-expanded={!prompt ? instructions : undefined}>
         <Download size={16} aria-hidden="true"/> Installer
       </button>
-      <button type="button" className="app-install-close" onClick={() => setVisible(false)} aria-label="Fermer le bandeau d’installation">
-        <X size={19} aria-hidden="true"/>
+      <button type="button" className="ui-close" onClick={() => setVisible(false)} aria-label="Fermer le bandeau d’installation">
+        <X size={20} aria-hidden="true"/>
       </button>
     </aside>
   );

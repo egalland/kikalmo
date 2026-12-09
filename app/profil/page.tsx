@@ -11,6 +11,6 @@ export default async function ProfilePage({searchParams}:{searchParams:Promise<P
  for(const key of ['id','ami','salon','joueur'] as const) if(typeof params[key]==='string') query.set(key,params[key]);
  return <div className="showcase-page">
   <SiteHeader menu={{current:query.size?undefined:'profile'}}/>
-  <main><PlayerShowcase query={query.size?'?'+query.toString():''}/></main>
+  <main className="page-frame"><PlayerShowcase query={query.size?'?'+query.toString():''}/></main>
  </div>;
 }

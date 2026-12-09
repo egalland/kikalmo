@@ -1,27 +1,5 @@
 /* The four personal pages share a paper surface and the same title scale. */
 @media screen {
- body.textile-ui:has(.personal-account,.notifications-page,.personal-stats,.showcase-page) {
-  --space-ink: #21483b;
-  --space-rule: #ddd5c1;
-  background: linear-gradient(#faf7eff2,#faf7eff2), var(--wool-fibre) 0 0 / 240px;
- }
- .textile-ui :is(.personal-stats,.showcase-page,.personal-account,.notifications-page) {
-  background: transparent;
-  color: var(--space-ink);
- }
- .textile-ui :is(.notifications-page,.personal-account) { padding-top: 0; }
- .textile-ui :is(.ps-main,.showcase-page > main) { padding-top: clamp(14px,2vw,24px); }
- .textile-ui .notifications-page > .notification-heading { margin: 18px 0; }
- .textile-ui .personal-account > h1 { margin: 18px 0 8px; }
- .textile-ui :is(.showcase-activity-heading,.notifications-page > .notification-heading,.showcase-page .showcase-person) h1,
- .textile-ui .personal-account > h1 {
-  font-family: system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1.12;
- }
- .textile-ui :is(.showcase-activity-heading,.notifications-page > .notification-heading) h1,
- .textile-ui .personal-account > h1 { font-size: clamp(1.85rem,4vw,2.65rem); }
  .textile-ui :is(.personal-account .account-intro,.ps-main .ps-intro,.ps-main .history-intro) {
   margin: 0 0 16px;
   color: #536457;
@@ -30,7 +8,7 @@
  }
  .textile-ui :is(.personal-account .account-card,.personal-account .account-character,.notifications-page > .push-settings,.personal-stats .ps-panel,.showcase-page .showcase-card) {
   background: #fffdf7;
-  border: 1px solid var(--space-rule);
+  border: 1px solid var(--ui-border);
   border-radius: 17px;
   box-shadow: 0 3px 0 #4530120d;
   outline: 0;
@@ -64,28 +42,9 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   padding-top: 14px;
-  border-top: 1px dashed var(--space-rule);
+  border-top: 1px dashed var(--ui-border);
  }
  .personal-stats .ps-export p { margin: 0; flex: 1 1 290px; }
- .textile-ui .personal-stats .ps-main .ps-consent .ps-button {
-  background: #f7f3e7;
-  background-image: none !important;
-  color: var(--space-ink);
-  border-color: #c9c4af;
-  box-shadow: none;
-  font-size: .9rem;
-  font-weight: 700;
-  text-align: center;
- }
- .textile-ui .personal-stats .ps-main .ps-consent .ps-actions .ps-button:nth-child(-n+2) {
-  background-color: #e6eee5;
-  border-color: #a4baa8;
- }
- .textile-ui .personal-stats .ps-main .ps-consent .ps-button:not(:focus-visible) { outline: none; }
- .textile-ui .personal-stats .ps-main .ps-consent .ps-button:hover { text-decoration: underline; }
- .showcase-page .showcase-content :is(.showcase-modes button,.showcase-filters button,.showcase-badges-toggle,.showcase-share) { min-height: 44px; }
- .showcase-page .showcase-content .showcase-badges-toggle { color: #fffaf0; background-color: var(--space-ink); border-color: var(--space-ink); }
-
  .personal-account .account-options,
  .personal-account .account-current { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; gap: 16px; align-items: start; }
  .personal-account .account-card { margin: 0; min-width: 0; }
@@ -96,10 +55,10 @@
   min-height: 44px;
   margin-right: 8px;
   padding-inline: 10px;
-  border: 1px solid var(--space-rule);
+  border: 1px solid var(--ui-border);
   border-radius: 9px;
   background: #f1ecdb;
-  color: var(--space-ink);
+  color: var(--ui-ink);
   font-weight: 650;
   cursor: pointer;
  }
@@ -112,7 +71,6 @@
  .personal-account .account-balances { margin: 8px 0; }
  .personal-account .account-character > .felt-avatar { width: clamp(68px,16vw,104px); height: auto; aspect-ratio: 1 / 1.18; }
  .personal-account .account-options .account-secret { background: #fff4d8; border-color: #d7b87d; }
- .textile-ui .personal-account .account-options .primary { background-color: var(--space-ink) !important; }
 }
 @media screen and (min-width: 800px) {
  .personal-account .account-options { grid-template-columns: repeat(2,minmax(0,1fr)); }

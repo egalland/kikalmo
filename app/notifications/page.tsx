@@ -4,10 +4,12 @@ import PushSettings from '../components/PushSettings';
 import BannerSettings from '../components/BannerSettings';
 
 export default function Notifications() {
-  return <main className="notifications-page">
-    <SiteHeader menu={{current:'notifications'}}/>
+  return <>
+  <SiteHeader menu={{current:'notifications'}}/>
+  <main className="page-frame notifications-page">
     <NotificationInbox />
     <PushSettings />
     <BannerSettings />
-  </main>;
+  </main>
+  </>;
 }

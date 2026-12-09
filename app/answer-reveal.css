@@ -21,7 +21,6 @@
 .answer-image-dialog::backdrop{background:#1a211bba;backdrop-filter:blur(5px)}
 .answer-image-dialog>img{display:block;width:auto;height:auto;max-width:min(86vw,1200px);max-height:78dvh;object-fit:contain;margin:auto}
 .answer-image-dialog>p{text-align:center;font-weight:700;font-size:14px;margin-top:12px}
-.answer-image-close{position:absolute;top:7px;right:7px;width:30px;height:30px;border:1px solid #d4c49f;border-radius:50%;background:#fff9ee;display:grid;place-items:center}
 @media(max-width:1150px){.answer-reveal-layout{gap:16px}.answer-reveal-copy h2{font-size:28px}}
 @media(max-width:650px){.answer-reveal{gap:8px;padding:8px 0}.answer-reveal-layout{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:12px}.answer-reveal-copy h2{font-size:22px;line-height:1.12;margin:8px 0}.answer-reveal-copy p{font-size:11px;line-height:1.45}.answer-reveal-copy .image-credit{font-size:9px;margin-top:8px}.answer-media-expand{font-size:8px;gap:4px;padding:4px;bottom:3px;right:3px}.answer-text-only{grid-template-columns:minmax(0,1fr)}}
 

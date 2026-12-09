@@ -1,7 +1,6 @@
 .showcase-page {
  --show-ink: #263d32;
- min-height: 100dvh;
- background: radial-gradient(ellipse at 82% 6%, #eae1ef, transparent 56%), radial-gradient(ellipse at 8% 23%, #e4ede3, transparent 56%), #f8f5ed;
+ min-height: calc(100dvh - var(--ui-header-height));
  color: var(--show-ink);
 }
 .showcase-page main { width: min(1150px,100%); margin: 0 auto; padding: 28px clamp(13px,3vw,26px) 68px; }
@@ -492,17 +491,6 @@ body:has(.badge-detail-dialog[open]) { overflow: hidden; }
 .badge-detail-header h2 { margin: 0 0 3px; font-size: clamp(1.13rem,4vw,1.52rem); line-height: 1.13; overflow-wrap: anywhere; }
 .badge-detail-header strong { font-size: .92rem; }
 .badge-detail-header small { display: block; margin-top: 4px; color: #525c50; font-size: .78rem; }
-.badge-detail-close {
- display: grid;
- place-content: center;
- width: 44px;
- height: 44px;
- border: 1px solid #c6d1c3;
- border-radius: 9px;
- background: #fbfcf5;
- color: #334d3c;
- cursor: pointer;
-}
 .badge-detail-body { display: grid; gap: 18px; padding: 14px clamp(12px,4vw,22px) 20px; }
 .badge-detail-body section h3 { margin: 0 0 8px; font-size: 1rem; }
 .badge-detail-body section p { margin: 0 0 8px; color: #46594b; line-height: 1.45; }

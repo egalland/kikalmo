@@ -33,12 +33,6 @@
 @media(max-width:750px){.anonymous-seasonal-banner{grid-template-columns:minmax(0,1fr)}.anonymous-seasonal-banner .seasonal-dolls .felt-avatar{width:180px;height:160px}}
 
 /* The same shop can fill a whole page or sit inside the character editor. */
-body.textile-ui:has(.yarn-boutique .cosmetic-shop) {background: linear-gradient(160deg, #fcf8ef, #f7f2e7 65%, #f5ecde)}
-.yarn-boutique {
- max-width: 1220px;
- margin: auto;
- padding: 14px clamp(14px, 3vw, 36px) 84px;
-}
 .cosmetic-shop {
  container: shop / inline-size;
  --ink: #274c3d;
@@ -67,7 +61,7 @@ body.textile-ui:has(.yarn-boutique .cosmetic-shop) {background: linear-gradient(
  gap: 12px;
  margin: 0;
 }
-.textile-ui .cosmetic-shop.store-panel .shop-heading {margin-top: 16px}
+.textile-ui .cosmetic-shop.store-panel .shop-heading {margin-top: 0}
 .textile-ui .cosmetic-shop.store-panel .shop-title-row :is(h1,h3) {
  margin: 0;
  font-family: inherit;
@@ -172,22 +166,6 @@ body.textile-ui:has(.yarn-boutique .cosmetic-shop) {background: linear-gradient(
 }
 .textile-ui .cosmetic-shop.store-panel .shop-collections button {
  flex: auto;
- padding: 8px;
- min-height: 44px;
- border: 1px solid var(--edge);
- border-radius: 11px;
- background-color: var(--paper);
- color: var(--ink);
- font: inherit;
- font-size: .79rem;
- font-weight: 600;
- outline: none;
- box-shadow: none;
-}
-.textile-ui .cosmetic-shop.store-panel .shop-collections button[aria-pressed=true] {
- background-color: var(--ink) !important;
- color: var(--paper) !important;
- border-color: var(--ink);
 }
 .cosmetic-shop .shop-tools {
  display: grid;
@@ -304,10 +282,7 @@ body.textile-ui:has(.yarn-boutique .cosmetic-shop) {background: linear-gradient(
 .cosmetic-shop .store-feature .store-owned {font-weight: 650; color: var(--ink)}
 .textile-ui .cosmetic-shop.store-panel .store-feature .primary {
  width: 100%;
- min-height: 44px;
  margin: 8px 0 0;
- font-size: .95rem;
- background-color: var(--ink) !important;
 }
 .cosmetic-shop .store-feature .purchase-progress {display: block; width: 100%; height: 9px; margin: 7px 0 2px; accent-color: var(--ink)}
 .cosmetic-shop .store-feature small {display: block; font-size: .78rem; line-height: 1.45; color: var(--muted)}

@@ -31,9 +31,12 @@ export default function MobileRoomPlayers({players,phase,champion,room}:{players
    <span className="mobile-room-presence-label"><strong>{players.length} joueur{players.length!==1?'s':''}</strong><span>{names||'Connexion au salon…'}</span></span><ChevronDown size={16} aria-hidden="true"/>
   </button>
   <span className="mobile-room-score"><strong>{me?.score||0} pts</strong><span>{myRank?'n° '+myRank:'En attente'}</span></span>
-  <dialog ref={dialog} id="mobile-room-roster" className="mobile-roster-dialog" aria-labelledby="mobile-roster-title" onClose={closed} onClick={e=>{if(e.target===e.currentTarget)close();}}>
+  <dialog ref={dialog} id="mobile-room-roster" className="mobile-roster-dialog" aria-labelledby="mobile-roster-title" onClose={event=>{
+   // React also forwards close events from the profile portal. Keep this sheet mounted while its dialog is open.
+   if(event.target===event.currentTarget&&!event.currentTarget.open)closed();
+  }} onClick={e=>{if(e.target===e.currentTarget)close();}}>
    {open&&<div className="mobile-roster-content">
-    <header><div><h2 id="mobile-roster-title">Joueurs du salon</h2><p>{players.length} joueur{players.length!==1?'s':''} · classement en direct</p></div><button type="button" autoFocus onClick={close} aria-label="Fermer la liste des joueurs"><X size={21}/></button></header>
+    <header><div><h2 id="mobile-roster-title">Joueurs du salon</h2><p>{players.length} joueur{players.length!==1?'s':''} · classement en direct</p></div><button className="ui-close" type="button" autoFocus onClick={close} aria-label="Fermer la liste des joueurs"><X size={20} aria-hidden="true"/></button></header>
     <ol className="mobile-roster-list" aria-label="Classement des joueurs présents">
      {players.map((p,i)=><li key={p.id} className={p.id==='me'?'is-self':undefined} data-solved={p.solved?'true':undefined}>
       <span className="mobile-roster-rank">{i+1}</span><span className="mobile-roster-avatar"><Avatar value={p.avatar} animated={false}/>{champion===p.id&&<Trophy size={14} aria-label="Vainqueur"/>}</span>

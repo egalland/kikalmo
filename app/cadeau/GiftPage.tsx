@@ -45,8 +45,9 @@ export default function GiftPage({cardId}:{cardId?:string}) {
  const current=loaded&&loaded.code===code?loaded.data:null;
  const gift=current?.card;
  const signIn=code?giftPath(code,'/compte',cardId):'/compte';
- return <main className="account-page">
-  <SiteHeader menu={{}}/>
+ return <>
+ <SiteHeader menu={{}}/>
+ <main className="page-frame account-page gift-page">
   <section className="account-card">
    <Gift aria-hidden="true"/>
    <h1>{gift?.label||'Votre carte cadeau Kikalmo'}</h1>
@@ -60,5 +61,6 @@ export default function GiftPage({cardId}:{cardId?:string}) {
    </ul></>}
    {current&&!current.error&&(!code||gift)&&<GiftCodeEntry key={code} initialCode={code??''} signInHref={signIn} wallet={current} onWallet={receiveGift} confirmOnly={!!code}/>}
   </section>
- </main>;
+ </main>
+ </>;
 }

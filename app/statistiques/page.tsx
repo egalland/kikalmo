@@ -21,7 +21,7 @@ export default async function Activity({ searchParams }: { searchParams: Promise
   return (
     <div className="personal-stats">
       <SiteHeader menu={{current:'activity',mode:gameMode==='all'?undefined:gameMode}}/>
-      <main className="ps-main">
+      <main className="page-frame ps-main">
         <div className="showcase-activity-heading"><h1>Mon activité</h1></div>
         <nav className="activity-tabs" aria-label="Vues de mon activité">
           <Link href={statsHref} aria-current={showHistory ? undefined : 'page'}>

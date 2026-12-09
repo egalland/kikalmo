@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
 let source=ts.transpileModule(readFileSync('app/components/PrivacyControls.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-source=source.replace("import { GUEST_OUTFITS_PREFIX, guestOutfits } from '../../lib/favorite-outfits';","const GUEST_OUTFITS_PREFIX='kikalmo-guest-outfits-',guestOutfits=(store,key)=>JSON.parse(store.getItem(key)||'[]');").replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const createContext=()=>({Provider:'provider'}),useContext=()=>globalThis.privacyContextValue,useEffect=(...a)=>globalThis.privacyHooks.effect(...a),useRef=(...a)=>globalThis.privacyHooks.ref(...a),useState=(...a)=>globalThis.privacyHooks.state(...a);");
+source=source.replace("import { X } from 'lucide-react';","const X='close-icon';").replace("import { GUEST_OUTFITS_PREFIX, guestOutfits } from '../../lib/favorite-outfits';","const GUEST_OUTFITS_PREFIX='kikalmo-guest-outfits-',guestOutfits=(store,key)=>JSON.parse(store.getItem(key)||'[]');").replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const createContext=()=>({Provider:'provider'}),useContext=()=>globalThis.privacyContextValue,useEffect=(...a)=>globalThis.privacyHooks.effect(...a),useRef=(...a)=>globalThis.privacyHooks.ref(...a),useState=(...a)=>globalThis.privacyHooks.state(...a);");
 const {default:Controls,PrivacyCard}=await import(uri(source));
 const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
@@ -25,7 +25,11 @@ try{
  f.render();assert.equal(f.dialog.open,true,'Unrelated rerenders must keep settings open');
  f.failSave();await f.button('Accepter les statistiques').props.onClick();f.render();assert.equal(f.dialog.open,true,'A failed save must keep the choice visible');assert.ok(f.find(n=>n.props.role==='alert'));
  f=fixture();f.render();f.button('Confidentialité et cookies').props.onClick();f.render();await f.button('Refuser / retirer mon accord').props.onClick();f.render();assert.equal(f.dialog,null);await f.resolve(null);assert.ok(!f.render().some(n=>n.props.className==='privacy-card'),'A late initial response must not overwrite an explicit saved choice');
- f=fixture();f.render();await f.resolve(null);f.render();f.button('Confidentialité et cookies').props.onClick();f.render();f.button('×').props.onClick();assert.ok(f.render().some(n=>n.props.className==='privacy-card'),'Closing settings without choosing must restore the consent card');
+ f=fixture();f.render();await f.resolve(null);f.render();f.button('Confidentialité et cookies').props.onClick();f.render();const dismiss=f.find(n=>n.type==='button'&&n.props['aria-label']==='Fermer');
+ assert.equal(dismiss.props.type,'button');
+ assert.equal(dismiss.props.className,'ui-close');
+ assert.equal(dismiss.props.children.type,'close-icon');
+ dismiss.props.onClick();assert.ok(f.render().some(n=>n.props.className==='privacy-card'),'Closing settings without choosing must restore the consent card');
  f=fixture();f.render();await f.resolve(null);f.render();assert.ok(f.button('Accepter les statistiques'));await f.button('Continuer sans statistiques').props.onClick();assert.ok(!f.render().some(n=>n.props.className==='privacy-card'));assert.ok(f.button('Confidentialité et cookies'),'Preferences remain accessible after declining');
  console.log('Passed privacy UI: hydration, stable open dialog, stale native close, rerenders, failed save, late response, explicit close.');
 }finally{globalThis.fetch=originalFetch;delete globalThis.privacyHooks;}

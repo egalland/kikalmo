@@ -1,4 +1,5 @@
 'use client';
+import {X} from 'lucide-react';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import Avatar from './Avatar';
@@ -34,7 +35,7 @@ export default function WoolGiftReveal({day,x,y,reward,onClose,demo=false}:{day:
  const loot:Loot[]=[...(reward.room>0?[{key:'coins',kind:'room' as const,amount:reward.room}]:[]),...(reward.daily>0?[{key:'stars',kind:'daily' as const,amount:reward.daily}]:[]),...reward.items.map(item=>({key:'skin'+item.id,kind:'skin' as const,item}))];
  const style={'--gift-x':`${x-innerWidth/2}px`,'--gift-y':`${y-innerHeight/2}px`,'--burst-at':`${choreography.burstAt}ms`,'--burst-side':choreography.direction,'--loot-duration':`${GIFT_LOOT_MS}ms`,'--gift-hue':`${HUES[(day-1)%HUES.length]}deg`} as CSSProperties;
  function slot(index:number){if(loot.length===1)return {x:0,y:loot[0].kind==='skin'?-210:-205};if(loot.length===2)return {x:index===0?-86:86,y:-205};return loot[index].kind==='skin'?{x:0,y:-275}:{x:index===0?-96:96,y:-165};}
- return createPortal(<dialog ref={dialog} onCancel={e=>{e.preventDefault();if(ready)onClose();}} className={'gift-dialog'+(ready?' recap':'')} aria-label={`Cadeau du ${day} décembre`} data-opening={choreography.gesture} style={style}><div className="gift-backdrop"/><div className="gift-stage"><div className="gift-warmth"/><div className="gift-opening" aria-hidden="true"><p className="gift-opening-date">{day} décembre</p><div className="gift-box"><img className="gift-box-back" src="/seasonal/wool-gift-base.webp" alt=""/><div className="gift-burst">
+ return createPortal(<dialog ref={dialog} onCancel={e=>{e.preventDefault();if(ready)onClose();}} className={'gift-dialog'+(ready?' recap':'')} aria-label={`Cadeau du ${day} décembre`} data-opening={choreography.gesture} style={style}><div className="gift-backdrop"/>{ready&&<button type="button" className="ui-close" aria-label="Fermer le récapitulatif du cadeau" onClick={onClose}><X size={20} aria-hidden="true"/></button>}<div className="gift-stage"><div className="gift-warmth"/><div className="gift-opening" aria-hidden="true"><p className="gift-opening-date">{day} décembre</p><div className="gift-box"><img className="gift-box-back" src="/seasonal/wool-gift-base.webp" alt=""/><div className="gift-burst">
   <div className="gift-mouth-glow"/>
   {CONFETTI.map((piece,index)=><i key={index} className="gift-confetti" data-shape={piece.shape}
    style={{'--piece-x':`${piece.x}px`,'--piece-y':`${piece.y}px`,'--piece-drift':`${piece.drift}px`,

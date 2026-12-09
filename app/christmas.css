@@ -3,27 +3,7 @@ body.textile-ui[data-season=christmas] {
  --wool-cream:#f8eddd; --wool-paper:#fffcf4; --wool-sage:#526e5c;
  --wool-ink:#314b40; --wool-plum:#977082; --mint:#e5eee3;
  --purple:#977082; --accent:#526e5c; --ink:#314b40; --paper:#fffcf4;
- background-color:var(--wool-cream);
- background-image:radial-gradient(ellipse at 0 5%,#eed0a272,transparent 52%),radial-gradient(ellipse at 100% 55%,#eed4c280,transparent 55%),linear-gradient(#fbf1e2e8,#faf2e7e8),var(--wool-fibre);
- background-size:auto,auto,auto,280px;
- color:var(--wool-ink);
 }
-
-/* Quieter fibres, pine green and small cranberry accents. */
-body.textile-ui[data-season=christmas] :is(button,.boutique-entry):not(.color-swatches button,.lobby-room) {
- background-image:linear-gradient(#ffffff17,#ffffff03)!important;
- box-shadow:inset 0 1px 1px #fff9,0 2px 4px #314b4008;
-}
-body.textile-ui[data-season=christmas] :is(.primary,.answer-form>button,.daily-form>button,.site-key-enter) {
- background-color:#58725c!important;border-color:#4b6550!important;color:#fffaf0!important;
- outline-color:#dfe6cf9c;box-shadow:inset 0 1px 2px #ffffff30,0 3px 7px #314b4012;
-}
-body.textile-ui[data-season=christmas] :is(.primary,.shop-action):not(:disabled):hover {background-color:#45634f!important}
-body.textile-ui[data-season=christmas] :is(.site-menu>summary,.gift-shop-button) {background-color:#f6f1e5;border-color:#d7ceba;outline-color:#c7bca377;color:#4a6050}
-body.textile-ui[data-season=christmas] .site-menu>nav {background:#fffbf2;border-color:#d5cebb;box-shadow:0 12px 35px #314b401a}
-body.textile-ui[data-season=christmas] .topbar {background:#fff7e9f5;border-bottom:1px solid #e4d1b4;box-shadow:0 3px 16px #314b4006}
-body.textile-ui[data-season=christmas] .wallet-balance {background:#fffcf4;border-color:#ded8c7;color:#4c5544}
-body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outline:3px solid #8a5f6e;outline-offset:3px}
 
 /* The compact invitations share an illustration and a quiet action. */
 .christmas-village-window {position:relative;flex:0 0 auto;width:106px;height:82px;border-radius:16px;background:#dfe9df url('/seasonal/christmas-village.webp') 77% 53%/260px auto no-repeat;box-shadow:inset 0 0 0 1px #627a5926;overflow:hidden}
@@ -48,10 +28,6 @@ body.textile-ui[data-season=christmas] .shop-heading h3 {font-family:inherit;fon
 body.textile-ui[data-season=christmas] .shop-balances>span {background:#fffcf4;outline:none;border:1px solid #ddd7c4;border-radius:13px;box-shadow:none;padding:10px 13px;gap:5px}
 body.textile-ui[data-season=christmas] .shop-balances>span:last-child {background:#f3edf2;border-color:#e0d5e1}
 body.textile-ui[data-season=christmas] .shop-balances small {font-size:10px;color:#72715f}
-body.textile-ui[data-season=christmas] .shop-collections {gap:7px;margin:18px 0 10px}
-body.textile-ui[data-season=christmas] .shop-collections button {min-height:42px;background-color:#faf7ed;border:1px solid #dcd5c1;outline:none;border-radius:11px;padding:10px 13px;color:#62705b}
-body.textile-ui[data-season=christmas] .shop-collections button[aria-pressed=true] {background-color:#5c735b!important;border-color:#51694f;color:#fffaf0!important;box-shadow:inset 0 1px 2px #ffffff25}
-body.textile-ui[data-season=christmas] .shop-collections button:nth-child(2):not([aria-pressed=true]) {color:#8b5659;background-color:#fbefeb;border-color:#e0c9c0}
 body.textile-ui[data-season=christmas] .store-shelf-heading {border-color:#d6dcc9}
 body.textile-ui[data-season=christmas] .store-shelf-heading h4 {font-family:inherit;font-size:21px;color:#435c48}
 body.textile-ui[data-season=christmas] .store-feature {background-color:#f5f3e7;background-image:none;border-color:#ddd8c3;outline-color:#c6c9af80;box-shadow:0 4px 14px #314b4006}

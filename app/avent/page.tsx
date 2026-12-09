@@ -57,8 +57,9 @@ export default function Advent(){
  const date = `${selected}${selected === 1 ? 'er' : ''} décembre`;
 
  return (
-  <main className="advent-page advent-public">
-   <SiteHeader menu={{current:'advent'}}><WalletBalance/></SiteHeader>
+  <>
+  <SiteHeader menu={{current:'advent'}}><WalletBalance/></SiteHeader>
+  <main className="page-frame advent-page advent-public">
 
    <section className="calendar-hero" aria-labelledby="calendar-title">
     <div>
@@ -112,5 +113,6 @@ export default function Advent(){
     </aside>
    </AdventGiftDialog>}
   </main>
+  </>
  );
 }

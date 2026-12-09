@@ -1,3 +1,4 @@
+import SiteHeader from '../components/SiteHeader';
 import type { Metadata } from 'next';
 import { publicMetadata } from '../../lib/seo';
 import { publication } from '../../lib/publication';
@@ -12,8 +13,9 @@ export default function Legal() {
   const { publisher, portfolio, contact, hosting, infrastructure } = publication;
 
   return (
-    <main className="legal-page">
-      <a href="/">← Retour au jeu</a>
+    <>
+    <SiteHeader menu={{}}/>
+    <main className="page-frame legal-page">
       <h1>Mentions légales et crédits</h1>
       <p>Kikalmo est un jeu de mots et de culture générale accessible gratuitement sur le web.</p>
 
@@ -84,5 +86,6 @@ export default function Legal() {
         </ul>
       </section>
     </main>
+    </>
   );
 }

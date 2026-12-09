@@ -1,0 +1,65 @@
+/* Même cible tactile dans les en-têtes et les fenêtres sans en-tête. */
+body.textile-ui button.ui-close[aria-label],
+body.textile-ui .site-menu[open] > summary {
+ box-sizing: border-box;
+ display: inline-grid;
+ place-items: center;
+ flex: 0 0 var(--ui-control-size);
+ width: var(--ui-control-size);
+ height: var(--ui-control-size);
+ min-width: var(--ui-control-size);
+ min-height: var(--ui-control-size);
+ margin: 0;
+ padding: 0;
+ border: 1px solid var(--ui-border);
+ border-radius: var(--ui-radius);
+ color: var(--ui-ink);
+ background-color: var(--ui-paper);
+ background-image: none !important;
+ box-shadow: none !important;
+ cursor: pointer;
+ touch-action: manipulation;
+}
+.site-menu[open] > summary > span, .site-menu[open] > summary > .menu-unread-badge { display: none; }
+body.textile-ui .site-menu[open] > summary { display: grid; margin-inline-start: auto; }
+@media (min-width: 381px) {
+ .site-header .site-menu { width: 94px; }
+}
+@media (min-width: 901px) {
+ .game-nav .site-menu { width: 94px; }
+}
+body.textile-ui .site-menu[open] > summary:hover,
+body.textile-ui button.ui-close:enabled:hover { background-color: var(--ui-hover); color: var(--ui-ink); border-color: #91a597; }
+body.textile-ui button.ui-close:enabled:active { background-color: #dce8de; transform: none; }
+body.textile-ui button.ui-close[aria-label]:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
+body.textile-ui button.ui-close:disabled { opacity: .55; cursor: wait; }
+.ui-close svg { width: 20px; height: 20px; pointer-events: none; }
+
+/* Réserver la place de la croix quand le titre passe sur deux lignes. */
+:is(.badge-detail-header, .daily-dialog-heading, .mobile-roster-content > header, .app-install-banner) {
+ padding-inline-end: 12px;
+ padding-block-start: 12px;
+}
+.profile-peek-inner { padding-inline: 12px; }
+.profile-peek-inner > header { padding-block-start: 12px; }
+:is(header, .app-install-banner) > .ui-close { align-self: flex-start; }
+:is(.report-dialog, .friends-panel) > header {
+ min-height: var(--ui-control-size);
+ padding-inline-end: var(--ui-control-size);
+}
+.account-secret { position: relative; }
+:is(.rules-modal, .quick-profile, .profile-modal, .gift-code-modal, .privacy-dialog, .account-secret, .advent-gift-dialog, .gift-dialog) > .ui-close,
+.answer-image-dialog > form > .ui-close,
+:is(.report-dialog, .friends-panel) > header > .ui-close {
+ position: absolute;
+ inset-block-start: 12px;
+ inset-inline-end: 12px;
+ z-index: 5;
+}
+:is(.rules-modal, .quick-profile, .profile-modal, .gift-code-modal, .privacy-dialog, .account-secret) > .ui-close ~ :is(.eyebrow,h2) {
+ margin-inline-end: 0;
+ padding-inline-end: var(--ui-control-size);
+}
+.advent-gift-dialog .advent-card > h2 { max-width: calc(100% - 72px); text-wrap: balance; }
+.answer-image-dialog { padding-top: calc(var(--ui-control-size) + 22px); }
+.answer-image-dialog > img { max-width: min(100%, 1200px); max-height: min(78dvh, max(100px, 94dvh - 146px)); }

@@ -1,0 +1,330 @@
+/* Cadre commun aux pages du jeu, y compris les écrans hors saison. */
+:root {
+ --ui-ink: #21483b;
+ --ui-paper: #fffdf7;
+ --ui-border: #d9cfba;
+ --ui-background: #f9f5eb;
+ --ui-hover: #edf2e8;
+ --ui-focus: #90451f;
+ --ui-radius: 12px;
+ --ui-panel-radius: 18px;
+ --ui-control-size: 44px;
+ --ui-button-font: 680 .875rem/1.3 system-ui, sans-serif;
+ --ui-title: 800 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 system-ui, sans-serif;
+ --ui-max: 1200px;
+ --ui-pad: clamp(12px, 3.2vw, 36px);
+ --ui-space: clamp(16px, 2vw, 26px);
+ --ui-header-height: 80px;
+ --ui-screen-edge: max(var(--ui-pad), (100% - var(--ui-max)) / 2);
+}
+@media (max-width: 600px) {
+ :root { --ui-header-height: 64px; }
+}
+@media screen {
+ body.textile-ui:has(.site-header, .game-wrap) {
+  min-height: 100dvh;
+  background: linear-gradient(#f9f5ebf5,#f9f5ebf5), var(--wool-fibre) 0 0 / 240px var(--ui-background);
+  color: var(--ui-ink);
+ }
+ body.textile-ui .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 20;
+  gap: 12px;
+  width: 100%;
+  height: var(--ui-header-height);
+  margin: 0;
+  padding-inline: var(--ui-screen-edge);
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-paper);
+  line-height: 1;
+ }
+ .site-header .brand { display: flex; flex: 0 1 auto; min-width: 0; align-items: center; }
+ .textile-ui .site-header .brand-logo {
+  display: block;
+  width: clamp(126px, 18vw, 190px);
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--ui-header-height) - 18px);
+ }
+ .textile-ui .site-header > .header-right {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+ }
+ body.textile-ui main.page-frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: var(--ui-space) var(--ui-screen-edge) 70px;
+  background: transparent;
+  color: var(--ui-ink);
+  font-family: system-ui, sans-serif;
+ }
+ /* Les textes longs restent sur une colonne de lecture. */
+ body.textile-ui main.page-frame:is(.legal-page,.gift-page) {
+  width: min(100%, 820px + 2 * var(--ui-pad));
+  padding-inline: var(--ui-pad);
+  overflow-wrap: anywhere;
+ }
+ body.textile-ui main.page-frame > .calendar-hero { padding-top: 0; }
+ body.textile-ui main.page-frame > .notification-heading { margin: 0 0 16px; }
+ body.textile-ui main.page-frame :is(.notification-heading, .showcase-activity-heading, .calendar-hero, .shop-title-row, .showcase-person) h1,
+ body.textile-ui main.page-frame > h1,
+ body.textile-ui main.gift-page .account-card h1 {
+  margin: 0;
+  font: var(--ui-title);
+  letter-spacing: -.04em;
+  color: var(--ui-ink);
+  text-wrap: balance;
+ }
+ body.textile-ui main.page-frame .showcase-person h1 { color: #fff8e6; overflow-wrap: anywhere; }
+ body.textile-ui main.page-frame > h1, .page-frame > .showcase-activity-heading { margin-bottom: 10px; }
+ body.textile-ui main.gift-page .account-card { margin: 0; }
+ body.textile-ui main.gift-page .account-card > svg { float: right; margin: 4px; }
+ body.textile-ui main.page-frame :is(.account-card:not(.account-secret),.account-character,.notification-empty,.notification-card,.history-state,.ps-panel,.showcase-card,.push-settings,.privacy-card) {
+  background: var(--ui-paper);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  box-shadow: 0 3px 0 #4530120d;
+  outline: 0;
+ }
+ .page-frame .notification-scroll .notification-empty { margin: 0; }
+}
+@media screen and (min-width: 900px) {
+ main.page-frame.notifications-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  gap: 16px 24px;
+ }
+ body.textile-ui main.notifications-page > .notification-heading { grid-column: 1 / -1; margin: 0; }
+ .notifications-page > .notification-scroll { grid-row: 2 / span 3; min-width: 0; }
+ .notifications-page > .push-settings { grid-column: 2; margin: 0; }
+}
+
+/* Les boutons d’action et les onglets partagent la même boîte et le même focus.
+   Les cartes illustrées, les touches du clavier et les éléments du jeu conservent leur géométrie. */
+body.textile-ui :is(
+ .primary, .advent-primary, .calendar-signin, .app-install-action, .gift-summary-close,
+ .showcase-badges-toggle, .showcase-share, .history-link, .history-pages button, .history-state button,
+ .gift-shop-button, .shuffle-all, .random-button, .part-shuffle, .wardrobe-none, .ps-button,
+ .account-character button, .account-card button, .account-actions a, .gift-code-confirmation a,
+ .gift-code-controls button,
+ .privacy-actions button, .privacy-dialog > button, .privacy-card-choices button,
+ .friend-own-code button, .friend-add button, .friend-person button, .friend-pending button, .friend-actions button,
+ .messenger-empty button, .messenger-older, .messenger-sound, .messenger-blocked button, .report-cancel, .report-send,
+ .badge-detail-pin-actions button, .daily-pages button, .fresco-result-note button,
+ .daily-puzzle > button, .notice button, .advent-error button, .notification-feedback button,
+ .notification-read-all, .notification-accept, .notification-more, .notification-read, .notification-menu-back,
+ .push-settings button, .feature-arrows button, .messenger-trigger,
+ .lobby-mode a, .quiz-categories button, .activity-tabs a, .showcase-modes button, .showcase-filters button,
+ .atelier-tabs button, .wardrobe-filter-switch button, .messenger-tabs button, .shop-collections button,
+ .game-nav .game-back-button, .game-nav .game-invite, .wallet-balance
+):not(.ui-close,.friend-profile,.badge-card-trigger) {
+ box-sizing: border-box;
+ display: inline-flex;
+ justify-content: center;
+ align-items: center;
+ gap: 7px;
+ max-width: 100%;
+ min-height: var(--ui-control-size);
+ padding: 8px 13px;
+ border: 1px solid var(--ui-border);
+ border-radius: var(--ui-radius);
+ background: var(--ui-paper);
+ color: var(--ui-ink);
+ font: var(--ui-button-font);
+ letter-spacing: normal;
+ text-align: center;
+ text-decoration: none;
+ text-transform: none;
+ box-shadow: 0 1px 2px #4529140a;
+ outline: none;
+ cursor: pointer;
+ transition: background-color .14s, border-color .14s;
+}
+body.textile-ui :is(
+ .primary, .report-send, .advent-primary, .calendar-signin, .app-install-action, .gift-summary-close,
+ .showcase-badges-toggle, .notification-accept, .history-link, .friend-add button,
+ .gift-code-confirmation a,
+ .lobby-mode a[aria-current], .quiz-categories button[aria-pressed=true],
+ .activity-tabs a[aria-current], .showcase-modes button[aria-pressed=true], .showcase-filters button[aria-pressed=true],
+ .atelier-tabs button[aria-selected=true], .wardrobe-filter-switch button[aria-pressed=true],
+ .messenger-tabs button[aria-pressed=true], .shop-collections button[aria-pressed=true], .ps-button[aria-pressed=true]
+):not(.ui-close,.friend-profile,.badge-card-trigger) {
+ border-color: var(--ui-ink);
+ background: var(--ui-ink);
+ color: var(--ui-paper);
+}
+body.textile-ui .lobby-mode a[aria-current]:not(.ui-close),
+body.textile-ui .quiz-categories button[aria-pressed=true]:not(.ui-close) {
+ background: var(--mode-ink, var(--ui-ink));
+ border-color: var(--mode-ink, var(--ui-ink));
+}
+body.textile-ui .gift-code-controls > p { margin: 10px 0 0; }
+body.textile-ui .gift-code-controls > p a { text-decoration: underline; color: var(--ui-ink); font-weight: 700; text-underline-offset: 3px; }
+body.textile-ui .gift-code-controls input { margin: 0; }
+body.textile-ui .gift-code-controls button.primary { margin: 0; }
+body.textile-ui :is(.privacy-actions,.privacy-card-choices,.ps-consent .ps-actions) :is(button,a):nth-child(-n+2) {
+ background: var(--ui-hover);
+ border-color: #b7c8b9;
+ color: var(--ui-ink);
+}
+body.textile-ui .privacy-dialog > h2,
+body.textile-ui .account-secret > h2 {
+ display: flex;
+ align-items: center;
+ min-height: var(--ui-control-size);
+ margin-block: 0 10px;
+}
+.privacy-dialog > p { margin-block: 10px; }
+.privacy-dialog > hr { margin-block: 18px; border: 0; border-top: 1px solid var(--ui-border); }
+body.textile-ui .privacy-dialog > button:not(.ui-close) {
+ width: 100%;
+ margin-top: 8px;
+}
+@media (max-width: 480px) {
+ .privacy-dialog .privacy-actions { flex-direction: column; }
+}
+body.textile-ui .privacy-dialog button.privacy-delete:not(.ui-close) {
+ color: #922f33;
+ border-color: #d3a6a4;
+ background: #fff7f2;
+}
+body.textile-ui :is(.random-button,.part-shuffle,.feature-arrows button,.notification-menu-back):not(.ui-close) {
+ min-width: var(--ui-control-size);
+ padding-inline: 8px;
+}
+body.textile-ui .page-frame :is(.shop-collections,.showcase-modes,.showcase-filters,.wardrobe-filter-switch,.quiz-categories) button:not(.ui-close),
+body.textile-ui .private-messenger .messenger-tabs button:not(.ui-close) {
+ padding: 6px 10px;
+ font-size: .8125rem;
+ min-width: 0;
+}
+body.textile-ui :is(.activity-tabs,.lobby-mode) {
+ border-radius: calc(var(--ui-radius) + 4px);
+ background: #f0ebdd;
+ border: 1px solid var(--ui-border);
+ padding: 3px;
+ gap: 3px;
+}
+body.textile-ui :is(.activity-tabs,.lobby-mode) a:not([aria-current]) {
+ background: transparent;
+ box-shadow: none;
+ border-color: transparent;
+}
+body.textile-ui :is(.friend-add,.gift-code-controls,.name-field,.daily-form,.account-card,.shop-tools,.quick-profile,.ps-key) :is(input:not([type=checkbox],[type=radio],[type=file],[type=color],[type=range]),select) {
+ box-sizing: border-box;
+ min-width: 0;
+ max-width: 100%;
+ min-height: var(--ui-control-size);
+ padding: 8px 11px;
+ border: 1px solid var(--ui-border);
+ border-radius: var(--ui-radius);
+ background-color: var(--ui-paper);
+ color: var(--ui-ink);
+ font: 500 1rem/1.3 system-ui, sans-serif;
+ box-shadow: none;
+}
+body.textile-ui :is(.primary, .ps-button, .report-send, .advent-primary, .privacy-actions button, .daily-pages button, .history-pages button, .gift-code-controls button, .friend-add button, .account-card button, .push-settings button, .notification-read-all):disabled:not(.ui-close,[aria-pressed=true]) {
+ color: #59695e;
+ background: #e4e6df;
+ border-color: #cdd1c8;
+ opacity: 1;
+ cursor: not-allowed;
+ filter: none;
+ box-shadow: none;
+}
+@media (hover: hover) {
+ body.textile-ui :is(.ps-button, .account-card button, .account-character button, .activity-tabs a, .lobby-mode a,
+ .showcase-modes button, .showcase-filters button, .gift-shop-button, .wallet-balance, .daily-pages button, .feature-arrows button,
+ .privacy-actions button, .privacy-card-choices button, .game-nav .text-button, .notification-read-all, .report-cancel,
+ .atelier-tabs button,.shop-collections button,.messenger-tabs button):not(:disabled,.primary,[aria-pressed=true],[aria-current],[aria-selected=true],.ui-close):hover {
+  background: var(--ui-hover);
+  border-color: #93aa9c;
+ }
+ body.textile-ui :is(.site-menu:where(:not([open])) > summary,.primary,.history-link,.showcase-badges-toggle,.advent-primary,.calendar-signin,.report-send):not(:disabled):hover {
+  background: #33604f;
+  border-color: #33604f;
+  color: white;
+ }
+}
+body.textile-ui :is(button,a,summary,input,select,textarea):not(.lobby-room,.fresco-hatch,.site-key):focus-visible {
+ outline: 3px solid var(--ui-focus);
+ outline-offset: 2px;
+}
+body.textile-ui .site-menu > nav :is(a,button,summary):focus-visible { outline-offset: -3px; }
+@media (max-width: 600px) {
+ body.textile-ui .site-header .wallet-balance:not(.ui-close) { gap: 4px; padding: 6px; font-size: .75rem; }
+ body.textile-ui .page-frame :is(.activity-tabs,.lobby-mode) a:not(.ui-close),
+ body.textile-ui .page-frame :is(.showcase-modes,.quiz-categories,.wardrobe-filter-switch) button:not(.ui-close) {
+  padding: 5px 6px;
+  gap: 4px;
+  font-size: .78rem;
+ }
+ body.textile-ui .account-character button:not(.ui-close) { padding-inline: 8px; font-size: .8rem; }
+}
+@media (max-width: 360px) {
+ body.textile-ui .page-frame .gift-shop-button { padding-inline: 8px; }
+ .page-frame .showcase-modes button svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ body.textile-ui :is(button, a, summary) { transition: none; }
+}
+
+/* La même surface et le même voile pour les fenêtres natives et les panneaux superposés. */
+body.textile-ui :is(.rules-modal,.profile-modal,.quick-profile,.friends-panel,.gift-code-modal,.privacy-dialog,
+ .badge-detail-dialog,.report-dialog,.daily-dialog,.advent-gift-dialog,.profile-peek-dialog,.mobile-roster-dialog,.private-messenger > section) {
+ border: 1px solid var(--ui-border);
+ border-radius: var(--ui-panel-radius);
+ background: var(--ui-paper);
+ color: var(--ui-ink);
+ box-shadow: 0 18px 56px #172c242b;
+ outline: 0;
+}
+body.textile-ui dialog:not(.gift-dialog,.answer-image-dialog)::backdrop,
+body.textile-ui .modal-backdrop { background: #182b25a1; backdrop-filter: blur(4px); }
+body.textile-ui :is(.rules-modal,.profile-modal,.quick-profile,.friends-panel,.gift-code-modal,.privacy-dialog,.report-dialog) {
+ max-width: min(100%, 100vw - 24px);
+ padding: clamp(16px, 3vw, 26px);
+}
+body.textile-ui .modal-backdrop { padding: 12px; }
+body.textile-ui :is(.rules-modal,.gift-code-modal,.privacy-dialog,.badge-detail-dialog) {
+ width: min(600px, 100%);
+}
+body.textile-ui :is(.profile-modal,.daily-dialog) { width: min(1080px, 100%); }
+body.textile-ui .profile-peek-dialog { width: min(840px, 100%); }
+body.textile-ui :is(.rules-modal,.gift-code-modal,.privacy-dialog,.badge-detail-dialog,.profile-modal,.daily-dialog,.profile-peek-dialog,.advent-gift-dialog) {
+ max-width: calc(100vw - 24px);
+ max-height: calc(var(--play-height, 100dvh) - 24px);
+ overscroll-behavior: contain;
+}
+body.textile-ui .advent-gift-dialog { width: min(440px, 100%); }
+body.textile-ui .friends-panel {
+ inset: 12px 12px 12px auto;
+ width: min(440px, 100vw - 24px);
+ height: calc(100dvh - 24px);
+}
+body.textile-ui :is(.rules-modal,.profile-modal,.quick-profile,.gift-code-modal,.friends-panel,.privacy-dialog,.report-dialog,.daily-dialog-heading) h2 {
+ font: 760 clamp(1.25rem, 3vw, 1.6rem)/1.2 system-ui, sans-serif;
+ letter-spacing: -.025em;
+ color: var(--ui-ink);
+}
+body.textile-ui :is(.daily-dialog-heading,.badge-detail-header,.profile-peek-inner > header,.friends-panel > header) {
+ background: var(--ui-paper);
+ color: var(--ui-ink);
+ border-bottom: 1px solid var(--ui-border);
+}
+body.textile-ui .rules-modal ol { font: 400 .9rem/1.6 system-ui, sans-serif; color: #435448; }
+body.textile-ui .rules-modal ol strong { color: var(--ui-ink); }
+body.textile-ui .private-messenger .messenger-sound { font-size: .8rem; }

@@ -6,9 +6,9 @@
  body.textile-ui.game-session .game-layout>.room-chat .chat-composer input::placeholder{color:#69735e;opacity:1}
  body.textile-ui.game-session.native-keyboard{position:static;display:block;inset:auto;height:auto;min-height:0;overflow:hidden;overscroll-behavior:none}
  body.textile-ui.game-session.native-keyboard>.topbar,body.textile-ui.game-session.native-keyboard>.site-footer,body.textile-ui.game-session.native-keyboard>.privacy-launch{display:none}
- body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:var(--wool-cream)}
- body.textile-ui.game-session.native-keyboard .game-nav{flex:0 0 auto;min-height:28px;margin:0 0 4px;padding-right:42px}
- body.textile-ui.game-session.native-keyboard .game-nav .text-button{min-height:30px;padding:5px 9px}
+ body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:transparent}
+ body.textile-ui.game-session.native-keyboard .game-nav{flex:0 0 auto;min-height:var(--ui-control-size);margin:0 0 4px;padding-right:calc(var(--ui-control-size) + 6px)}
+ body.textile-ui.game-session.native-keyboard .game-nav .text-button{min-height:var(--ui-control-size);padding:5px 9px}
  body.textile-ui.game-session.native-keyboard .game-nav>span{font-size:12px}
  body.textile-ui.game-session.native-keyboard .mobile-play-summary{flex:0 0 auto;line-height:18px;margin-bottom:4px}
  body.textile-ui.game-session.native-keyboard .game-layout{display:flex;flex-direction:column;flex:1 1 auto;height:0;min-height:0;gap:8px;align-items:stretch;overflow:hidden}
@@ -25,8 +25,9 @@
  body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer>button{display:grid;width:44px;min-width:44px;height:44px}
  body.textile-ui.game-session.native-keyboard:not(.keyboard-open) .game-layout>.room-chat>.chat-log{display:block;order:0;flex:0 1 100px;min-height:44px;max-height:100px;height:100px;overflow-y:auto}
  body.textile-ui.game-session.native-keyboard .keyboard-mode-switch{display:none}
- body.textile-ui.game-session.native-keyboard .private-messenger:not(.messenger-open){top:calc(var(--play-top,0px) + 6px);right:8px;bottom:auto;transform:none;width:auto;z-index:60}
- body.textile-ui.game-session.native-keyboard .messenger-trigger{bottom:auto;top:6px;right:8px;min-height:30px;padding:5px 8px;font-size:10px}
+ body.textile-ui.game-session.native-keyboard .private-messenger:not(.messenger-open){top:calc(var(--play-top,0px) + 5px);right:8px;bottom:auto;transform:none;width:auto;z-index:60}
+ body.textile-ui.game-session.native-keyboard .messenger-trigger{position:relative;width:var(--ui-control-size);height:var(--ui-control-size);padding:0}
+ body.textile-ui.game-session.native-keyboard .messenger-trigger b{position:absolute;top:-4px;right:-5px}
  body.textile-ui.game-session.native-keyboard .messenger-trigger>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 }
 /* Avec assez de hauteur, rendre l'aide à nouveau visible entre le mot et l'indice. */

@@ -160,7 +160,7 @@ function BadgeDetail({badge,progress,dates,own,roomsSolved,actions,onClose,busy}
     <div><p>{badge.category}</p><h2 id={title}>{badge.title}</h2><strong>{badgeLabel(badge,tier)}</strong>
      {dates?.[0]&&<small>Première obtention enregistrée le <BadgeDate day={dates[0]}/></small>}
     </div>
-    <button type="button" className="badge-detail-close" autoFocus disabled={busy} aria-label="Fermer les détails" onClick={close}><X size={21}/></button>
+    <button type="button" className="ui-close" autoFocus disabled={busy} aria-label="Fermer les détails" onClick={close}><X size={20} aria-hidden="true"/></button>
    </header>
    <div className="badge-detail-body">
     {actions}
@@ -204,7 +204,7 @@ function BadgePicker({badges,working,failure,onChoose,onClose}:{badges:Array<{ba
   <div className="badge-detail-panel">
    <header className="badge-detail-header badge-picker-header">
     <h2 id={title}>Choisir un écusson</h2>
-    <button type="button" className="badge-detail-close" autoFocus disabled={working} aria-label="Fermer la sélection" onClick={close}><X size={21}/></button>
+    <button type="button" className="ui-close" autoFocus disabled={working} aria-label="Fermer la sélection" onClick={close}><X size={20} aria-hidden="true"/></button>
    </header>
    <div className="badge-detail-body" aria-busy={working}>
     {failure&&<p className="showcase-notice" role="alert">{failure}</p>}
