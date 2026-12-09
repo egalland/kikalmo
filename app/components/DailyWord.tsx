@@ -18,6 +18,7 @@ const plural=(n:number)=>`${n} essai${n>1?'s':''}`;
 const podiumPrizes = [5,3,2];
 
 function DailyPodium({data,compact=false}:{data:Daily|null;compact?:boolean}){
+ if(compact&&!data?.podium?.length)return null;
  return <aside className={'daily-top-three'+(compact?' daily-podium-compact':'')} aria-label="Top 3 du mot du jour" aria-busy={!data}>
   <div className="daily-top-heading">
    <strong>Podium du jour</strong>
@@ -70,10 +71,11 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  const category=data?.theme==='daily'?data?.category:theme?.label;
  return <div className="lobby-daily-feature"><div id="mot-du-jour" className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
-   aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':undefined}>
+   aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':'Mot du jour'}>
    <CurrencyIcon currency="daily"/>
-   <span>Mot du jour</span>
-   <span className="daily-launch-action" aria-hidden="true">{data?.solved?'Voir mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
+   <span className="shortcut-kicker" aria-hidden="true">{data?.solved?'Défi réussi':data?.startedAt?'Défi en cours':'Défi quotidien'}</span>
+   <span className="shortcut-title">Mot du jour</span>
+   <span className="shortcut-action" aria-hidden="true">{data?.solved?'Mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
    {data?.solved&&<Check className="daily-shortcut-check" size={15} aria-hidden="true"/>}
   </button>
  <dialog ref={dialog} className="daily-dialog" aria-labelledby="daily-dialog-title"

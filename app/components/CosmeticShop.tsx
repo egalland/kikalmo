@@ -1,50 +1,341 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,RotateCcw,Clock3,Scissors,Sparkles} from 'lucide-react';
-import {COSMETICS,catalogue,ULTIMATE_IDS,COSMETIC_DETAILS,CURRENCY_LABELS,HALLOWEEN,CHRISTMAS,CHRISTMAS_IDS,ANONYMOUS,ANONYMOUS_MASK_ID,itemSeason,isSeasonal,availableItem,christmasActive,eventRemaining,type Currency,type Wallet} from '../../lib/cosmetics';
-import {previewItem,shopSlot,shopCategory,type Avatar as AvatarData,type ShopSlot} from '../../lib/profile';
+import {useEffect, useRef, useState} from 'react';
+import {ArrowLeft, ArrowRight, RotateCcw, Clock3, Scissors, Sparkles} from 'lucide-react';
+import {
+  catalogue, ULTIMATE_IDS, COSMETIC_DETAILS, CURRENCY_LABELS, HALLOWEEN, SEASONAL_IDS,
+  CHRISTMAS_IDS, ANONYMOUS, ANONYMOUS_MASK_ID, itemSeason, isSeasonal,
+  availableItem, christmasActive, eventRemaining, type Currency, type Wallet,
+} from '../../lib/cosmetics';
+import {previewItem, shopCategory, type Avatar as AvatarData, type ShopSlot} from '../../lib/profile';
 import Avatar from './Avatar';
 import GiftCodeModal from './GiftCodeModal';
-import {CurrencyIcon,CurrencyAmount} from './Currency';
-type Rayon=ShopSlot|'accessories'|'ultimate'|'seasonal'|'christmas'|'all';
-const categories:{key:Rayon;label:string}[]=[{key:'all',label:'Tout voir'},{key:'christmas',label:'Noël · éphémère'},{key:'seasonal',label:'Halloween · éphémère'},{key:'ultimate',label:'Skins ultimes'},{key:'costume',label:'Costumes prestige'},{key:'premiumFace',label:'Formes de visage'},{key:'headwear',label:'Chapeaux & casques'},{key:'accessories',label:'Accessoires'},{key:'premiumHair',label:'Coiffures'},{key:'premiumEyes',label:'Regards'},{key:'fabric',label:'Motifs'}];
-export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId,visible=true}:{visible?:boolean;avatar:AvatarData;wallet:Wallet|null;onWallet:(w:Wallet)=>void;onCharacter:()=>void;focusId?:number}){
- const [category,setCategory]=useState<Rayon>('all'),[currencies,setCurrencies]=useState<Currency[]>(['room','daily']),[preview,setPreview]=useState(availableItem(ANONYMOUS_MASK_ID)?ANONYMOUS_MASK_ID:availableItem(39)?39:25),[busy,setBusy]=useState<number|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[now,setNow]=useState(Date.now());const lock=useRef(false);const featureRef=useRef<HTMLDivElement>(null);
- const [replay,setReplay]=useState(0);
- const [giftOpen,setGiftOpen]=useState(false);
- useEffect(()=>{if(typeof window==='undefined'||!window.location)return;const params=new URLSearchParams(window.location.search);if((params.get('collection')==='christmas'||params.get('saison')==='noel')&&christmasActive()){setCategory('christmas');setPreview(CHRISTMAS_IDS[0]);}},[]);
- useEffect(()=>{if(typeof window==='undefined')return;const offset=(wallet?.serverNow??Date.now())-Date.now();setNow(Date.now()+offset);const timer=window.setInterval(()=>setNow(Date.now()+offset),30000);return()=>window.clearInterval(timer);},[wallet?.serverNow]);
- useEffect(()=>{if(!visible)return;const item=COSMETICS.find(c=>c.id===focusId);if(item&&availableItem(item.id)){setCategory(shopSlot(item.id)==='facewear'?'accessories':ULTIMATE_IDS.includes(item.id)?'ultimate':CHRISTMAS_IDS.includes(item.id)?'christmas':isSeasonal(item.id)?'seasonal':shopCategory(item.id)!);setCurrencies(['room','daily']);setPreview(item.id);}},[focusId,visible]);
- if(!visible)return null;
- const stock=catalogue(wallet);
- const anonymous=availableItem(ANONYMOUS_MASK_ID,now),anonymousItem=stock.find(item=>item.id===ANONYMOUS_MASK_ID)!;
- const christmas=christmasActive(now),active=availableItem(39,now),seasonal=COSMETICS.filter(c=>(c.id>=39&&c.id<=49));
- const matches=(item:ReturnType<typeof catalogue>[number],rayon:Rayon=category,selected:Currency[]=currencies)=>(rayon==='all'||(rayon==='ultimate'?ULTIMATE_IDS.includes(item.id):rayon==='christmas'?CHRISTMAS_IDS.includes(item.id):rayon==='seasonal'?item.id>=39&&item.id<=49:shopCategory(item.id)===rayon))&&selected.includes(item.currency)&&(item.mode==='coupon'||availableItem(item.id,now));
- const items=stock.filter(item=>matches(item));
- const featured=items.find(c=>c.id===preview)||items[0],owned=featured&&wallet?.owned.includes(featured.id);
- function browse(key:Rayon){setCategory(key);const first=stock.find(item=>matches(item,key));if(first)setPreview(first.id);}
- function toggleCurrency(c:Currency){setCurrencies(previous=>previous.includes(c)?previous.filter(value=>value!==c):[...previous,c]);}
- function examine(id:number){
-  setPreview(id);
-  if(ULTIMATE_IDS.includes(id))setReplay(n=>n+1);
-  featureRef.current?.focus({preventScroll:true});
-  featureRef.current?.scrollIntoView({block:'start'});
- }
- function step(direction:number){if(!items.length)return;const i=items.findIndex(c=>c.id===featured?.id),next=items[(i+direction+items.length)%items.length];setPreview(next.id);}
- async function buy(id:number){if(stock.find(c=>c.id===id)?.mode==='coupon')return;if(lock.current)return;lock.current=true;setBusy(id);setError('');setNotice('');try{const r=await fetch('/api/economy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:id})});const d=await r.json() as Wallet&{error?:string};if(Array.isArray(d.owned))onWallet(d);if(!r.ok)throw Error(d.error||'Achat impossible.');window.dispatchEvent(new Event('kikalmo-wallet-updated'));setNotice('Débloqué ! Cet article est disponible dans Mon personnage.');}catch(e){setError(e instanceof Error?e.message:'Achat impossible.');}finally{lock.current=false;setBusy(null);}}
- return <section className="cosmetic-shop store-panel" aria-labelledby="shop-title"><div className="shop-heading"><div className="shop-title-row"><h3 id="shop-title">Boutique</h3><button type="button" className="gift-shop-button" onClick={()=>setGiftOpen(true)}>Code cadeau</button></div><div className="shop-balances" aria-live="polite"><span><b><CurrencyAmount currency="room" amount={wallet?.room??'…'}/></b><small>+3 par partie terminée · bonus en jeu</small></span><span><b><CurrencyAmount currency="daily" amount={wallet?.daily??'…'}/></b><small>Mot du jour · récompenses à minuit</small></span></div></div>
- {giftOpen&&<GiftCodeModal onClose={()=>setGiftOpen(false)}/>}
- {anonymous&&<div className="seasonal-banner anonymous-seasonal-banner"><div><div className="eyebrow"><Sparkles size={13}/> ÉDITION DU 5 NOVEMBRE</div><h4>Un sourire de laine</h4><p>Le masque Anonymous, cousu pour aujourd’hui.</p><div className="season-deadline"><Clock3 size={16}/><strong><CurrencyAmount amount={anonymousItem.price} currency={anonymousItem.currency}/> · aujourd’hui seulement</strong></div><small>{ANONYMOUS.endLabel}. Le masque reste ensuite dans votre collection.</small><button type="button" className="season-link" onClick={()=>{browse('accessories');setPreview(ANONYMOUS_MASK_ID);}}>Découvrir le masque <ArrowRight size={15}/></button></div><div className="seasonal-dolls" aria-hidden="true"><Avatar value={previewItem(avatar,ANONYMOUS_MASK_ID)} animated={false}/></div></div>}
- {christmas&&<div className="seasonal-banner christmas-seasonal-banner"><div className="christmas-village-window" aria-hidden="true"><img src="/seasonal/christmas-village.webp" width="1600" height="596" alt="" decoding="async"/></div><div className="christmas-collection-copy"><div className="eyebrow"><Sparkles size={13}/> LA COLLECTION ÉPHÉMÈRE</div><h4>Noël</h4><small>Du 15 novembre au {CHRISTMAS.endLabel}. Vos achats restent à vous.</small></div><button type="button" className="season-link" onClick={()=>browse('christmas')}>Voir les {CHRISTMAS_IDS.length} articles <ArrowRight size={15}/></button></div>}
- {active&&<div className={'seasonal-banner' +(!active?' season-ended':'')}><div className="yarn-decor" aria-hidden="true"><i/><i/><i/></div><div><div className="eyebrow"><Sparkles size={13}/> LA COLLECTION ÉPHÉMÈRE</div><h4>Halloween</h4>{!active&&<p>La collection n’est plus en vente. Vos achats restent disponibles dans Mon personnage.</p>}<div className="season-deadline"><Clock3 size={16}/>{active?<strong>Encore {eventRemaining(now)} jour{eventRemaining(now)>1?'s':''} pour en profiter</strong>:<strong>Collection terminée</strong>}</div><small>Fin des achats : {HALLOWEEN.endLabel}. Vos achats restent à vous.</small>{active&&<button type="button" className="season-link" onClick={()=>browse('seasonal')}>Voir les {seasonal.length} articles <ArrowRight size={15}/></button>}</div><div className="seasonal-dolls" aria-hidden="true">{[40,39,41].map(id=><Avatar key={id} value={previewItem(avatar,id)} animated={false}/>)}</div></div>}
- {category==='ultimate'&&<p className="ultimate-intro">Des pièces d’exception. Une silhouette exclusive, des matières travaillées et une signature animée jusque dans les salons. Les effets restent discrets avec les animations réduites.</p>}
- <label className="shop-rayon-select">Catégorie<select value={category} onChange={e=>browse(e.target.value as Rayon)}>{categories.filter(c=>(c.key!=='seasonal'||active)&&(c.key!=='christmas'||christmas)).map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select></label>
- <div className="shop-collections" role="group" aria-label="Catégories de la boutique">{categories.filter(c=>(c.key!=='seasonal'||active)&&(c.key!=='christmas'||christmas)).map(c=><button type="button" key={c.key} aria-pressed={category===c.key} onClick={()=>browse(c.key)}>{c.label}</button>)}</div>
- <div className="store-shelf-heading"><div><h4>{categories.find(c=>c.key===category)?.label}</h4></div><fieldset className="shop-currency-filters"><legend>Monnaies affichées</legend>{(['room','daily'] as const).map(c=><label key={c} className="shop-currency-choice"><input type="checkbox" checked={currencies.includes(c)} onChange={()=>toggleCurrency(c)}/><CurrencyIcon currency={c}/><span>{CURRENCY_LABELS[c]}</span></label>)}</fieldset></div>
- {featured&&(featured.mode==='coupon'||availableItem(featured.id,now)||owned)&&<div ref={featureRef} tabIndex={-1} role="region" aria-label="Fiche de l’article" className={'store-feature'+(ULTIMATE_IDS.includes(featured.id)?' ultimate-feature':isSeasonal(featured.id)?' seasonal-feature':'')}><div className="store-feature-art"><Avatar key={featured.id+'-'+replay} previewAnimation={ULTIMATE_IDS.includes(featured.id)} value={previewItem(avatar,featured.id)} animated={ULTIMATE_IDS.includes(featured.id)} label={'Aperçu de '+featured.name}/><div className="feature-arrows"><button type="button" onClick={()=>step(-1)} aria-label="Article précédent"><ArrowLeft size={18}/></button>{ULTIMATE_IDS.includes(featured.id)&&<button type="button" className="ultimate-replay" aria-label="Rejouer l’animation" title="Rejouer l’animation" onClick={()=>setReplay(n=>n+1)}><RotateCcw size={18}/></button>}<button type="button" onClick={()=>step(1)} aria-label="Article suivant"><ArrowRight size={18}/></button></div></div><div>{isSeasonal(featured.id)&&<div className="eyebrow">{itemSeason(featured.id)?.name.toLocaleUpperCase('fr-FR')} · ÉPHÉMÈRE</div>}{COSMETIC_DETAILS[featured.id]&&<div className="eyebrow ultimate-rarity">{COSMETIC_DETAILS[featured.id].title}</div>}<h4>{featured.name}</h4>{COSMETIC_DETAILS[featured.id]&&<div className="cosmetic-details"><p>{COSMETIC_DETAILS[featured.id].description}</p>{COSMETIC_DETAILS[featured.id].effect&&<p><Sparkles size={14}/> {COSMETIC_DETAILS[featured.id].effect}</p>}</div>}<strong className="store-price">{featured.mode==='coupon'?'Exclusif · Code cadeau':<CurrencyAmount amount={featured.price} currency={featured.currency}/>}</strong>{featured.mode==='coupon'&&<p className="coupon-obtain-message">{featured.message}</p>}{featured.mode!=='coupon'&&!COSMETIC_DETAILS[featured.id]?.hideEffort&&(isSeasonal(featured.id)||ULTIMATE_IDS.includes(featured.id))&&<small className="item-effort">{featured.currency==='room'?`Environ ${Math.ceil(featured.price/3)} parties terminées à 3 pièces (hors bonus)`:`${featured.price} participations quotidiennes sans podium · plus vite avec le podium`}</small>}{owned?<p className="store-owned">✓ Déjà dans votre collection</p>:featured.mode==='coupon'?<p>À débloquer avec un code cadeau.</p>:<button type="button" className="primary" disabled={!wallet||busy!==null||!availableItem(featured.id,now)||wallet[featured.currency]<featured.price} onClick={()=>void buy(featured.id)}>{busy===featured.id?'Achat…':CHRISTMAS_IDS.includes(featured.id)&&now<CHRISTMAS.startsAt?'Disponible le 15 novembre':!availableItem(featured.id,now)?'Collection terminée':'Acheter'}</button>}{featured.mode!=='coupon'&&!owned&&wallet&&<progress className="purchase-progress" aria-label={'Progression vers '+featured.name} max={featured.price} value={Math.min(featured.price,wallet[featured.currency])}/>} {featured.mode!=='coupon'&&!owned&&wallet&&wallet[featured.currency]<featured.price&&<small>Encore {featured.price-wallet[featured.currency]} {featured.currency==='room'?'pièces de laine':'étoiles de laine'} à gagner.</small>}{featured.mode!=='coupon'&&isSeasonal(featured.id)&&<p className="item-deadline">{featured.id===ANONYMOUS_MASK_ID?'En vente chaque 5 novembre, jusqu’à minuit à Paris.':CHRISTMAS_IDS.includes(featured.id)?'Du 15 novembre au 6 janvier inclus.':'Disponible à l’achat jusqu’au 7 novembre inclus.'}</p>}<button type="button" className="text-button" onClick={onCharacter}><Scissors size={14}/> Retour à Mon personnage →</button><small>L’aperçu ne modifie pas votre personnage. L’achat débloque l’article sans l’équiper.</small></div></div>}
- {error&&<p className="notice error" role="alert">{error}</p>}{notice&&<p className="notice" role="status">{notice} <button type="button" onClick={onCharacter}>Ouvrir Mon personnage</button></p>}
- {!items.length&&<p className="empty-shelf">{category==='seasonal'&&!active?'Les articles Halloween ne sont plus en vente.':!currencies.length?'Cochez au moins une monnaie pour afficher les articles.':'Aucun article de cette catégorie avec les monnaies cochées.'}</p>}
- <p className="shop-result-count" role="status">{items.length} article{items.length>1?'s':''} · {category==='all'?'Toutes les catégories':categories.find(c=>c.key===category)?.label}</p>
- <div className={'shop-catalog'+(category==='costume'?' shop-costumes':'')}>{items.map(item=><div key={item.id} className={'shop-card'+(featured?.id===item.id?' selected':'')+(ULTIMATE_IDS.includes(item.id)?' ultimate-card':'')}><button type="button" className="shop-preview" onClick={()=>examine(item.id)} aria-label={'Examiner '+item.name} aria-pressed={featured?.id===item.id}>{ULTIMATE_IDS.includes(item.id)&&<span className="seasonal-tag ultimate-rarity">✦ Ultime · Effets animés</span>}{isSeasonal(item.id)&&<span className="seasonal-tag">Série éphémère</span>}<Avatar value={previewItem(avatar,item.id)} animated={ULTIMATE_IDS.includes(item.id)}/><strong>{item.name}</strong><small>{wallet?.owned.includes(item.id)?'✓ Possédé':item.mode==='coupon'?'Exclusif · Code cadeau':<CurrencyAmount amount={item.price} currency={item.currency}/>}</small></button>{!wallet?.owned.includes(item.id)&&item.mode!=='coupon'&&<button type="button" className="shop-action" disabled={!wallet||busy!==null||wallet[item.currency]<item.price||!availableItem(item.id,now)} onClick={()=>void buy(item.id)}>{busy===item.id?'Achat…':!availableItem(item.id,now)?(now<CHRISTMAS.startsAt?'Dès le 15 novembre':'Collection terminée'):<>Acheter <CurrencyAmount amount={item.price} currency={item.currency}/></>}</button>}</div>)}</div>
- <div className="mercerie-how"><CurrencyIcon currency="daily"/><div><strong>Comment gagner des monnaies ?</strong><p>Partie terminée avec une proposition dans au moins 5 manches : +3 pièces. À plusieurs : +1 pour chaque mot trouvé en premier. En solo : +1 tous les 3 mots trouvés, jusqu’à +3 par partie. Défi quotidien : 5 / 3 / 2 étoiles de laine au podium, 1 aux autres participants ayant proposé une réponse. Attribution après minuit à Paris.</p><small>Collection sauvegardée pour votre personnage. Les deux monnaies sont indépendantes.</small></div></div></section>;
+import {CurrencyIcon, CurrencyAmount} from './Currency';
+
+type Rayon = ShopSlot | 'accessories' | 'ultimate' | 'seasonal' | 'christmas' | 'all';
+type Article = ReturnType<typeof catalogue>[number];
+type Props = {
+  visible?: boolean;
+  avatar: AvatarData;
+  wallet: Wallet | null;
+  onWallet: (w: Wallet) => void;
+  onCharacter: () => void;
+  onTryOn?: (id: number) => void;
+  focusId?: number;
+};
+
+const categories: {key: Rayon; label: string}[] = [
+  {key: 'all', label: 'Tout voir'},
+  {key: 'christmas', label: 'Noël · éphémère'},
+  {key: 'seasonal', label: 'Halloween · éphémère'},
+  {key: 'ultimate', label: 'Skins ultimes'},
+  {key: 'costume', label: 'Costumes prestige'},
+  {key: 'premiumFace', label: 'Formes de visage'},
+  {key: 'headwear', label: 'Chapeaux & casques'},
+  {key: 'accessories', label: 'Accessoires'},
+  {key: 'premiumHair', label: 'Coiffures'},
+  {key: 'premiumEyes', label: 'Regards'},
+  {key: 'fabric', label: 'Motifs'},
+];
+const allCurrencies: Currency[] = ['room', 'daily'];
+const normalize = (value: string) => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{M}/gu, '').replace(/’/g, "'").trim();
+
+function collection(id: number) {
+  if (ULTIMATE_IDS.includes(id)) return 'ultimate';
+  if (CHRISTMAS_IDS.includes(id)) return 'christmas';
+  if (itemSeason(id) === HALLOWEEN) return 'seasonal';
+}
+
+export default function CosmeticShop({avatar, wallet, onWallet, onCharacter, onTryOn, focusId, visible = true}: Props) {
+  const [category, setCategory] = useState<Rayon>();
+  const [currencies, setCurrencies] = useState(allCurrencies);
+  const [query, setQuery] = useState('');
+  const [now, setNow] = useState(wallet?.serverNow ?? 0);
+  const [preview, setPreview] = useState<number>();
+  const [examining, setExamining] = useState(false);
+  const [previousFocus, setPreviousFocus] = useState<number>();
+  const [busy, setBusy] = useState<number | null>(null);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [replay, setReplay] = useState(0);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const lock = useRef(false);
+  const featureRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const titleId = onTryOn ? 'shop-title' : 'atelier-shop-title';
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const offset = (wallet?.serverNow ?? Date.now()) - Date.now();
+    const update = () => setNow(Date.now() + offset);
+    update();
+    const timer = window.setInterval(update, 30000);
+    return () => window.clearInterval(timer);
+  }, [wallet?.serverNow]);
+  function focusFeature() {
+    featureRef.current?.focus({preventScroll: true});
+    featureRef.current?.scrollIntoView({block: 'nearest'});
+  }
+  useEffect(() => {
+    if (examining) focusFeature();
+  }, [examining]);
+  // Opening a locked article resets the filters. An ordinary tab change keeps them.
+  const focus = visible && focusId && availableItem(focusId, now) ? focusId : undefined;
+  if (focus !== previousFocus) {
+    setPreviousFocus(focus);
+    if (focus) browse(collection(focus) || shopCategory(focus) || 'all', focus);
+  }
+  if (!visible) return null;
+
+  const stock = catalogue(wallet);
+  const anonymous = availableItem(ANONYMOUS_MASK_ID, now) && stock.find(item => item.id === ANONYMOUS_MASK_ID);
+  const christmas = christmasActive(now);
+  const halloween = availableItem(SEASONAL_IDS[0], now);
+  const shelves = categories.filter(c => (c.key !== 'seasonal' || halloween) && (c.key !== 'christmas' || christmas));
+  const params = !category && onTryOn && christmas && typeof window !== 'undefined'
+    ? new URLSearchParams(window.location?.search) : null;
+  const current = category ?? (params?.get('collection') === 'christmas' || params?.get('saison') === 'noel' ? 'christmas' : 'all');
+  const shelf = shelves.find(c => c.key === current) || shelves[0];
+  const search = normalize(query);
+  const items = stock.filter(item =>
+    (shelf.key === 'all' || collection(item.id) === shelf.key || shopCategory(item.id) === shelf.key) &&
+    currencies.includes(item.currency) && (item.mode === 'coupon' || availableItem(item.id, now)) &&
+    (!search || normalize(item.name).includes(search))
+  );
+  const initialId = anonymous ? anonymous.id : halloween ? SEASONAL_IDS[0] : christmas ? CHRISTMAS_IDS[0] : 25;
+  const featured = items.find(item => item.id === (preview ?? initialId)) || items[0];
+  const owned = featured && wallet?.owned.includes(featured.id);
+  const ultimate = featured && ULTIMATE_IDS.includes(featured.id);
+  const details = featured && COSMETIC_DETAILS[featured.id];
+  const season = featured && itemSeason(featured.id);
+  const missing = featured && wallet ? featured.price - wallet[featured.currency] : 0;
+
+  function browse(key: Rayon, id?: number) {
+    setCategory(key);
+    setExamining(false);
+    setPreview(id ?? -1);
+    setNotice('');
+    setError('');
+    if (id !== undefined) {
+      setCurrencies(allCurrencies);
+      setQuery('');
+    }
+  }
+
+  function toggleCurrency(currency: Currency) {
+    setExamining(false);
+    setCurrencies(previous => previous.includes(currency)
+      ? previous.filter(c => c !== currency) : [...previous, currency]);
+  }
+
+  function examine(id: number) {
+    setPreview(id);
+    setNotice('');
+    setError('');
+    if (ULTIMATE_IDS.includes(id)) setReplay(n => n + 1);
+    if (examining) focusFeature();
+    else setExamining(true);
+  }
+
+  function step(direction: number) {
+    const index = items.indexOf(featured);
+    setPreview(items[(index + direction + items.length) % items.length].id);
+    setNotice('');
+    setError('');
+  }
+
+  function backToGrid() {
+    setExamining(false);
+    const selected = gridRef.current?.querySelector<HTMLButtonElement>('.shop-preview[aria-pressed=true]');
+    selected?.focus({preventScroll: true});
+    requestAnimationFrame(() => selected?.scrollIntoView({block: 'center'}));
+  }
+
+  function canBuy(item: Article) {
+    return !!wallet && busy === null && item.mode !== 'coupon' && !wallet.owned.includes(item.id)
+      && availableItem(item.id, now) && wallet[item.currency] >= item.price;
+  }
+
+  async function buy(item: Article) {
+    if (lock.current || !canBuy(item)) return;
+    lock.current = true;
+    setBusy(item.id);
+    setError('');
+    setNotice('');
+    try {
+      const r = await fetch('/api/economy', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({item: item.id}),
+      });
+      const d = await r.json() as Wallet & {error?: string};
+      if (Array.isArray(d.owned)) onWallet(d);
+      if (!r.ok) throw Error(d.error || 'Achat impossible.');
+      window.dispatchEvent(new Event('kikalmo-wallet-updated'));
+      setNotice(item.name + ' a rejoint votre collection.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Achat impossible.');
+    } finally {
+      lock.current = false;
+      setBusy(null);
+    }
+  }
+
+  return <section className="cosmetic-shop store-panel" aria-labelledby={titleId}>
+    <div className="shop-heading">
+      <div className="shop-title-row">
+        {onTryOn ? <h1 id={titleId}>Boutique</h1> : <h3 id={titleId}>Boutique</h3>}
+        <button type="button" className="gift-shop-button" onClick={() => setGiftOpen(true)}>Code cadeau</button>
+      </div>
+      <div className="shop-balances" aria-live="polite">
+        {allCurrencies.map(currency => <span key={currency}>
+          <b><CurrencyAmount currency={currency} amount={wallet?.[currency] ?? '…'}/></b>
+          <small>{CURRENCY_LABELS[currency]}</small>
+        </span>)}
+      </div>
+    </div>
+    <details className="mercerie-how">
+      <summary>Comment gagner des pièces et des étoiles ?</summary>
+      <p><strong>Pièces de laine</strong> · Terminez une partie avec une proposition dans au moins 5 manches pour gagner 3 pièces.
+        À plusieurs, chaque mot trouvé en premier rapporte 1 pièce de plus. En solo, gagnez 1 pièce tous les 3 mots trouvés, jusqu’à 3 par partie.</p>
+      <p><strong>Étoiles de laine</strong> · Le podium du défi quotidien rapporte 5, 3 et 2 étoiles.
+        Les autres participants ayant proposé une réponse gagnent 1 étoile. Attribution après minuit à Paris.</p>
+    </details>
+    {giftOpen && <GiftCodeModal onClose={() => setGiftOpen(false)}/>}
+    {anonymous && <div className="seasonal-banner anonymous-seasonal-banner">
+      <div>
+        <div className="eyebrow"><Sparkles size={13}/> Édition du 5 novembre</div>
+        <h4>Un sourire de laine</h4>
+        <p>Le masque Anonymous, cousu pour aujourd’hui.</p>
+        <div className="season-deadline"><Clock3 size={16}/><CurrencyAmount amount={anonymous.price} currency={anonymous.currency}/></div>
+        <small>{ANONYMOUS.endLabel}. Le masque reste ensuite dans votre collection.</small>
+        <button type="button" className="season-link" onClick={() => {
+          browse('accessories', ANONYMOUS_MASK_ID);
+          setExamining(true);
+        }}>Découvrir le masque <ArrowRight size={15}/></button>
+      </div>
+      <div className="seasonal-dolls" aria-hidden="true"><Avatar value={previewItem(avatar, ANONYMOUS_MASK_ID)} animated={false}/></div>
+    </div>}
+    {christmas && <div className="seasonal-banner christmas-seasonal-banner">
+      <div className="christmas-village-window" aria-hidden="true"/>
+      <div className="christmas-collection-copy">
+        <div className="eyebrow"><Sparkles size={13}/> Collection éphémère</div>
+        <h4>Noël</h4>
+        <small>Jusqu’au 6 janvier inclus</small>
+      </div>
+      <button type="button" className="season-link" onClick={() => browse('christmas', CHRISTMAS_IDS[0])}>Voir les {CHRISTMAS_IDS.length} articles <ArrowRight size={15}/></button>
+    </div>}
+    {halloween && <div className="seasonal-banner">
+      <div>
+        <div className="eyebrow"><Sparkles size={13}/> Collection éphémère</div>
+        <h4>Halloween</h4>
+        <div className="season-deadline"><Clock3 size={16}/><strong>Encore {eventRemaining(now)} jour{eventRemaining(now) > 1 ? 's' : ''} pour en profiter</strong></div>
+        <small>Jusqu’au {HALLOWEEN.endLabel}. Vos achats restent à vous.</small>
+        <button type="button" className="season-link" onClick={() => browse('seasonal', SEASONAL_IDS[0])}>Voir les {SEASONAL_IDS.length} articles <ArrowRight size={15}/></button>
+      </div>
+      <div className="seasonal-dolls" aria-hidden="true">{[40, 39, 41].map(id => <Avatar key={id} value={previewItem(avatar, id)} animated={false}/>)}</div>
+    </div>}
+
+    <div className="shop-collections" role="group" aria-label="Catégories de la boutique">
+      {shelves.map(c => <button type="button" key={c.key} aria-pressed={shelf.key === c.key} onClick={() => browse(c.key)}>{c.label}</button>)}
+    </div>
+    <div className="shop-tools">
+      <label className="shop-rayon-select">
+        <span className="shop-sr">Catégorie</span>
+        <select value={shelf.key} onChange={e => browse(e.target.value as Rayon)}>
+          {shelves.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
+        </select>
+      </label>
+      <input type="search" aria-label="Rechercher un article" placeholder="Rechercher…" value={query}
+        onChange={e => {setQuery(e.target.value); setExamining(false);}} onKeyDown={e => {if (e.key === 'Enter') e.preventDefault();}}/>
+      <fieldset className="shop-currency-filters">
+        <legend className="shop-sr">Monnaies affichées</legend>
+        {allCurrencies.map(c => <label key={c} className="shop-currency-choice">
+          <input type="checkbox" checked={currencies.includes(c)} onChange={() => toggleCurrency(c)}/>
+          <CurrencyIcon currency={c}/><span>{c === 'room' ? 'Pièces' : 'Étoiles'}</span>
+        </label>)}
+      </fieldset>
+      <p className="shop-result-count" role="status">{items.length} article{items.length > 1 ? 's' : ''}</p>
+    </div>
+    {shelf.key === 'ultimate' && <p className="ultimate-intro">Chaque tenue possède une signature animée visible aussi dans les salons. Les effets respectent vos réglages d’animations réduites.</p>}
+    {!items.length && <div className="empty-shelf">
+      <p>{!currencies.length ? 'Cochez au moins une monnaie pour afficher les articles.' : 'Aucun article ne correspond à ces filtres.'}</p>
+      <button type="button" onClick={() => browse('all', -1)}>Réinitialiser les filtres</button>
+    </div>}
+    {error && <p className="notice error" role="alert">{error}</p>}
+    {notice && <p className="notice" role="status">{notice}</p>}
+    {featured && <div className="shop-layout" data-preview={examining || !onTryOn}>
+      <div ref={featureRef} tabIndex={-1} role="region" aria-label="Fiche de l’article"
+        className={'store-feature' + (ultimate ? ' ultimate-feature' : season ? ' seasonal-feature' : '')}>
+        <div className="store-feature-art">
+          <Avatar key={featured.id + '-' + replay} previewAnimation={ultimate} value={previewItem(avatar, featured.id)}
+            animated={ultimate} label={'Aperçu de ' + featured.name}/>
+          <div className="feature-arrows">
+            {items.length > 1 && <button type="button" onClick={() => step(-1)} aria-label="Article précédent"><ArrowLeft size={18}/></button>}
+            {ultimate && <button type="button" className="ultimate-replay" aria-label="Rejouer l’animation" title="Rejouer l’animation" onClick={() => setReplay(n => n + 1)}><RotateCcw size={18}/></button>}
+            {items.length > 1 && <button type="button" onClick={() => step(1)} aria-label="Article suivant"><ArrowRight size={18}/></button>}
+          </div>
+        </div>
+        <div className="store-feature-copy">
+          <div className="eyebrow">{details?.title || season?.name || 'Aperçu'}</div>
+          <h4 aria-live="polite">{featured.name}</h4>
+          {owned ? <>
+            <p className="store-owned">✓ Dans votre collection</p>
+            {onTryOn && <button type="button" className="primary" onClick={() => onTryOn(featured.id)}>Essayer</button>}
+          </> : featured.mode === 'coupon' ? <>
+            <p>{featured.message || 'À débloquer avec un code cadeau.'}</p>
+            {featured.id !== 93 && <button type="button" className="primary" onClick={() => setGiftOpen(true)}>Saisir un code</button>}
+          </> : <>
+            <strong className="store-price"><CurrencyAmount amount={featured.price} currency={featured.currency}/></strong>
+            <button type="button" className="primary" disabled={!canBuy(featured)} onClick={() => void buy(featured)}>
+              {busy === featured.id ? 'Achat…' : 'Acheter'}
+            </button>
+            {wallet && missing > 0 && <>
+              <progress className="purchase-progress" aria-label={'Progression vers ' + featured.name} max={featured.price} value={wallet[featured.currency]}/>
+              <small>Il manque {missing} {featured.currency === 'room' ? 'pièce' : 'étoile'}{missing > 1 ? 's' : ''}.</small>
+            </>}
+          </>}
+        </div>
+        <div className="shop-feature-footer">
+          <details className="shop-more">
+            <summary>Détails</summary>
+            {details && <div className="cosmetic-details">
+              <p>{details.description}</p>
+              {details.effect && <p><Sparkles size={14}/> {details.effect}</p>}
+            </div>}
+            {!owned && featured.mode !== 'coupon' && (season || ultimate) && !details?.hideEffort && <small>
+              {featured.currency === 'room' ? `Environ ${Math.ceil(featured.price / 3)} parties à 3 pièces, hors bonus.` : `${featured.price} défis quotidiens sans podium, moins avec un podium.`}
+            </small>}
+            {season && featured.mode !== 'coupon' && <small>{season === ANONYMOUS ? ANONYMOUS.endLabel : 'En vente jusqu’au ' + season.endLabel}. Vos achats restent à vous.</small>}
+            {!owned && featured.mode !== 'coupon' && <small>L’achat ajoute cet article à votre collection sans l’équiper.</small>}
+            {owned && <small>Enregistrez votre personnage pour garder sa nouvelle tenue.</small>}
+            {onTryOn && <button type="button" className="text-button" onClick={onCharacter}><Scissors size={15}/>Mon personnage</button>}
+          </details>
+          {!onTryOn && <button type="button" className="text-button" onClick={onCharacter}>
+            <Scissors size={15}/>Retour à Mon personnage
+          </button>}
+          <button type="button" className="back-to-grid" onClick={backToGrid}>Voir dans la grille <ArrowRight size={14}/></button>
+        </div>
+      </div>
+      <div ref={gridRef} className="shop-catalog">
+        {items.map(item => {
+          const selected = featured.id === item.id;
+          const acquired = wallet?.owned.includes(item.id);
+          const coupon = item.mode === 'coupon';
+          const animated = ULTIMATE_IDS.includes(item.id);
+          return <div key={item.id} className={'shop-card' + (selected ? ' selected' : '')}>
+            <button type="button" className="shop-preview" onClick={() => examine(item.id)}
+              aria-label={'Examiner ' + item.name} aria-pressed={selected}>
+              {animated && <span className="seasonal-tag ultimate-rarity">✦ Ultime</span>}
+              {isSeasonal(item.id) && <span className="seasonal-tag">Éphémère</span>}
+              <Avatar value={previewItem(avatar, item.id)} animated={animated}/>
+              <strong>{item.name}</strong>
+              {(acquired || coupon) && <small>{acquired ? '✓ Possédé' : item.id === 93 ? 'Exclusif' : 'Code cadeau'}</small>}
+            </button>
+            {!acquired && !coupon && <button type="button" className="shop-action" disabled={!canBuy(item)}
+              onClick={() => {examine(item.id); void buy(item);}}>
+              {busy === item.id ? 'Achat…' : <>{canBuy(item) && 'Acheter '}<CurrencyAmount amount={item.price} currency={item.currency}/></>}
+            </button>}
+          </div>;
+        })}
+      </div>
+    </div>}
+  </section>;
 }

@@ -1,0 +1,177 @@
+/* Le cadre cousu désigne la zone de jeu. Le classement et le fil restent en retrait. */
+.game-wrap {
+  --room-ink: #264b3e;
+  --room-muted: #526357;
+  --room-line: #dcd7c6;
+  --room-paper: #fffdf6;
+  --room-red: #a3363d;
+}
+
+body.game-session .game-layout > :is(.leaderboard, .room-chat, .arena) {
+  border: 1px solid var(--room-line);
+  border-radius: 18px;
+  background: #fffbf2;
+  outline: none;
+  box-shadow: 0 3px 10px #604d270a;
+}
+body.game-session .game-layout > .arena {
+  color: var(--room-ink);
+  background: linear-gradient(#fffdf6f5, #fff9eefa), var(--wool-fibre) center / 260px;
+  border-color: #b6c3ad;
+  box-shadow: 0 3px 0 #64755430;
+}
+.game-layout > .arena::before {
+  inset: 5px;
+  border-color: #b9c5ad;
+  border-radius: 13px;
+}
+.game-wrap .arena-top .eyebrow {
+  color: var(--room-ink);
+  font-size: 12px;
+  letter-spacing: .09em;
+}
+.game-wrap .timer { color: var(--room-ink); min-width: 0; gap: 4px; }
+.game-wrap .timer > span { color: inherit; }
+.game-wrap .timer.urgent { color: var(--room-red); }
+.game-wrap .arena .progress-track {
+  margin-top: 11px;
+  background: #e4e6d9;
+  box-shadow: none;
+}
+.game-wrap .progress-track i { background: #49765d; box-shadow: none; }
+.game-wrap .arena-top:has(.urgent) + .progress-track i { background: var(--room-red); }
+/* Le numéro et le total figurent déjà à côté du chrono. */
+.game-wrap .arena .round-dots { display: none; }
+.game-wrap .arena .category-chip {
+  background: #f9e9bd;
+  color: #654516;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 12px;
+  border: 0;
+  gap: 8px;
+}
+.game-wrap .arena .category-chip span { color: #956823; }
+.game-wrap .arena .masked {
+  color: var(--room-ink);
+  font-size: clamp(32px, 4vw, 58px);
+  letter-spacing: .055em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.game-wrap .masked > span.masked-guide { color: var(--room-muted); }
+.game-wrap .arena .puzzle-prompt {
+  color: var(--room-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  text-wrap: balance;
+}
+.game-wrap .arena .round-clue {
+  background: #fceec9;
+  border: 1px solid #e8cf93;
+  color: #68460e;
+  font-size: 14px;
+  text-align: left;
+}
+.game-wrap .arena .round-clue:has(.clue-wait) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--room-muted);
+  font-size: 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.game-wrap :is(.board-title, .chat-heading) h2 {
+  margin: 0;
+  color: var(--room-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.game-wrap :is(.board-title, .chat-heading) > span { font-size: 12px; color: var(--room-muted); }
+.game-wrap .leaderboard .board-sub { display: none; }
+.game-wrap .leaderboard .board-title { padding: 0 4px 8px; }
+.game-wrap .leaderboard .board-note {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  color: var(--room-muted);
+}
+.game-wrap .leaderboard .board-note :is(p, strong) { font-size: 12px; }
+.game-wrap .leaderboard .board-note strong { font-weight: 650; }
+.game-wrap .leaderboard .join-note { font-size: 11px; margin-top: 8px; }
+.game-wrap .leaderboard li.self:not(.solved-first,.solved-player) {
+  background: #e8f0e5;
+  border-color: #c6d9c6;
+  color: var(--room-ink);
+}
+.game-wrap .leaderboard .player-name strong { font-size: 14px; }
+.game-wrap .leaderboard .player-name > span { font-size: 12px; }
+.game-wrap .leaderboard .rank,
+.game-wrap .leaderboard .player-score small,
+.game-wrap .leaderboard .player-name strong small {
+  color: var(--room-muted);
+  font-size: 11px;
+}
+
+.game-wrap .chat-heading { justify-content: flex-start; }
+.game-wrap .room-chat .chat-log {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--room-line);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.game-wrap .chat-log .chat-empty {
+  color: var(--room-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.game-wrap .room-chat .chat-line > strong { font-size: 12px; }
+.game-wrap .room-chat .chat-line > span { font-size: 14px; }
+.game-wrap .room-chat .composer-status { height: auto; font-size: 12px; color: var(--room-muted); }
+.game-wrap .room-chat .composer-status:empty { display: none; }
+
+/* Une seule bordure de focus pour le champ et son bouton d'envoi. */
+.game-wrap .room-chat .chat-composer {
+  background: var(--room-paper);
+  border: 1px solid #9fae99;
+  box-shadow: none;
+}
+.game-wrap .room-chat .chat-composer:focus-within {
+  outline: 2px solid var(--room-ink);
+  outline-offset: 0;
+}
+.game-wrap .room-chat .chat-composer input { font-size: 16px; }
+.game-wrap .room-chat .chat-composer input::placeholder { color: #647064; }
+.game-wrap .room-chat .chat-composer input:focus-visible { outline: none; }
+.game-wrap .room-chat .chat-composer button { width: 44px; height: 44px; }
+.game-wrap .game-layout button:focus-visible,
+.game-wrap .mobile-room-player-trigger:focus-visible {
+  outline: 3px solid var(--room-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .game-wrap .mobile-room-player-trigger { background-color: #fffbf2; color: var(--room-ink); }
+  .game-wrap .mobile-room-presence-label > strong,
+  .game-wrap .mobile-room-score > strong { font-size: 14px; }
+  .game-wrap .mobile-room-presence-label > span,
+  .game-wrap .mobile-room-score { font-size: 11px; color: var(--room-muted); }
+  .game-wrap .arena .progress-track { margin-top: 6px; }
+  .game-wrap .arena-top .eyebrow { font-size: 11px; }
+  .game-wrap .arena .category-chip { padding: 3px 10px; }
+  .game-wrap .room-chat .chat-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 0;
+    gap: 4px;
+    margin: 4px 4px 8px;
+  }
+  .game-wrap .room-chat .chat-heading h2 { font-size: 14px; }
+  .game-wrap .room-chat .chat-heading > span { font-size: 11px; }
+  .game-wrap:not(.quiz-game) .room-chat .chat-log { border: 0; }
+}

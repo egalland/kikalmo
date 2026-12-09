@@ -199,30 +199,21 @@ return <>
  {!room&&<SiteHeader className="topbar lobby-topbar" menu={{...menu,current:mode}}><WalletBalance/></SiteHeader>}
  {profileNotice&&<div className="profile-notice" role="status">{profileNotice}</div>}
 {!room?<main className={christmas?"lobby christmas-home lobby-home":"lobby lobby-home"} data-mode={quizMode?"quiz":"kikalmo"}>
- <section className="rooms-section" aria-labelledby="lobby-title">
+ <section className="rooms-section" aria-labelledby="room-directory-title">
   <ModerationNotice controller={moderation}/>
-  <div className="section-top lobby-heading" id="choose-theme" tabIndex={-1}>
-   <div>
-    <h1 id="lobby-title">Les salons</h1>
-    <p className="lobby-presence" role="status">{directoryError
-     ? (roomsLoaded?'Présence momentanément indisponible. Dernière liste affichée.':'Connexion aux salons interrompue. Nouvelle tentative en cours.')
-     : roomsLoaded ? (onlinePlayers
-      ? `${onlinePlayers} joueur${onlinePlayers>1?'s':''} dans ${activeRooms} salon${activeRooms>1?'s':''}`
-      : 'En solo ou entre amis.')
-     : 'Recherche des joueurs en ligne…'}</p>
-   </div>
-  </div>
-  <div className="lobby-toolbar">
-   <div className="lobby-shortcuts">
-    <AdventBanner/>
-    <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
-   </div>
+  <div className="lobby-shortcuts">
+   <AdventBanner/>
+   <DailyWord profile={profile} onProfile={()=>setEditorOpen(true)}/>
   </div>
   <div className="lobby-games">
    {error&&<div className="notice error" role="alert">{error}</div>}
    {feedback&&<div className="notice">{feedback}</div>}
    <LobbyRooms themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
     disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}
+    presence={directoryError
+     ? (roomsLoaded?'Présence indisponible. Dernière liste affichée.':'Connexion aux salons interrompue. Nouvelle tentative en cours.')
+     : !roomsLoaded ? 'Recherche des joueurs…'
+     : onlinePlayers ? `${onlinePlayers} joueur${onlinePlayers>1?'s':''} dans ${activeRooms} salon${activeRooms>1?'s':''}` : null}
     modeControl={
      <nav className="lobby-mode" data-mode={quizMode?'quiz':'kikalmo'} aria-label="Mode de jeu">
       <a href="/" aria-current={quizMode?undefined:'page'}><WholeWord size={16} aria-hidden="true"/>Kikalmo</a>
@@ -235,13 +226,13 @@ return <>
  </section>
 </main>:<main className={'game-wrap'+(quizMode?' quiz-game':'')} data-phase={s?.phase} onPointerDown={e=>{const target=e.target as HTMLElement;if(!quizMode&&keyboard.mobile&&snapshot.current?.phase==='guess'&&!editorOpen&&!rules&&!privateOpen&&!friendsOpen&&target.closest('.arena')&&!target.closest('button,a,input,summary,select,textarea')){e.preventDefault();input.current?.focus({preventScroll:true});}}}>{connection!=='connected'&&<div className={'connection-status '+connection} role="status" aria-live="polite">{connection==='offline'?'Hors connexion · retour automatique dès que le réseau revient.':connection==='restored'?'Connexion rétablie · partie synchronisée.':'Reconnexion au salon… Vos messages ne sont pas renvoyés automatiquement.'}</div>}<div className="game-nav">
  <button className="text-button game-back-button" onClick={leave} aria-label="Retour aux salons"><ArrowLeft size={17} aria-hidden="true"/> <span>Les salons</span></button>
- <span style={{color:theme?.color}}>{theme?.icon} {theme?.name}</span>
+ <span className="game-room-title">{theme?.label}</span>
  <div className="game-nav-actions">
   <WalletBalance/>
   <button className="text-button game-invite" aria-label={copied?'Lien copié':'Inviter'} onClick={async()=>{
    try{await navigator.clipboard.writeText(location.origin+roomHref(room));setCopied(true);setTimeout(()=>setCopied(false),2000);}
    catch{setError('Copie le lien dans la barre d’adresse pour inviter.');}
-  }}><Copy size={15} aria-hidden="true"/><span>{copied?'Lien copié':'Inviter'}</span></button>
+  }}>{copied?<Check size={17} aria-hidden="true"/>:<Copy size={17} aria-hidden="true"/>}<span>{copied?'Lien copié':'Inviter'}</span></button>
   <SiteMenu {...menu} onLobbyClick={selectLobby}
    roomSwitcher={<MenuRooms rooms={visibleRooms} friends={friends.data.friends} currentRoom={room} busy={busy} onJoin={id=>void join(id)}/>}/>
  </div>

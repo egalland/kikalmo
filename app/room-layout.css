@@ -1,5 +1,5 @@
 /* The central panel grows with its content. Only conversation and player lists scroll. */
-body.textile-ui.game-session .game-layout{--room-panel-height:clamp(520px,calc(100dvh - 210px),760px);height:auto;min-height:var(--room-panel-height);grid-template-rows:auto;align-items:start}
+body.textile-ui.game-session .game-layout{--room-panel-height:clamp(410px,calc(100dvh - 210px),760px);height:auto;min-height:var(--room-panel-height);grid-template-rows:auto;align-items:start}
 body.textile-ui.game-session .game-layout>.leaderboard,body.textile-ui.game-session .game-layout>.room-chat{height:var(--room-panel-height);max-height:var(--room-panel-height)}
 body.textile-ui.game-session .game-layout>.arena{height:auto;min-height:var(--room-panel-height);overflow:visible;box-sizing:border-box;align-self:stretch}
 body.textile-ui.game-session .game-layout>.arena .puzzle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:auto;max-height:none;overflow:visible;gap:12px;padding:16px 0}

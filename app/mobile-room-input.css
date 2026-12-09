@@ -1,12 +1,12 @@
 /* Native keyboard room: the VisualViewport defines the game screen above the OS keyboard.
    Anchor the main element itself; footer/privacy controls are outside this box. */
 @media(max-width:900px){
- body.textile-ui.game-session .game-layout>.room-chat .chat-composer{display:flex;visibility:visible;opacity:1;position:relative;flex:0 0 auto;min-height:52px;height:auto;margin:0;padding:4px;overflow:visible;z-index:1}
- body.textile-ui.game-session .game-layout>.room-chat .chat-composer input{display:block;visibility:visible;opacity:1;flex:1 1 0;width:100%;min-width:0;min-height:42px;height:42px;padding:9px;font-size:17px;line-height:24px;color:#304b35;-webkit-text-fill-color:#304b35;caret-color:#304b35;background:#fffdf5;border-radius:8px}
+ body.textile-ui.game-session .game-layout>.room-chat .chat-composer{display:flex;visibility:visible;opacity:1;position:relative;flex:0 0 auto;min-height:52px;height:auto;margin:0;padding:3px;overflow:visible;z-index:1}
+ body.textile-ui.game-session .game-layout>.room-chat .chat-composer input{display:block;visibility:visible;opacity:1;flex:1 1 0;width:100%;min-width:0;min-height:44px;height:44px;padding:9px;font-size:17px;line-height:24px;color:#304b35;-webkit-text-fill-color:#304b35;caret-color:#304b35;background:transparent;border-radius:8px}
  body.textile-ui.game-session .game-layout>.room-chat .chat-composer input::placeholder{color:#69735e;opacity:1}
  body.textile-ui.game-session.native-keyboard{position:static;display:block;inset:auto;height:auto;min-height:0;overflow:hidden;overscroll-behavior:none}
  body.textile-ui.game-session.native-keyboard>.topbar,body.textile-ui.game-session.native-keyboard>.site-footer,body.textile-ui.game-session.native-keyboard>.privacy-launch{display:none}
- body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:#f5eddc}
+ body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:var(--wool-cream)}
  body.textile-ui.game-session.native-keyboard .game-nav{flex:0 0 auto;min-height:28px;margin:0 0 4px;padding-right:42px}
  body.textile-ui.game-session.native-keyboard .game-nav .text-button{min-height:30px;padding:5px 9px}
  body.textile-ui.game-session.native-keyboard .game-nav>span{font-size:12px}
@@ -17,19 +17,29 @@
  body.textile-ui.game-session.native-keyboard .game-layout>.arena .puzzle{flex:1 0 auto;min-height:0;gap:7px;padding:6px 0;justify-content:center}
  body.textile-ui.game-session.native-keyboard .game-layout>.arena .masked{font-size:clamp(23px,6.7vw,30px);padding:5px 0;line-height:1.2}
  body.textile-ui.game-session.native-keyboard .game-layout>.arena .round-clue{min-height:0;height:auto;max-height:none;overflow:visible;padding:7px 9px;font-size:12px;line-height:1.4}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat{display:flex;flex-direction:column;flex:0 0 auto;min-height:0;height:auto;max-height:none;overflow:visible;align-self:stretch;gap:6px;padding:6px;background:#fff9ec;margin:0}
+ body.textile-ui.game-session.native-keyboard .game-layout>.room-chat{display:flex;flex-direction:column;flex:0 0 auto;min-height:0;height:auto;max-height:none;overflow:visible;align-self:stretch;gap:6px;padding:6px;margin:0}
  body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-heading,body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-log,body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.composer-status{display:none}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.guess-feedback{order:0;flex:0 0 auto;min-height:0;max-height:48px;margin:0;font-size:11px;padding:6px 8px}
+ body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.guess-feedback{order:1;flex:0 0 auto;align-items:safe center;min-height:0;max-height:48px;margin:0;font-size:11px;padding:6px 8px}
  body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.guess-feedback[data-kind=idle]{display:none}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer{order:1;flex:0 0 52px;height:52px;min-height:52px;grid-row:auto;box-sizing:border-box}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer>button{display:grid;width:44px;min-width:44px;height:42px}
+ body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer{order:2;flex:0 0 52px;height:52px;min-height:52px;grid-row:auto;box-sizing:border-box}
+ body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer>button{display:grid;width:44px;min-width:44px;height:44px}
  body.textile-ui.game-session.native-keyboard:not(.keyboard-open) .game-layout>.room-chat>.chat-log{display:block;order:0;flex:0 1 100px;min-height:44px;max-height:100px;height:100px;overflow-y:auto}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.guess-feedback{order:1}
- body.textile-ui.game-session.native-keyboard .game-layout>.room-chat>.chat-composer{order:2}
  body.textile-ui.game-session.native-keyboard .keyboard-mode-switch{display:none}
  body.textile-ui.game-session.native-keyboard .private-messenger:not(.messenger-open){top:calc(var(--play-top,0px) + 6px);right:8px;bottom:auto;transform:none;width:auto;z-index:60}
  body.textile-ui.game-session.native-keyboard .messenger-trigger{bottom:auto;top:6px;right:8px;min-height:30px;padding:5px 8px;font-size:10px}
  body.textile-ui.game-session.native-keyboard .messenger-trigger>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+}
+/* Avec assez de hauteur, rendre l'aide à nouveau visible entre le mot et l'indice. */
+@media(max-width:900px) and (min-height:640px){
+ body.textile-ui.game-session.native-keyboard:not(.keyboard-open,.viewport-short,.viewport-tight) .game-layout>.arena .masked {
+   font-size:clamp(28px,8.5vw,42px);
+   padding-block:12px;
+ }
+ body.textile-ui.game-session.native-keyboard:not(.keyboard-open,.viewport-short,.viewport-tight) .arena .puzzle-prompt {
+   display:block;
+   font-size:13px;
+   max-width:32ch;
+ }
 }
 @media(max-width:900px) and (max-height:580px){
  body.textile-ui.game-session.native-keyboard .keyboard-row>button{height:32px;font-size:15px}
@@ -42,5 +52,13 @@
  body.textile-ui.game-session.native-keyboard .game-layout{display:flex;flex-direction:row;align-items:stretch}
  body.textile-ui.game-session.native-keyboard .game-layout>.arena{flex:1 1 0;width:0;min-width:0;height:auto}
  body.textile-ui.game-session.native-keyboard .game-layout>.room-chat{flex:1.15 1 0;width:0;min-width:0;justify-content:flex-end;overflow-y:auto}
+ /* En paysage, la saisie est à côté du mot. Le fil tient dans la colonne de droite. */
+ body.textile-ui.game-session.native-keyboard:not(.viewport-tight) .game-wrap:not(.quiz-game)[data-phase=guess] .room-chat>.chat-log {
+   display:block;
+   flex:1 1 0;
+   min-height:0;
+   max-height:none;
+   overflow-y:auto;
+ }
  body.textile-ui.game-session.native-keyboard .keyboard-row>button{height:28px;font-size:14px}
 }

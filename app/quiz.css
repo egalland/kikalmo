@@ -12,28 +12,41 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
   width:100%; min-width:0; max-width:720px; margin:auto; padding:clamp(8px,2vh,18px) clamp(2px,1vw,14px);
   box-sizing:border-box; text-align:center; overflow-wrap:anywhere; color:#394f3d;
 }
-.quiz-question h2 {font-size:clamp(19px,2.2vw,28px); line-height:1.2; margin:10px auto 14px; text-wrap:pretty}
+.quiz-question h2 {
+  color:var(--room-ink); font-size:clamp(20px,2.2vw,28px); line-height:1.25;
+  letter-spacing:-.02em; margin:16px auto 22px; text-wrap:balance;
+}
 .quiz-question p {color:#566751; font-size:14px; line-height:1.4; margin:8px auto}
 .quiz-question button:focus-visible, .quiz-answer input:focus-visible, .quiz-source-details summary:focus-visible {
   outline:3px solid #a88133; outline-offset:2px;
 }
-.quiz-options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:12px 0 0}
+/* Les deux colonnes tiennent selon la place réelle entre le classement et le fil. */
+.quiz-options {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap:10px; margin:16px 0 0;
+}
 .quiz-options button, .quiz-drag-card, .quiz-endpoint {
-  color:#354c38; background:#f9f5ea; border:1px dashed #99a68b; border-radius:11px;
+  color:var(--room-ink); background:var(--room-paper); border:1px solid #99a68b; border-radius:12px;
   min-width:0; min-height:44px; padding:9px; font:inherit; font-size:14px; line-height:1.25;
   text-align:left; overflow-wrap:anywhere; box-sizing:border-box; white-space:normal;
 }
-.quiz-options button {display:flex; align-items:center; gap:8px; padding:9px 11px}
-.quiz-options button b, .quiz-position {
-  flex:none; display:grid; place-items:center; width:24px; height:24px; color:#526648;
-  background:#e8ead9; border-radius:8px; font-size:12px;
+.quiz-game .quiz-options button {
+  display:flex; align-items:center; gap:11px; padding:10px 12px; min-height:56px;
+  font-size:15px; font-weight:550; border-color:#c3cebe;
 }
-.quiz-options button:not(:disabled):hover, .quiz-drag-card:not(:disabled):hover,
+.quiz-options button b, .quiz-position {
+  flex:none; display:grid; place-items:center; width:28px; height:28px; color:var(--room-ink);
+  background:#e6eee2; border-radius:9px; font-size:13px;
+}
+.quiz-game .quiz-options button:enabled:hover, .quiz-drag-card:not(:disabled):hover,
 .quiz-endpoint:not(:disabled):hover {background:#edf0e2; border-color:#6d8863}
-.quiz-options button[aria-pressed=true], .quiz-endpoint[aria-pressed=true], .quiz-endpoint[data-target=true],
+.quiz-endpoint[aria-pressed=true], .quiz-endpoint[data-target=true],
 .quiz-drag-card.is-selected {outline:2px solid #668359; outline-offset:1px; background:#e7eddb}
-.quiz-options button:disabled {opacity:.7}
-.quiz-options button:disabled[aria-pressed=true] {opacity:1}
+.quiz-game .quiz-options button:disabled {opacity:.75}
+.quiz-game .quiz-options button[aria-pressed=true] {
+  color:white; background-color:var(--room-ink); border-color:var(--room-ink); opacity:1; filter:none;
+}
+.quiz-options button[aria-pressed=true] b {background:#f9e9bd}
 .quiz-image {width:auto; height:auto; max-width:100%; max-height:clamp(96px,23vh,220px); object-fit:contain; display:block; margin:0 auto 12px; border-radius:10px}
 .quiz-poster-art {
   display:block; width:100%; height:clamp(168px,38vh,360px); height:clamp(168px,38dvh,360px);
@@ -98,7 +111,7 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
 .quiz-endpoints {display:grid; grid-template-rows:repeat(var(--pair-count),1fr); row-gap:0; min-width:0}
 .quiz-endpoint {
   display:flex; align-items:center; justify-content:space-between; gap:5px;
-  margin:2px 0; min-height:42px; padding:6px 8px; font-size:13px; line-height:1.23; width:100%;
+  margin:2px 0; min-height:44px; padding:6px 8px; font-size:13px; line-height:1.23; width:100%; border-style:dashed;
 }
 .quiz-endpoint>span {min-width:0}
 .quiz-endpoint b {flex:none; width:17px; height:17px; display:grid; place-items:center; border-radius:50%; color:#576648; background:#ebe8dc; font-size:10px}
@@ -153,15 +166,19 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
   body.textile-ui.game-session.native-keyboard .quiz-game .room-chat>.chat-heading {display:flex; order:-2}
   body.textile-ui.game-session.native-keyboard .quiz-game .room-chat>.chat-log {display:block; height:90px; min-height:44px; max-height:140px; overflow-y:auto}
   body.textile-ui.game-session .quiz-game .composer-status:empty {display:none}
-  .quiz-question {margin:0 auto; padding:6px 3px}
-  .quiz-question h2 {margin:7px auto 10px; font-size:clamp(17px,4.4vw,22px)}
-  .quiz-options {margin-top:8px; gap:6px}
-  .quiz-options button {font-size:13px; padding:7px; gap:5px}
-  .quiz-options button b {width:19px; height:21px}
-  .quiz-endpoint {font-size:12px; padding:5px 6px; min-height:42px}
-  .quiz-question .category-chip {font-size:10px; padding:3px 7px}
+  .quiz-question {margin:0 auto; padding:14px 4px 8px}
+  .quiz-question h2 {margin:12px auto 16px; font-size:clamp(18px,5vw,22px)}
+  .quiz-options {margin-top:12px; gap:8px}
+  .quiz-game .quiz-options button {min-height:50px; padding:8px 10px; gap:10px}
+  .quiz-endpoint {font-size:12px; padding:5px 6px}
   .quiz-question .guess-feedback {height:auto; max-height:none; min-height:0}
   .quiz-sources small {font-size:10px}
+}
+@media(max-width:900px) and (max-height:620px){
+  .quiz-question {padding-block:6px}
+  .quiz-question h2 {margin:8px auto 10px}
+  .quiz-options {gap:6px; margin-top:8px}
+  .quiz-game .quiz-options button {min-height:44px; padding-block:6px}
 }
 @media(max-width:600px){.quiz-shortcut {padding:8px; font-size:13px}}
 

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState,type MouseEvent,type ReactNode} from 'react';
-import {Bell,ChevronDown,Menu,X} from 'lucide-react';
+import {Bell,ChevronDown,Menu,X,Volume2,VolumeX,WholeWord,Gamepad2,CalendarDays,Medal,ChartColumn,Shirt,Users,UserRound,ShoppingBag,Gift,BookOpen} from 'lucide-react';
 import {lobbyHref} from '../../lib/lobby.mjs';
 import type {StatsMode} from '../../lib/stats';
 import useNotificationCount from '../hooks/useNotificationCount';
@@ -82,43 +82,43 @@ export default function SiteMenu({current,mode,onLobbyClick,character,friends,so
       }}>
        <div className="site-menu-group">
         <p>Jouer</p>
-        <a href="/" aria-current={currentPage('words')} onClick={event=>onLobbyClick?.(event,'words')}>Salons Kikalmo</a>
-        <a href="/quiz" aria-current={currentPage('quiz')} onClick={event=>onLobbyClick?.(event,'quiz')}>Salons Quiz</a>
+        <a href="/" aria-current={currentPage('words')} onClick={event=>onLobbyClick?.(event,'words')}><WholeWord size={17} aria-hidden="true"/>Salons Kikalmo</a>
+        <a href="/quiz" aria-current={currentPage('quiz')} onClick={event=>onLobbyClick?.(event,'quiz')}><Gamepad2 size={17} aria-hidden="true"/>Salons Quiz</a>
         {roomSwitcher&&<details className="menu-room-switcher" open={roomsOpen} onToggle={event=>setRoomsOpen(event.currentTarget.open)}>
          <summary>Changer de salon <ChevronDown size={16} aria-hidden="true"/></summary>
          {roomsOpen&&roomSwitcher}
         </details>}
-        {(christmas||current==='advent')&&<a href="/avent" aria-current={currentPage('advent')}>Calendrier de l’Avent</a>}
+        {(christmas||current==='advent')&&<a href="/avent" aria-current={currentPage('advent')}><CalendarDays size={17} aria-hidden="true"/>Calendrier de l’Avent</a>}
        </div>
        <div className="site-menu-group">
         <p>Mon espace</p>
-        <a href="/profil" aria-current={currentPage('profile')}>Mon profil et mes écussons</a>
-        <a href={mode?'/statistiques?mode='+mode:'/statistiques'} aria-current={currentPage('activity')}>Mon activité</a>
+        <a href="/profil" aria-current={currentPage('profile')}><Medal size={17} aria-hidden="true"/>Mon profil et mes écussons</a>
+        <a href={mode?'/statistiques?mode='+mode:'/statistiques'} aria-current={currentPage('activity')}><ChartColumn size={17} aria-hidden="true"/>Mon activité</a>
         {character
-         ? <button type="button" disabled={character.disabled} onClick={character.open}>{character.label}</button>
-         : <a href={lobby+'?character'}>Mon personnage</a>}
+         ? <button type="button" disabled={character.disabled} onClick={character.open}><Shirt size={17} aria-hidden="true"/>{character.label}</button>
+         : <a href={lobby+'?character'}><Shirt size={17} aria-hidden="true"/>Mon personnage</a>}
         {friends
-         ? <button type="button" onClick={friends.open}>Mes amis{friends.pending>0&&<span className="menu-pending">{friends.pending} {friends.pending===1?'demande':'demandes'}</span>}</button>
-         : <a href={lobby+'?amis=1'}>Mes amis</a>}
-        <a href="/compte" aria-current={currentPage('account')}>Mon compte</a>
+         ? <button type="button" onClick={friends.open}><Users size={17} aria-hidden="true"/>Mes amis{friends.pending>0&&<span className="menu-pending">{friends.pending} {friends.pending===1?'demande':'demandes'}</span>}</button>
+         : <a href={lobby+'?amis=1'}><Users size={17} aria-hidden="true"/>Mes amis</a>}
+        <a href="/compte" aria-current={currentPage('account')}><UserRound size={17} aria-hidden="true"/>Mon compte</a>
        </div>
        <div className="site-menu-group">
         <p>Boutique et réglages</p>
-        <a href="/boutique" aria-current={currentPage('shop')}>Boutique</a>
-        <button type="button" onClick={()=>setGiftOpen(true)}>Code cadeau</button>
+        <a href="/boutique" aria-current={currentPage('shop')}><ShoppingBag size={17} aria-hidden="true"/>Boutique</a>
+        <button type="button" onClick={()=>setGiftOpen(true)}><Gift size={17} aria-hidden="true"/>Code cadeau</button>
         {current==='notifications'
-         ? <a href="/notifications" aria-current="page">Notifications</a>
+         ? <a href="/notifications" aria-current="page"><Bell size={17} aria-hidden="true"/>Notifications</a>
          : <button type="button" className="inbox-menu-link"
            aria-label={unread?'Notifications · '+unreadLabel:'Notifications'}
            onClick={event=>{event.stopPropagation();setInboxOpen(true);}}>
             <Bell size={18} aria-hidden="true"/>Notifications{unread>0&&<b aria-hidden="true">{badge}</b>}
            </button>}
         {sound&&<button type="button" aria-pressed={sound.enabled} onClick={event=>{event.stopPropagation();sound.toggle();}}>
-         Son du jeu <span className="menu-pending">{sound.enabled?'Activé':'Coupé'}</span>
+         {sound.enabled?<Volume2 size={17} aria-hidden="true"/>:<VolumeX size={17} aria-hidden="true"/>}Son du jeu <span className="menu-pending">{sound.enabled?'Activé':'Coupé'}</span>
         </button>}
         {onRules
-         ? <button type="button" aria-haspopup="dialog" onClick={onRules}>Règles du jeu</button>
-         : <a href="/regles-du-jeu" aria-current={currentPage('rules')}>Règles du jeu</a>}
+         ? <button type="button" aria-haspopup="dialog" onClick={onRules}><BookOpen size={17} aria-hidden="true"/>Règles du jeu</button>
+         : <a href="/regles-du-jeu" aria-current={currentPage('rules')}><BookOpen size={17} aria-hidden="true"/>Règles du jeu</a>}
        </div>
       </nav>}
   </details>

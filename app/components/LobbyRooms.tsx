@@ -37,20 +37,47 @@ function RoomName({room}:{room:Room}){
  const size=(quizBank.counts as Record<string,number>)[room.id];
  return <span className="room-tile-name">
   <strong>{room.label}</strong>
-  <small>{room.name}</small>
-  {isChristmasRoom(room.id)&&<small>Éphémère · jusqu’au 6 janvier</small>}
+  <small>{isChristmasRoom(room.id)?'Jusqu’au 6 janvier':room.name}</small>
   {!!size&&<small className="quiz-bank-size">{size.toLocaleString('fr-FR')} questions{room.id==='quiz-music'?' · 5 extraits par partie':room.id==='quiz-cinema'?' · Affiches de cinéma':''}</small>}
  </span>;
 }
 
-function RoomAction({waiting,label}:{waiting:boolean;label:string}){
- return <span className="room-tile-action" aria-live={waiting?'polite':undefined}>
-  {waiting?'Connexion…':label}
-  {waiting?<LoaderCircle className="room-loading-icon" size={15} aria-hidden="true"/>:<ArrowRight size={15} aria-hidden="true"/>}
- </span>;
+type DirectoryProps={
+ themes?:typeof THEMES;
+ rooms:Room[];
+ friends:Friend[];
+ loaded:boolean;
+ disabled:boolean;
+ joiningRoom?:string;
+ onJoin:(id:string)=>void;
+ modeControl:ReactNode;
+ presence:string|null;
+};
+
+function RoomPlayers({room,friends}:{room:Room;friends:Friend[]}){
+ const count=room.count||0;
+ const preview=roomPreview(room.players||[],friends,Math.min(5,count)) as {
+  id:string;name:string;avatar?:AvatarData;friend:boolean;
+ }[];
+ return <>
+  <span className="lobby-room-count" aria-label={count+' sur 30 joueurs'}>● {count}/30</span>
+  <span className="lobby-player-preview">
+   {preview.map(p=>{
+    const label=p.name+(p.friend?' · ami':'');
+    return <span key={p.id} className={p.friend?'is-friend':''} title={label}>
+     <Avatar value={p.avatar} animated={false} label={label}/>
+     {p.friend&&<i aria-hidden="true">♥</i>}
+    </span>;
+   })}
+   {count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}
+  </span>
+  {friends.length>0&&<span className="lobby-room-friends">
+   {friends.length===1?friends[0].name+' est ici':friends.length+' amis sont ici'}
+  </span>}
+ </>;
 }
 
-export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,modeControl,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void;modeControl:ReactNode}){
+export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,modeControl,presence,themes=THEMES}:DirectoryProps){
  const [category,setCategory]=useState('all');
  const ordered=themes.map(theme=>rooms.find(room=>room.id===theme.id)||theme) as Room[];
  const groups=quizRoomGroups(ordered);
@@ -58,10 +85,33 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
  const visible=selected?.rooms??ordered;
  const occupied=visible.filter(t=>(t.count||0)>0),available=visible.filter(t=>!t.count);
 
- return <section aria-labelledby="room-directory-title">
-  <div className="room-group-heading room-directory-heading">
-   <h2 id="room-directory-title" aria-live="polite">Choisir un salon <span>{visible.length}</span></h2>
+ function roomCard(room:Room){
+  const count=room.count||0;
+  const waiting=joiningRoom===room.id;
+  const here=count?friends.filter(f=>f.room===room.id&&!f.hidden):[];
+  const state=count?'occupied':'available';
+  const action=waiting?'Connexion…':count>=30?'Salon complet':count?'Rejoindre':room.resumable?'Reprendre':'Entrer';
+  return <button type="button" key={room.id} className={'lobby-room '+state+(here.length?' has-friends':'')}
+   data-seasonal={isChristmasRoom(room.id)||undefined} data-room-theme={roomTheme(room.id)}
+   data-room-mode={room.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={waiting||undefined}
+   style={{'--accent':room.color} as CSSProperties} disabled={disabled||!loaded||count>=30} onClick={()=>onJoin(room.id)}>
+   <RoomArt id={room.id}/>
+   <RoomName room={room}/>
+   {count>0&&<RoomPlayers room={room} friends={here}/>}
+   <span className="room-tile-action" aria-live={waiting?'polite':undefined}>
+    <span className={action==='Entrer'?'room-action-label':undefined}>{action}</span>
+    {waiting?<LoaderCircle className="room-loading-icon" size={15} aria-hidden="true"/>:<ArrowRight size={15} aria-hidden="true"/>}
+   </span>
+  </button>;
+ }
+
+ return <div id="choose-theme" tabIndex={-1}>
+  <div className="room-directory-heading">
+   <h1 id="room-directory-title">Les salons <span aria-live="polite">{visible.length}</span></h1>
    {modeControl}
+   <p className="lobby-presence" role="status">{presence||(
+    groups.length>1?'Quiz en solo ou entre amis.':'Retrouve les voyelles, en solo ou entre amis.'
+   )}</p>
   </div>
   {groups.length>1&&<div className="quiz-categories" role="group" aria-label="Catégories du quiz">
    {groups.map(group=><button type="button" key={group.id} aria-pressed={selected===group} onClick={()=>setCategory(group.id)}>
@@ -69,35 +119,14 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
    </button>)}
   </div>}
   <div className="lobby-room-groups">
-  {(occupied.length>0||!loaded)&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
-   <div className="room-group-heading"><h3 id="active-rooms-title">En cours <span>{occupied.length}</span></h3><small>Rejoignez les joueurs</small></div>
-   <div className="active-room-grid">
-    {occupied.map(t=>{
-     const count=t.count||0;
-     const here=friends.filter(f=>f.room===t.id&&!f.hidden);
-     const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
-      <RoomArt id={t.id}/>
-      <RoomName room={t}/>
-      <span className="lobby-room-count">● {count}/30</span>
-      <span className="lobby-player-preview">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
-      <span className="lobby-room-friends">{here.length?here.length===1?here[0].name+' est ici':here.length+' amis sont ici':'La partie vous attend'}</span>
-      <RoomAction waiting={joiningRoom===t.id} label={count>=30?'Salon complet':'Rejoindre'}/>
-     </button>;
-    })}
-    {!occupied.length&&<p className="active-rooms-empty" role="status">{loaded?'Les salons sont libres. Lancez une partie, même en solo.':'Recherche des parties en cours…'}</p>}
-   </div>
+  {occupied.length>0&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
+   <div className="room-group-heading"><h2 id="active-rooms-title">En cours <span>{occupied.length}</span></h2></div>
+   <div className="active-room-grid">{occupied.map(roomCard)}</div>
   </section>}
-  <div className="room-group available-room-group">
-   {occupied.length>0&&available.length>0&&<div className="room-group-heading"><h3>Salons libres <span>{available.length}</span></h3></div>}
-   <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
-     <RoomArt id={t.id}/>
-     <RoomName room={t}/>
-     <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':'Entrer'}/>
-    </button>)}
-   </div>
+  {available.length>0&&<div className="room-group available-room-group">
+   {occupied.length>0&&<div className="room-group-heading"><h2>Salons libres <span>{available.length}</span></h2></div>}
+   <div className="available-room-grid">{available.map(roomCard)}</div>
+  </div>}
   </div>
-  </div>
- </section>;
+ </div>;
 }

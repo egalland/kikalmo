@@ -36,6 +36,8 @@ try{
  const render=()=>{cursor=0;tree=Daily(props);};
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
  await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(!text(tree).includes('Poésie'));assert.equal(nodes().filter(n=>n.type?.name==='DailyPodium').length,1);assert.equal(nodes().find(n=>n.type?.name==='DailyPodium').props.compact,true);
+ const emptyPodium=nodes().find(n=>n.type?.name==='DailyPodium'&&n.props.compact);
+ assert.equal(emptyPodium.type(emptyPodium.props),null,'Empty lobby shows only the challenge');
  const renderPodium=()=>{const podium=flatten(nodes().find(n=>n.type==='dialog')).find(n=>n.type?.name==='DailyPodium');return podium.type(podium.props);};
  publicPodium=[
   {rank:1,name:'Première joueuse',avatar:{},tries:1,elapsedMs:12300},

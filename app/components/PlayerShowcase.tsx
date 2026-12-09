@@ -349,10 +349,10 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
    <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinCount}/3 épinglés</span>}</div>
    <div className="showcase-collection-controls">
-    <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
+    {(compact||showAllBadges||unlocked.length>0)&&<div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
      {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
-    </div>
-    <button type="button" className="showcase-badges-toggle" aria-controls={badgeListId} aria-expanded={showAllBadges} onClick={()=>setShowAllBadges(value=>!value)}>
+    </div>}
+    <button type="button" className="showcase-badges-toggle" aria-controls={badgeListId} aria-expanded={showAllBadges} onClick={()=>{if(!compact&&!unlocked.length)setCategory('Tous');setShowAllBadges(value=>!value);}}>
      {showAllBadges?'Voir les écussons obtenus':'Voir tous les écussons'}
     </button>
    </div>
@@ -360,7 +360,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     {visibleBadges.length>0?<div className="showcase-badges">
      {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} own={data.own&&!compact}
       pinned={pinIds.includes(badge.id)} onOpen={()=>openBadge(badge.id)}/>)}
-    </div>:<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
+    </div>:<p className="showcase-empty">{showAllBadges?'Aucun écusson dans cette catégorie.':unlocked.length?'Aucun écusson obtenu dans cette catégorie.':'Aucun écusson obtenu pour le moment.'}</p>}
    </div>
   </section>
   <div className="showcase-sections">

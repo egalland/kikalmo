@@ -23,6 +23,18 @@ try{
  const permanentItems = 145;
  const halloweenItems = permanentItems + 11;
  assert.equal(catalog().length,halloweenItems,'Default view includes permanent and live Halloween items');assert.ok(checks().every(n=>n.props.checked));
+ const search=value=>{
+  flatten(tree).find(n=>n.props?.type==='search').props.onChange({target:{value}});
+  render();
+ };
+ search('  EMIR des dunes ');
+ assert.deepEqual(catalog().map(n=>n.props['aria-label']),['Examiner Émir des dunes']);
+ search('zzz-introuvable');
+ assert.equal(catalog().length,0);
+ button('Réinitialiser les filtres').props.onClick();
+ render();
+ assert.equal(catalog().length,halloweenItems);
+ assert.ok(checks().every(n=>n.props.checked));
  for(const name of ['Émir des dunes','Officier des sables','Nomade du désert'])assert.ok(catalog().some(n=>n.props['aria-label']==='Examiner '+name),'New permanent costume is visible: '+name);
  checks()[1].props.onChange();render();assert.ok(catalog().length>10&&catalog().length<halloweenItems);assert.ok(!catalog().some(n=>n.props['aria-label']==='Examiner Chauve-souris de minuit'));
  checks()[0].props.onChange();render();assert.equal(catalog().length,0);assert.ok(text(tree).includes('Cochez au moins une monnaie'));
@@ -32,6 +44,16 @@ try{
  props.wallet={room:500,daily:200,owned:[]};props.focusId=34;render();render();assert.ok(flatten(tree).some(n=>n.type==='h4'&&text(n)==='Tresses violettes'),'Locked item opens its specific shop category and feature');
  globalThis.fetch=async(path,opts)=>{requests.push([path,JSON.parse(opts.body)]);return Response.json({room:465,daily:200,owned:[34]});};
  await button('Acheter').props.onClick();await new Promise(r=>setImmediate(r));render();assert.deepEqual(requests,[['/api/economy',{item:34}]]);assert.ok(props.wallet.owned.includes(34));assert.equal(JSON.stringify(avatar),original,'Buying and previews must never equip or erase any original slot');assert.ok(!button('Acheter'),'Owned item cannot be purchased again');
+ const tried=[];
+ props.onTryOn=id=>tried.push(id);
+ render();
+ assert.deepEqual(tried,[]);
+ button('Essayer').props.onClick();
+ assert.deepEqual(tried,[34]);
+ assert.equal(requests.length,1,'Trying an owned article never charges the wallet');
+ assert.equal(JSON.stringify(avatar),original);
+ delete props.onTryOn;
+ render();
  flatten(tree).find(n=>n.type==='button'&&text(n).includes('Retour à Mon personnage')).props.onClick();assert.equal(returned,1);
  button('Costumes prestige').props.onClick();render();const examine=flatten(tree).find(n=>n.props?.['aria-label']==='Examiner Cosmonaute rétro');assert.ok(examine);const feature=flatten(tree).find(n=>n.props['aria-label']==='Fiche de l’article');let focused=false,scrolled=false;feature.props.ref.current={focus:()=>{focused=true;},scrollIntoView:()=>{scrolled=true;}};examine.props.onClick();render();assert.ok(focused&&scrolled,'Examining a card brings its detail into view');assert.equal(JSON.stringify(avatar),original);
  const rayon=flatten(tree).find(n=>n.type==='select');rayon.props.onChange({target:{value:'premiumEyes'}});render();assert.ok(text(tree).includes('Regards lagon'));assert.equal(JSON.stringify(avatar),original,'Mobile category picker changes only the shop preview');

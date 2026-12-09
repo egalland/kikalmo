@@ -22,9 +22,11 @@ export default function AdventBanner() {
   if (available === null) return null;
   return (
     <a className="lobby-shortcut advent-shortcut" href="/avent">
-      <Gift className="advent-shortcut-icon" size={19} aria-hidden="true" />
-      <span className="advent-shortcut-title">Calendrier de l’Avent</span>
-      <span className="advent-shortcut-action" aria-hidden="true">Ouvrir le calendrier</span>
+      <span className="shortcut-kicker" aria-hidden="true">
+        <Gift size={15}/>{available ? `Case n° ${available}` : 'Dès le 1er décembre'}
+      </span>
+      <span className="shortcut-title">Calendrier de l’Avent</span>
+      <span className="shortcut-action" aria-hidden="true">Ouvrir</span>
       <span className="advent-shortcut-art" style={{ backgroundImage: `url(${FRESCO_ART})` }} aria-hidden="true" />
     </a>
   );
