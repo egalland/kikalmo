@@ -1,4 +1,5 @@
 import ts from 'typescript';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {roomHref} from '../lib/lobby.mjs';
 const source=readFileSync('app/page.tsx','utf8'),start=source.indexOf('async function call('),end=source.indexOf('async function join(',start);
 const js=ts.transpileModule(source.slice(start,end),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText.trim();
 const active={current:'new-room'},messages={current:'keep'},countdown={current:'keep'},changes=[];
@@ -13,7 +14,7 @@ const joinSource=source.slice(end,source.indexOf('async function saveProfile(',e
 const compiledJoin=ts.transpileModule(joinSource,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 const ref=current=>({current});
 const modes=[],historyUpdates=[],pendingRequest=[],joiningRooms=[];
-const ctx={busy:false,joining:ref(false),active:ref('cinema'),profile:{name:'Test',avatar:{}},
+const ctx={roomHref,busy:false,joining:ref(false),active:ref('cinema'),profile:{name:'Test',avatar:{}},
  setBusy(){},setError(){},setJoiningRoom:value=>joiningRooms.push(value),sound:false,session:ref(1),heardEmotes:ref(new Map()),heardSolves:ref(new Set(['previous'])),
  lastMessage:ref('draft'),lastPhase:ref('old'),countdown:ref('old'),snapshot:ref('old'),latest:ref(9),
  setAnswer(){},setFeedback(){},setQuizVerdict(){},setVerdict(){},setArt(){},setBurst(){},
@@ -26,4 +27,4 @@ pendingRequest[0].reject(Error('Salon indisponible'));await failed;
 assert.deepEqual(joiningRooms,['quiz-mix','']);assert.deepEqual(modes,[]);assert.equal(ctx.active.current,'cinema');assert.equal(ctx.snapshot.current,'old');
 const success=join('quiz-mix');pendingRequest[1].resolve({revision:1});await success;
 assert.deepEqual(joiningRooms,['quiz-mix','','quiz-mix','']);assert.deepEqual(modes,[true]);assert.equal(ctx.active.current,'quiz-mix');assert.equal(ctx.countdown.current,null);
-assert.equal(ctx.lastPhase.current,'');assert.equal(ctx.heardSolves.current,null);assert.equal(historyUpdates.length,1);
+assert.equal(ctx.lastPhase.current,'');assert.equal(ctx.heardSolves.current,null);assert.deepEqual(historyUpdates,['/quiz?room=quiz-mix']);

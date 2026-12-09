@@ -1,5 +1,6 @@
 'use client';
 
+import {roomHref} from '../../lib/lobby.mjs';
 import Link from 'next/link';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
@@ -82,13 +83,13 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
   if(!rooms.length) return null;
   return <div className="badge-rooms">
    <strong>{mastery?'Salons à compléter':roomsSolved?'Salons à découvrir':'Salons Kikalmo'}</strong>
-   <div>{rooms.map(room=><a key={room.id} href={'/?room='+room.id} aria-label={'Rejoindre '+room.label}>{room.label}</a>)}</div>
+   <div>{rooms.map(room=><a key={room.id} href={roomHref(room.id)} aria-label={'Rejoindre '+room.label}>{room.label}</a>)}</div>
   </div>;
  }
- if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
+ if(badge.category==='Salons') return <div className="badge-rooms"><a href={roomHref(badge.id)}>Rejoindre {themeName(badge.id)}</a></div>;
  if(badge.category==='Kikalmo') return <div className="badge-rooms"><Link href="/#room-directory-title">Choisir un salon Kikalmo</Link></div>;
- if(isChristmasRoom(badge.id))return <div className="badge-rooms"><a href={(badge.id==='quiz-noel'?'/quiz':'/')+'?room='+badge.id}>Salon Noël · {badge.id==='quiz-noel'?'Quiz':'Kikalmo'}</a></div>;
- if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
+ if(isChristmasRoom(badge.id))return <div className="badge-rooms"><a href={roomHref(badge.id)}>Salon Noël · {badge.id==='quiz-noel'?'Quiz':'Kikalmo'}</a></div>;
+ if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={roomHref(badge.id)}>Jouer au quiz {themeName(badge.id)}</a></div>;
  if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
  if(badge.id==='vestiaire-noel') return <div className="badge-rooms"><Link href="/boutique?collection=christmas">Voir les costumes de Noël</Link></div>;
@@ -397,7 +398,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     <button type="button" className="showcase-badges-toggle" onClick={()=>{setCategory('Quiz');setShowAllBadges(true);collection.current?.scrollIntoView({block:'start'});}}>Voir les écussons Quiz</button>
    </div>
    {data.quizRooms.length?<ul>{data.quizRooms.map(room=><li key={room.room}>
-    <a href={'/quiz?room='+room.room}>
+    <a href={roomHref(room.room)}>
      <strong>{themeName(room.room)}</strong><b>{points(room.highScore)}</b>
      <small>{numberFormat.format(room.games)} partie{room.games!==1?'s':''}{room.rounds>0&&' · '+accuracy(room)+' de réussite'}</small>
      <small>Record</small>

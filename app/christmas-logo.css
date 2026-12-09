@@ -1,7 +1,6 @@
 /* A miniature wool Christmas scene. Its own viewBox contains the hat. */
 .brand-logo-christmas{overflow:visible;isolation:isolate}
 .textile-ui .brand-logo-christmas{width:clamp(180px,22vw,270px);max-height:92px}
-.textile-ui .boutique-wordmark .brand-logo-christmas{width:212px;max-height:82px}
 .christmas-logo-letter{animation:logo-christmas-wave 8.5s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--letter-delay)}
 .christmas-logo-ornament{transform-origin:1104px 157px;animation:logo-christmas-ornament 3.8s ease-in-out infinite}
 .christmas-logo-flake{opacity:0;animation:logo-christmas-flurry linear infinite}
@@ -16,7 +15,6 @@
  .textile-ui .topbar:has(.brand-logo-christmas) .quiz-shortcut::before{content:'▦';font-size:20px;line-height:1}
  .textile-ui .topbar:has(.brand-logo-christmas) .quiz-shortcut[href='/']::before{content:'✳'}
  .textile-ui .topbar .brand-logo-christmas{width:min(100%,126px);max-height:47px}
- .textile-ui .boutique-wordmark .brand-logo-christmas{width:152px;max-height:57px}
  .christmas-logo-flake:nth-child(even){display:none}
 }
 @media(max-width:380px){

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {Gift} from 'lucide-react';
-import AnimatedLogo from '../components/AnimatedLogo';
+import SiteHeader from '../components/SiteHeader';
 import GiftCodeEntry from '../components/GiftCodeEntry';
 import {COSMETICS,type Wallet} from '../../lib/cosmetics';
 import type {GiftContents} from '../../lib/gifts';
@@ -46,7 +46,7 @@ export default function GiftPage({cardId}:{cardId?:string}) {
  const gift=current?.card;
  const signIn=code?giftPath(code,'/compte',cardId):'/compte';
  return <main className="account-page">
-  <header><a href="/" aria-label="Kikalmo, retour au jeu"><AnimatedLogo/></a><a href="/" className="text-button">Retour au jeu</a></header>
+  <SiteHeader menu={{}}/>
   <section className="account-card">
    <Gift aria-hidden="true"/>
    <h1>{gift?.label||'Votre carte cadeau Kikalmo'}</h1>

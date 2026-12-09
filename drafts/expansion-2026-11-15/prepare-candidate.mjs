@@ -39,7 +39,6 @@ for(const a of measured.filter(a=>ids.has(a.id))){
  save('public'+asset.url,readFileSync(root+a.draftPath));
 }
 save('lib/costume-assets.json',JSON.stringify(costumeAssets,null,2)+'\n');
-let costumes=load('lib/costumes.ts');costumes=costumes.replace(/export const COSTUME_IDS=\[[^\]]+\]/,'export const COSTUME_IDS='+JSON.stringify(costumeAssets.map(a=>a.id)));save('lib/costumes.ts',costumes);
 const accessoryAssets=items.filter(i=>i.type==='accessory').map(item=>{
  const a=metadata.find(a=>a.id===item.id);if(item.placement==='headwear'&&!a.headContact)throw Error('Missing scalp contact for '+item.key);
  const asset={...a,sourceWidth:a.width,sourceHeight:a.height,placement:item.placement,rearVeil:!!a.rearVeil,headContact:a.headContact??null,url:'/puppets/accessories-v2/'+a.key+'.webp'};

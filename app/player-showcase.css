@@ -4,20 +4,6 @@
  background: radial-gradient(ellipse at 82% 6%, #eae1ef, transparent 56%), radial-gradient(ellipse at 8% 23%, #e4ede3, transparent 56%), #f8f5ed;
  color: var(--show-ink);
 }
-.showcase-header {
- display: flex;
- justify-content: space-between;
- align-items: center;
- gap: 12px;
- min-height: 79px;
- padding: 6px max(16px,calc((100% - 1150px) / 2));
- background: #ffffffb8;
- border-bottom: 1px solid #d6ddd4;
-}
-.showcase-header > a { display: flex; align-items: center; }
-.showcase-header > a img { max-width: min(185px,42vw); height: auto; }
-.showcase-header > nav { display: flex; align-items: center; gap: 15px; }
-.showcase-header > nav > a, .showcase-activity-heading > a { color: #355847; font-weight: 750; }
 .showcase-page main { width: min(1150px,100%); margin: 0 auto; padding: 28px clamp(13px,3vw,26px) 68px; }
 .showcase-content { container: showcase / inline-size; display: grid; gap: 14px; min-width: 0; color: #293d33; }
 .showcase-hero {
@@ -338,7 +324,6 @@
  .badge-card .badge-patch { justify-self: center; width: min(100%,clamp(72px,24vw,96px)); }
  .badge-card-copy { width: 100%; text-align: center; }
  .badge-progress { width: 100%; }
- .showcase-header > nav { gap: 8px; }
 }
 @media (max-width: 350px) {
  .showcase-badges { grid-template-columns: minmax(0,1fr); }

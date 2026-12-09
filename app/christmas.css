@@ -10,7 +10,7 @@ body.textile-ui[data-season=christmas] {
 }
 
 /* Quieter fibres, pine green and small cranberry accents. */
-body.textile-ui[data-season=christmas] :is(button,.mobile-shop-shortcut,.boutique-entry):not(.color-swatches button,.lobby-room) {
+body.textile-ui[data-season=christmas] :is(button,.boutique-entry):not(.color-swatches button,.lobby-room) {
  background-image:linear-gradient(#ffffff17,#ffffff03)!important;
  box-shadow:inset 0 1px 1px #fff9,0 2px 4px #314b4008;
 }
@@ -19,9 +19,8 @@ body.textile-ui[data-season=christmas] :is(.primary,.answer-form>button,.daily-f
  outline-color:#dfe6cf9c;box-shadow:inset 0 1px 2px #ffffff30,0 3px 7px #314b4012;
 }
 body.textile-ui[data-season=christmas] :is(.primary,.shop-action):not(:disabled):hover {background-color:#45634f!important}
-body.textile-ui[data-season=christmas] .mobile-shop-shortcut {background-color:#995b60!important;border-color:#864c52!important;outline-color:#efdad0a6;color:#fffaf0!important}
-body.textile-ui[data-season=christmas] :is(.friends-trigger,.mobile-menu>summary,.gift-shop-button,.boutique-character) {background-color:#f6f1e5;border-color:#d7ceba;outline-color:#c7bca377;color:#4a6050}
-body.textile-ui[data-season=christmas] .mobile-menu nav {background:#fffbf2;border-color:#d5cebb;box-shadow:0 12px 35px #314b401a}
+body.textile-ui[data-season=christmas] :is(.site-menu>summary,.gift-shop-button) {background-color:#f6f1e5;border-color:#d7ceba;outline-color:#c7bca377;color:#4a6050}
+body.textile-ui[data-season=christmas] .site-menu>nav {background:#fffbf2;border-color:#d5cebb;box-shadow:0 12px 35px #314b401a}
 body.textile-ui[data-season=christmas] .topbar {background:#fff7e9f5;border-bottom:1px solid #e4d1b4;box-shadow:0 3px 16px #314b4006}
 body.textile-ui[data-season=christmas] .wallet-balance {background:#fffcf4;border-color:#ded8c7;color:#4c5544}
 body.textile-ui[data-season=christmas] :is(button,a,summary):focus-visible {outline:3px solid #8a5f6e;outline-offset:3px}
@@ -45,7 +44,6 @@ body.textile-ui[data-season=christmas] .christmas-seasonal-banner .season-link {
 /* Little stitched stars sit at the edge of the panels. */
 /* Shelves use the same materials, without the old oversized promotion. */
 body.textile-ui[data-season=christmas] .yarn-boutique {color:#3d5344}
-body.textile-ui[data-season=christmas] .boutique-top {border-color:#d5d9c7;padding-top:9px}
 body.textile-ui[data-season=christmas] .shop-heading h3 {font-family:inherit;font-size:32px;font-weight:650;letter-spacing:-1px;color:#365643}
 body.textile-ui[data-season=christmas] .shop-balances>span {background:#fffcf4;outline:none;border:1px solid #ddd7c4;border-radius:13px;box-shadow:none;padding:10px 13px;gap:5px}
 body.textile-ui[data-season=christmas] .shop-balances>span:last-child {background:#f3edf2;border-color:#e0d5e1}

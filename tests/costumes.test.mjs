@@ -3,9 +3,11 @@ import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
 const assets=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
-assert.equal(assets.length,98);
+assert.equal(new Set(assets.map(asset=>asset.id)).size,assets.length);
 assert.equal(assets.find(a=>a.id===165)?.key,'morgath');
 assert.equal(assets.find(a=>a.id===166)?.key,'grognonbust');
+assert.equal(assets.find(a=>a.id===235)?.key,'carrotwanderer');
+assert.equal(assets.find(a=>a.id===236)?.key,'scrollsage');
 let rendered=0;
 for(const asset of assets){
  const {data,info}=await sharp('public'+asset.url).ensureAlpha().raw().toBuffer({resolveWithObject:true});

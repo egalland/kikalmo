@@ -24,7 +24,6 @@ import './avatar-catalog.css';
 import './room-layout.css';
 import './play-polish.css';
 import './lobby-wide.css';
-import './mobile-header.css';
 import './mobile-room-input.css';
 import './mobile-results.css';
 import './personal-recap.css';
@@ -35,6 +34,7 @@ import './christmas.css';
 import './christmas-logo.css';
 import './lobby-home.css';
 import './player-showcase.css';
+import './site-navigation.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),

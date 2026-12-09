@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,Sparkles} from 'lucide-react';
+import {Sparkles} from 'lucide-react';
 import {useAccount} from '../components/AccountProvider';
 import AdventFresco,{type AdventDay} from '../components/AdventFresco';
 import {GIFT_REVEAL_MS} from '../components/WoolGiftReveal';
@@ -8,6 +8,7 @@ import AdventGiftDialog from '../components/AdventGiftDialog';
 import {CurrencyAmount} from '../components/Currency';
 import Avatar from '../components/Avatar';
 import {previewItem} from '../../lib/profile';
+import SiteHeader from '../components/SiteHeader';
 import WalletBalance from '../components/WalletBalance';
 import './advent.css';
 import './calendar-public.css';
@@ -57,10 +58,7 @@ export default function Advent(){
 
  return (
   <main className="advent-page advent-public">
-   <header className="advent-header">
-    <a href="/" className="advent-back"><ArrowLeft size={17} aria-hidden="true"/> Kikalmo</a>
-    <WalletBalance/>
-   </header>
+   <SiteHeader menu={{current:'advent'}}><WalletBalance/></SiteHeader>
 
    <section className="calendar-hero" aria-labelledby="calendar-title">
     <div>

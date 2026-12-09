@@ -11,8 +11,7 @@ body.textile-ui:has(.lobby-home) .topbar.lobby-topbar {
  border-color: #dbdfe0;
  box-shadow: none;
 }
-body.textile-ui:has(.lobby-home) .lobby-topbar :is(.mobile-shop-shortcut, .friends-trigger, .mobile-menu>summary, .wallet-balance),
-body.textile-ui .lobby-help {
+body.textile-ui:has(.lobby-home) .lobby-topbar :is(.site-menu>summary, .wallet-balance) {
  border: 1px solid #d1dad4;
  border-radius: 12px;
  background-color: #fff !important;
@@ -21,16 +20,6 @@ body.textile-ui .lobby-help {
  color: #303d36 !important;
  outline: none;
 }
-body.textile-ui:has(.lobby-home) .lobby-topbar a.mobile-shop-shortcut {
- background-color: #243e34 !important;
- border-color: #243e34 !important;
- color: #fff !important;
-}
-body.textile-ui:has(.lobby-home) .lobby-topbar :is(.friends-trigger, .mobile-menu>summary, .wallet-balance):hover,
-body.textile-ui .lobby-help:hover { background-color: #e9f0eb !important; }
-body.textile-ui:has(.lobby-home) .lobby-topbar a.mobile-shop-shortcut:hover { background-color: #395a4d !important; }
-body.textile-ui:has(.lobby-home) .lobby-topbar :is(a,button,summary):focus-visible,
-body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-offset: 3px; }
 .textile-ui .lobby.lobby-home {
  width: 100%;
  max-width: 1920px;
@@ -54,18 +43,7 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
  color: #263c32;
 }
 .lobby-heading .lobby-presence { margin: 0; }
-.textile-ui .lobby-help {
- display: inline-flex;
- align-items: center;
- justify-content: center;
- gap: 6px;
- flex: 0 0 auto;
- min-height: 44px;
- padding: 6px 13px;
- background: #faf6e8;
- color: #3e5843;
- font-weight: 700;
-}
+
 .lobby-toolbar {
  display: grid;
  grid-template-columns: minmax(0, 1fr);
@@ -83,7 +61,8 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
  border-radius: 11px;
  background: #ffffff9c;
 }
-.textile-ui .lobby-mode button {
+.textile-ui .lobby-mode a {
+ text-decoration: none;
  display: flex;
  align-items: center;
  justify-content: center;
@@ -99,14 +78,13 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
  font-size: .875rem;
  font-weight: 750;
 }
-.textile-ui .lobby-mode button[aria-pressed="true"] {
+.textile-ui .lobby-mode a[aria-current="page"] {
  background: #284539;
  color: #fff8e8;
  border-color: #284539;
 }
-.textile-ui .lobby-mode button[aria-pressed="false"]:hover { background: #f8f6e9; }
-.textile-ui .lobby-mode button:focus-visible,
-.textile-ui .lobby-help:focus-visible { outline: 3px solid #946159; outline-offset: 2px; }
+.textile-ui .lobby-mode a:not([aria-current]):hover { background: #f8f6e9; }
+.textile-ui .lobby-mode a:focus-visible { outline: 3px solid #946159; outline-offset: 2px; }
 .textile-ui .lobby-home .room-directory-heading {
  align-items: center;
  gap: 8px;
@@ -123,7 +101,7 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
  font-size: .75rem;
 }
 .lobby-games { min-width: 0; }
-body.textile-ui .lobby-home .lobby-mode[data-mode=quiz] button[aria-pressed="true"] {
+body.textile-ui .lobby-home .lobby-mode[data-mode=quiz] a[aria-current="page"] {
  background: #514470;
  border-color: #514470;
 }
@@ -432,7 +410,7 @@ body.textile-ui .daily-dialog-close {
   grid-template-columns: auto auto;
   width: auto;
  }
- .textile-ui .lobby-mode button {
+ .textile-ui .lobby-mode a {
   min-height: 36px;
   min-width: 44px;
   padding-inline: 6px;

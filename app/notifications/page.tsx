@@ -1,13 +1,13 @@
-import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
 import NotificationInbox from '../components/NotificationInbox';
 import PushSettings from '../components/PushSettings';
 import BannerSettings from '../components/BannerSettings';
 
 export default function Notifications() {
   return <main className="notifications-page">
-    <Link href="/" className="notifications-back">Retour aux salons</Link>
+    <SiteHeader menu={{current:'notifications'}}/>
+    <NotificationInbox />
     <PushSettings />
     <BannerSettings />
-    <NotificationInbox />
   </main>;
 }

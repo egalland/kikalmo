@@ -6,15 +6,6 @@
   font-size: 1rem;
   line-height: 1.5;
 }
-.notifications-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #4a603e;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  font-weight: 650;
-}
 .notification-heading {
   display: flex;
   align-items: center;
@@ -118,7 +109,7 @@
   .notification-emblem { display: none; }
 }
 
-.textile-ui .mobile-menu > .notifications-dropdown {
+.textile-ui .site-menu > .notifications-dropdown {
   position: absolute;
   inset: calc(100% + 10px) 0 auto auto;
   z-index: 50;
@@ -135,7 +126,7 @@
   box-shadow: 0 16px 40px #48382829;
   color: #433b2f;
 }
-.textile-ui .mobile-menu:not([open]) > .notifications-dropdown { display: none; }
+.textile-ui .site-menu:not([open]) > .notifications-dropdown { display: none; }
 .notifications-dropdown .notification-heading {
   justify-content: flex-start;
   gap: .35rem .55rem;
@@ -169,7 +160,7 @@
 .notifications-dropdown .notification-empty h2 { font-size: 1.1rem; margin: 0; }
 .notifications-dropdown .notification-yarn { width: 2.75rem; height: 2.75rem; margin-bottom: .5rem; }
 @media (max-width: 440px) {
-  .textile-ui .mobile-menu > .notifications-dropdown { width: min(27rem, calc(100vw - 24px)); }
+  .textile-ui .site-menu > .notifications-dropdown { width: min(27rem, calc(100vw - 24px)); }
   .notifications-dropdown .notification-read-all { width: 100%; justify-content: center; }
 }
 

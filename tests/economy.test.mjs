@@ -5,6 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import assert from 'node:assert/strict';
 import {economyURI,cosmeticsURI,calendarURI,dailyBankURI} from './economy-modules.mjs';
 const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText,uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const {equipItem,cleanAvatar,DEFAULT_AVATAR}=await import(uri(compile(readFileSync('lib/profile.ts','utf8'))));
 const {wallet,settleDailyStatement,allowedCosmetic,ownedAppearance,roomPrizeStatement,purchaseStatement}=await import(economyURI);
 const {COSMETICS,HALLOWEEN,CHRISTMAS,CHRISTMAS_IDS,catalogue,isAdventCostume,availableItem,eventRemaining,isSeasonal}=await import(cosmeticsURI),{DAILY_QUESTIONS}=await import(dailyBankURI);
 const sql=new DatabaseSync(':memory:');for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
@@ -52,6 +53,7 @@ assert.equal(new Set(COSMETICS.map(c=>c.id)).size,195);
 assert.equal(catalogue().length,188,'Calendar-only costumes never enter the ordinary catalogue');
 const daily365Player=crypto.randomUUID();
 for(const id of [235,236]){
+ assert.equal(cleanAvatar(equipItem(DEFAULT_AVATAR,id)).costume,id,'A reward costume survives profile validation');
  assert.equal(availableItem(id),false);
  assert.equal((await api.POST(req('POST',{item:id}))).status,403);
 }
@@ -61,7 +63,10 @@ sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)')
 const badgeWallet=await wallet(db,daily365Player);
 assert.deepEqual(badgeWallet,{room:0,daily:80,owned:[235,236]});
 assert.deepEqual(await wallet(db,daily365Player),badgeWallet,'Retroactive costume grants are idempotent');
-assert.equal(await allowedCosmetic(db,daily365Player,235),235);
+for(const id of [235,236]){
+ assert.equal(await allowedCosmetic(db,daily365Player,id),id);
+ assert.equal((await ownedAppearance(db,daily365Player,equipItem(DEFAULT_AVATAR,id))).costume,id);
+}
 assert.equal(catalogue(badgeWallet,badgeWallet.owned).filter(item=>[235,236].includes(item.id)).length,2);
 const adventCostumes=COSMETICS.filter(c=>isAdventCostume(c.id));
 assert.deepEqual(adventCostumes.map(c=>c.id),[230,231,232,233,234]);

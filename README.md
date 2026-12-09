@@ -10,7 +10,7 @@ Jeu de mots et de culture générale multijoueur : retrouvez les voyelles manqua
 
 ## Amis et navigation commune
 
-Le menu burger est disponible sur PC et mobile, dans le jeu, la boutique et les statistiques. Les salons y sont triés par fréquentation. Le salon le plus actif est signalé dans le lobby ; les cartes et le menu affichent les avatars des amis présents.
+Le même menu est disponible sur ordinateur et mobile dans les espaces joueur. Les entrées « Salons Kikalmo » et « Salons Quiz » ouvrent leur liste respective. En partie, « Changer de salon » déplie les salons du mode courant, triés par fréquentation avec les amis présents. « Mon profil et mes écussons » ouvre la vitrine du joueur, « Mon personnage » son atelier et « Mon activité » ses statistiques et ses parties.
 
 Le panneau d’amis fournit un code public aléatoire lié au navigateur. Les demandes doivent être acceptées avant de partager la présence ou le salon. Retrait, annulation, refus, blocage et visibilité de présence sont disponibles. Les identifiants de session restent côté serveur ; le code ami n’est pas un moyen de connexion. La position est vérifiée côté serveur au clic sur Rejoindre et expire après 12 secondes sans présence de jeu. Le bouton rejoint le salon via le parcours habituel, avec son contrôle de capacité et la conservation du score lors d’un retour dans le même salon.
 
@@ -30,13 +30,13 @@ Les identifiants serveur `room` / `daily`, les tarifs, les soldes et les gains r
 
 ## Mobile et tarifs de saison
 
-Sur mobile et tablette, le menu regroupe personnage, statistiques, son et règles. La boutique garde un raccourci visible. Sur la page boutique, le choix de rayon passe par une liste déroulante ; monnaies et actions d’achat restent faciles à toucher.
+Sur mobile et tablette, le portefeuille dans l’en-tête du jeu ouvre la boutique. Sur la page boutique, le choix de rayon passe par une liste déroulante ; monnaies et actions d’achat restent faciles à toucher.
 
 Tarifs Halloween : costumes à 18 / 24 pièces de salon ou 8 éclats ; autres articles à 2–6 pièces ou 1–3 éclats. Total de la collection quotidienne : 16 éclats, soit 16 participations ordinaires sans podium. Le costume quotidien demande 8 participations ; les podiums accélèrent cette progression. Les anciennes dépenses Halloween sont ajustées automatiquement par un crédit de la différence, une seule fois par achat, dans la monnaie d’origine.
 
 ## La petite mercerie et Halloween 2026
 
-Bouton **Boutique** visible dans l’en-tête, page dédiée `/boutique`, ambiance mercerie avec vitrine saisonnière, articles mis en avant et navigation précédent/suivant. L’atelier conserve l’équipement du personnage ; acheter ou examiner ne l’équipe jamais automatiquement.
+Page **Boutique** `/boutique`, ambiance mercerie avec vitrine saisonnière, articles mis en avant et navigation précédent/suivant. L’atelier conserve l’équipement du personnage ; acheter ou examiner ne l’équipe jamais automatiquement.
 
 11 pièces Halloween : trois costumes en feutre, chapeaux de sorcière, broches citrouille, nœud chauve-souris, lucioles et deux mailles à motifs. Fermeture des achats le **10 novembre 2026 à 00 h, heure de Paris** ; les pièces déjà achetées restent utilisables. Le compte à rebours est dynamique, avec contrôle d’expiration dans l’API et la requête d’achat. Les motifs suivent le masque du visage sélectionné. [Prompts ImageGen](docs/halloween-prompts.json) · [Intégration et règles](docs/costume-assets.md).
 
@@ -68,7 +68,7 @@ Validation : `node --test tests/*.test.mjs` et `node node_modules/typescript/bin
 ## Le jeu
 
 - 12 salons thématiques et un salon général, avec 4 382 réponses.
-- 10 manches de 20 secondes ; un indice apparaît à 10 secondes restantes.
+- 10 manches de 25 secondes dans les salons de mots, avec un indice après 10 secondes. Le temps de réponse au quiz dépend du format de la question.
 - Lancement après un compte à rebours de 10 secondes dans un salon vide.
 - Classement en direct, premier à trouver en doré et autres bonnes réponses en vert.
 - Avatars en feutre personnalisables : morphologie, coiffure, yeux, nez, bouche, vêtements, accessoires et couleur.

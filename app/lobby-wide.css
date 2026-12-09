@@ -18,8 +18,7 @@
 .textile-ui .active-rooms-empty{min-height:44px;padding:12px;text-align:left}
 .textile-ui .available-room-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .textile-ui .lobby-footer{padding:18px 0;margin-bottom:12px;gap:14px}.textile-ui .lobby-footer>span{font-size:12px}
-.textile-ui .menu-shop-row{display:flex;align-items:center;gap:8px;margin:6px 0 10px;border-bottom:1px solid #ddd2bc;padding-bottom:8px}.textile-ui .menu-shop-row>a{flex:1;min-width:0;padding:10px 8px;font-size:13px;font-weight:650}
-.textile-ui .mobile-menu nav .gift-menu-button,.textile-ui .gift-shop-button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;margin:0;padding:7px 10px;border:1px solid #c8bda4;border-radius:9px;background-color:#f7f0e0;box-shadow:none;font-size:11px;line-height:1.3;white-space:nowrap;font-weight:500;color:#635a49}
+.textile-ui .gift-shop-button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;margin:0;padding:7px 10px;border:1px solid #c8bda4;border-radius:9px;background-color:#f7f0e0;box-shadow:none;font-size:11px;line-height:1.3;white-space:nowrap;font-weight:500;color:#635a49}
 .textile-ui .shop-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.textile-ui .shop-title-row h3{margin:0}.textile-ui .gift-shop-button{min-height:36px}
 @media(min-width:1600px){.textile-ui .available-room-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1100px){.textile-ui .available-room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
