@@ -6,7 +6,7 @@
  body.textile-ui.game-session .game-layout>.room-chat .chat-composer input::placeholder{color:#69735e;opacity:1}
  body.textile-ui.game-session.native-keyboard{position:static;display:block;inset:auto;height:auto;min-height:0;overflow:hidden;overscroll-behavior:none}
  body.textile-ui.game-session.native-keyboard>.topbar,body.textile-ui.game-session.native-keyboard>.site-footer,body.textile-ui.game-session.native-keyboard>.privacy-launch{display:none}
- body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:transparent}
+ body.textile-ui.game-session.native-keyboard>.game-wrap{position:fixed;z-index:20;top:var(--play-top,0px);left:0;right:0;bottom:auto;width:100%;max-width:none;height:var(--play-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:5px 8px max(6px,env(safe-area-inset-bottom));background:var(--ui-canvas)}
  body.textile-ui.game-session.native-keyboard .game-nav{flex:0 0 auto;min-height:var(--ui-control-size);margin:0 0 4px;padding-right:calc(var(--ui-control-size) + 6px)}
  body.textile-ui.game-session.native-keyboard .game-nav .text-button{min-height:var(--ui-control-size);padding:5px 9px}
  body.textile-ui.game-session.native-keyboard .game-nav>span{font-size:12px}

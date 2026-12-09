@@ -156,7 +156,8 @@ body.game-session .quiz-game .game-nav .game-room-title { color: #53406b; }
 .game-invite { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .game-nav .site-menu > nav { max-height: min(600px, calc(var(--play-height, 100dvh) - 65px)); }
 @media (max-width: 900px) {
- .game-nav-actions .wallet-balance { display: none; }
+ /* Le solde arrive après le chargement du salon. Réserver la place au nom et aux commandes. */
+ body.textile-ui.game-session .game-nav .game-nav-actions > .wallet-balance { display: none; }
  .game-nav .site-menu > :is(nav,.notifications-dropdown) {
   right: calc(-1 * (var(--ui-control-size) + 6px));
   max-height: calc(var(--play-height, 100dvh) - 64px);

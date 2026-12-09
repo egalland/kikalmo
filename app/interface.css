@@ -23,7 +23,8 @@
 @media screen {
  body.textile-ui:has(.site-header, .game-wrap) {
   min-height: 100dvh;
-  background: linear-gradient(#f9f5ebf5,#f9f5ebf5), var(--wool-fibre) 0 0 / 240px var(--ui-background);
+  --ui-canvas: linear-gradient(#f9f5ebf5,#f9f5ebf5), var(--wool-fibre) 0 0 / 240px var(--ui-background);
+  background: var(--ui-canvas);
   color: var(--ui-ink);
  }
  body.textile-ui .site-header {
