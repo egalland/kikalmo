@@ -703,7 +703,7 @@
   .fitting-room .profile-bottom .primary { min-height: 34px; padding: 4px 12px; }
 }
 
-@media (max-width: 560px) and (max-height: 525px) {
+@media (max-width: 560px) and (max-height: 525px), (max-width: 350px) and (max-height: 640px) {
   .textile-ui .fitting-room .cabine-preview {
     grid-template-columns: minmax(86px, 28%) minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto;
@@ -745,6 +745,19 @@
   }
   .textile-ui .fitting-room .cabine-cards > button > strong { grid-area: 1 / 2; align-self: end; font-size: 12px; }
   .textile-ui .fitting-room .cabine-cards > button > small { grid-area: 2 / 2; align-self: start; font-size: 10px; }
+}
+
+@media (max-width: 350px) {
+  .fitting-room .fitting-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+  }
+  .fitting-room .fitting-header h2 { grid-area: 1 / 1; }
+  .fitting-room .atelier-main-tabs { grid-area: 2 / 1; justify-self: start; }
+  .fitting-room .close-modal { grid-area: 1 / 2 / 3; }
+  .fitting-room .profile-bottom p { display: none; }
+  .fitting-room .profile-bottom .primary { width: 100%; }
 }
 
 /* At keyboard height, allow the filters to move with the items. */
