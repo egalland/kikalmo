@@ -70,12 +70,15 @@ export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  return owned?id:undefined;
 }
 const christmasCostumeIds=COSMETICS.filter(item=>item.kind==='costume'&&CHRISTMAS_IDS.includes(item.id)).map(item=>item.id);
+const catalogueItemIds=JSON.stringify(COSMETICS.map(item=>item.id));
 
-export async function purchasedChristmasCostumes(db:D1Database,player:string){
- const {count}=await db.prepare(`SELECT count(DISTINCT item) AS count FROM economy_ledger
-  WHERE player=? AND id>='purchase:' AND id<'purchase;' AND item IN (${christmasCostumeIds.map(()=>'?').join(',')})`)
-  .bind(player,...christmasCostumeIds).first<{count:number}>()??{count:0};
- return count;
+export async function wardrobeBadgeCounts(db:D1Database,player:string){
+ return await db.prepare(`SELECT count(DISTINCT item) AS owned,
+   count(DISTINCT CASE WHEN id>='purchase:' AND id<'purchase;'
+     AND item IN (SELECT value FROM json_each(?)) THEN item END) AS christmasPurchases
+   FROM economy_ledger WHERE player=? AND item IN (SELECT value FROM json_each(?))`)
+  .bind(JSON.stringify(christmasCostumeIds),player,catalogueItemIds)
+  .first<{owned:number;christmasPurchases:number}>()??{owned:0,christmasPurchases:0};
 }
 
 export function purchaseStatement(db:D1Database,player:string,item:{id:number;price:number;currency:Currency}){

@@ -1,6 +1,6 @@
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
-import {ownedAppearance,purchasedChristmasCostumes} from './economy';
+import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
@@ -203,11 +203,11 @@ async function results(db:D1Database,target:Target,now:number) {
   db.prepare(`SELECT min(day) AS first,max(day>=? AND day<?) AS duringBeta FROM personal_daily
    WHERE player=? AND source='live' AND id=day||':'||?`).bind(dailyDay(ALPHA_END),dailyDay(BETA_END),hash,hash),
  ];
- const sections=['parties','défis','récompenses du Mot du jour','anciennes statistiques','participation aux manches','classements clos','récompenses des salons','anciens défis','Avent','costumes de Noël achetés','paliers acquis'];
+ const sections=['parties','défis','récompenses du Mot du jour','anciennes statistiques','participation aux manches','classements clos','récompenses des salons','anciens défis','Avent','collections du vestiaire','paliers acquis'];
  let incomplete=false;
  const sources=await Promise.allSettled([
   ...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player),
-  purchasedChristmasCostumes(db,player).then(count=>[{count}]),badgeAwardHistory(db,player).then(history=>[history]),
+  wardrobeBadgeCounts(db,player).then(counts=>[counts]),badgeAwardHistory(db,player).then(history=>[history]),
  ]);
  const data=sources.map((source,index)=>{
   if(source.status==='fulfilled') return source.value;
@@ -254,14 +254,14 @@ async function results(db:D1Database,target:Target,now:number) {
  const roomsSolved=ROOM_BADGES.filter(({id})=>(stats.get(id)?.correct??0)>0).map(({id})=>id);
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
  const roomBadgeScores=Object.fromEntries([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(({id})=>[id,stats.get(id)?.correct??0]));
- const [purchases]=data[9] as {count:number}[];
+ const [wardrobe]=data[9] as Awaited<ReturnType<typeof wardrobeBadgeCounts>>[];
  const [badgeHistory=new Map()]=data[10] as BadgeAwardHistory[];
  const credited=new Map([...badgeHistory].map(([id,dates])=>[id,Math.max(...dates.keys())]));
  const badges=badgeProgress({
   ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
-  'vestiaire-noel':purchases?.count??0,
+  'vestiaire-noel':wardrobe?.christmasPurchases??0,'grand-vestiaire':wardrobe?.owned??0,
   'saisons-des-mots':daily.solved,'oeuf-365':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),

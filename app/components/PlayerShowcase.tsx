@@ -23,6 +23,10 @@ const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',ye
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
 const specialBadges=new Set<BadgeId>(BADGES.filter(badge=>badge.levels.length===1).map(badge=>badge.id));
+const collectionMotifs:Partial<Record<BadgeId,string>>={
+ 'collection-ecussons':'/branding/textile/badge-collectionneur.webp',
+ 'grand-vestiaire':'/branding/textile/badge-grand-vestiaire.webp',
+};
 
 const points=(score:number|null)=>score==null?'—':numberFormat.format(score)+' pts';
 const accuracy=({rounds,correct}:{rounds:number;correct:number})=>rounds?Math.min(100,Math.round(100*correct/rounds))+' %':'—';
@@ -55,7 +59,7 @@ function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;sh
  const roomArt='art' in badge?badge.art:null;
  const quiz=badge.category==='Quiz'||badge.id==='quiz-noel';
  const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel'||badge.id==='vestiaire-noel';
- const artwork=christmasArt?`/branding/noel/${badge.id}.webp`:badge.id==='collection-ecussons'?'/branding/textile/badge-collectionneur.webp':null;
+ const artwork=christmasArt?`/branding/noel/${badge.id}.webp`:collectionMotifs[badge.id];
  const egg=badge.id==='oeuf-365';
  const art=quiz?'quiz':artwork?'custom-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
  const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
@@ -92,6 +96,7 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
  if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
  if(badge.id==='vestiaire-noel') return <div className="badge-rooms"><Link href="/boutique?collection=christmas">Voir les costumes de Noël</Link></div>;
+ if(badge.id==='grand-vestiaire') return <div className="badge-rooms"><Link href="/boutique">Explorer la boutique</Link></div>;
  if(badge.id==='avent') return <div className="badge-rooms"><a href="/avent">Ouvrir le calendrier</a></div>;
  return null;
 }

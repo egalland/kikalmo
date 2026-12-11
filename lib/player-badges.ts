@@ -54,6 +54,8 @@ const individualBadges = [
  {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52,104]},
  ...CHRISTMAS_BADGES,
  {id:'vestiaire-noel',title:'Vestiaire de Noël',category:'Événements',icon:'costume',goal:'Costumes de Noël distincts achetés en boutique avec des pièces ou des étoiles de laine.',levels:[1,2,4,6,9]},
+ {id:'grand-vestiaire',title:'Grand vestiaire',category:'Collection',icon:'wardrobe',
+  goal:'Débloque des cosmétiques différents pour ton personnage. Achats, cadeaux et récompenses comptent chacun une seule fois par article.',levels:[5,15,35,70,120]},
  {id:'avent', title:'Calendrier de l’Avent 2026', category:'Événements', icon:'gift', goal:'Cases de l’Avent 2026 ouvertes', levels:[1,6,12,24]},
  {id:'alpha', title:'Participant Alpha', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour avant le 1er décembre 2026', levels:[1]},
  {id:'beta', title:'Participant Bêta', category:'Événements', icon:'flag', goal:'Avoir joué une partie ou lancé un Mot du jour en décembre 2026, même avec le badge Alpha', levels:[1]},

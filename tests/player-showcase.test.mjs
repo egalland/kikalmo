@@ -18,7 +18,7 @@ const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
 const {THEMES}=await import(themesURI);
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
-const wardrobeURI=uri(`export {purchasedChristmasCostumes} from ${JSON.stringify(economyURI)}; export const ownedAppearance=async (db,player,avatar)=>avatar;`);
+const wardrobeURI=uri(`export {wardrobeBadgeCounts} from ${JSON.stringify(economyURI)}; export const ownedAppearance=async (db,player,avatar)=>avatar;`);
 const {playerHash}=await import(analyticsURI);
 const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI),"'./economy'":JSON.stringify(economyURI)});
 const showcaseURI=load('lib/player-showcase.ts',{
@@ -549,14 +549,20 @@ test('Les achats rétroactifs distinguent les costumes, les cadeaux et les doubl
  add.run('purchase:'+player+':58',player,'room',-12,58,now-20000);
  add.run('purchase:'+player+':39',player,'room',-30,39,now-10000);
  add.run('gift:code:skin:166',player,'room',0,166,now-10000);
+ add.run('gift:code:skin:50',player,'room',0,50,now-9000);
+ add.run('gift:code:room',player,'room',20,null,now-9000);
+ add.run('unknown-item',player,'room',0,999,now-9000);
+ add.run('other-wardrobe','another-player','room',0,96,now-9000);
  const target=await resolveShowcase(db,new URLSearchParams(),player);
  const [first,second]=await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
  for(const view of [first,second]){
   assert.deepEqual(view.badges.find(b=>b.id==='vestiaire-noel'),{id:'vestiaire-noel',value:2,tier:2});
+  assert.deepEqual(view.badges.find(b=>b.id==='grand-vestiaire'),{id:'grand-vestiaire',value:5,tier:1});
   assert.deepEqual(view.badges.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:1,tier:1});
-  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:2,tier:0});
+  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:3,tier:0});
  }
  assert.equal(sql.prepare("SELECT count(*) AS count FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*:vestiaire-noel:*'").get(player).count,2);
+ assert.equal(sql.prepare("SELECT count(*) AS count FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*:grand-vestiaire:*'").get(player).count,1);
 });
 
 test('Les dates par palier sont rétroactives, stables et publiques au jour près',async()=>{
