@@ -12,7 +12,7 @@ const answer=QUESTIONS[s.deck[0]].answer;
 assert.equal(submit(s,'alice',answer,now+20000),'correct');assert.equal(s.players[0].gain,640);assert.equal(s.players[0].solveRank,1);
 assert.equal(submit(s,'bob',answer,now+20100),'correct');assert.equal(s.players[1].solveRank,2);
 assert.equal(submit(s,'alice',answer,now+20200),'wait');assert.equal(s.solveCount,2);
-assert.equal(roundHint({answer:'Cœur',aliases:['coeur'],hint:'Le cœur est un organe',theme:'x',wiki:'x'}),'Le mot principal commence par « C ».');
+assert.equal(roundHint({answer:'Cœur',aliases:['coeur'],hint:'Le cœur est un organe',theme:'x',wiki:'x'}),'', 'A clue that reveals the answer must be suppressed');
 for(let i=0;i<10;i++)assert.equal(communicate(s,'alice','message '+i,now+20000),'sent');
 const before=s.messages.length;
 for(const emoji of EMOTES)assert.equal(communicate(s,'bob',emoji,now+20000,true),'sent');
