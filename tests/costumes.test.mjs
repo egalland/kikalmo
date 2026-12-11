@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
+import {COSMETICS} from '../lib/cosmetics.ts';
 import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
 const assets=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
-assert.equal(assets.length,98);
+const costumeKeys=COSMETICS.filter(item=>item.kind==='costume').map(item=>[item.id,item.asset]);
+const byId=([left],[right])=>left-right;
+assert.deepEqual(assets.map(asset=>[asset.id,asset.key]).sort(byId),costumeKeys.sort(byId));
 assert.equal(assets.find(a=>a.id===165)?.key,'morgath');
 assert.equal(assets.find(a=>a.id===166)?.key,'grognonbust');
 let rendered=0;
