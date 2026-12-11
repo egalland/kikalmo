@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {test} from 'node:test';
 import ts from 'typescript';
-import {rankingURI,economyURI} from './economy-modules.mjs';
+import {rankingURI,economyURI,cosmeticsURI} from './economy-modules.mjs';
 
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const load=(file,replacements={})=>{
@@ -20,7 +20,7 @@ const {THEMES}=await import(themesURI);
 const profileURI=uri("export const parseProfile=JSON.parse,cleanAvatar=(a)=>a??{};");
 const wardrobeURI=uri(`export {wardrobeBadgeCounts} from ${JSON.stringify(economyURI)}; export const ownedAppearance=async (db,player,avatar)=>avatar;`);
 const {playerHash}=await import(analyticsURI);
-const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./player-badges'":JSON.stringify(badgesURI),"'./economy'":JSON.stringify(economyURI)});
+const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./cosmetics'":JSON.stringify(cosmeticsURI),"'./player-badges'":JSON.stringify(badgesURI),"'./economy'":JSON.stringify(economyURI)});
 const showcaseURI=load('lib/player-showcase.ts',{
  "'./advent'":JSON.stringify(adventURI),"'./analytics'":JSON.stringify(analyticsURI),
  "'./daily-ranking'":JSON.stringify(rankingURI),"'./profile'":JSON.stringify(profileURI),"'./economy'":JSON.stringify(wardrobeURI),
@@ -29,6 +29,7 @@ const showcaseURI=load('lib/player-showcase.ts',{
 });
 const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards}=await import(showcaseURI);
 const {settleDailyStatement}=await import(economyURI);
+const {wallet,ownedAppearance,allowedCosmetic}=await import(economyURI);
 
 function database(withPublicProfiles=true){
  const sql=new DatabaseSync(':memory:');
@@ -46,6 +47,76 @@ function database(withPublicProfiles=true){
  };
  return {sql,db};
 }
+
+test('Le vestiaire réconcilie les paliers historiques et les collections en cascade dès sa première ouverture',async()=>{
+ const {sql,db}=database();
+ const player=crypto.randomUUID(),now=Date.now();
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ for(const [id,tier] of [['habitue',4],['quiz',1],['cinema',1],['world',1]]){
+  for(let step=1;step<=tier;step++)insert.run('badge:v1:'+player+':'+id+':'+step,player,'room',20,null,now-30000);
+ }
+ for(const item of [1,2,3,4])insert.run('purchase:'+player+':'+item,player,'room',-1,item,now-30000);
+ sql.prepare('INSERT INTO badge_reward_checks VALUES(?,?)').run(player,now-2000);
+ // Le Peinard devient le 5e cosmétique. Grand vestiaire devient le 5e écusson,
+ // donnant le Chevalier de bronze, qui est le 6e cosmétique du même portefeuille.
+ const first=await wallet(db,player,()=>refreshBadgeRewards(db,player,now));
+ assert.deepEqual(first.owned,[1,2,3,4,240,245]);
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const view=await readShowcase(db,target,player);
+ assert.deepEqual(view.badges.find(b=>b.id==='grand-vestiaire'),{id:'grand-vestiaire',tier:1,value:6});
+ assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:1,value:5});
+ const [again,concurrent]=await Promise.all([wallet(db,player,()=>refreshBadgeRewards(db,player,now)),wallet(db,player)]);
+ assert.deepEqual(again,first);assert.deepEqual(concurrent,first);
+ assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player=? AND id GLOB 'badge-costume:*'").get(player).n,2);
+});
+
+test('Les huit costumes sont rétroactifs, cumulatifs et réservés à leur propriétaire',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),other=crypto.randomUUID(),now=Date.now();
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ for(const [id,max] of [['collection-ecussons',5],['habitue',4],['chasseur',4],['premiere-marche',4]]){
+  for(let step=1;step<=max;step++)insert.run('badge:v1:'+player+':'+id+':'+step,player,id==='premiere-marche'?'daily':'room',20,null,now-5000);
+ }
+ const ids=[240,241,242,243,244,245,246,247];
+ assert.equal((await ownedAppearance(db,player,{costume:244})).costume,244);
+ assert.equal(await allowedCosmetic(db,other,244),undefined);
+ const expected={room:260,daily:80,owned:ids};
+ const wallets=await Promise.all([wallet(db,player),wallet(db,player)]);
+ assert.deepEqual(wallets,[expected,expected]);
+ for(const id of ids)assert.equal((await ownedAppearance(db,player,{costume:id})).costume,id);
+});
+
+test('Le GET du vestiaire ouvre les récompenses depuis les parties archivées sans visite du profil',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const recap=JSON.stringify({rounds:Array.from({length:4},(_,i)=>({round:i+1,solved:true}))});
+ for(let i=0;i<249;i++)match.run(player,'cinema','old-'+i,now-i,2,50,recap);
+ // Exercise the HTTP entry point with the real economy, showcase and guest identity modules.
+ const identity=load('lib/account-identity.ts');
+ const gifts=load('lib/gifts.ts',{"'./cosmetics'":JSON.stringify(cosmeticsURI)});
+ const route=load('app/api/economy/route.ts',{
+  "import {env} from 'cloudflare:workers';":"const env={DB:globalThis.wardrobeRouteDB};",
+  "'../../../lib/account-identity'":JSON.stringify(identity),"'../../../lib/economy'":JSON.stringify(economyURI),
+  "'../../../lib/cosmetics'":JSON.stringify(cosmeticsURI),"'../../../lib/player-showcase'":JSON.stringify(showcaseURI),
+  "'../../../lib/gifts'":JSON.stringify(gifts),"'../../../lib/daily'":JSON.stringify(uri("export const dailyDate=()=>new Date().toISOString().slice(0,10);")),
+ });
+ globalThis.wardrobeRouteDB=db;
+ try{
+  const {GET}=await import(route);
+  const get=async(cookie='')=>{
+   const response=await GET(new Request('https://game.test/api/economy',{headers:{cookie}}));
+   assert.equal(response.status,200);return response.json();
+  };
+  await get();
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM badge_reward_checks').get().n,0);
+  const early=await get('sv_player='+player);
+  assert.ok(!early.owned.includes(245)&&!early.owned.includes(246));
+  match.run(player,'cinema','last',now+1,2,50,recap);
+  const earned=await get('sv_player='+player);
+  assert.ok(earned.owned.includes(245)&&earned.owned.includes(246));
+  assert.ok(!earned.owned.includes(247));
+  assert.deepEqual((await get('sv_player='+player)).owned,earned.owned);
+ }finally{delete globalThis.wardrobeRouteDB;}
+});
 
 test('Palier, coupures Alpha/Bêta en heure de Paris et série sur un changement de mois',()=>{
  assert.equal(participatedInBeta(ALPHA_END-1),false);

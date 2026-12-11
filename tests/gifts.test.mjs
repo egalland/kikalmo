@@ -9,6 +9,10 @@ const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8')).replace("'./cosmetics'",JSON.stringify(cosmeticsURI)));
 const authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
 const {redeemGift,newCoupon,itemSettings,normalizedCode,catalogueSettings,ensureReservedGift,PRIVATE_FOX_GIFT}=await import(giftsURI);
+for(const id of [240,241,242,243,244,245,246,247]){
+ assert.throws(()=>newCoupon({label:'Cadeau',room:0,daily:0,skins:[id],maxUses:1}),/écusson/);
+ assert.throws(()=>itemSettings({item:id,price:0,currency:'room',mode:'shop',message:''}),/écusson/);
+}
 const {wallet,allowedCosmetic,ownedAppearance,purchaseStatement}=await import(economyURI);
 const {catalogue}=await import(cosmeticsURI),{issueSession}=await import(authURI);
 const sql=new DatabaseSync(':memory:');for(const file of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync('drizzle/'+file,'utf8'));
@@ -54,7 +58,7 @@ const dashboard=await (await admin.GET(new Request('https://game.test/api/admin/
 assert.equal((await admin.POST(req('/api/admin/economy',{action:'item',item:91,price:123,currency:'room',mode:'coupon',message:'À gagner pendant le tournoi.'},adminCookie))).status,200);
 assert.equal((await admin.POST(req('/api/admin/economy',{action:'update',id:PRIVATE_FOX_GIFT.id,maxUses:null,enabled:true},adminCookie))).status,400);
 const settings=await catalogueSettings(db);assert.equal(catalogue({catalogue:settings}).find(c=>c.id===91).message,'À gagner pendant le tournoi.');
-const dailyURI=uri("export const dailyDate=()=> '2026-11-03';");const shop=await route('app/api/economy/route.ts',{"../../../lib/daily":dailyURI});
+const dailyURI=uri("export const dailyDate=()=> '2026-11-03';");const shop=await route('app/api/economy/route.ts',{"../../../lib/daily":dailyURI,"../../../lib/player-showcase":uri("export const refreshBadgeRewards=async()=>{},showcaseError=()=>{};")});
 assert.equal((await shop.POST(req('/api/economy',{item:91},'sv_player='+token))).status,403,'Coupon-only item cannot be bought through a direct request');
 assert.equal((await admin.POST(req('/api/admin/economy',{action:'item',item:1,price:7,currency:'room',mode:'shop',message:''},adminCookie))).status,200);
 const balance=(await wallet(db,account)).room;assert.equal((await shop.POST(req('/api/economy',{item:1,price:0},'sv_player='+token))).status,200);assert.equal((await wallet(db,account)).room,balance-7,'Purchase uses the saved administrator price, ignoring client price');

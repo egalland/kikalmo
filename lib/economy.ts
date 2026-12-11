@@ -1,7 +1,7 @@
 import {DAILY_RANK_ORDER} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
-import {COSMETICS,DAILY_365_COSTUMES,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,type Wallet,type Currency} from './cosmetics';
+import {COSMETICS,BADGE_COSTUMES,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,isBadgeCostume,type Wallet,type Currency} from './cosmetics';
 // Rewards begin with this release; older daily competitions are not re-awarded.
 export const REWARDS_FROM='2026-10-23';
 export function dailyPrize(rank:number|null){return rank===1?5:rank===2?3:rank===3?2:1;}
@@ -37,19 +37,28 @@ export function progressionPriceAdjustment(db:D1Database,player:string){
  FROM economy_ledger WHERE player=? AND created_at<? AND item IN (${Object.keys(prices).join(',')})
  AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player,PROGRESSION_REBATE_BEFORE);
 }
-export function daily365CostumeGrant(db:D1Database,player:string) {
- const awardId='badge:v1:'+player+':oeuf-365:1';
+const costumeGrants=JSON.stringify(BADGE_COSTUMES.map(({id,badge,tier})=>({id,award:badge+':'+tier})));
+export function grantBadgeCostumes(db:D1Database,player:string) {
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
-  SELECT 'badge-costume:'||award.id||':'||reward.value,award.player,'daily',0,reward.value,award.created_at
-  FROM economy_ledger AS award CROSS JOIN json_each(?) AS reward
-  WHERE award.id=? AND award.player=? AND award.delta>0 AND award.item IS NULL`)
-  .bind(JSON.stringify(DAILY_365_COSTUMES.map(costume=>costume.id)),awardId,player);
+  SELECT 'badge-costume:'||award.id||':'||json_extract(reward.value,'$.id'),
+   award.player,award.currency,0,json_extract(reward.value,'$.id'),award.created_at
+  FROM json_each(?) AS reward JOIN economy_ledger AS award
+   ON award.id='badge:v1:'||?||':'||json_extract(reward.value,'$.award')
+  WHERE award.player=? AND award.delta>0 AND award.item IS NULL`)
+  .bind(costumeGrants,player,player);
 }
 
-export async function wallet(db:D1Database,player:string):Promise<Wallet>{
+async function restoreBadgeCostumes(db:D1Database,player:string){
+ const result=await grantBadgeCostumes(db,player).run();
+ // Backfilling a previously credited player can change Grand vestiaire.
+ if(result.meta.changes)await db.prepare('DELETE FROM badge_reward_checks WHERE player=?').bind(player).run();
+}
+
+export async function wallet(db:D1Database,player:string,refreshBadges?:()=>Promise<void>):Promise<Wallet>{
  await seasonalPriceAdjustment(db,player).run();
  await progressionPriceAdjustment(db,player).run();
- await daily365CostumeGrant(db,player).run();
+ await restoreBadgeCostumes(db,player);
+ await refreshBadges?.();
  const rows=await db.prepare('SELECT currency,coalesce(sum(delta),0) AS balance FROM economy_ledger WHERE player=? GROUP BY currency').bind(player).all<{currency:string;balance:number}>();
  const owned=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item').bind(player).all<{item:number}>();
  return {room:rows.results.find(r=>r.currency==='room')?.balance||0,daily:rows.results.find(r=>r.currency==='daily')?.balance||0,owned:owned.results.map(r=>r.item)};
@@ -66,19 +75,28 @@ export function coinPrizeStatement(db:D1Database,award:CoinAward,room:string,rev
 }
 export async function allowedCosmetic(db:D1Database,player:string,id:unknown){
  if(typeof id!=='number'||!COSMETICS.some(c=>c.id===id))return undefined;
- const owned=await db.prepare('SELECT id FROM economy_ledger WHERE player=? AND item=? LIMIT 1').bind(player,id).first();
- return owned?id:undefined;
+ const receipt=db.prepare('SELECT id FROM economy_ledger WHERE player=? AND item=? LIMIT 1').bind(player,id);
+ if(await receipt.first())return id;
+ if(isBadgeCostume(id)){
+  await restoreBadgeCostumes(db,player);
+  if(await receipt.first())return id;
+ }
+ return undefined;
 }
 const christmasCostumeIds=COSMETICS.filter(item=>item.kind==='costume'&&CHRISTMAS_IDS.includes(item.id)).map(item=>item.id);
 const catalogueItemIds=JSON.stringify(COSMETICS.map(item=>item.id));
 
 export async function wardrobeBadgeCounts(db:D1Database,player:string){
- return await db.prepare(`SELECT count(DISTINCT item) AS owned,
+ const totals=await db.prepare(`SELECT count(DISTINCT item) AS owned,
+   group_concat(DISTINCT CASE WHEN item IN (SELECT json_extract(value,'$.id') FROM json_each(?))
+     THEN item END) AS badgeCostumes,
    count(DISTINCT CASE WHEN id>='purchase:' AND id<'purchase;'
      AND item IN (SELECT value FROM json_each(?)) THEN item END) AS christmasPurchases
    FROM economy_ledger WHERE player=? AND item IN (SELECT value FROM json_each(?))`)
-  .bind(JSON.stringify(christmasCostumeIds),player,catalogueItemIds)
-  .first<{owned:number;christmasPurchases:number}>()??{owned:0,christmasPurchases:0};
+  .bind(costumeGrants,JSON.stringify(christmasCostumeIds),player,catalogueItemIds)
+  .first<{owned:number;christmasPurchases:number;badgeCostumes:string|null}>();
+ return {owned:totals?.owned??0,christmasPurchases:totals?.christmasPurchases??0,
+  badgeCostumes:totals?.badgeCostumes?.split(',').map(Number)??[]};
 }
 
 export function purchaseStatement(db:D1Database,player:string,item:{id:number;price:number;currency:Currency}){
@@ -93,5 +111,8 @@ export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar)
  const next={...avatar};const slots=['headwear','adornment','costume','premiumHair','premiumEyes','premiumFace','fabric','facewear'] as const;
  if(!slots.some(slot=>next[slot]))return next;
  const rows=await db.prepare('SELECT DISTINCT item FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item').bind(player).all<{item:number}>();
- const owned=new Set(rows.results.map(r=>r.item));for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
+ const owned=new Set(rows.results.map(r=>r.item));
+ // A player can restore a saved outfit before opening their wallet after a release.
+ if(next.costume&&isBadgeCostume(next.costume)&&!owned.has(next.costume)&&await allowedCosmetic(db,player,next.costume))owned.add(next.costume);
+ for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
 }

@@ -5829,5 +5829,501 @@
         ]
       }
     }
+  },
+  {
+    "id": 240,
+    "key": "collector-knight-bronze",
+    "url": "/puppets/costumes/collector-knight-bronze.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 328,
+      "y": 231,
+      "width": 358,
+      "height": 257,
+      "pixels": 72374
+    },
+    "bounds": {
+      "x": 145,
+      "y": 26,
+      "width": 732,
+      "height": 984
+    },
+    "visibleBounds": {
+      "x": 143,
+      "y": 25,
+      "width": 735,
+      "height": 986
+    },
+    "stage": {
+      "x": -80,
+      "y": -48,
+      "width": 417,
+      "height": 483
+    },
+    "sourceSha256": "4a13997a318b1cc477fa5a990563ed691764ca7c434c7cfffc4eff575c10e22e",
+    "layout": {
+      "features": [
+        507,
+        355.645,
+        2.0397
+      ],
+      "glasses": [
+        514.16,
+        374.92,
+        1.7704
+      ],
+      "masks": {
+        "94": [
+          389.5216,
+          218.1588,
+          0.4589
+        ],
+        "95": [
+          385.72,
+          218.133,
+          0.379
+        ],
+        "96": [
+          365.0232,
+          156.1058,
+          0.4536
+        ]
+      }
+    }
+  },
+  {
+    "id": 241,
+    "key": "collector-knight-silver",
+    "url": "/puppets/costumes/collector-knight-silver.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 332,
+      "y": 241,
+      "width": 354,
+      "height": 232,
+      "pixels": 63918
+    },
+    "bounds": {
+      "x": 159,
+      "y": 12,
+      "width": 697,
+      "height": 990
+    },
+    "visibleBounds": {
+      "x": 159,
+      "y": 12,
+      "width": 697,
+      "height": 991
+    },
+    "stage": {
+      "x": -80,
+      "y": -48,
+      "width": 417,
+      "height": 483
+    },
+    "sourceSha256": "947d8b24075f40b89210de20154ef5472c751967169bd5c968be920ec79df93b",
+    "layout": {
+      "features": [
+        509,
+        353.52,
+        1.8413
+      ],
+      "glasses": [
+        509,
+        370.92,
+        1.6424
+      ],
+      "masks": {
+        "94": [
+          402.9392,
+          229.3956,
+          0.4143
+        ],
+        "95": [
+          399.528,
+          229.3967,
+          0.3421
+        ],
+        "96": [
+          380.8265,
+          173.3802,
+          0.4095
+        ]
+      }
+    }
+  },
+  {
+    "id": 242,
+    "key": "collector-knight-gold",
+    "url": "/puppets/costumes/collector-knight-gold.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 341,
+      "y": 221,
+      "width": 341,
+      "height": 244,
+      "pixels": 65395
+    },
+    "bounds": {
+      "x": 62,
+      "y": 17,
+      "width": 900,
+      "height": 991
+    },
+    "visibleBounds": {
+      "x": 61,
+      "y": 16,
+      "width": 902,
+      "height": 993
+    },
+    "stage": {
+      "x": -80,
+      "y": -48,
+      "width": 417,
+      "height": 483
+    },
+    "sourceSha256": "2f4adad553bec520f27157ba94b384f89e1beb39faf9ed729b025f72d07603d6",
+    "layout": {
+      "features": [
+        511.5,
+        339.34,
+        1.9365
+      ],
+      "glasses": [
+        518.32,
+        357.64,
+        1.6809
+      ],
+      "masks": {
+        "94": [
+          399.9608,
+          208.8044,
+          0.4357
+        ],
+        "95": [
+          396.364,
+          208.7946,
+          0.3598
+        ],
+        "96": [
+          376.6909,
+          149.8741,
+          0.4307
+        ]
+      }
+    }
+  },
+  {
+    "id": 243,
+    "key": "collector-knight-platinum",
+    "url": "/puppets/costumes/collector-knight-platinum.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 335,
+      "y": 221,
+      "width": 352,
+      "height": 247,
+      "pixels": 66625
+    },
+    "bounds": {
+      "x": 103,
+      "y": 9,
+      "width": 818,
+      "height": 999
+    },
+    "visibleBounds": {
+      "x": 102,
+      "y": 8,
+      "width": 820,
+      "height": 1001
+    },
+    "stage": {
+      "x": -80,
+      "y": -48,
+      "width": 417,
+      "height": 483
+    },
+    "sourceSha256": "1969ea3d472fb4722a8e7260ca0f62cdcb81ab84ed341a66b0b635a61566ba46",
+    "layout": {
+      "features": [
+        511,
+        334.62,
+        1.9603
+      ],
+      "glasses": [
+        511,
+        359.32,
+        1.6545
+      ],
+      "masks": {
+        "94": [
+          398.0784,
+          208.6412,
+          0.4411
+        ],
+        "95": [
+          394.456,
+          208.6534,
+          0.3642
+        ],
+        "96": [
+          374.532,
+          148.9976,
+          0.436
+        ]
+      }
+    }
+  },
+  {
+    "id": 244,
+    "key": "collector-knight-diamond",
+    "url": "/puppets/costumes/collector-knight-diamond.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 340,
+      "y": 284,
+      "width": 340,
+      "height": 212,
+      "pixels": 55955
+    },
+    "bounds": {
+      "x": 42,
+      "y": 9,
+      "width": 941,
+      "height": 997
+    },
+    "visibleBounds": {
+      "x": 41,
+      "y": 8,
+      "width": 943,
+      "height": 999
+    },
+    "stage": {
+      "x": -80,
+      "y": -48,
+      "width": 417,
+      "height": 483
+    },
+    "sourceSha256": "106322d37ffa5c6bf357d3cc4e835b2acb1f1ee0595a74a1895718c0e9fd0362",
+    "layout": {
+      "features": [
+        510,
+        392.12,
+        1.6825
+      ],
+      "glasses": [
+        516.8,
+        402.72,
+        1.521
+      ],
+      "masks": {
+        "94": [
+          413.0784,
+          273.3912,
+          0.3786
+        ],
+        "95": [
+          409.968,
+          273.4002,
+          0.3126
+        ],
+        "96": [
+          392.8754,
+          222.2087,
+          0.3742
+        ]
+      }
+    }
+  },
+  {
+    "id": 245,
+    "key": "lounge-slacker",
+    "url": "/puppets/costumes/lounge-slacker.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 352,
+      "y": 116,
+      "width": 309,
+      "height": 304,
+      "pixels": 69651
+    },
+    "bounds": {
+      "x": 44,
+      "y": 6,
+      "width": 938,
+      "height": 1014
+    },
+    "visibleBounds": {
+      "x": 43,
+      "y": 4,
+      "width": 940,
+      "height": 1017
+    },
+    "stage": {
+      "x": -78,
+      "y": 2,
+      "width": 416,
+      "height": 449
+    },
+    "sourceSha256": "16bea6e53dd0cd2b7ea382c5d133d31629be07b3e8b8c0fb11c6d8aea827483c",
+    "layout": {
+      "features": [
+        512.68,
+        293.84,
+        1.9205
+      ],
+      "glasses": [
+        512.68,
+        293.84,
+        1.3867
+      ],
+      "masks": {
+        "94": [
+          367.5176,
+          100.7868,
+          0.5429
+        ],
+        "95": [
+          363.044,
+          100.7841,
+          0.4483
+        ],
+        "96": [
+          344.7242,
+          27.3886,
+          0.5366
+        ]
+      }
+    }
+  },
+  {
+    "id": 246,
+    "key": "vowel-tracker",
+    "url": "/puppets/costumes/vowel-tracker.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 328,
+      "y": 218,
+      "width": 362,
+      "height": 312,
+      "pixels": 85114
+    },
+    "bounds": {
+      "x": 105,
+      "y": 13,
+      "width": 814,
+      "height": 1001
+    },
+    "visibleBounds": {
+      "x": 104,
+      "y": 12,
+      "width": 816,
+      "height": 1003
+    },
+    "stage": {
+      "x": -66,
+      "y": -52,
+      "width": 391,
+      "height": 492
+    },
+    "sourceSha256": "4bd3f745ddcfca82ad4fd7134394a22361cb09cd62eb00a6bd0550b403ca0841",
+    "layout": {
+      "features": [
+        509,
+        369.32,
+        2.2682
+      ],
+      "glasses": [
+        516.24,
+        400.52,
+        1.916
+      ],
+      "masks": {
+        "94": [
+          366.3824,
+          202.4132,
+          0.5571
+        ],
+        "95": [
+          361.768,
+          202.3827,
+          0.4601
+        ],
+        "96": [
+          336.6309,
+          127.0661,
+          0.5507
+        ]
+      }
+    }
+  },
+  {
+    "id": 247,
+    "key": "laureate",
+    "url": "/puppets/costumes/laureate.webp",
+    "width": 1024,
+    "height": 1024,
+    "face": {
+      "x": 341,
+      "y": 156,
+      "width": 341,
+      "height": 294,
+      "pixels": 81686
+    },
+    "bounds": {
+      "x": 44,
+      "y": 4,
+      "width": 858,
+      "height": 1020
+    },
+    "visibleBounds": {
+      "x": 43,
+      "y": 2,
+      "width": 859,
+      "height": 1022
+    },
+    "stage": {
+      "x": -91,
+      "y": -21,
+      "width": 403,
+      "height": 476
+    },
+    "sourceSha256": "281f7fbb46dd21d198b3e17d4220eda5151f951aab56e818e4b39f94c78ca8e0",
+    "layout": {
+      "features": [
+        518.32,
+        291.24,
+        2.3333
+      ],
+      "glasses": [
+        518.32,
+        320.64,
+        1.8797
+      ],
+      "masks": {
+        "94": [
+          377.1,
+          141.3,
+          0.525
+        ],
+        "95": [
+          372.78,
+          141.3045,
+          0.4335
+        ],
+        "96": [
+          349.0843,
+          70.3252,
+          0.5189
+        ]
+      }
+    }
   }
 ]

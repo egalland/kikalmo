@@ -1,10 +1,10 @@
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,wardrobeBadgeCounts} from './economy';
-import {badgeAwardHistory,creditBadgeRewards,type BadgeAwardHistory} from './badge-rewards';
+import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,badgeProgress,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -257,7 +257,7 @@ async function results(db:D1Database,target:Target,now:number) {
  const [wardrobe]=data[9] as Awaited<ReturnType<typeof wardrobeBadgeCounts>>[];
  const [badgeHistory=new Map()]=data[10] as BadgeAwardHistory[];
  const credited=new Map([...badgeHistory].map(([id,dates])=>[id,Math.max(...dates.keys())]));
- const badges=badgeProgress({
+ const {badges,missingCostumes}=progressWithCostumes({
   ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
@@ -265,12 +265,12 @@ async function results(db:D1Database,target:Target,now:number) {
   'saisons-des-mots':daily.solved,'oeuf-365':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
- },credited);
+ },credited,wardrobe?.badgeCostumes??[]);
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
  });
- return {words,quiz,quizRooms,daily,badges,badgeHistory,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
+ return {words,quiz,quizRooms,daily,badges,badgeHistory,missingCostumes,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
 }
 
 // The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
@@ -294,10 +294,10 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  if (!own&&!current) throw invalid();
  const identity=current??{name:'Mon profil',avatar:cleanAvatar({})};
  const now=Date.now();
- const {first,badgeHistory,...data}=await results(db,target,now);
+ const {first,badgeHistory,missingCostumes,...data}=await results(db,target,now);
  let awardHistory=badgeHistory;
  const badges=data.badges;
- if(own&&!data.incomplete&&badges.some(({id,tier})=>tier>(badgeHistory.get(id)?.size??0))){
+ if(own&&!data.incomplete&&(missingCostumes||badges.some(({id,tier})=>tier>(badgeHistory.get(id)?.size??0)))){
   try{
    await creditBadgeRewards(db,target.player,badges,now);
    awardHistory=await badgeAwardHistory(db,target.player);

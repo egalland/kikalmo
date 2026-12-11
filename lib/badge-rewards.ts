@@ -1,10 +1,25 @@
-import {daily365CostumeGrant} from './economy';
-import {BADGES,badgeReward,type BadgeId,type BadgeProgress} from './player-badges';
+import {grantBadgeCostumes} from './economy';
+import {BADGE_COSTUMES} from './cosmetics';
+import {BADGES,badgeProgress,badgeReward,type BadgeId,type BadgeProgress} from './player-badges';
 
 const badgeById=new Map(BADGES.map(badge=>[badge.id,badge]));
 const prefixFor=(player:string)=>'badge:v1:'+player+':';
 
 export type BadgeAwardHistory=Map<BadgeId,Map<number,number>>;
+
+export function progressWithCostumes(values:Partial<Record<BadgeId,number>>,credited:ReadonlyMap<string,number>,ownedBadgeCostumes:number[]){
+ const owned=new Set(ownedBadgeCostumes);
+ const initial=owned.size;
+ // A new costume can earn Grand vestiaire, whose first badge may unlock another knight.
+ for(;;){
+  const missingCostumes=owned.size-initial;
+  const badges=badgeProgress({...values,'grand-vestiaire':(values['grand-vestiaire']??0)+missingCostumes},credited);
+  const tiers=new Map(badges.map(({id,tier})=>[id,tier]));
+  const newCostumes=BADGE_COSTUMES.filter(costume=>!owned.has(costume.id)&&(tiers.get(costume.badge)??0)>=costume.tier);
+  if(!newCostumes.length)return {badges,missingCostumes};
+  for(const costume of newCostumes)owned.add(costume.id);
+ }
+}
 
 export async function badgeAwardHistory(db:D1Database,player:string):Promise<BadgeAwardHistory>{
  const prefix=prefixFor(player);
@@ -37,7 +52,7 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
   db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
    SELECT json_extract(value,'$.id'),?,json_extract(value,'$.currency'),json_extract(value,'$.amount'),NULL,?
    FROM json_each(?)`).bind(player,now,JSON.stringify(awards)),
-  daily365CostumeGrant(db,player),
+  grantBadgeCostumes(db,player),
   db.prepare(`INSERT INTO badge_reward_checks(player,checked_at) VALUES(?,?)
    ON CONFLICT(player) DO UPDATE SET checked_at=max(checked_at,excluded.checked_at)`).bind(player,now),
  ]);

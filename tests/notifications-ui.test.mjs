@@ -6,6 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
 const require = createRequire(import.meta.url);
+const cosmeticExports={};
+new Function('exports',ts.transpileModule(readFileSync('lib/cosmetics.ts','utf8'),{
+ compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
+}).outputText)(cosmeticExports);
 const path = 'app/components/NotificationInbox.tsx';
 const source = ts.transpileModule(readFileSync(path, 'utf8'), {
   fileName: path,
@@ -40,7 +44,8 @@ function mount(responses, onBack) {
     react: hooks,
     './AccountProvider': {useAccount: () => ({ready:true, scope:'test-player'})},
     './Currency': {CurrencyIcon: () => null},
-    '../../lib/player-badges': {BADGES:[{id:'cinema',title:'Salle obscure',levels:[10,30,75,150]}],TIERS:['Bronze','Argent','Or','Platine']},
+    '../../lib/player-badges': {BADGES:[{id:'cinema',title:'Salle obscure',levels:[10,30,75,150]},{id:'habitue',title:'Habitué des salons',levels:[5,25,100,250,500]}],TIERS:['Bronze','Argent','Or','Platine','Diamant']},
+    '../../lib/cosmetics': cosmeticExports,
     '../notifications/notifications.css': {},
   };
   const listeners = {addEventListener() {}, removeEventListener() {}};
@@ -81,6 +86,16 @@ const second = {id:'reward:2026-11-19', kind:'daily_reward', day:'2026-11-19', s
 const view = 'test-session-view';
 const feed = items => Response.json({view, items, unreadCount:items.filter(item => !item.read).length});
 const posts = ui => ui.calls.filter(call => call.method === 'POST');
+
+test('only the unlocking badge tier announces the costume and links to the wardrobe', async () => {
+  const reward={id:'badge:habitue:4',kind:'badge_reward',badgeId:'habitue',tier:4,currency:'room',amount:20,createdAt,read:false};
+  const ui=mount([feed([reward,{...reward,id:'badge:habitue:5',tier:5}])]);
+  ui.html();await ui.flush();
+  const cards=ui.html().split('<li class="notification-card').slice(1);
+  assert.match(cards[0],/Costume débloqué · Le Peinard des salons/);
+  assert.match(cards[0],/href="\/\?character"/);
+  assert.doesNotMatch(cards[1],/Costume débloqué|Voir mon vestiaire/);
+});
 
 test('grouped settlement displays each reward day and amount, and reading does not resolve an invitation', async () => {
   const items = [second, first, invite];

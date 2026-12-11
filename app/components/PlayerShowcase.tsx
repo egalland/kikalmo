@@ -4,9 +4,9 @@ import Link from 'next/link';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
-import {DAILY_365_COSTUMES} from '../../lib/cosmetics';
+import {BADGE_COSTUMES} from '../../lib/cosmetics';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
-import {PROFILE_KEY,parseProfile} from '../../lib/profile';
+import {PROFILE_KEY,parseProfile,previewItem} from '../../lib/profile';
 import type {BadgeSlots,Showcase} from '../../lib/player-showcase';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
 import Avatar from './Avatar';
@@ -152,11 +152,12 @@ function BadgeDialog({labelId,children,onClose,busy=false}:{labelId:string;child
  </dialog>;
 }
 
-function BadgeDetail({badge,progress,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
+function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;avatar:Showcase['avatar'];dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
  const title=useId();
  const {tier}=progress;
  const limited=badge.levels.length===1;
  const historical=limited&&badge.category==='Événements';
+ const costumes=BADGE_COSTUMES.filter(costume=>costume.badge===badge.id);
  return <BadgeDialog labelId={title} onClose={onClose} busy={busy}>{close=>
   <div className="badge-detail-panel">
    <header className="badge-detail-header">
@@ -189,13 +190,15 @@ function BadgeDetail({badge,progress,dates,own,roomsSolved,actions,onClose,busy}
          {!historical&&<small>{badge.id==='salons'&&index===4?'Objectif · 13 × 5':'Objectif · '+numberFormat.format(target)}</small>}
          <small>{earned?(day?<>Enregistré le <BadgeDate day={day}/></>:'Obtenu · date indisponible'):'À débloquer'}</small>
         </div>
-        <div>
-         <BadgeReward {...badgeReward(badge,index+1)}/>
-         {badge.id==='oeuf-365'&&DAILY_365_COSTUMES.map(costume=><small key={costume.id}>{costume.name}</small>)}
-        </div>
+        <BadgeReward {...badgeReward(badge,index+1)}/>
+        {costumes.filter(costume=>costume.tier===index+1).map(costume=><div key={costume.id} className="badge-detail-costume">
+         <Avatar value={previewItem(avatar,costume.id)} animated={false}/>
+         <span><small>Costume</small><strong>{costume.name}</strong></span>
+        </div>)}
        </li>;
       })}
      </ol>
+     {own&&costumes.some(costume=>costume.tier<=tier)&&<div className="badge-rooms"><a href="/?character">Voir mon vestiaire</a></div>}
     </section>
    </div>
   </div>
@@ -409,7 +412,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     </a>
    </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
   </section>}
-  {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} own={data.own}
+  {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} avatar={data.avatar} own={data.own}
    dates={data.badgeDates?.[activeBadge.id]} busy={working} onClose={()=>{setFailure('');setSelectedBadge(null);}}
    actions={canManagePins&&activePinIndex>=0&&<div className="badge-detail-pin-actions">
     <button type="button" disabled={working||remainingBadges.length===0} onClick={()=>openPicker(activePinIndex)}>Remplacer</button>

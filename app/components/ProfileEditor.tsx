@@ -5,7 +5,8 @@ import Avatar from './Avatar';
 import OutfitFavorites from './OutfitFavorites';
 import {CurrencyAmount} from './Currency';
 import CosmeticShop from './CosmeticShop';
-import {COSMETICS,catalogue,availableItem,itemSeason,type Wallet} from '../../lib/cosmetics';
+import {BADGE_COSTUMES,catalogue,availableItem,itemSeason,type Wallet} from '../../lib/cosmetics';
+import {BADGES,TIERS} from '../../lib/player-badges';
 import {COLORS,PARTS,DEFAULT_AVATAR,SHOP_SLOTS,cleanAvatar,equipItem,removeItem,shopSlot,shufflePart,shuffleColor,randomAvatar,randomName,type Avatar as AvatarData,type PartKey,type Profile,type ShopSlot} from '../../lib/profile';
 const wardrobeGroups:{slot:ShopSlot;label:string;help:string}[]=[
  {slot:'headwear',label:'Chapeaux & casques',help:'À porter avec vos cheveux et accessoires de visage.'},
@@ -15,6 +16,16 @@ const wardrobeGroups:{slot:ShopSlot;label:string;help:string}[]=[
 ];
 const sectionIcons={favorites:Bookmark,all:LayoutGrid,color:Palette,costume:Drama,shape:Smile,hair:Scissors,eyes:Eye,nose:Droplet,mouth:MessageCircle,accessory:Glasses,outfit:Shirt,headwear:Crown,adornment:Sparkles,fabric:Layers};
 const colorNames:Record<string,string>={'#d8fc70':'Anis','#c8b9ff':'Lavande','#ffae92':'Pêche','#8fe1dd':'Menthe','#f8d779':'Miel','#ff8eb2':'Framboise','#80baff':'Ciel','#f2ede0':'Écru','#bfa1ff':'Violette','#b5dd9b':'Pistache'};
+const rewardUnits={
+ 'collection-ecussons':'écussons distincts',habitue:'parties de Kikalmo terminées',
+ chasseur:'bonnes réponses dans Kikalmo','premiere-marche':'premières places au Mot du jour','oeuf-365':'mots du jour résolus',
+};
+const badgeUnlocks=new Map<number,{label:string;goal:string}>(BADGE_COSTUMES.map(costume=>{
+ const badge=BADGES.find(entry=>entry.id===costume.badge)!;
+ const label=badge.levels.length===1?badge.title:badge.title+' · '+TIERS[costume.tier-1];
+ const goal=badge.levels[costume.tier-1].toLocaleString('fr-FR')+' '+rewardUnits[costume.badge];
+ return [costume.id,{label,goal}];
+}));
 function chooseBase(a:AvatarData,key:PartKey,index:number){const next={...a,[key]:index};if(key==='hair')delete next.premiumHair;if(key==='eyes')delete next.premiumEyes;if(key==='shape')delete next.premiumFace;if(key==='accessory')delete next.facewear;return next;}
 export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inRoom,accountRevision,quickStart=false,quiz=false}:{quiz?:boolean;quickStart?:boolean;initial:Profile|null;legacyName?:string;onSave:(p:Profile,revision?:number)=>Promise<void>;onCancel?:()=>void;inRoom:boolean;accountRevision?:number}){
  const [ownershipFilter,setOwnershipFilter]=useState<'all'|'owned'|'unowned'>('owned');
@@ -34,13 +45,17 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
  function openShop(id?:number){setFocusId(id);setTab('shop');setError('');dialog.current?.scrollTo({top:0});}
  const unowned=SHOP_SLOTS.find(slot=>avatar[slot]&&!wallet?.owned.includes(avatar[slot]!));
  async function save(e:React.FormEvent){e.preventDefault();if(saving)return;if(unowned){setError('Cet article doit être débloqué avant d’être équipé.');openShop(avatar[unowned]);return;}if(!name.trim()||name.trim().length>20){setError('Choisis un pseudo de 1 à 20 caractères.');setTab('avatar');return;}setSaving(true);setError('');try{await onSave({version:1,name:name.trim(),avatar:cleanAvatar(avatar)},openingRevision.current);}catch(e){setError(e instanceof Error?e.message:'Enregistrement impossible.');setSaving(false);}}
- const collection=catalogue(wallet,wallet?.owned);
+ const collection=catalogue(wallet,wallet?.owned??[]);
  function purchasedOptions(slot:ShopSlot){return <div className="wardrobe-options">{collection.filter(item=>shopSlot(item.id)===slot&&(ownershipFilter==='all'||(ownershipFilter==='owned'?wallet?.owned.includes(item.id):!wallet?.owned.includes(item.id)))).map(item=>{
   const owned=!!wallet?.owned.includes(item.id),selected=avatar[slot]===item.id,available=item.mode!=='coupon'&&availableItem(item.id),season=itemSeason(item.id);
   const startsAt=season&&'startsAt' in season?season.startsAt:undefined;
   const future=startsAt!==undefined&&Date.now()<startsAt;
-  const unavailableLabel=item.mode==='coupon'?item.message:future?'À venir · '+new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',timeZone:'Europe/Paris'}).format(startsAt!):item.id===94?'Chaque 5 novembre · heure de Paris':'Hors saison';
-  return <button type="button" key={item.id} disabled={!owned&&!available} className={(selected?'selected ':'')+(!owned?'locked':'')} aria-pressed={selected} aria-label={item.name+(owned?' : équiper':available?' : ouvrir la boutique pour déverrouiller':' : verrouillé · '+unavailableLabel)} onClick={()=>{if(owned)setAvatar(a=>equipItem(a,item.id));else if(available)openShop(item.id);}}><Avatar value={equipItem(avatar,item.id)} animated={false} effectsMotion/><strong>{item.name}</strong>{owned?<small>{selected?'✓ Équipé':'Disponible'}</small>:<small title={item.mode==='coupon'?item.message:undefined} className={item.mode==='coupon'?'gift-unlock-hint':undefined}><LockKeyhole size={11}/>{available?<><CurrencyAmount amount={item.price} currency={item.currency}/> · Boutique</>:<>{item.mode==='coupon'?'Code cadeau · ':'Verrouillé · '}{unavailableLabel}</>}</small>}</button>;
+  const badge=badgeUnlocks.get(item.id);
+  const unavailableLabel=badge?badge.label+' · '+badge.goal:item.mode==='coupon'?item.message:future?'À venir · '+new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',timeZone:'Europe/Paris'}).format(startsAt!):item.id===94?'Chaque 5 novembre · heure de Paris':'Hors saison';
+  return <button type="button" key={item.id} disabled={!owned&&!available} className={(selected?'selected ':'')+(!owned?'locked':'')} aria-pressed={selected} aria-label={item.name+(owned?' : équiper':available?' : ouvrir la boutique pour déverrouiller':' : verrouillé · '+unavailableLabel)} onClick={()=>{if(owned)setAvatar(a=>equipItem(a,item.id));else if(available)openShop(item.id);}}>
+   <Avatar value={equipItem(avatar,item.id)} animated={false} effectsMotion/><strong>{item.name}</strong>
+   {owned?<small>{selected?'✓ Équipé':'Disponible'}</small>:badge?<small title={badge.label}><LockKeyhole size={11}/>{badge.goal}</small>:<small title={item.mode==='coupon'?item.message:undefined} className={item.mode==='coupon'?'gift-unlock-hint':undefined}><LockKeyhole size={11}/>{available?<><CurrencyAmount amount={item.price} currency={item.currency}/> · Boutique</>:<>{item.mode==='coupon'?'Code cadeau · ':'Verrouillé · '}{unavailableLabel}</>}</small>}
+  </button>;
  })}{!collection.some(item=>shopSlot(item.id)===slot&&(ownershipFilter==='all'||(ownershipFilter==='owned'?wallet?.owned.includes(item.id):!wallet?.owned.includes(item.id))))&&<p className="wardrobe-filter-empty">{ownershipFilter==='owned'?'Aucun article possédé dans cette catégorie.':'Tous les articles de cette catégorie sont déjà dans votre collection.'}</p>}</div>;}
 
  if(compact)return <div className="modal-backdrop profile-backdrop"><div ref={dialog} tabIndex={-1} className="quick-profile" role="dialog" aria-modal="true" aria-labelledby="quick-profile-title"><button className="close-modal" type="button" disabled={saving} onClick={onCancel} aria-label="Fermer"><X size={22}/></button><div className="eyebrow">PRÊT À JOUER ?</div><h2 id="quick-profile-title">Un pseudo et c’est parti.</h2><div className="quick-avatar"><Avatar value={avatar} label="Votre personnage"/></div><form onSubmit={save}><label htmlFor="quick-name">Votre pseudo</label><div className="quick-name-row"><input id="quick-name" maxLength={20} autoComplete="nickname" value={name} onChange={e=>setName(e.target.value)} disabled={saving}/><button type="button" className="random-button" disabled={saving} aria-label="Autre pseudo et personnage" onClick={()=>{setAvatar(a=>randomAvatar(a));setName(n=>randomName(n));}}><Shuffle size={20}/></button></div><p>{quiz?'10 questions, de 15 à 60 secondes selon le format.':'Retrouvez le mot complet : BNJR → Bonjour. 25 secondes pour trouver, avec un indice après 10 secondes.'}</p>{error&&<p className="notice error" role="alert">{error}</p>}<button type="submit" className="primary" disabled={saving||!name.trim()}>{saving?'Connexion…':'C’est parti'}<ArrowRight size={18}/></button><button type="button" className="text-button" disabled={saving} onClick={()=>setCompact(false)}>Personnaliser davantage</button><small>Vous pourrez changer de personnage à tout moment.</small></form></div></div>;

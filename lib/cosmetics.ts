@@ -6,9 +6,21 @@ export const ANONYMOUS={id:'anonymous-5-novembre',name:'5 novembre',endLabel:'Ch
 export const ANONYMOUS_MASK_ID=94;
 export const isAdventCostume=(id:number)=>id>=230&&id<=234;
 export const DAILY_365_COSTUMES=[
- {id:235,name:'Le Vagabond à la Cawotte',kind:'costume',asset:'carrotwanderer',color:'#c48b37',currency:'daily',price:0},
- {id:236,name:'Le Sage des Parchemins',kind:'costume',asset:'scrollsage',color:'#367b8c',currency:'daily',price:0},
+ {id:235,name:'Le Vagabond à la Cawotte',kind:'costume',asset:'carrotwanderer',color:'#c48b37',currency:'daily',price:0,badge:'oeuf-365',tier:1},
+ {id:236,name:'Le Sage des Parchemins',kind:'costume',asset:'scrollsage',color:'#367b8c',currency:'daily',price:0,badge:'oeuf-365',tier:1},
 ] as const;
+export const BADGE_COSTUMES=[
+ ...DAILY_365_COSTUMES,
+ {id:240,name:'Chevalier de bronze',kind:'costume',asset:'collector-knight-bronze',color:'#99542e',currency:'room',price:0,badge:'collection-ecussons',tier:1},
+ {id:241,name:'Chevalier d’argent',kind:'costume',asset:'collector-knight-silver',color:'#677789',currency:'room',price:0,badge:'collection-ecussons',tier:2},
+ {id:242,name:'Chevalier d’or',kind:'costume',asset:'collector-knight-gold',color:'#926b1e',currency:'room',price:0,badge:'collection-ecussons',tier:3},
+ {id:243,name:'Chevalier de platine',kind:'costume',asset:'collector-knight-platinum',color:'#817397',currency:'room',price:0,badge:'collection-ecussons',tier:4},
+ {id:244,name:'Chevalier de diamant',kind:'costume',asset:'collector-knight-diamond',color:'#46788a',currency:'room',price:0,badge:'collection-ecussons',tier:5},
+ {id:245,name:'Le Peinard des salons',kind:'costume',asset:'lounge-slacker',color:'#8c7155',currency:'room',price:0,badge:'habitue',tier:4},
+ {id:246,name:'Le Pisteur de voyelles',kind:'costume',asset:'vowel-tracker',color:'#945b2b',currency:'room',price:0,badge:'chasseur',tier:4},
+ {id:247,name:'Le Triomphateur',kind:'costume',asset:'laureate',color:'#894f66',currency:'daily',price:0,badge:'premiere-marche',tier:4},
+] as const;
+export const isBadgeCostume=(id:number)=>BADGE_COSTUMES.some(costume=>costume.id===id);
 export const isDaily365Costume=(id:number)=>DAILY_365_COSTUMES.some(costume=>costume.id===id);
 export const MASK_IDS=[94,95,96] as const;
 const parisEventDate=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'});
@@ -17,7 +29,7 @@ export const CHRISTMAS_IDS=[...Array.from({length:30},(_,i)=>50+i),166];
 export const SEASONAL_IDS=[39,40,41,42,43,44,45,46,47,48,49] as const;
 export function isSeasonal(id:number){return id===ANONYMOUS_MASK_ID||(SEASONAL_IDS as readonly number[]).includes(id)||CHRISTMAS_IDS.includes(id);}
 export function itemSeason(id:number){return id===ANONYMOUS_MASK_ID?ANONYMOUS:CHRISTMAS_IDS.includes(id)?CHRISTMAS:(SEASONAL_IDS as readonly number[]).includes(id)?HALLOWEEN:undefined;}
-export function availableItem(id:number,now=Date.now()){if(isAdventCostume(id)||isDaily365Costume(id))return false;if(id===ANONYMOUS_MASK_ID)return anonymousActive(now);const season=itemSeason(id);return !season||'endsAt' in season&&now<season.endsAt&&now>=season.startsAt;}
+export function availableItem(id:number,now=Date.now()){if(isAdventCostume(id)||isBadgeCostume(id))return false;if(id===ANONYMOUS_MASK_ID)return anonymousActive(now);const season=itemSeason(id);return !season||'endsAt' in season&&now<season.endsAt&&now>=season.startsAt;}
 export function christmasActive(now=Date.now()){return now>=CHRISTMAS.startsAt&&now<CHRISTMAS.endsAt;}
 export function logoSeason(now=Date.now()){
  if(anonymousActive(now))return 'anonymous';
@@ -27,7 +39,7 @@ export function logoSeason(now=Date.now()){
 }
 export function eventRemaining(now=Date.now()){return Math.max(0,Math.ceil((HALLOWEEN.endsAt-now)/86400000));}
 export const COSMETICS=[
- ...DAILY_365_COSTUMES,
+ ...BADGE_COSTUMES,
  {id:1,name:'Béret framboise',kind:'beret',color:'#c74969',currency:'room',price:8},
  {id:2,name:'Béret océan',kind:'beret',color:'#247c95',currency:'room',price:10},
  {id:3,name:'Bonnet pistache',kind:'beanie',color:'#91b85c',currency:'room',price:10},
@@ -340,4 +352,10 @@ export const COSMETIC_DETAILS:Record<number,{title:string;description:string;eff
 
 export type ItemSettings={price:number;currency:Currency;mode:'shop'|'coupon';message:string};
 export type CatalogueSettings=Record<number,ItemSettings>;
-export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null,ownedRewards:number[]=[]){return COSMETICS.filter(item=>(!isAdventCostume(item.id)&&!isDaily365Costume(item.id))||ownedRewards.includes(item.id)).map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:item.id===93?'coupon' as const:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??(item.id===93?'Création personnelle réservée à son propriétaire. Aucun code public.':'')}));}
+export function catalogue(wallet?:{catalogue?:CatalogueSettings}|null,ownedRewards?:number[]){
+ return COSMETICS.filter(item=>{
+  if(isAdventCostume(item.id)||isDaily365Costume(item.id))return ownedRewards?.includes(item.id);
+  if(isBadgeCostume(item.id))return ownedRewards!==undefined;
+  return true;
+ }).map(item=>({...item,price:wallet?.catalogue?.[item.id]?.price??item.price,currency:wallet?.catalogue?.[item.id]?.currency??item.currency,mode:item.id===93?'coupon' as const:wallet?.catalogue?.[item.id]?.mode??'shop' as ItemSettings['mode'],message:wallet?.catalogue?.[item.id]?.message??(item.id===93?'Création personnelle réservée à son propriétaire. Aucun code public.':'')}));
+}

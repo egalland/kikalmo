@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {COSMETICS} from '../lib/cosmetics.ts';
-import {renderPuppet,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
+import {renderPuppet,renderPuppetMarkup,puppetPose,costumePlacement} from '../scripts/puppet-render.mjs';
 const assets=JSON.parse(readFileSync('lib/costume-assets.json','utf8'));
 const costumeKeys=COSMETICS.filter(item=>item.kind==='costume').map(item=>[item.id,item.asset]);
 const byId=([left],[right])=>left-right;
@@ -43,3 +43,28 @@ for(let costume=25;costume<=32;costume++)for(let shape=0;shape<6;shape++){
  assert.ok(svg.indexOf('puppet-hair')<svg.indexOf('puppet-costume'),'Hair remains inside helmet');assert.ok(svg.indexOf('puppet-accessory')<svg.indexOf('puppet-costume'),'Facial accessories remain inside helmet');assert.ok(svg.indexOf('data-cosmetic="15"')>svg.indexOf('puppet-costume'),'Bow must be in front of costume');assert.ok(svg.includes('data-cosmetic="7"'),'Headwear remains part of underlying identity');
 }
 console.log('Passed 48 combined costumes: headwear, hair and glasses retained underneath, bow above the costume.');
+
+// Keep badge outfits distinct from ultimates and preserve the approved matte costumes.
+const rest=puppetPose(0,0,'idle',0,0,false);
+for(let costume=240;costume<=247;costume++){
+ const value={costume},markup=(time,motion)=>renderPuppetMarkup(value,rest,'badge','idle',180,'uniform',time,motion);
+ const still=markup(700,false);
+ assert.ok(still.includes('data-costume="'+costume+'"'));
+ assert.doesNotMatch(still,/data-ultimate=|data-badge-effects=|\/badge-sprites\//);
+ const seen=new Set(),tracks=new Set();
+ for(let time=100;time<=7000;time+=80){
+  const svg=markup(time,true);
+  if(costume===245||costume===247){
+   assert.doesNotMatch(svg,/data-badge-effects=|\/badge-sprites\//);
+   continue;
+  }
+  assert.ok(svg.includes('data-badge-effects="'+costume+'"'));
+  for(const [,name,frame] of svg.matchAll(/data-badge-track="([^"]+)" data-badge-frame="(\d+)"/g)){
+   assert.ok(Number(frame)<40);
+   tracks.add(name);seen.add(frame);
+  }
+ }
+ if(costume===246)assert.deepEqual([...tracks],['voyelles-retrouvees']);
+ if(costume<=244)assert.equal(tracks.size,2);
+ if(tracks.size)assert.ok(seen.size>20,'Insufficient animated poses for costume '+costume);
+}

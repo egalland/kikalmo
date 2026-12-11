@@ -4,6 +4,7 @@ import { CheckCheck, ChevronLeft, MailOpen, Medal, UserRoundPlus } from 'lucide-
 import type { NotificationFeed, NotificationItem } from '../../lib/notifications';
 import { useAccount } from './AccountProvider';
 import {BADGES,TIERS} from '../../lib/player-badges';
+import {BADGE_COSTUMES} from '../../lib/cosmetics';
 import { CurrencyIcon } from './Currency';
 import '../notifications/notifications.css';
 
@@ -31,6 +32,7 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   const badge=item.kind==='badge_reward'?BADGES.find(entry=>entry.id===item.badgeId):undefined;
   const badgeLabel=badge?.title??'Écusson';
   const tierLabel=item.kind==='badge_reward'&&badge?.levels.length!==1?TIERS[item.tier-1]:undefined;
+  const costumes=item.kind==='badge_reward'?BADGE_COSTUMES.filter(costume=>costume.badge===item.badgeId&&costume.tier===item.tier):[];
   const readLabel=isFriend?'Marquer comme lue la demande de '+item.name
     :item.kind==='daily_reward'?'Marquer comme lue la récompense du '+challengeDate.format(new Date(item.day+'T12:00:00Z'))
       :'Marquer comme lu le badge '+badgeLabel;
@@ -54,7 +56,7 @@ function NotificationCard({ item, busy, onRead, onReply }: {
       </> : item.kind==='badge_reward' ? <>
         <h2>{badgeLabel}{tierLabel&&' · '+tierLabel}</h2>
         <p>+{item.amount} {item.currency==='daily'?'étoiles':'pièces'} de laine</p>
-        <a href="/profil#ecussons">Voir mes écussons</a>
+        {costumes.length>0?<><p>{costumes.length===1?'Costume débloqué':'Costumes débloqués'} · {costumes.map(costume=>costume.name).join(' et ')}</p><a href="/?character">Voir mon vestiaire</a></>:<a href="/profil#ecussons">Voir mes écussons</a>}
       </> : <>
         <h2>+{item.stars} {item.stars === 1 ? 'étoile de laine' : 'étoiles de laine'}</h2>
         <p>Mot du jour du <time dateTime={item.day}>{challengeDate.format(new Date(item.day + 'T12:00:00Z'))}</time></p>

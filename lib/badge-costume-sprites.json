@@ -1,0 +1,131 @@
+{
+  "240": {
+    "url": "/puppets/badge-sprites/collector-knight-bronze.webp",
+    "tracks": [
+      {
+        "name": "cercle-de-bronze",
+        "box": [
+          210,
+          99,
+          559,
+          240
+        ]
+      },
+      {
+        "name": "boucle-de-ceinture",
+        "box": [
+          414,
+          776,
+          187,
+          166
+        ]
+      }
+    ]
+  },
+  "241": {
+    "url": "/puppets/badge-sprites/collector-knight-silver.webp",
+    "tracks": [
+      {
+        "name": "acier-du-heaume",
+        "box": [
+          228,
+          0,
+          562,
+          356
+        ]
+      },
+      {
+        "name": "epaulieres",
+        "box": [
+          120,
+          466,
+          767,
+          228
+        ]
+      }
+    ]
+  },
+  "242": {
+    "url": "/puppets/badge-sprites/collector-knight-gold.webp",
+    "tracks": [
+      {
+        "name": "filigrane-du-plastron",
+        "box": [
+          257,
+          597,
+          511,
+          356
+        ]
+      },
+      {
+        "name": "attaches-et-spallieres",
+        "box": [
+          92,
+          438,
+          814,
+          279
+        ]
+      }
+    ]
+  },
+  "243": {
+    "url": "/puppets/badge-sprites/collector-knight-platinum.webp",
+    "tracks": [
+      {
+        "name": "ailettes-de-platine",
+        "box": [
+          135,
+          26,
+          752,
+          396
+        ]
+      },
+      {
+        "name": "chaine-du-manteau",
+        "box": [
+          115,
+          418,
+          791,
+          324
+        ]
+      }
+    ]
+  },
+  "244": {
+    "url": "/puppets/badge-sprites/collector-knight-diamond.webp",
+    "tracks": [
+      {
+        "name": "couronne-prismatique",
+        "box": [
+          185,
+          0,
+          653,
+          311
+        ]
+      },
+      {
+        "name": "refraction-des-plaques",
+        "box": [
+          90,
+          387,
+          842,
+          637
+        ]
+      }
+    ]
+  },
+  "246": {
+    "url": "/puppets/badge-sprites/vowel-tracker.webp",
+    "tracks": [
+      {
+        "name": "voyelles-retrouvees",
+        "box": [
+          427,
+          894,
+          199,
+          48
+        ]
+      }
+    ]
+  }
+}

@@ -14,6 +14,7 @@ sql.exec('DROP TRIGGER privacy_daily_retention');
 globalThis.economyTestDB=db;
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8').replace("'./cosmetics'",JSON.stringify(cosmeticsURI))));
 let source=readFileSync('app/api/economy/route.ts','utf8').replace("'../../../lib/gifts'",JSON.stringify(giftsURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'./account-identity'",JSON.stringify(identityURI)).replace("import {env} from 'cloudflare:workers';",'const env={DB:globalThis.economyTestDB};').replace("'../../../lib/economy'",JSON.stringify(economyURI)).replace("'../../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("'../../../lib/daily'",JSON.stringify(calendarURI));
+source=source.replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
 const api=await import(uri(compile(source)));
 let now=Date.parse('2026-10-23T19:00:00Z');Date.now=()=>now;
 const players=Array.from({length:6},()=>crypto.randomUUID());
@@ -47,10 +48,21 @@ assert.equal((await api.POST(req('POST',{item:25}))).status,200);
 assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
 assert.equal((await wallet(db,p)).room,beforeCostume.room,'Current catalogue prices must not trigger the historical progression rebate');
 now=priorDate;
-assert.equal(COSMETICS.length,195);
-assert.equal(new Set(COSMETICS.map(c=>c.id)).size,195);
-assert.equal(catalogue().length,188,'Calendar-only costumes never enter the ordinary catalogue');
+assert.equal(COSMETICS.length,203);
+assert.equal(new Set(COSMETICS.map(c=>c.id)).size,203);
+assert.equal(catalogue().length,188,'Calendar and badge costumes never enter the ordinary catalogue');
 const daily365Player=crypto.randomUUID();
+const badgeOutfits=[240,241,242,243,244,245,246,247];
+assert.deepEqual(catalogue(null,[]).filter(item=>badgeOutfits.includes(item.id)).map(item=>item.id),badgeOutfits);
+assert.ok(catalogue().every(item=>!badgeOutfits.includes(item.id)));
+for(const id of badgeOutfits){
+ const item=COSMETICS.find(item=>item.id===id);
+ assert.equal(availableItem(id),false);
+ assert.equal((await api.POST(req('POST',{item:id,price:0}))).status,403);
+ assert.equal((await purchaseStatement(db,p,item).run()).meta.changes,0);
+ assert.equal(await allowedCosmetic(db,p,id),undefined);
+ assert.equal((await ownedAppearance(db,p,{costume:id})).costume,undefined);
+}
 for(const id of [235,236]){
  assert.equal(availableItem(id),false);
  assert.equal((await api.POST(req('POST',{item:id}))).status,403);
