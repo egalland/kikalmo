@@ -136,3 +136,56 @@ test('history retries failed requests, shows empty results and opens word and qu
     });
   }
 });
+
+test('live question reports keep their original subject and draft through reveal, later rounds and restart', async () => {
+  const page = readFileSync('app/page.tsx','utf8');
+  const arenaHeader = page.slice(page.indexOf('<div className="arena-top">'),page.indexOf('<CountdownBar clock='));
+  assert.match(arenaHeader, /<ReportControl compact room=\{room\}/, 'The same live control stays in the room header across phases');
+  assert.doesNotMatch(arenaHeader, /<ReportControl[^>]*\bkey=/);
+
+  const ui = harness(), sent = [];
+  let offline = true;
+  async function api(url, options) {
+    assert.equal(url, '/api/reports');
+    sent.push(JSON.parse(options.body));
+    if (offline) throw new TypeError('offline');
+    return Response.json({sent:true});
+  }
+  const Control = load('app/components/ReportControl.tsx', {
+    react:ui.hooks, 'react-dom':{createPortal: child=>child},
+    '../../lib/reporting':load('lib/reporting.ts',{},api),
+  }, api).default;
+  const first = {room:'quiz-noel', game:'winter', round:1, target:{name:'Question',text:'Question originale ?'}};
+  const next = {...first,round:2,target:{name:'Question',text:'Autre question ?'}};
+  const restart = {...next,game:'second match',round:0,showTrigger:false,target:undefined};
+  const render = props=>ui.render(Control, props);
+  const el = (node,type)=>elements(node).find(el=>el.type===type);
+  const trigger = node=>elements(node).find(el=>el.props?.['aria-haspopup']==='dialog');
+  trigger(render(first)).props.onClick();
+  const open=render(first);
+  el(open,'select').props.onChange({target:{value:'variant'}});
+  el(open,'textarea').props.onChange({target:{value:'Ma précision'}});
+  for (const props of [{...first,target:{name:'Solution',text:'Réponse révélée'}},next,restart]) {
+    const modal=el(render(props),'dialog');
+    assert.match(markup(modal), /Question originale/);
+    assert.doesNotMatch(markup(modal), /Réponse révélée|Autre question/);
+    assert.equal(el(modal,'select').props.value,'variant');
+    assert.equal(el(modal,'textarea').props.value,'Ma précision');
+  }
+
+  await el(render(restart),'form').props.onSubmit({preventDefault(){}});
+  assert.equal(el(render(restart),'textarea').props.value,'Ma précision','Retry preserves the draft');
+  offline=false;
+  await el(render(restart),'form').props.onSubmit({preventDefault(){}});
+  assert.deepEqual(sent[0],{kind:'question',room:'quiz-noel',game:'winter',round:1,reason:'variant',detail:'Ma précision'});
+  assert.deepEqual(sent[1],sent[0]);
+  assert.equal(el(render(restart),'dialog'),undefined);
+  assert.equal(trigger(render(next)).props['aria-disabled'],false, 'A later question was not reported');
+  trigger(render(next)).props.onClick();
+  const reopened=render(next);
+  assert.match(markup(el(reopened,'dialog')),/Autre question/);
+  assert.equal(el(reopened,'textarea').props.value,'');
+  elements(reopened).find(node=>node.props?.children==='Annuler').props.onClick();
+  assert.equal(el(render(next),'dialog'),undefined);
+  assert.equal(sent.length,2,'Cancelling never submits a report');
+});

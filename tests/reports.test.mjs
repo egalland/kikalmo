@@ -16,7 +16,11 @@ const save=()=>sql.prepare('INSERT OR REPLACE INTO rooms(id,state,revision) VALU
 const question={kind:'question',room:'cinema',game:s.game,round:1,reason:'hint',detail:'Peu clair'};
 async function post(body,cookie='sv_player='+id,origin='https://test.local'){const r=await api.POST(new Request('https://test.local/api/reports',{method:'POST',headers:{Cookie:cookie,Origin:origin},body:JSON.stringify(body)}));return{status:r.status,data:await r.json()};}
 try{
- assert.equal((await post(question,'')).status,401);assert.equal((await post(question,undefined,'https://evil.test')).status,403);assert.equal((await post(question)).status,409,'No reporting can expose an unrevealed question');
+ assert.equal((await post(question,'')).status,401);assert.equal((await post(question,undefined,'https://evil.test')).status,403);const duringGuess=await post(question);
+ assert.equal(duringGuess.status,200);
+ assert.deepEqual(duringGuess.data,{sent:true},'The solution is never included in the live response');
+ const guessingContext=JSON.parse(sql.prepare("SELECT context FROM player_reports WHERE kind='question'").get().context);
+ assert.ok(!guessingContext.messages.some(m=>m.id===message),'Reporting during guess must respect private chat visibility');
  assert.equal((await post({kind:'message',room:'cinema',message,reason:'abuse',detail:''})).status,404,'Cannot report a private chat the player cannot see');
  assert.equal((await post({kind:'message',room:'cinema',message:before.id,reason:'spam',detail:'',reporter:{name:'Forged'}})).status,200);
  const visibleContext=JSON.parse(sql.prepare('SELECT context FROM player_reports WHERE item_key=?').get(before.id).context);assert.equal(visibleContext.reporter.name,'Player0');assert.ok(!JSON.stringify(visibleContext).includes('Private winners message'),'Hidden messages must not enter neighbouring context');assert.ok(!JSON.stringify(visibleContext).includes(id),'Cookie identity must not be copied into context');
@@ -66,6 +70,25 @@ try{
  archive.run(id,'cinema',s.game,endedAt,1,10,JSON.stringify({rounds:[{...round,round:1,questionIndex:s.deck[0]}]}));
  assert.equal((await post({...question,history:true})).status,200);
  assert.equal(sql.prepare("SELECT count(*) n FROM player_reports WHERE room='cinema' AND kind='question'").get().n,1,'An archived retry of a live report is idempotent');
+ // Submit the original draft once the next question is on screen.
+ s.round=2;s.phase='guess';
+ s.matchRounds={ [peer]:{1:{score:0,points:0,tries:0}} };
+ const wrongRound={...before,game:s.game,round:2,text:'Do not attach this later discussion'};
+ s.messages=[before,wrongRound];save();
+ const peerCookie='sv_player='+peer;
+ assert.equal((await post({...question,round:0},peerCookie)).status,400);
+ assert.equal((await post({...question,round:3},peerCookie)).status,409);
+ assert.equal((await post(question)).status,403,'A prior live round requires recorded participation');
+ assert.equal((await post(question,peerCookie)).status,200);
+ const previous=JSON.parse(sql.prepare("SELECT context FROM player_reports WHERE kind='question' AND reporter=? AND room='cinema'").get(peer).context);
+ assert.equal(previous.game.round,1);
+ assert.equal(previous.question.answer,game.QUESTIONS[s.deck[0]].answer);
+ assert.ok(previous.messages.some(m=>m.id===before.id));
+ assert.ok(!previous.messages.some(m=>m.text===wrongRound.text));
+ // An automatic restart cannot retarget or discard a draft for an archived game.
+ s.game=crypto.randomUUID();s.round=0;s.phase='countdown';save();
+ assert.deepEqual((await post(question)).data,{sent:true});
+ assert.equal((await post(question,peerCookie)).status,404,'Only the reporter’s personal archive can satisfy an old game');
  const quota=10-Number(sql.prepare('SELECT count(*) n FROM player_reports WHERE reporter=?').get(id).n);
  for(let i=0;i<12;i++){s.messages.push({id:crypto.randomUUID(),player:peer.slice(0,8),name:'Peer',text:'Message '+i,kind:'chat',game:s.game,round:1,private:false,at:now});save();const result=await post({kind:'message',room:'cinema',message:s.messages.at(-1).id,reason:'spam',detail:''});assert.equal(result.status,i<quota?200:429);}
  const malformed=await api.POST(new Request('https://test.local/api/reports',{method:'POST',headers:{Cookie:'sv_player='+id,Origin:'https://test.local'},body:'{'}));assert.equal(malformed.status,400);

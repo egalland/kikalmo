@@ -1,6 +1,6 @@
 import {resolvePlayer} from '../../../lib/account-identity';
 import {env} from 'cloudflare:workers';
-import {QUESTIONS,view,type State} from '../../../lib/game';
+import {QUESTIONS,mask,roundHint,view,type State} from '../../../lib/game';
 import {sameOrigin,privateHeaders} from '../../../lib/admin-auth';
 import {reportMessage,type ReportSnapshot} from '../../../lib/reporting';
 import {reportTargets} from '../../../lib/moderation';
@@ -19,8 +19,13 @@ export async function POST(req:Request){try{
  if(!reasons.includes(b.reason)||typeof b.room!=='string'||typeof b.detail!=='string'||b.detail.length>500)return reply({error:'Signalement invalide.'},400);
  const db=env.DB!,now=Date.now();
  let itemKey:string,context:ReportSnapshot,participants:string[]=[];
- if(b.history===true){
-  if(kind!=='question'||typeof b.game!=='string'||!b.game||b.game.length>100||!Number.isInteger(b.round)||b.round<1||b.round>10)return reply({error:'Manche invalide.'},400);
+ if(b.history===true&&kind!=='question')return reply({error:'Manche invalide.'},400);
+ if(kind==='question'&&(typeof b.game!=='string'||!b.game||b.game.length>100||!Number.isInteger(b.round)||b.round<1||b.round>10))return reply({error:'Manche invalide.'},400);
+ const row=b.history===true?null:await db.prepare('SELECT state FROM rooms WHERE id=?').bind(b.room).first<{state:string}>();
+ const s:State|undefined=row?JSON.parse(row.state):undefined;
+ const reporter=s?.players.find(p=>p.id===player&&now-p.seen<12000);
+ // A draft may outlive the podium and the next match's deck.
+ if(kind==='question'&&(b.history===true||s?.game!==b.game||!reporter)){
   const match=await savedMatch(db,player,b.room,b.game);
   const round=match?.recap.rounds.find(round=>round.round===b.round);
   if(!match||!round)return reply({error:'Cette manche est introuvable dans votre historique.'},404);
@@ -34,19 +39,24 @@ export async function POST(req:Request){try{
    messages:[]
   };
  }else{
-  const row=await db.prepare('SELECT state FROM rooms WHERE id=?').bind(b.room).first<{state:string}>();
-  const s:State|undefined=row?JSON.parse(row.state):undefined;
-  const reporter=s?.players.find(p=>p.id===player&&now-p.seen<12000);
   if(!s||!reporter)return reply({error:'Ce salon n’est plus actif pour vous.'},403);
-  const visible=view(s,player,now),messages=visible.messages.filter(m=>m.kind!=='emote').map(m=>reportMessage(m,player.slice(0,8)));
+  const visible=view(s,player,now);
   context={version:2,capturedAt:now,reporter:{name:reporter.name,key:player.slice(0,8),source:'snapshot'},game:{id:s.game,round:s.round,phase:s.phase},messages:[]};
   if(kind==='question'){
-   if(b.game!==s.game||b.round!==s.round||!['reveal','podium'].includes(s.phase))return reply({error:'Signalez la question lors de la révélation de sa réponse.'},409);
-   const index=s.deck[s.round-1],q=QUESTIONS[index];if(!q)return reply({error:'Question introuvable.'},404);
-   itemKey=String(index);context.question={answer:q.answer,theme:q.theme,hint:visible.question?.hint,masked:q.quiz?.prompt||visible.question?.masked};context.messages=messages.slice(-13);
+   if(b.round>s.round||!['guess','reveal','podium'].includes(s.phase))return reply({error:'Cette manche n’a pas encore commencé.'},409);
+   if(b.round<s.round&&!s.matchRounds?.[player]?.[b.round])return reply({error:'Cette manche ne figure pas dans votre partie.'},403);
+   const index=s.deck[b.round-1],q=QUESTIONS[index];if(!q)return reply({error:'Question introuvable.'},404);
+   itemKey=String(index);
+   context.game.round=b.round;
+   if(b.round<s.round)context.game.phase='completed';
+   context.question={answer:q.answer,theme:q.theme,hint:q.quiz?.explain||roundHint(q),masked:q.quiz?.prompt||mask(q.answer)};
+   context.messages=visible.messages
+    .filter(m=>m.game===s.game&&m.round===b.round&&m.kind!=='emote')
+    .slice(-13).map(m=>reportMessage(m,player.slice(0,8)));
   }else{
    const original=visible.messages.find(m=>m.id===b.message);
    if(!original||original.kind!=='chat'||original.player==='me')return reply({error:'Ce message de discussion n’est plus disponible.'},404);
+   const messages=visible.messages.filter(m=>m.kind!=='emote').map(m=>reportMessage(m,player.slice(0,8)));
    const index=messages.findIndex(m=>m.id===original.id);
    itemKey=original.id;context.subject=messages[index];context.messages=messages.slice(Math.max(0,index-8),index+5);
    participants=s.players.map(p=>p.id);

@@ -4,7 +4,7 @@
 .textile-ui button.report-flag{box-sizing:border-box;display:inline-grid;place-items:center;width:32px;height:32px;min-width:32px;min-height:32px;max-width:32px;flex:0 0 32px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;background-image:none;color:#82745e;box-shadow:none;text-shadow:none;cursor:pointer;opacity:.68}
 .textile-ui button.report-flag:hover,.textile-ui button.report-flag:focus-visible{opacity:1;background:#eee2c9;color:#74513b}
 .textile-ui button.report-flag:focus-visible{outline:2px solid #6c7856;outline-offset:2px}.textile-ui button.report-flag.is-sent{color:#4f7648;opacity:1;cursor:default}
-.textile-ui .reveal-footer>.report-control{flex:0 0 auto;width:auto;margin:0;align-self:center}
+.textile-ui .arena-top>.report-control{margin-inline:6px auto}
 .report-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow:auto;margin:auto;padding:22px;border:1px solid #c9b891;border-radius:20px;background:#fff8e8;color:#45543d;box-shadow:0 18px 70px #241c3150;font-family:inherit;font-size:14px;line-height:1.5}
 .report-dialog::backdrop{background:#241c315e;backdrop-filter:blur(3px)}.report-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:14px}.report-dialog h2{display:flex;align-items:center;gap:8px;margin:0;font-size:19px;line-height:1.4;color:#435b40}
 .textile-ui .report-dialog button.report-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;min-height:34px;padding:0;border:0;background:transparent;box-shadow:none;color:inherit;border-radius:8px}
