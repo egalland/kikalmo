@@ -1,0 +1,756 @@
+/* The window keeps the fitting mirror, navigation and save action in view. */
+.textile-ui .fitting-room {
+  --cabine-ink: #324c3c;
+  --cabine-muted: #645e4b;
+  --cabine-thread: #cabb99;
+  --cabine-paper: #fcf7e9;
+  --cabine-pad: clamp(14px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  max-width: 100%;
+  height: min(840px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #b5ad8c;
+  border-radius: 23px;
+  background-color: #f7eedc;
+  outline: 0;
+  box-shadow: 0 24px 75px #1e352f55, inset 0 1px 3px #fff9;
+}
+.textile-ui .fitting-room::before { content: none; }
+.fitting-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px var(--cabine-pad);
+  border-bottom: 1px dashed var(--cabine-thread);
+}
+.fitting-room .fitting-header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--cabine-ink);
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.fitting-room .atelier-main-tabs {
+  display: flex;
+  position: static;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #c7b999;
+  border-radius: 14px;
+  background: #eadeca;
+  box-shadow: none;
+}
+.fitting-room .atelier-main-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.15;
+}
+.fitting-room .close-modal {
+  position: static;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid #bfb493;
+  border-radius: 50%;
+  background-color: #f7efdd;
+  color: var(--cabine-ink);
+}
+.fitting-room .cabine-form {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fitting-room .profile-fieldset {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.fitting-room #character-panel, .fitting-room #store-panel {
+  height: 100%;
+  min-height: 0;
+}
+.fitting-room #store-panel {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--cabine-pad) 16px;
+}
+.fitting-room .profile-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, .75fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  gap: var(--cabine-pad);
+  padding: var(--cabine-pad);
+}
+.textile-ui .fitting-room .cabine-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  overflow: hidden;
+  background-color: #f3ead4;
+  border: 1px solid #bcad8b;
+  border-radius: 19px;
+  outline: 0;
+  text-align: left;
+}
+.cabine-stage {
+  flex: 1 1 0;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #365447;
+  background-image: radial-gradient(ellipse at 50% 24%, #b6cba86e, #47695230 50%, #162c27a1),
+                    var(--wool-fibre);
+  background-size: auto, 190px;
+  background-blend-mode: normal, multiply;
+  border-bottom: 3px solid #b7a178;
+}
+.cabine-stage::before, .cabine-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.cabine-stage::before {
+  inset: 5% 6%;
+  border: 1px dashed #e2d5a28a;
+  border-radius: 48% 48% 17px 17px / 34% 34% 17px 17px;
+  background: linear-gradient(110deg, #f8edc511, #203b3208 70%);
+  box-shadow: 0 0 0 4px #203c3235, inset 0 0 22px #1d382d3d;
+}
+.cabine-stage::after {
+  inset: auto 17% 8%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #12291ec4, #1d362c5c 48%, transparent 72%);
+}
+.textile-ui .fitting-room .avatar-stage {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: calc(100% - 24px);
+  height: 100%;
+  max-height: 420px;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: 0;
+}
+.textile-ui .fitting-room .avatar-stage > .felt-avatar {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: auto;
+  filter: drop-shadow(0 5px 4px #162c2c55);
+}
+.cabine-cycle {
+  position: absolute;
+  inset: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.fitting-room .cabine-cycle button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #b7b994;
+  border-radius: 18px;
+  color: #304c3d;
+  background-color: #f9f2da;
+  pointer-events: auto;
+}
+.fitting-room .cabine-cycle button:disabled { visibility: hidden; }
+.cabine-look, .cabine-identity, .cabine-shuffle {
+  flex: none;
+  min-width: 0;
+  margin-inline: 16px;
+}
+.fitting-room .cabine-look {
+  margin-block: 12px 0;
+  color: var(--cabine-ink);
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.fitting-room .cabine-identity { margin-block: 12px 0; }
+.fitting-room .cabine-shuffle { margin-block: 11px 15px; }
+.textile-ui .fitting-room .profile-controls {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+}
+.fitting-tools { flex: none; min-width: 0; }
+.fitting-catalog, .fitting-room #store-panel {
+  scrollbar-width: thin;
+  scrollbar-color: #939b7b #efe8d5;
+}
+.fitting-catalog {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 12px 7px 8px 3px;
+  scroll-padding: 7px;
+}
+.fitting-room .profile-bottom {
+  position: static;
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0;
+  padding: 11px var(--cabine-pad);
+  border-top: 1px dashed var(--cabine-thread);
+  background: #f4eddd;
+}
+.fitting-room .profile-bottom p {
+  margin: 0;
+  color: var(--cabine-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+}
+.fitting-room .profile-bottom .primary {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0;
+  padding: 9px 16px;
+  min-height: 44px;
+  width: auto;
+}
+.fitting-room > .notice, .cabine-form > .notice {
+  flex: none;
+  margin: 4px var(--cabine-pad);
+}
+
+.fitting-room .cabine-feedback {
+  margin: 4px 16px 0;
+  color: #595a46;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.cabine-feedback:empty { display: none; }
+.fitting-room .cabine-identity button, .fitting-room .cabine-shuffle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #bcad8b;
+  border-radius: 10px;
+  background-color: #faf4e5;
+  color: #3b503d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.fitting-room .cabine-shuffle { width: auto; }
+.cabine-identity svg { flex: none; }
+.cabine-name-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 3px;
+}
+.cabine-name-row input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 4px 7px;
+  border: 1px solid #b5a589;
+  border-radius: 8px;
+  color: var(--cabine-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.fitting-room .cabine-name-row button { width: 34px; padding: 0; }
+.fitting-tools {
+  display: grid;
+  gap: 9px;
+  padding: 0 2px 12px;
+  border-bottom: 1px dashed var(--cabine-thread);
+}
+.cabine-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #b7ad8e;
+  border-radius: 13px;
+  background: #fffaf0;
+  color: #626c54;
+  box-shadow: inset 0 2px 3px #574e3510;
+  cursor: text;
+}
+.cabine-search svg { flex: none; }
+.textile-ui .cabine-search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--cabine-ink);
+  font: inherit;
+  font-size: 15px;
+}
+.cabine-search input::placeholder { color: #6d6c5e; }
+.cabine-search:focus-within { outline: 2px solid #745780; outline-offset: 1px; }
+.textile-ui .cabine-search input:focus-visible { outline: 0; }
+.cabine-search button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+.cabine-families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.fitting-room .cabine-families button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1px solid #baae8f;
+  border-radius: 11px;
+  background-color: #f4ecd8;
+  color: #4b5141;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.fitting-room .cabine-families button[aria-pressed=true],
+.fitting-room .cabine-families button[aria-selected=true] {
+  border-color: #335844;
+  outline: 1px dashed #e2dab4a9;
+  outline-offset: -5px;
+  background-color: #42604c;
+  color: #fff9e8;
+}
+.cabine-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cabine-select { display: block; min-width: 0; max-width: 100%; }
+.cabine-select select {
+  max-width: 100%;
+  min-height: 38px;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid #bbad8e;
+  border-radius: 9px;
+  background-color: #faf5e8;
+  color: #43513e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.cabine-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 30px;
+  margin: 0 0 10px;
+}
+.fitting-room .cabine-results-head h3 {
+  margin: 0;
+  color: #3c503e;
+  font-size: clamp(18px, 1.65vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cabine-results-head button, .cabine-fit-note button, .cabine-empty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid #bbad8e;
+  border-radius: 9px;
+  background-color: #f6efdb;
+  color: #3f523b;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.cabine-fit-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 6px 9px;
+  border-left: 3px solid #9fa47b;
+  border-radius: 0 9px 9px 0;
+  background-color: #edead8;
+  color: #485440;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.cabine-fit-note button { flex: none; }
+.cabine-results-head h3 small { font-size: .72em; font-weight: 500; color: var(--cabine-muted); }
+.cabine-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  min-height: 130px;
+  padding: 14px;
+  border: 1px dashed var(--cabine-thread);
+  border-radius: 12px;
+  color: var(--cabine-muted);
+  text-align: center;
+}
+.cabine-empty p { margin: 0; }
+.cabine-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(103px, 100%), 1fr));
+  gap: 8px;
+}
+.fitting-room .cabine-swatches .cabine-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 6px;
+  border: 1px solid var(--cabine-thread);
+  border-radius: 10px;
+  background-color: var(--cabine-paper);
+  color: #3a503e;
+  font: inherit;
+  font-size: 12px;
+}
+.fitting-room .cabine-swatches .cabine-swatch.selected {
+  background-color: #e4ecd7;
+  outline: 2px solid #44674f;
+  outline-offset: -2px;
+}
+.cabine-swatch > i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background-image: linear-gradient(135deg, #fff5, #fff0 50%, #18221333), var(--wool-fibre);
+  background-blend-mode: normal, multiply;
+  background-size: auto, 110px;
+  border: 1px solid #42392340;
+  color: #263a29;
+}
+.cabine-cards .cabine-swatch > i {
+  grid-area: 1 / 1;
+  width: min(65%, 68px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.fitting-room .cabine-cards {
+  --card-art: clamp(98px, 15dvh, 144px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+  gap: 9px;
+  margin: 0;
+  align-items: stretch;
+}
+.textile-ui .fitting-room .cabine-cards > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--card-art) auto auto;
+  align-content: start;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 6px 7px 10px;
+  overflow: hidden;
+  border: 1px solid #c8ba99;
+  border-radius: 14px;
+  background-color: var(--cabine-paper);
+  color: var(--cabine-ink);
+}
+.textile-ui .fitting-room .cabine-cards > button.selected {
+  border-color: #44674f;
+  outline: 1px dashed #627b57;
+  outline-offset: -5px;
+  background-color: #e4ecd7;
+  box-shadow: inset 0 0 0 1px #44674f;
+}
+.textile-ui .fitting-room .cabine-cards > button.locked { background-color: #f2ecdd; }
+.textile-ui .fitting-room .cabine-cards > button > .felt-avatar {
+  grid-area: 1 / 1;
+  position: static;
+  width: 100%;
+  height: var(--card-art);
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+.textile-ui .fitting-room .cabine-cards > button > strong {
+  grid-area: 2 / 1;
+  min-height: 0;
+  color: #394b3d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.textile-ui .fitting-room .cabine-cards > button > small {
+  grid-area: 3 / 1;
+  min-height: 0;
+  margin: 0;
+  color: #615d4d;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.cabine-cards > button > svg:not(.felt-avatar) {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #40644d;
+  color: #fff9ea;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fitting-room .cabine-cards > button > .felt-avatar { transition: transform .18s ease-out; }
+  .fitting-room .cabine-cards > button:enabled:hover > .felt-avatar { transform: translateY(-2px); }
+}
+.textile-ui .fitting-room :is(button, select, input):focus-visible {
+  outline: 3px solid #785b85;
+  outline-offset: -3px;
+}
+.textile-ui .fitting-room .cabine-search input:focus-visible { outline: none; }
+.fitting-catalog:focus-visible { outline: 2px solid #785b85; outline-offset: -2px; }
+
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  .textile-ui .profile-backdrop:has(.fitting-room) {
+    padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right))
+             max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+  }
+  .textile-ui .fitting-room { --cabine-pad: 10px; height: 100%; border-radius: 17px; }
+  .fitting-room .fitting-header { gap: 5px; padding: 6px var(--cabine-pad); }
+  .fitting-room .fitting-header h2 { font-size: clamp(17px, 4.8vw, 22px); }
+  .fitting-room .atelier-main-tabs { padding: 2px; gap: 1px; border-radius: 11px; }
+  .fitting-room .atelier-main-tabs button { padding: 4px 7px; min-height: 34px; font-size: 11px; }
+  .fitting-room .close-modal { width: 34px; height: 36px; }
+  .fitting-room .profile-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .textile-ui .fitting-room .cabine-preview {
+    display: grid;
+    grid-template-columns: clamp(105px, 34%, 165px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 10px;
+    padding: 0 8px 0 0;
+    border-radius: 13px;
+  }
+  .fitting-room .cabine-stage {
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: stretch;
+    min-height: clamp(118px, 16dvh, 156px);
+    border: 0;
+    border-right: 2px solid #b7a178;
+  }
+  .textile-ui .fitting-room .avatar-stage { width: 100%; height: 100%; }
+  .fitting-room .cabine-cycle { inset: auto 2px 3px; }
+  .fitting-room .cabine-cycle button { width: 29px; height: 32px; }
+  .cabine-cycle svg { width: 17px; }
+  .fitting-room .cabine-preview > :not(.cabine-stage) { grid-column: 2; }
+  .fitting-room .cabine-look { margin: 6px 0 2px; font-size: 15px; }
+  .fitting-room .cabine-feedback { margin: 1px 0; font-size: 11px; }
+  .fitting-room .cabine-identity { margin: 2px 0; }
+  .fitting-room .cabine-shuffle { justify-self: start; width: auto; margin: 1px 0 5px; }
+  .fitting-room .cabine-identity button, .fitting-room .cabine-shuffle {
+    min-height: 34px; padding: 4px 7px; gap: 4px; font-size: 12px;
+  }
+  .fitting-room .cabine-name-row button { width: 29px; padding: 0; }
+  .cabine-name-row input { height: 34px; }
+  .fitting-tools { gap: 5px; padding: 0 1px 6px; }
+  .cabine-search { min-height: 38px; padding-inline: 9px; }
+  .textile-ui .cabine-search input { font-size: 16px; height: 36px; }
+  .cabine-families { gap: 4px; }
+  .fitting-room .cabine-families button { min-height: 38px; gap: 4px; font-size: 12px; }
+  .cabine-families button svg { width: 16px; }
+  .cabine-options { flex-wrap: nowrap; gap: 5px; }
+  .cabine-select { flex: 1 1 0; }
+  .cabine-select select { width: 100%; min-height: 34px; font-size: 12px; }
+  .fitting-catalog { padding: 7px 3px 6px; }
+  .cabine-results-head { gap: 3px; margin-bottom: 5px; }
+  .fitting-room .cabine-results-head h3 { font-size: 17px; }
+  .fitting-room .cabine-cards {
+    --card-art: clamp(94px, 14dvh, 135px);
+    grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+    gap: 7px;
+  }
+  .fitting-room .profile-bottom { padding: 6px var(--cabine-pad); gap: 6px; }
+  .fitting-room .profile-bottom .primary { min-height: 41px; padding-inline: 12px; font-size: 12px; }
+  .fitting-room .profile-bottom p { font-size: 10px; }
+}
+
+@media (min-width: 561px) and (max-height: 570px) and (orientation: landscape) {
+  .textile-ui .profile-backdrop:has(.fitting-room) { padding: 3px; }
+  .textile-ui .fitting-room { --cabine-pad: 8px; border-radius: 12px; }
+  .fitting-room .fitting-header { padding-block: 3px; }
+  .fitting-room .fitting-header h2 { font-size: 20px; }
+  .fitting-room .atelier-main-tabs button { min-height: 30px; }
+  .fitting-room .close-modal { height: 33px; width: 33px; }
+  .fitting-room .profile-editor-grid { grid-template-columns: minmax(160px, .7fr) minmax(0, 1.65fr); }
+  .fitting-tools { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 7px; padding-bottom: 5px; }
+  .cabine-search { grid-column: 1; min-height: 32px; padding-inline: 6px; }
+  .textile-ui .cabine-search input { font-size: 16px; height: 30px; }
+  .cabine-families { grid-column: 1 / -1; grid-row: 2; gap: 4px; }
+  .fitting-room .cabine-families button { min-height: 32px; font-size: 12px; }
+  .cabine-options { grid-row: 1; grid-column: 2; gap: 3px; }
+  .cabine-select { max-width: 105px; }
+  .cabine-select select { width: 100%; min-height: 32px; padding-inline: 2px; font-size: 11px; }
+  .fitting-room .cabine-look { margin: 5px 8px 0; font-size: 15px; }
+  .fitting-room .cabine-feedback { margin: 1px 8px; font-size: 10px; }
+  .fitting-room .cabine-identity { margin: 2px 8px; }
+  .fitting-room .cabine-shuffle { margin: 0 8px 4px; }
+  .fitting-room .cabine-shuffle, .fitting-room .cabine-identity button {
+    min-height: 28px; padding: 2px 5px; font-size: 11px;
+  }
+  .fitting-room .cabine-name-row input { height: 28px; }
+  .fitting-catalog { padding-top: 6px; }
+  .fitting-room .cabine-results-head { margin-bottom: 4px; }
+  .fitting-room .cabine-cards { --card-art: 94px; grid-template-columns: repeat(auto-fill, minmax(min(110px, 100%), 1fr)); }
+  .fitting-room .profile-bottom { padding-block: 3px; }
+  .fitting-room .profile-bottom .primary { min-height: 34px; padding: 4px 12px; }
+}
+
+@media (max-width: 560px) and (max-height: 525px) {
+  .textile-ui .fitting-room .cabine-preview {
+    grid-template-columns: minmax(86px, 28%) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 6px;
+  }
+  .fitting-room .cabine-stage { min-height: 78px; }
+  .fitting-room .cabine-preview > .cabine-look { grid-area: 1 / 2 / 2 / -1; margin-block: 4px 0; }
+  .fitting-room .cabine-preview > .cabine-identity { grid-area: 2 / 2; }
+  .fitting-room .cabine-preview > .cabine-shuffle { grid-area: 2 / 3; min-width: 37px; margin: 0; }
+  .fitting-room .cabine-preview > .cabine-feedback { grid-area: 3 / 2 / 4 / -1; }
+  .cabine-shuffle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fitting-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+  }
+  .cabine-search { grid-area: 1 / 1; }
+  .cabine-families { grid-area: 2 / 1 / 3 / -1; }
+  .cabine-options { grid-area: 1 / 2; }
+  .cabine-select { flex: initial; max-width: clamp(68px, 21vw, 100px); }
+  .cabine-select select { padding-inline: 3px; }
+  .textile-ui .fitting-room .cabine-cards > button {
+    grid-template-columns: minmax(40px, 35%) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    min-height: 72px;
+    padding: 4px;
+    gap: 2px 3px;
+  }
+  .textile-ui .fitting-room .cabine-cards > button > :is(.felt-avatar, i) {
+    grid-area: 1 / 1 / 3 / 2;
+    height: 60px;
+  }
+  .textile-ui .fitting-room .cabine-cards > button > strong { grid-area: 1 / 2; align-self: end; font-size: 12px; }
+  .textile-ui .fitting-room .cabine-cards > button > small { grid-area: 2 / 2; align-self: start; font-size: 10px; }
+}
+
+/* At keyboard height, allow the filters to move with the items. */
+@media (max-width: 560px) and (max-height: 430px) {
+  .fitting-room .cabine-stage { min-height: 76px; }
+  .fitting-room .cabine-identity button, .fitting-room .cabine-shuffle { min-height: 28px; }
+  .textile-ui .fitting-room .profile-controls { overflow: auto; overscroll-behavior: contain; }
+  .fitting-catalog { flex: none; overflow: visible; }
+}

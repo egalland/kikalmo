@@ -1,71 +1,283 @@
 import assert from 'node:assert/strict';
-import ts from 'typescript';
 import {readFileSync} from 'node:fs';
-import {cosmeticsURI} from './economy-modules.mjs';
-const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
-const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-const runtime=uri("export const jsx=(type,props)=>({type,props});export const jsxs=jsx;export const Fragment='fragment';");
-const profileURI=uri(compile(readFileSync('lib/profile.ts','utf8')));
-let source=compile(readFileSync('app/components/ProfileEditor.tsx','utf8')).replaceAll('"react/jsx-runtime"',JSON.stringify(runtime)).replace(/import \{[^}]+\} from 'react';/,"const useState=(v)=>globalThis.wardrobeTest.state(v),useRef=v=>({current:v}),useEffect=()=>{};").replace("'../../lib/profile'",JSON.stringify(profileURI)).replace("'../../lib/cosmetics'",JSON.stringify(cosmeticsURI)).replace("import Avatar from './Avatar';","const Avatar='avatar';").replace("import OutfitFavorites from './OutfitFavorites';","const OutfitFavorites='favorites';").replace("import CosmeticShop from './CosmeticShop';","const CosmeticShop='shop';").replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency';").replace(/import \{[^}]+\} from 'lucide-react';/,"const Bookmark='icon',LayoutGrid='icon',Palette='icon',Drama='icon',Smile='icon',Scissors='icon',Eye='icon',Droplet='icon',MessageCircle='icon',Glasses='icon',Shirt='icon',Crown='icon',Sparkles='icon',Layers='icon',ArrowRight='icon',Check='icon',LockKeyhole='icon',Shuffle='icon',X='icon';");
-source=source.replace("'../../lib/player-badges'",JSON.stringify(uri(compile(readFileSync('lib/player-badges.ts','utf8')))));
-const {default:Editor}=await import(uri(source)),{DEFAULT_AVATAR}=await import(profileURI);
-const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,...flatten(n.props?.children)]:[];
-const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
-const values=[],oldNow=Date.now;let cursor=0,tree;
-try{
- Date.now=()=>Date.parse('2026-11-02T12:00:00+01:00');
- globalThis.wardrobeTest={state(init){const i=cursor++;if(!(i in values))values[i]=init;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];}};
- const render=()=>{cursor=0;tree=Editor({initial:{version:1,name:'Test',avatar:DEFAULT_AVATAR},inRoom:false,onSave:async()=>{}});return flatten(tree);};
- render();values[2]={room:100,daily:10,owned:[11,39]};render();
- const cards=()=>flatten(tree).filter(n=>n.type==='button'&&n.props['aria-label']?.includes(' : '));
- const button=label=>flatten(tree).find(n=>n.type==='button'&&(text(n)===label||n.props['aria-label']===label));
- const future=()=>cards().find(n=>n.props['aria-label'].startsWith('Père Noël en cachemire :'));
- assert.equal(cards().length,1,'Only owned costumes shown initially');button('Tous').props.onClick();render();const costumeCount=cards().length;assert.ok(costumeCount>50);assert.equal(future().props.disabled,true);assert.ok(text(future()).includes('15 novembre'));
- const original=JSON.stringify(values[6]);future().props.onClick();assert.equal(JSON.stringify(values[6]),original);assert.equal(values[3],'avatar','Future lock never opens shop');
- button('Possédés').props.onClick();render();assert.equal(cards().length,1);assert.ok(cards().every(n=>!n.props.disabled));
- button('Non possédés').props.onClick();render();assert.equal(cards().length,costumeCount-1);assert.ok(cards().every(n=>n.props.className.includes('locked')));assert.equal(future().props.disabled,true);
- const badgeCostumes=(await import(cosmeticsURI)).BADGE_COSTUMES.filter(costume=>costume.badge!=='oeuf-365');
- assert.equal(badgeCostumes.length,8);
- for(const costume of badgeCostumes){
-  const card=cards().find(option=>option.props['aria-label'].startsWith(costume.name+' :'));
-  assert.ok(card?.props.disabled);
-  assert.doesNotMatch(text(card),/Hors saison|Boutique|Code cadeau/);
- }
- for(const [name,goal] of [
-  ['Le Peinard des salons','500 parties de Kikalmo terminées'],
-  ['Le Pisteur de voyelles','2\u202f000 bonnes réponses dans Kikalmo'],
-  ['Le Triomphateur','50 premières places au Mot du jour'],
- ]){
-  const card=cards().find(option=>option.props['aria-label'].startsWith(name+' :'));
-  assert.ok(card.props['aria-label'].includes('Diamant · '+goal));
-  assert.ok(text(card).includes(goal));
- }
- button('Tous').props.onClick();render();assert.equal(cards().length,costumeCount);
- Date.now=()=>Date.parse('2027-01-20T12:00:00+01:00');render();assert.ok(text(future()).includes('Hors saison'));assert.equal(future().props.disabled,true);
- values[2].owned.push(234);render();
- const exclusive=cards().find(n=>n.props['aria-label'].startsWith('Maître des paquets :'));exclusive.props.onClick();assert.equal(values[6].costume,234);
- values[2].owned.push(245);render();
- const peinard=cards().find(option=>option.props['aria-label']==='Le Peinard des salons : équiper');
- assert.equal(peinard.props.disabled,false);peinard.props.onClick();assert.equal(values[6].costume,245);
- const ownedPumpkin=cards().find(n=>n.props['aria-label'].startsWith('Citrouille des veillées :'));assert.equal(ownedPumpkin.props.disabled,false);ownedPumpkin.props.onClick();assert.equal(values[6].costume,39,'Previously purchased costume remains equipable outside the season');
- values[2]={room:0,daily:0,owned:[]};button('Possédés').props.onClick();render();assert.equal(cards().length,0);assert.ok(text(tree).includes('Aucun article possédé'));
- button('Tous').props.onClick();values[2]={room:0,daily:0,owned:[],catalogue:{90:{price:1,currency:'room',mode:'coupon',message:'À gagner au tournoi.'}}};render();const giftSkin=()=>cards().find(n=>n.props['aria-label'].startsWith('Phénix solaire :'));assert.equal(giftSkin().props.disabled,true);assert.ok(text(giftSkin()).includes('À gagner au tournoi.'));values[2].owned=[90];render();assert.equal(giftSkin().props.disabled,false);giftSkin().props.onClick();assert.equal(values[6].costume,90);
- // Collection choices must show the actual equipped costume and accessories, just like base choices.
- button('Tous').props.onClick();values[6]={...DEFAULT_AVATAR,costume:93,headwear:11,adornment:15,fabric:48,premiumHair:34};render();
- button('Yeux').props.onClick();render();
- const lagon=cards().find(n=>n.props['aria-label'].startsWith('Regards lagon :'));
- const lagonPreview=flatten(lagon).find(n=>n.type==='avatar');
- assert.deepEqual(lagonPreview.props.value,{...values[6],premiumEyes:36});
- assert.equal(lagonPreview.props.effectsMotion,true,'Runes must pulse even when sprite animation is disabled in collection cards');
- assert.equal(lagonPreview.props.animated,false);
- const baseEyes=flatten(tree).find(n=>n.type==='button'&&n.props.title==='Endormis');
- assert.equal(flatten(baseEyes).find(n=>n.type==='avatar').props.value.costume,93);
- assert.equal(flatten(tree).find(n=>n.props.role==='dialog').props.tabIndex,-1,'Dialog receives initial focus without opening a text keyboard');
- button('Tout').props.onClick();render();
- assert.ok(button('Miel')&&button('Sans costume')&&flatten(tree).some(n=>n.props?.title==='Endormis'));
- button('Favoris').props.onClick();render();assert.ok(flatten(tree).some(n=>n.type==='favorites'));assert.ok(!button('Possédés'));
- button('Couleurs').props.onClick();render();assert.ok(!button('Sans costume'));
- button('Lavande').props.onClick();render();assert.equal(button('Lavande').props['aria-pressed'],true);
- flatten(tree).find(n=>n.props?.type==='color').props.onChange({currentTarget:{value:'#217d75'}});render();assert.equal(values[6].color,'#217d75');
- console.log('Passed full wardrobe catalogue, upcoming/expired locks, three ownership filters, empty collections, no future purchase/equip and retained seasonal ownership.');
-}finally{Date.now=oldNow;delete globalThis.wardrobeTest;}
+import {createRequire} from 'node:module';
+import {test} from 'node:test';
+import ts from 'typescript';
+import {BADGE_COSTUMES} from '../lib/cosmetics.ts';
+import {DEFAULT_AVATAR} from '../lib/profile.ts';
+
+const editorURL = new URL('../app/components/ProfileEditor.tsx', import.meta.url);
+const requireFromEditor = createRequire(editorURL);
+const {outputText} = ts.transpileModule(readFileSync(editorURL, 'utf8'), {
+  compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX},
+});
+const loadEditor = new Function('require', 'exports', 'requestAnimationFrame', outputText);
+
+function nodes(element) {
+  if (Array.isArray(element)) return element.flatMap(nodes);
+  return element?.props ? [element, ...nodes(element.props.children)] : [];
+}
+
+function text(element) {
+  if (Array.isArray(element)) return element.map(text).join('');
+  if (typeof element === 'boolean') return '';
+  return element?.props ? text(element.props.children) : String(element ?? '');
+}
+
+function wardrobe({avatar = DEFAULT_AVATAR, owned = [], ...props} = {}) {
+  const values = [];
+  let cursor = 0;
+  let elements;
+  let saved;
+  const hooks = {
+    useState(initial) {
+      const index = cursor++;
+      if (!(index in values)) values[index] = typeof initial === 'function' ? initial() : initial;
+      return [values[index], update => {
+        values[index] = typeof update === 'function' ? update(values[index]) : update;
+      }];
+    },
+    useRef(initial) {
+      const index = cursor++;
+      return values[index] ??= {current: initial};
+    },
+    useEffect() {},
+  };
+  const stubs = {
+    react: hooks,
+    './Avatar': {default: 'avatar'},
+    './CosmeticShop': {default: 'shop'},
+    './OutfitFavorites': {default: 'favorites'},
+    './Currency': {CurrencyAmount: 'currency'},
+  };
+  const exports = {};
+  loadEditor(id => stubs[id] ?? requireFromEditor(id.startsWith('../../lib/') ? id + '.ts' : id), exports, fn => fn());
+  function render() {
+    cursor = 0;
+    elements = nodes(exports.default({
+      initial: {version: 1, name: 'Mes Mailles', avatar},
+      inRoom: false,
+      accountRevision: 7,
+      onSave: async (profile, revision) => { saved = {profile, revision}; },
+      ...props,
+    }));
+  }
+  function find(predicate, message) {
+    const node = elements.find(predicate);
+    assert.ok(node, message);
+    return node;
+  }
+  function button(label) {
+    return find(node => node.type === 'button' && (node.props['aria-label'] === label || text(node).trim() === label), label);
+  }
+  function click(label) {
+    const node = button(label);
+    assert.ok(!node.props.disabled, label);
+    node.props.onClick();
+    render();
+  }
+  function input(node, value) {
+    node.props.onChange({currentTarget: {value}, target: {value}});
+    render();
+  }
+  function select(label, value) {
+    input(find(node => node.type === 'select' && node.props['aria-label'] === label, label), value);
+  }
+  function wallet(owned, catalogue) {
+    find(node => node.type === 'shop', 'Boutique').props.onWallet({room: 100, daily: 10, owned, catalogue});
+    render();
+  }
+  function cards() {
+    return elements.filter(node => node.type === 'button' && node.props['aria-label']?.includes(' : '));
+  }
+  function card(name) {
+    const node = cards().find(node => node.props['aria-label'].startsWith(name + ' :'));
+    assert.ok(node, name);
+    return node;
+  }
+  function preview() {
+    return find(node => node.type === 'avatar' && node.props.label, 'Personnage en cabine').props.value;
+  }
+  function search(query) {
+    input(find(node => node.type === 'input' && node.props.type === 'search', 'Recherche'), query);
+  }
+  async function save() {
+    await find(node => node.type === 'form', 'Enregistrement').props.onSubmit({preventDefault() {}});
+    render();
+    return saved;
+  }
+  render();
+  if (!props.quickStart) wallet(owned);
+  return {find, button, click, input, select, wallet, cards, card, preview, search, save, render,
+    allText: () => text(elements[0]),
+    has: predicate => elements.some(predicate),
+  };
+}
+
+test('la cabine conserve les droits de la collection, les dates saisonnières et les critères des badges', t => {
+  const now = t.mock.method(Date, 'now', () => Date.parse('2026-11-02T12:00:00+01:00'));
+  const ui = wardrobe({owned: [11, 39]});
+  assert.equal(ui.cards().length, 1, 'Seul le costume possédé est proposé à l’ouverture.');
+  ui.select('Possession', 'all');
+  const allCount = ui.cards().length;
+  assert.ok(allCount > 50);
+  const santa = () => ui.card('Père Noël en cachemire');
+  assert.equal(santa().props.disabled, true);
+  assert.match(text(santa()), /15 novembre/);
+  const before = ui.preview();
+  santa().props.onClick();
+  ui.render();
+  assert.deepEqual(ui.preview(), before);
+  assert.equal(ui.find(n => n.type === 'shop').props.visible, false);
+
+  ui.select('Possession', 'owned');
+  assert.equal(ui.cards().length, 1);
+  assert.ok(ui.cards().every(n => !n.props.disabled));
+  ui.select('Possession', 'unowned');
+  assert.equal(ui.cards().length, allCount - 1);
+  assert.ok(ui.cards().every(n => n.props.className.includes('locked')));
+
+  const rewards = BADGE_COSTUMES.filter(costume => costume.badge !== 'oeuf-365');
+  assert.equal(rewards.length, 8);
+  for (const reward of rewards) {
+    const node = ui.card(reward.name);
+    assert.equal(node.props.disabled, true);
+    assert.doesNotMatch(text(node), /Hors saison|Boutique|Code cadeau/);
+  }
+  for (const [name, goal] of [
+    ['Le Peinard des salons', '500 parties de Kikalmo terminées'],
+    ['Le Pisteur de voyelles', '2\u202f000 bonnes réponses dans Kikalmo'],
+    ['Le Triomphateur', '50 premières places au Mot du jour'],
+  ]) {
+    const node = ui.card(name);
+    assert.ok(node.props['aria-label'].includes('Diamant · ' + goal));
+    assert.ok(text(node).includes(goal));
+  }
+
+  ui.select('Possession', 'all');
+  now.mock.mockImplementation(() => Date.parse('2027-01-20T12:00:00+01:00'));
+  ui.render();
+  assert.equal(santa().props.disabled, true);
+  assert.match(text(santa()), /Hors saison/);
+  ui.wallet([39, 234, 245]);
+  for (const [name, id] of [
+    ['Maître des paquets', 234], ['Le Peinard des salons', 245], ['Citrouille des veillées', 39],
+  ]) {
+    ui.click(name + ' : équiper');
+    assert.equal(ui.preview().costume, id);
+  }
+  ui.wallet([]);
+  ui.select('Possession', 'owned');
+  assert.equal(ui.cards().length, 0);
+  assert.match(ui.allText(), /Aucun article possédé/);
+
+  ui.select('Possession', 'all');
+  ui.wallet([], {90: {price: 1, currency: 'room', mode: 'coupon', message: 'À gagner au tournoi.'}});
+  assert.equal(ui.card('Phénix solaire').props.disabled, true);
+  assert.match(text(ui.card('Phénix solaire')), /À gagner au tournoi/);
+  ui.wallet([90]);
+  ui.click('Phénix solaire : équiper');
+  assert.equal(ui.preview().costume, 90);
+});
+
+test('la recherche traverse les familles et respecte la possession, les accents et la casse', () => {
+  const ui = wardrobe({owned: [1, 39]});
+  ui.click('Visage');
+  ui.search('BERET');
+  assert.deepEqual(ui.cards().map(n => n.props['aria-label']), ['Béret framboise : équiper']);
+  ui.select('Possession', 'all');
+  assert.equal(ui.cards().length, 2);
+  assert.ok(ui.card('Béret océan'));
+  ui.click('Béret framboise : équiper');
+  assert.equal(ui.preview().headwear, 1);
+  ui.select('Possession', 'unowned');
+  const node = ui.card('Béret océan');
+  node.props.onClick();
+  ui.render();
+  const shop = ui.find(n => n.type === 'shop');
+  assert.equal(shop.props.focusId, 2);
+  assert.equal(shop.props.visible, true);
+  assert.equal(shop.props.avatar.headwear, 1, 'L’ouverture de la boutique ne modifie pas la tenue.');
+  shop.props.onCharacter();
+  ui.render();
+  ui.search('zxq-introuvable');
+  assert.equal(ui.cards().length, 0);
+  ui.search('');
+  assert.equal(ui.button('Visage').props['aria-pressed'], true);
+});
+
+test('les vignettes montrent le trait choisi et le miroir garde la tenue entière', () => {
+  const avatar = {...DEFAULT_AVATAR, costume: 93, headwear: 11, adornment: 15, fabric: 48, premiumHair: 34};
+  const ui = wardrobe({avatar, owned: [93, 11, 15, 48, 34]});
+  assert.equal(ui.find(n => n.props.role === 'dialog').props.tabIndex, -1);
+  ui.click('Visage');
+  ui.select('Catégorie', 'eyes');
+  ui.select('Possession', 'all');
+  const lagon = nodes(ui.card('Regards lagon')).find(n => n.type === 'avatar');
+  assert.deepEqual(lagon.props.value, {...avatar, premiumEyes: 36});
+  assert.equal(lagon.props.effectsMotion, true);
+  assert.equal(lagon.props.animated, false);
+  const sleepy = ui.find(n => n.type === 'button' && n.props.title === 'Endormis');
+  assert.equal(nodes(sleepy).find(n => n.type === 'avatar').props.value.costume, 93);
+  assert.deepEqual(ui.preview(), avatar);
+  ui.select('Catégorie', 'hair');
+  const curl = ui.find(n => n.type === 'button' && n.props.title === 'Mèche rousse');
+  const hairPreview = nodes(curl).find(n => n.type === 'avatar').props.value;
+  assert.equal(hairPreview.costume, undefined);
+  assert.equal(hairPreview.headwear, undefined);
+  assert.deepEqual(ui.preview(), avatar);
+  ui.click('Favoris');
+  assert.ok(ui.has(n => n.type === 'favorites'));
+  assert.ok(!ui.has(n => n.type === 'select' && n.props['aria-label'] === 'Possession'));
+  ui.click('Matières');
+  ui.click('Lavande');
+  assert.equal(ui.button('Lavande').props['aria-pressed'], true);
+  ui.input(ui.find(n => n.props.type === 'color'), '#217d75');
+  assert.equal(ui.preview().color, '#217d75');
+  assert.equal(ui.preview().costume, 93);
+});
+
+test('le défilé en cabine essaye les costumes possédés et enregistre le pseudo choisi', async () => {
+  const ui = wardrobe({owned: [11, 39, 245]});
+  ui.click('Modifier le pseudo de Mes Mailles');
+  ui.input(ui.find(n => n.props.autoComplete === 'nickname'), 'La Marmotte');
+  ui.click('Valider le pseudo');
+  const visited = [];
+  for (let i = 0; i < 3; i++) {
+    ui.click('Costume suivant');
+    visited.push(ui.preview().costume);
+  }
+  assert.deepEqual(new Set(visited), new Set([39, 245, undefined]));
+  ui.click('Costume précédent');
+  assert.equal(ui.preview().costume, visited[1]);
+  ui.click('Mélanger les traits');
+  assert.equal(ui.preview().costume, visited[1]);
+  assert.ok(ui.button('Modifier le pseudo de La Marmotte'));
+  const saved = await ui.save();
+  assert.equal(saved.profile.name, 'La Marmotte');
+  assert.deepEqual(saved.profile.avatar, ui.preview());
+  assert.equal(saved.revision, 7);
+});
+
+test('un joueur qui personnalise son profil avant la partie peut revenir sur ses choix', () => {
+  let cancelled = 0;
+  const ui = wardrobe({initial: null, accountRevision: undefined, quickStart: true, quiz: true, onCancel: () => { cancelled++; }});
+  ui.input(ui.find(n => n.props.autoComplete === 'nickname'), 'Mousse');
+  ui.click('Personnaliser davantage');
+  ui.wallet([]);
+  assert.equal(ui.cards().length, 0);
+  ui.click('Essayer les vêtements de base');
+  assert.equal(ui.find(n => n.props['aria-label'] === 'Catégorie').props.value, 'outfit');
+  assert.equal(ui.find(n => n.props['aria-label'] === 'Possession').props.value, 'owned');
+  ui.click('Pull sauge');
+  assert.equal(ui.preview().outfit, 1);
+  assert.equal(ui.preview().costume, undefined);
+  assert.equal(ui.find(n => n.props.title === 'Pull sauge').props['aria-pressed'], true);
+  ui.click('Tenues');
+  ui.wallet([39]);
+  ui.click('Citrouille des veillées : équiper');
+  assert.equal(ui.preview().costume, 39);
+  assert.ok(ui.button('Modifier le pseudo de Mousse'));
+  ui.click('Annuler les modifications');
+  assert.equal(cancelled, 1);
+});
