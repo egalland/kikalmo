@@ -6,10 +6,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
 const require = createRequire(import.meta.url);
-const cosmeticExports={};
-new Function('exports',ts.transpileModule(readFileSync('lib/cosmetics.ts','utf8'),{
- compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
-}).outputText)(cosmeticExports);
+function loadCatalog(file){
+  const exports={};
+  new Function('exports',ts.transpileModule(readFileSync(file,'utf8'),{
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
+  }).outputText)(exports);
+  return exports;
+}
+const cosmetics=loadCatalog('lib/cosmetics.ts'),badges=loadCatalog('lib/player-badges.ts');
 const path = 'app/components/NotificationInbox.tsx';
 const source = ts.transpileModule(readFileSync(path, 'utf8'), {
   fileName: path,
@@ -44,8 +48,8 @@ function mount(responses, onBack) {
     react: hooks,
     './AccountProvider': {useAccount: () => ({ready:true, scope:'test-player'})},
     './Currency': {CurrencyIcon: () => null},
-    '../../lib/player-badges': {BADGES:[{id:'cinema',title:'Salle obscure',levels:[10,30,75,150]},{id:'habitue',title:'Habitué des salons',levels:[5,25,100,250,500]}],TIERS:['Bronze','Argent','Or','Platine','Diamant']},
-    '../../lib/cosmetics': cosmeticExports,
+    '../../lib/player-badges': badges,
+    '../../lib/cosmetics': cosmetics,
     '../notifications/notifications.css': {},
   };
   const listeners = {addEventListener() {}, removeEventListener() {}};
@@ -87,14 +91,21 @@ const view = 'test-session-view';
 const feed = items => Response.json({view, items, unreadCount:items.filter(item => !item.read).length});
 const posts = ui => ui.calls.filter(call => call.method === 'POST');
 
-test('only the unlocking badge tier announces the costume and links to the wardrobe', async () => {
-  const reward={id:'badge:habitue:4',kind:'badge_reward',badgeId:'habitue',tier:4,currency:'room',amount:20,createdAt,read:false};
-  const ui=mount([feed([reward,{...reward,id:'badge:habitue:5',tier:5}])]);
-  ui.html();await ui.flush();
-  const cards=ui.html().split('<li class="notification-card').slice(1);
-  assert.match(cards[0],/Costume débloqué · Le Peinard des salons/);
-  assert.match(cards[0],/href="\/\?character"/);
-  assert.doesNotMatch(cards[1],/Costume débloqué|Voir mon vestiaire/);
+test('diamond costumes appear on the actual award even when it came from the former platinum tier', async () => {
+  for(const [badgeId,costumeId,name] of [['habitue',245,'Le Peinard des salons'],['chasseur',246,'Le Pisteur de voyelles'],['premiere-marche',247,'Le Triomphateur']])for(const unlockTier of [4,5]){
+    const rewards=[4,5].map(tier=>({id:'badge:'+badgeId+':'+tier,kind:'badge_reward',badgeId,tier,currency:'room',amount:20,createdAt,read:false,costumeIds:tier===unlockTier?[costumeId]:[]}));
+    const ui=mount([feed(rewards)]);
+    ui.html();await ui.flush();
+    const cards=ui.html().split('<li class="notification-card').slice(1);
+    assert.equal(cards.length,2);
+    for (const [index,card] of cards.entries()){
+      assert.ok(card.includes(badges.BADGES.find(b=>b.id===badgeId).title+' · '+badges.TIERS[rewards[index].tier-1]));
+      if(rewards[index].tier===unlockTier){
+        assert.ok(card.includes('Costume débloqué · '+name));
+        assert.match(card,/href="\/\?character"/);
+      }else assert.doesNotMatch(card,/Costume débloqué|Voir mon vestiaire/);
+    }
+  }
 });
 
 test('grouped settlement displays each reward day and amount, and reading does not resolve an invitation', async () => {

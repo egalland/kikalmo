@@ -52,7 +52,7 @@ test('Le vestiaire réconcilie les paliers historiques et les collections en cas
  const {sql,db}=database();
  const player=crypto.randomUUID(),now=Date.now();
  const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
- for(const [id,tier] of [['habitue',4],['quiz',1],['cinema',1],['world',1]]){
+ for(const [id,tier] of [['habitue',5],['quiz',1],['cinema',1],['world',1]]){
   for(let step=1;step<=tier;step++)insert.run('badge:v1:'+player+':'+id+':'+step,player,'room',20,null,now-30000);
  }
  for(const item of [1,2,3,4])insert.run('purchase:'+player+':'+item,player,'room',-1,item,now-30000);
@@ -73,23 +73,51 @@ test('Le vestiaire réconcilie les paliers historiques et les collections en cas
 test('Les huit costumes sont rétroactifs, cumulatifs et réservés à leur propriétaire',async()=>{
  const {sql,db}=database(),player=crypto.randomUUID(),other=crypto.randomUUID(),now=Date.now();
  const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
- for(const [id,max] of [['collection-ecussons',5],['habitue',4],['chasseur',4],['premiere-marche',4]]){
+ for(const [id,max] of [['collection-ecussons',5],['habitue',5],['chasseur',5],['premiere-marche',5]]){
   for(let step=1;step<=max;step++)insert.run('badge:v1:'+player+':'+id+':'+step,player,id==='premiere-marche'?'daily':'room',20,null,now-5000);
  }
  const ids=[240,241,242,243,244,245,246,247];
  assert.equal((await ownedAppearance(db,player,{costume:244})).costume,244);
  assert.equal(await allowedCosmetic(db,other,244),undefined);
- const expected={room:260,daily:80,owned:ids};
+ const expected={room:300,daily:100,owned:ids};
  const wallets=await Promise.all([wallet(db,player),wallet(db,player)]);
  assert.deepEqual(wallets,[expected,expected]);
  for(const id of ids)assert.equal((await ownedAppearance(db,player,{costume:id})).costume,id);
+});
+
+test('Les anciens propriétaires du platine gardent leur premier reçu en passant au diamant',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ const receiptRows=sql.prepare('SELECT id,item,created_at FROM economy_ledger WHERE player=? AND item IS NOT NULL ORDER BY item');
+ const badges=[['habitue',245,'room'],['chasseur',246,'room'],['premiere-marche',247,'daily']];
+ for(const [badge,item,currency] of badges){
+  const prefix='badge:v1:'+player+':'+badge+':';
+  for(let tier=1;tier<=4;tier++)insert.run(prefix+tier,player,currency,20,null,now-2000);
+  insert.run('badge-costume:'+prefix+'4:'+item,player,currency,0,item,now-1000);
+ }
+ const original=receiptRows.all(player);
+ assert.deepEqual((await wallet(db,player)).owned,[245,246,247]);
+ for(const [badge,item,currency] of badges){
+  assert.equal((await ownedAppearance(db,player,{costume:item})).costume,item);
+  insert.run('badge:v1:'+player+':'+badge+':5',player,currency,20,null,now);
+ }
+ await Promise.all([wallet(db,player),wallet(db,player)]);
+ assert.deepEqual(receiptRows.all(player),original);
 });
 
 test('Le GET du vestiaire ouvre les récompenses depuis les parties archivées sans visite du profil',async()=>{
  const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
  const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
  const recap=JSON.stringify({rounds:Array.from({length:4},(_,i)=>({round:i+1,solved:true}))});
- for(let i=0;i<249;i++)match.run(player,'cinema','old-'+i,now-i,2,50,recap);
+ function matches(from,to){for(let i=from;i<to;i++)match.run(player,'cinema','old-'+i,now-i,2,50,recap);}
+ const daily=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'daily',5,NULL,?)");
+ function dailyWins(from,to){
+  for(let i=from;i<to;i++){
+   const day=new Date(now-(i+1)*86400000).toISOString().slice(0,10);
+   daily.run('daily:'+day+':'+player,player,now);
+  }
+ }
+ matches(0,250);dailyWins(0,25);
  // Exercise the HTTP entry point with the real economy, showcase and guest identity modules.
  const identity=load('lib/account-identity.ts');
  const gifts=load('lib/gifts.ts',{"'./cosmetics'":JSON.stringify(cosmeticsURI)});
@@ -108,13 +136,18 @@ test('Le GET du vestiaire ouvre les récompenses depuis les parties archivées s
   };
   await get();
   assert.equal(sql.prepare('SELECT count(*) AS n FROM badge_reward_checks').get().n,0);
-  const early=await get('sv_player='+player);
-  assert.ok(!early.owned.includes(245)&&!early.owned.includes(246));
-  match.run(player,'cinema','last',now+1,2,50,recap);
-  const earned=await get('sv_player='+player);
-  assert.ok(earned.owned.includes(245)&&earned.owned.includes(246));
-  assert.ok(!earned.owned.includes(247));
-  assert.deepEqual((await get('sv_player='+player)).owned,earned.owned);
+  const costumes=async()=>(await get('sv_player='+player)).owned.filter(id=>[245,246,247].includes(id));
+  assert.deepEqual(await costumes(),[],'Le platine à 250 parties, 1 000 réponses, 25 victoires ne donne aucune des trois tenues');
+  matches(250,499);dailyWins(25,49);
+  assert.deepEqual(await costumes(),[],'499 parties, 1 996 réponses, 49 victoires');
+  match.run(player,'cinema','500',now+1,2,0,'{}');
+  assert.deepEqual(await costumes(),[245],'500 parties');
+  match.run(player,'cinema','501',now+2,2,50,recap);
+  assert.deepEqual(await costumes(),[245,246],'2 000 réponses');
+  dailyWins(49,50);
+  await refreshBadgeRewards(db,player,now+16*60000);
+  assert.deepEqual(await costumes(),[245,246,247],'50 premières places au classement final');
+  assert.deepEqual(await costumes(),[245,246,247]);
  }finally{delete globalThis.wardrobeRouteDB;}
 });
 

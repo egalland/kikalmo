@@ -31,7 +31,15 @@ try{
   assert.ok(card?.props.disabled);
   assert.doesNotMatch(text(card),/Hors saison|Boutique|Code cadeau/);
  }
- assert.match(text(cards().find(option=>option.props['aria-label'].startsWith('Le Peinard des salons :'))),/250 parties de Kikalmo terminées/);
+ for(const [name,goal] of [
+  ['Le Peinard des salons','500 parties de Kikalmo terminées'],
+  ['Le Pisteur de voyelles','2\u202f000 bonnes réponses dans Kikalmo'],
+  ['Le Triomphateur','50 premières places au Mot du jour'],
+ ]){
+  const card=cards().find(option=>option.props['aria-label'].startsWith(name+' :'));
+  assert.ok(card.props['aria-label'].includes('Diamant · '+goal));
+  assert.ok(text(card).includes(goal));
+ }
  button('Tous').props.onClick();render();assert.equal(cards().length,costumeCount);
  Date.now=()=>Date.parse('2027-01-20T12:00:00+01:00');render();assert.ok(text(future()).includes('Hors saison'));assert.equal(future().props.disabled,true);
  values[2].owned.push(234);render();

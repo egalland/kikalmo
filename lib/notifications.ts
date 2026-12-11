@@ -7,7 +7,7 @@ type NotificationBase = { id: string; createdAt: number; read: boolean };
 export type NotificationItem = NotificationBase & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
-  | { kind: 'badge_reward'; badgeId: string; tier: number; currency: BadgeCurrency; amount: number }
+  | { kind: 'badge_reward'; badgeId: string; tier: number; currency: BadgeCurrency; amount: number; costumeIds: number[] }
 );
 export type NotificationFeed = { view: string | null; items: NotificationItem[]; unreadCount: number };
 
@@ -17,7 +17,7 @@ export const notificationView = (player: string) => playerHash('notification-vie
 type EventRow = Omit<NotificationBase, 'read'> & { isRead: number } & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
-  | { kind: 'badge_reward'; day: null; stars: number; currency: BadgeCurrency }
+  | { kind: 'badge_reward'; day: null; stars: number; currency: BadgeCurrency; costumes: string }
 );
 
 const rewardHistoryDays = 90;
@@ -92,14 +92,24 @@ export async function notificationFeed(db: D1Database, player?: string, now = Da
   if (!player) return { view: null, items: [], unreadCount: 0 };
   const params = eventParams(player, now);
   await settleIfNeeded(db, player, params[2], now);
+  const grantPrefix='badge-costume:badge:v1:'+player+':';
+  // The original costume receipt survives changes to the required tier. Only the full
+  // feed needs it. Each badge looks up its small range in the (player,currency,id) index.
   const rows = await db.prepare(`${visibleEvents}
-    SELECT e.*, r.notification_id IS NOT NULL AS isRead ${receiptJoin}
-    ORDER BY e.createdAt DESC, e.id DESC`).bind(...params).all<EventRow>();
+    SELECT e.*, r.notification_id IS NOT NULL AS isRead,
+      CASE WHEN e.kind='badge_reward' THEN (
+        SELECT json_group_array(g.item) FROM economy_ledger g
+        WHERE g.player=v.player AND g.currency=e.currency
+          AND g.id>=?||substr(e.id,7)||':' AND g.id<?||substr(e.id,7)||';'
+          AND g.delta=0 AND g.item IS NOT NULL
+      ) END AS costumes
+    ${receiptJoin}
+    ORDER BY e.createdAt DESC, e.id DESC`).bind(...params,grantPrefix,grantPrefix).all<EventRow>();
   const items: NotificationItem[] = rows.results.map(row => {
     const base = { id: row.id, createdAt: row.createdAt, read: !!row.isRead };
     if (row.kind === 'badge_reward') {
       const [,badgeId,tier]=row.id.split(':');
-      return { ...base, kind: row.kind, badgeId, tier:Number(tier), currency:row.currency, amount:row.stars };
+      return { ...base, kind: row.kind, badgeId, tier:Number(tier), currency:row.currency, amount:row.stars, costumeIds:JSON.parse(row.costumes) as number[] };
     }
     return row.kind === 'friend_request'
       ? { ...base, kind: row.kind, code: row.code, name: row.name }

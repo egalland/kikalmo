@@ -16,9 +16,9 @@ export const BADGE_COSTUMES=[
  {id:242,name:'Chevalier d’or',kind:'costume',asset:'collector-knight-gold',color:'#926b1e',currency:'room',price:0,badge:'collection-ecussons',tier:3},
  {id:243,name:'Chevalier de platine',kind:'costume',asset:'collector-knight-platinum',color:'#817397',currency:'room',price:0,badge:'collection-ecussons',tier:4},
  {id:244,name:'Chevalier de diamant',kind:'costume',asset:'collector-knight-diamond',color:'#46788a',currency:'room',price:0,badge:'collection-ecussons',tier:5},
- {id:245,name:'Le Peinard des salons',kind:'costume',asset:'lounge-slacker',color:'#8c7155',currency:'room',price:0,badge:'habitue',tier:4},
- {id:246,name:'Le Pisteur de voyelles',kind:'costume',asset:'vowel-tracker',color:'#945b2b',currency:'room',price:0,badge:'chasseur',tier:4},
- {id:247,name:'Le Triomphateur',kind:'costume',asset:'laureate',color:'#894f66',currency:'daily',price:0,badge:'premiere-marche',tier:4},
+ {id:245,name:'Le Peinard des salons',kind:'costume',asset:'lounge-slacker',color:'#8c7155',currency:'room',price:0,badge:'habitue',tier:5},
+ {id:246,name:'Le Pisteur de voyelles',kind:'costume',asset:'vowel-tracker',color:'#945b2b',currency:'room',price:0,badge:'chasseur',tier:5},
+ {id:247,name:'Le Triomphateur',kind:'costume',asset:'laureate',color:'#894f66',currency:'daily',price:0,badge:'premiere-marche',tier:5},
 ] as const;
 export const isBadgeCostume=(id:number)=>BADGE_COSTUMES.some(costume=>costume.id===id);
 export const isDaily365Costume=(id:number)=>DAILY_365_COSTUMES.some(costume=>costume.id===id);

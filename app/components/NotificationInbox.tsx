@@ -32,7 +32,7 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   const badge=item.kind==='badge_reward'?BADGES.find(entry=>entry.id===item.badgeId):undefined;
   const badgeLabel=badge?.title??'Écusson';
   const tierLabel=item.kind==='badge_reward'&&badge?.levels.length!==1?TIERS[item.tier-1]:undefined;
-  const costumes=item.kind==='badge_reward'?BADGE_COSTUMES.filter(costume=>costume.badge===item.badgeId&&costume.tier===item.tier):[];
+  const costumes=item.kind==='badge_reward'?BADGE_COSTUMES.filter(costume=>item.costumeIds?.includes(costume.id)):[];
   const readLabel=isFriend?'Marquer comme lue la demande de '+item.name
     :item.kind==='daily_reward'?'Marquer comme lue la récompense du '+challengeDate.format(new Date(item.day+'T12:00:00Z'))
       :'Marquer comme lu le badge '+badgeLabel;

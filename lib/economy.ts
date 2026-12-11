@@ -44,8 +44,10 @@ export function grantBadgeCostumes(db:D1Database,player:string) {
    award.player,award.currency,0,json_extract(reward.value,'$.id'),award.created_at
   FROM json_each(?) AS reward JOIN economy_ledger AS award
    ON award.id='badge:v1:'||?||':'||json_extract(reward.value,'$.award')
-  WHERE award.player=? AND award.delta>0 AND award.item IS NULL`)
-  .bind(costumeGrants,player,player);
+  WHERE award.player=? AND award.delta>0 AND award.item IS NULL
+   AND json_extract(reward.value,'$.id') NOT IN
+    (SELECT item FROM economy_ledger WHERE player=? AND item IS NOT NULL)`)
+  .bind(costumeGrants,player,player,player);
 }
 
 async function restoreBadgeCostumes(db:D1Database,player:string){

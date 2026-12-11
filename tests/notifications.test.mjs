@@ -123,10 +123,29 @@ insertCredit.run('badge:v1:'+owner+':cinema:1',owner,'room',20,now);
 const badgeFeed=await feed(firstDevice);
 const badgeItems=badgeFeed.items.filter(item=>item.kind==='badge_reward');
 assert.deepEqual(badgeItems,[
- {id:'badge:sans-manquer:2',kind:'badge_reward',badgeId:'sans-manquer',tier:2,currency:'daily',amount:20,read:false,createdAt:now},
- {id:'badge:cinema:1',kind:'badge_reward',badgeId:'cinema',tier:1,currency:'room',amount:20,read:false,createdAt:now},
+ {id:'badge:sans-manquer:2',kind:'badge_reward',badgeId:'sans-manquer',tier:2,currency:'daily',amount:20,read:false,createdAt:now,costumeIds:[]},
+ {id:'badge:cinema:1',kind:'badge_reward',badgeId:'cinema',tier:1,currency:'room',amount:20,read:false,createdAt:now,costumeIds:[]},
 ]);
 assert.ok(!JSON.stringify(badgeFeed).includes(owner));
 assert.ok(!(await feed(peer)).items.some(item=>item.kind==='badge_reward'));
 assert.equal((await device(secondDevice)).unreadCount,2);
 assert.equal((await (await mark(secondDevice,badgeItems.map(item=>item.id))).json()).unreadCount,0);
+
+const insertCostume=sql.prepare('INSERT INTO economy_ledger (id,player,currency,delta,item,created_at) VALUES(?,?,?,0,?,?)');
+for (const [player,unlockTier] of [[owner,4],[peer,5]]){
+ for (const [badge,costume,currency] of [['habitue',245,'room'],['chasseur',246,'room'],['premiere-marche',247,'daily']]){
+  for (const tier of [4,5]){
+   const award='badge:v1:'+player+':'+badge+':'+tier;
+   insertCredit.run(award,player,currency,20,now);
+   if(tier===unlockTier)insertCostume.run('badge-costume:'+award+':'+costume,player,currency,costume,now);
+  }
+ }
+ const items=(await feed(player===owner?firstDevice:peer)).items;
+ for(const [badge,item] of [['habitue',245],['chasseur',246],['premiere-marche',247]])for(const tier of [4,5]){
+  assert.deepEqual(items.find(event=>event.id==='badge:'+badge+':'+tier).costumeIds,tier===unlockTier?[item]:[]);
+ }
+}
+const egg='badge:v1:'+owner+':oeuf-365:1';
+insertCredit.run(egg,owner,'daily',20,now);
+for(const id of [235,236])insertCostume.run('badge-costume:'+egg+':'+id,owner,'daily',id,now);
+assert.deepEqual((await feed(firstDevice)).items.find(item=>item.id==='badge:oeuf-365:1').costumeIds,[235,236]);
