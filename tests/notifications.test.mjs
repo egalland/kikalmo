@@ -15,11 +15,12 @@ const notificationsURI = uri(source('lib/notifications.ts')
  .replace("'./daily-ranking'",  JSON.stringify(rankingURI))
  .replace("'./economy'", JSON.stringify(economyURI)));
 const route = source('app/api/notifications/route.ts')
+ .replace("'../../../lib/request-guards'", JSON.stringify(uri(source('lib/request-guards.ts'))))
  .replace("import { env } from 'cloudflare:workers';", 'const env = {DB:globalThis.notificationTestDB};')
  .replace("'../../../lib/account-identity'", JSON.stringify(identityURI))
  .replace("'../../../lib/admin-auth'", JSON.stringify(uri(source('lib/admin-auth.ts'))))
  .replace("'../../../lib/notifications'", JSON.stringify(notificationsURI))
- .replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
+ .replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const checkRoomBadges=async()=>[],refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
 
 const sql = new DatabaseSync(':memory:');
 for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sql.exec(source('drizzle/' + file));
