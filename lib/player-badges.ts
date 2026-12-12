@@ -156,3 +156,17 @@ export function roomStats(matches:MatchOutcome[]):Map<string,RoomStats> {
  }
  return rooms;
 }
+
+
+// Only committed room records count. A null rank keeps unfinished games out of totals.
+export function liveMatch(room:string,state:Pick<import("./game").State,"game"|"matchRounds">,player:string,now:number):MatchOutcome|undefined {
+ const rounds=state.matchRounds?.[player];
+ if(!state.game||!rounds||!Object.values(rounds).some(r=>r.points>0))return;
+ const outcomes=Object.entries(rounds).sort(([a],[b])=>Number(a)-Number(b))
+  .map(([round,r])=>round+':'+Number(r.points>0)).join(',');
+ return {room,game:state.game,endedAt:now,rank:null,score:0,outcomes,current:0};
+}
+
+export function includeLive(matches:MatchOutcome[],live?:MatchOutcome){
+ return live&&!matches.some(m=>m.room===live.room&&m.game===live.game)?[...matches,live]:matches;
+}

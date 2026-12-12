@@ -48,12 +48,19 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
  });
  // The ledger is both the wallet credit and the notification source. The primary key prevents
  // duplicate payouts when two devices discover the same palier or replay a request.
- await db.batch([
+ const [inserted]=await db.batch([
   db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
    SELECT json_extract(value,'$.id'),?,json_extract(value,'$.currency'),json_extract(value,'$.amount'),NULL,?
-   FROM json_each(?)`).bind(player,now,JSON.stringify(awards)),
+   FROM json_each(?) RETURNING id`).bind(player,now,JSON.stringify(awards)),
   grantBadgeCostumes(db,player),
   db.prepare(`INSERT INTO badge_reward_checks(player,checked_at) VALUES(?,?)
    ON CONFLICT(player) DO UPDATE SET checked_at=max(checked_at,excluded.checked_at)`).bind(player,now),
  ]);
+ // Only the request that won the ledger insert should announce the unlock.
+ return (inserted?.results??[]).flatMap(row=>{
+  const [key,level]=String((row as {id:string}).id).slice(prefix.length).split(':');
+  const badge=badgeById.get(key as BadgeId),tier=Number(level);
+  if(!badge)return [];
+  return [{id:'badge:'+key+':'+level,title:badge.title,tier,levels:badge.levels.length,...badgeReward(badge,tier)}];
+ });
 }

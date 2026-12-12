@@ -1,10 +1,11 @@
+import type {State} from './game';
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {includeLive,liveMatch,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -160,7 +161,7 @@ function dailyParticipationTime(day:string|null|undefined) {
  return Number.isFinite(time)?time:Infinity;
 }
 
-async function results(db:D1Database,target:Target,now:number) {
+async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome) {
  const player=target.player, hash=await playerHash(player), today=dailyDay(now);
  const queries=[
 
@@ -223,7 +224,7 @@ async function results(db:D1Database,target:Target,now:number) {
  for (const {day,reward} of [...data[5] as Settled[],...settled]) {
   if(day<today&&reward>1) prizes.set(day,reward);
  }
- const stats=collectRooms(matches,data[3] as LegacyEvent[]);
+ const stats=collectRooms(includeLive(matches,live),data[3] as LegacyEvent[]);
  const rooms=[...stats.values()].sort((a,b)=>b.correct-a.correct||a.room.localeCompare(b.room));
  const wordResults=rooms.filter(row=>!row.room.startsWith('quiz-'));
  const quizResults=rooms.filter(row=>row.room.startsWith('quiz-')&&(row.games||row.rounds||row.correct));
@@ -275,6 +276,18 @@ async function results(db:D1Database,target:Target,now:number) {
 
 // The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
 // Paris date always prompts another check for rankings settled after midnight.
+export async function checkRoomBadges(db:D1Database,player:string,room:string,game:string){
+ const row=await db.prepare('SELECT state FROM rooms WHERE id=?').bind(room).first<{state:string}>();
+ if(!row)return [];
+ const state=JSON.parse(row.state) as State;
+ if(state.game!==game)return [];
+ const now=Date.now(),live=liveMatch(room,state,player,now);
+ if(!live&&!(state.phase==='podium'&&state.matchRounds?.[player]))return [];
+ const data=await results(db,{player,profile:await lookup(db,player)},now,live);
+ if(data.incomplete||!data.badges.some(b=>b.tier>(data.badgeHistory.get(b.id)?.size??0)))return [];
+ return creditBadgeRewards(db,player,data.badges,now);
+}
+
 export async function refreshBadgeRewards(db:D1Database,player:string,now=Date.now()) {
  const checked=await db.prepare('SELECT checked_at AS time FROM badge_reward_checks WHERE player=?')
   .bind(player).first<{time:number}>();

@@ -1,9 +1,11 @@
+import {ipWindowLimit,rateLimitResponse} from '../../../lib/request-guards';
 import { env } from 'cloudflare:workers';
 import { resolvePlayer, sessionToken } from '../../../lib/account-identity';
 import { privateHeaders, sameOrigin } from '../../../lib/admin-auth';
-import {refreshBadgeRewards,showcaseError} from '../../../lib/player-showcase';
+import {checkRoomBadges,refreshBadgeRewards,showcaseError} from '../../../lib/player-showcase';
 import { deviceNotificationSummary, notificationFeed, notificationSummary, notificationView, readNotifications } from '../../../lib/notifications';
 
+const limitChecks=ipWindowLimit(90);
 export const dynamic = 'force-dynamic';
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: privateHeaders });
 
@@ -34,7 +36,14 @@ export async function POST(request: Request) {
     const db = env.DB!;
     const player = await resolvePlayer(db, request);
     if (!player) return reply({ error: 'Votre session a changé. Rechargez les notifications.' }, 401);
-    const input = await request.json<{ action?: unknown; ids?: unknown; view?: unknown }>().catch(() => null);
+    const input = await request.json<{ action?: unknown; room?:unknown; game?:unknown; ids?: unknown; view?: unknown }>().catch(() => null);
+    if(input?.action==='room-badges'){
+      if(limitChecks(request,Date.now()))return rateLimitResponse();
+      if(typeof input.room!=='string'||typeof input.game!=='string'||input.room.length>100||input.game.length>128)
+        return reply({error:'Partie invalide.'},400);
+      const awards=await checkRoomBadges(db,player,input.room,input.game);
+      return reply({awards,view:awards.length?await notificationView(player):null});
+    }
     if (input?.action !== 'read' || !Array.isArray(input.ids) || input.ids.length > 512 ||
         !input.ids.every((id: unknown) => typeof id === 'string' && id.length > 0 && id.length <= 64)) {
       return reply({ error: 'Sélection de notifications invalide.' }, 400);
