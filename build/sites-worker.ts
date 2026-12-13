@@ -2,6 +2,7 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { SITE_ORIGIN } from "../lib/seo";
+import { profileRedirect } from "../lib/profile-redirect";
 
 const policy = [
   "default-src 'self'",
@@ -37,11 +38,12 @@ function secureResponse(response: Response) {
 
 export default {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
-    // Keep the original Sites address available for players recovering a guest profile.
     const url = new URL(request.url);
     if (url.hostname === "www.kikalmo.fr") {
       return secureResponse(Response.redirect(SITE_ORIGIN + url.pathname + url.search, 308));
     }
+    const redirect = await profileRedirect(request, env.DB);
+    if (redirect) return secureResponse(redirect);
 
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and

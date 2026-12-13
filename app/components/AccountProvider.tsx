@@ -3,7 +3,7 @@ import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useRef,us
 import {GUEST_OUTFITS_PREFIX,guestOutfits} from '../../lib/favorite-outfits';
 import {syncGuestAppearance} from '../../lib/maille-guest';
 import {PROFILE_KEY,parseProfile,DEFAULT_AVATAR,randomName,type Profile} from '../../lib/profile';
-import {CURRENT_ORIGIN,LEGACY_ORIGIN} from '../../lib/profile-transfer';
+import {CURRENT_ORIGIN,LEGACY_ORIGIN,legacyReturnPath} from '../../lib/profile-transfer';
 type State={scope?:string;guestTransferScope?:string;connected:boolean;profile:Profile|null;revision:number;devices:number;hasKey:boolean};
 const initial:State={connected:false,profile:null,revision:0,devices:0,hasKey:false};
 type Controller=State&{ready:boolean;error:string;transferLink:{href:string;label:string}|null;refresh:()=>Promise<void>;save:(profile:Profile,revision?:number)=>Promise<Profile>;act:(action:string,extra?:Record<string,unknown>)=>Promise<{key?:string;scope?:string}>};
@@ -56,6 +56,8 @@ export default function AccountProvider({children}:{children:ReactNode}){
   }finally{if(mine===serial.current)setReady(true);}
  },[]);
  useEffect(()=>{
+  const returned=legacyReturnPath(new URL(location.href));
+  if(returned)history.replaceState(history.state,'',returned);
   void refresh();
   const cancelPending=()=>{serial.current++;};
   // Le serveur revalide l’identité affichée à la confirmation. Ne pas la remplacer en cours de transfert.

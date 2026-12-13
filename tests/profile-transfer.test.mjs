@@ -22,6 +22,10 @@ const modules={
 let server=read('lib/profile-transfer-server.ts');
 for(const [name,path] of Object.entries(modules))server=server.replace("'./"+name+"'",JSON.stringify(path));
 const {transferProfile}=await import(uri(server));
+const {profileRedirect}=await import(uri(read('lib/profile-redirect.ts')
+  .replace("'./account-identity'",JSON.stringify(identityURI))
+  .replace("'./profile-transfer'",JSON.stringify(modules['profile-transfer']))));
+const {legacyReturnPath}=await import(modules['profile-transfer']);
 const {playerHash}=await import(modules.analytics);
 const {accountSession}=await import(identityURI);
 const {sealRecovery,makeKey}=await import(modules.recovery);
@@ -108,6 +112,86 @@ async function fixture(t,{sealed=false,keyCookie}={}){
   };
   return {sql,db,post,start,authorize,old,local,owner,guest,session,profile,key,advance:ms=>now+=ms};
 }
+
+const visit=(url,cookie='',headers={},method='GET')=>new Request(url,{method,headers:{Cookie:cookie,...headers}});
+async function follow(req,db,now){
+  const res=await profileRedirect(req,db,now);
+  assert.equal(res?.status,307);
+  assert.match(res.headers.get('cache-control'),/no-store/);
+  assert.equal(res.headers.get('referrer-policy'),'no-referrer');
+  assert.equal(res.headers.get('set-cookie'),null);
+  return res.headers.get('location');
+}
+function addSession(f,player=f.owner){
+  const token=crypto.randomUUID(),now=Date.now();
+  f.sql.prepare('INSERT INTO account_sessions(token,player,created_at,expires_at) VALUES (?,?,?,?)')
+    .run(token,player,now,now+3600000);
+  return playerCookie(token);
+}
+
+test('only completed recovery redirects the returning old session, retaining the requested page',async t=>{
+  const f=await fixture(t),flow=await f.start();
+  const path='/quiz?room=quiz-cinema&invite=x%2By&invite=deux%20mots';
+  const home=visit(source+path,f.old,{'Sec-Fetch-Dest':'document'});
+  assert.equal(await profileRedirect(home,f.db),null);
+  const redeem=await f.authorize(flow);
+  assert.equal(await profileRedirect(home,f.db),null);
+  const done=await f.post(destination,flow.browser,redeem);
+  const token=cookieValue(done,'sv_player');
+  const check=await follow(home,f.db);
+  assert.equal(new URL(check).origin,destination);
+  assert.notEqual(await follow(home,f.db),check);
+  for(const secret of [f.key,f.session,f.owner,token,redeem.code,await playerHash('stats-key:'+f.key)]) {
+    assert.ok(!check.includes(secret));
+  }
+  const final=await follow(visit(check,playerCookie(token)),f.db);
+  assert.equal(final,destination+path);
+  assert.equal(await profileRedirect(visit(final,playerCookie(token)),f.db),null);
+  f.sql.prepare('DELETE FROM account_sessions WHERE token=?').run(token);
+  assert.equal(await profileRedirect(home,f.db),null);
+});
+
+test('sessions already active on both domains work without a new recovery or a database write',async t=>{
+  const f=await fixture(t),current=addSession(f);
+  const before=f.sql.prepare('SELECT total_changes() AS n').get().n;
+  for(const path of ['/','/?room=cinema','/compte','/profil?id=abc','/boutique/','/cadeau?carte=abc','/statistiques?mode=quiz']){
+    const check=await follow(visit(source+path,f.old),f.db);
+    assert.equal(await follow(visit(check,current),f.db),destination+path);
+  }
+  assert.equal(f.sql.prepare('SELECT total_changes() AS n').get().n,before);
+});
+
+test('a different account, missing cookies, expired proof or unavailable database keep the old page, without looping',async t=>{
+  const f=await fixture(t),current=addSession(f),other=crypto.randomUUID(),now=Date.now();
+  f.sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES (?,?,?,?,?)')
+    .run(other,'different-hash','different-vault','{}',now);
+  addSession(f,other);
+  const different=addSession(f,other);
+  for(const path of ['/','/boutique?a=b%20c&choix=1&choix=2']){
+    const check=await follow(visit(source+path,f.old),f.db,now);
+    for(const [cookie,db,at] of [['',f.db,now],[different,f.db,now],[current,f.db,now+30000],[current,undefined,now]]){
+      const back=await follow(visit(check,cookie),db,at);
+      assert.equal(new URL(back).origin,source);
+      assert.equal(await profileRedirect(visit(back,f.old),f.db),null);
+      assert.equal(legacyReturnPath(new URL(back+'#details')),path+'#details');
+    }
+    const altered=await follow(visit(check+(path.includes('?')?'&':'?')+'changed=1',current),f.db);
+    assert.equal(new URL(altered).origin,source);
+  }
+});
+
+test('guests, expired sessions, admin, the recovery flow and background requests stay untouched',async t=>{
+  const f=await fixture(t);
+  addSession(f);
+  for(const req of [
+    visit(source),visit(source,f.local),visit(source,f.old,{},'POST'),
+    visit(source,f.old,{'Sec-Fetch-Dest':'empty'}),visit(source,f.old,{RSC:'1'}),
+    ...['/transfert','/transfert/','/api/account','/api/profile-transfer','/admin','/sw.js','//example.org'].map(p=>visit(source+p,f.old)),
+    visit(destination,f.old),visit('https://example.org/',f.old),
+  ])assert.equal(await profileRedirect(req,f.db),null);
+  f.sql.prepare('UPDATE account_sessions SET expires_at=0 WHERE token=?').run(f.session);
+  assert.equal(await profileRedirect(visit(source,f.old),f.db),null);
+});
 
 test('a session alone transfers the same profile to a fresh session without returning a key',async t=>{
   const f=await fixture(t),flow=await f.start(),redeem=await f.authorize(flow);
