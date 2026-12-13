@@ -12,7 +12,7 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak,qualifyingDailyWeeks}=await import(badgesURI);
+const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
@@ -234,6 +234,8 @@ test('Une source indisponible ou un ancien récapitulatif invalide n’empêche 
  const originalPrepare=db.prepare;
  const player=crypto.randomUUID(),now=Date.now();
  sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(player,'CCCCCCCCCCCCCCCC','Mailles', 'ancienne valeur',now);
+ sql.prepare('UPDATE player_showcases SET pins=? WHERE player=?')
+  .run(JSON.stringify(['sans-manquer','avent','chaque-jour']),player);
  sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)').run(player,'cinema','ancien',now-1000,2,2100,'{');
  sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)').run('advent:2026:1:'+player+':claim',player,'room',0,null,now);
  db.prepare=function(query){
@@ -245,6 +247,8 @@ test('Une source indisponible ou un ancien récapitulatif invalide n’empêche 
  const view=await readShowcase(db,target,player);
  assert.equal(view.name,'Mailles');
  assert.equal(view.incomplete,true);
+ assert.deepEqual(view.settings.pins,[null,'avent','chaque-jour']);
+ assert.equal(await saveShowcase(db,player,['sans-manquer'],null),null);
  assert.equal(view.matches[0].score,2100);
  assert.equal(view.matches[0].solved,0);
  assert.equal(view.badges.find(b=>b.id==='avent').tier,1);
@@ -281,7 +285,7 @@ test('Le premier Mot du jour lancé donne le badge historique, même sans répon
  } finally {Date.now=originalNow;}
 });
 
-test('Chaque palier rétroactif des badges de longue durée est crédité une fois',async()=>{
+test('150 jours résolus créditent une seule fois les paliers actifs et aucun des badges retirés',async()=>{
  const {sql,db}=database();
  const originalNow=Date.now;
  const start=Date.parse('2026-12-07T08:00:00Z');
@@ -297,16 +301,36 @@ test('Chaque palier rétroactif des badges de longue durée est crédité une fo
   await Promise.all([refreshBadgeRewards(db,player),refreshBadgeRewards(db,player)]);
   const view=await readShowcase(db,target,player);
   const progress=Object.fromEntries(view.badges.map(b=>[b.id,[b.value,b.tier]]));
-  assert.deepEqual(progress['saisons-des-mots'],[150,1]);
-  assert.deepEqual(progress['sans-manquer'],[150,4]);
-  assert.deepEqual(progress.semaines,[21,1]);
   const rewards=sql.prepare("SELECT substr(id,47) AS award,delta FROM economy_ledger WHERE player=? AND id GLOB 'badge:v1:*' ORDER BY award").all(player);
-  assert.deepEqual(rewards.filter(r=>r.award.startsWith('sans-manquer')).map(r=>r.delta),[10,20,40,80]);
+  for(const id of ['saisons-des-mots','sans-manquer','semaines']){
+   assert.equal(progress[id],undefined);
+   assert.equal(rewards.some(r=>r.award.startsWith(id+':')),false);
+  }
+  assert.deepEqual(progress['rendez-vous'],[150,4]);
+  assert.deepEqual(rewards.filter(r=>r.award.startsWith('rendez-vous:')).map(r=>r.delta),[5,10,20,40]);
   assert.deepEqual(progress['chaque-jour'],[150,5]);
   assert.deepEqual(rewards.filter(r=>r.award.startsWith('chaque-jour')).map(r=>r.delta),[5,10,20,40,80]);
-  assert.equal(rewards.filter(row=>!row.award.startsWith('collection-ecussons')).length,16);
-  assert.equal(qualifyingDailyWeeks(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-10','2026-12-14']),0);
+  assert.equal(rewards.filter(row=>!row.award.startsWith('collection-ecussons')).length,10);
  }finally{Date.now=originalNow;}
+});
+
+test('Les anciens écussons quittent les profils sans modifier les étoiles, le chevalier ou les épingles actives',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const old=['saisons-des-mots','sans-manquer','semaines'];
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ for(const id of old)insert.run('badge:v1:'+player+':'+id+':1',player,'daily',10,null,now);
+ insert.run('badge:v1:'+player+':collection-ecussons:1',player,'room',20,null,now);
+ sql.prepare("INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar) VALUES(?,?,'public',1,?,'Maille','{}')")
+  .run(player,'a'.repeat(32),JSON.stringify(['semaines','collection-ecussons','saisons-des-mots']));
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ for(const viewer of [player,crypto.randomUUID()]){
+  const view=await readShowcase(db,target,viewer);
+  assert.deepEqual(view.settings.pins,[null,'collection-ecussons',null]);
+  assert.equal(view.badges.find(b=>b.id==='collection-ecussons').tier,1);
+  assert.ok(view.badges.every(b=>!old.includes(b.id)));
+  assert.ok(old.every(id=>!view.badgeDates[id]));
+ }
+ assert.deepEqual(await wallet(db,player),{room:20,daily:30,owned:[240]});
 });
 
 test('Le 365e jour résolu débloque et crédite une seule fois l’œuf',async()=>{
@@ -616,7 +640,8 @@ test('L’API épingle les écussons et garde le profil public même depuis une 
   assert.equal(choose.status,200);
   assert.deepEqual((await choose.json()).settings.pins,[null,null,'cinema']);
   assert.equal((await pin(['cinema',null,'cinema'])).status,400);
-  assert.equal((await pin([null,null,'semaines'])).status,422);
+  assert.equal((await pin([null,null,'oeuf-365'])).status,422);
+  assert.equal((await pin([null,null,'semaines'])).status,400);
   assert.equal((await pin(['animals',null,'cinema'])).status,200);
   assert.equal((await pin([null,null,'cinema'])).status,200);
   const publicProfile=await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug));

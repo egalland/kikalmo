@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
-import {BADGES,TIERS,badgeReward,longDailyBadgeArt,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
+import {BADGES,TIERS,badgeReward,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {BADGE_COSTUMES} from '../../lib/cosmetics';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile,previewItem} from '../../lib/profile';
@@ -52,17 +52,13 @@ const yarnLuminance='.2126 .7152 .0722 0 0';
 
 function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;showMilestones?:boolean}){
  const special=badge.levels.length===1;
- const longRow=longDailyBadgeArt[badge.id as keyof typeof longDailyBadgeArt];
- const isLong=longRow!==undefined;
- // Diamond dyes the existing fourth frame, keeping the same motif and atlas coordinates.
- const frame=Math.min(tier,4);
  const roomArt='art' in badge?badge.art:null;
  const quiz=badge.category==='Quiz'||badge.id==='quiz-noel';
  const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel'||badge.id==='vestiaire-noel';
  const artwork=christmasArt?`/branding/noel/${badge.id}.webp`:collectionMotifs[badge.id];
  const egg=badge.id==='oeuf-365';
- const art=quiz?'quiz':artwork?'custom-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':isLong?'daily-long':undefined;
- const index=roomArt??(isLong?(frame?longRow*4+(frame-1):12+longRow):badgeSprite[badge.id]??0);
+ const art=quiz?'quiz':artwork?'custom-motif':egg?'egg':roomArt!==null?'room':badge.id==='j-etais-la-avant'?'trex':undefined;
+ const index=roomArt??badgeSprite[badge.id]??0;
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   {quiz||artwork?<span className="badge-quiz-art">
    {artwork?<img src={artwork} alt="" width={192} height={192} loading="lazy" decoding="async"/>:<QuizWoolArt id={badge.id}/>}

@@ -119,12 +119,21 @@ sql.prepare('INSERT INTO friend_blocks(owner,target) VALUES(?,?)').run(peer,owne
 assert.deepEqual(await summary(firstDevice),{unreadCount:0});
 console.log('Verified Paris rollover, exact earned stars, duplicate settlement, guest/account privacy, scope of reads, cross-device receipts, stale invitations and 90-day reward history.');
 
-insertCredit.run('badge:v1:'+owner+':sans-manquer:2',owner,'daily',20,now);
+const retired=['saisons-des-mots:1','sans-manquer:2','semaines:5'];
+for(const [i,award] of retired.entries())insertCredit.run('badge:v1:'+owner+':'+award,owner,'daily',[10,20,160][i],now);
+assert.deepEqual(await summary(firstDevice),{unreadCount:0});
+assert.equal((await device(secondDevice)).unreadCount,0);
+const oldFeed=await (await mark(firstDevice,retired.map(award=>'badge:'+award))).json();
+assert.deepEqual(oldFeed.items.map(item=>item.kind),['daily_reward']);
+assert.equal(sql.prepare("SELECT count(*) AS n FROM notification_reads WHERE notification_id LIKE 'badge:%'").get().n,0);
+assert.equal(sql.prepare("SELECT sum(delta) AS stars FROM economy_ledger WHERE player=? AND id LIKE 'badge:v1:%'").get(owner).stars,190);
+
+insertCredit.run('badge:v1:'+owner+':rendez-vous:3',owner,'daily',20,now);
 insertCredit.run('badge:v1:'+owner+':cinema:1',owner,'room',20,now);
 const badgeFeed=await feed(firstDevice);
 const badgeItems=badgeFeed.items.filter(item=>item.kind==='badge_reward');
 assert.deepEqual(badgeItems,[
- {id:'badge:sans-manquer:2',kind:'badge_reward',badgeId:'sans-manquer',tier:2,currency:'daily',amount:20,read:false,createdAt:now,costumeIds:[]},
+ {id:'badge:rendez-vous:3',kind:'badge_reward',badgeId:'rendez-vous',tier:3,currency:'daily',amount:20,read:false,createdAt:now,costumeIds:[]},
  {id:'badge:cinema:1',kind:'badge_reward',badgeId:'cinema',tier:1,currency:'room',amount:20,read:false,createdAt:now,costumeIds:[]},
 ]);
 assert.ok(!JSON.stringify(badgeFeed).includes(owner));

@@ -348,7 +348,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .badge-patch { transition: none; } }
 
-.badge-patch[data-art="daily-long"] { --badge-atlas: url('/branding/textile/badges-mot-du-jour-long.webp'); }
 .badge-patch:is([data-art="trex"],[data-art="egg"]) .badge-wool-art {
  background-size: contain;
 }

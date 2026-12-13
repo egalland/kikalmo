@@ -48,10 +48,7 @@ const individualBadges = [
  {id:'chaque-jour', title:'Tous les jours', category:'Mot du jour', icon:'flame', goal:'Jours consécutifs avec un mot résolu', levels:[3,7,14,30,60]},
  {id:'podium', title:'Sur le podium', category:'Mot du jour', icon:'trophy', goal:'Places dans le top 3 final', levels:[1,5,15,40,80]},
  {id:'premiere-marche', title:'Première marche', category:'Mot du jour', icon:'crown', goal:'Premières places au classement final', levels:[1,3,10,25,50]},
- {id:'saisons-des-mots', title:'Les saisons des mots', category:'Mot du jour', icon:'book', goal:'Mots du jour résolus au total', levels:[150,250,365,500,730]},
  {id:'oeuf-365', title:'Il est où mon œuf ?', category:'Mot du jour', icon:'egg', goal:'Résous 365 mots du jour différents, à ton rythme.', levels:[365]},
- {id:'sans-manquer', title:'Sans manquer un jour', category:'Mot du jour', icon:'hourglass', goal:'Jours consécutifs avec un mot résolu', levels:[45,60,90,120,180]},
- {id:'semaines', title:'Au rythme des semaines', category:'Mot du jour', icon:'wreath', goal:'Semaines avec au moins 5 mots du jour résolus. Chaque semaine va du lundi au dimanche.', levels:[12,24,40,52,104]},
  ...CHRISTMAS_BADGES,
  {id:'vestiaire-noel',title:'Vestiaire de Noël',category:'Événements',icon:'costume',goal:'Costumes de Noël distincts achetés en boutique avec des pièces ou des étoiles de laine.',levels:[1,2,4,6,9]},
  {id:'grand-vestiaire',title:'Grand vestiaire',category:'Collection',icon:'wardrobe',
@@ -106,20 +103,6 @@ export function longestDailyStreak(days:string[]) {
  return best;
 }
 
-export function qualifyingDailyWeeks(days:Iterable<string>) {
- const byMonday=new Map<number,number>();
- const dayMs=86400000;
- for(const day of new Set(days)) {
-  const stamp=Date.parse(day+'T00:00:00Z');
-  if(!Number.isFinite(stamp)) continue;
-  const weekday=(new Date(stamp).getUTCDay()+6)%7;
-  const monday=stamp-weekday*dayMs;
-  byMonday.set(monday,(byMonday.get(monday)??0)+1);
- }
- return [...byMonday.values()].filter(count=>count>=5).length;
-}
-
-export const longDailyBadgeArt={'saisons-des-mots':0,'sans-manquer':1,semaines:2} as const;
 export type BadgeCurrency='room'|'daily';
 
 // Keep credited amounts stable for each existing palier.
@@ -127,7 +110,7 @@ export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amo
  if(!Number.isInteger(tier)||tier<1||tier>badge.levels.length) return {currency:badge.category==='Mot du jour'?'daily':'room',amount:0};
  if(badge.id==='oeuf-365') return {currency:'daily',amount:80};
  if(badge.levels.length===1) return {currency:'room',amount:25};
- if(badge.category==='Mot du jour') return {currency:'daily',amount:(badge.id in longDailyBadgeArt?[10,20,40,80,160]:[5,10,20,40,80])[tier-1]??0};
+ if(badge.category==='Mot du jour') return {currency:'daily',amount:[5,10,20,40,80][tier-1]??0};
  return {currency:'room',amount:(badge.id==='avent'?[15,35,70,120]:[20,50,100,200,400])[tier-1]??0};
 }
 

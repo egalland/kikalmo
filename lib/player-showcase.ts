@@ -5,7 +5,7 @@ import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {includeLive,liveMatch,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,qualifyingDailyWeeks,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {includeLive,liveMatch,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -263,7 +263,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'vestiaire-noel':wardrobe?.christmasPurchases??0,'grand-vestiaire':wardrobe?.owned??0,
-  'saisons-des-mots':daily.solved,'oeuf-365':daily.solved,'sans-manquer':daily.streak,semaines:qualifyingDailyWeeks(solvedDays),
+  'oeuf-365':daily.solved,
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
  },credited,wardrobe?.badgeCostumes??[]);
@@ -332,7 +332,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  }
  const pins:BadgeSlots=row?JSON.parse(row.pins):[];
  const settings:ShowcaseSettings={visibility:'public',history:true,
-  pins:data.incomplete?pins:pins.map(id=>badges.some(b=>b.id===id&&b.tier>0)?id:null)};
+  pins:pins.map(id=>badges.some(b=>b.id===id&&(data.incomplete||b.tier>0))?id:null)};
  return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
   roomsSolved:own?data.roomsSolved:undefined};
@@ -348,7 +348,7 @@ export async function saveShowcase(db:D1Database,player:string,pins:BadgeSlots,f
  const data=await results(db,target,Date.now());
  const savedPins:BadgeSlots=target.profile?JSON.parse(target.profile.pins):[];
  const badges=data.badges;
- if (pins.some(id=>id!==null&&!badges.some(b=>b.id===id&&b.tier>0)&&!(data.incomplete&&savedPins.includes(id)))) return null;
+ if (pins.some(id=>id!==null&&!badges.some(b=>b.id===id&&(b.tier>0||(data.incomplete&&savedPins.includes(id)))))) return null;
  const avatar=await ownedAppearance(db,player,identity.avatar);
  const slug=target.profile?.slug??crypto.randomUUID().replaceAll('-','');
  await db.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,pins,name,avatar,first_played) VALUES(?,?,'public',1,?,?,?,?)

@@ -44,6 +44,10 @@ const visibleEvents = `WITH viewer(player, first_day, today) AS (VALUES (?, ?, ?
   FROM viewer v JOIN economy_ledger e ON e.player = v.player
     AND e.id >= 'badge:v1:' || v.player || ':' AND e.id < 'badge:v1:' || v.player || ';'
   WHERE e.delta > 0 AND e.item IS NULL AND e.created_at >= unixepoch(v.first_day) * 1000
+    -- Retired badges keep their wallet credits but no longer produce inbox events.
+    AND e.id NOT GLOB '*:saisons-des-mots:*'
+    AND e.id NOT GLOB '*:sans-manquer:*'
+    AND e.id NOT GLOB '*:semaines:*'
 )`;
 
 function eventParams(player: string, now: number): [string, string, string] {

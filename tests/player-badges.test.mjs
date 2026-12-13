@@ -26,9 +26,18 @@ test('Diamant s’ajoute aux quatre paliers sans changer les crédits existants'
   const tier=value=>badgeProgress({[badge.id]:value}).find(row=>row.id===badge.id).tier;
   assert.equal(tier(last-1),4);
   assert.equal(tier(last),5);
-  assert.deepEqual(rewards,badge.category!=='Mot du jour'?[20,50,100,200,400]:
-   ['saisons-des-mots','sans-manquer','semaines'].includes(badge.id)?[10,20,40,80,160]:[5,10,20,40,80]);
+  assert.deepEqual(rewards,badge.category!=='Mot du jour'?[20,50,100,200,400]:[5,10,20,40,80]);
  }
+});
+
+test('Les anciens doublons du Mot du jour ne contribuent plus à la collection, les paliers acquis restent débloqués',()=>{
+ assert.deepEqual(BADGES.filter(b=>b.category==='Mot du jour').map(b=>b.id),
+  ['rendez-vous','chaque-jour','podium','premiere-marche','oeuf-365']);
+ const history=new Map([['saisons-des-mots',1],['sans-manquer',3],['semaines',2]]);
+ const collection=()=>badgeProgress({'rendez-vous':150,'chaque-jour':60},history).find(b=>b.id==='collection-ecussons');
+ assert.deepEqual(collection(),{id:'collection-ecussons',value:2,tier:0});
+ history.set('collection-ecussons',1);
+ assert.deepEqual(collection(),{id:'collection-ecussons',value:5,tier:1});
 });
 
 test('Tour des salons exige cinq bonnes réponses dans chacun des treize salons',()=>{
