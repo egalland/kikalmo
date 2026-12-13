@@ -71,4 +71,7 @@ assert.equal(sql.prepare('SELECT count(*) n FROM direct_messages WHERE sender=? 
 assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_profiles WHERE player=?').get(a).n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_profiles WHERE player=?').get(b).n,1);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_links').get().n,0);assert.equal(sql.prepare('SELECT count(*) AS n FROM friend_blocks').get().n,0);
 const c=collector('cinema',now),p={id:a};await c.attach(p,{players:[]},false,false);assert.equal(p.tracking,undefined);assert.equal(c.events.length,0);c.emit('guess_correct',{players:[],deck:[],round:0},p);assert.equal(c.events.length,0);
 sql.prepare('INSERT INTO daily_players(id,day,player,name,avatar,state,last_seen) VALUES (?,?,?,?,?,?,?)').run('expired','2020-01-01',a,'old','{}','{}',1);await purgeExpired(db);assert.equal(sql.prepare("SELECT count(*) n FROM daily_players WHERE id='expired'").get().n,0);
+sql.prepare("INSERT INTO profile_transfers(challenge,expires_at) VALUES ('expired',?),('active',?)").run(now,now+300000);
+await purgeExpired(db,now);
+assert.deepEqual(sql.prepare('SELECT challenge FROM profile_transfers').all().map(row=>row.challenge),['active']);
 console.log('Passed privacy: default refusal, server-side cookie gate, prior consent, CSRF, export isolation, withdrawal preserving game state, erasure preserving other players and shared events, retention.');

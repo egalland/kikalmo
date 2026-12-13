@@ -29,11 +29,24 @@ async function snapshot(req:Request){
  return {connected:true,scope:await viewScope(req),profile:parseProfile(account.profile),revision:account.revision,devices:devices?.n||1,hasKey};
 }
 async function cleanProfile(raw:unknown,player:string):Promise<Profile|null>{const p=parseProfile(JSON.stringify(raw));if(!p)return null;return {...p,avatar:await ownedAppearance(env.DB!,player,p.avatar)};}
-export async function GET(req:Request){try{return response(await snapshot(req),200,sessionToken(req)?[]:[guestCookie(crypto.randomUUID())]);}catch{return response({error:'Le compte est momentanément indisponible.'},503);}}
+// Visiting the old address to check for a profile must not create a new guest there.
+async function transferGuest(req:Request){
+ const token=sessionToken(req);
+ if(!token||cookie(req,'kk_account_key')||await resolvePlayer(env.DB!,req)!==token)return;
+ return {player:token,scope:await playerHash('transfer-guest:'+token)};
+}
+export async function GET(req:Request){try{
+ const state=await snapshot(req);
+ if(new URL(req.url).searchParams.get('transfer')==='1'){
+  if(state.connected)return response(state);
+  return response({...state,guestTransferScope:(await transferGuest(req))?.scope});
+ }
+ return response(state,200,sessionToken(req)?[]:[guestCookie(crypto.randomUUID())]);
+}catch{return response({error:'Le compte est momentanément indisponible.'},503);}}
 export async function POST(req:Request){if(!sameOrigin(req))return response({error:'Origine refusée.'},403);try{
  if(Number(req.headers.get('content-length')||0)>16000)return response({error:'Demande trop volumineuse.'},413);
  const raw=await req.text();if(raw.length>16000)return response({error:'Demande trop volumineuse.'},413);
- const b=JSON.parse(raw) as {action:string;key?:string;profile?:unknown;revision?:number;outfits?:unknown;guestOutfitScope?:string};const db=env.DB!,current=await accountSession(db,req),now=Date.now(),token=sessionToken(req);
+ const b=JSON.parse(raw) as {action:string;key?:string;profile?:unknown;revision?:number;outfits?:unknown;guestOutfitScope?:string;guestTransferScope?:string;transferChallenge?:string};const db=env.DB!,current=await accountSession(db,req),now=Date.now(),token=sessionToken(req);
  if(b.action==='import'){
   const key=typeof b.key==='string'?b.key.trim():undefined;if(!validKey(key))return response({error:'Clé Kikalmo invalide.'},400);
   const hash=await playerHash('stats-key:'+key),target=await db.prepare('SELECT player FROM player_accounts WHERE key_hash=?').bind(hash).first<{player:string}>();
@@ -54,8 +67,15 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
   const next=new Request(req.url,{headers:{cookie:'sv_player='+newToken+'; kk_account_key='+key}});return response({...await snapshot(next),key},200,headers);
  }
  if(b.action==='create'){
+  const transferring=b.guestTransferScope!==undefined||b.transferChallenge!==undefined;
+  const guest=transferring&&!current?await transferGuest(req):undefined;
+  if(transferring&&(!guest||guest.scope!==b.guestTransferScope||b.key!==undefined))return response({error:'Le profil invité a changé. Recommencez le transfert.'},409);
+  if(transferring&&(typeof b.transferChallenge!=='string'||!/^[a-f0-9]{64}$/.test(b.transferChallenge)||
+   !await db.prepare('SELECT 1 FROM profile_transfers WHERE challenge=? AND expires_at>? AND code_hash IS NULL').bind(b.transferChallenge,now).first())){
+   return response({error:'Ce transfert a expiré. Recommencez sur Kikalmo.fr.'},409);
+  }
   if(current)return response(await snapshot(req));
-  const player=await resolvePlayer(db,req)||crypto.randomUUID(),profile=await cleanProfile(b.profile,player);if(!profile)return response({error:'Créez votre personnage avant de lier votre compte.'},400);
+  const player=guest?.player||await resolvePlayer(db,req)||crypto.randomUUID(),profile=await cleanProfile(b.profile,player);if(!profile)return response({error:'Créez votre personnage avant de lier votre compte.'},400);
   const supplied=typeof b.key==='string'?b.key.trim():undefined;let key=supplied||(cookie(req,'kk_account_key')||cookie(req,'kk_stats')),vault:string|undefined;
   if(b.key!==undefined&&!validKey(supplied))return response({error:'Ancienne clé invalide.'},400);
   if(validKey(key)){const hash=await playerHash('stats-key:'+key);const legacy=await db.prepare('SELECT id FROM personal_stat_keys WHERE id=? AND last_seen>=?').bind(hash,now-395*86400000).first<{id:string}>();if(legacy)vault=legacy.id;else if(b.key)return response({error:'Cette ancienne clé de statistiques est invalide ou expirée.'},400);else key=undefined;}
@@ -86,7 +106,7 @@ export async function POST(req:Request){if(!sameOrigin(req))return response({err
    db.prepare('INSERT OR IGNORE INTO account_sessions(token,player,created_at,expires_at) SELECT ?,player,?,? FROM player_accounts WHERE player=? AND key_hash=?').bind(browser,now,now+395*86400000,player,hash),
   ]);
   const next=new Request(req.url,{headers:{cookie:'sv_player='+browser+'; kk_account_key='+key}});const state=await snapshot(next);if(!state.connected||!state.hasKey)return response({error:'Association concurrente. Rechargez le compte puis réessayez.'},409);
-  return response({...state,key,guestOutfitsImported:b.outfits!==undefined},200,[accountCookie(browser),keyCookie(key)]);
+  return response({...state,key:transferring?undefined:key,guestOutfitsImported:b.outfits!==undefined},200,[accountCookie(browser),keyCookie(key)]);
  }
  if(!current)return response({error:'Connectez votre compte avec sa clé.'},401);
  if(b.action==='profile'){

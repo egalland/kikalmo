@@ -36,6 +36,7 @@ export async function purgeExpired(db:D1Database,now=Date.now()){
  await settleDailyStatement(db,dailyDate(now),now).run();
  await db.batch([
   db.prepare('DELETE FROM account_sessions WHERE expires_at<?').bind(now),
+  db.prepare('DELETE FROM profile_transfers WHERE expires_at<=?').bind(now),
   db.prepare('DELETE FROM direct_messages WHERE created_at<?').bind(now-90*86400000),
   // An outstanding invitation can stay pending beyond the reward history window.
   db.prepare(`DELETE FROM notification_reads WHERE read_at<? AND NOT EXISTS (

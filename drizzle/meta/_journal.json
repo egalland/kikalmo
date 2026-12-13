@@ -162,6 +162,13 @@
       "when": 1796624719475,
       "tag": "0022_badge_check_purchase",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1797193984164,
+      "tag": "0023_profile_transfers",
+      "breakpoints": true
     }
   ]
 }

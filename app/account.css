@@ -2,3 +2,20 @@
 @media(max-width:650px){.account-page{padding:18px 16px 50px}.account-page .brand-logo{width:150px}.account-page>header .text-button{font-size:11px}.account-card,.account-character{padding:20px 17px}.account-character{gap:14px}.account-character>.felt-avatar{width:85px;height:110px}.account-balances{gap:10px;flex-wrap:wrap}.account-card h2,.account-character h2{font-size:20px}.account-actions{display:grid;grid-template-columns:1fr 1fr}.account-card .primary{width:100%}}
 
 .textile-ui :is(.account-card,.account-character){background-image:linear-gradient(#ffffffd9,#ffffffd9),var(--wool-fibre);background-size:auto,220px;box-shadow:0 4px 12px #6555360c}
+.account-page .account-actions a.primary,.account-page .transfer-confirm button.primary{background:#465c43;color:#fff9ed;border-color:#465c43;font-weight:700}
+.account-page .account-actions a.primary:hover,.account-page .transfer-confirm button.primary:hover{background:#334831}
+.account-page .transfer-entry{display:flex;align-items:center;gap:22px;border-color:#98a481;background-color:#eff1df}
+.transfer-entry :is(h2,p,.account-actions){margin:0}
+.transfer-entry p{margin-top:5px}
+.transfer-entry .account-actions{flex-shrink:0}
+.account-page .transfer-success{background:#edf1df;color:#405436;padding:14px 18px;border:1px solid #aeb995;border-radius:12px}
+.transfer-page{max-width:760px}
+.transfer-page .account-actions{margin-bottom:0}
+.transfer-page :is(button,h2,strong){overflow-wrap:anywhere;white-space:normal}
+.transfer-page .account-card p:first-child{margin:0}
+@media(max-width:650px){
+ .account-page .transfer-entry,.transfer-page .transfer-confirm{display:block}
+ .transfer-page .transfer-confirm>.felt-avatar{width:128px;height:142px;margin:0 auto 10px}
+ .transfer-page .transfer-confirm h2{text-align:center}
+ .account-page .transfer-entry .account-actions,.transfer-page .account-actions{grid-template-columns:1fr;margin-top:12px}
+}
