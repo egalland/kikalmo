@@ -179,3 +179,14 @@ try {
  assert.ok(offline.includes('href="/quiz/collections/opaque-824/source"'));assert.ok(!offline.includes('<img'));
 } finally {delete globalThis.cardPreviewFailed;}
 console.log('Passed playable external poster cards and accessible local fallback after an image error.');
+
+const seasonal=JSON.parse(readFileSync('lib/christmas-illustrations.json','utf8')).Sapin;
+for(const shape of [{type:'qcm',options:['A','B','C','D']},{type:'audio',tune:'tune'},poster]){
+ const shown=renderQuestion(shape,{art:seasonal,reveal:true,answer:'Sapin'});
+ assert.match(shown,/Wikipédia · source et crédits/);
+ assert.ok(shown.includes(seasonal.url)&&shown.includes(seasonal.page));
+ assert.equal((shown.match(/<img\b/g)||[]).length,1);
+ const backup=renderQuestion(shape,{art:{url:seasonal.fallback},reveal:true,answer:'Sapin'});
+ assert.ok(backup.includes(seasonal.fallback)&&!backup.includes(seasonal.page));
+ if(!shape.tune)assert.ok(!renderQuestion(shape,{art:seasonal}).includes(seasonal.url));
+}

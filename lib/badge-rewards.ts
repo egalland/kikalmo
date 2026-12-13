@@ -7,13 +7,13 @@ const prefixFor=(player:string)=>'badge:v1:'+player+':';
 
 export type BadgeAwardHistory=Map<BadgeId,Map<number,number>>;
 
-export function progressWithCostumes(values:Partial<Record<BadgeId,number>>,credited:ReadonlyMap<string,number>,ownedBadgeCostumes:number[]){
+export function progressWithCostumes(values:Partial<Record<BadgeId,number>>,credited:ReadonlyMap<string,number>,ownedBadgeCostumes:number[],thematic?:ReadonlyMap<string,number>){
  const owned=new Set(ownedBadgeCostumes);
  const initial=owned.size;
  // A new costume can earn Grand vestiaire, whose first badge may unlock another knight.
  for(;;){
   const missingCostumes=owned.size-initial;
-  const badges=badgeProgress({...values,'grand-vestiaire':(values['grand-vestiaire']??0)+missingCostumes},credited);
+  const badges=badgeProgress({...values,'grand-vestiaire':(values['grand-vestiaire']??0)+missingCostumes},credited,thematic);
   const tiers=new Map(badges.map(({id,tier})=>[id,tier]));
   const newCostumes=BADGE_COSTUMES.filter(costume=>!owned.has(costume.id)&&(tiers.get(costume.badge)??0)>=costume.tier);
   if(!newCostumes.length)return {badges,missingCostumes};

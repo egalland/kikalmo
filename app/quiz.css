@@ -114,6 +114,9 @@ body.textile-ui.game-session .quiz-game .game-layout>.arena {
 .quiz-manipulation-footer {display:flex; align-items:center; justify-content:space-between; gap:7px; margin-top:7px}
 .quiz-manipulation-footer>span {color:#60705b; font-size:12px}
 .quiz-correction .correction-image {max-height:clamp(78px,15vh,140px); margin:8px auto}
+.quiz-answer-art {margin:8px auto; max-width:100%}
+.quiz-answer-art .quiz-poster-art {height:clamp(128px,28dvh,290px);margin-bottom:5px}
+.quiz-answer-art figcaption {color:#465f49; font-size:13px; text-decoration:underline; text-underline-offset:2px}
 .quiz-correction h2 {margin:10px auto; color:#355d40}
 .quiz-cover-video {
   position:relative; width:100%; max-width:480px; min-height:200px; aspect-ratio:16/9;

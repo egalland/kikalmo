@@ -22,12 +22,13 @@ const wardrobeURI=uri(`export {wardrobeBadgeCounts} from ${JSON.stringify(econom
 const {playerHash}=await import(analyticsURI);
 const badgeRewardsURI=load('lib/badge-rewards.ts',{"'./cosmetics'":JSON.stringify(cosmeticsURI),"'./player-badges'":JSON.stringify(badgesURI),"'./economy'":JSON.stringify(economyURI)});
 const showcaseURI=load('lib/player-showcase.ts',{
+ "'./game'":JSON.stringify(uri("export const QUESTIONS=['cinema','quiz-cinema','noel','quiz-noel','quiz-food','animals'].map(theme=>({theme}));")),
  "'./advent'":JSON.stringify(adventURI),"'./analytics'":JSON.stringify(analyticsURI),
  "'./daily-ranking'":JSON.stringify(rankingURI),"'./profile'":JSON.stringify(profileURI),"'./economy'":JSON.stringify(wardrobeURI),
  "'./player-badges'":JSON.stringify(badgesURI),"'./themes'":JSON.stringify(themesURI),
  "'./badge-rewards'":JSON.stringify(badgeRewardsURI),
 });
-const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards}=await import(showcaseURI);
+const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards,checkRoomBadges}=await import(showcaseURI);
 const {settleDailyStatement}=await import(economyURI);
 const {wallet,ownedAppearance,allowedCosmetic}=await import(economyURI);
 
@@ -35,7 +36,7 @@ function database(withPublicProfiles=true){
  const sql=new DatabaseSync(':memory:');
  for(const file of readdirSync('drizzle').filter(name=>name.endsWith('.sql')&&(withPublicProfiles||name<'0020_')).sort()) sql.exec(readFileSync('drizzle/'+file,'utf8'));
  const db={
-  async batch(statements){return Promise.all(statements.map(s=>s.query.trimStart().startsWith('INSERT')?s.run():s.all()));},
+  async batch(statements){return Promise.all(statements.map(s=>s.query.trimStart().startsWith('INSERT')&&!s.query.includes('RETURNING')?s.run():s.all()));},
   prepare(query){
    let params=[];
    return {query,bind(...args){params=args;return this;},
@@ -444,7 +445,7 @@ test('Un joueur Alpha débloque Bêta grâce aux parties et défis de décembre 
  }finally{Date.now=originalNow;}
 });
 
-test('Les écussons de salon créditent les bonnes réponses de leur seul salon, même archivées',async()=>{
+test('Les salons spécialisés ne créditent qu’une fois leurs bonnes réponses, même archivées',async()=>{
  const {sql,db}=database();
  const player=crypto.randomUUID();
  const now=Date.now();
@@ -719,4 +720,64 @@ test('Les dates par palier sont rétroactives, stables et publiques au jour prè
   assert.deepEqual(visitor.badgeDates.cinema,own.badgeDates.cinema);
   assert.equal(visitor.badges.find(b=>b.id==='cinema').value,0);
  }finally{Date.now=originalNow;}
+});
+
+test('Les quatre salons généraux créditent leur thème, y compris Noël, et conservent les scores après expiration',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const save=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const match=(room,indexes)=>save.run(player,room,'session',now,1,1000,JSON.stringify({rounds:indexes.map((index,i)=>({
+  round:i+1,solved:index!==null,questionIndex:index===null?5:index,solution:'interne',
+ }))}));
+ match('general',[0,0,null,2,undefined]);
+ match('quiz-general',[1,3,4,null]);
+ match('quiz-general-qcm',[1,4,4]);
+ match('quiz-general-rebus',[1,4]);
+ match('cinema',[0]);
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ for(const expired of [false,true]){
+  if(expired)sql.exec('DELETE FROM match_history');
+  const view=await readShowcase(db,target,player);
+  const values=Object.fromEntries(view.badges.map(b=>[b.id,b.value]));
+  assert.deepEqual([values.general,values.cinema,values.noel,values.animals,values.salons],[4,3,1,0,2]);
+  assert.deepEqual([values['quiz-general'],values['quiz-general-qcm'],values['quiz-general-rebus']],[3,3,2]);
+  assert.deepEqual([values['quiz-cinema'],values['quiz-food'],values['quiz-noel']],[3,4,1]);
+  assert.deepEqual([view.words.correct,view.words.rounds,view.words.games,values.chasseur],[5,6,2,5]);
+  assert.deepEqual([view.quiz.correct,view.quiz.rounds,view.quiz.games,values.quiz],[8,9,3,8]);
+  assert.deepEqual(view.roomsSolved.toSorted(),['cinema','general']);
+  assert.equal(view.matches.reduce((acc,m)=>acc+m.solved,0),expired?0:13);
+  assert.doesNotMatch(JSON.stringify(view),/interne|questionIndex/);
+ }
+ assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM badge_matches').all()),/interne|questionIndex/);
+});
+
+test('Le dixième succès en cours de jeu est crédité une seule fois avant et après le podium',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const save=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ const rounds=Array.from({length:9},(_,i)=>({round:i+1,solved:true,questionIndex:0}));
+ save.run(player,'cinema','avant',now-2000,1,900,JSON.stringify({rounds}));
+ const state={game:'live',deck:[0,5],phase:'guess',matchRounds:{[player]:{1:{points:800},2:{points:0}}}};
+ sql.prepare("INSERT INTO rooms(id,state,revision) VALUES('general',?,0)").run(JSON.stringify(state));
+ const check=()=>checkRoomBadges(db,player,'general','live');
+ assert.equal((await check()).filter(a=>a.id==='badge:cinema:1').length,1);
+ assert.deepEqual(await check(),[]);
+ save.run(player,'general','live',now,1,800,JSON.stringify({rounds:[rounds[0]]}));
+ assert.deepEqual(await check(),[]);
+ const view=await readShowcase(db,{player,profile:null},player);
+ assert.equal(view.badges.find(b=>b.id==='cinema').value,10);
+ assert.equal(view.words.correct,10);
+ assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE id LIKE 'badge:v1:%:cinema:1'").get().n,1);
+});
+
+test('Tour des salons exige toujours des visites réelles pour le Diamant',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID();
+ const save=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+ for(const {id} of ROOM_BADGES){
+  const rounds=Array.from({length:id==='cinema'?4:5},(_,i)=>({round:i+1,solved:true,questionIndex:0}));
+  save.run(player,id,'m',Date.now(),1,500,JSON.stringify({rounds}));
+ }
+ const view=await readShowcase(db,{player,profile:null},player);
+ assert.equal(view.badges.find(b=>b.id==='cinema').value,9);
+ assert.deepEqual(view.badges.find(b=>b.id==='salons'),{id:'salons',tier:4,value:64});
+ assert.equal(view.roomsMastered.length,12);
+ assert.ok(!view.roomsMastered.includes('cinema'));
 });

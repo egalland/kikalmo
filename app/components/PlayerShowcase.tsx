@@ -167,7 +167,8 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
     {actions}
     <section>
      <h3>Comment l’obtenir</h3>
-     <p>{badge.category==='Salons'?'Bonnes réponses dans le salon '+themeName(badge.id):badge.goal}</p>
+     <p>{badge.category==='Salons'?(badge.id==='general'?'Bonnes réponses dans le salon général'
+      :'Bonnes réponses sur le thème « '+themeName(badge.id)+' » dans Kikalmo, y compris dans le salon général'):badge.goal}</p>
      {badge.id==='salons'&&<p>Pour le Diamant, trouve 5 réponses dans chacun des 13 salons. Seules les 5 premières de chaque salon comptent pour ce palier.</p>}
      {own&&<BadgeProgressLine badge={badge} progress={progress}/>}
      <BadgeRooms badge={badge} roomsSolved={roomsSolved} mastery={own&&tier>=4}/>
@@ -238,7 +239,6 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
  const activeBadge=BADGES.find(badge=>badge.id===selectedBadge);
  const getProgress=(id:BadgeId)=>progressByBadge.get(id)??{id,tier:0,value:0};
- const masteredRooms=data.own?THEMES.filter(room=>!room.id.startsWith('quiz-')&&!isChristmasRoom(room.id)&&(data.badges.find(b=>b.id===room.id)?.value??0)>=5).map(room=>room.id):undefined;
  const visibleBadges=BADGES
   .filter(badge=>category==='Tous'||badge.category===category)
   .map(badge=>({badge,progress:getProgress(badge.id)}))
@@ -415,7 +415,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     <button type="button" disabled={working} onClick={()=>void removeBadge(activeBadge.id)}>Retirer du profil</button>
     {failure&&<p className="showcase-notice" role="alert">{failure}</p>}
    </div>}
-   roomsSolved={activeBadge.id==='salons'&&getProgress(activeBadge.id).tier>=4?masteredRooms:data.roomsSolved}/>}
+   roomsSolved={activeBadge.id==='salons'&&getProgress(activeBadge.id).tier>=4?data.roomsMastered:data.roomsSolved}/>}
   {pickerIndex!==null&&<BadgePicker badges={remainingBadges} working={working} failure={failure}
    onChoose={id=>void chooseBadge(id)} onClose={()=>{setFailure('');setPickerIndex(null);}}/>}
  </div>;

@@ -99,3 +99,26 @@ for(const early of [true,false]){
   assert.equal(view(solo,'alice',revealedAt+15000).question.quiz.revealVideo,undefined);
 }
 console.log('Passed two-player portrait and five-pair board through actual game view, browser timer, input validation, scaled scoring and early reveal.');
+
+// Exercise the exact server catalogue, not a separately edited copy of the bank.
+const christmas=QUESTIONS.flatMap((q,i)=>!q.archived&&['noel','quiz-noel'].includes(q.theme)?[i]:[]);
+assert.equal(christmas.filter(i=>!QUESTIONS[i].quiz).length,113);
+assert.equal(christmas.filter(i=>QUESTIONS[i].quiz).length,193);
+for(const index of christmas){
+ const q=QUESTIONS[index];
+ const round={...fresh(),game:'xmas',phase:'guess',round:1,deck:[index]};
+ const before=view(round,'player',1000).question;
+ const shown=view({...round,phase:'reveal'},'player',25000).question;
+ assert.equal(before.illustration,undefined,q.answer);
+ assert.equal(before.wiki,undefined,q.answer);
+ assert.ok(shown.wiki,q.answer);
+ assert.match(shown.illustration.url,/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\//,q.answer);
+ assert.match(shown.illustration.page,/^https:\/\/(fr|en)\.wikipedia\.org\/wiki\//,q.answer);
+ assert.ok(!JSON.stringify(before).includes(shown.illustration.url));
+ assert.match(shown.illustration.fallback,/^\/quiz\/noel\/(secours\/)?[a-z0-9-]+\.webp$/);
+ assert.equal(readFileSync('public'+shown.illustration.fallback).toString('ascii',8,12),'WEBP');
+ if(q.quiz?.poster)assert.equal(before.quiz.image,q.quiz.image);
+}
+const capra=QUESTIONS.find(q=>q.theme==='noel'&&q.answer==='La vie est belle');
+assert.match(capra.illustration.page,/1946|Wonderful_Life/);
+console.log('Verified source, local fallback and reveal-only visibility for all 306 seasonal questions.');

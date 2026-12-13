@@ -22,12 +22,13 @@ const quizSubjects=[
 ] as const;
 export const QUIZ_BADGES=quizSubjects.map(([key,subject])=>({
  id:`quiz-${key}` as const,title:'Quiz · '+subject,category:'Quiz' as const,
- goal:'Bonnes réponses dans le quiz « '+subject+' »',levels:roomBadgeLevels,
+ goal:key.startsWith('general')?'Bonnes réponses dans le quiz « '+subject+' »'
+  :'Bonnes réponses sur le thème « '+subject+' » en Quiz, y compris dans les salons généraux',levels:roomBadgeLevels,
 }));
 
 export const CHRISTMAS_BADGES=[
- {id:'noel',title:'Noël sans voyelles',category:'Événements',icon:'tree',goal:'Bonnes réponses dans le salon Kikalmo de Noël',levels:[5,15,35,65,100]},
- {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses dans le salon Quiz de Noël',levels:[5,15,35,65,100]},
+ {id:'noel',title:'Noël sans voyelles',category:'Événements',icon:'tree',goal:'Bonnes réponses de Noël dans Kikalmo, y compris dans le salon général',levels:[5,15,35,65,100]},
+ {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses de Noël en Quiz, y compris dans les salons généraux',levels:[5,15,35,65,100]},
 ] as const;
 const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] as const;
 const christmasCollectionBadge={id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',
@@ -73,7 +74,8 @@ export function participatedInBeta(stamp:number|null|undefined) {
  return stamp!=null&&stamp>=ALPHA_END&&stamp<BETA_END;
 }
 
-export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:ReadonlyMap<string,number>=new Map()):BadgeProgress[] {
+export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:ReadonlyMap<string,number>=new Map(),
+ thematic:ReadonlyMap<string,number>=new Map()):BadgeProgress[] {
  function progressFor({id,levels}:Badge,value:number):BadgeProgress {
   const earned=Math.min(levels.length,credited.get(id)??0);
   const updated=Math.max(value,levels[earned-1]??0);
@@ -83,7 +85,7 @@ export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:R
   // After visiting all 13 rooms, count at most five correct answers per room.
   const value=badge.id==='salons'&&values.salons===ROOM_BADGES.length
    ? Math.max(ROOM_BADGES.length,ROOM_BADGES.reduce((sum,room)=>sum+Math.min(5,values[room.id]??0),0))
-   : values[badge.id]??0;
+   : (values[badge.id]??0)+(thematic.get(badge.id)??0);
   return progressFor(badge,value);
  });
  const seasonalCount=progress.filter(({id,tier})=>tier>0&&christmasCollectionSources.some(source=>source===id)).length;
@@ -115,6 +117,26 @@ export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amo
 }
 
 export type MatchOutcome = {room:string; game:string; endedAt:number; rank:number|null; score:number; outcomes:string; current:number};
+const mixedRooms=new Set(['general','quiz-general','quiz-general-qcm','quiz-general-rebus']);
+const thematicBadges=new Set<string>([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES]
+ .map(b=>b.id).filter(id=>!mixedRooms.has(id)));
+
+// Mixed-room answers count for a second badge, never a second game, visit, streak or point.
+export function thematicSolves(matches:MatchOutcome[],questions:readonly {theme:string}[]){
+ const counts=new Map<string,number>();
+ for(const match of matches){
+  if(!mixedRooms.has(match.room))continue;
+  for(const entry of match.outcomes.split(',')){
+   const [,solved,index]=entry.split(':');
+   if(solved!=='1'||!index)continue; // Earlier outcomes may have no catalogue index.
+   const theme=questions[Number(index)]?.theme;
+   if(!theme||!thematicBadges.has(theme)||theme.startsWith('quiz-')!==match.room.startsWith('quiz-'))continue;
+   counts.set(theme,(counts.get(theme)??0)+1);
+  }
+ }
+ return counts;
+}
+
 export type RoomStats = {games:number; wins:number; correct:number; rounds:number; streak:number};
 export function roomStats(matches:MatchOutcome[]):Map<string,RoomStats> {
  const rooms = new Map<string,RoomStats & {run:number}>();
@@ -142,11 +164,15 @@ export function roomStats(matches:MatchOutcome[]):Map<string,RoomStats> {
 
 
 // Only committed room records count. A null rank keeps unfinished games out of totals.
-export function liveMatch(room:string,state:Pick<import("./game").State,"game"|"matchRounds">,player:string,now:number):MatchOutcome|undefined {
+export function liveMatch(room:string,state:Pick<import("./game").State,"game"|"matchRounds"|"deck">,player:string,now:number):MatchOutcome|undefined {
  const rounds=state.matchRounds?.[player];
  if(!state.game||!rounds||!Object.values(rounds).some(r=>r.points>0))return;
  const outcomes=Object.entries(rounds).sort(([a],[b])=>Number(a)-Number(b))
-  .map(([round,r])=>round+':'+Number(r.points>0)).join(',');
+  .map(([round,r])=>{
+   const index=state.deck?.[Number(round)-1];
+   const includeIndex=r.points>0&&mixedRooms.has(room)&&Number.isInteger(index);
+   return round+':'+Number(r.points>0)+(includeIndex?':'+index:'');
+  }).join(',');
  return {room,game:state.game,endedAt:now,rank:null,score:0,outcomes,current:0};
 }
 

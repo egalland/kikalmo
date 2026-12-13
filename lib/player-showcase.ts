@@ -1,11 +1,11 @@
-import type {State} from './game';
+import {QUESTIONS,type State} from './game';
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {includeLive,liveMatch,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -19,7 +19,7 @@ export type Showcase = Identity & {
  own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; badgeDates?:Partial<Record<BadgeId,Array<string|null>>>; incomplete?:boolean;
  words:ModeStats; quiz:ModeStats; quizRooms:QuizRoomStats[];
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
- matches:PublicMatch[]; roomsSolved?:string[];
+ matches:PublicMatch[]; roomsSolved?:string[]; roomsMastered?:string[];
 };
 type ShowcaseRow = {player:string;slug:string;pins:string;name:string;avatar:string;firstPlayed:number|null};
 export type Target = {player:string; profile:ShowcaseRow|null};
@@ -87,7 +87,10 @@ type LegacyEvent=ScoreRecord & {room:string;matches:number;wins:number;solved:nu
 type Settled={day:string;reward:number};
 type ParticipationSummary<T>={first:T|null; duringBeta:number|null};
 const recapOutcomes=`coalesce((SELECT group_concat(outcome, ',') FROM (
- SELECT json_extract(value,'$.round') || ':' || coalesce(json_extract(value,'$.solved'),0) AS outcome
+ SELECT json_extract(value,'$.round') || ':' || coalesce(json_extract(value,'$.solved'),0) ||
+  CASE WHEN match_history.room IN ('general','quiz-general','quiz-general-qcm','quiz-general-rebus')
+   AND json_extract(value,'$.solved')=1 AND json_type(value,'$.questionIndex')='integer'
+  THEN ':' || json_extract(value,'$.questionIndex') ELSE '' END AS outcome
  FROM json_each(CASE WHEN json_valid(match_history.recap) THEN match_history.recap ELSE '{}' END,'$.rounds')
  WHERE type='object' ORDER BY json_extract(value,'$.round')
  )), '')`;
@@ -224,7 +227,8 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  for (const {day,reward} of [...data[5] as Settled[],...settled]) {
   if(day<today&&reward>1) prizes.set(day,reward);
  }
- const stats=collectRooms(includeLive(matches,live),data[3] as LegacyEvent[]);
+ const allMatches=includeLive(matches,live);
+ const stats=collectRooms(allMatches,data[3] as LegacyEvent[]);
  const rooms=[...stats.values()].sort((a,b)=>b.correct-a.correct||a.room.localeCompare(b.room));
  const wordResults=rooms.filter(row=>!row.room.startsWith('quiz-'));
  const quizResults=rooms.filter(row=>row.room.startsWith('quiz-')&&(row.games||row.rounds||row.correct));
@@ -253,6 +257,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  const daily={solved:solvedDays.size,streak:longestDailyStreak([...solvedDays]),podiums:prizes.size,
   wins:[...prizes.values()].filter(reward=>reward===5).length,bestMs};
  const roomsSolved=ROOM_BADGES.filter(({id})=>(stats.get(id)?.correct??0)>0).map(({id})=>id);
+ const roomsMastered=roomsSolved.filter(id=>(stats.get(id)?.correct??0)>=5);
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
  const roomBadgeScores=Object.fromEntries([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(({id})=>[id,stats.get(id)?.correct??0]));
  const [wardrobe]=data[9] as Awaited<ReturnType<typeof wardrobeBadgeCounts>>[];
@@ -266,12 +271,12 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
   'oeuf-365':daily.solved,
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
- },credited,wardrobe?.badgeCostumes??[]);
+ },credited,wardrobe?.badgeCostumes??[],thematicSolves(allMatches,QUESTIONS));
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];
-  return {room,endedAt,rank,score,solved:rounds.filter(r=>r.endsWith(':1')).length,rounds:rounds.length};
+  return {room,endedAt,rank,score,solved:rounds.filter(r=>r.split(':')[1]==='1').length,rounds:rounds.length};
  });
- return {words,quiz,quizRooms,daily,badges,badgeHistory,missingCostumes,matches:recent,first,roomsSolved,...(incomplete?{incomplete:true}:{})};
+ return {words,quiz,quizRooms,daily,badges,badgeHistory,missingCostumes,matches:recent,first,roomsSolved,roomsMastered,...(incomplete?{incomplete:true}:{})};
 }
 
 // The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
@@ -335,7 +340,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
   pins:pins.map(id=>badges.some(b=>b.id===id&&(data.incomplete||b.tier>0))?id:null)};
  return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
-  roomsSolved:own?data.roomsSolved:undefined};
+  roomsSolved:own?data.roomsSolved:undefined,roomsMastered:own?data.roomsMastered:undefined};
 }
 
 export async function saveShowcase(db:D1Database,player:string,pins:BadgeSlots,fallback:unknown) {

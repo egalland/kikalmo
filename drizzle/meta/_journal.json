@@ -169,6 +169,13 @@
       "when": 1797193984164,
       "tag": "0023_profile_transfers",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1797198433069,
+      "tag": "0024_theme_badge_outcomes",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef} from 'react';
 import {Check,Expand,X} from 'lucide-react';
-type Art={url?:string|null;page?:string|null};
+export type Art={url?:string|null;page?:string|null;fallback?:string};
 type Outcome={solved:boolean;gain:number;rank?:number};
 export default function AnswerReveal({question,label,art,outcome,onImageError}:{question?:{answer?:string;hint?:string;hintSource?:string;words:number;theme:string};label?:string;art:Art|null;outcome?:Outcome;onImageError:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null);
@@ -13,7 +13,7 @@ export default function AnswerReveal({question,label,art,outcome,onImageError}:{
   <div className={'answer-reveal-layout '+(!hasImage&&!loading?'answer-text-only':'')}>
    {(hasImage||loading)&&<div className="answer-media-slot">
     {hasImage?<button type="button" className="answer-media-button" onClick={()=>dialog.current?.showModal()} aria-label={'Agrandir l’illustration : '+question?.answer}>
-     <img referrerPolicy="no-referrer" key={art!.url} src={art!.url!} alt={question?.answer||'Illustration de la réponse'} onError={onImageError}/>
+     <img referrerPolicy="no-referrer" fetchPriority="high" key={art!.url} src={art!.url!} alt={question?.answer||'Illustration de la réponse'} onError={onImageError}/>
      <span className="answer-media-expand"><Expand size={16}/><span>Agrandir</span></span>
     </button>:<div className="answer-media-loading" role="status"><span className="image-loading"/><span>Chargement de l’illustration…</span></div>}
    </div>}
