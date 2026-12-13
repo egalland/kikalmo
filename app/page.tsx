@@ -6,6 +6,7 @@ import PersonalRecap, {type PersonalRecapData} from './components/PersonalRecap'
 import {useSeason} from './components/SeasonTheme';
 import WalletBalance from './components/WalletBalance';
 import LobbyRooms from './components/LobbyRooms';
+import LegacyProfileNotice from './components/LegacyProfileNotice';
 import {playAnswerCue,type AnswerCue} from '../lib/answer-sound';
 import {useAccount} from './components/AccountProvider';
 import {useState,useEffect,useRef} from 'react';
@@ -195,6 +196,7 @@ return <><LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''}
 <header className={room?"topbar":"topbar lobby-topbar"}><a href="/" className="brand" onClick={e=>{if(room){e.preventDefault();leave()}}}><AnimatedLogo/></a><div className="header-right"><WalletBalance/><a className="mobile-shop-shortcut" href="/boutique" aria-label="Boutique"><ShoppingBag size={17} aria-hidden="true"/><span>Boutique</span></a><button type="button" className="friends-trigger" aria-label={'Mes amis'+(friends.data.incoming.length?' · '+friends.data.incoming.length+' demandes':'')} onClick={()=>setFriendsOpen(true)}><UserRound size={18}/><span>Amis</span>{friends.data.incoming.length>0&&<b>{friends.data.incoming.length}</b>}</button><MobileMenu activityHref={quizMode?'/statistiques?mode=quiz':'/statistiques?mode=words'}>{account.transferLink&&<a href={account.transferLink.href} className="account-menu-link">{account.transferLink.label}</a>}<div className="menu-links"><button type="button" disabled={!profileReady} onClick={()=>setEditorOpen(true)}>{profile?'Mon personnage':'Créer mon personnage'}</button><button type="button" onClick={()=>setFriendsOpen(true)}>Mes amis{friends.data.incoming.length?' · '+friends.data.incoming.length+' demande(s)':''}</button><button type="button" aria-pressed={sound} onClick={()=>{if(!sound)unlockAudio();setSound(!sound);}}>{sound?'Son activé · couper':'Son coupé · activer'}</button><button type="button" onClick={()=>setRules(true)}>Règles du jeu</button></div><MenuRooms rooms={sortedRooms} friends={friends.data.friends} currentRoom={room} busy={busy} onJoin={id=>void join(id)}/></MobileMenu></div></header>{profileNotice&&<div className="profile-notice" role="status">{profileNotice}</div>}
 {!room?<main className={christmas?"lobby christmas-home lobby-home":"lobby lobby-home"} data-mode={quizMode?"quiz":"kikalmo"}>
  <section className="rooms-section" aria-labelledby="lobby-title">
+  <LegacyProfileNotice/>
   <ModerationNotice controller={moderation}/>
   <div className="section-top lobby-heading" id="choose-theme" tabIndex={-1}>
    <div>
