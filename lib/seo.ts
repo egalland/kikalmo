@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-// Change this origin only once the custom domain is connected and serving the site.
-export const SITE_ORIGIN = 'https://kikalmo.emmanuel-galland117.chatgpt.site';
+export const SITE_ORIGIN = 'https://kikalmo.fr';
 export const SITE_TITLE = 'Kikalmo — Mots sans voyelles, quiz et mot du jour';
 export const SITE_DESCRIPTION = 'Devinez les mots sans voyelles, testez votre culture générale et relevez le mot du jour. Jouez gratuitement sur mobile ou ordinateur, seul ou entre amis.';
 const shareCards = {
