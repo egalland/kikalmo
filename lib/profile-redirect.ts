@@ -41,11 +41,18 @@ export async function profileRedirect(request: Request, db: D1Database | undefin
   const url = new URL(request.url);
   const token = sessionToken(request);
   if (url.origin === LEGACY_ORIGIN) {
-    if (!db || !token || !playerPage.test(url.pathname) || legacyReturnPath(url)) return null;
+    if (!playerPage.test(url.pathname) || legacyReturnPath(url)) return null;
+    const path = url.pathname + url.search;
+    // Send first visits straight to .fr, before the old app creates a guest.
+    // An older recovery cookie can outlive the player session.
+    if (!token) {
+      if (/(?:^|;\s*)kk_(?:account_key|stats|guest|maille_edit)=[^;]+/.test(request.headers.get('cookie') || '')) return null;
+      return redirect(CURRENT_ORIGIN + path);
+    }
+    if (!db) return null;
     try {
       const account = await activeAccount(db, token, now);
       if (!account) return null;
-      const path = url.pathname + url.search;
       const nonce = now + '.' + crypto.randomUUID();
       const signature = await crypto.subtle.sign('HMAC', await comparisonKey(account.key_hash), message(nonce, path));
       const tag = Array.from(new Uint8Array(signature), byte=>byte.toString(16).padStart(2,'0')).join('');

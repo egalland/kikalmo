@@ -180,11 +180,41 @@ test('a different account, missing cookies, expired proof or unavailable databas
   }
 });
 
+test('a first visit goes directly to .fr without creating a legacy guest or looking up an account',async()=>{
+  const paths=['/','/?room=cinema','/quiz?room=quiz-cinema&invite=x%2By&invite=deux%20mots',
+    '/boutique/','/avent','/cadeau?carte=abc','/compte','/profil?id=abc','/statistiques?mode=quiz'];
+  for(const path of paths){
+    const first=visit(source+path,'',{'Sec-Fetch-Dest':'document'});
+    const next=await follow(first,undefined);
+    assert.equal(next,destination+path);
+    assert.equal(await profileRedirect(visit(next),undefined),null);
+  }
+  const unrelated='kk_consent=v1-no; kk_visitor='+crypto.randomUUID();
+  assert.equal(await follow(visit(source,unrelated,{},'HEAD'),undefined),destination+'/');
+});
+
+test('a new visitor can still reach recovery, and background requests never trigger navigation',async()=>{
+  for(const req of [
+    ...['/transfert','/transfert/','/api/account?transfer=1','/api/profile-transfer','/admin','/sw.js',
+      '/favicon.ico','/robots.txt','/sitemap.xml','//example.org','/?__kk_rester=1'].map(p=>visit(source+p)),
+    visit(source,'',{},'POST'),visit(source,'',{'Sec-Fetch-Dest':'empty'}),
+    visit(source,'',{RSC:'1'}),visit(source,'',{'Next-Router-Prefetch':'1'}),
+    visit(destination),visit('https://example.org/'),
+  ])assert.equal(await profileRedirect(req,undefined),null);
+});
+
+test('existing guests and recovery cookies retain access even if the session lookup cannot run',async()=>{
+  for(const cookie of [playerCookie(crypto.randomUUID()),'kk_guest='+crypto.randomUUID(),
+    'kk_account_key='+makeKey(),'kk_consent=v1-yes; kk_stats='+makeKey(),'kk_maille_edit=existing']){
+    assert.equal(await profileRedirect(visit(source,cookie),undefined),null);
+  }
+});
+
 test('guests, expired sessions, admin, the recovery flow and background requests stay untouched',async t=>{
   const f=await fixture(t);
   addSession(f);
   for(const req of [
-    visit(source),visit(source,f.local),visit(source,f.old,{},'POST'),
+    visit(source,f.local),visit(source,f.old,{},'POST'),
     visit(source,f.old,{'Sec-Fetch-Dest':'empty'}),visit(source,f.old,{RSC:'1'}),
     ...['/transfert','/transfert/','/api/account','/api/profile-transfer','/admin','/sw.js','//example.org'].map(p=>visit(source+p,f.old)),
     visit(destination,f.old),visit('https://example.org/',f.old),
