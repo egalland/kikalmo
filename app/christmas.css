@@ -9,6 +9,37 @@ body.textile-ui[data-season=christmas] {
  color:var(--wool-ink);
 }
 
+/* Below navigation and dialogs, with a soft edge against the cream background. */
+.christmas-snow {
+ position:fixed;inset:0;overflow:hidden;z-index:6;
+ pointer-events:none;user-select:none;color:white;
+}
+.christmas-snow > span {
+ position:absolute;top:-24px;opacity:.85;
+ animation:christmas-snowfall linear infinite;
+}
+.christmas-snow > span:empty {
+ width:var(--snow-size);height:var(--snow-size);border-radius:50%;
+ background:currentColor;box-shadow:0 1px 3px #4e829960;
+}
+.christmas-snow svg {display:block;filter:drop-shadow(0 1px 1px #49778d99)}
+.christmas-snow[data-paused=true] > span {animation-play-state:paused}
+@keyframes christmas-snowfall {
+ 0% {transform:translate3d(0,0,0)}
+ 33% {transform:translate3d(var(--snow-drift),33vh,0) rotate(60deg)}
+ 66% {transform:translate3d(0,66vh,0) rotate(120deg)}
+ 100% {transform:translate3d(var(--snow-drift),calc(100vh + 48px),0) rotate(180deg)}
+}
+@media (max-width:760px) {
+ .christmas-snow > span:nth-child(n+14) {display:none}
+ .christmas-snow svg {width:13px;height:13px}
+}
+body.game-session .christmas-snow,body.daily-typing .christmas-snow,
+body:has(.daily-dialog[open],.stats-app) .christmas-snow {display:none}
+@media (prefers-reduced-motion:reduce),print {
+ .christmas-snow {display:none}
+}
+
 /* Quieter fibres, pine green and small cranberry accents. */
 body.textile-ui[data-season=christmas] :is(button,.mobile-shop-shortcut,.boutique-entry):not(.color-swatches button,.lobby-room) {
  background-image:linear-gradient(#ffffff17,#ffffff03)!important;

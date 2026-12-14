@@ -17,22 +17,22 @@ const plural=(n:number)=>`${n} essai${n>1?'s':''}`;
 
 const podiumPrizes = [5,3,2];
 
-function DailyPodium({data,compact=false}:{data:Daily|null;compact?:boolean}){
- return <aside className="daily-top-three" aria-label="Top 3 du mot du jour" aria-busy={!data}>
+function DailyPodium({data,compact=false,inline=false}:{data:Daily|null;compact?:boolean;inline?:boolean}){
+ return <aside className={inline?'daily-top-three daily-podium-inline':'daily-top-three'} aria-label="Top 3 du mot du jour" aria-busy={!data}>
   {!compact&&<h3 className="daily-top-heading">Podium du jour</h3>}
-  {!data?<p role="status">Chargement…</p>:!data.podium?.length?<p>Le podium est encore libre.</p>:
+  {!data?<p role="status">Chargement…</p>:!inline&&!data.podium?.length?<p>Le podium est encore libre.</p>:
   <ol>{podiumPrizes.map((prize,index)=>{
-   const rank=index+1, leader=data.podium.find(player=>player.rank===rank);
+   const rank=index+1, leader=data.podium?.find(player=>player.rank===rank);
    return <li key={rank} data-rank={rank} data-empty={!leader || undefined}>
     <span className={'daily-podium-rank rank-'+rank} aria-label={'Place '+rank}>{rank}</span>
     {leader
      ? <Avatar value={leader.avatar} animated={false} label={leader.name}/>
      : <span className="daily-podium-placeholder" aria-hidden="true"/>}
     <span className="daily-podium-name">
-     <strong>{leader?.profileId?<ProfilePeek query={'?id='+leader.profileId} name={leader.name}>{leader.name}</ProfilePeek>:leader?.name||'Place libre'}</strong>
-     {leader&&<small>{plural(leader.tries)} · {dailyFinalDuration(leader.elapsedMs)}</small>}
+     <strong title={leader?.name}>{leader?.profileId?<ProfilePeek query={'?id='+leader.profileId} name={leader.name}>{leader.name}</ProfilePeek>:leader?.name||'Place libre'}</strong>
+     {leader&&<small>{!inline&&plural(leader.tries)+' · '}{dailyFinalDuration(leader.elapsedMs)}</small>}
     </span>
-    {leader&&<CurrencyAmount currency="daily" amount={prize}/>}
+    {leader&&!inline&&<CurrencyAmount currency="daily" amount={prize}/>}
    </li>;
   })}</ol>}
  </aside>;
@@ -69,14 +69,16 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  return <div id="mot-du-jour" className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':'Mot du jour · démarrer le chrono'}>
-   <CurrencyIcon currency="daily"/>
-   <span>Mot du jour</span>
+   <span className="daily-launch-title"><CurrencyIcon currency="daily"/>Mot du jour</span>
    {data?.solved&&<Check className="daily-shortcut-check" size={16} aria-hidden="true"/>}
+   <span className="daily-launch-action" aria-hidden="true">{data?.solved?'Mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
   </button>
-  <button type="button" className="lobby-shortcut daily-podium-button" onClick={()=>podiumDialog.current?.showModal()}
+  {keyboard.mobile?<button type="button" className="lobby-shortcut daily-podium-button" onClick={()=>podiumDialog.current?.showModal()}
    aria-haspopup="dialog" aria-label="Podium du Mot du jour" title="Podium du Mot du jour">
    <Trophy size={18} aria-hidden="true"/>
-  </button>
+  </button>:error&&!data?<div className="daily-podium-unavailable" role="status">Podium indisponible
+   <button type="button" className="text-button" onClick={()=>void load()}>Réessayer</button>
+  </div>:<DailyPodium data={data} compact inline/>}
   <dialog ref={dialog} className="daily-dialog" aria-labelledby="daily-dialog-title"
    onCancel={()=>setOpen(false)} onClose={e=>{if(!e.currentTarget.open)setOpen(false);}}
    onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
@@ -155,13 +157,13 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
     </div>}
    </div>}
   </dialog>
-  <dialog ref={podiumDialog} className="daily-dialog daily-podium-dialog" aria-labelledby="daily-podium-title"
+  {keyboard.mobile&&<dialog ref={podiumDialog} className="daily-dialog daily-podium-dialog" aria-labelledby="daily-podium-title"
    onClick={e=>{if(e.target===e.currentTarget)podiumDialog.current?.close();}}>
    <header className="daily-dialog-heading">
     <h2 id="daily-podium-title">Podium du Mot du jour</h2>
     <button type="button" className="daily-dialog-close" aria-label="Fermer le podium" onClick={()=>podiumDialog.current?.close()}><X size={22} aria-hidden="true"/></button>
    </header>
    {error&&!data?retry:<DailyPodium data={data} compact/>}
-  </dialog>
+  </dialog>}
  </div>;
 }

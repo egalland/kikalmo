@@ -66,12 +66,37 @@ body.textile-ui .site-bar .mobile-menu .switch-rooms > summary {border-top:1px s
 .site-bar .switch-rooms summary::after {content:'+';margin-left:auto}
 .site-bar .switch-rooms[open] summary::after {content:'−'}
 .site-bar .switch-rooms > summary::-webkit-details-marker {display:none}
-body.textile-ui .site-footer, body.textile-ui .site-footer a {
- font:500 .84rem/1.5 var(--site-heading);text-transform:none;letter-spacing:normal;color:#4b6154;opacity:1;
+/* Keep the footer below long pages, at the viewport edge on short ones. */
+@media screen {
+ body.textile-ui:not(.game-session) {display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+ body.textile-ui > :is(.lobby-home,.legal-page,.account-page) {margin-block:0}
+ body.textile-ui > :is(.account-shell,.showcase-page,.advent-page,.stats-app) {min-height:auto}
 }
-body.textile-ui .site-footer {width:min(1416px,94%);max-width:1416px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0;margin:0 auto}
-.site-footer nav {display:flex;flex-wrap:wrap;gap:8px 18px}
-.site-footer nav a:hover {text-decoration:underline}
+body.textile-ui .site-footer {
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+ width:min(1416px,94%);max-width:1416px;margin:auto auto 0;padding:16px 0;
+}
+body.textile-ui.game-session .site-footer,body.textile-ui .game-wrap ~ .site-footer {display:none}
+body.textile-ui .site-footer,body.textile-ui .site-footer nav :is(a,button) {
+ font:500 .875rem/1.5 var(--site-heading);text-transform:none;letter-spacing:normal;color:#40584b;opacity:1;
+}
+.site-footer nav {display:flex;align-items:center;flex-wrap:wrap;gap:2px 18px}
+.site-footer nav :is(a,button) {display:inline-flex;align-items:center;text-decoration:none;min-height:36px}
+body.textile-ui .site-footer nav button.privacy-launch {
+ margin:0;padding:0;border:0;background:transparent!important;box-shadow:none!important;border-radius:4px;cursor:pointer;
+}
+.site-footer nav :is(a,button):hover {text-decoration:underline;text-underline-offset:3px}
+.site-footer :is(a,button):focus-visible {outline:3px solid #8463a4;outline-offset:3px}
+@media(min-width:901px){
+ body.textile-ui .private-messenger ~ .site-footer nav {padding-right:170px}
+}
+@media(max-width:900px){
+ body.textile-ui .site-footer {justify-content:center;text-align:center;padding:16px 0 max(16px,env(safe-area-inset-bottom))}
+ body.textile-ui .private-messenger ~ .site-footer {padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .site-footer nav {justify-content:center;gap:0 16px}
+ .site-footer nav :is(a,button) {min-height:44px}
+}
+@media print {body.textile-ui .site-footer {display:none}}
 @media(max-width:760px){
  body.textile-ui .site-bar.site-bar {gap:8px;min-height:64px;padding:8px 12px}
  body.textile-ui .site-bar .site-actions {gap:5px}
@@ -79,8 +104,6 @@ body.textile-ui .site-footer {width:min(1416px,94%);max-width:1416px;display:fle
  body.textile-ui .site-bar .site-actions > :is(.site-action,button)>span,body.textile-ui .site-bar .mobile-menu>summary>span {display:none}
  body.textile-ui .site-bar .site-wordmark .brand-logo {max-width:142px;max-height:47px}
  body.textile-ui .site-bar .site-actions > a.site-profile {border-radius:50%}
- body.textile-ui .site-footer {justify-content:center;text-align:center;padding:16px 0 42px}
- .site-footer nav {justify-content:center;gap:6px 12px}
 }
 @media(max-width:359px){
  body.textile-ui .site-bar.site-bar {padding-inline:8px;gap:5px}

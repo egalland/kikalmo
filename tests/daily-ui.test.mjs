@@ -14,7 +14,7 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
  .replace(/import \{[^}]+\} from 'lucide-react';/, "const X='icon',Check='icon',Trophy='icon';")
  .replace("import ProfilePeek from './ProfilePeek';","const ProfilePeek='profile-link';")
  .replace("import Avatar from './Avatar';","const Avatar='avatar';")
- .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:false});")
+ .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:!!globalThis.dailyMobile});")
  .replace(/import MobileKeyboard[^;]+;/,"const MobileKeyboard='keyboard',physicalSiteKey=()=>{},applyKeyboardKey=()=>{};")
  .replace(/import GuessFeedback[^;]+;/,"const GuessFeedback='feedback';")
  .replace(/import \{\s*answerFeedback\s*\}[^;]+;/,"const answerFeedback=()=>({kind:'correct'});");
@@ -37,18 +37,29 @@ try{
  const settle=async()=>{for(let i=0;i<4;i++){render();while(effects.length)effects.shift()();await new Promise(setImmediate);}render();};
  await settle();assert.equal(requests.length,0,'Loading the lobby does not start the clock');assert.ok(!nodes().some(n=>n.props?.className==='daily-masked'));assert.ok(!text(tree).includes('Poésie'));assert.equal(nodes().filter(n=>n.type?.name==='DailyPodium').length,1);assert.equal(nodes().find(n=>n.type?.name==='DailyPodium').props.compact,true);
  const renderPodium=()=>{const podium=flatten(nodes().find(n=>n.type==='dialog')).find(n=>n.type?.name==='DailyPodium');return podium.type(podium.props);};
+ const emptyPodium=nodes().find(n=>n.type?.name==='DailyPodium');
+ assert.equal(flatten(emptyPodium.type(emptyPodium.props)).filter(n=>n.type==='li'&&n.props['data-empty']).length,3);
  publicPodium=[
-  {rank:1,name:'Première joueuse',avatar:{},tries:1,elapsedMs:12300},
+  {rank:1,name:'Première joueuse',profileId:'public-id',avatar:{},tries:1,elapsedMs:12300},
   {rank:2,name:'Deuxième joueur',avatar:{},tries:2,elapsedMs:14300},
  ];
  timers.forEach(t=>{if(t.ms===30000)t.fn();});await settle();
  const homePodium=nodes().find(n=>n.type?.name==='DailyPodium'&&n.props.compact);
+ assert.equal(homePodium.props.inline,true);
+ assert.ok(!nodes().some(n=>n.type==='dialog'&&flatten(n).includes(homePodium)));
+ assert.ok(!nodes().some(n=>n.props?.['aria-label']==='Podium du Mot du jour'));
+ assert.equal(flatten(homePodium.type(homePodium.props)).find(n=>n.type==='profile-link').props.query,'?id=public-id');
+ assert.equal(requests.length,0);
+ globalThis.dailyMobile=true;await settle();
  const podiumDialog=nodes().find(n=>n.type==='dialog'&&n.props['aria-labelledby']==='daily-podium-title');
- assert.ok(flatten(podiumDialog).includes(homePodium),'The lobby podium is available on request');
+ const mobilePodium=nodes().find(n=>n.type?.name==='DailyPodium');
+ assert.ok(flatten(podiumDialog).includes(mobilePodium)&&!mobilePodium.props.inline,'Mobile keeps the podium on request');
+ assert.ok(text(mobilePodium.type(mobilePodium.props)).includes('Première joueuse'));
  let shown=false;
  podiumDialog.props.ref.current={showModal(){shown=true;}};
  nodes().find(n=>n.type==='button'&&n.props['aria-label']==='Podium du Mot du jour').props.onClick();
  assert.ok(shown);
+ delete globalThis.dailyMobile;await settle();
  const homeEntries=flatten(homePodium.type(homePodium.props)).filter(n=>n.type==='li');
  assert.equal(homeEntries.length,3);
  assert.ok(text(homeEntries[0]).includes('Première joueuse'));
@@ -91,4 +102,4 @@ try{
  nodes().find(n=>n.type==='input'&&n.props.id==='daily-answer').props.onChange({target:{value:'Ancienne réponse en vol'}});render();nodes().find(n=>n.type==='form'&&n.props.className==='daily-form').props.onSubmit({preventDefault(){}});await settle();
  day='2026-11-05';started=solved=null;tries=0;now=Date.parse('2026-11-04T23:00:00.100Z');for(const t of [...timeouts.values()])t.fn();await settle();releaseOld();await settle();assert.equal(values[0].day,'2026-11-05','A late previous-day POST cannot restore the old challenge');assert.ok(!text(tree).includes('Ancienne solution'));
  console.log('Passed daily UI: lobby does not start/reveal, opening joins, clock ticks, closed display timer stops, reopening includes absence, answer carries no client timing, solved time freezes.');
-}finally{cleanups.forEach(fn=>fn?.());globalThis.fetch=saved.fetch;Date.now=saved.now;globalThis.setInterval=saved.setInterval;globalThis.clearInterval=saved.clearInterval;globalThis.setTimeout=saved.setTimeout;globalThis.clearTimeout=saved.clearTimeout;globalThis.document=saved.document;globalThis.requestAnimationFrame=saved.requestAnimationFrame;delete globalThis.dailyHooks;}
+}finally{cleanups.forEach(fn=>fn?.());globalThis.fetch=saved.fetch;Date.now=saved.now;globalThis.setInterval=saved.setInterval;globalThis.clearInterval=saved.clearInterval;globalThis.setTimeout=saved.setTimeout;globalThis.clearTimeout=saved.clearTimeout;globalThis.document=saved.document;globalThis.requestAnimationFrame=saved.requestAnimationFrame;delete globalThis.dailyHooks;delete globalThis.dailyMobile;}

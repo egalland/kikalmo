@@ -66,11 +66,11 @@ body.textile-ui .lobby-toolbar .lobby-help:hover { background-color: #e9f0eb; }
  .lobby-home .legacy-profile-notice p { font-size: .85rem; }
  .legacy-profile-notice a { grid-column: 1 / -1; }
 }
-/* Keep the controls close to the rooms. Secondary actions share one line. */
+/* Lobby navigation and daily features */
 .lobby-toolbar {
  display: grid;
- grid-template-columns: auto auto minmax(0, 1fr) auto;
- grid-template-areas: "title mode shortcuts help";
+ grid-template-columns: auto minmax(0, 1fr) auto;
+ grid-template-areas: "title mode help" "shortcuts shortcuts shortcuts";
  align-items: center;
  gap: 12px;
  margin-bottom: clamp(14px, 2vw, 22px);
@@ -159,12 +159,32 @@ body.textile-ui .lobby-toolbar .lobby-mode button[aria-pressed="false"]:hover { 
  background: none;
  box-shadow: none;
 }
-body.textile-ui .lobby-toolbar .advent-shortcut {
- border-color: #dac59a;
- background-color: #fcf1d8;
- color: #5a4526;
+.daily-launch-title { display:inline-flex; align-items:center; gap:5px; }
+.daily-launch-action,.daily-podium-inline,.daily-podium-unavailable { display:none; }
+body.textile-ui .lobby-toolbar .lobby-shortcuts .advent-shortcut {
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ border:1px solid #73532c;
+ background:#203e31;
+ color:#fff9e7;
+ box-shadow:inset 0 0 0 1px #ffdb8738,0 2px 4px #4e291515;
+ text-shadow:0 1px 3px #000a;
 }
-body.textile-ui .lobby-toolbar .advent-shortcut:hover { background-color: #f7e3b9; }
+.advent-shortcut::before,.advent-shortcut::after {
+ position:absolute;
+ content:'';
+ pointer-events:none;
+ z-index:-1;
+ inset:0;
+}
+.advent-shortcut::before {
+ background:linear-gradient(90deg,#0d271de8 0%,#142c20c7 35%,transparent 80%),url('/seasonal/christmas-village.webp') center 53%/cover;
+}
+.advent-shortcut::after { inset:5px; border:1px dashed #ffe49a91; border-radius:9px; }
+.advent-shortcut:is(:hover,:focus-visible)::before { filter:brightness(1.13); }
+.advent-shortcut-date { display:inline-flex; align-items:center; gap:6px; color:#ffe197; }
+.advent-shortcut-date span { display:none; }
 body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut {
  border-color: #cfc1e0;
  background-color: #f3edf9;
@@ -184,7 +204,6 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut:hover { backgroun
 .lobby-shortcut .wool-token { width: 23px; height: 23px; }
 
 .lobby-home .lobby-games + .app-install-banner { margin-top: 18px; }
-.lobby-home .privacy-card { margin-top: 24px; }
 
 .textile-ui .lobby-home .available-room-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
 .textile-ui .lobby-home .active-room-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
@@ -452,7 +471,7 @@ body.textile-ui .daily-dialog-close {
 }
 .daily-podium-placeholder { display: none; }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
  .lobby-toolbar {
   grid-template-areas: "title shortcuts help" "mode mode mode";
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -472,6 +491,9 @@ body.textile-ui .daily-dialog-close {
   gap: 8px;
  }
  .lobby-shortcuts { flex-wrap: nowrap; gap: 7px; }
+ .advent-shortcut::before { background-image:linear-gradient(90deg,#0b291eed,#0d261ca8),url('/seasonal/christmas-village.webp'); }
+ .advent-shortcut::after { inset:3px; }
+ .advent-shortcut-title { max-width:9em; }
  .lobby-shortcuts > * { flex: 1 1 0; }
  .lobby-shortcuts > .daily-shortcut { flex-grow: 1.1; }
  body.textile-ui .lobby-toolbar .lobby-shortcuts .lobby-shortcut {
@@ -636,4 +658,135 @@ body.textile-ui .daily-dialog-close {
  font-size: .79rem;
  font-weight: 650;
  text-wrap: pretty;
+}
+
+/* The daily ranking is public. Only the button on the left starts the challenge. */
+@media (min-width:901px) {
+ .lobby-toolbar { row-gap:18px; }
+ .lobby-shortcuts { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+ .lobby-shortcuts:has(.advent-shortcut) { grid-template-columns:minmax(0,1fr) minmax(265px,31%); }
+ body.textile-ui .lobby-toolbar .lobby-shortcuts .advent-shortcut {
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:5px;
+  min-height:114px;
+  padding:15px clamp(17px,1.8vw,26px);
+  border-radius:17px;
+ }
+ .advent-shortcut::after { inset:6px; border-radius:11px; }
+ .advent-shortcut-date { font-size:.875rem; }
+ .advent-shortcut-date span { display:inline; }
+ .advent-shortcut-title { font:750 clamp(1.18rem,1.75vw,1.5rem)/1.07 var(--site-heading); max-width:7em; }
+ .textile-ui .lobby-home .lobby-toolbar .daily-shortcut {
+  align-items:stretch;
+  gap:clamp(12px,1.25vw,22px);
+  padding:0 clamp(12px,1.25vw,20px) 0 0;
+  background:linear-gradient(100deg,#f8f2faff,#fffcf4f2 54%),var(--wool-fibre) 0 0/210px;
+  border:1px solid #d5c6cf;
+  border-radius:17px;
+  min-height:114px;
+  box-shadow:0 2px 4px #4e291510;
+ }
+ body.textile-ui .lobby-toolbar .daily-shortcut .daily-launch {
+  flex:0 0 clamp(144px,15vw,210px);
+  flex-direction:column;
+  gap:10px;
+  border:0;
+  border-right:1px dashed #c5aeca;
+  border-radius:16px 0 0 16px;
+  background-color:#f0e7f4;
+ }
+ .daily-launch-title { font-size:clamp(.94rem,1.25vw,1.15rem); letter-spacing:-.02em; }
+ .daily-launch-title .wool-token { height:26px; width:26px; }
+ .daily-launch-action {
+  display:block;
+  min-width:90px;
+  padding:7px 12px;
+  border-radius:9px;
+  color:white;
+  background:#664977;
+  font-size:.9rem;
+  font-weight:700;
+ }
+ .daily-launch:hover .daily-launch-action { background:#543861; }
+ .daily-launch .daily-shortcut-check { display:none; }
+ .textile-ui .daily-shortcut .daily-podium-inline,.daily-podium-unavailable {
+  display:grid;
+  flex:1;
+  min-width:0;
+  align-items:center;
+  text-align:center;
+  padding:0;
+  border:0;
+ }
+ .daily-podium-unavailable { justify-content:center; gap:8px; align-content:center; }
+ .textile-ui .daily-podium-inline ol {
+  margin:0;
+  align-self:stretch;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:end;
+  gap:clamp(5px,.7vw,12px);
+ }
+ .textile-ui .daily-podium-inline li {
+  --medal:#e0e5e9; --medal-ink:#445769; --medal-line:#b3c0c8;
+  position:relative;
+  min-width:0;
+  display:grid;
+  justify-items:center;
+  align-content:end;
+  gap:0;
+  color:var(--medal-ink);
+ }
+ .daily-podium-inline li[data-rank="2"] { grid-row:1; grid-column:1; }
+ .textile-ui .daily-podium-inline li[data-rank="1"] {
+  grid-row:1; grid-column:2;
+  --medal:#ffe5a7; --medal-ink:#704317; --medal-line:#deb361;
+ }
+ .textile-ui .daily-podium-inline li[data-rank="3"] {
+  grid-row:1; grid-column:3;
+  --medal:#f4d5c0; --medal-ink:#76422e; --medal-line:#d8aa8a;
+ }
+ .daily-podium-inline .daily-podium-rank {
+  position:absolute;
+  top:15px;
+  right:calc(50% + 17px);
+  z-index:2;
+  width:22px;
+  height:22px;
+  color:var(--medal-ink);
+  background:var(--medal);
+  border:1px solid var(--medal-line);
+  box-shadow:0 1px 3px #53301a22;
+  font-size:.82rem;
+ }
+ .textile-ui .daily-podium-inline li>.felt-avatar,.daily-podium-inline .daily-podium-placeholder {
+  position:relative;
+  z-index:1;
+  width:48px;
+  height:48px;
+  margin-bottom:-5px;
+ }
+ .daily-podium-inline .daily-podium-placeholder { display:block; }
+ .daily-podium-inline [data-empty] .daily-podium-rank { right:50%; transform:translateX(50%); top:12px; }
+ .daily-podium-inline .daily-podium-name {
+  display:grid;
+  align-content:start;
+  width:100%;
+  min-height:45px;
+  padding:6px 6px 3px;
+  background:linear-gradient(#fff6,#ffffff02),var(--wool-fibre) 0 0/220px,var(--medal);
+  background-blend-mode:normal,soft-light,normal;
+  border:1px solid var(--medal-line);
+  border-bottom:0;
+  border-radius:11px 11px 0 0;
+  line-height:1.2;
+ }
+ .daily-podium-inline [data-rank="1"] .daily-podium-name { min-height:58px; padding-top:9px; }
+ .daily-podium-inline [data-rank="3"] .daily-podium-name { min-height:41px; }
+ .daily-podium-inline .daily-podium-name strong { min-width:0; font-size:.9rem; }
+ .daily-podium-inline .daily-podium-name .profile-peek-link { display:block; overflow:hidden; text-overflow:ellipsis; color:inherit; }
+ .daily-podium-inline .daily-podium-name small { color:inherit; font-size:.78rem; font-variant-numeric:tabular-nums; }
+ .daily-podium-inline [data-empty] .daily-podium-name { border-style:dashed; background:#fffaf6; align-content:center; }
+ .daily-podium-inline [data-empty] strong { font-weight:550; }
 }

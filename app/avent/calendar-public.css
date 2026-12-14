@@ -18,22 +18,44 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem .75rem;
-  padding: clamp(1rem, 3vw, 2rem) 0 1rem;
+  gap: .5rem;
+  margin-block: clamp(.75rem, 2vw, 1.5rem) .9rem;
+  padding: .8rem clamp(.85rem, 2.4vw, 1.75rem);
+  border: 1px solid #183b30;
+  border-radius: 1.25rem;
+  outline: 1px dashed #f8d99aab;
+  outline-offset: -6px;
+  background-color: #204839;
+  background-image: linear-gradient(110deg, #17392ded, #2e5746ed), var(--wool-fibre);
+  background-size: auto, 280px;
+  box-shadow: inset 0 2px 3px #ffffff25, 0 3px 0 #44261920;
 }
 
 .calendar-hero h1 {
+  display: flex;
+  align-items: center;
+  gap: clamp(.4rem, 1vw, .9rem);
   margin: 0;
-  color: #203e35;
-  font-size: clamp(1.3rem, 5vw, 2.25rem);
+  color: #fff9e9;
+  font-size: clamp(1.12rem, 5vw, 2.25rem);
   line-height: 1.06;
   letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.calendar-hero h1::before {
+  content: '';
+  flex: none;
+  width: clamp(2.1rem, 6vw, 3.5rem);
+  aspect-ratio: 1;
+  background: url('/branding/noel/noel.webp') center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px #14281e);
 }
 
 .calendar-hero p {
   flex-basis: 100%;
   margin: 0;
-  color: #4d6359;
+  color: #fce6b6;
   font-size: .95rem;
 }
 
@@ -42,12 +64,26 @@
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  color: #365446;
+  color: #fff9e9;
   font-weight: 700;
   font-size: .9rem;
 }
 
+.calendar-progress {
+  padding: .4rem .65rem;
+  border: 1px solid #efca88;
+  border-radius: 999px;
+  background: #893849;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-progress svg { color: #ffdfa2; }
 .calendar-signin { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 520px) {
+  .calendar-hero { justify-content: center; gap: .2rem .4rem; }
+  .calendar-hero h1 { flex: 1 1 9rem; }
+  .calendar-progress { padding-inline: .5rem; }
+  .calendar-signin { flex-basis: 100%; justify-content: center; }
+}
 
 .calendar-scene {
   border: 1px solid #63543e;

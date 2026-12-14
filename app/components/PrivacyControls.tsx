@@ -1,14 +1,10 @@
 'use client';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {GUEST_OUTFITS_PREFIX,guestOutfits} from '../../lib/favorite-outfits';
+import {publication} from '../../lib/publication';
 type PrivacySettings={choice:string|null|undefined;busy:boolean;choose:(statistics:boolean)=>Promise<void>;showSettings:()=>void};
 const PrivacyContext=createContext<PrivacySettings|null>(null);
 export function usePrivacySettings(){return useContext(PrivacyContext);}
-export function PrivacyCard(){
- const settings=useContext(PrivacyContext);
- if(!settings||settings.choice!==null)return null;
- return <section className="privacy-card" aria-labelledby="privacy-card-title"><div className="privacy-card-copy"><h2 id="privacy-card-title">Statistiques facultatives</h2><p>Autoriser la mesure des visites et des parties pour améliorer Kikalmo ? Tu peux jouer sans accepter.</p><a href="/confidentialite">Utilisation des données</a></div><div className="privacy-card-choices"><button type="button" disabled={settings.busy} onClick={()=>settings.choose(true)}>Accepter les statistiques</button><button type="button" disabled={settings.busy} onClick={()=>settings.choose(false)}>Continuer sans statistiques</button><button type="button" className="privacy-card-details" onClick={settings.showSettings}>Préférences</button></div></section>;
-}
 export default function PrivacyControls({children}:{children?:ReactNode}={}){
  const [choice,setChoice]=useState<string|null|undefined>(undefined),[open,setOpen]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[erase,setErase]=useState(false);const dialog=useRef<HTMLDialogElement>(null),sent=useRef(false),choiceSaved=useRef(false);
  useEffect(()=>{let active=true;fetch('/api/privacy',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();const d=await r.json() as {choice:string|null};if(active&&!choiceSaved.current)setChoice(d.choice==='yes'||d.choice==='no'?d.choice:null);}).catch(()=>{if(active)setError('Impossible de charger les réglages. Les statistiques facultatives restent désactivées.');});return()=>{active=false;};},[]);
@@ -35,6 +31,31 @@ export default function PrivacyControls({children}:{children?:ReactNode}={}){
   finally{setBusy(false);}
  }
  async function remove(){setBusy(true);setError('');try{const r=await fetch('/api/privacy',{method:'DELETE'});if(!r.ok)throw Error('L’effacement n’a pas pu être terminé. Réessaie.');const data=await r.json() as {guestOutfitScope?:string};try{if(data.guestOutfitScope)localStorage.removeItem(GUEST_OUTFITS_PREFIX+data.guestOutfitScope);for(const k of ['sv-profile-v1','sv-name','kikalmo-keyboard'])localStorage.removeItem(k);}catch{}location.assign('/?donnees=effacees');}catch(e){setError((e as Error).message);setBusy(false);}}
- return <PrivacyContext.Provider value={{choice,busy,choose,showSettings:()=>{setErase(false);setOpen(true);}}}>{children}<button className="privacy-launch" onClick={()=>{setErase(false);setOpen(true);}}>Confidentialité et cookies</button>
- {open&&<dialog ref={dialog} className="privacy-dialog" onCancel={()=>setOpen(false)} onClose={()=>{if(dialog.current&&!dialog.current.open)setOpen(false);}}><button className="privacy-close" onClick={()=>setOpen(false)} aria-label="Fermer">×</button><h2>Confidentialité</h2><p>Les cookies nécessaires gardent ta partie et tes réglages. Les statistiques de visite et d’activité sont facultatives.</p><p>Statistiques <strong>{choice==='yes'?'acceptées':choice==='no'?'refusées':'pas encore choisies'}</strong>. Le retrait de l’accord efface les identifiants et événements statistiques de l’identité courante. Sur un compte connecté, cet historique est commun à tes appareils. Le choix reste propre à chaque appareil. Les compteurs déjà agrégés restent conservés.</p><div className="privacy-actions"><button disabled={busy} onClick={()=>choose(false)}>Refuser / retirer mon accord</button><button disabled={busy} onClick={()=>choose(true)}>Accepter les statistiques</button></div><hr/><h3>Mes données de jeu</h3><p>Ces actions concernent tout ton compte ou, en invité, ce navigateur. L’effacement retire aussi le classement du jour et fait quitter les salons.</p><button type="button" disabled={busy} onClick={()=>void download()}>Télécharger mes données (JSON)</button>{!erase?<button className="privacy-delete" onClick={()=>setErase(true)}>Effacer mes données…</button>:<div><p>Confirmer l’effacement du profil, de la progression, des amis, des participations et des messages du compte connecté (ou du navigateur invité) ?</p><div className="privacy-actions"><button disabled={busy} onClick={()=>setErase(false)}>Annuler</button><button disabled={busy} onClick={remove}>Confirmer l’effacement</button></div></div>}<p><a href="/confidentialite">Politique de confidentialité</a> · <a href="/mentions-legales">Mentions et crédits</a></p>{error&&<p role="alert">{error}</p>}</dialog>}{error&&!open&&<p className="privacy-error" role="alert">{error} <button onClick={()=>setOpen(true)}>Ouvrir les réglages</button></p>}</PrivacyContext.Provider>;
+ function showSettings(){setErase(false);setOpen(true);}
+ return <PrivacyContext.Provider value={{choice,busy,choose,showSettings}}>
+  {children}
+  <footer className="site-footer">
+   {choice===null&&<section className="privacy-card" aria-labelledby="privacy-card-title">
+    <div>
+     <h2 id="privacy-card-title">Statistiques facultatives</h2>
+     <p>Autoriser la mesure des visites et des parties pour améliorer Kikalmo ? Tu peux jouer sans accepter.</p>
+    </div>
+    <div className="privacy-card-choices">
+     <button type="button" disabled={busy} onClick={()=>choose(true)}>Accepter les statistiques</button>
+     <button type="button" disabled={busy} onClick={()=>choose(false)}>Continuer sans statistiques</button>
+    </div>
+   </section>}
+   {error&&!open&&<p className="privacy-error" role="alert">{error}</p>}
+   <span>© Kikalmo 2026</span>
+   <nav aria-label="Informations du site">
+    <a href="/regles-du-jeu">Règles du jeu</a>
+    <a href="/mentions-legales">Mentions légales</a>
+    <a href="/confidentialite">Données personnelles</a>
+    <button type="button" className="privacy-launch" aria-haspopup="dialog" onClick={showSettings}>Confidentialité et cookies</button>
+    {publication.contact&&<a href={'mailto:'+publication.contact}>Contact</a>}
+    <a href={publication.portfolio}>Portfolio</a>
+   </nav>
+  </footer>
+ {open&&<dialog ref={dialog} className="privacy-dialog" aria-labelledby="privacy-dialog-title" onCancel={()=>setOpen(false)} onClose={()=>{if(dialog.current&&!dialog.current.open)setOpen(false);}}><button className="privacy-close" onClick={()=>setOpen(false)} aria-label="Fermer">×</button><h2 id="privacy-dialog-title">Confidentialité et cookies</h2><p>Les cookies nécessaires gardent ta partie et tes réglages. Les statistiques de visite et d’activité sont facultatives.</p><p>Statistiques <strong>{choice==='yes'?'acceptées':choice==='no'?'refusées':'pas encore choisies'}</strong>. Le retrait de l’accord efface les identifiants et événements statistiques de l’identité courante. Sur un compte connecté, cet historique est commun à tes appareils. Le choix reste propre à chaque appareil. Les compteurs déjà agrégés restent conservés.</p><div className="privacy-actions"><button disabled={busy} onClick={()=>choose(false)}>Refuser / retirer mon accord</button><button disabled={busy} onClick={()=>choose(true)}>Accepter les statistiques</button></div><hr/><h3>Mes données de jeu</h3><p>Ces actions concernent tout ton compte ou, en invité, ce navigateur. L’effacement retire aussi le classement du jour et fait quitter les salons.</p><button type="button" disabled={busy} onClick={()=>void download()}>Télécharger mes données (JSON)</button>{!erase?<button className="privacy-delete" onClick={()=>setErase(true)}>Effacer mes données…</button>:<div><p>Confirmer l’effacement du profil, de la progression, des amis, des participations et des messages du compte connecté (ou du navigateur invité) ?</p><div className="privacy-actions"><button disabled={busy} onClick={()=>setErase(false)}>Annuler</button><button disabled={busy} onClick={remove}>Confirmer l’effacement</button></div></div>}<p><a href="/confidentialite">Politique de confidentialité</a> · <a href="/mentions-legales">Mentions et crédits</a></p>{error&&<p role="alert">{error}</p>}</dialog>}
+ </PrivacyContext.Provider>;
 }

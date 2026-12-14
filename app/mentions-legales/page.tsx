@@ -15,7 +15,7 @@ export default function Legal() {
   return (
     <><SiteHeader/><main className="legal-page">
       <h1>Mentions légales et crédits</h1>
-      <p>Kikalmo est un jeu de mots et de culture générale accessible gratuitement sur le web.</p>
+      <p>Kikalmo est un projet personnel, publié à titre non professionnel. Le jeu est gratuit.</p>
 
       <section aria-labelledby="edition">
         <h2 id="edition">Édition et publication</h2>
