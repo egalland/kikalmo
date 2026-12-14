@@ -6,7 +6,7 @@ export const metadata: Metadata = publicMetadata('Confidentialité et données p
 export default function Privacy(){return <><SiteHeader/><main className="legal-page"><h1>Confidentialité</h1>
 <p>Politique de confidentialité · mise à jour le 14 décembre 2026.</p>
 <h2>Qui s’en occupe ?</h2>
-<p>{publication.publisher} édite Kikalmo et est responsable du traitement de tes données. {publication.contact?<a href={'mailto:'+publication.contact}>{publication.contact}</a>:<a href="/mentions-legales">Informations sur l’éditeur</a>}</p>
+<p>{publication.publisher} édite Kikalmo et est responsable du traitement de tes données. {publication.contact&&<>Pour exercer tes droits ou poser une question, écris à <a href={'mailto:'+publication.contact}>{publication.contact}</a>. N’envoie jamais ta clé de compte.</>}</p>
 <h2>Récupération du compte</h2>
 <p>Si tu jouais sur l’ancienne adresse de Kikalmo, tu peux confirmer ton profil dans le même navigateur pour le retrouver sur Kikalmo.fr. Un profil invité devient alors un compte. Le transfert utilise un code à usage unique valable cinq minutes. Ta clé privée ne figure jamais dans le lien.</p>
 <p>La clé de compte est conservée sous forme chiffrée lors de sa création, de son import, de son renouvellement ou de la visite d’un appareil connecté qui possède encore la clé. L’administration peut la consulter ou la remplacer pour aider un joueur à retrouver sa progression.</p>

@@ -28,6 +28,7 @@ try{
  assert.equal(items.filter(n=>n.type==='button'&&text(n)==='Confidentialité et cookies').length,1);
  assert.ok(items.some(n=>n.props.href==='/confidentialite'));
  assert.ok(items.some(n=>n.props.href==='/mentions-legales'));
+ assert.ok(items.some(n=>n.props.href==='mailto:contact@kikalmo.fr'&&text(n)==='Contact'));
  assert.ok(items.some(n=>n.props.href==='/regles-du-jeu'));
  assert.ok(items.every(n=>n.props.href!=='/admin'));
  assert.doesNotMatch(readFileSync('app/page.tsx','utf8'),/href="\/admin"|className="site-footer"|<PrivacyCard/);

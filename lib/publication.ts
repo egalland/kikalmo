@@ -2,7 +2,7 @@
 export const publication = {
   publisher: 'Emmanuel Galland',
   portfolio: 'https://egalland.github.io/',
-  contact: '',
+  contact: 'contact@kikalmo.fr',
   hosting: {
     name: 'OpenAI Ireland Ltd',
     registration: '737350',
