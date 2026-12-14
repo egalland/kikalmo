@@ -69,7 +69,7 @@ export default function Legal() {
           propres à chaque ressource. Le lien « Source et crédits » permet de consulter la fiche correspondante lorsqu’elle
           est disponible. Les noms, marques et œuvres cités restent la propriété de leurs titulaires.
         </p>
-        <p><a href="/quiz/music/CREDITS.txt">Crédits et licences des extraits musicaux du quiz</a></p>
+        <p><a href="/quiz/music/CREDITS.txt">Crédits et licences des extraits musicaux de QUIZKALMO</a></p>
       </section>
 
       <section aria-labelledby="donnees">

@@ -22,7 +22,7 @@ export default async function Activity({ searchParams }: { searchParams: Promise
   return (
     <div className="personal-stats">
       <header className="ps-header">
-        <Link href={lobby} aria-label="Retour à Kikalmo"><AnimatedLogo /></Link>
+        <Link href={lobby} aria-label={gameMode === 'quiz' ? 'Retour à QUIZKALMO' : 'Retour à Kikalmo'}><AnimatedLogo /></Link>
         <div className="activity-header-actions">
           <Link className="activity-back" href={lobby}><ArrowLeft size={17} aria-hidden="true" /> Salons</Link>
           <MobileMenu activityHref={null}>

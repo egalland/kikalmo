@@ -3,7 +3,7 @@
   "name": "Kikalmo",
   "short_name": "Kikalmo",
   "lang": "fr",
-  "description": "Le jeu de mots sans voyelles et le quiz Kikalmo.",
+  "description": "Kikalmo, le jeu de mots sans voyelles, et QUIZKALMO, le quiz de culture générale.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

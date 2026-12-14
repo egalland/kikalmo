@@ -133,7 +133,7 @@ body.textile-ui .lobby-help:focus-visible { outline: 3px solid #7765a7; outline-
  grid-template-columns: repeat(2, minmax(0, 1fr));
  gap: 3px;
  flex: none;
- width: min(100%, 203px);
+ width: min(100%, 266px);
  padding: 2px;
  border: 1px solid #d8ded9;
  border-radius: 11px;
@@ -504,8 +504,10 @@ body.textile-ui .daily-dialog-close {
  .textile-ui .lobby-home .lobby-heading { margin-bottom: 10px; }
  .textile-ui .lobby-home .daily-shortcut > .lobby-shortcut { width: 100%; }
 }
-@media (max-width: 375px) {
- .lobby-mode svg { display: none; }
+@media (max-width: 430px) {
+ .textile-ui .lobby-home .room-directory-heading { flex-wrap: wrap; }
+ .lobby-mode { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .textile-ui .lobby-mode button { min-height: 40px; }
 }
 @media (max-width: 900px) {
  .textile-ui .daily-dialog .daily-top-three ol {

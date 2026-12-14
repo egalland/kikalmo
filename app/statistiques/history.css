@@ -11,7 +11,8 @@
 .history-match > summary::-webkit-details-marker { display: none; }
 .history-match[open] > summary > svg { transform: rotate(180deg); }
 .history-match-title, .history-match-score { display: grid; gap: 3px; }
-.history-match-title strong { font-size: clamp(17px, 3vw, 22px); line-height: 1.2; overflow-wrap: anywhere; }
+.history-match-title { min-width: 0; overflow-wrap: anywhere; }
+.history-match-title strong { font-size: clamp(17px, 3vw, 22px); line-height: 1.2; }
 .history-match-title span, .history-match-title time, .history-match-score span { font-size: 13px; color: #645a47; }
 .history-match-score { text-align: end; white-space: nowrap; }
 .history-match > .personal-recap { width: auto; max-width: none; margin: 0 10px 10px; }

@@ -21,20 +21,20 @@ const quizSubjects=[
  ['expressions','Expressions françaises'],['objects','Objets du quotidien'],['myths','Mythes & légendes'],['science','Sciences & nature'],
 ] as const;
 export const QUIZ_BADGES=quizSubjects.map(([key,subject])=>({
- id:`quiz-${key}` as const,title:'Quiz · '+subject,category:'Quiz' as const,
- goal:key.startsWith('general')?'Bonnes réponses dans le quiz « '+subject+' »'
-  :'Bonnes réponses sur le thème « '+subject+' » en Quiz, y compris dans les salons généraux',levels:roomBadgeLevels,
+ id:`quiz-${key}` as const,title:'QUIZKALMO · '+subject,category:'QUIZKALMO' as const,
+ goal:key.startsWith('general')?'Bonnes réponses dans le salon QUIZKALMO « '+subject+' »'
+  :'Bonnes réponses sur le thème « '+subject+' » dans QUIZKALMO, y compris dans les salons généraux',levels:roomBadgeLevels,
 }));
 
 export const CHRISTMAS_BADGES=[
  {id:'noel',title:'Noël sans voyelles',category:'Événements',icon:'tree',goal:'Bonnes réponses de Noël dans Kikalmo, y compris dans le salon général',levels:[5,15,35,65,100]},
- {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses de Noël en Quiz, y compris dans les salons généraux',levels:[5,15,35,65,100]},
+ {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses de Noël dans QUIZKALMO, y compris dans les salons généraux',levels:[5,15,35,65,100]},
 ] as const;
 const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] as const;
 const christmasCollectionBadge={id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',
  icon:'gifts',goal:'Écussons de Noël distincts obtenus : Noël sans voyelles, Le grand quiz de Noël, Calendrier de l’Avent 2026 et Vestiaire de Noël. Chaque écusson compte une fois, quel que soit son palier.',levels:[1,2,3,4]} as const;
 const overallCollectionBadge={id:'collection-ecussons',title:'Collectionneur d’écussons',category:'Collection',
- icon:'trophy',goal:'Nombre total d’écussons distincts obtenus dans tous les modes et événements. Chaque écusson compte une fois, y compris Collection de Noël. Collectionneur d’écussons est exclu de son propre total.',levels:[5,10,20,30,40]} as const;
+ icon:'trophy',goal:'Obtiens 5 écussons différents pour débloquer le Bronze. Dès lors, Collectionneur compte aussi dans le total de ton profil. Chaque écusson compte une seule fois, quel que soit son palier.',levels:[5,10,20,30,40]} as const;
 
 const individualBadges = [
  {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250,500]},
@@ -42,8 +42,8 @@ const individualBadges = [
  {id:'salons', title:'Tour des salons', category:'Kikalmo', icon:'compass', goal:'Salons différents avec une bonne réponse', levels:[3,6,10,13,65]},
  {id:'sans-pause', title:'Sans pause', category:'Kikalmo', icon:'bolt', goal:'Bonnes réponses consécutives dans un même salon', levels:[3,5,8,12,20]},
  ...ROOM_BADGES,
- {id:'quiz', title:'Quiz en série', category:'Quiz', icon:'bulb', goal:'Bonnes réponses en Quiz', levels:[10,50,250,1000,2000]},
- {id:'sans-faute', title:'Sans faute', category:'Quiz', icon:'check', goal:'Bonnes réponses consécutives dans un même salon de quiz', levels:[3,5,8,12,20]},
+ {id:'quiz', title:'QUIZKALMO en série', category:'QUIZKALMO', icon:'bulb', goal:'Bonnes réponses dans QUIZKALMO', levels:[10,50,250,1000,2000]},
+ {id:'sans-faute', title:'Sans faute', category:'QUIZKALMO', icon:'check', goal:'Bonnes réponses consécutives dans un même salon QUIZKALMO', levels:[3,5,8,12,20]},
  ...QUIZ_BADGES,
  {id:'rendez-vous', title:'Rendez-vous du jour', category:'Mot du jour', icon:'calendar', goal:'Mots du jour résolus', levels:[3,10,30,100,200]},
  {id:'chaque-jour', title:'Tous les jours', category:'Mot du jour', icon:'flame', goal:'Jours consécutifs avec un mot résolu', levels:[3,7,14,30,60]},
@@ -90,7 +90,12 @@ export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:R
  });
  const seasonalCount=progress.filter(({id,tier})=>tier>0&&christmasCollectionSources.some(source=>source===id)).length;
  progress.push(progressFor(christmasCollectionBadge,seasonalCount));
- progress.push(progressFor(overallCollectionBadge,progress.filter(({tier})=>tier>0).length));
+ // Bronze requires five other badges. Once unlocked, Collectionneur itself counts once.
+ const others=progress.filter(({tier})=>tier>0).length;
+ const unlocked=others>=overallCollectionBadge.levels[0]||(credited.get(overallCollectionBadge.id)??0)>0;
+ const total=others+Number(unlocked);
+ // Retired badges can leave a player below a previously awarded tier. Keep the tier and show the actual count.
+ progress.push({...progressFor(overallCollectionBadge,total),value:total});
  return progress;
 }
 

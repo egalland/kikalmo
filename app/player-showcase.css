@@ -439,7 +439,10 @@
  .showcase-record { grid-template-columns: auto 1fr; gap: 2px 10px; }
  .showcase-record svg { grid-row: 1 / 3; }
  .showcase-record b { grid-column: 2; font-size: 1.35rem; }
- .showcase-modes button { flex: 1 0 auto; }
+ .showcase-content .showcase-modes button { flex: 1 0 auto; padding-inline: 5px; gap: 4px; font-size: .79rem; }
+}
+@container (max-width: 345px) {
+ .showcase-modes button svg { display: none; }
 }
 
 .badge-quiz-art {
@@ -575,12 +578,9 @@ body:has(.badge-detail-dialog[open]) { overflow: hidden; }
 .badge-detail-milestones li[aria-current] { border-color: #83a48d; }
 .badge-detail-step-art { position: relative; display: grid; place-items: center; }
 .badge-detail-step-art .badge-patch { width: clamp(42px,12vw,56px); min-height: 0; }
-.badge-detail-step-art .badge-quiz-label {
- right: auto;
- left: 0;
- font-size: .45rem;
- padding: 1px 2px;
-}
+.badge-detail-step-art .badge-quiz-label,
+.badge-picker-list .badge-quiz-label { display: none; }
+.showcase-featured .badge-quiz-label { font-size: .48rem; padding: 2px; letter-spacing: 0; }
 .badge-detail-step-icon {
  position: absolute;
  right: -2px;

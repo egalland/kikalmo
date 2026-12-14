@@ -12,7 +12,7 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak}=await import(badgesURI);
+const {BADGES,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
@@ -65,7 +65,7 @@ test('Le vestiaire réconcilie les paliers historiques et les collections en cas
  const target=await resolveShowcase(db,new URLSearchParams(),player);
  const view=await readShowcase(db,target,player);
  assert.deepEqual(view.badges.find(b=>b.id==='grand-vestiaire'),{id:'grand-vestiaire',tier:1,value:6});
- assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:1,value:5});
+ assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:1,value:6});
  const [again,concurrent]=await Promise.all([wallet(db,player,()=>refreshBadgeRewards(db,player,now)),wallet(db,player)]);
  assert.deepEqual(again,first);assert.deepEqual(concurrent,first);
  assert.equal(sql.prepare("SELECT count(*) AS n FROM economy_ledger WHERE player=? AND id GLOB 'badge-costume:*'").get(player).n,2);
@@ -780,4 +780,24 @@ test('Tour des salons exige toujours des visites réelles pour le Diamant',async
  assert.deepEqual(view.badges.find(b=>b.id==='salons'),{id:'salons',tier:4,value:64});
  assert.equal(view.roomsMastered.length,12);
  assert.ok(!view.roomsMastered.includes('cinema'));
+});
+
+test('40 écussons dont Collectionneur donnent un seul Diamant et un seul Chevalier, même sur deux appareils',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ const prefix='badge:v1:'+player+':';
+ const pool=BADGES.filter(b=>!['Événements','Collection'].includes(b.category));
+ for(const badge of [...pool.slice(0,38),{id:'grand-vestiaire'}])
+  insert.run(prefix+badge.id+':1',player,'room',20,null,now-30000);
+ for(let step=1;step<=4;step++)insert.run(prefix+'collection-ecussons:'+step,player,'room',20,null,now-30000);
+ const target=await resolveShowcase(db,new URLSearchParams(),player);
+ const [first,second]=await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
+ for(const view of [first,second,await readShowcase(db,target,player)]){
+  assert.equal(view.badges.filter(b=>b.tier>0).length,40);
+  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:5,value:40});
+  assert.equal(view.badgeDates['collection-ecussons'].filter(Boolean).length,5);
+ }
+ const diamond=sql.prepare('SELECT delta FROM economy_ledger WHERE id=?').all(prefix+'collection-ecussons:5');
+ assert.deepEqual(diamond.map(row=>row.delta),[400]);
+ assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE player=? AND item=244').get(player).n,1);
 });

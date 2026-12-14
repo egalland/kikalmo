@@ -9,7 +9,8 @@ const authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
 const calendar=`const calendar=at=>({day:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(at)});`;
 const statsURI=uri(compile(readFileSync('lib/stats.ts','utf8').replace("'./daily-ranking'",JSON.stringify(rankingURI)).replace("import {calendar} from './analytics';",calendar)));
 const logo=JSON.parse(readFileSync('lib/stats-logo.json','utf8'));
-const pdfURI=uri(compile(readFileSync('lib/stats-pdf.ts','utf8').replace("import {THEMES} from './themes';",'const THEMES=[];').replace("import logo from './stats-logo.json';",'const logo='+JSON.stringify(logo)+';')));
+const themesURI=uri(compile(readFileSync('lib/themes.ts','utf8')));
+const pdfURI=uri(compile(readFileSync('lib/stats-pdf.ts','utf8').replace("'./themes'",JSON.stringify(themesURI)).replace("import logo from './stats-logo.json';",'const logo='+JSON.stringify(logo)+';')));
 const {period,readStats,parisMidnight}=await import(statsURI);
 const {statsPDF}=await import(pdfURI);
 const {issueSession,isAdmin}=await import(authURI);
@@ -65,7 +66,10 @@ assert.equal(quizMode.daily.length,0);assert.equal(quizMode.leaders.length,0);as
 assert.equal(quizMode.rooms.find(r=>r.room==='quiz-science').players,0,'Anonymous global games remain visible without a tracked session');
 const quizResponse=await stats.GET(req('/api/admin/stats?from=2026-10-17&to=2026-10-18&mode=quiz','GET',null,{Cookie:cookie}));assert.equal(quizResponse.status,200);assert.equal((await quizResponse.json()).totals.match_started.count,3);
 assert.equal((await stats.GET(req('/api/admin/stats?mode=bad','GET',null,{Cookie:cookie}))).status,400);
-const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');
+const quizPdf=statsPDF({...quizMode,rooms:Array.from({length:29},(_,i)=>({...quizMode.rooms[0],room:i===0?'quiz-food':'quiz-room-'+i}))});const pdfText=Buffer.from(quizPdf).toString('latin1');assert.ok(Number(pdfText.match(/\/Type \/Pages \/Count (\d+)/)?.[1])>=4,'Long room tables paginate');assert.ok(!pdfText.includes(Buffer.from('Un mot, chaque jour').toString('hex')),'Quiz export excludes daily word page');
+for(const title of ['Les chiffres de QUIZKALMO','QUIZKALMO - Cuisine & gourmandises']){
+ assert.ok(pdfText.includes('<'+Buffer.from(title,'latin1').toString('hex')+'> Tj'),title+' must appear in full in the PDF');
+}
 console.log('Passed global quiz stats: old rows, unique players across modes, sessions/time, anonymous games, legacy hint correction, visitors/daily scope, authenticated API and paginated quiz PDFs.');
 
 // Admin history uses the published archive, including days without participants.

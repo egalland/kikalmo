@@ -63,7 +63,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
    <h2 id="room-directory-title" aria-live="polite">Choisir un salon <span>{visible.length}</span></h2>
    {modeControl}
   </div>
-  {groups.length>1&&<div className="quiz-categories" role="group" aria-label="Catégories du quiz">
+  {groups.length>1&&<div className="quiz-categories" role="group" aria-label="Catégories de QUIZKALMO">
    {groups.map(group=><button type="button" key={group.id} aria-pressed={selected===group} onClick={()=>setCategory(group.id)}>
     {group.label} <span>{group.rooms.length}</span>
    </button>)}

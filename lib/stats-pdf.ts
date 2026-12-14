@@ -30,10 +30,10 @@ class PDF{
 }
 export function statsPDF(d:StatsData){
  const pdf=new PDF();const c=(k:string)=>d.totals[k]?.count||0,t=(k:string)=>d.totals[k]?.total||0,m=(k:string)=>d.totals[k]?.max||0;
- const range=(d.from==='2000-01-01'?'Depuis le début':day(d.from))+' au '+day(d.to)+' - '+(d.mode==='quiz'?'Quiz':d.mode==='words'?'Mots':'Tous les modes')+' - heure de Paris';
+ const range=(d.from==='2000-01-01'?'Depuis le début':day(d.from))+' au '+day(d.to)+' - '+(d.mode==='quiz'?'QUIZKALMO':d.mode==='words'?'Mots':'Tous les modes')+' - heure de Paris';
  const daily=d.series.map(s=>({label:day(s.day),values:d.mode==='all'?[s.visitors,s.players]:[s.players]}));
  const game=d.series.map(s=>({label:day(s.day),values:[s.metrics.match_started?.count||0,s.metrics.match_completed?.count||0]}));
- pdf.start('Les chiffres de Kikalmo',range);
+ pdf.start(d.mode==='quiz'?'Les chiffres de QUIZKALMO':'Les chiffres de Kikalmo',range);
  const guesses=c('guess_correct')+c('guess_incorrect')+c('guess_close');
  const cards=[
  [d.visitorsSince?num(d.visitors.visitors):'-','Visiteurs uniques','Navigateurs ayant ouvert le jeu'],[num(d.players),'Joueurs uniques','Entrees dans les salons'],[num(d.sessions.sessions),'Sessions','Chaque entree dans un salon'],
@@ -51,7 +51,12 @@ export function statsPDF(d:StatsData){
  for(let offset=0;offset<Math.max(1,d.rooms.length);offset+=13){
   pdf.start('Dans les salons',range);pdf.rect(34,197,527,27,SAGE);headers.forEach((h,i)=>pdf.text(roomCols[i],205,h,9,true));
   const rooms=d.rooms.slice(offset,offset+13);lastRoomCount=rooms.length;
-  rooms.forEach((r,i)=>{const y=232+i*26;pdf.text(45,y,((r.room.startsWith('quiz-')?'Quiz - ':'Mots - ')+(THEMES.find(t=>t.id===r.room)?.label||r.room)).slice(0,29),9,true);[r.players,r.metrics.session_started?.count||0,r.metrics.match_started?.count||0,r.metrics.match_completed?.count||0,r.metrics.guess_correct?.count||0].forEach((v,j)=>pdf.text(roomCols[j+1],y,num(v),9));pdf.line(34,y+21,527);});
+  rooms.forEach((r,i)=>{
+   const y=232+i*26, prefix=r.room.startsWith('quiz-')?'QUIZKALMO - ':'Mots - ';
+   const label=THEMES.find(t=>t.id===r.room)?.label||r.room.slice(0,29-prefix.length);
+   pdf.text(roomCols[0],y,prefix+label,9,true);
+   [r.players,r.metrics.session_started?.count||0,r.metrics.match_started?.count||0,r.metrics.match_completed?.count||0,r.metrics.guess_correct?.count||0].forEach((v,j)=>pdf.text(roomCols[j+1],y,num(v),9));pdf.line(34,y+21,527);
+  });
  }
  let y=Math.max(290,240+lastRoomCount*26);pdf.text(34,y,'Les petits details',17,true);y+=35;
  const details=[['Meilleur score (parties terminees)',num(m('match_score'))],['Serie de bonnes reponses',num(m('streak'))],...(d.mode==='quiz'?[]:[['Mots : avant / apres indice',num(c('solve_before_hint'))+' / '+num(c('solve_after_hint'))]]),['Messages / emotes',num(c('chat'))+' / '+num(c('emote'))],['Points distribues',num(t('points'))]];

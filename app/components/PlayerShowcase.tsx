@@ -18,7 +18,7 @@ const badgeSprite:Partial<Record<BadgeId,number>>={
  habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
-const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'Quiz',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
+const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'QUIZKALMO',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
 const dateFormat=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
 const numberFormat=new Intl.NumberFormat('fr-FR');
 const themeName=(id:string)=>THEMES.find(theme=>theme.id===id)?.label??id;
@@ -53,7 +53,7 @@ const yarnLuminance='.2126 .7152 .0722 0 0';
 function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;showMilestones?:boolean}){
  const special=badge.levels.length===1;
  const roomArt='art' in badge?badge.art:null;
- const quiz=badge.category==='Quiz'||badge.id==='quiz-noel';
+ const quiz=badge.category==='QUIZKALMO'||badge.id==='quiz-noel';
  const christmasArt=isChristmasRoom(badge.id)||badge.id==='collection-noel'||badge.id==='vestiaire-noel';
  const artwork=christmasArt?`/branding/noel/${badge.id}.webp`:collectionMotifs[badge.id];
  const egg=badge.id==='oeuf-365';
@@ -62,7 +62,7 @@ function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;sh
  return <span className="badge-patch" data-tier={special?undefined:tier} data-art={art} data-locked={tier===0} aria-hidden="true">
   {quiz||artwork?<span className="badge-quiz-art">
    {artwork?<img src={artwork} alt="" width={192} height={192} loading="lazy" decoding="async"/>:<QuizWoolArt id={badge.id}/>}
-   {quiz&&<span className="badge-quiz-label">Quiz</span>}
+   {quiz&&<span className="badge-quiz-label">QUIZKALMO</span>}
   </span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
   {!special&&showMilestones&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
@@ -87,9 +87,9 @@ function BadgeRooms({badge,roomsSolved,mastery}:{badge:Badge;roomsSolved:string[
  }
  if(badge.category==='Salons') return <div className="badge-rooms"><a href={'/?room='+badge.id}>Rejoindre {themeName(badge.id)}</a></div>;
  if(badge.category==='Kikalmo') return <div className="badge-rooms"><Link href="/#room-directory-title">Choisir un salon Kikalmo</Link></div>;
- if(isChristmasRoom(badge.id))return <div className="badge-rooms"><a href={(badge.id==='quiz-noel'?'/quiz':'/')+'?room='+badge.id}>Salon Noël · {badge.id==='quiz-noel'?'Quiz':'Kikalmo'}</a></div>;
- if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>Jouer au quiz {themeName(badge.id)}</a></div>;
- if(badge.category==='Quiz') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon Quiz</Link></div>;
+ if(isChristmasRoom(badge.id))return <div className="badge-rooms"><a href={(badge.id==='quiz-noel'?'/quiz':'/')+'?room='+badge.id}>Salon Noël · {badge.id==='quiz-noel'?'QUIZKALMO':'Kikalmo'}</a></div>;
+ if(badge.id.startsWith('quiz-')) return <div className="badge-rooms"><a href={'/quiz?room='+badge.id}>QUIZKALMO · {themeName(badge.id)}</a></div>;
+ if(badge.category==='QUIZKALMO') return <div className="badge-rooms"><Link href="/quiz#room-directory-title">Choisir un salon QUIZKALMO</Link></div>;
  if(badge.category==='Mot du jour') return <div className="badge-rooms"><Link href="/#mot-du-jour">Accéder au Mot du jour</Link></div>;
  if(badge.id==='vestiaire-noel') return <div className="badge-rooms"><Link href="/boutique?collection=christmas">Voir les costumes de Noël</Link></div>;
  if(badge.id==='grand-vestiaire') return <div className="badge-rooms"><Link href="/boutique">Explorer la boutique</Link></div>;
@@ -259,7 +259,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   const progress=getProgress(badge.id);
   return progress.tier>0&&!pinIds.includes(badge.id)?[{badge,progress}]:[];
  });
- const categories=['Tous','Kikalmo','Salons','Quiz','Mot du jour','Événements','Collection'];
+ const categories=['Tous','Kikalmo','Salons','QUIZKALMO','Mot du jour','Événements','Collection'];
  const stats=mode==='daily'?null:data[mode];
  const metrics=stats?[
   {label:'Parties terminées',value:stats.games},
@@ -387,7 +387,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
     {data.matches.length?<ol>{data.matches.map((match,index)=><li key={match.room+'-'+match.endedAt+'-'+index}>
      <details>
       <summary><span className="showcase-match-icon">{match.room.startsWith('quiz-')?<Gamepad2 size={19}/>:<WholeWord size={19}/>}</span>
-       <span className="showcase-match-name"><strong>{themeName(match.room)}</strong><small>{match.room.startsWith('quiz-')?'Quiz':'Kikalmo'} · {dateFormat.format(match.endedAt)}</small></span>
+       <span className="showcase-match-name"><strong>{themeName(match.room)}</strong><small>{match.room.startsWith('quiz-')?'QUIZKALMO':'Kikalmo'} · {dateFormat.format(match.endedAt)}</small></span>
        <span className="showcase-match-score">{numberFormat.format(match.score)} pts{match.rank!==null&&<small>Place {match.rank}</small>}</span><ChevronDown size={15} aria-hidden="true"/>
       </summary>
       <p>{match.solved} bonne{match.solved!==1?'s':''} réponse{match.solved!==1?'s':''} sur {match.rounds} manche{match.rounds!==1?'s':''} jouée{match.rounds!==1?'s':''}.</p>
@@ -397,8 +397,8 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    </section>
   </div>
   {mode==='quiz'&&<section className="showcase-card showcase-quiz-rooms">
-   <div className="showcase-collection-head"><h2>Quiz par catégorie</h2>
-    <button type="button" className="showcase-badges-toggle" onClick={()=>{setCategory('Quiz');setShowAllBadges(true);collection.current?.scrollIntoView({block:'start'});}}>Voir les écussons Quiz</button>
+   <div className="showcase-collection-head"><h2>QUIZKALMO par catégorie</h2>
+    <button type="button" className="showcase-badges-toggle" onClick={()=>{setCategory('QUIZKALMO');setShowAllBadges(true);collection.current?.scrollIntoView({block:'start'});}}>Voir les écussons QUIZKALMO</button>
    </div>
    {data.quizRooms.length?<ul>{data.quizRooms.map(room=><li key={room.room}>
     <a href={'/quiz?room='+room.room}>
@@ -406,7 +406,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
      <small>{numberFormat.format(room.games)} partie{room.games!==1?'s':''}{room.rounds>0&&' · '+accuracy(room)+' de réussite'}</small>
      <small>Record</small>
     </a>
-   </li>)}</ul>:<p className="showcase-empty">Aucun quiz joué pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
+   </li>)}</ul>:<p className="showcase-empty">Aucune partie de QUIZKALMO pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
   </section>}
   {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} avatar={data.avatar} own={data.own}
    dates={data.badgeDates?.[activeBadge.id]} busy={working} onClose={()=>{setFailure('');setSelectedBadge(null);}}

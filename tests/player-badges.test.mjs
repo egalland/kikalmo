@@ -37,7 +37,7 @@ test('Les anciens doublons du Mot du jour ne contribuent plus à la collection, 
  const collection=()=>badgeProgress({'rendez-vous':150,'chaque-jour':60},history).find(b=>b.id==='collection-ecussons');
  assert.deepEqual(collection(),{id:'collection-ecussons',value:2,tier:0});
  history.set('collection-ecussons',1);
- assert.deepEqual(collection(),{id:'collection-ecussons',value:5,tier:1});
+ assert.deepEqual(collection(),{id:'collection-ecussons',value:3,tier:1});
 });
 
 test('Tour des salons exige cinq bonnes réponses dans chacun des treize salons',()=>{
@@ -69,14 +69,32 @@ test('La collection de Noël compte les écussons distincts et ne remplit pas le
  assert.equal(get(values,'salons').value,12);
 });
 
-test('La collection globale compte les badges acquis, y compris les quatre de Noël, sans se compter',()=>{
+test('La collection globale inclut les écussons de Noël et se compte dès le Bronze',()=>{
  const values={noel:100,'quiz-noel':100,avent:24,'vestiaire-noel':9};
  const entries=badgeProgress(values);
  assert.deepEqual(entries.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:4,tier:4});
- assert.deepEqual(entries.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:5,tier:1});
+ assert.deepEqual(entries.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:6,tier:1});
  const credited=new Map([['vestiaire-noel',3],['collection-ecussons',1],['alpha',1]]);
  const restored=badgeProgress({noel:5,'quiz-noel':5},credited);
  assert.deepEqual(restored.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:3,tier:3});
- assert.deepEqual(restored.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:5,tier:1});
+ assert.deepEqual(restored.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:6,tier:1});
  assert.deepEqual(badgeProgress({habitue:5,'collection-ecussons':999}).find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:1,tier:0});
+});
+
+test('Collectionneur suit le total du profil sans provoquer son propre déblocage',()=>{
+ const pool=BADGES.filter(b=>!['Événements','Collection'].includes(b.category));
+ for(const [others,expectedTier] of [[0,0],[4,0],[5,1],[8,1],[9,2],[18,2],[19,3],[28,3],[29,4],[38,4],[39,5],[40,5]]){
+  const values=Object.fromEntries(pool.slice(0,others).map(b=>[b.id,b.levels[0]]));
+  const all=badgeProgress(values);
+  const collection=all.find(b=>b.id==='collection-ecussons');
+  assert.equal(collection.tier,expectedTier);
+  assert.equal(collection.value,others+Number(expectedTier>0));
+  assert.equal(collection.value,all.filter(b=>b.tier>0).length);
+ }
+});
+
+test('QUIZKALMO conserve les salons et leurs identifiants de récompense',()=>{
+ const category=BADGES.filter(b=>b.category==='QUIZKALMO');
+ assert.deepEqual(category.map(b=>b.id),['quiz','sans-faute',...QUIZ_THEMES.map(room=>room.id)]);
+ assert.ok(QUIZ_BADGES.every(b=>b.title.startsWith('QUIZKALMO · ')));
 });

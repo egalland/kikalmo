@@ -112,7 +112,7 @@ test('history retries failed requests, shows empty results and opens word and qu
     page.reset();
     const closed = page.render(entry.type, entry.props);
     const summary = markup(closed);
-    assert.match(summary, index === 0 ? /Kikalmo · Animaux/ : /Quiz · Animaux/);
+    assert.match(summary, index === 0 ? /Kikalmo · Animaux/ : /QUIZKALMO · Animaux/);
     assert.match(summary, index === 0 ? /2ᵉ place/ : /1ʳᵉ place/);
     assert.match(summary, /4 pts/);
     assert.doesNotMatch(summary, /Votre meilleur coup/);
