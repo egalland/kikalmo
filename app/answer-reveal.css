@@ -27,43 +27,84 @@
 
 .clue-credit{display:block;font-size:9px;line-height:1.4;color:#88795d;margin:7px 0}.clue-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
-/* One compact, personal progress line for both game modes. */
-.answer-badge { display:none; }
+/* Each answer keeps the same space, including mixed rounds without a second badge. */
+.answer-badges { display:none; }
 @media (min-width:901px) {
- .answer-badge {
+ .answer-badges {
   --badge-ink:#305743;
-  display:flex;
+  --badge-fill:#46785b;
+  container-type:inline-size;
+  display:grid;
   flex:0 0 auto;
-  align-items:center;
   align-self:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:5px 10px;
-  max-width:100%;
-  margin:10px auto 0;
-  padding:6px 11px;
+  gap:4px;
+  width:min(100%,640px);
+  margin:9px auto 0;
+  padding:5px 11px;
   border-radius:12px;
   border:1px solid #d5dfd4;
-  color:var(--badge-ink);
   background:#f1f5ee;
-  font:600 .875rem/1.35 'DM Sans',system-ui,sans-serif;
+  font:600 .83rem/1.3 'DM Sans',system-ui,sans-serif;
   box-sizing:border-box;
  }
- .quiz-game .answer-badge { --badge-ink:#584771; background:#f5f0f9; border-color:#e0d6ed; }
- .answer-badge-theme { display:inline-flex; align-items:center; gap:5px; font-weight:750; }
- .answer-badge-gain { color:#236a3d; font-weight:800; }
- .answer-badge-count { font-variant-numeric:tabular-nums; white-space:nowrap; }
- .answer-badge-tier { white-space:nowrap; }
- .answer-badge progress {
-  appearance:none;
-  width:clamp(54px,7vw,100px);
-  height:7px;
-  overflow:hidden;
-  border:none;
-  border-radius:10px;
-  background:#0001;
+ .quiz-game .answer-badges { --badge-ink:#584771; --badge-fill:#8566a0; background:#f5f0f9; border-color:#e0d6ed; }
+ .answer-badge {
+  display:grid;
+  grid-template-columns:minmax(0,32%) 1fr 48px 8.5ch 13ch;
+  align-items:center;
+  gap:7px;
+  height:23px;
+  color:var(--badge-ink);
+  white-space:nowrap;
  }
- .answer-badge progress::-webkit-progress-bar { background:transparent; }
- .answer-badge progress::-webkit-progress-value { background:var(--badge-ink); border-radius:10px; }
- .answer-badge progress::-moz-progress-bar { background:var(--badge-ink); border-radius:10px; }
+ .answer-badge + .answer-badge { --badge-ink:#78491e; --badge-fill:#b4702e; }
+ .answer-badge-theme { display:flex; align-items:center; gap:5px; font-weight:750; }
+ .answer-badge-theme svg { flex:none; }
+ .answer-badge-theme span { overflow:hidden; text-overflow:ellipsis; }
+ .answer-badge-track {
+  height:8px;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--badge-fill) 17%,transparent);
+  box-shadow:inset 0 1px 2px #30201117;
+ }
+ .answer-badge-fill {
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:repeating-linear-gradient(115deg,#ffffff1a 0 2px,transparent 2px 5px),var(--badge-fill);
+  transform-origin:left;
+ }
+ .answer-badge-xp strong {
+  display:block;
+  padding:2px 0;
+  border-radius:8px;
+  background:var(--badge-ink);
+  color:#fff;
+  text-align:center;
+  font-size:.75rem;
+  font-weight:800;
+ }
+ .answer-badge-count,.answer-badge-tier { font-variant-numeric:tabular-nums; text-align:right; }
+ @container (max-width:510px) {
+  .answer-badge { grid-template-columns:minmax(0,40%) 1fr 44px 9ch; gap:5px; font-size:.78rem; }
+  .answer-badge-tier { display:none; }
+ }
+ @container (max-width:300px) {
+  .answer-badge { grid-template-columns:minmax(0,36%) 1fr 40px 8ch; gap:3px; }
+  .answer-badge-theme svg { display:none; }
+ }
+}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference) {
+ .answer-badge[data-gain] .answer-badge-fill { animation:badge-credit .8s cubic-bezier(.2,.8,.2,1) both; }
+ .answer-badge-xp strong { animation:badge-pop .65s ease-out both; }
+}
+@keyframes badge-credit {
+ from { transform:scaleX(var(--previous)); }
+ 45% { box-shadow:0 0 7px var(--badge-fill); filter:brightness(1.25); }
+ to { transform:scaleX(1); }
+}
+@keyframes badge-pop {
+ from { opacity:0; transform:translateY(5px) scale(.8); }
+ 45% { opacity:1; transform:translateY(-2px) scale(1.13); }
+ to { opacity:1; transform:translateY(0) scale(1); }
 }

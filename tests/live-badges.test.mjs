@@ -74,7 +74,7 @@ function gameClient(){
   },
   draw(props){
    cursor=0;
-   const tree=exports.default({room:'general',theme:'cinema',round:1,game:'current',showProgress:true,solved:false,podium:false,...props});
+   const tree=exports.default({room:'general',theme:'cinema',round:1,game:'current',showProgress:true,solved:false,podium:false,answered:true,...props});
    effects.splice(0).forEach(effect=>effect());
    return render(tree);
   },
@@ -93,12 +93,12 @@ test('Une seule lecture pour les erreurs, puis actualisation à la bonne répons
  assert.doesNotMatch(missed,/\+1/);
  assert.equal(ui.requests.length,1);
  const solved={round:3,solved:true};
- assert.equal(ui.draw(solved),'');
+ assert.doesNotMatch(ui.draw(solved),/\+1 XP/);
  await ui.reply(1,[{id:'cinema',value:10,tier:1}]);
  assert.match(ui.draw(solved),/Cinéma.*\+1.*10 \/ 10.*Bronze atteint/);
  assert.equal(ui.requests.length,2);
  assert.equal(ui.draw({round:4,showProgress:false}),'');
- assert.equal(ui.draw({game:'next'}),'');
+ assert.doesNotMatch(ui.draw({game:'next',answered:false}),/progressbar|\+1 XP/);
 });
 
 test('Les retours tardifs et le dernier palier ne provoquent pas de faux gains',async()=>{
@@ -112,4 +112,60 @@ test('Les retours tardifs et le dernier palier ne provoquent pas de faux gains',
  assert.match(html,/Diamant/);
  assert.doesNotMatch(html,/\+1|301 \/ 300|atteint/);
  assert.equal(ui.draw({...latest,showProgress:false}),'');
+});
+
+test('Deux jauges stables dès la question, puis un seul +1 XP par écusson après confirmation',async()=>{
+ const ui=gameClient();
+ const initialProgress=[{id:'general',value:29,tier:1},{id:'cinema',value:9,tier:0},{id:'music',value:2,tier:0}];
+ const question={initialProgress,answered:false};
+ const first=ui.draw(question);
+ assert.match(first,/Généraliste.*29 \/ 30.*Vers Argent.*Cinéma.*9 \/ 10.*Vers Bronze/);
+ assert.equal(first.match(/role="progressbar"/g)?.length,2);
+ assert.doesNotMatch(first,/\+1 XP/);
+ assert.equal(ui.requests.length,0);
+ const solved={...question,solved:true,answered:true};
+ assert.equal(ui.draw(solved),first);
+ assert.equal(ui.requests.length,1);
+ await ui.reply(0,[{id:'general',value:30,tier:2},{id:'cinema',value:10,tier:1},{id:'music',value:2,tier:0}]);
+ const after=ui.draw(solved);
+ assert.equal(after.match(/\+1 XP/g)?.length,2);
+ assert.equal(after.match(/data-gain="true"/g)?.length,2);
+ assert.match(after,/Généraliste.*30 \/ 30.*Argent atteint.*Cinéma.*10 \/ 10.*Bronze atteint/);
+ assert.equal(ui.draw(solved),after);
+ const next=ui.draw({...question,round:2,theme:'music'});
+ assert.match(next,/Généraliste.*30 \/ 75.*Vers Or.*Musique.*2 \/ 10/);
+ assert.doesNotMatch(next,/Cinéma|\+1 XP/);
+ assert.equal(ui.draw({...question,round:2,theme:'music',answered:true}),next);
+ assert.equal(ui.requests.length,1);
+});
+
+for(const room of ['quiz-general','quiz-general-qcm','quiz-general-rebus']){
+ test(room+' affiche uniquement le salon et le thème de la manche',async()=>{
+  const ui=gameClient();
+  const question={room,theme:'quiz-noel',solved:true};
+  ui.draw(question);
+  await ui.reply(0,[{id:room,value:4,tier:0},{id:'quiz-noel',value:5,tier:1},{id:'quiz-cinema',value:9,tier:0}]);
+  const html=ui.draw(question);
+  assert.match(html,/Général.*4 \/ 10.*Noël.*5 \/ 5.*Bronze atteint/);
+  assert.equal(html.match(/\+1 XP/g)?.length,2);
+  assert.doesNotMatch(html,/Cinéma/);
+  const generic=ui.draw({...question,round:2,solved:false,theme:'quiz-general'});
+  assert.equal(generic.match(/role="progressbar"/g)?.length,1);
+  assert.doesNotMatch(generic,/Noël|\+1 XP/);
+  assert.equal(ui.requests.length,1);
+ });
+}
+
+test('Un salon dédié, un seul gain. Sur mobile les succès restent vérifiés sans jauge.',async()=>{
+ const ui=gameClient();
+ const question={room:'cinema',theme:'cinema',solved:true};
+ ui.draw(question);
+ await ui.reply(0,[{id:'cinema',value:300,tier:5}]);
+ const html=ui.draw(question);
+ assert.equal(html.match(/\+1 XP/g)?.length,1);
+ assert.match(html,/300 \/ 300.*Diamant atteint/);
+ assert.doesNotMatch(html,/Généraliste/);
+ assert.equal(ui.draw({...question,showProgress:false,round:2}),'');
+ assert.equal(ui.requests.length,2);
+ assert.equal(ui.requests[1].round,undefined);
 });

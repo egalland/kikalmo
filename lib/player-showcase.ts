@@ -5,7 +5,7 @@ import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {answerBadgeId,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {answerBadgeId,badgeProgress,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -164,14 +164,61 @@ function dailyParticipationTime(day:string|null|undefined) {
  return Number.isFinite(time)?time:Infinity;
 }
 
+function matchQuery(db:D1Database,player:string) {
+ return db.prepare(`SELECT room,game,ended_at AS endedAt,rank,score,outcomes,0 AS current FROM badge_matches b WHERE player=?
+   AND NOT EXISTS (SELECT 1 FROM match_history m WHERE m.player=b.player AND m.room=b.room AND m.game=b.game)
+   UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
+   WHERE player=? ORDER BY endedAt,game`).bind(player,player);
+}
+
+// Once recaps became available, the same scores also appeared in personal_events.
+function legacyQuery(db:D1Database,hash:string) {
+ return db.prepare(`WITH legacy AS (
+   SELECT room,kind,at,value,max(CASE WHEN kind='match_score' THEN value END) OVER (PARTITION BY room) AS best
+   FROM personal_events WHERE player=? AND source='live' AND at<?
+   AND kind IN ('match_score','victory','guess_correct','round_participation','streak'))
+   SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
+   sum(CASE WHEN kind='match_score' THEN value ELSE 0 END) AS points,max(best) AS highScore,
+   min(CASE WHEN kind='match_score' AND value=best THEN at END) AS highScoreAt,
+   sum(kind='guess_correct') AS solved,sum(kind='round_participation') AS rounds,
+   max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM legacy GROUP BY room`).bind(hash,archiveStart);
+}
+
+const roomBadgeIds=new Set<BadgeId>([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(b=>b.id));
+function roomBadgeScores(stats:ReadonlyMap<string,RoomResult>) {
+ return Object.fromEntries([...roomBadgeIds].map(id=>[id,stats.get(id)?.correct??0]));
+}
+function creditedTiers(history:BadgeAwardHistory) {
+ return new Map([...history].map(([id,dates])=>[id,Math.max(...dates.keys())]));
+}
+
+async function currentMatch(db:D1Database,player:string,room:string,game:string) {
+ if(!roomInfo.has(room))return;
+ const row=await db.prepare(`SELECT json_extract(state,'$.deck') AS deck,json_extract(state,?) AS rounds
+  FROM rooms WHERE id=? AND json_extract(state,'$.game')=?`)
+  .bind('$.matchRounds."'+player+'"',room,game).first<{deck:string;rounds:string|null}>();
+ if(!row?.rounds)return;
+ return liveMatch(room,{game,deck:JSON.parse(row.deck),matchRounds:{[player]:JSON.parse(row.rounds)}},player,Date.now());
+}
+
+// The room list only needs personal counters. Never issue rewards or report a partial read as zero.
+export async function roomBadgeProgress(db:D1Database,player?:string,room?:string,game?:string):Promise<BadgeProgress[]> {
+ if(!player)return [...roomBadgeIds].map(id=>({id,value:0,tier:0}));
+ const hash=await playerHash(player);
+ const [matches,legacy,history,live]=await Promise.all([
+  matchQuery(db,player).all<MatchOutcome>(),legacyQuery(db,hash).all<LegacyEvent>(),badgeAwardHistory(db,player),
+  room&&game?currentMatch(db,player,room,game):undefined,
+ ]);
+ const allMatches=includeLive(matches.results,live);
+ const stats=collectRooms(allMatches,legacy.results);
+ return badgeProgress(roomBadgeScores(stats),creditedTiers(history),thematicSolves(allMatches,QUESTIONS))
+  .filter(b=>roomBadgeIds.has(b.id));
+}
+
 async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome) {
  const player=target.player, hash=await playerHash(player), today=dailyDay(now);
  const queries=[
-
-  db.prepare(`SELECT room,game,ended_at AS endedAt,rank,score,outcomes,0 AS current FROM badge_matches b WHERE player=?
-   AND NOT EXISTS (SELECT 1 FROM match_history m WHERE m.player=b.player AND m.room=b.room AND m.game=b.game)
-   UNION ALL SELECT room,game,ended_at AS endedAt,rank,score,${recapOutcomes} AS outcomes,1 AS current FROM match_history
-   WHERE player=? ORDER BY endedAt,game`).bind(player,player),
+  matchQuery(db,player),
   db.prepare(`SELECT day,coalesce(min(nullif(started_at,0)),0) AS startedAt,min(solved_at) AS solvedAt FROM (
    SELECT day,started_at,solved_at FROM badge_days WHERE player=?
    UNION ALL SELECT day,started_at,solved_at FROM daily_players WHERE player=? AND (tries>0 OR started_at>0)
@@ -180,16 +227,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
    WHERE player=? AND currency='daily' AND id>='daily:' AND id<'daily;'
    AND delta IN (1,2,3,5) AND item IS NULL
    AND id='daily:'||substr(id,7,10)||':'||player ORDER BY id`).bind(player),
-  // Once recaps became available, the same scores also appeared in personal_events.
-  db.prepare(`WITH legacy AS (
-   SELECT room,kind,at,value,max(CASE WHEN kind='match_score' THEN value END) OVER (PARTITION BY room) AS best
-   FROM personal_events WHERE player=? AND source='live' AND at<?
-   AND kind IN ('match_score','victory','guess_correct','round_participation','streak'))
-   SELECT room,sum(kind='match_score') AS matches,sum(kind='victory') AS wins,
-   sum(CASE WHEN kind='match_score' THEN value ELSE 0 END) AS points,max(best) AS highScore,
-   min(CASE WHEN kind='match_score' AND value=best THEN at END) AS highScoreAt,
-   sum(kind='guess_correct') AS solved,sum(kind='round_participation') AS rounds,
-   max(CASE WHEN kind='streak' THEN value ELSE 0 END) AS streak FROM legacy GROUP BY room`).bind(hash,archiveStart),
+  legacyQuery(db,hash),
   db.prepare(`SELECT min(at) AS first,max(at>=? AND at<?) AS duringBeta FROM personal_events
    WHERE player=? AND source='live' AND kind IN ('round_participation','guess_correct','guess_incorrect','match_score')`)
    .bind(ALPHA_END,BETA_END,hash),
@@ -259,19 +297,17 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  const roomsSolved=ROOM_BADGES.filter(({id})=>(stats.get(id)?.correct??0)>0).map(({id})=>id);
  const roomsMastered=roomsSolved.filter(id=>(stats.get(id)?.correct??0)>=5);
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
- const roomBadgeScores=Object.fromEntries([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(({id})=>[id,stats.get(id)?.correct??0]));
  const [wardrobe]=data[9] as Awaited<ReturnType<typeof wardrobeBadgeCounts>>[];
  const [badgeHistory=new Map()]=data[10] as BadgeAwardHistory[];
- const credited=new Map([...badgeHistory].map(([id,dates])=>[id,Math.max(...dates.keys())]));
  const {badges,missingCostumes}=progressWithCostumes({
-  ...roomBadgeScores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
+  ...roomBadgeScores(stats),habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'vestiaire-noel':wardrobe?.christmasPurchases??0,'grand-vestiaire':wardrobe?.owned??0,
   'oeuf-365':daily.solved,
   alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
- },credited,wardrobe?.badgeCostumes??[],thematicSolves(allMatches,QUESTIONS));
+ },creditedTiers(badgeHistory),wardrobe?.badgeCostumes??[],thematicSolves(allMatches,QUESTIONS));
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.split(':')[1]==='1').length,rounds:rounds.length};

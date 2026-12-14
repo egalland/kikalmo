@@ -292,6 +292,56 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut:hover { backgroun
 .textile-ui .lobby-home .lobby-room.occupied[data-room-mode=quiz] .lobby-player-preview {
  max-width: min(100%, 180px);
 }
+.room-tile-meter { display: none; }
+@media (min-width: 901px) {
+ /* Reserve the same hem while the player's progress is loading. */
+ .textile-ui .lobby-home .lobby-room:is(.available, .occupied) {
+  padding-block: 12px 24px;
+  gap: 5px;
+ }
+ .textile-ui .lobby-home .quiz-tile-emblem { bottom: 17px; }
+ .room-tile-meter {
+  position: absolute;
+  inset: auto 14px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 15px;
+  pointer-events: none;
+ }
+ .room-tile-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 6px;
+  background: #261d29c9;
+  box-shadow: 0 0 0 1px #fff3da88;
+  color: #ffda92;
+ }
+ .room-tile-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(120deg, transparent 0 4px, #0002 4px 5px) currentColor;
+ }
+ .room-tile-goal {
+  display: none;
+  padding-inline: 5px;
+  border-radius: 5px;
+  background: #261d29;
+  color: #fff3da;
+  font-size: .73rem;
+  font-weight: 700;
+  line-height: 15px;
+  white-space: nowrap;
+ }
+ .lobby-room[data-room-mode=quiz] .room-tile-track {
+  color: #295a47;
+  background: #fff7e9;
+  box-shadow: 0 0 0 1px #69574980;
+ }
+ .lobby-room[data-room-mode=quiz] .room-tile-goal { color: #214437; background: #fff7e9; }
+ .lobby-room:is(:hover, :focus-visible) .room-tile-goal { display: block; }
+}
 .room-loading-icon { animation: room-joining .85s linear infinite; }
 @keyframes room-joining { to { transform: rotate(1turn); } }
 

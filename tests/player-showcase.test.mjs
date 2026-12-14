@@ -28,7 +28,7 @@ const showcaseURI=load('lib/player-showcase.ts',{
  "'./player-badges'":JSON.stringify(badgesURI),"'./themes'":JSON.stringify(themesURI),
  "'./badge-rewards'":JSON.stringify(badgeRewardsURI),
 });
-const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards,checkRoomBadges}=await import(showcaseURI);
+const {readShowcase,saveShowcase,resolveShowcase,canSeeShowcase,refreshBadgeRewards,checkRoomBadges,roomBadgeProgress}=await import(showcaseURI);
 const {settleDailyStatement}=await import(economyURI);
 const {wallet,ownedAppearance,allowedCosmetic}=await import(economyURI);
 
@@ -759,6 +759,70 @@ test('Les quatre salons généraux créditent leur thème, y compris Noël, et c
   assert.doesNotMatch(JSON.stringify(view),/interne|questionIndex/);
  }
  assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM badge_matches').all()),/interne|questionIndex/);
+});
+
+test('La vue salons renvoie uniquement les compteurs personnels, même en arrivant en cours de partie',async t=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),token=crypto.randomUUID(),other=crypto.randomUUID(),now=Date.now();
+ globalThis.roomBadgeTestDb=db;
+ t.after(()=>{delete globalThis.roomBadgeTestDb;});
+ const {GET}=await import(load('app/api/profil/route.ts',{
+  "import {env} from 'cloudflare:workers';":"const env={DB:globalThis.roomBadgeTestDb};",
+  "'../../../lib/account-identity'":JSON.stringify(load('lib/account-identity.ts')),
+  "'../../../lib/admin-auth'":JSON.stringify(load('lib/admin-auth.ts')),
+  "'../../../lib/player-badges'":JSON.stringify(badgesURI),"'../../../lib/player-showcase'":JSON.stringify(showcaseURI),
+ }));
+ sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES(?,?,?,?,?)').run(player,'clé','secret','{}',now);
+ sql.prepare('INSERT INTO account_sessions VALUES(?,?,?,?)').run(token,player,now,now+60000);
+ const get=(cookie,params='')=>GET(new Request('https://kikalmo.test/api/profil?vue=salons'+params,
+  {headers:cookie?{cookie:'sv_player='+cookie}:{}}));
+ const active='&room=quiz-general-qcm&game=direct';
+ const state={game:'direct',deck:[1,3,4],matchRounds:{
+  [player]:{1:{points:800},2:{points:800},3:{points:0}},[other]:{3:{points:900}},
+ }};
+ sql.prepare("INSERT INTO rooms(id,state,revision) VALUES('quiz-general-qcm',?,0)").run(JSON.stringify(state));
+ const anonymous=await get(undefined,active);
+ assert.equal(anonymous.status,200);
+ assert.equal(anonymous.headers.get('cache-control'),'private, no-store');
+ const empty=await anonymous.json();
+ assert.deepEqual(Object.keys(empty),['badges']);
+ assert.deepEqual(empty.badges.map(b=>b.id).sort(),THEMES.map(b=>b.id).sort());
+ assert.ok(empty.badges.every(b=>b.value===0&&b.tier===0));
+ assert.deepEqual(await (await get(player,active)).json(),empty,'L’identifiant du compte ne remplace jamais sa session');
+ assert.deepEqual(await (await get(token,'&room=quiz-general-qcm&game=autre')).json(),empty);
+ for(const params of ['&id='+other,'&ami=AAAAAAAAAAAAAAAA','&salon=general&joueur=12345678','&room=general','&game=seul'])
+  assert.equal((await get(token,params)).status,400);
+ const expected={'quiz-general-qcm':2,'quiz-cinema':1,'quiz-noel':1};
+ const live={badges:empty.badges.map(({id})=>({id,value:expected[id]??0,tier:0}))};
+ assert.deepEqual(await (await get(token,active)).json(),live);
+ const rounds=state.deck.map((questionIndex,i)=>({round:i+1,questionIndex,solved:i<2}));
+ sql.prepare("INSERT INTO match_history VALUES(?,'quiz-general-qcm','direct',?,1,1600,?)").run(player,now,JSON.stringify({rounds}));
+ assert.deepEqual(await (await get(token,active)).json(),live,'Le podium ne double pas les réponses du direct');
+ sql.exec('DELETE FROM match_history');
+ assert.deepEqual(await (await get(token)).json(),live,'Les parties archivées restent comptées');
+ sql.exec('DROP TABLE personal_events');
+ t.mock.method(console,'error',()=>{});
+ assert.equal((await get(token)).status,503,'Une lecture incomplète ne doit pas remettre les barres à zéro');
+});
+
+test('Les barres réutilisent les anciens scores et les paliers du profil sans verser de récompense',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ sql.prepare("INSERT INTO personal_events VALUES(?, 'ancien','2026-10-25','cinema','guess_correct',1,?,'live')")
+  .run(await playerHash(player),Date.parse('2026-10-25T10:00:00Z'));
+ sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',20,NULL,?)").run('badge:v1:'+player+':world:2',player,now);
+ const rounds=Array.from({length:10},(_,i)=>({round:i+1,solved:true,questionIndex:i===9?2:0}));
+ sql.prepare("INSERT INTO match_history VALUES(?,'general','m',?,1,1000,?)").run(player,now,JSON.stringify({rounds}));
+ const changes=()=>sql.prepare('SELECT total_changes() AS n').get().n;
+ const before=changes();
+ const badges=await roomBadgeProgress(db,player);
+ assert.equal(changes(),before);
+ const badge=id=>badges.find(b=>b.id===id);
+ assert.deepEqual(badge('cinema'),{id:'cinema',value:10,tier:1});
+ assert.deepEqual(badge('noel'),{id:'noel',value:1,tier:0});
+ assert.deepEqual(badge('world'),{id:'world',value:30,tier:2});
+ const view=await readShowcase(db,{player,profile:null},player);
+ assert.deepEqual(badges,view.badges.filter(b=>THEMES.some(theme=>theme.id===b.id)));
+ sql.exec('DROP TABLE daily_players');
+ assert.deepEqual(await roomBadgeProgress(db,player),badges,'Aucune dépendance au Mot du jour');
 });
 
 test('Le dixième succès en cours de jeu est crédité une seule fois avant et après le podium',async()=>{

@@ -18,13 +18,14 @@ function load(file,dependencies={}){
  return exports;
 }
 const themes=load('lib/themes.ts');
+const badges=load('lib/player-badges.ts');
 const {THEMES,QUIZ_THEMES}=themes;
 const {default:LobbyRooms}=load('app/components/LobbyRooms.tsx',{
- '../../lib/themes':themes,'../../lib/lobby.mjs':lobby,
+ '../../lib/themes':themes,'../../lib/lobby.mjs':lobby,'../../lib/player-badges':badges,
  './Avatar':{default:()=>null},'./QuizWoolArt':load('app/components/QuizWoolArt.tsx'),
 });
-function renderRooms(themes,rooms=[]){
- return renderToStaticMarkup(createElement(LobbyRooms,{themes,rooms,friends:[],loaded:true,disabled:false,onJoin:()=>{}}));
+function renderRooms(themes,rooms=[],badgeProgress){
+ return renderToStaticMarkup(createElement(LobbyRooms,{themes,rooms,badgeProgress,friends:[],loaded:true,disabled:false,onJoin:()=>{}}));
 }
 
 test('Each game lists every available room once without category buttons',()=>{
@@ -41,6 +42,28 @@ test('Occupied and resumable quiz rooms keep their live state and directory orde
  const html=renderRooms(QUIZ_THEMES,[...rooms].reverse());
  assert.match(html,/En cours.*data-room-theme="series".*1 joueur.*Rejoindre.*Salons libres.*data-room-theme="cinema".*Reprendre/);
  assert.equal((html.match(/<button /g)??[]).length,QUIZ_THEMES.length);
+});
+
+test('Each room shows its own badge progress when available, including both Christmas rooms',()=>{
+ const progress=badges.badgeProgress({general:4,'quiz-general':12,noel:3,'quiz-noel':7});
+ const rooms=THEMES.map(t=>({...t,count:t.id==='general'||t.id==='quiz-noel'?1:0,resumable:t.id==='quiz-general'}));
+ const html=renderRooms(THEMES,rooms,progress);
+ assert.equal((html.match(/class="room-tile-meter"/g)??[]).length,THEMES.length);
+ const cards=html.match(/<button .*?<\/button>/g);
+ assert.equal(cards.length,THEMES.length);
+ const card=(mode,theme)=>cards.find(c=>c.includes(`data-room-theme="${theme}" data-room-mode="${mode}"`));
+ assert.match(card('kikalmo','general'),/Rejoindre.*width:40%.*Bronze · 4\/10/);
+ assert.match(card('kikalmo','general'),/Écusson Le grand mélange, palier Bronze, 4 sur 10 XP/);
+ assert.match(card('quiz','general'),/Reprendre.*width:40%.*Argent · 12\/30/);
+ assert.match(card('kikalmo','noel'),/width:60%.*Bronze · 3\/5/);
+ assert.match(card('quiz','noel'),/Rejoindre.*Argent · 7\/15/);
+ assert.doesNotMatch(renderRooms(THEMES,rooms),/room-tile-meter/);
+});
+
+test('A completed badge fills its track without overflowing',()=>{
+ const themes=THEMES.filter(t=>t.id==='cinema');
+ const html=renderRooms(themes,[],badges.badgeProgress({cinema:310}));
+ assert.match(html,/room-tile-track.*width:100%.*Diamant ✓ · 300\/300/);
 });
 
 test('Five previews prioritize friends without duplicates or mutation',()=>{

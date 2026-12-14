@@ -2,7 +2,7 @@ import {env} from 'cloudflare:workers';
 import {resolvePlayer} from '../../../lib/account-identity';
 import {privateHeaders,sameOrigin} from '../../../lib/admin-auth';
 import {BADGES,type BadgeId} from '../../../lib/player-badges';
-import {canSeeShowcase,readShowcase,resolveShowcase,saveShowcase,updateGuestAppearance,showcaseError,type BadgeSlots} from '../../../lib/player-showcase';
+import {canSeeShowcase,readShowcase,resolveShowcase,roomBadgeProgress,saveShowcase,updateGuestAppearance,showcaseError,type BadgeSlots} from '../../../lib/player-showcase';
 
 export const dynamic='force-dynamic';
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:privateHeaders});
@@ -10,8 +10,14 @@ const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:privat
 export async function GET(req:Request) {
  try {
   const db=env.DB!, viewer=await resolvePlayer(db,req), query=new URL(req.url).searchParams;
-  const target=await resolveShowcase(db,query,viewer);
   const own=['id','ami','salon','joueur'].every(key=>!query.has(key));
+  if(query.get('vue')==='salons'){
+   const room=query.get('room')??undefined,game=query.get('game')??undefined;
+   if(!own||((room!==undefined||game!==undefined)&&(!room||!game||room.length>100||game.length>128)))
+    return reply({error:'Partie invalide.'},400);
+   return reply({badges:await roomBadgeProgress(db,viewer,room,game)});
+  }
+  const target=await resolveShowcase(db,query,viewer);
   if (!target && own && !viewer) return reply({error:'Joue une partie pour commencer à remplir ton profil.'},401);
   if (!target || !await canSeeShowcase(db,target,viewer)) return reply({error:'Ce profil est indisponible.'},404);
   return reply(await readShowcase(db,target,viewer));

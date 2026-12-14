@@ -145,7 +145,21 @@ export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amo
 
 export type MatchOutcome = {room:string; game:string; endedAt:number; rank:number|null; score:number; outcomes:string; current:number};
 const mixedRooms=new Set(['general','quiz-general','quiz-general-qcm','quiz-general-rebus']);
-const thematicBadges=new Set<string>([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES]
+const roomBadges=[...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES];
+export const isMixedRoom=(room:string)=>mixedRooms.has(room);
+
+// Keep a newly completed tier full until the next question.
+export function roomBadgeMeter({id,value,tier}:BadgeProgress,solved=false){
+ const badge=roomBadges.find(b=>b.id===id);
+ if(!badge)return;
+ const maxed=tier===badge.levels.length;
+ const reached=solved&&tier>0&&value===badge.levels[tier-1];
+ const step=maxed||reached?tier-1:tier;
+ const target=badge.levels[step];
+ return {target,level:TIERS[step],value:Math.min(value,target),maxed,reached,title:badge.title};
+}
+
+const thematicBadges=new Set<string>(roomBadges
  .map(b=>b.id).filter(id=>!mixedRooms.has(id)));
 
 // The reveal and the score calculation must select the same thematic badge.

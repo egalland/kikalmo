@@ -2,6 +2,7 @@
 import type {CSSProperties} from 'react';
 import {Play,LoaderCircle,Volume2} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
+import {roomBadgeMeter,type BadgeProgress} from '../../lib/player-badges';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
 import {roomPreview} from '../../lib/lobby.mjs';
@@ -41,9 +42,21 @@ function RoomAction({waiting,label}:{waiting:boolean;label?:string}){
  </span>;
 }
 
-export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void}){
+function RoomMeter({progress}:{progress?:BadgeProgress}){
+ const meter=progress&&roomBadgeMeter(progress);
+ if(!meter)return null;
+ const {title,level,value,target,maxed}=meter;
+ return <span className="room-tile-meter">
+  <span className="sr-only">Écusson {title}, palier {level}{maxed?' atteint':''}, {value} sur {target} XP</span>
+  <span className="room-tile-track" aria-hidden="true"><span style={{width:100*value/target+'%'}}/></span>
+  <span className="room-tile-goal" aria-hidden="true">{level}{maxed?' ✓':''} · {value}/{target}</span>
+ </span>;
+}
+
+export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,themes=THEMES,badgeProgress}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void;badgeProgress?:readonly BadgeProgress[]}){
  const ordered=themes.map(theme=>rooms.find(room=>room.id===theme.id)||theme) as Room[];
  const occupied=ordered.filter(t=>(t.count||0)>0),available=ordered.filter(t=>!t.count);
+ const byRoom=new Map<string,BadgeProgress>(badgeProgress?.map(progress=>[progress.id,progress]));
 
  return <div className="lobby-room-groups">
   {occupied.length>0&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
@@ -60,6 +73,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
       <span className="lobby-player-preview">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
       {here.length>0&&<span className="lobby-room-friends">{here.length===1?here[0].name+' est ici':here.length+' amis ici'}</span>}
       <RoomAction waiting={joiningRoom===t.id} label={count>=30?'Salon complet':'Rejoindre'}/>
+      <RoomMeter progress={byRoom.get(t.id)}/>
      </button>;
     })}
    </div>
@@ -71,6 +85,7 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
      <RoomArt id={t.id}/>
      <RoomName room={t}/>
      <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':undefined}/>
+     <RoomMeter progress={byRoom.get(t.id)}/>
     </button>)}
    </div>
   </div>}

@@ -1,5 +1,6 @@
 'use client';
 import LiveBadges from './components/LiveBadges';
+import useRoomProgress from './hooks/useRoomProgress';
 import QuizQuestion,{type QuizPrompt} from './components/QuizQuestion';
 import SkipWait from './components/SkipWait';
 import PersonalRecap, {type PersonalRecapData} from './components/PersonalRecap';
@@ -54,6 +55,8 @@ const [privatePeer,setPrivatePeer]=useState('');
 const rulesDialog=useRef<HTMLElement>(null);
 function openPrivate(code:string){setPrivatePeer(code);setPrivateOpen(true);setFriendsOpen(false);}
 const keyboard=useSiteKeyboard(!!room&&!privateOpen&&!editorOpen&&!rules&&!friendsOpen);const [verdict,setVerdict]=useState<Feedback|null>(null),[sending,setSending]=useState(false);const sendLock=useRef(false);
+const badgeScope=account.ready&&!account.error&&!keyboard.mobile?(account.scope??'guest'):undefined;
+const badgeProgress=useRoomProgress(badgeScope,room,s?.game??'');
 useGameViewport(room);
 useEffect(()=>{if(!account.ready)return;const saved=account.profile;setProfile(saved);setName(saved?.name||'');setProfileReady(true);if(initialized.current)return;initialized.current=true;const requested=new URLSearchParams(location.search).get('room');if(THEMES.some(t=>t.id===requested)){pendingRoom.current=requested!;setQuizMode(requested!.startsWith('quiz-'));}if(new URLSearchParams(location.search).has('character'))setEditorOpen(true);if(new URLSearchParams(location.search).get('messages')==='1')setPrivateOpen(true);if(!saved&&pendingRoom.current)setEditorOpen(true);else if(saved&&pendingRoom.current){const r=pendingRoom.current;pendingRoom.current='';void join(r,saved);}},[account.ready,JSON.stringify(account.profile)]);
 useEffect(()=>watchRoomDirectory(room?10000:3000,(updated:typeof rooms)=>{
@@ -241,7 +244,7 @@ return <>
     : 'Chargement des salons…'}</p>}
    {error&&<div className="notice error" role="alert">{error}</div>}
    {feedback&&<div className="notice">{feedback}</div>}
-   <LobbyRooms themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
+   <LobbyRooms badgeProgress={badgeProgress} themes={visibleThemes} rooms={visibleRooms} friends={friends.data.friends} loaded={roomsLoaded}
     disabled={busy||!profileReady} joiningRoom={joiningRoom} onJoin={id=>void join(id)}/>
   </div>
   <AppInstallBanner/>
@@ -254,7 +257,8 @@ return <>
  {s?.phase!=='countdown'&&<div className={'timer '+(remaining<4&&!reveal?'urgent':'')}>{reveal&&<span className="timer-context">{s?.round===10?'Podium dans':'Suite dans'}</span>}<Timer size={19}/><b>{Math.ceil(remaining)}</b><span>s</span></div>}</div><CountdownBar clock={countdown.current} remaining={remaining}/>
 <LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''} round={s?.round??0}
  theme={s?.question?.theme} solved={!!me?.solved} podium={podium}
- showProgress={!keyboard.mobile&&!!me&&(reveal||(s?.phase==='guess'&&!!done))}/>
+ initialProgress={badgeProgress} answered={!!done||reveal}
+ showProgress={!keyboard.mobile&&!!me&&(reveal||s?.phase==='guess')}/>
 {s?.phase==='countdown'?<div className="countdown">
  <h2>Prêt à jouer ?</h2>
  <div className="countdown-num">{Math.ceil(remaining)}</div>
