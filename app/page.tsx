@@ -204,8 +204,7 @@ const theme=THEMES.find(t=>t.id===room);const me=s?.players.find(p=>p.id==='me')
 const pendingGuess=s?.phase==='guess'&&!done;
 const wordEntry=!quizMode&&pendingGuess;
 const chatLocked=quizMode&&pendingGuess;
-return <><LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''}
- trigger={s?.phase==='podium'?'podium':s?.players.some(p=>p.id==='me'&&p.solved)?String(s.round):''}/>
+return <>
 <SiteHeader home={!room} quiz={quizMode} onLeave={room?()=>void leave():undefined}
  actions={<button type="button" className="site-action site-friends" aria-label={'Amis'+(friends.data.incoming.length?' · '+friends.data.incoming.length+' demandes':'')} onClick={()=>setFriendsOpen(true)}>
   <Users size={19} aria-hidden="true"/><span>Amis</span>{friends.data.incoming.length>0&&<b>{friends.data.incoming.length}</b>}
@@ -253,6 +252,9 @@ return <><LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''}
   showTrigger={!!s?.question&&(s.phase==='guess'||reveal)}
   target={s?.question?{name:'Question',text:s.question.quiz?.prompt||s.question.answer||s.question.masked}:undefined}/>
  {s?.phase!=='countdown'&&<div className={'timer '+(remaining<4&&!reveal?'urgent':'')}>{reveal&&<span className="timer-context">{s?.round===10?'Podium dans':'Suite dans'}</span>}<Timer size={19}/><b>{Math.ceil(remaining)}</b><span>s</span></div>}</div><CountdownBar clock={countdown.current} remaining={remaining}/>
+<LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''} round={s?.round??0}
+ theme={s?.question?.theme} solved={!!me?.solved} podium={podium}
+ showProgress={!keyboard.mobile&&!!me&&(reveal||(s?.phase==='guess'&&!!done))}/>
 {s?.phase==='countdown'?<div className="countdown">
  <h2>Prêt à jouer ?</h2>
  <div className="countdown-num">{Math.ceil(remaining)}</div>

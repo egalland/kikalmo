@@ -5,7 +5,7 @@ import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {answerBadgeId,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -279,20 +279,35 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  return {words,quiz,quizRooms,daily,badges,badgeHistory,missingCostumes,matches:recent,first,roomsSolved,roomsMastered,...(incomplete?{incomplete:true}:{})};
 }
 
-// The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
-// Paris date always prompts another check for rankings settled after midnight.
-export async function checkRoomBadges(db:D1Database,player:string,room:string,game:string){
+type RoomBadgeCheck={
+ awards:Awaited<ReturnType<typeof creditBadgeRewards>>;
+ progress?:{round:number;badges:BadgeProgress[]};
+};
+
+export async function checkRoomBadges(db:D1Database,player:string,room:string,game:string,round?:number):Promise<RoomBadgeCheck>{
  const row=await db.prepare('SELECT state FROM rooms WHERE id=?').bind(room).first<{state:string}>();
- if(!row)return [];
+ if(!row)return {awards:[]};
  const state=JSON.parse(row.state) as State;
- if(state.game!==game)return [];
+ if(state.game!==game)return {awards:[]};
  const now=Date.now(),live=liveMatch(room,state,player,now);
- if(!live&&!(state.phase==='podium'&&state.matchRounds?.[player]))return [];
+ const played=state.matchRounds?.[player];
+ const outcome=round!==undefined&&round===state.round?played?.[round]:undefined;
+ const show=outcome&&(state.phase==='reveal'||(state.phase==='guess'&&(outcome.points>0||outcome.answered)));
+ // A miss only asks for the current counter. Reward checks still run on solves and podiums.
+ const checkAwards=show?outcome.points>0:!!(live||state.phase==='podium'&&played);
+ if(!checkAwards&&!show)return {awards:[]};
  const data=await results(db,{player,profile:await lookup(db,player)},now,live);
- if(data.incomplete||!data.badges.some(b=>b.tier>(data.badgeHistory.get(b.id)?.size??0)))return [];
- return creditBadgeRewards(db,player,data.badges,now);
+ if(data.incomplete)return {awards:[]};
+ const awards=checkAwards&&data.badges.some(b=>b.tier>(data.badgeHistory.get(b.id)?.size??0))
+  ?await creditBadgeRewards(db,player,data.badges,now):[];
+ if(!show)return {awards};
+ // Reuse this calculation on subsequent misses without exposing the deck or other players.
+ const badges=data.badges.filter(b=>answerBadgeId(room,b.id)===b.id);
+ return {awards,progress:{round:state.round,badges}};
 }
 
+// The inbox polls this entry point. Gameplay triggers invalidate the checkpoint and the new
+// Paris date always prompts another check for rankings settled after midnight.
 export async function refreshBadgeRewards(db:D1Database,player:string,now=Date.now()) {
  const checked=await db.prepare('SELECT checked_at AS time FROM badge_reward_checks WHERE player=?')
   .bind(player).first<{time:number}>();

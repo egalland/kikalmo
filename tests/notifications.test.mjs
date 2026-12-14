@@ -20,7 +20,7 @@ const route = source('app/api/notifications/route.ts')
  .replace("'../../../lib/account-identity'", JSON.stringify(identityURI))
  .replace("'../../../lib/admin-auth'", JSON.stringify(uri(source('lib/admin-auth.ts'))))
  .replace("'../../../lib/notifications'", JSON.stringify(notificationsURI))
- .replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const checkRoomBadges=async()=>[],refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
+ .replace("'../../../lib/player-showcase'",JSON.stringify(uri("export const checkRoomBadges=(...args)=>globalThis.roomBadgeCheck(...args),refreshBadgeRewards=async()=>{},showcaseError=()=>{};")));
 
 const sql = new DatabaseSync(':memory:');
 for (const file of readdirSync('drizzle').filter(file => file.endsWith('.sql')).sort()) sql.exec(source('drizzle/' + file));
@@ -159,3 +159,29 @@ const egg='badge:v1:'+owner+':oeuf-365:1';
 insertCredit.run(egg,owner,'daily',20,now);
 for(const id of [235,236])insertCostume.run('badge-costume:'+egg+':'+id,owner,'daily',id,now);
 assert.deepEqual((await feed(firstDevice)).items.find(item=>item.id==='badge:oeuf-365:1').costumeIds,[235,236]);
+
+const checkBody={action:'room-badges',room:'quiz-general',game:'en-cours'};
+const checkRoom=body=>api.POST(request(firstDevice,'',{...checkBody,...body}));
+const progress={round:1,badges:[{id:'quiz-cinema',value:9,tier:0}]};
+const awards=[{id:'badge:quiz-cinema:1',tier:1}];
+const checks=[];
+globalThis.roomBadgeCheck=async(db,player,room,game,round)=>{
+ checks.push([db,player,room,game,round]);
+ if(round===1)return {awards:[],progress};
+ if(round===10)return {awards,progress:{round:10,badges:[{id:'quiz-cinema',value:10,tier:1}]}};
+ return {awards:[]};
+};
+try{
+ for(const round of [0,11,1.5,'1',null])assert.equal((await checkRoom({round})).status,400);
+ assert.equal((await api.POST(request(null,'',checkBody))).status,401);
+ assert.equal(checks.length,0);
+ const result=await checkRoom({round:1,player:other});
+ assert.equal(result.headers.get('Cache-Control'),'private, no-store');
+ assert.deepEqual(await result.json(),{awards:[],progress,view:null});
+ assert.deepEqual(checks[0],[globalThis.notificationTestDB,owner,checkBody.room,checkBody.game,1]);
+ assert.deepEqual(await (await checkRoom({round:10})).json(),{
+  awards,progress:{round:10,badges:[{id:'quiz-cinema',value:10,tier:1}]},view:initial.view,
+ });
+ assert.deepEqual(await (await checkRoom({})).json(),{awards:[],view:null});
+ assert.equal(checks.length,3);
+}finally{delete globalThis.roomBadgeCheck;}

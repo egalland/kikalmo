@@ -170,7 +170,7 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut {
  background-color: #f3edf9;
  color: #49365d;
 }
-body.textile-ui .lobby-toolbar .daily-launch {
+body.textile-ui .lobby-toolbar .daily-shortcut .daily-launch {
  flex: 1;
  border-radius: 13px 0 0 13px;
 }
@@ -415,7 +415,7 @@ body.textile-ui .daily-dialog-close {
  .lobby-shortcuts { flex-wrap: nowrap; gap: 7px; }
  .lobby-shortcuts > * { flex: 1 1 0; }
  .lobby-shortcuts > .daily-shortcut { flex-grow: 1.1; }
- body.textile-ui .lobby-toolbar .lobby-shortcut {
+ body.textile-ui .lobby-toolbar .lobby-shortcuts .lobby-shortcut {
   padding: 5px;
   font-size: .875rem;
   gap: 5px;

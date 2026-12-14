@@ -766,18 +766,66 @@ test('Le dixième succès en cours de jeu est crédité une seule fois avant et 
  const save=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
  const rounds=Array.from({length:9},(_,i)=>({round:i+1,solved:true,questionIndex:0}));
  save.run(player,'cinema','avant',now-2000,1,900,JSON.stringify({rounds}));
- const state={game:'live',deck:[0,5],phase:'guess',matchRounds:{[player]:{1:{points:800},2:{points:0}}}};
+ const state={game:'live',deck:[0,5],round:1,phase:'guess',matchRounds:{[player]:{1:{points:800}}}};
  sql.prepare("INSERT INTO rooms(id,state,revision) VALUES('general',?,0)").run(JSON.stringify(state));
- const check=()=>checkRoomBadges(db,player,'general','live');
- assert.equal((await check()).filter(a=>a.id==='badge:cinema:1').length,1);
- assert.deepEqual(await check(),[]);
+ const check=()=>checkRoomBadges(db,player,'general','live',1);
+ const first=await check();
+ assert.equal(first.awards.filter(a=>a.id==='badge:cinema:1').length,1);
+ assert.deepEqual(first.progress.badges.find(b=>b.id==='cinema'),{id:'cinema',value:10,tier:1});
+ assert.deepEqual(await check(),{awards:[],progress:first.progress});
  save.run(player,'general','live',now,1,800,JSON.stringify({rounds:[rounds[0]]}));
- assert.deepEqual(await check(),[]);
+ assert.deepEqual(await check(),{awards:[],progress:first.progress});
+ state.phase='podium';
+ sql.prepare("UPDATE rooms SET state=? WHERE id='general'").run(JSON.stringify(state));
+ assert.deepEqual(await checkRoomBadges(db,player,'general','live'),{awards:[]});
  const view=await readShowcase(db,{player,profile:null},player);
  assert.equal(view.badges.find(b=>b.id==='cinema').value,10);
  assert.equal(view.words.correct,10);
  assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE id LIKE 'badge:v1:%:cinema:1'").get().n,1);
 });
+
+for(const [room,index,badge] of [
+ ['general',0,'cinema'],['quiz-general',1,'quiz-cinema'],['quiz-general-qcm',4,'quiz-food'],
+ ['quiz-general-rebus',3,'quiz-noel'],['cinema',0,'cinema'],['quiz-noel',3,'quiz-noel'],
+]){
+ test('Progression personnelle à la réponse · '+room,async()=>{
+  const {sql,db}=database(),player=crypto.randomUUID(),other=crypto.randomUUID();
+  const outcome={points:0,tries:1};
+  const state={game:'live',deck:[index,index],round:1,phase:'guess',
+   matchRounds:{[player]:{1:outcome},[other]:{1:{points:900}}}};
+  const update=()=>sql.prepare('INSERT OR REPLACE INTO rooms(id,state,revision) VALUES(?,?,0)').run(room,JSON.stringify(state));
+  const check=(round=state.round)=>checkRoomBadges(db,player,room,state.game,round);
+  const current=result=>result.progress.badges.find(b=>b.id===badge);
+  update();
+  assert.deepEqual(await check(),{awards:[]},'Un essai non définitif ne déclenche rien');
+  assert.deepEqual(await checkRoomBadges(db,player,room,'ancienne',1),{awards:[]});
+  assert.deepEqual(await checkRoomBadges(db,'absent',room,'live',1),{awards:[]});
+  if(room.startsWith('quiz-'))outcome.answered=true;
+  else state.phase='reveal';
+  update();
+  assert.deepEqual(await check(2),{awards:[]});
+  const missed=await check();
+  assert.deepEqual(missed.awards,[]);
+  assert.equal(missed.progress.round,1);
+  assert.deepEqual(current(missed),{id:badge,value:0,tier:0});
+  assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger').get().n,0);
+  assert.doesNotMatch(JSON.stringify(missed),/questionIndex|deck|matchRounds/);
+  state.round=2;
+  state.phase='guess';
+  state.matchRounds[player][2]={points:850,answered:true};
+  update();
+  const solved=await check();
+  assert.equal(solved.progress.round,2);
+  assert.deepEqual(current(solved),{id:badge,value:1,tier:0});
+  assert.equal(solved.progress.badges.find(b=>b.id===room).value,1);
+  if(room===badge)assert.equal(solved.progress.badges.length,1);
+  assert.ok(solved.progress.badges.every(b=>b.id.startsWith('quiz-')===room.startsWith('quiz-')));
+  assert.deepEqual(await check(1),{awards:[]},'Aucune progression pour la manche précédente');
+  state.phase='reveal';
+  update();
+  assert.deepEqual(await check(),{awards:[],progress:solved.progress});
+ });
+}
 
 test('Tour des salons exige toujours des visites réelles pour le Diamant',async()=>{
  const {sql,db}=database(),player=crypto.randomUUID();

@@ -36,13 +36,16 @@ export async function POST(request: Request) {
     const db = env.DB!;
     const player = await resolvePlayer(db, request);
     if (!player) return reply({ error: 'Votre session a changé. Rechargez les notifications.' }, 401);
-    const input = await request.json<{ action?: unknown; room?:unknown; game?:unknown; ids?: unknown; view?: unknown }>().catch(() => null);
+    const input = await request.json<{ action?: unknown; room?:unknown; game?:unknown; round?:unknown; ids?: unknown; view?: unknown }>().catch(() => null);
     if(input?.action==='room-badges'){
       if(limitChecks(request,Date.now()))return rateLimitResponse();
       if(typeof input.room!=='string'||typeof input.game!=='string'||input.room.length>100||input.game.length>128)
         return reply({error:'Partie invalide.'},400);
-      const awards=await checkRoomBadges(db,player,input.room,input.game);
-      return reply({awards,view:awards.length?await notificationView(player):null});
+      const {round}=input;
+      if(round!==undefined&&(typeof round!=='number'||!Number.isInteger(round)||round<1||round>10))
+        return reply({error:'Manche invalide.'},400);
+      const batch=await checkRoomBadges(db,player,input.room,input.game,round);
+      return reply({...batch,view:batch.awards.length?await notificationView(player):null});
     }
     if (input?.action !== 'read' || !Array.isArray(input.ids) || input.ids.length > 512 ||
         !input.ids.every((id: unknown) => typeof id === 'string' && id.length > 0 && id.length <= 64)) {

@@ -148,6 +148,12 @@ const mixedRooms=new Set(['general','quiz-general','quiz-general-qcm','quiz-gene
 const thematicBadges=new Set<string>([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES]
  .map(b=>b.id).filter(id=>!mixedRooms.has(id)));
 
+// The reveal and the score calculation must select the same thematic badge.
+export function answerBadgeId(room:string,theme?:string):string {
+ return mixedRooms.has(room)&&theme&&thematicBadges.has(theme)&&theme.startsWith('quiz-')===room.startsWith('quiz-')
+  ? theme : room;
+}
+
 // Mixed-room answers count for a second badge, never a second game, visit, streak or point.
 export function thematicSolves(matches:MatchOutcome[],questions:readonly {theme:string}[]){
  const counts=new Map<string,number>();
@@ -156,8 +162,8 @@ export function thematicSolves(matches:MatchOutcome[],questions:readonly {theme:
   for(const entry of match.outcomes.split(',')){
    const [,solved,index]=entry.split(':');
    if(solved!=='1'||!index)continue; // Earlier outcomes may have no catalogue index.
-   const theme=questions[Number(index)]?.theme;
-   if(!theme||!thematicBadges.has(theme)||theme.startsWith('quiz-')!==match.room.startsWith('quiz-'))continue;
+   const theme=answerBadgeId(match.room,questions[Number(index)]?.theme);
+   if(theme===match.room)continue;
    counts.set(theme,(counts.get(theme)??0)+1);
   }
  }
