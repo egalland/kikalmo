@@ -16,7 +16,7 @@ type ScoreRecord = {highScore:number|null;highScoreAt:number|null};
 export type ModeStats = RoomStats & ScoreRecord & {highScoreRoom:string|null;averageScore:number|null;bestRoom:string|null};
 export type QuizRoomStats = RoomStats & {room:string;highScore:number|null};
 export type Showcase = Identity & {
- own:boolean; slug:string|null; settings:ShowcaseSettings; badges:BadgeProgress[]; badgeDates?:Partial<Record<BadgeId,Array<string|null>>>; incomplete?:boolean;
+ own:boolean; slug:string|null; settings:ShowcaseSettings; badgeCount:number; badges:BadgeProgress[]; badgeDates?:Partial<Record<BadgeId,Array<string|null>>>; incomplete?:boolean;
  words:ModeStats; quiz:ModeStats; quizRooms:QuizRoomStats[];
  daily:{solved:number;streak:number;podiums:number;wins:number;bestMs:number|null};
  matches:PublicMatch[]; roomsSolved?:string[]; roomsMastered?:string[];
@@ -339,6 +339,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  const settings:ShowcaseSettings={visibility:'public',history:true,
   pins:pins.map(id=>badges.some(b=>b.id===id&&(data.incomplete||b.tier>0))?id:null)};
  return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
+  badgeCount:badges.find(b=>b.id==='collection-ecussons')?.value??badges.filter(b=>b.tier>0).length,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
   roomsSolved:own?data.roomsSolved:undefined,roomsMastered:own?data.roomsMastered:undefined};
 }

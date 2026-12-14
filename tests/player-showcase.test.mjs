@@ -782,7 +782,7 @@ test('Tour des salons exige toujours des visites réelles pour le Diamant',async
  assert.ok(!view.roomsMastered.includes('cinema'));
 });
 
-test('40 écussons dont Collectionneur donnent un seul Diamant et un seul Chevalier, même sur deux appareils',async()=>{
+test('40 écussons donnent un total de 41, un seul Diamant et un seul Chevalier, même sur deux appareils',async()=>{
  const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
  const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
  const prefix='badge:v1:'+player+':';
@@ -794,9 +794,16 @@ test('40 écussons dont Collectionneur donnent un seul Diamant et un seul Cheval
  const [first,second]=await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
  for(const view of [first,second,await readShowcase(db,target,player)]){
   assert.equal(view.badges.filter(b=>b.tier>0).length,40);
-  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:5,value:40});
+  assert.equal(view.badgeCount,41);
+  assert.deepEqual(view.badges.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',tier:5,value:41});
   assert.equal(view.badgeDates['collection-ecussons'].filter(Boolean).length,5);
  }
+ const saved=await saveShowcase(db,player,['collection-ecussons'],{name:'Maille',avatar:{}});
+ const profile=await resolveShowcase(db,new URLSearchParams({id:saved.slug}));
+ const visitor=await readShowcase(db,profile,undefined);
+ assert.equal(visitor.badgeCount,41);
+ assert.equal(visitor.badges.length,40);
+ assert.ok(visitor.badges.every(b=>b.value===0));
  const diamond=sql.prepare('SELECT delta FROM economy_ledger WHERE id=?').all(prefix+'collection-ecussons:5');
  assert.deepEqual(diamond.map(row=>row.delta),[400]);
  assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE player=? AND item=244').get(player).n,1);

@@ -88,8 +88,11 @@ test('Collectionneur suit le total du profil sans provoquer son propre déblocag
   const all=badgeProgress(values);
   const collection=all.find(b=>b.id==='collection-ecussons');
   assert.equal(collection.tier,expectedTier);
-  assert.equal(collection.value,others+Number(expectedTier>0));
-  assert.equal(collection.value,all.filter(b=>b.tier>0).length);
+  const distinct=others+Number(expectedTier>0);
+  assert.equal(all.filter(b=>b.tier>0).length,distinct);
+  assert.equal(collection.value,distinct+Number(expectedTier===5));
+  const history=new Map(all.map(b=>[b.id,b.tier]));
+  assert.deepEqual(badgeProgress(values,history),all);
  }
 });
 

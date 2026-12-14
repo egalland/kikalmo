@@ -236,6 +236,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const badgeListId=useId();
  const yarnId=useId();
  const unlocked=data.badges.filter(b=>b.tier>0);
+ const badgeCount=data.badgeCount??unlocked.length;
  const progressByBadge=new Map(data.badges.map(progress=>[progress.id,progress]));
  const activeBadge=BADGES.find(badge=>badge.id===selectedBadge);
  const getProgress=(id:BadgeId)=>progressByBadge.get(id)??{id,tier:0,value:0};
@@ -333,7 +334,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
    <div className="showcase-identity">
     <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
     <div className="showcase-person">
-     <h1>{data.name}</h1><p>{unlocked.length} écusson{unlocked.length!==1?'s':''} obtenu{unlocked.length!==1?'s':''}</p>
+     <h1>{data.name}</h1><p>{badgeCount} écusson{badgeCount!==1?'s':''} obtenu{badgeCount!==1?'s':''}</p>
      {canManagePins&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink}><Copy size={14} aria-hidden="true"/> Copier le lien</button>}
     </div>
    </div>
