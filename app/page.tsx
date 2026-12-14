@@ -12,7 +12,7 @@ import {playAnswerCue,type AnswerCue} from '../lib/answer-sound';
 import {useAccount} from './components/AccountProvider';
 import {useState,useEffect,useRef} from 'react';
 import {ArrowLeft,ArrowRight,Check,X,Search,Users,Timer,Trophy,Volume2,VolumeX,Copy,Sparkles,Send,Info,Pencil,ShoppingBag,UserRound,Gamepad2,WholeWord,CircleHelp} from 'lucide-react';
-import {EMOTE_OPTIONS,messageTime,playEmoteSound,preloadEmoteSounds} from '../lib/emote-sound';
+import {EMOTE_OPTIONS,messageTime,playEmoteSound,preloadEmoteSounds,stopEmoteSounds} from '../lib/emote-sound';
 import {playerExpression} from '../lib/puppet';
 import {sortRooms,watchRoomDirectory} from '../lib/lobby.mjs';
 import {THEMES,isChristmasRoom} from '../lib/themes';
@@ -61,7 +61,17 @@ useEffect(()=>watchRoomDirectory(room?10000:3000,(updated:typeof rooms)=>{
  setRooms(updated);setRoomsLoaded(true);setDirectoryError(false);
 },()=>setDirectoryError(true)),[room]);
 function unlockAudio(){try{const ac=audio.current||(audio.current=new AudioContext());ac.resume();preloadEmoteSounds(ac);return ac;}catch{return null;}}
-function reactionSound(emoji:string){if(!soundEnabled.current)return;const ac=unlockAudio();if(ac){const current=session.current;void playEmoteSound(ac,emoji,()=>soundEnabled.current&&session.current===current).catch(()=>{});}}
+useEffect(()=>()=>{
+ if(audio.current)stopEmoteSounds(audio.current);
+},[room,sound]);
+function reactionSound(emoji:string){
+ if(!soundEnabled.current)return;
+ const ac=unlockAudio();
+ if(!ac)return;
+ const current=session.current, frame=snapshot.current, quiz=frame?.question?.quiz;
+ const duringMusic=frame?.phase==='guess'&&Boolean(quiz?.audio||quiz?.tune);
+ void playEmoteSound(ac,emoji,()=>soundEnabled.current&&session.current===current,duringMusic).catch(()=>{});
+}
 function tone(own=true){if(!soundEnabled.current)return;try{const ac=audio.current||(audio.current=new AudioContext());ac.resume();(own?[523,659,784]:[659,880]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;g.gain.setValueAtTime(.035,ac.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.09+.22);o.start(ac.currentTime+i*.09);o.stop(ac.currentTime+i*.09+.23);});}catch{}}
 function answerCue(kind:AnswerCue){const ac=audio.current;if(ac)try{playAnswerCue(ac,kind,soundEnabled.current);}catch{}}
 function receive(d:Snapshot){if(d.revision<latest.current)return;latest.current=d.revision;const previous=snapshot.current;snapshot.current=d;const correct=(d.messages||[]).filter(m=>m.kind==='correct'),fresh=heardSolves.current?correct.filter(m=>!heardSolves.current!.has(m.id)):[];if(fresh.length)tone(fresh.some(m=>m.player==='me'));heardSolves.current=new Set(correct.map(m=>m.id));if(d.phase==='reveal'&&previous?.phase==='guess'&&previous.game===d.game&&previous.round===d.round&&!fresh.length)answerCue('reveal');const now=performance.now();countdown.current=synchronizeCountdown(countdown.current,d,now);setTick(now);receivedAt.current=now;for(const p of d.players){const reaction=p.reaction;if(reaction&&d.serverNow-reaction.at<4500&&heardEmotes.current.get(p.id)!==reaction.id){heardEmotes.current.set(p.id,reaction.id);if(p.id!=='me'||pendingEmotes.current===0)reactionSound(reaction.text);}}setS(d);setError('');const key=d.game+':'+d.round+':'+d.phase;if(key!==lastPhase.current){lastPhase.current=key;if(d.phase==='podium'){setVerdict(null);setFeedback('');if(window.matchMedia('(max-width: 900px)').matches&&document.activeElement===input.current)input.current?.blur();}if(d.phase==='guess'){setQuizVerdict(null);setAnswer('');setFeedback('');setVerdict(null);setArt(null);}}}

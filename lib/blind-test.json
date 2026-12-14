@@ -1,0 +1,452 @@
+[
+  {
+    "key": "wellerman",
+    "replaces": "bank1000-music-a3ed146df1a128e3",
+    "audio": "/quiz/music/88a2b0608932f5e2.mp3",
+    "hit": true,
+    "prompt": "Quel chant de marin Nathan Evans a-t-il popularisé sur TikTok ?",
+    "answer": "Wellerman",
+    "others": [
+      "Drunken Sailor",
+      "Santiano",
+      "The Leaving of Liverpool"
+    ],
+    "explain": "Nathan Evans a remis ce chant néo-zélandais à la mode en 2021.",
+    "source": "https://www.walkertradtrust.co.nz/traditional-music-library/nathan-evans-wellerman-sea-shanty"
+  },
+  {
+    "key": "rising-sun",
+    "replaces": "bank1000-music-ec3c9d3c366a4520",
+    "audio": "/quiz/music/7f8550545464e949.mp3",
+    "hit": true,
+    "prompt": "Quel titre de Johnny Hallyday reprend cet air américain ?",
+    "answer": "Le Pénitencier",
+    "others": [
+      "L’Envie",
+      "Que je t’aime",
+      "Gabrielle"
+    ],
+    "explain": "Johnny Hallyday chante en français sur la mélodie de The House of the Rising Sun.",
+    "source": "https://histoiredeschansons.com/johnny-hallyday-le-penitencier/"
+  },
+  {
+    "key": "plaisir",
+    "replaces": "bank1000-music-a2fb3a60c4faed50",
+    "audio": "/quiz/music/536ce96bff4534e2.mp3",
+    "hit": true,
+    "prompt": "Quelle ballade d’Elvis Presley s’inspire de cet air français ?",
+    "answer": "Can’t Help Falling in Love",
+    "others": [
+      "Love Me Tender",
+      "Always on My Mind",
+      "Are You Lonesome Tonight?"
+    ],
+    "explain": "Écoute les premières notes de Plaisir d’amour de Jean-Paul-Égide Martini.",
+    "source": "https://www.classicfm.com/discover-music/latest/elvis-presley-classical-music/"
+  },
+  {
+    "key": "aura-lee",
+    "replaces": "bank1000-music-aa585754bea7a19f",
+    "audio": "/quiz/music/68722116247c1f5a.mp3",
+    "hit": true,
+    "prompt": "Quel titre d’Elvis Presley reprend la mélodie d’Aura Lee ?",
+    "answer": "Love Me Tender",
+    "others": [
+      "Suspicious Minds",
+      "Can’t Help Falling in Love",
+      "In the Ghetto"
+    ],
+    "explain": "La mélodie de George R. Poulton existait déjà au XIXᵉ siècle.",
+    "source": "https://en.wikipedia.org/wiki/Aura_Lea"
+  },
+  {
+    "key": "marseillaise",
+    "replaces": "bank1000-music-298da91c3a99bb8e",
+    "audio": "/quiz/music/f63b98d7db239ecc.mp3",
+    "hit": true,
+    "prompt": "Quel tube des Beatles commence par ces cuivres ?",
+    "answer": "All You Need Is Love",
+    "others": [
+      "Hey Jude",
+      "Help!",
+      "Let It Be"
+    ],
+    "explain": "Les Beatles ouvrent All You Need Is Love avec les premières mesures de La Marseillaise.",
+    "source": "https://www.reseau-canope.fr/fileadmin/user_upload/Projets/la_marseillaise/LaMarseillaise.pdf#page=27"
+  },
+  {
+    "key": "bella-ciao",
+    "replaces": "bank1000-music-f18501f57ee439c5",
+    "audio": "/quiz/music/81ad4192e0e024d6.mp3",
+    "hit": false,
+    "prompt": "Quel chant entend-on dans La Casa de Papel ?",
+    "answer": "Bella ciao",
+    "others": [
+      "Volare",
+      "La Bamba",
+      "Guantanamera"
+    ],
+    "explain": "Le Professeur et Berlin chantent ensemble Bella ciao.",
+    "source": "https://fr.wikipedia.org/wiki/Bella_ciao"
+  },
+  {
+    "key": "santiana",
+    "replaces": "bank1000-music-2b2b80d8745a8751",
+    "audio": "/quiz/music/02564e6d4c2d4b86.mp3",
+    "hit": true,
+    "prompt": "Quelle chanson d’Hugues Aufray vient de ce chant de marin ?",
+    "answer": "Santiano",
+    "others": [
+      "Céline",
+      "Stewball",
+      "Le Petit Âne gris"
+    ],
+    "explain": "Le chant traditionnel Santianna a inspiré la version française d’Hugues Aufray.",
+    "source": "https://fr.wikipedia.org/wiki/Santiano"
+  },
+  {
+    "key": "god-save",
+    "replaces": "bank1000-music-3ea03b24c4469076",
+    "audio": "/quiz/music/1505b018966982b0.mp3",
+    "hit": false,
+    "prompt": "Quel hymne national reconnais-tu ?",
+    "answer": "God Save the King",
+    "others": [
+      "La Marseillaise",
+      "The Star-Spangled Banner",
+      "Ô Canada"
+    ],
+    "explain": "Le titre devient God Save the Queen quand le Royaume-Uni a une reine.",
+    "source": "https://fr.wikipedia.org/wiki/God_Save_the_King"
+  },
+  {
+    "key": "habanera",
+    "replaces": "bank1000-music-63504b55b59234c3",
+    "audio": "/quiz/music/e2d2bcd076d87b31.mp3",
+    "hit": true,
+    "prompt": "Quel titre de Stromae reprend cet air de Bizet ?",
+    "answer": "Carmen",
+    "others": [
+      "Alors on danse",
+      "Tous les mêmes",
+      "Papaoutai"
+    ],
+    "explain": "Stromae reprend la Habanera de l’opéra Carmen.",
+    "source": "https://www.du-bruit.com/48576-stromae-carmen.html"
+  },
+  {
+    "key": "canon",
+    "replaces": "bank1000-music-f0e17b0c1ed3fe0e",
+    "audio": "/quiz/music/3fbcfe81cb9912e5.mp3",
+    "hit": true,
+    "prompt": "Quel tube de Maroon 5 emprunte cette mélodie et ces accords ?",
+    "answer": "Memories",
+    "others": [
+      "Sugar",
+      "Animals",
+      "Payphone"
+    ],
+    "explain": "Memories reprend la progression du Canon de Pachelbel et une partie de sa mélodie.",
+    "source": "https://www.classicfm.com/composers/pachelbel/maroon-5-memories-canon/"
+  },
+  {
+    "key": "bagatelle",
+    "replaces": "bank1000-music-9557f21c22667110",
+    "audio": "/quiz/music/9fa1bde0f8f7e8c8.mp3",
+    "hit": true,
+    "prompt": "Quel morceau de Nas reprend ces notes de Beethoven ?",
+    "answer": "I Can",
+    "others": [
+      "N.Y. State of Mind",
+      "If I Ruled the World",
+      "One Mic"
+    ],
+    "explain": "Le piano de I Can reprend le début de la Lettre à Élise.",
+    "source": "https://www.classicfm.com/discover-music/pop-songs-sample-based-on-classical-music/"
+  },
+  {
+    "key": "mountain",
+    "replaces": "bank1000-music-70cf8e0e9bd19cb7",
+    "audio": "/quiz/music/a34270c5e7b7c605.mp3",
+    "hit": false,
+    "prompt": "Quel air de Grieg entends-tu ?",
+    "answer": "Dans l’antre du roi de la montagne",
+    "others": [
+      "Au matin",
+      "La Mort d’Åse",
+      "La Chanson de Solveig"
+    ],
+    "explain": "Dans Peer Gynt, le motif s’accélère à mesure que les trolls se rapprochent.",
+    "source": "https://fr.wikipedia.org/wiki/Dans_l%27antre_du_roi_de_la_montagne"
+  },
+  {
+    "key": "destin",
+    "replaces": "bank1000-music-eac0bf73f818ba27",
+    "audio": "/quiz/music/2b848b10838f0f1f.mp3",
+    "hit": false,
+    "prompt": "Quelle symphonie de Beethoven commence ainsi ?",
+    "answer": "La Cinquième",
+    "others": [
+      "La Troisième",
+      "La Sixième",
+      "La Neuvième"
+    ],
+    "explain": "Trois notes brèves, une longue. Ce motif ouvre la Cinquième Symphonie.",
+    "source": "https://fr.wikipedia.org/wiki/Symphonie_n%C2%BA_5_de_Beethoven"
+  },
+  {
+    "key": "korob",
+    "replaces": "bank1000-music-321c5a9f6251c16f",
+    "audio": "/quiz/music/02902ee8ef2b8f44.mp3",
+    "hit": false,
+    "prompt": "Quel jeu a rendu cet air russe célèbre ?",
+    "answer": "Tetris",
+    "others": [
+      "Pac-Man",
+      "Sonic",
+      "Donkey Kong"
+    ],
+    "explain": "La mélodie traditionnelle de Korobeïniki accompagne la version Game Boy de Tetris.",
+    "source": "https://fr.wikipedia.org/wiki/Korobe%C3%AFniki"
+  },
+  {
+    "key": "cuc",
+    "replaces": "bank1000-music-36aa1bc80fb7aa0c",
+    "audio": "/quiz/music/73145f2ce4dd920e.mp3",
+    "hit": false,
+    "prompt": "Quel air mexicain reconnais-tu ?",
+    "answer": "La Cucaracha",
+    "others": [
+      "Cielito lindo",
+      "La Bamba",
+      "La Paloma"
+    ],
+    "explain": "Le titre espagnol de ce chant populaire signifie « le cafard ».",
+    "source": "https://fr.wikipedia.org/wiki/La_Cucaracha"
+  },
+  {
+    "key": "grace",
+    "replaces": "bank1000-music-2c76b86bf21b9ae4",
+    "audio": "/quiz/music/2961bd3eca7d1ee5.mp3",
+    "hit": false,
+    "prompt": "Quel cantique entends-tu ?",
+    "answer": "Amazing Grace",
+    "others": [
+      "Silent Night",
+      "Ave Maria",
+      "Hallelujah"
+    ],
+    "explain": "La mélodie que l’on associe aujourd’hui à Amazing Grace s’appelle New Britain.",
+    "source": "https://fr.wikipedia.org/wiki/Amazing_Grace"
+  },
+  {
+    "key": "jingle",
+    "replaces": "bank1000-music-df042e2a178e3d05",
+    "audio": "/quiz/music/e604e9fa577ab8c2.mp3",
+    "hit": true,
+    "prompt": "Sous quel titre français connaît-on cette chanson de Noël ?",
+    "answer": "Vive le vent",
+    "others": [
+      "Petit Papa Noël",
+      "Mon beau sapin",
+      "Douce nuit"
+    ],
+    "explain": "Vive le vent est l’adaptation française de Jingle Bells.",
+    "source": "https://www.rtl.fr/culture/musique/noel-decouvrez-la-version-de-vive-le-vent-d-henri-salvador-7800941880"
+  },
+  {
+    "key": "bells",
+    "replaces": "bank1000-music-e4c19c9619b5b89d",
+    "audio": "/quiz/music/ac72687195c00de2.mp3",
+    "hit": true,
+    "prompt": "Quel chant de Noël anglais reprend ces quatre notes ukrainiennes ?",
+    "answer": "Carol of the Bells",
+    "others": [
+      "Silent Night",
+      "Last Christmas",
+      "Jingle Bell Rock"
+    ],
+    "explain": "Le motif vient de Chtchedryk, un chant ukrainien harmonisé par Mykola Leontovytch.",
+    "source": "https://www.ukrainer.net/en/en-Shchedryk-Carol-of-the-bells-History/"
+  },
+  {
+    "key": "yule26-5",
+    "replaces": "bank1000-music-8ebd21191d026202",
+    "audio": "/quiz/music/3d3e1d42ef5b3fcb.mp3",
+    "hit": false,
+    "prompt": "Quel chant de Noël reconnais-tu ?",
+    "answer": "We Wish You a Merry Christmas",
+    "others": [
+      "Jingle Bells",
+      "White Christmas",
+      "Let It Snow!"
+    ],
+    "explain": "Ce chant anglais adresse aussi des vœux pour la nouvelle année.",
+    "source": "https://fr.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas"
+  },
+  {
+    "key": "joy",
+    "replaces": "bank1000-music-6f1de8ed6e14f9f1",
+    "audio": "/quiz/music/34e7e2fbcbe22dc2.mp3",
+    "hit": false,
+    "prompt": "Quel air de Beethoven est devenu l’hymne européen ?",
+    "answer": "L’Ode à la joie",
+    "others": [
+      "La Lettre à Élise",
+      "La Sonate au clair de lune",
+      "La Marche turque"
+    ],
+    "explain": "Ce thème vient du dernier mouvement de la Neuvième Symphonie.",
+    "source": "https://european-union.europa.eu/principles-countries-history/symbols/european-anthem_fr"
+  },
+  {
+    "key": "sailor",
+    "replaces": "bank1000-music-08791efe4c7f6d5b",
+    "audio": "/quiz/music/8610d510b1baf5c5.mp3",
+    "hit": false,
+    "prompt": "Quel chant de marin anglais reconnais-tu ?",
+    "answer": "Drunken Sailor",
+    "others": [
+      "Wellerman",
+      "Santiano",
+      "Roll the Old Chariot"
+    ],
+    "explain": "Le refrain de Drunken Sailor servait à synchroniser les efforts de l’équipage.",
+    "source": "https://en.wikipedia.org/wiki/Drunken_Sailor"
+  },
+  {
+    "key": "prelude",
+    "replaces": "bank1000-music-09e5cf611fa2661f",
+    "audio": "/quiz/music/bd0e1922d52bf42e.mp3",
+    "hit": true,
+    "prompt": "Quel titre de Suprême NTM reprend ce piano de Chopin ?",
+    "answer": "That’s My People",
+    "others": [
+      "Seine-Saint-Denis Style",
+      "Ma Benz",
+      "Laisse pas traîner ton fils"
+    ],
+    "explain": "On retrouve le Prélude en mi mineur de Chopin sous la voix de Kool Shen.",
+    "source": "https://www.radioclassique.fr/classique/insolite/musique-classique-decouvrez-quels-celebres-morceaux-ont-inspire-le-rap/"
+  },
+  {
+    "key": "cancan",
+    "replaces": "bank1000-music-00473812e63616bd",
+    "audio": "/quiz/music/5625c674bf1efa85.mp3",
+    "hit": false,
+    "prompt": "Quelle danse de cabaret associe-t-on à cet air ?",
+    "answer": "Le french cancan",
+    "others": [
+      "Le charleston",
+      "Le tango",
+      "La java"
+    ],
+    "explain": "Le célèbre Galop infernal vient d’Orphée aux Enfers, de Jacques Offenbach.",
+    "source": "https://fr.wikipedia.org/wiki/French_cancan"
+  },
+  {
+    "key": "turque",
+    "replaces": "bank1000-music-0007cf3e0e7ad29a",
+    "audio": "/quiz/music/28595ff415fd5c4f.mp3",
+    "hit": false,
+    "prompt": "Quel morceau de Mozart reconnais-tu au piano ?",
+    "answer": "La Marche turque",
+    "others": [
+      "Une petite musique de nuit",
+      "La Flûte enchantée",
+      "Les Noces de Figaro"
+    ],
+    "explain": "Le rondo Alla turca termine la Sonate pour piano nº 11.",
+    "source": "https://fr.wikipedia.org/wiki/Marche_turque_(Mozart)"
+  },
+  {
+    "key": "cygnes",
+    "replaces": "bank1000-music-01aa2a28c5cec229",
+    "audio": "/quiz/music/7487b9e3bcb9629d.mp3",
+    "hit": false,
+    "prompt": "Quel ballet de Tchaïkovski reconnais-tu ?",
+    "answer": "Le Lac des cygnes",
+    "others": [
+      "Casse-Noisette",
+      "La Belle au bois dormant",
+      "Roméo et Juliette"
+    ],
+    "explain": "Le hautbois annonce le thème des cygnes au bord du lac.",
+    "source": "https://fr.wikipedia.org/wiki/Le_Lac_des_cygnes"
+  },
+  {
+    "key": "printemps",
+    "replaces": "bank1000-music-03fa471bec89f0e8",
+    "audio": "/quiz/music/2608bdc71582fbfb.mp3",
+    "hit": false,
+    "prompt": "Quelle saison de Vivaldi commence ainsi ?",
+    "answer": "Le Printemps",
+    "others": [
+      "L’Été",
+      "L’Automne",
+      "L’Hiver"
+    ],
+    "explain": "Les violons ouvrent le premier des quatre concertos.",
+    "source": "https://fr.wikipedia.org/wiki/Les_Quatre_Saisons"
+  },
+  {
+    "key": "nachtmusik",
+    "replaces": "bank1000-music-04a79746e7e722cc",
+    "audio": "/quiz/music/25b7ce9a34722ee4.mp3",
+    "hit": false,
+    "prompt": "Quelle sérénade de Mozart commence par ce motif ?",
+    "answer": "Une petite musique de nuit",
+    "others": [
+      "La Marche turque",
+      "Le Beau Danube bleu",
+      "La Truite"
+    ],
+    "explain": "La sérénade en sol majeur porte le titre allemand Eine kleine Nachtmusik.",
+    "source": "https://fr.wikipedia.org/wiki/Une_petite_musique_de_nuit"
+  },
+  {
+    "key": "dragee",
+    "replaces": "bank1000-music-0621b0db97475a2e",
+    "audio": "/quiz/music/15f026106764186c.mp3",
+    "hit": false,
+    "prompt": "Dans quel ballet entend-on cette petite danse au célesta ?",
+    "answer": "Casse-Noisette",
+    "others": [
+      "Le Lac des cygnes",
+      "Giselle",
+      "Coppélia"
+    ],
+    "explain": "La fée Dragée danse au son du célesta dans le second acte.",
+    "source": "https://fr.wikipedia.org/wiki/Danse_de_la_f%C3%A9e_Drag%C3%A9e"
+  },
+  {
+    "key": "danube",
+    "replaces": "bank1000-music-079bda57c855ab0d",
+    "audio": "/quiz/music/b5dc954963dfdf43.mp3",
+    "hit": false,
+    "prompt": "Quelle valse accompagne les vaisseaux de 2001, l’Odyssée de l’espace ?",
+    "answer": "Le Beau Danube bleu",
+    "others": [
+      "La Valse des fleurs",
+      "La Valse de l’empereur",
+      "La Valse des patineurs"
+    ],
+    "explain": "Stanley Kubrick a choisi cette valse de Johann Strauss fils pour le ballet spatial.",
+    "source": "https://fr.wikipedia.org/wiki/Le_Beau_Danube_bleu"
+  },
+  {
+    "key": "entertainer",
+    "replaces": "bank1000-music-0943eb88d7de975d",
+    "audio": "/quiz/music/d0223eaac6c2e826.mp3",
+    "hit": false,
+    "prompt": "Quel ragtime de Scott Joplin reconnais-tu ?",
+    "answer": "The Entertainer",
+    "others": [
+      "Maple Leaf Rag",
+      "The Easy Winners",
+      "The Cascades"
+    ],
+    "explain": "Le film L’Arnaque a popularisé cet air de piano.",
+    "source": "https://fr.wikipedia.org/wiki/The_Entertainer_(ragtime)"
+  }
+]

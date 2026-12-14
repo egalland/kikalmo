@@ -1,3 +1,17 @@
+QUIZKALMO — Blind test de décembre 2026
+
+Les 30 extraits sont des interprétations instrumentales réalisées pour Kikalmo.
+Pour retrouver un tube, on écoute la mélodie source indiquée dans la correction.
+Aucun enregistrement des artistes cités dans les questions n’est diffusé ici.
+
+Partitions et arrangements dans data/quiz-scores.json, rendu par
+scripts/render-blind-test.py avec FluidSynth et la banque TimGM6mb
+de Tim Brechbill et David Bolton (GPL-2.0).
+https://packages.debian.org/stable/timgm6mb-soundfont
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Anciens extraits conservés pour les parties déjà lancées
+
 Enregistrements de Kevin MacLeod (incompetech.com) sous licence Creative Commons
 Attribution 4.0 International : https://creativecommons.org/licenses/by/4.0/
 

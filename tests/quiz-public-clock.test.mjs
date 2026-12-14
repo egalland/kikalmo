@@ -122,3 +122,26 @@ for(const index of christmas){
 const capra=QUESTIONS.find(q=>q.theme==='noel'&&q.answer==='La vie est belle');
 assert.match(capra.illustration.page,/1946|Wonderful_Life/);
 console.log('Verified source, local fallback and reveal-only visibility for all 306 seasonal questions.');
+
+// A song title can be the only single-word answer among four choices.
+const listening=QUESTIONS.flatMap(({quiz,archived},i)=>!archived&&quiz?.family?.startsWith('recording:')?[i]:[]);
+assert.equal(listening.length,30);
+for(const index of listening){
+ const {answer,quiz}=QUESTIONS[index];
+ const s={...fresh(),game:'blind',phase:'countdown',deadline:500,deck:[index],players:[{id:'p',seen:500,score:0,solved:false,gain:0,tries:0}]};
+ advance(s,500);
+ const before=view(s,'p',600);
+ assert.equal(before.roundDurationMs,25000);
+ assert.equal(before.question.words,0);
+ assert.equal(before.question.answer,undefined);
+ assert.equal(before.question.quiz.audio,quiz.audio);
+ assert.equal(before.question.quiz.explain,undefined);
+ assert.equal(before.question.quiz.sources,undefined);
+ assert.ok(before.question.quiz.options.includes(answer));
+ assert.equal(before.question.quiz.id,'blind-1');
+ const after=view({...s,phase:'reveal'},'p',25500);
+ assert.equal(after.question.answer,answer);
+ assert.equal(after.question.quiz.explain,quiz.explain);
+ assert.deepEqual(after.question.quiz.sources,quiz.sources);
+}
+console.log('Verified 30 local instrumentals in the published catalogue with timing, choices and reveal-only credits.');

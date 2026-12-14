@@ -1,0 +1,236 @@
+[
+  {
+    "replaces": "bank1000-music-32546daa636476be",
+    "key": "orelsan-quete",
+    "prompt": "Dans quel clip Orelsan raconte-t-il sa vie avec des figurines en pâte à modeler ?",
+    "answer": "La Quête",
+    "others": [
+      "Basique",
+      "Tout va bien",
+      "La Terre est ronde"
+    ],
+    "explain": "À chaque refrain, Orelsan déplace les figurines pour passer à une autre époque.",
+    "source": "https://generations.fr/video/clip/66924/orelsan-lance-la-quete"
+  },
+  {
+    "replaces": "bank1000-music-f605c533df31c600",
+    "key": "indochine-aventurier",
+    "prompt": "Dans quel tube d’Indochine Bob Morane affronte-t-il l’Ombre Jaune ?",
+    "answer": "L’Aventurier",
+    "others": [
+      "Canary Bay",
+      "Trois nuits par semaine",
+      "J’ai demandé à la lune"
+    ],
+    "explain": "Indochine a sorti ce titre en 45 tours en 1983.",
+    "source": "https://indo.fr/albums/laventurier-single/"
+  },
+  {
+    "replaces": "bank1000-music-598361dd88fef34a",
+    "key": "angele-balance",
+    "prompt": "Dans quel clip Angèle donne-t-elle un cours contre le sexisme à Pierre Niney ?",
+    "answer": "Balance ton quoi",
+    "others": [
+      "Bruxelles je t’aime",
+      "Tout oublier",
+      "Ta reine"
+    ],
+    "explain": "Le cours se déroule dans une école fictive, l’Anti-Sexism Academy.",
+    "source": "https://www.tf1info.fr/culture/video-angele-fait-le-proces-du-sexisme-et-place-pierre-niney-sur-le-banc-des-accuses-dans-son-clip-balance-ton-quoi-2118598.html"
+  },
+  {
+    "replaces": "bank1000-music-8176669dc97ccf41",
+    "key": "louane-maman",
+    "prompt": "Quel titre de Louane à l’Eurovision 2025 se termine par la voix de sa fille ?",
+    "answer": "Maman",
+    "others": [
+      "Jour 1",
+      "Avenir",
+      "Si t’étais là"
+    ],
+    "explain": "Louane y rend hommage à sa propre mère.",
+    "source": "https://www.eurovision.com/stories/frances-true-love-its-louane-they-call-maman/"
+  },
+  {
+    "replaces": "bank1000-music-f8576ae23fe33e64",
+    "key": "stromae-papaoutai",
+    "prompt": "Dans quel clip Stromae joue-t-il un père figé comme un mannequin ?",
+    "answer": "Papaoutai",
+    "others": [
+      "Formidable",
+      "Tous les mêmes",
+      "Santé"
+    ],
+    "explain": "Le mannequin symbolise l’absence du père.",
+    "source": "https://pitchfork.com/news/stromae-breaks-down-his-music-videos-watch/"
+  },
+  {
+    "replaces": "bank1000-music-353016bda64154fc",
+    "key": "celine-titanic",
+    "prompt": "Quelle chanson de Céline Dion accompagne le générique de fin de Titanic ?",
+    "answer": "My Heart Will Go On",
+    "others": [
+      "The Power of Love",
+      "All by Myself",
+      "Because You Loved Me"
+    ],
+    "explain": "James Horner et Will Jennings ont reçu l’Oscar de la chanson originale en 1998.",
+    "source": "https://www.oscars.org/oscars/ceremonies/1998"
+  },
+  {
+    "replaces": "bank1000-music-a6865a7380e57fdb",
+    "key": "goldman-vie",
+    "prompt": "Quel titre de Jean-Jacques Goldman réunit un cordonnier, un professeur et un saxophoniste ?",
+    "answer": "Il changeait la vie",
+    "others": [
+      "Envole-moi",
+      "Je marche seul",
+      "Quand la musique est bonne"
+    ],
+    "explain": "Ces trois portraits figurent sur l’album Entre gris clair et gris foncé.",
+    "source": "https://jjgoldman.net/jean-jacques-goldman/chansons/il-changeait-la-vie/"
+  },
+  {
+    "replaces": "bank1000-music-e56ce9545522f3b7",
+    "key": "iam-mia",
+    "prompt": "Dans quel tube IAM se moque-t-il des soirées en boîte à Marseille dans les années 80 ?",
+    "answer": "Je danse le Mia",
+    "others": [
+      "Petit frère",
+      "Demain, c’est loin",
+      "L’Empire du côté obscur"
+    ],
+    "explain": "On y entend un extrait de Give Me the Night de George Benson.",
+    "source": "https://www.rtl.fr/culture/musique/je-danse-le-mia-pourquoi-iam-a-eu-tant-de-mal-avec-son-plus-grand-tube-7800823777"
+  },
+  {
+    "replaces": "bank1000-music-319a8fefdd32540d",
+    "key": "daft-punk-around",
+    "prompt": "Dans quel clip de Daft Punk des robots, des squelettes et des momies dansent-ils ensemble ?",
+    "answer": "Around the World",
+    "others": [
+      "Get Lucky",
+      "Da Funk",
+      "Harder, Better, Faster, Stronger"
+    ],
+    "explain": "Michel Gondry associe chaque groupe de danseurs à une piste sonore.",
+    "source": "https://fr.wikipedia.org/wiki/Around_the_World_%28chanson_de_Daft_Punk%29"
+  },
+  {
+    "replaces": "bank1000-music-a81d193ca9690f55",
+    "key": "bigflo-oli-dommage",
+    "prompt": "Quel titre de Bigflo & Oli raconte les histoires de Louis, Yasmine, Diego et Pauline ?",
+    "answer": "Dommage",
+    "others": [
+      "Sur la lune",
+      "Plus tard",
+      "Coup de vieux"
+    ],
+    "explain": "Chaque couplet suit un personnage différent. Yasmine rêvait de chanter.",
+    "source": "https://www.magnumlaradio.com/infos/bigflo-oli-dommage/31238"
+  },
+  {
+    "replaces": "bank1000-music-942af1fa0e5c0928",
+    "key": "mylene-libertine",
+    "prompt": "Quel clip de Mylène Farmer s’ouvre sur un duel en costumes du XVIIIe siècle ?",
+    "answer": "Libertine",
+    "others": [
+      "Sans contrefaçon",
+      "California",
+      "C’est une belle journée"
+    ],
+    "explain": "Laurent Boutonnat s’est inspiré du film Les Duellistes pour cette scène.",
+    "source": "https://fr.wikipedia.org/wiki/Libertine_%28chanson%29"
+  },
+  {
+    "replaces": "bank1000-music-9aeea1c6096015c5",
+    "key": "eminem-lose",
+    "prompt": "Quel morceau d’Eminem a remporté un Oscar pour le film 8 Mile ?",
+    "answer": "Lose Yourself",
+    "others": [
+      "Stan",
+      "Without Me",
+      "The Real Slim Shady"
+    ],
+    "explain": "Eminem a composé le titre avec Jeff Bass et Luis Resto.",
+    "source": "https://www.oscars.org/oscars/ceremonies/2003"
+  },
+  {
+    "replaces": "bank1000-music-6f4091252eb3a45c",
+    "key": "abba-waterloo",
+    "prompt": "Avec quel tube ABBA a-t-il remporté l’Eurovision à Brighton en 1974 ?",
+    "answer": "Waterloo",
+    "others": [
+      "Dancing Queen",
+      "Mamma Mia",
+      "Fernando"
+    ],
+    "explain": "Le groupe suédois a gagné avec 24 points.",
+    "source": "https://www.eurovision.com/eurovision-song-contest/brighton-1974/brighton-1974-final/"
+  },
+  {
+    "replaces": "bank1000-music-b3a747b76a6248a1",
+    "key": "queen-rock",
+    "prompt": "Deux coups de pied au sol, puis un claquement de mains. Quel tube de Queen commence ainsi ?",
+    "answer": "We Will Rock You",
+    "others": [
+      "We Are the Champions",
+      "Don’t Stop Me Now",
+      "Another One Bites the Dust"
+    ],
+    "explain": "Brian May a imaginé ce rythme pour faire participer le public.",
+    "source": "https://www.queenonline.com/news/watch-queen-the-greatest-live-we-will-rock-you-episode-44"
+  },
+  {
+    "replaces": "bank1000-music-355b6792beb9c71e",
+    "key": "rihanna-umbrella",
+    "prompt": "Sur quel tube de Rihanna sorti en 2007 Jay-Z assure-t-il l’intro rap ?",
+    "answer": "Umbrella",
+    "others": [
+      "Disturbia",
+      "Don’t Stop the Music",
+      "Only Girl (In the World)"
+    ],
+    "explain": "Ce single a lancé l’album Good Girl Gone Bad.",
+    "source": "https://www.universalmusic.fr/artistes/30023286567"
+  },
+  {
+    "replaces": "bank1000-music-e528f6755a05e422",
+    "key": "nirvana-heart",
+    "prompt": "Dans quel clip de Nirvana voit-on un champ de coquelicots et un homme en bonnet de Noël ?",
+    "answer": "Heart-Shaped Box",
+    "others": [
+      "Come as You Are",
+      "Lithium",
+      "In Bloom"
+    ],
+    "explain": "Anton Corbijn a réalisé le clip de ce premier single d’In Utero.",
+    "source": "https://www.kerrang.com/nirvanas-10-best-videos-ranked-in-order-of-greatness"
+  },
+  {
+    "replaces": "bank1000-music-6523fc3cbd421119",
+    "key": "jackson-thriller",
+    "prompt": "Dans quel clip Michael Jackson mène-t-il une chorégraphie de zombies ?",
+    "answer": "Thriller",
+    "others": [
+      "Beat It",
+      "Bad",
+      "Black or White"
+    ],
+    "explain": "John Landis a réalisé ce court métrage en 1983.",
+    "source": "https://www.theguardian.com/music/2013/nov/21/michael-jackson-thriller-changed-music-videos"
+  },
+  {
+    "replaces": "bank1000-music-380c85536012f743",
+    "key": "adele-skyfall",
+    "prompt": "Quel titre d’Adele porte le nom d’un film de James Bond avec Daniel Craig ?",
+    "answer": "Skyfall",
+    "others": [
+      "Hello",
+      "Someone Like You",
+      "Set Fire to the Rain"
+    ],
+    "explain": "Cette chanson a remporté un Oscar en 2013.",
+    "source": "https://www.oscars.org/oscars/ceremonies/2013"
+  }
+]

@@ -73,9 +73,13 @@ La nouvelle banque audio est produite par `renderEmoteSamples` : dix effets PCM 
 
 Le sélecteur et les réactions reçues utilisent `AvatarEmote`, qui transmet l’avatar complet de l’émetteur au même composant `Avatar`. La forme de tête, la couleur, la coiffure, les vêtements et les accessoires sont conservés ; les poses d’yeux et de bouche viennent des sprites existants. Une petite pastille de sens (HA !, ?, COIN !, etc.) accompagne l’expression. Les aperçus du sélecteur sont fixes, les réactions utilisent l’animation dessinée existante et respectent le mouvement réduit. Le lecteur d’écran reçoit un libellé français avec le nom de l’émetteur. Les réactions expirent aussi dans l’affichage local, sans attendre une réponse serveur supplémentaire.
 
-Les dix effets de `public/audio/slapstick-v1/` sont exactement les segments PCM de l’audition approuvée `04-cartoon-slapstick.mp3` (master WAV de la même audition). Le manifeste `data/slapstick-audio.json` conserve les empreintes SHA-256 des segments approuvés. Le test les compare aux fichiers servis. `scripts/generate-slapstick.py` contient la synthèse d’origine (sifflet glissant, ressort, percussions, trombone et klaxon) et régénère les fichiers sans dépendance audio externe.
+Les dix effets de `public/audio/slapstick-v1/` sont exactement les segments PCM de l’audition approuvée `04-cartoon-slapstick.mp3` (master WAV de la même audition). Le manifeste `data/slapstick-audio.json` conserve les empreintes SHA-256 des segments approuvés. `scripts/generate-slapstick.py` contient la synthèse d’origine (sifflet glissant, ressort, percussions, trombone et klaxon) et régénère les fichiers sans dépendance audio externe.
 
 Les buffers sont préchargés lors d’un geste utilisateur, décodés et réutilisés par contexte Web Audio. Trois sons maximum se superposent ; le bouton muet et un changement de session annulent les lectures encore en attente. Un chargement échoué peut être retenté. Le composant de réaction est testé avec trois identités et dix émotes, y compris l’utilisation de l’avatar distant plutôt que du profil local.
+
+## Réactions des salons — 14 décembre 2026
+
+Les dix effets de `public/audio/slapstick-v2/` remplacent la première sélection. Le script `python scripts/generate-reactions.py` synthétise chaque geste en mono à 24 kHz avec NumPy, SciPy et FFmpeg. Les sons durent moins d’une seconde et visent −19,5 LUFS. Pendant une question musicale, le gain passe de 0,45 à 0,14. Un fondu de 15 ms accompagne la coupure du son ou le remplacement de la réaction la plus ancienne.
 
 ## Assemblage v2 — correction complète des morphologies
 
