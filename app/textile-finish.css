@@ -1,6 +1,6 @@
 /* Felt for reading surfaces, visible jersey and contrasting thread at the edges. */
 body.textile-ui {
- --jersey:url('/seasonal/advent-knit-lining.webp');
+ --jersey:url('/textile-small/maille.webp');
  --felt-wash:linear-gradient(#fffdf1e8,#fff9ece8),var(--wool-fibre) 0 0/190px;
  --seam:#ae997373;
  --daily-band:linear-gradient(112deg,#40244dc7,#74457ab5),var(--jersey) center/190px #673c6d;
@@ -21,7 +21,7 @@ html[data-theme=dark] body.textile-ui {
 /* Use the site's own crochet artwork, including the purple book and hourglass. */
 .daily-book,.daily-hourglass,.daily-cup {
  display:inline-block; flex:none; width:var(--art,36px); aspect-ratio:1;
- background:url('/branding/textile/badges-mot-du-jour-long.webp') 100% 0/400% 400% no-repeat;
+ background:url('/textile-small/mot-du-jour.webp') 100% 0/400% 400% no-repeat;
  filter:drop-shadow(0 2px 2px #140b2540); pointer-events:none;
 }
 .daily-hourglass {--art:29px;background-position:100% 33.333%}
@@ -210,13 +210,13 @@ html body.textile-ui .daily-dialog .daily-masked {
  html[data-theme=dark] body.textile-ui .site-bar.site-bar {
   background-image:linear-gradient(#132320f2,#132320f2),var(--wool-fibre);
  }
- body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode button[aria-pressed=true],
+ body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode a[aria-current=page],
   .showcase-modes button[aria-pressed=true],.shop-currency-choice:has(:checked),
   .messenger-tabs button[aria-pressed=true],.profile-actions .friend-invite,
   .daily-form .primary,.report-send,.messenger-trigger):not(:focus-visible) {
   outline:1px dashed #f6e1aa94; outline-offset:-4px;
  }
- html[data-theme=dark] body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode button[aria-pressed=true],
+ html[data-theme=dark] body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode a[aria-current=page],
   .showcase-modes button[aria-pressed=true],.shop-currency-choice:has(:checked),
   .messenger-tabs button[aria-pressed=true],.profile-actions .friend-invite,
   .daily-form .primary,.report-send,.messenger-trigger):not(:focus-visible) {outline-color:#33574175}

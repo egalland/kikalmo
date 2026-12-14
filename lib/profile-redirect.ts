@@ -2,7 +2,7 @@ import {sessionToken} from './account-identity';
 import {CURRENT_ORIGIN, LEGACY_ORIGIN, LEGACY_RETURN, legacyReturnPath} from './profile-transfer';
 
 // Never redirect the transfer itself, admin pages, assets or API traffic.
-const playerPage = /^\/(?:(?:quiz|avent|boutique|cadeau|compte|confidentialite|historique|mentions-legales|notifications|profil|regles-du-jeu|statistiques)\/?)?$/;
+const playerPage = /^\/(?:(?:(?:quiz|salons)\/[a-z0-9-]+|quiz|mot-du-jour|avent|boutique|cadeau|compte|confidentialite|historique|mentions-legales|notifications|profil|regles-du-jeu|statistiques)\/?)?$/;
 const checkpoint = '/retour-kikalmo/';
 const lifetime = 30_000;
 const utf8 = new TextEncoder();

@@ -160,7 +160,7 @@ test('history retries failed requests, shows empty results and opens word and qu
 });
 
 test('live question reports keep their original subject and draft through reveal, later rounds and restart', async () => {
-  const page = readFileSync('app/page.tsx','utf8');
+  const page = readFileSync('app/GameHome.tsx','utf8');
   const arenaHeader = page.slice(page.indexOf('<div className="arena-top">'),page.indexOf('<CountdownBar clock='));
   assert.match(arenaHeader, /<ReportControl compact room=\{room\}/, 'The same live control stays in the room header across phases');
   assert.doesNotMatch(arenaHeader, /<ReportControl[^>]*\bkey=/);

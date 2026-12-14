@@ -1,0 +1,18 @@
+.daily-page {
+  width: min(100%, 55rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(.75rem, 4vw, 2rem);
+}
+main.daily-page.lobby-home .lobby-toolbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title help" "intro intro" "shortcuts shortcuts";
+}
+.daily-page .lobby-toolbar > p { grid-area: intro; margin: 0; }
+.daily-page .lobby-shortcuts > .daily-shortcut { width: 100%; }
+.daily-archive.guide-page { width: 100%; padding: 0; overflow-wrap: anywhere; }
+.daily-archive .guide-mode { padding-block: .4rem; background: var(--felt-wash); border-top-style: solid; }
+.daily-archive details details { padding-block: .35rem; }
+.daily-archive summary > span { color: var(--daily-ink); }
+.daily-archive small { display: block; font-size: .9rem; font-weight: 500; margin: .15rem 0 .4rem; }
+.daily-archive p { margin-bottom: .35rem; }
+.daily-archive a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }

@@ -1,5 +1,5 @@
 import ts from 'typescript';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const source=readFileSync('app/page.tsx','utf8'),start=source.indexOf('async function call('),end=source.indexOf('async function join(',start);
+const source=readFileSync('app/GameHome.tsx','utf8'),start=source.indexOf('async function call('),end=source.indexOf('async function join(',start);
 const js=ts.transpileModule(source.slice(start,end),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText.trim();
 const active={current:'new-room'},messages={current:'keep'},countdown={current:'keep'},changes=[];
 const create=new Function('fetch','active','lastMessage','countdown','setRoom','setS','return ('+js+');');

@@ -24,3 +24,18 @@ export const CHRISTMAS_ROOMS = [
 export const isChristmasRoom=(id:string)=>id==='noel'||id==='quiz-noel';
 THEMES.splice(1,0,CHRISTMAS_ROOMS[0]);
 THEMES.splice(THEMES.findIndex(room=>room.id==='quiz-general-rebus')+1,0,CHRISTMAS_ROOMS[1]);
+
+// Stable public addresses. Invitations still use the live ?room= ID.
+const slugs:Record<string,string>={
+ general:'generaliste', 'general-qcm':'qcm', 'general-rebus':'rebus',
+ cinema:'cinema', people:'personnalites', world:'voyage-et-lieux', animals:'animaux',
+ videogames:'jeux-video', series:'series-et-dessins-animes', food:'cuisine',
+ music:'musique', characters:'personnages-cultes', expressions:'expressions-francaises',
+ objects:'objets-du-quotidien', myths:'mythes-et-legendes', science:'sciences-et-nature',
+};
+export function roomPath(id:string) {
+ const quiz=id.startsWith('quiz-');
+ const slug=slugs[id.replace(/^quiz-/,'')];
+ return slug ? (quiz?'/quiz/':'/salons/')+slug : undefined;
+}
+export const publicRooms=THEMES.filter(t=>!isChristmasRoom(t.id)&&roomPath(t.id));

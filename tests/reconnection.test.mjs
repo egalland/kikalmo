@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import ts from 'typescript';
-const source=readFileSync('app/page.tsx','utf8').replaceAll('\r\n','\n'),start=source.indexOf("useEffect(()=>{\n if(!room)return;"),end=source.indexOf("\nuseEffect(",start+1);
+const source=readFileSync('app/GameHome.tsx','utf8').replaceAll('\r\n','\n'),start=source.indexOf("useEffect(()=>{\n if(!room)return;"),end=source.indexOf("\nuseEffect(",start+1);
 assert.ok(start>=0&&end>start,'Find the room synchronization effect');
 const js=ts.transpileModule(source.slice(start,end),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 let cleanup;const states=[],received=[],actions=[],intervals=[],events=new Map(),room='cinema',session={current:1},active={current:room},profile={current:{name:'Test',avatar:{}}},latest={current:9};let replies=[{revision:10}],nowOnline=true;

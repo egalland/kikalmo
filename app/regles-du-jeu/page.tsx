@@ -1,15 +1,16 @@
 import {Gamepad2, Sparkles, WholeWord} from 'lucide-react';
 import SiteHeader from '../components/SiteHeader';
-import { GAME_FAQ, publicMetadata, SITE_ORIGIN, SITE_DESCRIPTION } from '../../lib/seo';
-import { THEMES, QUIZ_THEMES, isChristmasRoom } from '../../lib/themes';
+import { GAME_FAQ, publicMetadata } from '../../lib/seo';
+import {RulesSchema} from '../components/SearchSchema';
+import { publicRooms, roomPath } from '../../lib/themes';
 export const metadata = publicMetadata('Règles du jeu · Kikalmo', 'Comment jouer à Kikalmo, à QUIZKALMO et au Mot du jour, inviter des amis et gagner des points.', '/regles-du-jeu');
-const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', '@id': `${SITE_ORIGIN}/#jeu`, name: 'Kikalmo', url: SITE_ORIGIN, description: SITE_DESCRIPTION, inLanguage: 'fr', genre: ['Jeu de mots', 'Culture générale'], gamePlatform: 'Navigateur web', playMode: ['SinglePlayer', 'MultiPlayer'], isAccessibleForFree: true };
+
 
 function Rooms({quiz=false}:{quiz?:boolean}) {
- const themes=quiz?QUIZ_THEMES:THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!isChristmasRoom(theme.id));
+ const themes=publicRooms.filter(theme=>theme.id.startsWith('quiz-')===quiz);
  return <ul className="guide-themes" aria-label={quiz?'Salons QUIZKALMO':'Salons Kikalmo'}>
   {themes.map(theme=><li key={theme.id}>
-   <a href={`${quiz?'/quiz':'/'}?room=${theme.id}`}>{theme.label}</a>
+   <a href={roomPath(theme.id)}>{theme.label}</a>
   </li>)}
  </ul>;
 }
@@ -48,7 +49,7 @@ export default function Rules() {
      <p>Le score le plus bas gagne. En cas d’égalité, le plus petit nombre d’essais l’emporte, puis la première bonne réponse.</p>
      <p>Les trois premiers gagnent 5, 3 et 2 étoiles. Les autres joueurs qui ont proposé une réponse en reçoivent une.</p>
     </details>
-    <a className="guide-daily" href="/#mot-du-jour">Accéder au Mot du jour</a>
+    <a className="guide-daily" href="/mot-du-jour">Accéder au Mot du jour</a>
    </section>
    <section className="guide-help" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions fréquentes</h2>
@@ -64,7 +65,7 @@ export default function Rules() {
     <a href="/confidentialite">Confidentialité</a>
     <a href="/mentions-legales">Mentions légales</a>
    </nav>
-   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+   <RulesSchema/>
   </main>
  </>;
 }

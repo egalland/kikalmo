@@ -45,7 +45,7 @@ assert.ok(card.includes('role="status"'));assert.ok(card.includes('aria-atomic="
 console.log('Passed: AZERTY and digits, cursor edits, selected retries, erase/space/limits, explicit verdicts, accessible feedback, rendered keyboard and native fallback.');
 
 // Exercise the real room submit handler: polling must not erase verdicts or replay old ones.
-const home=readFileSync('app/page.tsx','utf8');
+const home=readFileSync('app/GameHome.tsx','utf8');
 const handler=home.slice(home.indexOf('async function converse('),home.indexOf('async function leave('));
 const names=['quizMode','setQuizVerdict','answerCue','answerFeedback','answer','snapshot','sendLock','setSending','lastMessage','setVerdict','setError','input','session','call','room','receive','setAnswer','setFeedback','setBurst'];
 const make=new Function('ctx',compile('const {'+names.join(',')+'}=ctx;'+handler+';return converse;'));

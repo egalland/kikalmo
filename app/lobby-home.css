@@ -101,7 +101,7 @@ body.textile-ui .lobby-toolbar .lobby-help:hover { background-color: #e9f0eb; }
  border-radius: 13px;
  background: #ffffff9c;
 }
-body.textile-ui .lobby-toolbar :is(.lobby-mode button, .lobby-shortcut, .lobby-help) {
+body.textile-ui .lobby-toolbar :is(.lobby-mode a, .lobby-shortcut, .lobby-help) {
  display: inline-flex;
  justify-content: center;
  align-items: center;
@@ -130,18 +130,18 @@ body.textile-ui .lobby-toolbar :is(a, button):focus-visible {
 }
 .lobby-toolbar :is(svg, .wool-token) { flex-shrink: 0; }
 .lobby-help { grid-area: help; }
-body.textile-ui .lobby-toolbar .lobby-mode button {
+body.textile-ui .lobby-toolbar .lobby-mode a {
  border-radius: 10px;
  background-color: transparent;
  border-color: transparent;
  padding-inline: 5px;
 }
-body.textile-ui .lobby-toolbar .lobby-mode button[aria-pressed="true"] {
+body.textile-ui .lobby-toolbar .lobby-mode a[aria-current=page] {
  background-color: #284539;
  color: #fff;
 }
-body.textile-ui .lobby-toolbar .lobby-mode[data-mode=quiz] button[aria-pressed="true"] { background-color: #514470; }
-body.textile-ui .lobby-toolbar .lobby-mode button[aria-pressed="false"]:hover { background-color: #e9eee9; }
+body.textile-ui .lobby-toolbar .lobby-mode[data-mode=quiz] a[aria-current=page] { background-color: #514470; }
+body.textile-ui .lobby-toolbar .lobby-mode a:not([aria-current]):hover { background-color: #e9eee9; }
 
 .lobby-shortcuts {
  grid-area: shortcuts;
@@ -208,12 +208,13 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut:hover { backgroun
 .textile-ui .lobby-home .available-room-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
 .textile-ui .lobby-home .active-room-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
 .textile-ui .lobby-home .lobby-room:is(.available, .occupied) {
+ text-decoration: none;
  overflow: hidden;
  cursor: pointer;
  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 .textile-ui .lobby-home .lobby-room.available { min-height: 124px; }
-.textile-ui .lobby-home .lobby-room:disabled { cursor: default; }
+.textile-ui .lobby-home .lobby-room:is(:disabled,[aria-disabled=true]) { cursor: default; opacity: .6; }
 .textile-ui .lobby-home .lobby-room[data-joining] { opacity: 1; border-color: #efd19c; }
 .textile-ui .lobby-home .room-tile-action {
  min-height: 32px;
@@ -234,15 +235,15 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut:hover { backgroun
 }
 .textile-ui .lobby-home .lobby-room-friends { overflow-wrap: anywhere; max-width: 100%; }
 .textile-ui .lobby-home .lobby-room.occupied .lobby-player-preview:empty { display: none; }
-.textile-ui .lobby-home .lobby-room:active:not(:disabled) { transform: translateY(2px); }
+.textile-ui .lobby-home .lobby-room:active:not(:disabled,[aria-disabled=true]) { transform: translateY(2px); }
 @media (hover: hover) and (pointer: fine) {
- .textile-ui .lobby-home .lobby-room:hover:not(:disabled) {
+ .textile-ui .lobby-home .lobby-room:hover:not(:disabled,[aria-disabled=true]) {
   transform: translateY(-3px);
   border-color: #ffe2ae;
   box-shadow: 0 7px 14px #30251945;
  }
- .textile-ui .lobby-home .lobby-room:hover:not(:disabled) .room-tile-action { color: #2f2631; background: #ffefcd; }
- .textile-ui .lobby-home .lobby-room:active:not(:disabled) { transform: translateY(2px); }
+ .textile-ui .lobby-home .lobby-room:hover:not(:disabled,[aria-disabled=true]) .room-tile-action { color: #2f2631; background: #ffefcd; }
+ .textile-ui .lobby-home .lobby-room:active:not(:disabled,[aria-disabled=true]) { transform: translateY(2px); }
 }
 .textile-ui .lobby-home .lobby-room :is(.room-tile-name strong, .room-tile-name small) { hyphens: none; }
 .textile-ui .lobby-home .room-tile-name strong {

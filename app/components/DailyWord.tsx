@@ -28,7 +28,7 @@ function DailyPodium({data,compact=false,inline=false}:{data:Daily|null;compact?
     {leader
      ? <Avatar value={leader.avatar} animated={false} label={leader.name}/>
      : <span className="daily-podium-placeholder" aria-hidden="true"/>}
-    <span className="daily-podium-name">
+    <span className="daily-podium-name" data-nosnippet="">
      <strong title={leader?.name}>{leader?.profileId?<ProfilePeek query={'?id='+leader.profileId} name={leader.name}>{leader.name}</ProfilePeek>:leader?.name||'Place libre'}</strong>
      {leader&&<small>{!inline&&plural(leader.tries)+' · '}{dailyFinalDuration(leader.elapsedMs)}</small>}
     </span>
@@ -67,12 +67,15 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  const retry=error&&<div className="notice error" role="alert">{error} <button type="button" className="text-button" disabled={busy} onClick={()=>retryAction.current?void post(retryAction.current,pending.current?.text):void load()}>Réessayer</button></div>;
  const chooseName=<button type="button" className="primary" onClick={chooseProfile}>Créer mon profil</button>;
  return <div id="mot-du-jour" className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
-  <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
+  <a href="/mot-du-jour" className="lobby-shortcut daily-launch" onClick={event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+   event.preventDefault();setOpen(true);
+  }} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':'Mot du jour · démarrer le chrono'}>
    <span className="daily-launch-title"><span className="daily-book" aria-hidden="true"/>Mot du jour</span>
    {data?.solved&&<Check className="daily-shortcut-check" size={16} aria-hidden="true"/>}
    <span className="daily-launch-action" aria-hidden="true">{data?.solved?'Mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
-  </button>
+  </a>
   {keyboard.mobile?<button type="button" className="lobby-shortcut daily-podium-button" onClick={()=>podiumDialog.current?.showModal()}
    aria-haspopup="dialog" aria-label="Podium du Mot du jour" title="Podium du Mot du jour">
    <span className="daily-cup" aria-hidden="true"/>
@@ -82,7 +85,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
   <dialog ref={dialog} className="daily-dialog" aria-labelledby="daily-dialog-title"
    onCancel={()=>setOpen(false)} onClose={e=>{if(!e.currentTarget.open)setOpen(false);}}
    onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
-   {open&&<div className="daily-dialog-panel">
+   {open&&<div className="daily-dialog-panel" data-nosnippet="">
     <header className="daily-dialog-heading">
      <span className="daily-book" aria-hidden="true"/><div><h2 id="daily-dialog-title">Mot du jour</h2>
       {category&&<p className="daily-dialog-category">{category}</p>}</div>

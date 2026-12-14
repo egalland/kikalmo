@@ -21,10 +21,12 @@ const policy = [
   "form-action 'self'",
 ].join('; ');
 
-function secureResponse(response: Response) {
+function secureResponse(response: Response, path?: string) {
   if (response.status === 101 || import.meta.env.DEV) return response;
   const result = new Response(response.body, response);
   result.headers.set('X-Content-Type-Options', 'nosniff');
+  if (path?.startsWith('/api/')) result.headers.set('X-Robots-Tag', 'noindex, nosnippet');
+  if (path === '/mot-du-jour' || path === '/mot-du-jour/') result.headers.set('Cache-Control', 'private, no-store');
   result.headers.set('Strict-Transport-Security', 'max-age=31536000');
   if (!result.headers.has('Referrer-Policy')) {
     result.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -64,6 +66,6 @@ export default {
         },
       };
     }
-    return secureResponse(await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx)));
+    return secureResponse(await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx)), url.pathname);
   },
 };

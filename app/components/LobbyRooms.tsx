@@ -1,10 +1,10 @@
 'use client';
-import type {CSSProperties} from 'react';
+import type {CSSProperties,ReactNode} from 'react';
 import {Play,LoaderCircle,Volume2} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import {roomBadgeMeter,type BadgeProgress} from '../../lib/player-badges';
 import type {Avatar as AvatarData} from '../../lib/profile';
-import {THEMES,isChristmasRoom} from '../../lib/themes';
+import {THEMES,isChristmasRoom,roomPath} from '../../lib/themes';
 import {roomPreview} from '../../lib/lobby.mjs';
 import Avatar from './Avatar';
 import QuizWoolArt from './QuizWoolArt';
@@ -17,14 +17,32 @@ const illustratedThemes=new Set([
  'music','characters','expressions','objects','myths',
 ]);
 
-function RoomArt({id}:{id:string}){
+function RoomLink({room,blocked,onJoin,children,className,joining}:{
+ room:Room;blocked:boolean;onJoin:(id:string)=>void;children:ReactNode;className:string;joining:boolean;
+}){
+ const {id,color}=room;
+ const href=roomPath(id);
+ const props={
+  className,style:{'--accent':color} as CSSProperties,
+  'data-seasonal':isChristmasRoom(id)||undefined,'data-room-theme':roomTheme(id),
+  'data-room-mode':id.startsWith('quiz-')?'quiz':'kikalmo','data-joining':joining||undefined,
+ };
+ if(!href)return <button type="button" {...props} disabled={blocked} onClick={()=>onJoin(id)}>{children}</button>;
+ return <a {...props} href={href} aria-disabled={blocked||undefined} onClick={event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+  event.preventDefault();
+  if(!blocked)onJoin(id);
+ }}>{children}</a>;
+}
+
+function RoomArt({id,first}:{id:string;first:boolean}){
  const theme=roomTheme(id);
  if(id==='quiz-noel')return <span className="quiz-tile-emblem"><img src={`/branding/noel/${id}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async"/></span>;
  if(id.startsWith('quiz-')){
-  return <span className="quiz-tile-emblem"><QuizWoolArt id={id}/></span>;
+  return <span className="quiz-tile-emblem"><QuizWoolArt id={id} eager={first}/></span>;
  }
  if(!illustratedThemes.has(theme))return null;
- return <img className="room-tile-art" src={`/branding/rooms/${theme}.webp`} alt="" loading="lazy" decoding="async"/>;
+ return <img className="room-tile-art" src={`/branding/rooms/${theme}.webp`} alt="" width={theme==='noel'?720:380} height={theme==='noel'?480:252} loading={first?'eager':'lazy'} decoding="async"/>;
 }
 
 function RoomName({room}:{room:Room}){
@@ -63,31 +81,31 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
   {occupied.length>0&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
    <div className="room-group-heading"><h2 id="active-rooms-title">En cours</h2></div>
    <div className="active-room-grid">
-    {occupied.map(t=>{
+    {occupied.map((t,i)=>{
      const count=t.count||0;
      const here=friends.filter(f=>f.room===t.id&&!f.hidden);
      const preview=roomPreview(t.players||[],here,Math.min(5,count)) as {id:string;name:string;avatar?:AvatarData;friend:boolean}[];
-     return <button key={t.id} className={'lobby-room occupied'+(here.length?' has-friends':'')} data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||count>=30} onClick={()=>onJoin(t.id)}>
-      <RoomArt id={t.id}/>
+     return <RoomLink key={t.id} room={t} className={'lobby-room occupied'+(here.length?' has-friends':'')} joining={joiningRoom===t.id} blocked={disabled||count>=30} onJoin={onJoin}>
+      <RoomArt id={t.id} first={i===0}/>
       <RoomName room={t}/>
       <span className="lobby-room-count">{count} joueur{count>1?'s':''}</span>
-      <span className="lobby-player-preview">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
-      {here.length>0&&<span className="lobby-room-friends">{here.length===1?here[0].name+' est ici':here.length+' amis ici'}</span>}
+      <span className="lobby-player-preview" data-nosnippet="">{preview.map(p=><span key={p.id} className={p.friend?'is-friend':''} title={p.name+(p.friend?' · ami':'')}><Avatar value={p.avatar} animated={false} label={p.name+(p.friend?' · ami':'')}/>{p.friend&&<i aria-hidden="true">♥</i>}</span>)}{count>preview.length&&<b className="lobby-more-players">+{count-preview.length}</b>}</span>
+      {here.length>0&&<span className="lobby-room-friends" data-nosnippet="">{here.length===1?here[0].name+' est ici':here.length+' amis ici'}</span>}
       <RoomAction waiting={joiningRoom===t.id} label={count>=30?'Salon complet':'Rejoindre'}/>
       <RoomMeter progress={byRoom.get(t.id)}/>
-     </button>;
+     </RoomLink>;
     })}
    </div>
   </section>}
   {available.length>0&&<div className="room-group available-room-group">
    {occupied.length>0&&<div className="room-group-heading"><h2>Salons libres</h2></div>}
    <div className="available-room-grid">
-    {available.map(t=><button key={t.id} className="lobby-room available" data-seasonal={isChristmasRoom(t.id)||undefined} data-room-theme={roomTheme(t.id)} data-room-mode={t.id.startsWith('quiz-')?'quiz':'kikalmo'} data-joining={joiningRoom===t.id||undefined} style={{'--accent':t.color} as CSSProperties} disabled={disabled||!loaded} onClick={()=>onJoin(t.id)}>
-     <RoomArt id={t.id}/>
+    {available.map((t,i)=><RoomLink key={t.id} room={t} className="lobby-room available" joining={joiningRoom===t.id} blocked={disabled||!loaded} onJoin={onJoin}>
+     <RoomArt id={t.id} first={!occupied.length&&i===0}/>
      <RoomName room={t}/>
      <RoomAction waiting={joiningRoom===t.id} label={t.resumable?'Reprendre':undefined}/>
      <RoomMeter progress={byRoom.get(t.id)}/>
-    </button>)}
+    </RoomLink>)}
    </div>
   </div>}
  </div>;

@@ -31,7 +31,7 @@ try{
  assert.ok(items.some(n=>n.props.href==='mailto:contact@kikalmo.fr'&&text(n)==='Contact'));
  assert.ok(items.some(n=>n.props.href==='/regles-du-jeu'));
  assert.ok(items.every(n=>n.props.href!=='/admin'));
- assert.doesNotMatch(readFileSync('app/page.tsx','utf8'),/href="\/admin"|className="site-footer"|<PrivacyCard/);
+ assert.doesNotMatch(readFileSync('app/GameHome.tsx','utf8'),/href="\/admin"|className="site-footer"|<PrivacyCard/);
  assert.ok(readFileSync('app/admin/page.tsx','utf8').includes('/api/admin/auth'));
  f.button('Confidentialité et cookies').props.onClick();f.render();assert.equal(f.dialog.open,true);const onClose=f.find(n=>n.type==='dialog').props.onClose;
  onClose();f.render();assert.equal(f.dialog.open,true,'A queued close event must not dismiss a currently open dialog');

@@ -117,9 +117,9 @@ body.textile-ui .appearance-settings button[aria-pressed=true] {
     /* The room illustrations and the Advent village keep their original colours. */
     & .lobby-home .room-group-heading h2, & .lobby-home .lobby-presence {color:var(--night-muted)}
     & .lobby-mode {background:#101b1a; border-color:var(--night-line)}
-    & .lobby-toolbar .lobby-mode button[aria-pressed=true] {background-color:var(--night-accent);color:var(--night-ink)}
-    & .lobby-toolbar .lobby-mode[data-mode=quiz] button[aria-pressed=true] {background-color:var(--night-lilac);color:#32233e}
-    & .lobby-toolbar .lobby-mode button[aria-pressed=false]:hover, & .lobby-toolbar .lobby-help:hover {background-color:var(--night-raised)}
+    & .lobby-toolbar .lobby-mode a[aria-current=page] {background-color:var(--night-accent);color:var(--night-ink)}
+    & .lobby-toolbar .lobby-mode[data-mode=quiz] a[aria-current=page] {background-color:var(--night-lilac);color:#32233e}
+    & .lobby-toolbar .lobby-mode a:not([aria-current]):hover, & .lobby-toolbar .lobby-help:hover {background-color:var(--night-raised)}
     & .lobby-home .lobby-room[data-room-mode=quiz] {
       --tile-ink:var(--night-text);
       --tile-detail:#e0e0e0;

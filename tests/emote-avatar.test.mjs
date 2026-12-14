@@ -25,5 +25,5 @@ for(const avatar of avatars)for(const emoji of Object.keys(EMOTE_DETAILS)){
  assert.match(reaction,/role="status"/);assert.ok(reaction.includes('Camille : '+EMOTE_DETAILS[emoji].label));assert.doesNotMatch(preview,/role="status"/);checked++;
 }
 const reaction={at:1000,text:'😂'};assert.equal(liveReaction(reaction,5499),reaction);assert.equal(liveReaction(reaction,5500),undefined);assert.equal(liveReaction(undefined,0),undefined);
-const page=readFileSync('app/page.tsx','utf8');assert.match(page,/avatar=\{p.avatar\} emoji=\{p.reaction.text\}/,'Received reactions must use the sender, not the local profile');
+const page=readFileSync('app/GameHome.tsx','utf8');assert.match(page,/avatar=\{p.avatar\} emoji=\{p.reaction.text\}/,'Received reactions must use the sender, not the local profile');
 console.log(`Passed: ${checked} personalized reactions and picker previews, full avatar identity preserved, sender binding, accessible labels and local expiry.`);

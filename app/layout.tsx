@@ -4,7 +4,7 @@ import SeasonTheme from './components/SeasonTheme';
 import AccountProvider from './components/AccountProvider';
 import './account.css';
 import type { Metadata } from 'next';
-import { publicMetadata, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE } from '../lib/seo';
+import { SITE_ORIGIN } from '../lib/seo';
 import './seo.css';
 import './globals.css';
 import './privacy.css';
@@ -47,7 +47,6 @@ import './player-actions.css';
 import './textile-finish.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Kikalmo' },
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
@@ -55,7 +54,12 @@ export const metadata: Metadata = {
 };
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="fr" suppressHydrationWarning>
-  <head><script dangerouslySetInnerHTML={{__html:colorModeBoot}}/></head>
+  <head>
+   <script dangerouslySetInnerHTML={{__html:colorModeBoot}}/>
+   <link rel="preconnect" href="https://fonts.googleapis.com"/>
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
+  </head>
   <body className="textile-ui">
    <ColorModeProvider><SeasonTheme><AccountProvider>
     <PrivacyControls>{children}</PrivacyControls>

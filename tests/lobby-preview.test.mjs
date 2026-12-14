@@ -31,9 +31,10 @@ function renderRooms(themes,rooms=[],badgeProgress){
 test('Each game lists every available room once without category buttons',()=>{
  for(const themes of [QUIZ_THEMES,THEMES.filter(t=>t.id.startsWith('quiz-')),THEMES.filter(t=>!t.id.startsWith('quiz-'))]){
   const html=renderRooms(themes);
-  assert.equal((html.match(/<button /g)??[]).length,themes.length);
+  assert.equal((html.match(/<(?:a|button) /g)??[]).length,themes.length);
   assert.deepEqual(Array.from(html.matchAll(/data-room-theme="([^"]+)"/g),m=>m[1]),themes.map(t=>t.id.replace(/^quiz-/,'')));
-  assert.doesNotMatch(html,/aria-pressed|quiz-categories/);
+  assert.doesNotMatch(html,/aria-pressed|quiz-categories|\?room=/);
+  assert.equal((html.match(/<a /g)??[]).length,themes.filter(t=>!t.id.endsWith('noel')).length);
  }
 });
 
@@ -41,7 +42,7 @@ test('Occupied and resumable quiz rooms keep their live state and directory orde
  const rooms=QUIZ_THEMES.map(t=>({...t,count:t.id==='quiz-series'?1:0,resumable:t.id==='quiz-cinema'}));
  const html=renderRooms(QUIZ_THEMES,[...rooms].reverse());
  assert.match(html,/En cours.*data-room-theme="series".*1 joueur.*Rejoindre.*Salons libres.*data-room-theme="cinema".*Reprendre/);
- assert.equal((html.match(/<button /g)??[]).length,QUIZ_THEMES.length);
+ assert.equal((html.match(/<(?:a|button) /g)??[]).length,QUIZ_THEMES.length);
 });
 
 test('Each room shows its own badge progress when available, including both Christmas rooms',()=>{
@@ -49,7 +50,7 @@ test('Each room shows its own badge progress when available, including both Chri
  const rooms=THEMES.map(t=>({...t,count:t.id==='general'||t.id==='quiz-noel'?1:0,resumable:t.id==='quiz-general'}));
  const html=renderRooms(THEMES,rooms,progress);
  assert.equal((html.match(/class="room-tile-meter"/g)??[]).length,THEMES.length);
- const cards=html.match(/<button .*?<\/button>/g);
+ const cards=html.match(/<(?:a|button) .*?<\/(?:a|button)>/g);
  assert.equal(cards.length,THEMES.length);
  for(const tile of cards){
   assert.match(tile,/<span class="room-tile-xp" aria-hidden="true">XP<\/span>.*room-tile-track/);
@@ -112,4 +113,34 @@ test('Christmas rooms are visible when scheduled and absent outside the event',(
  assert.match(renderRooms(quiz),/data-room-theme="noel"[^>]*data-room-mode="quiz"/);
  assert.doesNotMatch(renderRooms(QUIZ_THEMES),/data-room-theme="noel"/);
  assert.equal(THEMES[1].id,'noel','Le salon suit le Généraliste dans Kikalmo.');
+});
+
+test('An ordinary click joins directly, a modified click opens the public sample, and full rooms stay closed',()=>{
+ const theme=THEMES.find(t=>t.id==='cinema');
+ const joins=[];
+ const renderLink=(count=0,loaded=true)=>{
+  const tree=LobbyRooms({themes:[theme],rooms:[{...theme,count}],friends:[],loaded,disabled:false,onJoin:id=>joins.push(id)});
+  function find(node){
+   if(Array.isArray(node))return node.map(find).find(Boolean);
+   if(!node?.props)return;
+   if(node.props.room===undefined)return find(node.props.children);
+   return node.type(node.props);
+  }
+  return find(tree);
+ };
+ let prevented=0;
+ const click={button:0,preventDefault:()=>{prevented++;}};
+ const link=renderLink();
+ assert.equal(link.type,'a');
+ assert.equal(link.props.href,'/salons/cinema');
+ link.props.onClick({...click,ctrlKey:true});
+ link.props.onClick({...click,button:1});
+ assert.equal(prevented,0);
+ renderLink(30).props.onClick(click);
+ renderLink(0,false).props.onClick(click);
+ assert.deepEqual(joins,[]);
+ link.props.onClick(click);
+ renderLink(2).props.onClick(click);
+ assert.deepEqual(joins,['cinema','cinema']);
+ assert.equal(prevented,4);
 });
