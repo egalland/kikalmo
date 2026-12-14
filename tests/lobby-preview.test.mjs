@@ -2,27 +2,47 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
-import {quizRoomGroups,roomPreview} from '../lib/lobby.mjs';
+import {createRequire} from 'node:module';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as lobby from '../lib/lobby.mjs';
 
-const themes=ts.transpileModule(readFileSync('lib/themes.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}});
-const {QUIZ_THEMES,THEMES}=await import('data:text/javascript;base64,'+Buffer.from(themes.outputText).toString('base64'));
+const {roomPreview}=lobby;
+const require=createRequire(import.meta.url);
+function load(file,dependencies={}){
+ const {outputText}=ts.transpileModule(readFileSync(file,'utf8'),{
+  fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}
+ });
+ const exports={};
+ new Function('require','exports',outputText)(name=>dependencies[name]??require(name),exports);
+ return exports;
+}
+const themes=load('lib/themes.ts');
+const {THEMES,QUIZ_THEMES}=themes;
+const {default:LobbyRooms}=load('app/components/LobbyRooms.tsx',{
+ '../../lib/themes':themes,'../../lib/lobby.mjs':lobby,
+ './Avatar':{default:()=>null},'./QuizWoolArt':load('app/components/QuizWoolArt.tsx'),
+});
+function renderRooms(themes,rooms=[]){
+ return renderToStaticMarkup(createElement(LobbyRooms,{themes,rooms,friends:[],loaded:true,disabled:false,onJoin:()=>{}}));
+}
 
-test('Quiz categories cover each salon once and leave the word lobby alone',()=>{
- const [all,...groups]=quizRoomGroups(QUIZ_THEMES);
- assert.equal(all.rooms,QUIZ_THEMES);
- assert.deepEqual(groups.map(group=>group.rooms.length),[3,4,4,3,2]);
- assert.deepEqual(groups.flatMap(group=>group.rooms.map(room=>room.id)).sort(),QUIZ_THEMES.map(room=>room.id).sort());
- assert.deepEqual(quizRoomGroups(THEMES.filter(room=>!room.id.startsWith('quiz-'))),[]);
- assert.deepEqual(quizRoomGroups([]),[]);
+test('Each game lists every available room once without category buttons',()=>{
+ for(const themes of [QUIZ_THEMES,THEMES.filter(t=>t.id.startsWith('quiz-')),THEMES.filter(t=>!t.id.startsWith('quiz-'))]){
+  const html=renderRooms(themes);
+  assert.equal((html.match(/<button /g)??[]).length,themes.length);
+  assert.deepEqual(Array.from(html.matchAll(/data-room-theme="([^"]+)"/g),m=>m[1]),themes.map(t=>t.id.replace(/^quiz-/,'')));
+  assert.doesNotMatch(html,/aria-pressed|quiz-categories/);
+ }
 });
 
-test('Filtering keeps occupied and resumable rooms in directory order with their live data',()=>{
- const rooms=[{id:'quiz-series',count:1,players:[{id:'a'}]},{id:'quiz-music'},{id:'quiz-cinema',resumable:true}];
- const groups=quizRoomGroups(rooms);
- assert.deepEqual(groups.map(group=>group.id),['all','screens','culture']);
- assert.equal(groups[1].rooms[0],rooms[0]);
- assert.equal(groups[1].rooms[1],rooms[2]);
+test('Occupied and resumable quiz rooms keep their live state and directory order',()=>{
+ const rooms=QUIZ_THEMES.map(t=>({...t,count:t.id==='quiz-series'?1:0,resumable:t.id==='quiz-cinema'}));
+ const html=renderRooms(QUIZ_THEMES,[...rooms].reverse());
+ assert.match(html,/En cours.*data-room-theme="series".*1 joueur.*Rejoindre.*Salons libres.*data-room-theme="cinema".*Reprendre/);
+ assert.equal((html.match(/<button /g)??[]).length,QUIZ_THEMES.length);
 });
+
 test('Five previews prioritize friends without duplicates or mutation',()=>{
  const players=Array.from({length:12},(_,i)=>({id:String(i),name:'Joueur '+i,avatar:{shape:i%6}}));
  const friends=[{playerKey:'9',name:'Ami',hidden:false},{playerKey:'10',name:'Masqué',hidden:true}];
@@ -58,9 +78,9 @@ test('Room directory serializes refreshes, skips background tabs and cancels on 
  }finally{stop();for(const [key,value] of Object.entries(previous))if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
 });
 
-test('Le salon éphémère Quiz Noël figure dans Général',()=>{
+test('Christmas rooms are visible when scheduled and absent outside the event',()=>{
  const quiz=THEMES.filter(theme=>theme.id.startsWith('quiz-'));
- const general=quizRoomGroups(quiz).find(group=>group.id==='general');
- assert.ok(general.rooms.some(room=>room.id==='quiz-noel'));
+ assert.match(renderRooms(quiz),/data-room-theme="noel"[^>]*data-room-mode="quiz"/);
+ assert.doesNotMatch(renderRooms(QUIZ_THEMES),/data-room-theme="noel"/);
  assert.equal(THEMES[1].id,'noel','Le salon suit le Généraliste dans Kikalmo.');
 });

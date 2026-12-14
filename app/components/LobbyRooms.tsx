@@ -1,10 +1,10 @@
 'use client';
-import {useState,type CSSProperties} from 'react';
+import type {CSSProperties} from 'react';
 import {Play,LoaderCircle,Volume2} from 'lucide-react';
 import type {Friend} from '../../lib/friends';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
-import {quizRoomGroups,roomPreview} from '../../lib/lobby.mjs';
+import {roomPreview} from '../../lib/lobby.mjs';
 import Avatar from './Avatar';
 import QuizWoolArt from './QuizWoolArt';
 
@@ -42,20 +42,10 @@ function RoomAction({waiting,label}:{waiting:boolean;label?:string}){
 }
 
 export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,onJoin,themes=THEMES}:{themes?:typeof THEMES;rooms:Room[];friends:Friend[];loaded:boolean;disabled:boolean;joiningRoom?:string;onJoin:(id:string)=>void}){
- const [category,setCategory]=useState('all');
  const ordered=themes.map(theme=>rooms.find(room=>room.id===theme.id)||theme) as Room[];
- const groups=quizRoomGroups(ordered);
- const selected=groups.find(group=>group.id===category)??groups[0];
- const visible=selected?.rooms??ordered;
- const occupied=visible.filter(t=>(t.count||0)>0),available=visible.filter(t=>!t.count);
+ const occupied=ordered.filter(t=>(t.count||0)>0),available=ordered.filter(t=>!t.count);
 
- return <>
-  {groups.length>1&&<div className="quiz-categories" role="group" aria-label="Catégories de QUIZKALMO">
-   {groups.map(group=><button type="button" key={group.id} aria-pressed={selected===group} onClick={()=>setCategory(group.id)}>
-    {group.label}
-   </button>)}
-  </div>}
-  <div className="lobby-room-groups">
+ return <div className="lobby-room-groups">
   {occupied.length>0&&<section className="room-group active-room-group" aria-labelledby="active-rooms-title">
    <div className="room-group-heading"><h2 id="active-rooms-title">En cours</h2></div>
    <div className="active-room-grid">
@@ -84,6 +74,5 @@ export default function LobbyRooms({rooms,friends,loaded,disabled,joiningRoom,on
     </button>)}
    </div>
   </div>}
-  </div>
- </>;
+ </div>;
 }
