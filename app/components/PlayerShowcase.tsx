@@ -165,6 +165,7 @@ function BadgeDialog({labelId,children,onClose,busy=false}:{labelId:string;child
 function BadgeDetail({badge,progress,allProgress,avatar,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;allProgress:ReadonlyMap<BadgeId,BadgeProgress>;avatar:Showcase['avatar'];dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
  const title=useId();
  const {tier}=progress;
+ const earnedOn=dates?.[tier-1];
  const limited=badge.levels.length===1;
  const historical=limited&&badge.category==='Événements';
  const costumes=BADGE_COSTUMES.filter(costume=>costume.badge===badge.id);
@@ -173,7 +174,7 @@ function BadgeDetail({badge,progress,allProgress,avatar,dates,own,roomsSolved,ac
    <header className="badge-detail-header">
     <MedalPatch badge={badge} tier={tier}/>
     <div><p>{badge.category}</p><h2 id={title}>{badge.title}</h2><strong>{badgeLabel(badge,tier)}</strong>
-     {dates?.[0]&&<small>Depuis le <BadgeDate day={dates[0]}/></small>}
+     {earnedOn&&<small>Depuis le <BadgeDate day={earnedOn}/></small>}
     </div>
     <button type="button" className="badge-detail-close" autoFocus disabled={busy} aria-label="Fermer les détails" onClick={close}><X size={21}/></button>
    </header>
