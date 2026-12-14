@@ -34,7 +34,7 @@ const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] a
 const christmasCollectionBadge={id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',
  icon:'gifts',goal:'Écussons de Noël distincts obtenus : Noël sans voyelles, Le grand quiz de Noël, Calendrier de l’Avent 2026 et Vestiaire de Noël. Chaque écusson compte une fois, quel que soit son palier.',levels:[1,2,3,4]} as const;
 const overallCollectionBadge={id:'collection-ecussons',title:'Collectionneur d’écussons',category:'Collection',
- icon:'trophy',goal:'Obtiens 5 écussons différents pour débloquer le Bronze. Collectionneur compte alors dans ton total. À 40 écussons, le palier Diamant t’en fait gagner un de plus et ton compteur passe à 41.',levels:[5,10,20,30,40]} as const;
+ icon:'trophy',goal:'Obtiens 5 écussons différents pour débloquer le Bronze. Collectionneur compte alors dans ton total. À 40 écussons différents, le Diamant porte ton total à 41. Ensuite, chaque nouvel écusson ou palier ajoute 1 au compteur.',levels:[5,10,20,30,40]} as const;
 
 const individualBadges = [
  {id:'habitue', title:'Habitué des salons', category:'Kikalmo', icon:'sofa', goal:'Parties de Kikalmo terminées', levels:[5,25,100,250,500]},
@@ -94,11 +94,31 @@ export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:R
  const others=progress.filter(({tier})=>tier>0).length;
  const unlocked=others>=overallCollectionBadge.levels[0]||(credited.get(overallCollectionBadge.id)??0)>0;
  const total=others+Number(unlocked);
- // Determine the tier before adding its bonus. An earned Diamond survives retired badges.
+ // Only distinct badges can trigger Diamond. Later upgrades never feed back into eligibility.
  const collector=progressFor(overallCollectionBadge,total);
- const bonus=Number(collector.tier===overallCollectionBadge.levels.length);
- progress.push({...collector,value:total+bonus});
+ progress.push(collector);
+ collector.value=profileBadgeCount(progress);
  return progress;
+}
+
+export function profileBadgeCount(badges:readonly BadgeProgress[],history?:ReadonlyMap<BadgeId,ReadonlyMap<number,number>>){
+ const distinct=badges.filter(b=>b.tier>0).length;
+ const diamondTier=overallCollectionBadge.levels.length;
+ const diamond=badges.find(b=>b.id===overallCollectionBadge.id&&b.tier===diamondTier);
+ if(!diamond)return distinct;
+ let total=distinct+1;
+ const diamondAt=history?.get(diamond.id)?.get(diamondTier);
+ if(diamondAt===undefined)return total;
+ // Compare award timestamps before converting them to Paris calendar dates.
+ // Tier 1 is already included in distinct. Ignore the batch that unlocked Diamond.
+ for(const {id,tier} of badges){
+  const awards=history?.get(id);
+  if(!awards||id===diamond.id)continue;
+  for(const [level,stamp] of awards){
+   if(level>1&&level<=tier&&stamp>diamondAt)total++;
+  }
+ }
+ return total;
 }
 
 export function longestDailyStreak(days:string[]) {

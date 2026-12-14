@@ -5,7 +5,7 @@ import {ownedAppearance,wardrobeBadgeCounts} from './economy';
 import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -321,6 +321,9 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
    awardHistory=await badgeAwardHistory(db,target.player);
   }catch(error){showcaseError('récompenses',error);}
  }
+ const badgeCount=profileBadgeCount(badges,awardHistory);
+ const collector=badges.find(b=>b.id==='collection-ecussons');
+ if(collector)collector.value=badgeCount;
  // Dates use the Paris calendar day, including on public profiles.
  const badgeDates:Showcase['badgeDates']=Object.fromEntries(badges.flatMap(({id,tier})=>{
   const dates=awardHistory.get(id);
@@ -339,7 +342,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  const settings:ShowcaseSettings={visibility:'public',history:true,
   pins:pins.map(id=>badges.some(b=>b.id===id&&(data.incomplete||b.tier>0))?id:null)};
  return {...data,...identity,own,slug:row?.slug??null,settings,badgeDates,
-  badgeCount:badges.find(b=>b.id==='collection-ecussons')?.value??badges.filter(b=>b.tier>0).length,
+  badgeCount,
   badges:own?badges:badges.filter(b=>b.tier>0).map(b=>({...b,value:0})),
   roomsSolved:own?data.roomsSolved:undefined,roomsMastered:own?data.roomsMastered:undefined};
 }

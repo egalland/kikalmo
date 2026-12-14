@@ -808,3 +808,41 @@ test('40 écussons donnent un total de 41, un seul Diamant et un seul Chevalier,
  assert.deepEqual(diamond.map(row=>row.delta),[400]);
  assert.equal(sql.prepare('SELECT count(*) AS n FROM economy_ledger WHERE player=? AND item=244').get(player).n,1);
 });
+
+test('Grand vestiaire Platine après Collectionneur Diamant passe le compteur de 41 à 42',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID();
+ const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
+ const prefix='badge:v1:'+player+':';
+ const diamondAt=Date.parse('2026-12-14T06:46:35+01:00');
+ const award=(id,tier,stamp)=>insert.run(prefix+id+':'+tier,player,'room',[20,50,100,200,400][tier-1],null,stamp);
+ const pool=BADGES.filter(b=>!['Événements','Collection'].includes(b.category));
+ for(const badge of pool.slice(0,38))award(badge.id,1,diamondAt-86400000);
+ for(let i=1;i<=3;i++)award('grand-vestiaire',i,diamondAt-3*86400000);
+ for(let i=1;i<=4;i++)award('collection-ecussons',i,diamondAt-7*86400000);
+ award('collection-ecussons',5,diamondAt);
+ // Earlier upgrades, the Diamond batch and retired badges cannot inflate the total.
+ award('habitue',2,diamondAt-1);
+ award('habitue',3,diamondAt);
+ award('semaines',2,diamondAt+1);
+ const saved=await saveShowcase(db,player,['collection-ecussons'],{name:'Maille',avatar:{}});
+ const target=await resolveShowcase(db,new URLSearchParams({id:saved.slug}));
+ const own=()=>readShowcase(db,target,player);
+ const publicView=()=>readShowcase(db,target,undefined);
+ assert.equal((await own()).badgeCount,41);
+ award('grand-vestiaire',4,diamondAt+180000);
+ for(const view of [await own(),await publicView(),await own()]){
+  assert.equal(view.badgeCount,42);
+  assert.equal(view.badges.filter(b=>b.tier>0).length,40);
+  assert.equal(view.badges.find(b=>b.id==='grand-vestiaire').tier,4);
+  assert.equal(view.badges.find(b=>b.id==='collection-ecussons').value,view.own?42:0);
+ }
+ // A Bronze is already counted once as a new distinct badge.
+ award(pool[38].id,1,diamondAt+200000);
+ assert.equal((await own()).badgeCount,43);
+ award(pool[38].id,2,diamondAt+210000);
+ award(pool[38].id,3,diamondAt+210000);
+ assert.equal((await publicView()).badgeCount,45);
+ assert.equal((await own()).badgeCount,45);
+ assert.equal(sql.prepare('SELECT sum(delta) AS amount FROM economy_ledger WHERE id IN (?,?)')
+  .get(prefix+'collection-ecussons:5',prefix+'grand-vestiaire:4').amount,600);
+});
