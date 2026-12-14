@@ -100,10 +100,11 @@ test('diamond costumes appear on the actual award even when it came from the for
     assert.equal(cards.length,2);
     for (const [index,card] of cards.entries()){
       assert.ok(card.includes(badges.BADGES.find(b=>b.id===badgeId).title+' · '+badges.TIERS[rewards[index].tier-1]));
+      assert.ok(card.includes('href="/profil#ecussons"'));
       if(rewards[index].tier===unlockTier){
         assert.ok(card.includes('Costume débloqué · '+name));
-        assert.match(card,/href="\/\?character"/);
-      }else assert.doesNotMatch(card,/Costume débloqué|Voir mon vestiaire/);
+        assert.match(card,/href="\/profil\?vue=vestiaire"/);
+      }else assert.doesNotMatch(card,/Costume débloqué|vue=vestiaire/);
     }
   }
 });
@@ -159,8 +160,9 @@ test('dropdown scrolls through the entire inbox and can mark every entry read', 
   assert.match(ui.html(), /Chargement des notifications/);
   await ui.flush();
   assert.match(ui.html(), /class="notification-scroll"/);
+  assert.match(ui.html(), /href="\/notifications#reglages" aria-label="Réglages des notifications"/);
   assert.equal(ui.html().match(/notification-card is-unread/g)?.length, all.length);
-  assert.doesNotMatch(ui.html(), /Afficher les notifications suivantes/);
+  assert.doesNotMatch(ui.html(), /notification-more/);
   ui.click('Tout marquer comme lu');
   await ui.flush();
   assert.deepEqual(posts(ui)[0].body.ids, all.map(item => item.id));

@@ -1,4 +1,7 @@
 .advent-public {
+  min-height: auto;
+  background: transparent;
+  font-family: inherit;
   padding-inline: clamp(.75rem, 3vw, 2rem);
 }
 
@@ -13,32 +16,38 @@
 .calendar-hero {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
-  gap: .7rem 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2.125rem) 0 1.1rem;
+  gap: .5rem .75rem;
+  padding: clamp(1rem, 3vw, 2rem) 0 1rem;
 }
 
 .calendar-hero h1 {
   margin: 0;
   color: #203e35;
-  font-size: clamp(1.85rem, 5vw, 3.2rem);
+  font-size: clamp(1.3rem, 5vw, 2.25rem);
   line-height: 1.06;
   letter-spacing: -.045em;
 }
 
 .calendar-hero p {
-  margin: .4rem 0 0;
+  flex-basis: 100%;
+  margin: 0;
   color: #4d6359;
   font-size: .95rem;
 }
 
 .calendar-progress,
 .calendar-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   color: #365446;
   font-weight: 700;
   font-size: .9rem;
 }
+
+.calendar-signin { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
 
 .calendar-scene {
   border: 1px solid #63543e;
@@ -61,6 +70,12 @@
 }
 
 .advent-public .fresco-controls button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  padding-inline: .55rem;
+  min-width: 44px;
   min-height: 44px;
   border: 0;
   background: transparent;
@@ -71,9 +86,26 @@
   background: #fff8e51a;
 }
 
-.advent-public .advent-card h2 {
-  margin-top: .65rem;
+.advent-public .advent-gift-dialog { width: min(25rem, calc(100vw - 28px)); }
+.advent-public .advent-gift-dialog .advent-card { min-height: 0; }
+.advent-public .advent-dialog-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
 }
+.advent-public .advent-card h2 {
+  margin: .25rem 1.9rem 1rem;
+  font-size: 1.35rem;
+}
+.advent-public .advent-primary { font: inherit; font-weight: 700; }
+.advent-public > .fresco-result-note {
+  flex-direction: row;
+  align-items: center;
+  padding: .5rem .75rem;
+  font-size: .95rem;
+}
+.advent-public > .fresco-result-note button { min-height: 44px; }
 
 .advent-public .advent-card h2 ~ p {
   font-size: .9rem;
@@ -132,9 +164,7 @@
   }
 }
 
-@media (max-width: 360px) {
-  .advent-public .fresco-controls button {
-    font-size: .8rem;
-    padding-inline: .35rem;
-  }
+@media (max-width: 420px) {
+  .advent-public .fresco-controls button span { display: none; }
+  .advent-public .fresco-controls button { padding-inline: .3rem; }
 }

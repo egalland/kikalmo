@@ -167,6 +167,7 @@ test('la cabine conserve les droits de la collection, les dates saisonnières et
     assert.equal(ui.preview().costume, id);
   }
   ui.wallet([]);
+  ui.select('Catégorie', 'costume');
   ui.select('Possession', 'owned');
   assert.equal(ui.cards().length, 0);
   assert.match(ui.allText(), /Aucun article possédé/);
@@ -263,10 +264,10 @@ test('un joueur qui personnalise son profil avant la partie peut revenir sur ses
   let cancelled = 0;
   const ui = wardrobe({initial: null, accountRevision: undefined, quickStart: true, quiz: true, onCancel: () => { cancelled++; }});
   ui.input(ui.find(n => n.props.autoComplete === 'nickname'), 'Mousse');
-  ui.click('Personnaliser davantage');
+  ui.click('Personnaliser');
   ui.wallet([]);
   assert.equal(ui.cards().length, 0);
-  ui.click('Essayer les vêtements de base');
+  assert.ok(ui.button('Pull sauge'), 'Les vêtements de base sont disponibles dès le premier essai.');
   assert.equal(ui.find(n => n.props['aria-label'] === 'Catégorie').props.value, 'outfit');
   assert.equal(ui.find(n => n.props['aria-label'] === 'Possession').props.value, 'owned');
   ui.click('Pull sauge');
@@ -280,4 +281,27 @@ test('un joueur qui personnalise son profil avant la partie peut revenir sur ses
   assert.ok(ui.button('Modifier le pseudo de Mousse'));
   ui.click('Annuler les modifications');
   assert.equal(cancelled, 1);
+});
+
+
+test('le vestiaire intégré au profil laisse la page accessible et conserve la tenue au retour de la boutique', async () => {
+  let cancelled=0;
+  const ui=wardrobe({inline:true,owned:[39,34],onCancel:()=>cancelled++});
+  assert.ok(!ui.has(n=>n.props.role==='dialog'||n.props['aria-modal']));
+  assert.ok(ui.button('Ma tenue'));
+  ui.click('Boutique');
+  const shop=ui.find(n=>n.type==='shop'&&n.props.visible);
+  shop.props.onCharacter(34);
+  ui.render();
+  assert.equal(ui.preview().premiumHair,34);
+  assert.equal(ui.find(n=>n.props['aria-label']==='Catégorie').props.value,'hair');
+  ui.click('Annuler');
+  assert.equal(cancelled,1);
+});
+
+test('l’essayage depuis la boutique affiche directement la bonne catégorie', async () => {
+  const ui=wardrobe({owned:[34],initialItem:34});
+  assert.equal(ui.preview().premiumHair,34);
+  assert.equal(ui.find(n=>n.props['aria-label']==='Catégorie').props.value,'hair');
+  assert.equal((await ui.save()).profile.avatar.premiumHair,34);
 });

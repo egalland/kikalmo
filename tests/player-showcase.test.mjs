@@ -647,6 +647,17 @@ test('L’API épingle les écussons et garde le profil public même depuis une 
   assert.equal((await pin([null,null,'cinema'])).status,200);
   const publicProfile=await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug));
   assert.deepEqual((await publicProfile.json()).settings.pins,[null,null,'cinema']);
+  const change=async(character,owner=player)=>route.POST(new Request('https://kikalmo.test/api/profil',{
+   method:'POST',headers:{'x-test-player':owner},body:JSON.stringify({appearanceOnly:true,character,pins:[]}),
+  }));
+  const outfit={version:1,name:'Maille bleue',avatar:{eyes:2}};
+  assert.equal((await change(outfit,crypto.randomUUID())).status,422);
+  assert.equal((await change(null)).status,422);
+  assert.equal((await change(outfit)).status,200);
+  const dressed=await (await route.GET(new Request('https://kikalmo.test/api/profil?id='+updated.slug))).json();
+  assert.equal(dressed.name,outfit.name);
+  assert.equal(dressed.avatar.eyes,2);
+  assert.deepEqual(dressed.settings.pins,[null,null,'cinema']);
  }finally{
   delete globalThis.showcaseTestDb;
  }

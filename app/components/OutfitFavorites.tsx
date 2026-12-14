@@ -15,7 +15,7 @@ async function request(view: string, change?: Change, signal?: AbortSignal) {
   body: change ? JSON.stringify(change) : undefined, cache: 'no-store', signal,
  });
  const data = await response.json() as {outfits?: FavoriteOutfit[]; guestScope?: string; error?: string};
- if (!response.ok) throw Error(data.error || 'Vos tenues sont indisponibles.');
+ if (!response.ok) throw Error(data.error || 'Tenues indisponibles.');
  return data;
 }
 
@@ -39,7 +39,7 @@ function Shelf({avatar, owned, onEquip, view}: Props & {view: string}) {
      guestKey.current = GUEST_OUTFITS_PREFIX + data.guestScope;
      setOutfits(guestOutfits(localStorage, guestKey.current));
     } else if (view !== 'guest' && Array.isArray(data.outfits)) setOutfits(data.outfits);
-    else throw Error('Votre session a changé. Rouvrez les favoris.');
+    else throw Error('Session modifiée. Rouvre les favoris.');
     setError('');
    } catch (e) {
     if (!controller.signal.aborted && seq === latest && version === changes.current) setError(e instanceof Error ? e.message : 'Lecture des tenues impossible.');
@@ -64,7 +64,7 @@ function Shelf({avatar, owned, onEquip, view}: Props & {view: string}) {
      const key = guestKey.current;
      if (!key) throw Error('Session invitée indisponible.');
      const rows = guestOutfits(localStorage, key);
-     if (change.action === 'save' && rows.length >= MAX_OUTFITS) throw Error('Retirez une tenue pour libérer un emplacement.');
+     if (change.action === 'save' && rows.length >= MAX_OUTFITS) throw Error('Retire une tenue pour en ajouter une autre.');
      const next = change.action === 'save' ? [change.outfit, ...rows.filter(r => r.id !== change.outfit.id)] : rows.filter(r => r.id !== change.id);
      localStorage.setItem(key, JSON.stringify(next));
      return next;
@@ -72,7 +72,7 @@ function Shelf({avatar, owned, onEquip, view}: Props & {view: string}) {
     setOutfits(navigator.locks ? await navigator.locks.request(guestKey.current, write) : write());
    } else {
     const data = await request(view, change);
-    if (!data.outfits) throw Error('Les tenues n’ont pas pu être relues.');
+    if (!data.outfits) throw Error('Chargement des tenues impossible.');
     setOutfits(data.outfits);
    }
    if (change.action === 'save') { setName(''); draftId.current = null; setNotice('Tenue ajoutée aux favoris.'); }
@@ -87,23 +87,23 @@ function Shelf({avatar, owned, onEquip, view}: Props & {view: string}) {
   void update({action: 'save', outfit: {...data, id: draftId.current.id}});
  }
  return <section className="outfit-favorites" aria-labelledby="outfit-favorites-title">
-  <div className="outfits-heading"><h3 id="outfit-favorites-title">Tenues favorites</h3>{outfits && <span>{outfits.length} / {MAX_OUTFITS}</span>}</div>
-  <p>{view === 'guest' ? 'Vos tenues sont conservées sur ce navigateur.' : 'Retrouvez vos tenues sur tous les appareils connectés à votre compte.'}</p>
+  <h3 id="outfit-favorites-title" className="sr-only">Tenues favorites</h3>
+  {view === 'guest' && <p>Favoris enregistrés sur cet appareil.</p>}
   {error && <p role="alert" className="notice error">{error} <button type="button" onClick={() => setAttempt(n => n + 1)} disabled={busy}>Réessayer</button></p>}
   {!outfits && !error && <p role="status">Chargement des tenues…</p>}
   {outfits && <>
-   <label htmlFor="outfit-name">Nom de la tenue actuelle</label>
-   <div className="outfit-save"><input id="outfit-name" value={name} disabled={busy} maxLength={OUTFIT_NAME_LENGTH} placeholder="Ex. Veillée de Noël"
+   <label className="sr-only" htmlFor="outfit-name">Nom de la tenue</label>
+   <div className="outfit-save"><input id="outfit-name" value={name} disabled={busy} maxLength={OUTFIT_NAME_LENGTH} placeholder="Nom de la tenue"
     onChange={e => setName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.nativeEvent.isComposing) save(); } }}/>
     <button type="button" onClick={save} disabled={busy || !canSave || !name.trim() || outfits.length >= MAX_OUTFITS}><BookmarkPlus size={17} aria-hidden="true"/> Ajouter</button></div>
-   {!canSave && <small>Vérifiez que tous les articles de la tenue sont dans votre collection.</small>}
-   {outfits.length === MAX_OUTFITS && <small>Retirez une tenue pour libérer un emplacement.</small>}
+   {!canSave && <small>Débloque d’abord les articles manquants.</small>}
+   {outfits.length === MAX_OUTFITS && <small>Retire une tenue pour en ajouter une autre.</small>}
    {!!outfits.length && <ul className="outfit-list">{outfits.map(outfit => <li key={outfit.id}>
     <div className="outfit-thumbnail"><AvatarPreview value={outfit.avatar} animated={false} effectsMotion={false} label={outfit.name}/></div>
     <div className="outfit-choice"><strong>{outfit.name}</strong>{pendingRemove === outfit.id
-     ? <div className="outfit-actions"><button type="button" disabled={busy} onClick={() => void update({action: 'remove', id: outfit.id})}>Confirmer le retrait</button><button type="button" disabled={busy} onClick={() => setPendingRemove(null)}>Annuler</button></div>
+     ? <div className="outfit-actions"><button type="button" disabled={busy} onClick={() => void update({action: 'remove', id: outfit.id})}>Retirer</button><button type="button" disabled={busy} onClick={() => setPendingRemove(null)}>Annuler</button></div>
      : <div className="outfit-actions"><button type="button" disabled={busy || !outfitOwned(outfit.avatar, owned)} onClick={() => {
-      onEquip(cleanAvatar(outfit.avatar)); setNotice('Tenue « ' + outfit.name + ' » sélectionnée. Enregistrez votre personnage pour la porter en jeu.');
+      onEquip(cleanAvatar(outfit.avatar)); setNotice('« ' + outfit.name + ' » sélectionnée.');
      }}>Équiper</button><button type="button" className="outfit-remove" disabled={busy} aria-label={'Retirer « ' + outfit.name + ' » des favoris'} onClick={() => setPendingRemove(outfit.id)}><Trash2 size={16}/></button></div>}</div>
    </li>)}</ul>}
   </>}
@@ -113,8 +113,8 @@ function Shelf({avatar, owned, onEquip, view}: Props & {view: string}) {
 
 export default function OutfitFavorites(props: Props) {
  const account = useAccount();
- if (!account.ready) return <p role="status">Vérification du compte…</p>;
- if (account.error || (account.connected && !account.scope)) return <p role="alert" className="notice error">{account.error || 'Session indisponible.'} <button type="button" onClick={() => void account.refresh()}>Actualiser le compte</button></p>;
+ if (!account.ready) return <p role="status">Chargement…</p>;
+ if (account.error || (account.connected && !account.scope)) return <p role="alert" className="notice error">{account.error || 'Session indisponible.'} <button type="button" onClick={() => void account.refresh()}>Actualiser</button></p>;
  const view = account.connected ? account.scope! : 'guest';
  return <Shelf key={view} {...props} view={view}/>;
 }

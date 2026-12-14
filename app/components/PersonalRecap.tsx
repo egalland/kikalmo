@@ -57,18 +57,14 @@ export default function PersonalRecap({ recap, mode, roundAction }: {
     ? `${missed.length} question${missed.length > 1 ? 's' : ''} à revoir`
     : `${missed.length} mot${missed.length > 1 ? 's' : ''} à retrouver`;
 
-  return (
-    <section className="personal-recap" aria-labelledby={titleId}>
-      <div className="personal-recap-header">
-        <h3 id={titleId}>Votre partie</h3>
-        {count > 0 && <span>{solved.length} {solvedLabel} sur {count}</span>}
-      </div>
-      {count === 0 && <p>Le détail des manches est indisponible pour cette partie.</p>}
+  const result = count > 0 ? `${solved.length} ${solvedLabel} sur ${count}` : 'Manches indisponibles';
+  const details = (
+    <>
       {best && (
         <div className="personal-recap-best">
-          <Medal size={23} aria-hidden="true" />
+          <Medal size={22} aria-hidden="true" />
           <div>
-            <small>Votre meilleur coup · manche {best.round}</small>
+            <small>Meilleur coup · manche {best.round}</small>
             <strong>{best.solution}</strong>
             <span>{roundScore(best)}</span>
           </div>
@@ -78,6 +74,24 @@ export default function PersonalRecap({ recap, mode, roundAction }: {
       {roundAction && solved.length > 0 && (
         <RoundList label={`${solved.length} manche${solved.length > 1 ? 's réussies' : ' réussie'}`} rounds={solved} roundAction={roundAction} />
       )}
+    </>
+  );
+
+  // History already has a disclosure for each match. Only collapse the live podium.
+  if (!roundAction && count > 0) return (
+    <details className="personal-recap personal-recap-compact">
+      <summary>
+        <span>{result}</span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      {details}
+    </details>
+  );
+
+  return (
+    <section className="personal-recap" aria-labelledby={titleId}>
+      <h3 id={titleId} className="personal-recap-header">{result}</h3>
+      {details}
     </section>
   );
 }

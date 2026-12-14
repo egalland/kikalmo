@@ -347,6 +347,18 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
   roomsSolved:own?data.roomsSolved:undefined,roomsMastered:own?data.roomsMastered:undefined};
 }
 
+// Guests store their character locally. Mirror only an existing public identity,
+// leaving the profile link, pinned badges and connected accounts untouched.
+export async function updateGuestAppearance(db:D1Database,player:string,raw:unknown){
+ const profile=parseProfile(JSON.stringify(raw??null));
+ if(!profile?.name||!profile.avatar)return false;
+ const avatar=await ownedAppearance(db,player,cleanAvatar(profile.avatar));
+ const updated=await db.prepare(`UPDATE player_showcases SET name=?,avatar=?
+  WHERE player=? AND NOT EXISTS (SELECT 1 FROM player_accounts WHERE player=?)
+  RETURNING slug`).bind(profile.name,JSON.stringify(avatar),player,player).first();
+ return !!updated;
+}
+
 export async function saveShowcase(db:D1Database,player:string,pins:BadgeSlots,fallback:unknown) {
  const target={player,profile:await lookup(db,player)};
  const current=await currentIdentity(db,target);

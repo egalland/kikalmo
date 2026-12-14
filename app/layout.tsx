@@ -36,6 +36,7 @@ import './christmas-logo.css';
 import './lobby-home.css';
 import './player-showcase.css';
 import './fitting-room.css';
+import './navigation.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),

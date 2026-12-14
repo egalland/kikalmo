@@ -312,6 +312,17 @@ assert.deepEqual([newest.total,newest.page,newest.pages,newest.matches.length],[
 assert.equal(newest.matches[0].game,'fixture-9');
 assert.deepEqual((await history(racers[0].cookie,'?page=999')).data.matches.map(m=>m.game),[rewardGame]);
 assert.equal((await history(racers[0].cookie,'?room=food&game=expired')).status,404);
+insertHistory.run(owner,'quiz-food','quiz-fixture',now,'{"rounds":[]}');
+insertHistory.run(owner,'quiz-noel','quiz-expired',cutoff-1,'{"rounds":[]}');
+const quizOnly = (await history(racers[0].cookie,'?mode=quiz&page=2')).data;
+assert.deepEqual([quizOnly.total,quizOnly.pages,quizOnly.page],[1,1,1]);
+assert.deepEqual(quizOnly.matches.map(m=>m.game),['quiz-fixture']);
+const wordsOnly = (await history(racers[0].cookie,'?mode=words&page=2')).data;
+assert.deepEqual([wordsOnly.total,wordsOnly.pages,wordsOnly.page],[11,2,2]);
+assert.deepEqual(wordsOnly.matches.map(m=>m.game),[rewardGame]);
+assert.equal((await history(racers[0].cookie,'?mode=all')).data.total,12);
+assert.equal((await history(racers[0].cookie,'?mode=unknown')).status,400);
+assert.equal((await history(racers[3].cookie,'?mode=quiz')).data.total,0);
 
 const {archiveMatchStatements} = await import(historyURI);
 const {personalRecap} = await import(game);

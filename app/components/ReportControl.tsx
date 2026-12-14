@@ -48,11 +48,11 @@ export default function ReportControl({compact=false,showTrigger=true,...subject
     body:JSON.stringify({kind:message?'message':'question',room,game,round,message,reason,detail,...(history?{history:true}:{})}),
    });
    const result=await response.json() as {error?:string};
-   if(!response.ok)throw Error(result.error||'Signalement impossible. Réessayez.');
+   if(!response.ok)throw Error(result.error||'Signalement impossible. Réessaie.');
    setSentKey(subjectKey(draft));
    dismiss();
   }catch(e){
-   setError(e instanceof Error&&!['TypeError','TimeoutError','AbortError'].includes(e.name)?e.message:'Connexion interrompue. Réessayez, votre précision est conservée.');
+   setError(e instanceof Error&&!['TypeError','TimeoutError','AbortError'].includes(e.name)?e.message:'Connexion interrompue. Réessaie, ton texte est conservé.');
   }finally{setBusy(false);}
  }
  const title=sent?'Signalement envoyé':subject.message?'Signaler ce message':subject.history?'Signaler la question de la manche '+subject.round:'Signaler cette question';
@@ -65,7 +65,7 @@ export default function ReportControl({compact=false,showTrigger=true,...subject
    <form onSubmit={send}>
     <label>Motif<select value={reason} onChange={e=>setReason(e.target.value)} disabled={busy}>{(draft.message?['harassment','abuse','spam']:['error','category','variant','difficulty','hint']).map(value=><option key={value} value={value}>{REPORT_LABELS[value]}</option>)}</select></label>
     <label>Précision facultative<textarea value={detail} onChange={e=>setDetail(e.target.value)} maxLength={500} rows={3} placeholder="Ce qui s’est passé…" disabled={busy}/></label>
-    <p id={id+'-info'} className="report-info">{draft.history?'La modération recevra votre pseudo, la date de la partie, le salon, la question et sa solution.':'Votre pseudo, le contenu visé et les échanges visibles autour seront transmis à la modération.'} Le signalement est conservé jusqu’à 90 jours.</p>
+    <p id={id+'-info'} className="report-info">{draft.history?'La modération recevra ton pseudo, la date de la partie, le salon, la question et sa solution.':'Ton pseudo, le contenu visé et les échanges visibles autour seront transmis à la modération.'} Le signalement est conservé jusqu’à 90 jours.</p>
     {error&&<p className="report-error" role="alert">{error}</p>}
     <footer><button type="button" className="report-cancel" disabled={busy} onClick={close}>Annuler</button><button type="submit" className="report-send" disabled={busy}>{busy?'Envoi…':'Envoyer le signalement'}</button></footer>
    </form>

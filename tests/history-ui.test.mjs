@@ -23,6 +23,13 @@ function harness() {
       slots[i] = dependencies;
       effects.push(run);
     },
+    useCallback(run, dependencies) {
+      const i = cursor++;
+      if (!slots[i]?.dependencies.every((value, j) => Object.is(value, dependencies[j]))) {
+        slots[i] = { run, dependencies };
+      }
+      return slots[i].run;
+    },
     useRef(value) { return slots[cursor++] ??= { current: value }; },
     useId() { return 'test-' + cursor++; },
   };
@@ -34,7 +41,7 @@ function harness() {
   };
 }
 
-function load(path, modules, fetch) {
+function load(path, modules, fetch, windowOverrides = {}) {
   const source = ts.transpileModule(readFileSync(path, 'utf8'), {
     fileName: path,
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
@@ -42,7 +49,7 @@ function load(path, modules, fetch) {
   const exports = {};
   const imports = name => name.endsWith('.css') ? {} : (modules[name] ?? require(name));
   new Function('require', 'exports', 'fetch', 'document', 'requestAnimationFrame', 'window', source)(
-    imports, exports, fetch, { body: {} }, () => {}, { setTimeout, clearTimeout },
+    imports, exports, fetch, { body: {} }, () => {}, { setTimeout, clearTimeout, ...windowOverrides },
   );
   return exports;
 }
@@ -91,7 +98,7 @@ test('history retries failed requests, shows empty results and opens word and qu
 
   const historyList = elements(history({lobby:'/quiz'})).find(el => el.key === 'my-account');
   const list = () => historyList.type(historyList.props);
-  assert.match(markup(page.render(list)), /Chargement de vos parties/);
+  assert.match(markup(page.render(list)), /Chargement des parties/);
   await page.flush();
   const error = page.render(list);
   assert.match(markup(error), /role="alert"/);
@@ -107,15 +114,30 @@ test('history retries failed requests, shows empty results and opens word and qu
   const entries = elements(page.render(list)).filter(el => el.props?.match);
   assert.deepEqual(requests, Array(3).fill('/api/history?page=1'));
   assert.equal(entries.length, 2);
+  pages.push(
+    Response.json({page:1,pages:2,total:12,matches:[quiz]}),
+    Response.json({page:2,pages:2,total:12,matches:[quiz]}),
+    Response.json({page:1,pages:1,total:1,matches:[words]}),
+  );
+  for (const [label, expected] of [['QUIZKALMO','1&mode=quiz'],['Suivant','2&mode=quiz'],['Kikalmo','1&mode=words']]) {
+    const button = elements(page.render(list)).find(el => el.type === 'button' && el.props.children === label);
+    button.props.onClick();
+    page.render(list);
+    await page.flush();
+    assert.equal(requests.at(-1), '/api/history?page=' + expected);
+    const matches = elements(page.render(list)).filter(el => el.props?.match);
+    assert.deepEqual(matches.map(el=>el.props.match.game), [expected.endsWith('quiz') ? quiz.game : words.game]);
+  }
   for (const [index, entry] of entries.entries()) {
     const { match } = entry.props;
     page.reset();
     const closed = page.render(entry.type, entry.props);
     const summary = markup(closed);
-    assert.match(summary, index === 0 ? /Kikalmo · Animaux/ : /QUIZKALMO · Animaux/);
+    assert.match(summary, /<strong>Animaux<\/strong>/);
+    assert.match(summary, index === 0 ? /Kikalmo · / : /QUIZKALMO · /);
     assert.match(summary, index === 0 ? /2ᵉ place/ : /1ʳᵉ place/);
     assert.match(summary, /4 pts/);
-    assert.doesNotMatch(summary, /Votre meilleur coup/);
+    assert.doesNotMatch(summary, /meilleur coup|personal-recap/);
     closed.props.onToggle({ currentTarget: { open: true } });
     const expanded = page.render(entry.type, entry.props);
     const recap = elements(expanded).find(el => el.props?.roundAction);
@@ -188,4 +210,65 @@ test('live question reports keep their original subject and draft through reveal
   elements(reopened).find(node=>node.props?.children==='Annuler').props.onClick();
   assert.equal(el(render(next),'dialog'),undefined);
   assert.equal(sent.length,2,'Cancelling never submits a report');
+});
+
+
+test('Les statistiques par période suivent le mode du profil et restent repliées au départ', async () => {
+  const panel = harness(), view = harness(), requests = [];
+  const { summarize } = load('lib/player-stats.ts', {});
+  async function api(url) {
+    requests.push(url);
+    const query = new URL(url, 'https://test.local').searchParams;
+    const day = query.get('to');
+    return Response.json({ allowed:true, ...summarize({
+      events: [{ day, room:'quiz-animals', kind:'match_score', at:1, value:300, source:'live' }],
+      sessions: [],
+      daily: [{ id:'attempt', day, tries:3, solved_at:1 }],
+    }, query.get('from'), day, query.get('mode')) });
+  }
+  const hooks = { ...view.hooks };
+  const stats = load('app/statistiques/PlayerStats.tsx', {
+    react:hooks,
+    '../../lib/themes':load('lib/themes.ts', {}),
+    '../components/AccountProvider':{ useAccount:() => ({ready:true, scope:'user'}) },
+    '../components/PrivacyControls':{ usePrivacySettings:() => ({choice:'yes'}) },
+  }, api, {setTimeout:run=>run()}).default;
+  Object.assign(hooks, panel.hooks);
+  const closed = panel.render(stats, { initialMode:'quiz' });
+  assert.match(markup(closed), /Par période/);
+  assert.doesNotMatch(markup(closed), /Record|Exporter|Chargement/);
+  assert.equal(requests.length, 0);
+  closed.props.onToggle({currentTarget:{open:true}});
+  const inner = elements(panel.render(stats, {initialMode:'quiz'})).find(el => el.key === 'user');
+  Object.assign(hooks, view.hooks);
+  const display = (mode='quiz')=>view.render(inner.type,{initialMode:mode});
+  display();
+  await view.flush();
+  assert.match(requests.at(-1), /mode=quiz$/);
+  const quiz = display();
+  const rendered = markup(quiz);
+  assert.match(rendered, /Record de la période/);
+  assert.match(rendered, /300 pts/);
+  assert.doesNotMatch(rendered, /Mots trouvés|<h1|ps-kpi/);
+  assert.match(rendered, /<details class="ps-fold"><summary>Bilan des parties/);
+  const aggregate = elements(quiz).find(el=>el.props?.type === 'checkbox');
+  aggregate.props.onChange({target:{checked:true}});
+  display();
+  await view.flush();
+  assert.match(requests.at(-1), /mode=all$/);
+  assert.match(markup(display()), /Mot du jour/);
+  display('daily');
+  await view.flush();
+  const daily = markup(display('daily'));
+  assert.match(daily, /Mots trouvés/);
+  assert.doesNotMatch(daily, /Record de la période|Résultats par salon/);
+  const period = elements(display('daily')).find(el=>el.type === 'select');
+  period.props.onChange({target:{value:'custom'}});
+  const from = elements(display('daily')).find(el=>el.props?.type === 'date');
+  const count = requests.length;
+  from.props.onChange({target:{value:''}});
+  display('daily');
+  await view.flush();
+  assert.equal(requests.length,count);
+  assert.match(markup(display('daily')), /Choisis une période valide/);
 });

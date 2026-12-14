@@ -16,7 +16,7 @@ export default function MobileRoomPlayers({players,phase,champion,room}:{players
  const dialog=useRef<HTMLDialogElement>(null),resumeInput=useRef<HTMLInputElement|null>(null);
  const [open,setOpen]=useState(false);
  const me=players.find(p=>p.id==='me'),myRank=players.findIndex(p=>p.id==='me')+1;
- const names=players.slice(0,2).map(p=>p.name+(p.id==='me'?' (vous)':'')).join(', ')+(players.length>2?'…':'');
+ const names=players.slice(0,2).map(p=>p.name+(p.id==='me'?' (toi)':'')).join(', ')+(players.length>2?'…':'');
  function close(){dialog.current?.close();}
  function closed(){
   setOpen(false);
@@ -37,7 +37,7 @@ export default function MobileRoomPlayers({players,phase,champion,room}:{players
     <ol className="mobile-roster-list" aria-label="Classement des joueurs présents">
      {players.map((p,i)=><li key={p.id} className={p.id==='me'?'is-self':undefined} data-solved={p.solved?'true':undefined}>
       <span className="mobile-roster-rank">{i+1}</span><span className="mobile-roster-avatar"><Avatar value={p.avatar} animated={false}/>{champion===p.id&&<Trophy size={14} aria-label="Vainqueur"/>}</span>
-      <div className="mobile-roster-player"><strong>{room?<ProfilePeek query={p.id==='me'?'':'?salon='+encodeURIComponent(room)+'&joueur='+p.id} name={p.name}>{p.name}</ProfilePeek>:p.name}{p.id==='me'&&<small> vous</small>}</strong><span>{playerStatus(p,phase,champion)}</span></div><b>{p.score}<small>pts</small></b>
+      <div className="mobile-roster-player"><strong>{room?<ProfilePeek query={p.id==='me'?'':'?salon='+encodeURIComponent(room)+'&joueur='+p.id} name={p.name}>{p.name}</ProfilePeek>:p.name}{p.id==='me'&&<small> toi</small>}</strong><span>{playerStatus(p,phase,champion)}</span></div><b>{p.score}<small>pts</small></b>
      </li>)}
      {!players.length&&<li className="mobile-roster-empty">Aucun joueur présent dans le salon.</li>}
     </ol>

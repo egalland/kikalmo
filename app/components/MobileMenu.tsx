@@ -1,11 +1,11 @@
 'use client';
 import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
-import {Bell,Menu,X} from 'lucide-react';
+import {Bell,Menu,X,Gift,Settings,ShoppingBag,UserRound} from 'lucide-react';
 import useNotificationCount from '../hooks/useNotificationCount';
 import GiftCodeModal from './GiftCodeModal';
 import NotificationInbox from './NotificationInbox';
 
-export default function MobileMenu({children,shopLabel="Boutique",activityHref="/statistiques"}:{children:ReactNode;shopLabel?:string;activityHref?:string|null}){
+export default function MobileMenu({children}:{children?:ReactNode}){
  const [giftOpen,setGiftOpen]=useState(false);
  const [inboxOpen,setInboxOpen]=useState(false);
  const unread=useNotificationCount();
@@ -52,24 +52,20 @@ export default function MobileMenu({children,shopLabel="Boutique",activityHref="
    </summary>
    {inboxOpen
     ? <section id={id} className="notifications-dropdown" aria-label="Notifications" tabIndex={-1}>
-       <a className="notification-device-settings" href="/notifications">Notifications sur cet appareil</a>
        <NotificationInbox onBack={returnToMenu}/>
       </section>
     : <nav id={id} aria-label="Navigation principale" onClick={e=>{
        if((e.target as HTMLElement).closest('a,button')&&root.current)root.current.open=false;
       }}>
+       <a href="/profil"><UserRound size={18} aria-hidden="true"/>Mon profil</a>
+       <a href="/boutique"><ShoppingBag size={18} aria-hidden="true"/>Boutique</a>
        <button type="button" className="inbox-menu-link"
          aria-label={unread?'Notifications · '+unreadLabel:'Notifications'}
          onClick={e=>{e.stopPropagation();setInboxOpen(true);}}>
         <Bell size={18} aria-hidden="true"/>Notifications{unread>0&&<b aria-hidden="true">{badge}</b>}
        </button>
-       <a href="/compte" className="account-menu-link">Mon compte</a>
-       <a href="/profil" className="account-menu-link">Mon profil</a>
-       {activityHref&&<a href={activityHref} className="account-menu-link">Mon activité</a>}
-       <div className="menu-shop-row">
-        <a href="/boutique">{shopLabel}</a>
-        <button type="button" className="gift-menu-button" onClick={()=>setGiftOpen(true)}>Code cadeau</button>
-       </div>
+       <button type="button" className="gift-menu-button" onClick={()=>setGiftOpen(true)}><Gift size={18} aria-hidden="true"/>Code cadeau</button>
+       <a href="/compte"><Settings size={18} aria-hidden="true"/>Réglages</a>
        {children}
       </nav>}
   </details>

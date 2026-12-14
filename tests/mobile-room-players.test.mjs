@@ -25,7 +25,7 @@ try{
  const render=()=>{cursor=0;tree=Players(props);};render();
  const nativeDialog={showModal(){modalOpen=true;nativeOpens++;},close(){modalOpen=false;dialog().props.onClose();}};
  values[0].current=nativeDialog;
- assert.match(text(tree),/3 joueurs/);assert.match(text(tree),/Alice, Emmanuel \(vous\)/);assert.match(text(tree),/550 pts/);assert.match(text(tree),/n° 2/);
+ assert.match(text(tree),/3 joueurs/);assert.match(text(tree),/Alice, Emmanuel \(toi\)/);assert.match(text(tree),/550 pts/);assert.match(text(tree),/n° 2/);
  assert.equal(trigger().props['aria-haspopup'],'dialog');assert.equal(trigger().props['aria-expanded'],false);
  assert.equal(dialog().props.children,false,'Closed roster does not render a second full avatar list');
  trigger().props.onPointerDown();trigger().props.onClick();render();

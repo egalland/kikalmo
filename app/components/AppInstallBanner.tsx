@@ -96,20 +96,19 @@ export default function AppInstallBanner() {
     <aside className="app-install-banner" aria-label="Installer Kikalmo">
       <img src="/app-icon-192.png" width="40" height="40" alt="" />
       <div>
-        <strong>Installe Kikalmo</strong>
-        <p>Retrouve le jeu sur ton écran d’accueil.</p>
-        {instructions && <p id="kikalmo-install-help">
-          {manual === 'ios' ? 'Dans Safari, touche Partager puis Sur l’écran d’accueil.'
-            : 'Dans le menu du navigateur, choisis Installer l’application ou Ajouter à l’écran d’accueil.'}
-        </p>}
+        <strong>Kikalmo sur ton écran d’accueil</strong>
       </div>
       <button type="button" className="app-install-action" onClick={()=>void install()}
-        aria-expanded={!prompt ? instructions : undefined}>
+        aria-expanded={!prompt ? instructions : undefined} aria-controls={instructions ? "kikalmo-install-help" : undefined}>
         <Download size={16} aria-hidden="true"/> Installer
       </button>
       <button type="button" className="app-install-close" onClick={() => setVisible(false)} aria-label="Fermer le bandeau d’installation">
         <X size={19} aria-hidden="true"/>
       </button>
+      {instructions && <p id="kikalmo-install-help" role="status">
+        {manual === 'ios' ? 'Dans Safari, touche « Partager », puis « Sur l’écran d’accueil ».'
+          : 'Dans le menu du navigateur, choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'}
+      </p>}
     </aside>
   );
 }

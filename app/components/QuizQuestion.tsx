@@ -81,7 +81,7 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
     } catch {
       if (generation.current !== sequence) return;
       if (automatic) setNeedsTap(true);
-      else setError('Lecture impossible. Appuie à nouveau sur Écouter.');
+      else setError('Lecture impossible. Réessaie.');
     }
   }
   useEffect(() => {
@@ -94,7 +94,7 @@ function QuizAudio({q, sound, context}: {q: QuizPrompt; sound: boolean; context:
     <button type="button" className="quiz-listen" onClick={() => playing ? stop() : void play(false)}>
       <span aria-hidden="true">{playing ? '■' : '▶'}</span> {playing ? 'Arrêter l’extrait' : heard ? 'Réécouter l’extrait' : q.audioLabel || 'Écouter la mélodie'}
     </button>
-    {needsTap && <p role="status">Appuie sur Écouter pour lancer le son.</p>}
+    {needsTap && <p role="status">Lecture automatique bloquée.</p>}
     {error && <p role="alert">{error}</p>}
   </div>;
 }
@@ -111,7 +111,7 @@ function CollectionPoster({q, reveal = false}: {q: QuizPrompt; reveal?: boolean}
       <span>{q.posterPublisher ? 'Collection · ' + q.posterPublisher : 'Ouvrir la collection'} ↗</span>
     </a>
     {reveal && <figcaption>{q.imageCredit}
-      {q.sources?.[0] && <a className="quiz-collection-original" href={q.sources[0]} target="_blank" rel="noopener noreferrer">Voir l’affiche dans la collection ↗</a>}
+      {q.sources?.[0] && <a className="quiz-collection-original" href={q.sources[0]} target="_blank" rel="noopener noreferrer">Affiche originale ↗</a>}
     </figcaption>}
   </figure>;
 }
@@ -163,11 +163,11 @@ function QuizCorrection({q, answer, pairs, choice, sound, art, onImageError}: Co
   const references = q.sources || [];
   const hasWikimedia = references.some(url => /(?:wikipedia|wiktionary|wikidata)\.org/i.test(url));
   return <div className="quiz-correction">
-    <span className="category-chip">La réponse</span>
+    <span className="category-chip">Réponse</span>
     {!art?.url && !q.poster && (q.image || q.src) && <img className="quiz-image correction-image" src={q.image || q.src}
       alt={q.imageAlt || 'Illustration de la manche'}/>}
     {pairs && q.solutionPairs && <p>{q.solutionPairs.filter((pair,i) => pair[1] === pairs[i]).length} / {q.solutionPairs.length} paires correctes</p>}
-    {choice && choice !== answer && <p>Ton choix : {choice}</p>}
+    {choice && choice !== answer && <p>Ton choix · {choice}</p>}
     {q.solutionPairs ? <ul className="quiz-solutions">{q.solutionPairs.map(([left, right],i) =>
       <li key={left}><span>{left}</span><span aria-hidden="true">→</span><strong>{right}{pairs && <span className={pairs[i]===right?'quiz-pair-right':'quiz-pair-missed'} aria-label={pairs[i]===right?'Paire trouvée':'Paire manquée'}>{pairs[i]===right?' ✓':' ×'}</span>}</strong></li>)}</ul>
       : q.solutionOrder ? <ol className="quiz-order-solution">{q.solutionOrder.map(item =>

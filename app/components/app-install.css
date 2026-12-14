@@ -12,7 +12,7 @@
 }
 .app-install-banner img { border-radius: .65rem; }
 .app-install-banner strong { font-size: .95rem; }
-.app-install-banner p { margin: .15rem 0 0; font-size: .8rem; line-height: 1.35; }
+.app-install-banner p { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .9rem; line-height: 1.45; }
 .app-install-banner button { min-height: 44px; min-width: 44px; cursor: pointer; font-family: inherit; }
 .app-install-action {
   display: inline-flex;

@@ -1,58 +1,207 @@
 'use client';
-import {useEffect,useState} from 'react';
+
+import {useEffect,useRef,useState} from 'react';
+import {Bell,Check,ChevronRight,Copy,Download,FileUp,KeyRound,LogOut,Shield,Shirt,UserRound} from 'lucide-react';
 import {useAccount} from '../components/AccountProvider';
 import Avatar from '../components/Avatar';
-import ProfileEditor from '../components/ProfileEditor';
-import AnimatedLogo from '../components/AnimatedLogo';
-import {CurrencyAmount} from '../components/Currency';
+import SiteHeader from '../components/SiteHeader';
 import {giftCodeFromHash,giftPath} from '../../lib/gift-links';
 import {CURRENT_ORIGIN} from '../../lib/profile-transfer';
-import type {Wallet} from '../../lib/cosmetics';
+
+type AccountAction='create'|'import'|'export'|'rotate'|'logout';
+
 export default function AccountPage(){
- const account=useAccount(),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[legacyKey,setLegacyKey]=useState(''),[keyIn,setKeyIn]=useState(''),[exported,setExported]=useState<{scope:string;key:string}|null>(null),[reveal,setReveal]=useState(false),[editing,setEditing]=useState(false),[confirm,setConfirm]=useState(false),[balance,setBalance]=useState<{scope:string;wallet:Wallet}|null>(null);
+ const account=useAccount();
+ const [busy,setBusy]=useState<AccountAction|null>(null);
+ const [error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [legacyKey,setLegacyKey]=useState(''),[keyIn,setKeyIn]=useState('');
+ const [exported,setExported]=useState<{scope:string;key:string}|null>(null);
+ const [reveal,setReveal]=useState(false),[copied,setCopied]=useState(false),[confirm,setConfirm]=useState(false);
  const [gift,setGift]=useState({code:'',card:''});
- const [transferred,setTransferred]=useState(()=>typeof location!=='undefined'&&location.origin===CURRENT_ORIGIN&&new URLSearchParams(location.search).get('transfert')==='ok');
- const {transferLink}=account;
+ const [transferred,setTransferred]=useState(false);
+ const recovery=useRef<HTMLDetailsElement>(null), secret=useRef<HTMLElement>(null), alert=useRef<HTMLDivElement>(null);
+ const {connected,profile,transferLink,ready}=account;
+ const keyOut=connected&&exported&&exported.scope===account.scope?exported.key:'';
+
  useEffect(()=>{
-  if(!account.ready)return;
   const url=new URL(location.href);
-  if(url.hash==='#cle')document.getElementById('cle')?.scrollIntoView();
-  if(url.searchParams.get('transfert')!=='ok')return;
-  url.searchParams.delete('transfert');
-  history.replaceState(history.state,'',url);
- },[account.ready,account.connected]);
- useEffect(()=>{setGift({code:giftCodeFromHash(window.location.hash),card:new URLSearchParams(window.location.search).get('carte')??''});},[]);
- const scope=account.scope||'guest';
- const wallet=balance?.scope===scope?balance.wallet:null;
- const keyOut=exported?.scope===scope?exported.key:'';
+  setGift({code:giftCodeFromHash(url.hash),card:url.searchParams.get('carte')??''});
+  if(url.searchParams.get('transfert')==='ok'){
+   setTransferred(url.origin===CURRENT_ORIGIN);
+   url.searchParams.delete('transfert');
+   history.replaceState(history.state,'',url);
+  }
+ },[]);
  useEffect(()=>{
-  if(!account.ready)return;
-  const abort=new AbortController();
-  void fetch('/api/economy',{signal:abort.signal}).then(r=>r.ok?r.json() as Promise<Wallet>:null).then(d=>{if(d&&!abort.signal.aborted)setBalance({scope,wallet:d});}).catch(()=>{});
-  return()=>abort.abort();
- },[account.ready,scope]);
- async function act(action:string){if(busy)return;setBusy(true);setTransferred(false);setError('');setNotice('');try{const d=await account.act(action,{...(action==='create'?{profile:account.profile,...(legacyKey.trim()?{key:legacyKey.trim()}: {})}:{}),...(action==='import'?{key:keyIn}:{})});setKeyIn('');setLegacyKey('');if(d.key&&d.scope){setExported({key:d.key,scope:d.scope});setReveal(false);}if(action==='logout'){setExported(null);setConfirm(false);}if(action==='rotate')setConfirm(false);setNotice(action==='import'?'Votre compte est récupéré. Votre personnage et votre progression sont disponibles.':action==='create'?'Votre progression est liée au compte. Conservez votre clé privée.':action==='rotate'?'Nouvelle clé créée. Les autres appareils ont été déconnectés.':action==='logout'?'Cet appareil est déconnecté.':'Clé prête à être sauvegardée.');}catch(e){setError(e instanceof Error?e.message:'Opération impossible.');}finally{setBusy(false);}}
- function download(){const url=URL.createObjectURL(new Blob([keyOut+'\n'],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download='Kikalmo_cle_compte_privee.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
- return <main className="account-page"><header><a href="/" aria-label="Kikalmo, retour au jeu"><AnimatedLogo/></a><a href="/" className="text-button">← Retour au jeu</a></header><h1>Mon compte</h1><p className="account-intro">Un personnage, une progression, sur tous vos appareils.</p>
- {!account.ready?<p role="status">Chargement du compte…</p>:<>
- {transferred&&(account.connected
-  ?<p role="status" className="notice transfer-success">Profil retrouvé ! Votre personnage et votre progression sont disponibles sur Kikalmo.fr.</p>
-  :<p role="alert" className="notice error">La connexion au profil transféré n’a pas pu être confirmée. Vérifiez que les cookies sont autorisés et réessayez.</p>)}
- {transferLink&&!busy&&<section className="account-card transfer-entry">
-  <div>
-   <h2>{transferLink.href==='/transfert'?'Vous jouiez sur l’ancienne adresse ?':'Kikalmo change d’adresse'}</h2>
-   <p>{transferLink.href==='/transfert'?'Retrouvez votre personnage sans saisir de clé depuis le navigateur où vous jouiez. Votre progression invitée reste séparée.':'Gardez votre personnage et votre progression sur Kikalmo.fr. Vous pourrez confirmer votre profil avant le transfert.'}</p>
+  if(!ready)return;
+  function recover(){
+   if(location.hash!=='#cle'||!recovery.current)return;
+   recovery.current.open=true;
+   recovery.current.scrollIntoView({block:'nearest'});
+  }
+  recover();
+  window.addEventListener('hashchange',recover);
+  return()=>window.removeEventListener('hashchange',recover);
+ },[ready]);
+ useEffect(()=>{
+  setConfirm(false);
+  setReveal(false);
+  setCopied(false);
+  setExported(value=>value?.scope===account.scope?value:null);
+ },[account.scope]);
+ useEffect(()=>{
+  if(keyOut)secret.current?.focus({preventScroll:false});
+ },[keyOut]);
+ useEffect(()=>{
+  if(error||notice||account.error)alert.current?.scrollIntoView({block:'nearest'});
+ },[error,notice,account.error]);
+
+ async function act(action:AccountAction){
+  if(busy)return;
+  setBusy(action);setTransferred(false);setError('');setNotice('');
+  try{
+   const data=await account.act(action,{
+    ...(action==='create'?{profile,...(legacyKey.trim()?{key:legacyKey.trim()}:{})}:{}),
+    ...(action==='import'?{key:keyIn}:{}),
+   });
+   setKeyIn('');setLegacyKey('');setConfirm(false);setReveal(false);setCopied(false);
+   if(action==='import'||action==='logout'){
+    setExported(null);
+    if(location.hash==='#cle')history.replaceState(history.state,'',location.pathname+location.search);
+    setNotice(action==='logout'?'Cet appareil est déconnecté.':'Compte récupéré.');
+   }else if(data.key&&data.scope){
+    setExported({key:data.key,scope:data.scope});
+    if(action==='rotate')setNotice('Clé renouvelée. Les autres appareils ont été déconnectés.');
+    if(action==='create')setNotice('Compte créé. Garde une copie de ta clé.');
+   }
+  }catch(e){setError(e instanceof Error?e.message:'Opération impossible.');}
+  finally{setBusy(null);}
+ }
+
+ function download(){
+  if(!keyOut)return;
+  const url=URL.createObjectURL(new Blob([keyOut+'\n'],{type:'text/plain'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='Kikalmo_cle_compte_privee.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }
+
+ async function copy(){
+  if(!keyOut)return;
+  setError('');
+  try{await navigator.clipboard.writeText(keyOut);setCopied(true);}
+  catch{setError('Affiche la clé et sélectionne-la pour la copier.');}
+ }
+
+ const restore=<form onSubmit={e=>{e.preventDefault();void act('import');}}>
+  <p>{connected?'Sauvegarde ta clé actuelle avant de changer de compte. ':'Ton profil invité reste sur cet appareil. '}Les progressions restent séparées.</p>
+  <label htmlFor="account-key-in">Clé privée</label>
+  <div className="account-key-input">
+   <input id="account-key-in" type="password" value={keyIn} onChange={e=>setKeyIn(e.target.value)}
+    placeholder="KK1_…" maxLength={80} required autoComplete="off" spellCheck={false} disabled={!!busy}/>
+   <label className="account-key-file">
+    <FileUp size={18} aria-hidden="true"/>Fichier
+    <input type="file" aria-label="Importer un fichier de clé" accept=".txt,text/plain" disabled={!!busy} onChange={async e=>{
+     const file=e.target.files?.[0];
+     e.target.value='';
+     if(!file)return;
+     setError('');setKeyIn('');
+     try{
+      if(file.size>4096){setError('Fichier de clé trop volumineux.');return;}
+      const key=(await file.text()).trim();
+      if(!key||key.length>80){setError('Fichier de clé invalide.');return;}
+      setKeyIn(key);
+     }catch{setError('Impossible de lire ce fichier.');}
+    }}/>
+   </label>
   </div>
-  <div className="account-actions"><a className="primary" href={transferLink.href}>{transferLink.label}</a></div>
- </section>}
- {account.profile&&<section className="account-character"><Avatar value={account.profile.avatar} label={account.profile.name}/><div><h2>{account.profile.name}</h2><p>{account.connected?'Personnage enregistré sur votre compte.':'Personnage invité sur cet appareil.'}</p>{wallet&&<div className="account-balances"><CurrencyAmount amount={wallet.room} currency="room"/><CurrencyAmount amount={wallet.daily} currency="daily"/></div>}<button type="button" disabled={busy} onClick={()=>setEditing(true)}>Modifier mon personnage</button></div></section>}
- {account.connected?<section className="account-card"><h2>Votre progression vous suit</h2><p>L’administration peut consulter ou remplacer votre clé pour vous aider à récupérer votre compte.</p><p>Personnage, pièces, étoiles, achats, amis, blocages, messages et défi du jour sont partagés entre vos appareils. Les statistiques restent facultatives.</p><p>{account.devices} appareil{account.devices>1?'s':''} connecté{account.devices>1?'s':''}.</p><div className="account-actions"><button disabled={busy} onClick={()=>void act('export')}>Sauvegarder ma clé</button><a href="/statistiques">Mon activité</a><button disabled={busy} onClick={()=>void act('logout')}>Déconnecter cet appareil</button></div><details><summary>Renouveler ma clé privée</summary><p>La nouvelle clé remplace l’ancienne et déconnecte les autres appareils. Vos données sont conservées.</p>{!confirm?<button disabled={busy} onClick={()=>setConfirm(true)}>Renouveler la clé…</button>:<div className="account-actions"><button disabled={busy} onClick={()=>void act('rotate')}>Confirmer le renouvellement</button><button disabled={busy} onClick={()=>setConfirm(false)}>Annuler</button></div>}</details></section>:<section className="account-card"><h2>Lier mon personnage</h2><p>Conservez votre personnage, vos monnaies et vos achats actuels. Votre code ami et vos relations restent les mêmes.</p><p>Si une clé de statistiques est déjà présente ici, elle sera liée à ce compte. Faites cette première association sur l’appareil qui possède votre progression.</p><details><summary>Utiliser une ancienne clé de statistiques</summary><label htmlFor="account-legacy-key">Clé privée déjà sauvegardée</label><input id="account-legacy-key" type="password" value={legacyKey} onChange={e=>setLegacyKey(e.target.value)} maxLength={80} autoComplete="off" spellCheck={false} placeholder="KK1_…"/></details>{account.profile?<button className="primary" disabled={busy||!!account.error} onClick={()=>void act('create')}>Lier mon personnage et obtenir ma clé</button>:<button className="primary" disabled={busy} onClick={()=>setEditing(true)}>Créer mon personnage</button>}</section>}
- {keyOut&&<section className="account-card account-secret"><h2>Votre clé privée</h2><p>Elle donne accès à votre compte. Gardez-la pour vous et conservez-en une copie : aucune récupération par e-mail n’est prévue.</p><label htmlFor="account-key-out">Clé du compte</label><input id="account-key-out" type={reveal?'text':'password'} readOnly value={keyOut} autoComplete="off" spellCheck={false}/><div className="account-actions"><button onClick={()=>setReveal(v=>!v)}>{reveal?'Masquer':'Afficher'}</button><button onClick={async()=>{try{await navigator.clipboard.writeText(keyOut);setNotice('Clé copiée.');}catch{setError('Sélectionnez la clé pour la copier.');}}}>Copier</button><button onClick={download}>Télécharger ma clé</button><button onClick={()=>setExported(null)}>Fermer</button></div></section>}
- <section id="cle" className="account-card"><h2>{account.connected?'Ouvrir un autre compte':'Récupérer mon compte'}</h2><p>Collez la clé privée créée sur votre appareil d’origine. La récupération ouvre ce compte ; elle ne fusionne pas deux progressions. Sauvegardez d’abord la clé du compte actuel s’il contient des données à conserver.</p><form onSubmit={e=>{e.preventDefault();void act('import')}}><label htmlFor="account-key-in">Clé privée</label><input id="account-key-in" type="password" value={keyIn} onChange={e=>setKeyIn(e.target.value)} placeholder="KK1_…" maxLength={80} autoComplete="off" spellCheck={false}/><label className="account-key-file">Ou choisir votre fichier de clé<input type="file" accept=".txt,text/plain" disabled={busy} onChange={async e=>{const f=e.target.files?.[0];if(f){if(f.size>4096)setError('Fichier de clé trop volumineux.');else setKeyIn((await f.text()).trim());}e.target.value='';}}/></label><button className="primary" disabled={busy||!keyIn.trim()}>{busy?'Un instant…':'Récupérer mon compte'}</button></form></section>
- </>}
- {(error||account.error)&&<p role="alert" className="notice error">{error||account.error} {account.error&&<button onClick={()=>void account.refresh()}>Réessayer</button>}</p>}{notice&&<p className="notice" role="status">{notice}</p>}
- {account.connected&&gift.code&&<div className="account-actions"><a className="primary" href={giftPath(gift.code,'/cadeau',gift.card)}>Revenir à la carte cadeau</a></div>}
- <footer><a href="/confidentialite">Confidentialité</a> · <a href="/">Retour aux salons</a></footer>
- {editing&&<ProfileEditor accountRevision={account.connected?account.revision:undefined} initial={account.profile} onCancel={()=>setEditing(false)} inRoom={false} onSave={async(p,revision)=>{await account.save(p,revision);setEditing(false);}}/>}
- </main>;
+  <button className="primary" type="submit" disabled={!!busy||!keyIn.trim()}>{busy==='import'?'Connexion…':'Se connecter'}</button>
+ </form>;
+
+ return <div className="account-shell">
+  <SiteHeader ownProfile/>
+  <main className="account-page">
+   <h1>Réglages</h1>
+   {!ready?<p role="status">Chargement…</p>:<>
+    <section className="account-identity">
+     {profile&&<Avatar value={profile.avatar} animated={false} label={profile.name}/>}
+     <div><h2>{profile?.name||'Mon profil'}</h2><p>{connected?'Compte connecté':'Profil invité'}</p></div>
+     <nav aria-label="Personnage" className="account-actions">
+      <a href="/profil"><UserRound size={17} aria-hidden="true"/>Mon profil</a>
+      <a href="/profil?vue=vestiaire"><Shirt size={17} aria-hidden="true"/>Vestiaire</a>
+     </nav>
+    </section>
+    {transferred&&(connected
+     ?<p role="status" className="notice">Profil transféré sur Kikalmo.fr.</p>
+     :<p role="alert" className="notice error">Connexion non confirmée. Autorise les cookies et réessaie.</p>)}
+    <div ref={alert} className="account-feedback">
+     {(error||account.error)&&<p role="alert" className="notice error">{error||account.error} {account.error&&<button onClick={()=>void account.refresh()}>Réessayer</button>}</p>}
+     {notice&&<p className="notice" role="status">{notice}</p>}
+    </div>
+    {connected&&gift.code&&<div className="account-actions"><a className="primary" href={giftPath(gift.code,'/cadeau',gift.card)}>Revenir à la carte cadeau</a></div>}
+    {transferLink&&transferLink.href!=='/transfert'&&!busy&&<section className="account-card">
+     <h2>Passer sur Kikalmo.fr</h2>
+     <p>Confirme ton profil pour garder tes achats et ta progression.</p>
+     <div className="account-actions"><a className="primary" href={transferLink.href}>Transférer mon profil</a></div>
+    </section>}
+    {connected?<section className="account-card">
+     <h2><KeyRound size={20} aria-hidden="true"/>Ma clé privée</h2>
+     {keyOut?<section ref={secret} className="account-secret" tabIndex={-1} aria-label="Sauvegarder la clé">
+      <p>Cette clé donne accès à ton compte. Garde une copie en lieu sûr et ne la partage jamais. Aucune récupération par e-mail.</p>
+      <input aria-label="Clé du compte" type={reveal?'text':'password'} readOnly value={keyOut} autoComplete="off" spellCheck={false}/>
+      <div className="account-actions">
+       <button onClick={()=>setReveal(v=>!v)}>{reveal?'Masquer':'Afficher'}</button>
+       <button onClick={()=>void copy()}>{copied?<Check size={17} aria-hidden="true"/>:<Copy size={17} aria-hidden="true"/>}{copied?'Copiée':'Copier'}</button>
+       <button className="primary" onClick={download}><Download size={17} aria-hidden="true"/>Télécharger</button>
+       <button onClick={()=>setExported(null)}>Fermer</button>
+      </div>
+     </section>:account.hasKey?<>
+      <p>Utilise ta clé pour retrouver ta progression sur un autre appareil.</p>
+      <button className="primary" disabled={!!busy} onClick={()=>void act('export')}>{busy==='export'?'Chargement…':'Sauvegarder ma clé'}</button>
+     </>:<p>Clé indisponible sur cet appareil. Tu peux la renouveler ici.</p>}
+     <details key={account.hasKey?'saved':'missing'} open={!account.hasKey} onToggle={e=>{if(!e.currentTarget.open)setConfirm(false);}}>
+      <summary>Renouveler ma clé</summary>
+      <p>La nouvelle clé remplace l’ancienne et déconnecte les autres appareils. Tes données sont conservées.</p>
+      <p>L’administration peut consulter ou remplacer ta clé pour t’aider à récupérer ton compte.</p>
+      {!confirm?<button disabled={!!busy} onClick={()=>setConfirm(true)}>Renouveler…</button>:<div className="account-actions">
+       <button disabled={!!busy} onClick={()=>void act('rotate')}>Confirmer le renouvellement</button>
+       <button disabled={!!busy} onClick={()=>setConfirm(false)}>Annuler</button>
+      </div>}
+     </details>
+     <details>
+      <summary>Appareils et déconnexion</summary>
+      <p>{account.devices} appareil{account.devices>1?'s':''} connecté{account.devices>1?'s':''}. Sauvegarde ta clé avant de te déconnecter.</p>
+      <button disabled={!!busy} onClick={()=>void act('logout')}><LogOut size={17} aria-hidden="true"/>Déconnecter cet appareil</button>
+     </details>
+    </section>:<section className="account-card">
+     <h2>Créer un compte</h2>
+     <p>Garde ton personnage, tes achats, tes amis et ta progression. Crée ta clé sur l’appareil où tu joues.</p>
+     <details>
+      <summary>Ancienne clé de statistiques</summary>
+      <p>Si la clé est déjà sur cet appareil, elle sera liée automatiquement.</p>
+      <label htmlFor="account-legacy-key">Autre clé à associer</label>
+      <input id="account-legacy-key" type="password" value={legacyKey} onChange={e=>setLegacyKey(e.target.value)}
+       maxLength={80} autoComplete="off" spellCheck={false} placeholder="KK1_…" disabled={!!busy}/>
+     </details>
+     {profile?<button className="primary" disabled={!!busy||!!account.error} onClick={()=>void act('create')}>
+      {busy==='create'?'Création…':'Créer ma clé'}
+     </button>:<div className="account-actions"><a className="primary" href="/profil?vue=vestiaire">Créer mon personnage</a></div>}
+    </section>}
+    <details key={connected?'switch':'recover'} ref={recovery} id="cle" className="account-card" open={!connected}>
+     <summary>{connected?'Changer de compte':'Récupérer mon compte'}</summary>
+     {restore}
+     {transferLink?.href==='/transfert'&&!busy&&<div className="account-recover">
+      <a href={transferLink.href}>{transferLink.label}<ChevronRight size={16} aria-hidden="true"/></a>
+      <p>Sans clé, utilise le navigateur où tu jouais sur l’ancienne adresse.</p>
+     </div>}
+    </details>
+   </>}
+   <nav className="account-card account-links" aria-label="Préférences">
+    <a href="/notifications#reglages"><Bell size={19} aria-hidden="true"/>Notifications<ChevronRight size={17} aria-hidden="true"/></a>
+    <a href="/confidentialite"><Shield size={19} aria-hidden="true"/>Confidentialité<ChevronRight size={17} aria-hidden="true"/></a>
+   </nav>
+  </main>
+ </div>;
 }

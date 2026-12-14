@@ -1,17 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import {useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
-import {Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
+import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type MouseEvent,type CSSProperties,type ReactNode} from 'react';
+import {ChartColumn,History as HistoryIcon,Pencil,Shirt,Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
 import {BADGES,TIERS,badgeReward,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {BADGE_COSTUMES} from '../../lib/cosmetics';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
-import {PROFILE_KEY,parseProfile,previewItem} from '../../lib/profile';
+import {PROFILE_KEY,parseProfile,previewItem,type Profile} from '../../lib/profile';
 import type {BadgeSlots,Showcase} from '../../lib/player-showcase';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
 import Avatar from './Avatar';
 import {CurrencyIcon} from './Currency';
 import QuizWoolArt from './QuizWoolArt';
+import {useAccount} from './AccountProvider';
+import {profileView,profileLink,type ProfileView} from '../../lib/profile-views';
+import type {StatsMode} from '../../lib/stats';
+
+const History=lazy(()=>import('../statistiques/History'));
+const PlayerStats=lazy(()=>import('../statistiques/PlayerStats'));
+const ProfileEditor=lazy(()=>import('./ProfileEditor'));
+const panels=[
+ {id:'ecussons',label:'Écussons',Icon:Medal},
+ {id:'vestiaire',label:'Vestiaire',Icon:Shirt},
+ {id:'parties',label:'Historique',Icon:HistoryIcon},
+ {id:'statistiques',label:'Statistiques',Icon:ChartColumn},
+] as const;
+const loading=<p role="status" className="showcase-status">Chargement…</p>;
 
 // Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Partial<Record<BadgeId,number>>={
@@ -120,10 +134,10 @@ function BadgeCard({badge,progress,own,pinned,onOpen}:{badge:Badge;progress:Badg
    aria-label={`Détails de l’écusson ${badge.title} · ${label}${pinned?' · Épinglé':''}`} onClick={onOpen}>
    <MedalPatch badge={badge} tier={tier}/>
    {pinned&&<Pin className="badge-card-pin-mark" size={14} aria-hidden="true"/>}
-   <span className="badge-card-copy"><strong>{badge.title}</strong><small>{label}</small></span>
+   <span className="badge-card-copy"><strong>{badge.title}</strong>{tier>0&&badge.levels.length>1&&<small>{label}</small>}</span>
    <ChevronRight className="badge-card-chevron" size={16} aria-hidden="true"/>
   </button>
-  {own&&<BadgeProgressLine badge={badge} progress={progress}/>}
+  {own&&tier<badge.levels.length&&progress.value>0&&<BadgeProgressLine badge={badge} progress={progress}/>}
  </article>;
 }
 
@@ -159,7 +173,7 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
    <header className="badge-detail-header">
     <MedalPatch badge={badge} tier={tier}/>
     <div><p>{badge.category}</p><h2 id={title}>{badge.title}</h2><strong>{badgeLabel(badge,tier)}</strong>
-     {dates?.[0]&&<small>Première obtention enregistrée le <BadgeDate day={dates[0]}/></small>}
+     {dates?.[0]&&<small>Depuis le <BadgeDate day={dates[0]}/></small>}
     </div>
     <button type="button" className="badge-detail-close" autoFocus disabled={busy} aria-label="Fermer les détails" onClick={close}><X size={21}/></button>
    </header>
@@ -185,7 +199,7 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
         </span>
         <div><strong>{limited?'Écusson':TIERS[index]}</strong>
          {!historical&&<small>{badge.id==='salons'&&index===4?'Objectif · 13 × 5':'Objectif · '+numberFormat.format(target)}</small>}
-         <small>{earned?(day?<>Enregistré le <BadgeDate day={day}/></>:'Obtenu · date indisponible'):'À débloquer'}</small>
+         <small>{earned?(day?<><BadgeDate day={day}/></>:'Obtenu'):'À débloquer'}</small>
         </div>
         <BadgeReward {...badgeReward(badge,index+1)}/>
         {costumes.filter(costume=>costume.tier===index+1).map(costume=><div key={costume.id} className="badge-detail-costume">
@@ -195,7 +209,7 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
        </li>;
       })}
      </ol>
-     {own&&costumes.some(costume=>costume.tier<=tier)&&<div className="badge-rooms"><a href="/?character">Voir mon vestiaire</a></div>}
+     {own&&costumes.some(costume=>costume.tier<=tier)&&<div className="badge-rooms"><a href="/profil?vue=vestiaire">Voir mon vestiaire</a></div>}
     </section>
    </div>
   </div>
@@ -225,8 +239,12 @@ function BadgePicker({badges,working,failure,onChoose,onClose}:{badges:Array<{ba
  }</BadgeDialog>;
 }
 
-function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;onSave:(pins:BadgeSlots)=>Promise<void>}){
- const [mode,setMode]=useState<typeof modes[number]['id']>('words');
+type PanelProps={query:string;compact:boolean;initialMode:StatsMode;initialView:ProfileView};
+function ShowcaseContent({data,compact,onSave,initialView,query,initialMode}:PanelProps&{data:Showcase;onSave:(pins:BadgeSlots)=>Promise<void>}){
+ const account=useAccount();
+ const personal=!compact&&!query&&data.own;
+ const [view,setView]=useState<ProfileView>(()=>profileView(initialView,personal));
+ const [mode,setMode]=useState<typeof modes[number]['id']>(initialMode==='quiz'?'quiz':'words');
  const [working,setWorking]=useState(false),[notice,setNotice]=useState(''),[failure,setFailure]=useState('');
  const [category,setCategory]=useState<string>('Tous');
  const [showAllBadges,setShowAllBadges]=useState(false);
@@ -243,13 +261,41 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  const visibleBadges=BADGES
   .filter(badge=>category==='Tous'||badge.category===category)
   .map(badge=>({badge,progress:getProgress(badge.id)}))
-  .filter(({progress})=>showAllBadges||progress.tier>0);
+  .filter(({progress})=>!unlocked.length||showAllBadges||progress.tier>0);
  useEffect(()=>{
-  if(!compact&&location.hash==='#ecussons') collection.current?.scrollIntoView();
- },[compact]);
+  if(compact)return;
+  const sync=()=>setView(profileView(new URLSearchParams(location.search).get('vue'),personal));
+  window.addEventListener('popstate',sync);
+  return ()=>window.removeEventListener('popstate',sync);
+ },[personal,compact]);
+ useEffect(()=>{
+  if(!compact&&view==='ecussons'&&location.hash==='#ecussons') collection.current?.scrollIntoView();
+ },[compact,view]);
+ const panelHref=(tab:ProfileView)=>profileLink(tab,initialMode,query);
+ function goTo(tab:ProfileView,event?:MouseEvent<HTMLAnchorElement>){
+  if(event&&(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0))return;
+  event?.preventDefault();
+  setNotice('');setFailure('');setSelectedBadge(null);setPickerIndex(null);
+  if(!compact&&tab!==view)window.history.pushState(window.history.state,'',panelHref(tab));
+  setView(tab);
+ }
+ async function saveAppearance(profile:Profile,revision?:number){
+  const next=await account.save(profile,revision);
+  if(!account.connected){
+   try {localStorage.setItem(PROFILE_KEY,JSON.stringify(next));}
+   catch {throw Error('Le navigateur bloque la sauvegarde de ta tenue.');}
+   if(data.slug){
+    const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({appearanceOnly:true,character:next})});
+    if(!result.ok)throw Error('Tenue enregistrée sur cet appareil. Réessaie pour actualiser le profil public.');
+   }
+  }
+  goTo('ecussons');
+  setNotice('Profil enregistré.');
+ }
  const pinIds=data.settings.pins;
  const pinCount=pinIds.filter(id=>id!==null).length;
- const canManagePins=data.own&&!compact;
+ const canManagePins=personal;
  const featured=pinIds.length||canManagePins?pinIds:unlocked.slice().sort((a,b)=>Number(specialBadges.has(b.id))-Number(specialBadges.has(a.id))||b.tier-a.tier).slice(0,3).map(b=>b.id);
  const featuredSlots=Array.from({length:canManagePins?3:featured.length},(_,index)=>{
   const badge=BADGES.find(entry=>entry.id===featured[index]);
@@ -307,7 +353,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   '--diamond-yarn':`url("#${yarnId}")`,
   ...Object.fromEntries(Object.keys(badgeDyes).map(name=>[`--dye-${name}`,`url("#${yarnId}-${name}")`])),
  } as CSSProperties;
- return <div className="showcase-content" style={dyes}>
+ return <div className="showcase-content" style={dyes} data-panel={view}>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style={{position:'absolute'}}>
    <defs>
     {/* Recolor violet stitches on the existing platinum illustrations for Diamond. */}
@@ -332,58 +378,78 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
   </svg>
   <header className="showcase-hero">
    <div className="showcase-identity">
-    <div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>
+    {personal&&view!=='vestiaire'?<a className="showcase-face" href={panelHref('vestiaire')} onClick={e=>goTo('vestiaire',e)} aria-label="Modifier mon personnage" title="Vestiaire">
+     <Avatar value={data.avatar} animated={false}/><span><Pencil size={14} aria-hidden="true"/></span>
+    </a>:<div className="showcase-face"><Avatar value={data.avatar} animated={false}/></div>}
     <div className="showcase-person">
-     <h1>{data.name}</h1><p>{badgeCount} écusson{badgeCount!==1?'s':''} obtenu{badgeCount!==1?'s':''}</p>
-     {canManagePins&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink}><Copy size={14} aria-hidden="true"/> Copier le lien</button>}
+     <h1>{data.name}</h1>
+     {view==='ecussons'&&badgeCount>0&&<p>{badgeCount} écusson{badgeCount!==1?'s':''} obtenu{badgeCount!==1?'s':''}</p>}
     </div>
+    {canManagePins&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink} title="Copier le lien du profil" aria-label="Copier le lien du profil"><Copy size={17} aria-hidden="true"/></button>}
    </div>
-   {(canManagePins||featuredSlots.some(slot=>slot&&slot.progress.tier>0))&&<div className="showcase-featured" role="group" aria-label={pinCount||canManagePins?'Écussons épinglés':'Écussons en vedette'}>
+   {view==='ecussons'&&((canManagePins&&unlocked.length>0)||featuredSlots.some(slot=>slot&&slot.progress.tier>0))&&<div className="showcase-featured" role="group" aria-label={pinCount||canManagePins?'Écussons épinglés':'Écussons en vedette'}>
     {featuredSlots.map((slot,index)=>slot&&slot.progress.tier>0?
      <button key={index} className="showcase-featured-badge" style={{gridColumn:index+1}} type="button" aria-haspopup="dialog" aria-label={'Détails de l’écusson '+slot.badge.title} onClick={()=>openBadge(slot.badge.id)}>
       <MedalPatch badge={slot.badge} tier={slot.progress.tier} showMilestones={false}/>
       <strong>{slot.badge.title}</strong>
       {slot.badge.levels.length>1&&<small data-tier={slot.progress.tier}>{TIERS[slot.progress.tier-1]}</small>}
-     </button>:canManagePins&&<button key={index} className="showcase-featured-badge showcase-featured-empty" style={{gridColumn:index+1}} type="button" aria-haspopup="dialog" aria-label={'Choisir un écusson pour l’emplacement '+(index+1)} onClick={()=>openPicker(index)}>
-      <Plus size={23} aria-hidden="true"/><span>Emplacement libre</span>
+     </button>:canManagePins&&<button key={index} className="showcase-featured-badge showcase-featured-empty" style={{gridColumn:index+1}} type="button" aria-haspopup="dialog" aria-label={'Épingler un écusson à la place '+(index+1)} onClick={()=>openPicker(index)}>
+      <Plus size={20} aria-hidden="true"/><span>Épingler</span>
      </button>)}
    </div>}
   </header>
+  <nav className="profile-tabs" aria-label={personal?'Mon profil':'Profil'} data-personal={personal}>
+   {panels.filter(tab=>personal||tab.id!=='vestiaire').map(({id,label,Icon})=>
+    <a key={id} href={panelHref(id)} onClick={e=>goTo(id,e)} aria-current={id===view?'page':undefined}>
+     <Icon size={19} aria-hidden="true"/>{!personal&&id==='parties'?'Parties':label}
+    </a>)}
+  </nav>
   {pickerIndex===null&&!activeBadge&&(failure||notice)&&<p className="showcase-notice" role={failure?'alert':'status'}>{failure||notice}</p>}
-  <section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection}>
-   <div className="showcase-collection-head"><h2><Medal size={22} aria-hidden="true"/> Collection d’écussons</h2>{data.own&&<span>{pinCount}/3 épinglés</span>}</div>
+  {personal&&view==='vestiaire'&&<Suspense fallback={loading}>
+   <ProfileEditor inline initial={account.profile} accountRevision={account.connected?account.revision:undefined}
+    onSave={saveAppearance} onCancel={()=>goTo('ecussons')} inRoom={false}/>
+  </Suspense>}
+  {personal&&view==='parties'&&<section className="personal-stats profile-activity" aria-label="Historique">
+   <Suspense fallback={loading}><History lobby={initialMode==='quiz'?'/quiz':'/'} initialMode={initialMode}/></Suspense>
+  </section>}
+  {view==='ecussons'&&<section id={compact?undefined:'ecussons'} className="showcase-card showcase-collection" ref={collection} aria-label="Écussons">
    <div className="showcase-collection-controls">
-    <div className="showcase-filters" role="group" aria-label="Catégorie d’écussons">
-     {categories.map(name=><button type="button" key={name} onClick={()=>setCategory(name)} aria-pressed={name===category}>{name}</button>)}
-    </div>
-    <button type="button" className="showcase-badges-toggle" aria-controls={badgeListId} aria-expanded={showAllBadges} onClick={()=>setShowAllBadges(value=>!value)}>
-     {showAllBadges?'Voir les écussons obtenus':'Voir tous les écussons'}
-    </button>
+    <select aria-label="Catégorie d’écussons" value={category} onChange={e=>setCategory(e.target.value)}>
+     {categories.map(name=><option key={name} value={name}>{name==='Tous'?'Toutes les catégories':name}</option>)}
+    </select>
+    {unlocked.length>0&&<button type="button" className="showcase-badges-toggle" aria-controls={badgeListId} aria-pressed={showAllBadges} onClick={()=>setShowAllBadges(value=>!value)}>
+     {showAllBadges?'Obtenus seulement':'Voir tous les écussons'}
+    </button>}
    </div>
    <div id={badgeListId}>
     {visibleBadges.length>0?<div className="showcase-badges">
      {visibleBadges.map(({badge,progress})=><BadgeCard key={badge.id} badge={badge} progress={progress} own={data.own&&!compact}
       pinned={pinIds.includes(badge.id)} onOpen={()=>openBadge(badge.id)}/>)}
-    </div>:<p className="showcase-empty">Aucun écusson obtenu dans cette collection.</p>}
+    </div>:<p className="showcase-empty">Aucun écusson dans cette catégorie.</p>}
    </div>
-  </section>
-  <div className="showcase-sections">
-   <section className="showcase-card showcase-stats">
-    <h2>Statistiques</h2>
+  </section>}
+  {view==='statistiques'&&<>
+   <section className="showcase-card showcase-stats" aria-label="Records">
     <div className="showcase-modes" role="group" aria-label="Mode de jeu">
      {modes.map(({id,name,Icon})=><button key={id} type="button" aria-pressed={mode===id} onClick={()=>setMode(id)}><Icon size={16} aria-hidden="true"/>{name}</button>)}
     </div>
     <div className="showcase-record">
      {stats?<Trophy size={25} aria-hidden="true"/>:<Timer size={25} aria-hidden="true"/>}
-     <div><strong>{stats?'Meilleur score en une partie':'Meilleur chrono'}</strong>
+     <div><strong>{stats?'Meilleur score':'Meilleur chrono'}</strong>
       {stats&&<small>{stats.highScoreRoom?themeName(stats.highScoreRoom):'Aucune partie terminée'}{stats.highScoreAt!=null&&' · '+dateFormat.format(stats.highScoreAt)}</small>}
      </div>
      <b>{stats?points(stats.highScore):data.daily.bestMs===null?'—':dailyFinalDuration(data.daily.bestMs)}</b>
     </div>
+    <details className="profile-more"><summary>Résultats cumulés<ChevronDown size={16} aria-hidden="true"/></summary>
     <dl>{metrics.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{typeof value==='number'?numberFormat.format(value):value}</dd></div>)}</dl>
     {stats?.bestRoom&&<p className="showcase-favorite">Le plus de bonnes réponses <strong>{themeName(stats.bestRoom)}</strong></p>}
+    </details>
    </section>
-   <section className="showcase-card showcase-recent">
+   {personal&&<section className="personal-stats profile-activity" aria-label="Statistiques par période">
+    <Suspense fallback={loading}><PlayerStats initialMode={mode}/></Suspense>
+   </section>}
+  </>}
+  {!personal&&view==='parties'&&<section className="showcase-card showcase-recent">
     <h2>5 dernières parties</h2>
     {data.matches.length?<ol>{data.matches.map((match,index)=><li key={match.room+'-'+match.endedAt+'-'+index}>
      <details>
@@ -394,13 +460,9 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
       <p>{match.solved} bonne{match.solved!==1?'s':''} réponse{match.solved!==1?'s':''} sur {match.rounds} manche{match.rounds!==1?'s':''} jouée{match.rounds!==1?'s':''}.</p>
      </details>
     </li>)}</ol>:<p className="showcase-empty">{data.own?'Tes résultats apparaîtront ici après ta première partie terminée.':'Aucune partie récente.'}</p>}
-    {data.own&&!compact&&<a href="/statistiques?vue=parties">Tout mon historique</a>}
-   </section>
-  </div>
-  {mode==='quiz'&&<section className="showcase-card showcase-quiz-rooms">
-   <div className="showcase-collection-head"><h2>QUIZKALMO par catégorie</h2>
-    <button type="button" className="showcase-badges-toggle" onClick={()=>{setCategory('QUIZKALMO');setShowAllBadges(true);collection.current?.scrollIntoView({block:'start'});}}>Voir les écussons QUIZKALMO</button>
-   </div>
+   </section>}
+  {view==='statistiques'&&mode==='quiz'&&<details className="showcase-card showcase-quiz-rooms profile-more">
+   <summary>Records par salon<ChevronDown size={16} aria-hidden="true"/></summary>
    {data.quizRooms.length?<ul>{data.quizRooms.map(room=><li key={room.room}>
     <a href={'/quiz?room='+room.room}>
      <strong>{themeName(room.room)}</strong><b>{points(room.highScore)}</b>
@@ -408,7 +470,7 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
      <small>Record</small>
     </a>
    </li>)}</ul>:<p className="showcase-empty">Aucune partie de QUIZKALMO pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
-  </section>}
+  </details>}
   {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} avatar={data.avatar} own={data.own}
    dates={data.badgeDates?.[activeBadge.id]} busy={working} onClose={()=>{setFailure('');setSelectedBadge(null);}}
    actions={canManagePins&&activePinIndex>=0&&<div className="badge-detail-pin-actions">
@@ -422,21 +484,39 @@ function ShowcaseContent({data,compact,onSave}:{data:Showcase;compact:boolean;on
  </div>;
 }
 
-export default function PlayerShowcase({query='',compact=false}:{query?:string;compact?:boolean}){
- const [data,setData]=useState<Showcase|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
- const retry=()=>{setError('');setData(null);setAttempt(value=>value+1);};
+function emptyShowcase(profile:Profile):Showcase {
+ const scores={games:0,wins:0,correct:0,rounds:0,streak:0,averageScore:null,bestRoom:null,highScore:null,highScoreRoom:null,highScoreAt:null};
+ return {...profile,own:true,slug:null,settings:{visibility:'public',history:true,pins:[]},
+  badges:[],badgeCount:0,words:scores,quiz:scores,quizRooms:[],matches:[],
+  daily:{solved:0,streak:0,podiums:0,wins:0,bestMs:null}};
+}
+
+export default function PlayerShowcase(props:Partial<PanelProps>){
+ const {scope,connected}=useAccount();
+ return <ProfileLoader key={JSON.stringify([scope,connected,props.query])} {...props}/>;
+}
+
+function ProfileLoader({query='',compact=false,initialView='ecussons',initialMode='all'}:Partial<PanelProps>){
+ const account=useAccount();
+ const ownRoute=!query&&!compact;
+ const [data,setData]=useState<Showcase|null|undefined>(undefined),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
+ const retry=()=>{setError('');setAttempt(value=>value+1);};
  useEffect(()=>{
+  if(ownRoute&&!account.ready)return;
   const controller=new AbortController();
   fetch('/api/profil'+query,{cache:'no-store',signal:controller.signal}).then(async response=>{
+   if(ownRoute&&response.status===401){
+    if(!controller.signal.aborted)setData(null);
+    return;
+   }
    const body=await response.json() as Showcase&{error?:string};
    if (!response.ok) throw new Error(body.error??'Profil indisponible.');
-   const local=body.own&&!body.slug&&body.name==='Mon profil'?localCharacter():null;
    if(controller.signal.aborted) return;
-   setData(local?{...body,name:local.name,avatar:local.avatar}:body);
+   setData(body);
    if(body.own) window.dispatchEvent(new Event('kikalmo-notifications-changed'));
   }).catch(reason=>{if (!controller.signal.aborted) setError(reason instanceof Error?reason.message:'Profil indisponible.');});
   return ()=>controller.abort();
- },[query,attempt]);
+ },[query,attempt,ownRoute,account.ready,account.scope]);
  async function save(pins:BadgeSlots){
   const character=localCharacter();
   const result=await fetch('/api/profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pins,character})});
@@ -444,8 +524,14 @@ export default function PlayerShowcase({query='',compact=false}:{query?:string;c
   if (!result.ok) throw new Error(body.error??'Enregistrement indisponible.');
   setData(prior=>prior?{...prior,...body}:prior);
  }
- if (error) return <section className="showcase-card showcase-status"><LockKeyhole size={23} aria-hidden="true"/><p>{error}</p><button type="button" onClick={retry}>Réessayer</button>{!compact&&<Link href="/">Les salons</Link>}</section>;
- if (!data) return <p className="showcase-status" role="status">Chargement du profil…</p>;
- return <>{data.incomplete&&<p className="showcase-sync-note" role="status">Certains résultats sont momentanément indisponibles. <button type="button" onClick={retry}>Actualiser</button></p>}<ShowcaseContent compact={compact} data={data} onSave={save}/></>;
+ const character=ownRoute&&account.ready?account.profile:null;
+ const pending=data===undefined&&!error;
+ const display=data??(character&&(!pending||initialView==='vestiaire'||initialView==='parties')?emptyShowcase(character):null);
+ const status=error?<section className="showcase-card showcase-status" role="alert"><LockKeyhole size={21} aria-hidden="true"/><p>{error}</p><button type="button" onClick={retry}>Réessayer</button></section>:null;
+ if(!display)return status??loading;
+ const current=display.own&&character?{...display,name:character.name,avatar:character.avatar}:display;
+ return <>{status}{display.incomplete&&<p className="showcase-sync-note" role="status">Résultats incomplets. <button type="button" onClick={retry}>Actualiser</button></p>}
+  <ShowcaseContent compact={compact} query={query} data={current} initialMode={initialMode}
+   initialView={initialView} onSave={save}/>
+ </>;
 }
-

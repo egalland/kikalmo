@@ -18,9 +18,11 @@ export async function GET(req:Request) {
    const match = player ? await savedMatch(db, player, room, game) : null;
    return match ? reply({match:visibleMatch(match)}) : reply({error:'Cette partie est introuvable.'}, 404);
   }
+  const mode = query.get('mode') || 'all';
+  if (mode!=='words' && mode!=='quiz' && mode!=='all') return reply({error:'Mode de jeu invalide.'}, 400);
   if (!player) return reply({page:1, pages:1, total:0, matches:[]});
   const page = Number(query.get('page'));
-  return reply(await savedMatches(db, player, Number.isSafeInteger(page) ? page : 1));
+  return reply(await savedMatches(db, player, Number.isSafeInteger(page) ? page : 1, mode));
  } catch {
   return reply({error:'L’historique est momentanément indisponible.'}, 503);
  }

@@ -18,7 +18,7 @@ export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
   reward.daily?reward.daily.toLocaleString('fr-FR')+' étoiles de laine':'',
   ...reward.skins.slice(0,3).map(id=>COSMETICS.find(item=>item.id===id)?.name),
   reward.skins.length>3?'+'+(reward.skins.length-3)+' cosmétiques':'',
- ].filter(Boolean).join(' · '):'Ouvrez votre carte cadeau et confirmez son utilisation pour recevoir vos récompenses dans Kikalmo.';
+ ].filter(Boolean).join(' · '):'Ouvre ta carte cadeau et confirme pour recevoir tes récompenses dans Kikalmo.';
  return {
   ...publicMetadata('Une carte cadeau Kikalmo',description,id?'/cadeau?carte='+id:'/cadeau','gift'),
   robots:{index:false,follow:true},

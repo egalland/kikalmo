@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,Sparkles} from 'lucide-react';
+import {Gift,Sparkles} from 'lucide-react';
 import {useAccount} from '../components/AccountProvider';
 import AdventFresco,{type AdventDay} from '../components/AdventFresco';
 import {GIFT_REVEAL_MS} from '../components/WoolGiftReveal';
@@ -8,7 +8,7 @@ import AdventGiftDialog from '../components/AdventGiftDialog';
 import {CurrencyAmount} from '../components/Currency';
 import Avatar from '../components/Avatar';
 import {previewItem} from '../../lib/profile';
-import WalletBalance from '../components/WalletBalance';
+import SiteHeader from '../components/SiteHeader';
 import './advent.css';
 import './calendar-public.css';
 import {ADVENT_DUPLICATE_COINS} from '../../lib/advent';
@@ -18,7 +18,7 @@ const emptyDays=Array.from({length:24},(_,i)=>({day:i+1,claimed:false,unlocked:f
 export default function Advent(){
  const account=useAccount(),[data,setData]=useState<Calendar|null>(null),[selected,setSelected]=useState(1),[openingDay,setOpeningDay]=useState<number|null>(null),[showCard,setShowCard]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reward,setReward]=useState<{day:number;value:Reward}|null>(null),[refresh,setRefresh]=useState(0),generation=useRef(0),calendarRequest=useRef(0),actionLock=useRef(false),initialized=useRef(false);
  useEffect(()=>{const mine=++generation.current,controller=new AbortController();setData(null);setReward(null);setError('');initialized.current=false;
- async function load(){const request=++calendarRequest.current;try{const r=await fetch('/api/advent',{signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]),cache:'no-store'}),body=await r.json() as Calendar&{error?:string};if(!r.ok)throw Error(body.error||'Calendrier indisponible.');if(mine===generation.current&&request===calendarRequest.current){setData(body);setError('');if(!initialized.current){setSelected(body.days.find(d=>d.unlocked&&!d.claimed)?.day||body.days.filter(d=>d.unlocked).at(-1)?.day||1);initialized.current=true;}}}catch(e){if(!controller.signal.aborted&&mine===generation.current&&request===calendarRequest.current)setError((e as Error).name==='TimeoutError'?'Le village met du temps à répondre. Réessaie dans un instant.':(e as Error).message);}}
+ async function load(){const request=++calendarRequest.current;try{const r=await fetch('/api/advent',{signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]),cache:'no-store'}),body=await r.json() as Calendar&{error?:string};if(!r.ok)throw Error(body.error||'Calendrier indisponible.');if(mine===generation.current&&request===calendarRequest.current){setData(body);setError('');if(!initialized.current){setSelected(body.days.find(d=>d.unlocked&&!d.claimed)?.day||body.days.filter(d=>d.unlocked).at(-1)?.day||1);initialized.current=true;}}}catch(e){if(!controller.signal.aborted&&mine===generation.current&&request===calendarRequest.current)setError((e as Error).name==='TimeoutError'?'Connexion lente. Réessaie dans un instant.':(e as Error).message);}}
  void load();const focus=()=>{if(!document.hidden)void load();};const timer=setInterval(focus,45000);window.addEventListener('focus',focus);document.addEventListener('visibilitychange',focus);return()=>{generation.current++;controller.abort();clearInterval(timer);window.removeEventListener('focus',focus);document.removeEventListener('visibilitychange',focus);};
  },[account.ready,account.connected,refresh]);
  const days=data?.days||emptyDays,entry=days[selected-1],count=days.filter(d=>d.claimed).length,visibleReward=reward?.day===selected?reward:null;
@@ -48,27 +48,21 @@ export default function Advent(){
  }
  const select=(day:number)=>{if(actionLock.current)return;setSelected(day);setReward(null);if(data?.connected&&(days[day-1]?.claimed||days[day-1]?.unlocked))void open(day);else setShowCard(true);};
 
- const available = days.filter(day => day.unlocked).at(-1)?.day;
- const progress = data?.phase === 'preview' ? 'Ouverture le 1er décembre à minuit, heure de Paris.'
+ const note = data?.phase === 'preview' ? 'Ouverture le 1er décembre à minuit, heure de Paris.'
   : data?.phase === 'ended' ? 'Calendrier terminé.'
-  : data ? available === 24 ? 'Rattrapage jusqu’au 31 décembre.' : 'Une nouvelle case chaque jour à minuit.'
-  : 'Du 1er au 24 décembre';
+  : days[23]?.unlocked ? 'Rattrapage jusqu’au 31 décembre.' : null;
  const date = `${selected}${selected === 1 ? 'er' : ''} décembre`;
 
- return (
+ return <>
+  <SiteHeader/>
   <main className="advent-page advent-public">
-   <header className="advent-header">
-    <a href="/" className="advent-back"><ArrowLeft size={17} aria-hidden="true"/> Kikalmo</a>
-    <WalletBalance/>
-   </header>
-
    <section className="calendar-hero" aria-labelledby="calendar-title">
-    <div>
-     <h1 id="calendar-title">Calendrier de l’Avent</h1>
-     <p>{progress}</p>
-    </div>
-    {data?.connected && <span className="calendar-progress">{count} / 24 cadeaux récupérés</span>}
-    {data?.phase === 'active' && !data.connected && <a className="calendar-signin" href="/compte">Se connecter pour ouvrir une case</a>}
+    <h1 id="calendar-title">Calendrier de l’Avent</h1>
+    {data?.connected && <span className="calendar-progress" role="img" aria-label={count+' cadeaux récupérés sur 24'}>
+     <Gift size={18} aria-hidden="true"/>{count}/24
+    </span>}
+    {data?.phase === 'active' && !data.connected && <a className="calendar-signin" href="/compte">Se connecter pour jouer</a>}
+    {note&&<p>{note}</p>}
    </section>
 
    <section className="calendar-scene" aria-label="Fresque des 24 cases">
@@ -78,8 +72,8 @@ export default function Advent(){
    {error && !showCard && <div className="advent-error" role="alert">{error} <button type="button" onClick={()=>setRefresh(n=>n+1)}>Réessayer</button></div>}
    {reward && !showCard && !openingDay && (
     <div className="fresco-result-note" role="status">
-     <span>Cadeau du {reward.day} décembre récupéré.</span>
-     <button type="button" onClick={()=>{setSelected(reward.day);setShowCard(true);}}>Revoir le cadeau</button>
+     <span>Cadeau récupéré</span>
+     <button type="button" onClick={()=>{setSelected(reward.day);setShowCard(true);}}>Revoir</button>
     </div>
    )}
 
@@ -98,14 +92,14 @@ export default function Advent(){
          </div>
         ))}
        </div>
-       <p>{visibleReward.value.duplicateSkin?`Cosmétique déjà possédé, remplacé par ${ADVENT_DUPLICATE_COINS} pièces.`:'Cadeau enregistré sur ton compte.'}</p>
-       {visibleReward.value.items.length>0&&<a className="advent-primary" href="/?character">Voir mon vestiaire <Sparkles size={16} aria-hidden="true"/></a>}
+       {visibleReward.value.duplicateSkin&&<p>Tu avais déjà ce cosmétique. Tu reçois {ADVENT_DUPLICATE_COINS} pièces à la place.</p>}
+       {visibleReward.value.items.length>0&&<a className="advent-primary" href="/profil?vue=vestiaire"><Sparkles size={16} aria-hidden="true"/>Ouvrir le vestiaire</a>}
       </>
      ) : (
       <>
        <p>{busy?'Chargement du cadeau…':!data?'Chargement du calendrier…'
-        :data.phase==='ended'?'La période de récupération est terminée.'
-        :!entry.unlocked?`Cette case s’ouvre le ${date} à minuit, heure de Paris.`
+        :data.phase==='ended'?'Récupération terminée.'
+        :!entry.unlocked?'Ouverture à minuit, heure de Paris.'
         :'Connecte-toi pour récupérer ce cadeau.'}</p>
        {!data?.connected&&entry.unlocked&&account.ready&&<a className="advent-primary" href="/compte">Se connecter</a>}
       </>
@@ -114,5 +108,5 @@ export default function Advent(){
     </aside>
    </AdventGiftDialog>}
   </main>
- );
+ </>;
 }

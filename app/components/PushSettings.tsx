@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useAccount } from './AccountProvider';
 import type { PushPreferences } from '../../lib/web-push';
-import useNotificationCount from '../hooks/useNotificationCount';
 import {
   androidDevice, closeDeviceAlerts, notificationWorkerScript, setRewardAlertsEnabled,
 } from '../notifications/device-alerts';
@@ -18,7 +17,6 @@ function pushKey(key: string) {
 
 export default function PushSettings() {
   const { ready, connected, scope } = useAccount();
-  useNotificationCount();
   const [supported, setSupported] = useState<boolean | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [workerReady, setWorkerReady] = useState(false);
@@ -65,7 +63,7 @@ export default function PushSettings() {
         setWorkerReady(worker.active?.scriptURL.endsWith(notificationWorkerScript) === true);
         setSubscription(current);
       } catch {
-        if (active) setError('Impossible de charger les réglages de notifications.');
+        if (active) setError('Réglages indisponibles.');
       }
     }
     const refreshSettings = () => { void load(); };
@@ -95,7 +93,7 @@ export default function PushSettings() {
       const result = await response.json() as {rewardPush?: boolean; error?: string};
       if (!response.ok) throw Error(result.error || 'Le réglage a échoué.');
       if (action === 'test') {
-        setStatus('Le service a accepté le test. Vérifie le volet des notifications.');
+        setStatus('Test envoyé. Vérifie tes notifications.');
       } else {
         setSettings(previous => previous ? {...previous, rewardPush: result.rewardPush} : previous);
         setRewardAlertsEnabled(scope, false);
@@ -166,25 +164,24 @@ export default function PushSettings() {
   const options = [
     ['message', 'Messages privés'],
     ['friend', 'Demandes d’amis'],
-    ['quiet', 'Recevoir sans son ni vibration, si disponible'],
+    ['quiet', 'Sans son ni vibration, si possible'],
   ] as const;
   return (
     <section className="push-settings" aria-labelledby="push-settings-title">
-      <h2 id="push-settings-title">Notifications sur cet appareil</h2>
-      <p>Reçois les messages privés, les demandes d’amis et les étoiles du mot du jour sur cet appareil.</p>
-      {supported === false && <p>Sur iPhone, ouvre Kikalmo depuis son icône sur l’écran d’accueil. Les notifications nécessitent un navigateur compatible.</p>}
-      {supported && ready && !connected && <a href="/compte">Connecter mon compte Kikalmo</a>}
-      {supported && ready && connected && settings?.available === false && <p>Les notifications sont momentanément indisponibles.</p>}
+      <h2 id="push-settings-title">Alertes</h2>
+      {supported === false && <p>Navigateur incompatible. Sur iPhone, ouvre Kikalmo depuis l’écran d’accueil.</p>}
+      {supported && ready && !connected && <a href="/compte">Se connecter pour activer les alertes</a>}
+      {supported && ready && connected && settings?.available === false && <p>Alertes momentanément indisponibles.</p>}
       {(registration || enabled) && settings?.publicKey && (
         <button type="button" disabled={busy || ((!enabled || subscriptionMissing) && !workerReady)} onClick={() => void save(enabled && !subscriptionMissing ? 'disable' : 'enable')}>
           {busy ? 'Enregistrement…' : subscriptionMissing ? 'Réactiver les notifications' : enabled ? 'Désactiver les notifications' : 'Activer les notifications'}
         </button>
       )}
-      {subscriptionMissing && <p>L’abonnement de ce navigateur a expiré ou a été supprimé.</p>}
-      {permission === 'denied' && <p>Les notifications sont bloquées. Vérifie les autorisations du site et du téléphone.</p>}
+      {subscriptionMissing && <p>Abonnement expiré ou supprimé.</p>}
+      {permission === 'denied' && <p>Alertes bloquées. Vérifie les autorisations du navigateur et de l’appareil.</p>}
       {preferences && (
         <fieldset disabled={busy}>
-          <legend>Alertes à recevoir</legend>
+          <legend>Préférences</legend>
           {options.map(([key, label]) => (
             <label className="device-setting" key={key}>
               <span>{label}</span>
@@ -195,15 +192,18 @@ export default function PushSettings() {
         </fieldset>
       )}
       {registration && enabled && !subscriptionMissing && connected && <fieldset disabled={busy || !workerReady}>
-        <legend>Étoiles et test de réception</legend>
+        <legend>Mot du jour</legend>
         <label className="device-setting">
-          <span>Étoiles du mot du jour</span>
+          <span>Étoiles gagnées</span>
           <input type="checkbox" checked={settings.rewardPush === true}
             onChange={event => void requestDevice('reward', event.currentTarget.checked)} />
         </label>
-        <button type="button" onClick={() => void requestDevice('test')}>Envoyer une notification de test</button>
-        {android && <p>Android affiche la pastille selon les notifications présentes dans le volet et les réglages du téléphone.</p>}
-        {android && !standalone && <p>Pour vérifier la pastille, ouvre Kikalmo depuis son icône. Si la barre d’adresse s’affiche encore, essaie de l’installer depuis le menu de Chrome.</p>}
+        <button type="button" onClick={() => void requestDevice('test')}>Tester les notifications</button>
+        {android && <details>
+          <summary>Pastille sur Android</summary>
+          <p>La pastille dépend des alertes présentes dans le volet et des réglages du téléphone.</p>
+          {!standalone && <p>Ouvre Kikalmo depuis son icône. Au besoin, installe le jeu via le menu de Chrome.</p>}
+        </details>}
       </fieldset>}
       {error && <p role="alert">{error}</p>}
       {status && <p role="status">{status}</p>}

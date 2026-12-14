@@ -1,18 +1,70 @@
+import {Gamepad2, Sparkles, WholeWord} from 'lucide-react';
+import SiteHeader from '../components/SiteHeader';
 import { GAME_FAQ, publicMetadata, SITE_ORIGIN, SITE_DESCRIPTION } from '../../lib/seo';
 import { THEMES, QUIZ_THEMES, isChristmasRoom } from '../../lib/themes';
-export const metadata = publicMetadata('Règles de Kikalmo — Comment jouer aux mots sans voyelles ?', 'Découvrez les règles de Kikalmo : mots sans voyelles, salons entre amis, 25 secondes par manche, points et réponses aux questions fréquentes.', '/regles-du-jeu');
+export const metadata = publicMetadata('Règles du jeu · Kikalmo', 'Comment jouer à Kikalmo, à QUIZKALMO et au Mot du jour, inviter des amis et gagner des points.', '/regles-du-jeu');
 const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', '@id': `${SITE_ORIGIN}/#jeu`, name: 'Kikalmo', url: SITE_ORIGIN, description: SITE_DESCRIPTION, inLanguage: 'fr', genre: ['Jeu de mots', 'Culture générale'], gamePlatform: 'Navigateur web', playMode: ['SinglePlayer', 'MultiPlayer'], isAccessibleForFree: true };
+
+function Rooms({quiz=false}:{quiz?:boolean}) {
+ const themes=quiz?QUIZ_THEMES:THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!isChristmasRoom(theme.id));
+ return <ul className="guide-themes" aria-label={quiz?'Salons QUIZKALMO':'Salons Kikalmo'}>
+  {themes.map(theme=><li key={theme.id}>
+   <a href={`${quiz?'/quiz':'/'}?room=${theme.id}`}>{theme.label}</a>
+  </li>)}
+ </ul>;
+}
+
 export default function Rules() {
- return <main className="legal-page guide-page"><a href="/">← Retour aux salons</a><span className="eyebrow muted">LE MODE D’EMPLOI</span><h1>Kikalmo : les règles du jeu de mots sans voyelles.</h1>
- <p>Kikalmo est un jeu de mots gratuit en ligne, en français. Retrouvez des mots, des noms et des expressions privés de leurs voyelles, seul ou en multijoueur, directement dans votre navigateur.</p>
- <section aria-labelledby="quick-rules"><h2 id="quick-rules">Comment jouer à Kikalmo ?</h2><ol>
- <li>Choisissez un salon et un pseudo. Vous pourrez personnaliser votre personnage ensuite.</li><li>Entrez dans un salon. Pour jouer avec des amis, partagez le lien avec le bouton Inviter.</li><li>Reconstituez la réponse complète : les voyelles A, E, I, O, U et Y ont disparu, mais les consonnes et les espaces restent. Les petits mots de liaison (à, au, aux, de, du, les…) restent visibles dès le départ : MSS AU CHCLT correspond à Mousse au chocolat, CLLR À CF à Cuillère à café. Les apostrophes et traits d’union restent en place. Si un mot ne contient que des voyelles, chaque lettre est représentée par un point.</li><li>Proposez votre réponse en moins de 25 secondes. Un indice arrive après 10 secondes de recherche ; il reste alors 15 secondes pour trouver. Plus vous trouvez vite, plus vous marquez de points.</li><li>Après 10 manches, découvrez le classement de la partie. Vous pouvez aussi rejoindre un salon en cours de partie.</li></ol></section>
- <section aria-labelledby="themes-title"><h2 id="themes-title">Quels thèmes peut-on choisir ?</h2><p>Le salon généraliste mélange les univers. Pour jouer sur un thème précis, choisissez votre mode de jeu.</p>
- <h3>Salons de mots sans voyelles</h3><ul className="guide-themes">{THEMES.filter(theme=>!theme.id.startsWith('quiz-')&&!isChristmasRoom(theme.id)).map(theme=><li key={theme.id}><a href={`/?room=${theme.id}`}>{theme.label}</a> — {theme.description}</li>)}</ul>
- <h3>Salons QUIZKALMO</h3><p>Chaque partie compte dix questions. Vous disposez de 15 à 60 secondes selon le format.</p><ul className="guide-themes">{QUIZ_THEMES.map(theme=><li key={theme.id}><a href={`/quiz?room=${theme.id}`}>{theme.label}</a> — {theme.description}</li>)}</ul></section>
- <section aria-labelledby="faq-title"><h2 id="faq-title">Questions fréquentes</h2>{GAME_FAQ.map(item=><section className="guide-answer" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></section>)}</section>
- <section><h2>Le mot du jour</h2><p>Une longue phrase commune à tous : réplique de cinéma, citation, chanson, poésie ou proverbe. Le chrono démarre à la première ouverture du défi avec votre personnage et continue après fermeture, actualisation ou déconnexion. Il s’arrête à la bonne réponse. Aucune limite de temps ne vous élimine ; le défi change à minuit à Paris.</p><p>Le score est le temps écoulé en secondes, augmenté de 60 secondes par essai raté. Le plus petit score gagne. À égalité, moins d’essais puis la première bonne réponse départagent les joueurs. Le podium reçoit 5, 3 et 2 étoiles ; les autres participants ayant proposé une réponse en reçoivent une.</p></section><section><h2>Personnaliser son personnage</h2><p>Les pièces gagnées en jouant permettent de débloquer des cosmétiques dans la <a href="/boutique">boutique Kikalmo</a>. Ces accessoires changent l’apparence du personnage. Le mot du jour possède un classement distinct.</p></section>
- <nav className="guide-links" aria-label="Liens utiles"><a className="primary" href="/">Choisir un salon et jouer →</a><a href="/confidentialite">Confidentialité</a><a href="/mentions-legales">Mentions et crédits</a></nav>
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
- </main>;
+ return <>
+  <SiteHeader/>
+  <main className="guide-page">
+   <h1>Règles du jeu</h1>
+   <section aria-labelledby="quick-rules" className="guide-mode">
+    <h2 id="quick-rules"><WholeWord aria-hidden="true"/> Kikalmo</h2>
+    <p>Remets les voyelles. <strong>BNJR</strong> devient <strong>Bonjour</strong>. Tu as 25 secondes par manche, avec un indice après 10 secondes.</p>
+    <details>
+     <summary>Comment lire les mots ?</summary>
+     <p>Les lettres A, E, I, O, U et Y disparaissent. Les espaces, apostrophes et traits d’union restent. Dans un mot composé uniquement de voyelles, chaque lettre devient un point.</p>
+     <p>Les petits mots de liaison restent visibles. <strong>MSS AU CHCLT</strong> se lit « mousse au chocolat » et <strong>CLLR À CF</strong>, « cuillère à café ».</p>
+    </details>
+    <details><summary>Choisir un salon Kikalmo</summary><Rooms/></details>
+   </section>
+   <section className="guide-mode" aria-labelledby="quiz-rules">
+    <h2 id="quiz-rules"><Gamepad2 aria-hidden="true"/> QUIZKALMO</h2>
+    <p>Réponds à 10 questions. Selon le format, tu as entre 15 et 60 secondes.</p>
+    <details>
+     <summary>Comment se déroule une manche ?</summary>
+     <p>Choisis une réponse, résous un rébus ou relie les bonnes paires. Le chrono varie de 15 secondes pour un choix simple à 60 secondes pour cinq paires.</p>
+     <p>La correction s’affiche dès que tout le monde a répondu ou à la fin du chrono. Elle dure 5 secondes, ou 15 si une reprise est proposée.</p>
+    </details>
+    <details><summary>Choisir un salon QUIZKALMO</summary><Rooms quiz/></details>
+   </section>
+   <section className="guide-mode" aria-labelledby="daily-rules">
+    <h2 id="daily-rules"><Sparkles aria-hidden="true"/> Mot du jour</h2>
+    <p>Retrouve la phrase du jour. Le chrono démarre à l’ouverture du défi et continue même si tu le fermes.</p>
+    <details>
+     <summary>Comment fonctionne le classement ?</summary>
+     <p>La phrase change à minuit, heure de Paris. Tu as jusqu’à ce moment pour la trouver. Chaque erreur ajoute 60 secondes à ton temps, arrondi à la seconde supérieure.</p>
+     <p>Le score le plus bas gagne. En cas d’égalité, le plus petit nombre d’essais l’emporte, puis la première bonne réponse.</p>
+     <p>Les trois premiers gagnent 5, 3 et 2 étoiles. Les autres joueurs qui ont proposé une réponse en reçoivent une.</p>
+    </details>
+    <a className="guide-daily" href="/#mot-du-jour">Accéder au Mot du jour</a>
+   </section>
+   <section className="guide-help" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions fréquentes</h2>
+    {GAME_FAQ.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+    <details>
+     <summary>Où retrouver mon personnage et mes parties ?</summary>
+     <p>Dans <a href="/profil">Mon profil</a>, ouvre le <a href="/profil?vue=vestiaire">Vestiaire</a> pour changer de tenue ou l’<a href="/profil?vue=parties">Historique</a> pour revoir tes parties. Débloque de nouvelles tenues avec tes pièces dans la <a href="/boutique">Boutique</a>.</p>
+    </details>
+   </section>
+   <nav className="guide-links" aria-label="Liens utiles">
+    <a href="/">Salons</a>
+    <a href="/compte">Réglages</a>
+    <a href="/confidentialite">Confidentialité</a>
+    <a href="/mentions-legales">Mentions légales</a>
+   </nav>
+   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+  </main>
+ </>;
 }

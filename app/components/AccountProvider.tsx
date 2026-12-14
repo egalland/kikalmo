@@ -48,7 +48,7 @@ export default function AccountProvider({children}:{children:ReactNode}){
    }
    setState({...stateOnly(d),profile,guestTransferScope});
    if(d.connected)store(profile);else if(profile&&!source)syncGuestAppearance(profile);
-   setError(ended?'Votre session a pris fin. Ouvrez Mon compte pour la récupérer.':'');
+   setError(ended?'Session expirée. Ouvre les réglages pour te reconnecter.':'');
   }catch(e){
    if(mine!==serial.current)return;
    setError(e instanceof Error?e.message:'Compte indisponible.');
@@ -94,9 +94,9 @@ export default function AccountProvider({children}:{children:ReactNode}){
   setError('');return d;
  }
  async function save(profile:Profile,revision?:number){
-  if(revision!==undefined&&!current.current.connected)throw Error('Votre session a pris fin. Reconnectez le compte avant d’enregistrer ce personnage.');
+  if(revision!==undefined&&!current.current.connected)throw Error('Session expirée. Reconnecte-toi pour enregistrer.');
   if(current.current.connected){const d=await act('profile',{profile,revision:revision??current.current.revision}) as unknown as State;return d.profile!;}
-  if(error)throw Error('Impossible de vérifier le compte. Réessayez avant de modifier votre personnage.');
+  if(error)throw Error('Impossible de vérifier le compte. Réessaie avant de modifier ton personnage.');
   store(profile);setState(s=>({...s,profile}));syncGuestAppearance(profile,true);return profile;
  }
  const origin=ready?location.origin:'';

@@ -767,3 +767,107 @@
   .textile-ui .fitting-room .profile-controls { overflow: auto; overscroll-behavior: contain; }
   .fitting-catalog { flex: none; overflow: visible; }
 }
+
+/* The same editor serves the profile and the in-game dialog. */
+.fitting-inline {min-width:0}
+.textile-ui .fitting-inline .fitting-room {
+ width:100%;
+ height:clamp(550px,calc(100dvh - 185px),800px);
+ max-height:none;
+ box-shadow:0 3px 12px #20393008;
+ border-color:var(--site-line,#cfd9d2);
+}
+.fitting-room .fitting-header {justify-content:space-between}
+.fitting-room .fitting-header .atelier-main-tabs {
+ flex:0 1 345px;
+ flex-wrap:nowrap;
+ min-width:0;
+}
+.fitting-room .atelier-main-tabs button {flex:1;min-height:40px;font-size:.92rem}
+.fitting-room .fitting-header .close-modal {width:42px;height:42px}
+.fitting-room .cabine-results-head {justify-content:flex-end}
+.fitting-room .cabine-results-head:empty {display:none}
+.fitting-room .profile-bottom .primary {min-width:0;font-size:.95rem;min-height:44px}
+.fitting-room .cabine-cancel {
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;border:1px solid #bec9bb;background:#fffdf6;
+ color:var(--cabine-ink);font:inherit;font-weight:650;font-size:.95rem;
+ padding:8px 14px;border-radius:12px;
+}
+.fitting-room .cabine-feedback {font-size:.875rem}
+.fitting-room .cabine-identity button,.fitting-room .cabine-shuffle,
+.fitting-room .cabine-families button,.fitting-room .cabine-results-head button {font-size:.875rem}
+.fitting-room .cabine-select select {font-size:.92rem}
+.fitting-room .outfit-favorites {margin:0;border:none;background:none;padding:0}
+.fitting-room .outfit-favorites p {font-size:.875rem;margin:.25rem 0 .7rem}
+.fitting-room .outfit-save input {font-size:1rem}
+.fitting-room .outfit-save button,.fitting-room .outfit-actions button {font-size:.875rem}
+.fitting-room .outfit-actions {gap:.4rem}
+.fitting-room .outfit-actions .outfit-remove {padding:0}
+.fitting-room .outfit-favorites .notice {margin:0 0 .7rem}
+.textile-ui .fitting-room .cabine-cards > button > strong {font-size:.875rem}
+.textile-ui .fitting-room .cabine-cards > button > small {font-size:.8rem}
+.textile-ui .fitting-room .cabine-cards > button:disabled {cursor:default}
+.textile-ui .fitting-room .profile-bottom p {font-size:.85rem}
+.quick-profile #quick-profile-title {padding-right:34px;margin-top:0;font:700 1.4rem/1.2 var(--site-heading,sans-serif)}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px){
+ .fitting-room .fitting-header {display:flex;gap:8px;padding:8px}
+ .fitting-room .fitting-header .atelier-main-tabs {flex:1 1 0}
+ .fitting-room .atelier-main-tabs button {gap:4px;padding-inline:5px;font-size:.87rem}
+ .fitting-room .cabine-families button {font-size:.81rem;min-height:40px}
+ .fitting-room .cabine-select select {font-size:.87rem;min-height:40px}
+ .fitting-room .cabine-shuffle,.fitting-room .cabine-identity button {font-size:.82rem}
+ .fitting-room .cabine-name-row button {width:32px}
+ .fitting-room .cabine-feedback {font-size:.8rem}
+ .fitting-room .cabine-identity .cabine-name-row input {padding-inline:4px}
+ .fitting-room .cabine-results-head button {font-size:.82rem;min-height:38px}
+ .fitting-room .profile-bottom .primary {width:auto;flex:1}
+ .fitting-room .profile-bottom p {flex:0 1 auto}
+ .fitting-room .profile-bottom:has(.cabine-room-note) .primary {flex:none}
+ .fitting-room .cabine-footer {padding:8px}
+ /* A full-page profile has one scroll surface. Keep the mirror and save action nearby. */
+ .textile-ui .fitting-inline .fitting-room,
+ .fitting-inline .fitting-room :is(.cabine-form,.profile-fieldset,#character-panel,#store-panel),
+ .textile-ui .fitting-inline .fitting-room .profile-controls,
+ .fitting-inline .fitting-room .fitting-catalog {
+  display:block;overflow:visible;height:auto;max-height:none;overscroll-behavior:auto;
+ }
+ .fitting-inline .fitting-room .profile-editor-grid {
+  grid-template-rows:auto auto;
+  height:auto;
+ }
+ .textile-ui .fitting-inline .fitting-room .cabine-preview {
+  position:sticky;top:5px;z-index:4;
+  background-color:#f7f1e2;box-shadow:0 3px 9px #29442f12;
+ }
+ .textile-ui .fitting-inline .fitting-room .profile-bottom {
+  position:sticky;bottom:0;z-index:5;
+  padding-bottom:max(8px,env(safe-area-inset-bottom));border-radius:0 0 16px 16px;
+  box-shadow:0 -4px 12px #1c36290d;
+ }
+ .fitting-inline .fitting-room .cabine-library :is(button,input,select) {scroll-margin-block:180px 72px}
+ .fitting-inline .fitting-room #store-panel {padding:0 8px 10px}
+ .fitting-inline .fitting-room .cabine-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px) {
+ .fitting-room .cabine-families button svg {display:none}
+ .fitting-room .cabine-families button {padding-inline:1px}
+ .fitting-room .outfit-save {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem}
+ .fitting-room .outfit-save input {min-width:0;width:100%}
+ .fitting-room .outfit-save button {padding-inline:.5rem}
+ .fitting-room .cabine-shuffle {min-height:36px}
+}
+@media (max-width:355px) {
+ .fitting-room .atelier-main-tabs svg {display:none}
+ .fitting-room .fitting-header .close-modal {width:38px}
+ .fitting-room .profile-bottom:has(.cabine-room-note) .primary {flex:1}
+ .fitting-room .cabine-select select,.fitting-room .cabine-families button {font-size:.75rem}
+ .fitting-inline .fitting-room .cabine-preview {grid-template-columns:90px minmax(0,1fr)}
+}
+@media (max-height:525px) {
+ .textile-ui .fitting-inline .fitting-room .cabine-preview {position:relative;top:auto}
+ .fitting-room .cabine-select select,.fitting-room .cabine-families button,.fitting-room .cabine-shuffle {font-size:.78rem}
+ .fitting-room .fitting-header .close-modal {height:35px;width:35px}
+ .fitting-room .atelier-main-tabs button {min-height:32px}
+ .fitting-room .profile-bottom .primary,.fitting-room .cabine-cancel {min-height:36px;font-size:.875rem}
+}

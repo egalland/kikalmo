@@ -11,7 +11,7 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
  .replace("'../../lib/daily-ranking'",JSON.stringify(rankingURI))
  .replace(/import \{[^}]+\} from '\.\/Currency';/,"const CurrencyAmount='currency',CurrencyIcon='currency-icon';")
  .replace(/import \{[^}]+\} from '\.\.\/\.\.\/lib\/themes';/,"const THEMES=[];")
- .replace(/import \{[^}]+\} from 'lucide-react';/, "const X='icon',Check='icon';")
+ .replace(/import \{[^}]+\} from 'lucide-react';/, "const X='icon',Check='icon',Trophy='icon';")
  .replace("import ProfilePeek from './ProfilePeek';","const ProfilePeek='profile-link';")
  .replace("import Avatar from './Avatar';","const Avatar='avatar';")
  .replace("import useSiteKeyboard from '../hooks/useSiteKeyboard';","const useSiteKeyboard=()=>({custom:false,mobile:false});")
@@ -43,6 +43,12 @@ try{
  ];
  timers.forEach(t=>{if(t.ms===30000)t.fn();});await settle();
  const homePodium=nodes().find(n=>n.type?.name==='DailyPodium'&&n.props.compact);
+ const podiumDialog=nodes().find(n=>n.type==='dialog'&&n.props['aria-labelledby']==='daily-podium-title');
+ assert.ok(flatten(podiumDialog).includes(homePodium),'The lobby podium is available on request');
+ let shown=false;
+ podiumDialog.props.ref.current={showModal(){shown=true;}};
+ nodes().find(n=>n.type==='button'&&n.props['aria-label']==='Podium du Mot du jour').props.onClick();
+ assert.ok(shown);
  const homeEntries=flatten(homePodium.type(homePodium.props)).filter(n=>n.type==='li');
  assert.equal(homeEntries.length,3);
  assert.ok(text(homeEntries[0]).includes('Première joueuse'));

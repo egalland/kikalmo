@@ -1,0 +1,89 @@
+/* One reading rhythm and one header for the public site. */
+body.textile-ui {
+ --site-ink:#223c32;
+ --site-line:#cfd9d2;
+ --site-paper:#fffdf7;
+ --site-heading:'DM Sans',system-ui,sans-serif;
+ font-family:'DM Sans',system-ui,sans-serif;
+}
+body.textile-ui:has(.site-bar):not(.game-session) {
+ background:radial-gradient(ellipse at 98% 0%,#ebe8f1,transparent 52%),radial-gradient(ellipse at 2% 12%,#e6eee6,transparent 46%),#f7f6f1;
+ background-attachment:fixed;
+ color:var(--site-ink);
+}
+body.textile-ui .site-bar ~ :is(main,div) :is(h1,h2,h3,h4,.eyebrow),
+body.textile-ui .showcase-content :is(h1,h2,h3,h4),
+body.textile-ui .site-bar, body.textile-ui .site-bar .mobile-menu {
+ font-family:var(--site-heading);
+ text-transform:none;
+}
+body.textile-ui .site-bar ~ main .eyebrow {letter-spacing:.01em}
+body.textile-ui .site-bar.site-bar {
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+ position:relative;z-index:25;width:100%;max-width:none;gap:12px;
+ margin:0;min-height:76px;height:auto!important;
+ padding:8px max(clamp(16px,3vw,48px),calc((100% - 1416px)/2));
+ color:var(--site-ink);background:#fffefbe8;border:0;border-bottom:1px solid #d5ddd6;box-shadow:none;
+}
+body.textile-ui .site-bar .site-wordmark {display:flex;align-items:center;min-width:0;flex:0 1 173px}
+body.textile-ui .site-bar .site-wordmark .brand-logo {display:block;width:100%;max-width:173px;max-height:58px;height:auto;object-fit:contain}
+.site-bar .site-actions {display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;flex:none}
+body.textile-ui .site-bar .site-actions > :is(.site-action,button),body.textile-ui .site-bar .site-actions .mobile-menu > summary {
+ position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ flex:none;padding:0 14px;min-width:44px;height:44px;min-height:44px;margin:0;
+ background-color:#fffefa!important;background-image:none!important;border:1px solid var(--site-line);
+ color:var(--site-ink)!important;font:700 .93rem/1.2 var(--site-heading);text-decoration:none;
+ border-radius:13px;letter-spacing:normal;box-shadow:0 2px 2px #234d3006;outline:none;
+}
+body.textile-ui .site-bar .site-actions > a.site-profile {padding:3px 13px 3px 5px}
+.site-profile > span:last-child {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:138px}
+.site-profile > .felt-avatar {flex:none;width:36px;height:36px}
+.site-bar .site-friends b {position:absolute;top:-6px;right:-5px;padding:4px 6px;font-size:.75rem;line-height:1;background:#8a3e4d;border:1px solid #fff9eb;border-radius:20px;color:white}
+body.textile-ui .site-bar .site-actions :is(a.site-action,button,summary):hover {background-color:#edf2ed!important}
+body.textile-ui .site-bar .site-actions .mobile-menu[open] > summary {background-color:#264c3e!important;color:#fffdf7!important;border-color:#264c3e}
+body.textile-ui .site-bar .site-actions .mobile-menu {position:relative;display:block;margin:0;flex:none}
+.site-bar .mobile-menu > summary {list-style:none;cursor:pointer}
+.site-bar .mobile-menu > summary::-webkit-details-marker {display:none}
+.site-bar .mobile-menu:not([open]) > summary .menu-close-icon,.site-bar .mobile-menu[open] > summary .menu-open-icon {display:none}
+body.textile-ui .site-bar .mobile-menu:not([open]) > nav {display:none}
+body.textile-ui .site-bar .mobile-menu[open] > nav {
+ display:grid;grid-template-columns:minmax(0,1fr);gap:2px;box-sizing:border-box;
+ position:absolute;inset:calc(100% + 10px) 0 auto auto;z-index:60;
+ width:min(298px,calc(100vw - 24px));max-height:calc(100dvh - 94px);overflow-y:auto;overscroll-behavior:contain;
+ border-radius:17px;border:1px solid #cbd6cc;background:#fffdf7;outline:none;
+ box-shadow:0 16px 44px #1d392821,0 2px 5px #1d392819;padding:8px;
+}
+body.textile-ui .site-bar .mobile-menu[open] > nav > :is(a,button),body.textile-ui .site-bar .switch-rooms > summary {
+ display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:44px;margin:0;
+ text-align:left;padding:10px 12px;color:#294a3c;border:none;
+ background:transparent!important;box-shadow:none;border-radius:10px;font:650 .96rem/1.25 var(--site-heading);
+ cursor:pointer;
+}
+body.textile-ui .site-bar .mobile-menu[open] > nav > :is(a,button):hover {background:#e8f0e9!important}
+body.textile-ui .site-bar :is(a,button,summary):focus-visible {outline:3px solid #8968aa;outline-offset:1px}
+body.textile-ui .site-bar .mobile-menu[open] > nav > :is(a,button) > svg {color:#587965;flex:none}
+body.textile-ui .site-bar .mobile-menu .switch-rooms > summary {border-top:1px solid #dce1d7;border-radius:0}
+.site-bar .switch-rooms summary::after {content:'+';margin-left:auto}
+.site-bar .switch-rooms[open] summary::after {content:'−'}
+.site-bar .switch-rooms > summary::-webkit-details-marker {display:none}
+body.textile-ui .site-footer, body.textile-ui .site-footer a {
+ font:500 .84rem/1.5 var(--site-heading);text-transform:none;letter-spacing:normal;color:#4b6154;opacity:1;
+}
+body.textile-ui .site-footer {width:min(1416px,94%);max-width:1416px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0;margin:0 auto}
+.site-footer nav {display:flex;flex-wrap:wrap;gap:8px 18px}
+.site-footer nav a:hover {text-decoration:underline}
+@media(max-width:760px){
+ body.textile-ui .site-bar.site-bar {gap:8px;min-height:64px;padding:8px 12px}
+ body.textile-ui .site-bar .site-actions {gap:5px}
+ body.textile-ui .site-bar .site-actions > :is(.site-action,button),body.textile-ui .site-bar .site-actions .mobile-menu > summary,body.textile-ui .site-bar .site-actions > a.site-profile {padding:0;width:44px;height:44px;gap:0}
+ body.textile-ui .site-bar .site-actions > :is(.site-action,button)>span,body.textile-ui .site-bar .mobile-menu>summary>span {display:none}
+ body.textile-ui .site-bar .site-wordmark .brand-logo {max-width:142px;max-height:47px}
+ body.textile-ui .site-bar .site-actions > a.site-profile {border-radius:50%}
+ body.textile-ui .site-footer {justify-content:center;text-align:center;padding:16px 0 42px}
+ .site-footer nav {justify-content:center;gap:6px 12px}
+}
+@media(max-width:359px){
+ body.textile-ui .site-bar.site-bar {padding-inline:8px;gap:5px}
+ body.textile-ui .site-bar .site-actions {gap:3px}
+ body.textile-ui .site-bar .site-actions > .site-shop {display:none}
+}

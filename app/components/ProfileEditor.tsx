@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Bookmark,Check,ChevronLeft,ChevronRight,Drama,LockKeyhole,Palette,Pencil,Search,Shuffle,Smile,X} from 'lucide-react';
+import {Bookmark,Check,ChevronLeft,ChevronRight,Drama,LockKeyhole,Palette,Pencil,Search,Shirt,ShoppingBag,Shuffle,Smile,X} from 'lucide-react';
 import Avatar from './Avatar';
 import OutfitFavorites from './OutfitFavorites';
 import {CurrencyAmount} from './Currency';
@@ -21,8 +21,8 @@ const families = [
 ] satisfies {label:string; icon:typeof Drama; categories:Category[]}[];
 const categories:Record<Category,string> = {
  costume:'Costumes',outfit:'Vêtements',headwear:'Chapeaux et casques',adornment:'Broches et effets',
- shape:'Formes du visage',hair:'Coiffures',eyes:'Yeux',nose:'Nez',mouth:'Bouches',accessory:'Accessoires de visage',
- color:'Couleurs de laine',fabric:'Mailles à motifs',favorites:'Favoris',
+ shape:'Visages',hair:'Coiffures',eyes:'Yeux',nose:'Nez',mouth:'Bouches',accessory:'Accessoires de visage',
+ color:'Couleurs',fabric:'Motifs',favorites:'Favoris',
 };
 const slotCategory:Record<ShopSlot,Category> = {
  costume:'costume',headwear:'headwear',adornment:'adornment',fabric:'fabric',
@@ -57,28 +57,60 @@ const badgeUnlocks=new Map<number,{label:string;goal:string}>(BADGE_COSTUMES.map
  return [costume.id,{label,goal}];
 }));
 function chooseBase(a:AvatarData,key:PartKey,index:number){const next={...a,[key]:index};if(key==='hair')delete next.premiumHair;if(key==='eyes')delete next.premiumEyes;if(key==='shape')delete next.premiumFace;if(key==='accessory')delete next.facewear;return next;}
-export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inRoom,accountRevision,quickStart=false,quiz=false}:{quiz?:boolean;quickStart?:boolean;initial:Profile|null;legacyName?:string;onSave:(p:Profile,revision?:number)=>Promise<void>;onCancel?:()=>void;inRoom:boolean;accountRevision?:number}){
+function itemCategory(id?:number){
+ const slot=id&&shopSlot(id);
+ return slot?slotCategory[slot]:null;
+}
+type EditorProps={
+ initial:Profile|null; legacyName?:string; quiz?:boolean; quickStart?:boolean;
+ onSave:(p:Profile,revision?:number)=>Promise<void>; onCancel?:()=>void;
+ inRoom:boolean; accountRevision?:number; inline?:boolean; initialItem?:number;
+};
+export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inRoom,accountRevision,quickStart=false,quiz=false,inline=false,initialItem}:EditorProps){
  const [ownershipFilter,setOwnershipFilter]=useState<'all'|'owned'|'unowned'>('owned');
- const [category,setCategory]=useState<Category>('costume');
+ const [selectedCategory,setCategory]=useState<Category|null>(()=>itemCategory(initialItem));
  const openingRevision=useRef(accountRevision);
  const [wallet,setWallet]=useState<Wallet|null>(null),[tab,setTab]=useState<'avatar'|'shop'>('avatar'),[focusId,setFocusId]=useState<number>();
- const [name,setName]=useState(initial?.name||legacyName||(quickStart?randomName(''):'') ),[avatar,setAvatar]=useState<AvatarData>(cleanAvatar(initial?.avatar||DEFAULT_AVATAR)),[saving,setSaving]=useState(false),[error,setError]=useState(''),[walletError,setWalletError]=useState('');
- const [compact,setCompact]=useState(quickStart);
+ const [name,setName]=useState(initial?.name||legacyName||(quickStart?randomName(''):'') ),[avatar,setAvatar]=useState<AvatarData>(()=>initialItem?equipItem(initial?.avatar||DEFAULT_AVATAR,initialItem):cleanAvatar(initial?.avatar||DEFAULT_AVATAR)),[saving,setSaving]=useState(false),[error,setError]=useState(''),[walletError,setWalletError]=useState('');
+ const [compact,setCompact]=useState(quickStart&&!inline);
  const [query,setQuery]=useState(''),[editingName,setEditingName]=useState(!name.trim()),[feedback,setFeedback]=useState('');
  const results=useRef<HTMLDivElement>(null),nameInput=useRef<HTMLInputElement>(null);
- useEffect(()=>{if(results.current)results.current.scrollTop=0;},[category,query,ownershipFilter]);
+
  const dialog=useRef<HTMLDivElement>(null),cancel=useRef(onCancel),savingRef=useRef(saving);cancel.current=onCancel;savingRef.current=saving;
  async function loadWallet(){try{const r=await fetch('/api/economy');const d=await r.json() as Wallet&{error?:string};if(!r.ok)throw Error(d.error);setWallet(d);setWalletError('');}catch(e){setWalletError(e instanceof Error?e.message:'Collection indisponible.');}}
  useEffect(()=>{void loadWallet();const refresh=()=>void loadWallet();window.addEventListener('kikalmo-wallet-updated',refresh);return()=>window.removeEventListener('kikalmo-wallet-updated',refresh);},[]);
- useEffect(()=>{const previous=document.activeElement as HTMLElement,el=dialog.current,original=document.body.style.overflow;el?.focus({preventScroll:true});document.body.style.overflow='hidden';
- function keyboard(e:KeyboardEvent){if(e.key==='Escape'){e.preventDefault();if(!savingRef.current)cancel.current?.();}if(e.key==='Tab'&&el&&el.contains(document.activeElement)){const items=Array.from(el.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')).filter(node=>node.getClientRects().length>0),first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===el)){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}}
- function keepFocus(e:FocusEvent){if((e.target as HTMLElement)?.closest('.gift-code-modal'))return;if(el&&!el.contains(e.target as Node))el.querySelector<HTMLElement>('button:not(:disabled)')?.focus();}document.addEventListener('keydown',keyboard);document.addEventListener('focusin',keepFocus);return()=>{document.body.style.overflow=original;document.removeEventListener('keydown',keyboard);document.removeEventListener('focusin',keepFocus);previous?.focus();};},[compact]);
- function openShop(id?:number){setFocusId(id);setTab('shop');setError('');dialog.current?.scrollTo({top:0});}
+ useEffect(()=>{if(inline)return;const previous=document.activeElement as HTMLElement,el=dialog.current,original=document.body.style.overflow;el?.focus({preventScroll:true});document.body.style.overflow='hidden';
+ function keyboard(e:KeyboardEvent){if(e.key==='Escape'){e.preventDefault();if(!savingRef.current)cancel.current?.();}if(e.key==='Tab'&&el&&el.contains(document.activeElement)){const items=Array.from(el.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),summary,textarea:not(:disabled),[tabindex="0"]')).filter(node=>node.getClientRects().length>0),first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===el)){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}}
+ function keepFocus(e:FocusEvent){if((e.target as HTMLElement)?.closest('.gift-code-modal'))return;if(el&&!el.contains(e.target as Node))el.querySelector<HTMLElement>('button:not(:disabled)')?.focus();}document.addEventListener('keydown',keyboard);document.addEventListener('focusin',keepFocus);return()=>{document.body.style.overflow=original;document.removeEventListener('keydown',keyboard);document.removeEventListener('focusin',keepFocus);previous?.focus();};},[compact,inline]);
+ function focusTab(selector:'#store-tab'|'#character-tab'){
+  requestAnimationFrame(()=>{
+   const button=dialog.current?.querySelector<HTMLButtonElement>(selector);
+   button?.focus({preventScroll:true});
+   if(inline)button?.scrollIntoView({block:'nearest'});
+  });
+ }
+ function openShop(id?:number){
+  setFocusId(id);setTab('shop');setError('');
+  const panel=dialog.current?.querySelector('#store-panel');
+  if(panel)panel.scrollTop=0;
+  focusTab('#store-tab');
+ }
+ function returnToWardrobe(id?:number){
+  if(id&&wallet?.owned.includes(id)){
+   setAvatar(a=>equipItem(a,id));
+   setOwnershipFilter('owned');setCategory(itemCategory(id));setQuery('');setFeedback('');
+  }
+  setTab('avatar');
+  focusTab('#character-tab');
+ }
  const unowned=SHOP_SLOTS.find(slot=>avatar[slot]&&!wallet?.owned.includes(avatar[slot]!));
- async function save(e:React.FormEvent){e.preventDefault();if(saving)return;if(unowned){setError('Cet article doit être débloqué avant d’être équipé.');openShop(avatar[unowned]);return;}if(!name.trim()||name.trim().length>20){setError('Choisis un pseudo de 1 à 20 caractères.');setTab('avatar');setEditingName(true);return;}setSaving(true);setError('');try{await onSave({version:1,name:name.trim(),avatar:cleanAvatar(avatar)},openingRevision.current);}catch(e){setError(e instanceof Error?e.message:'Enregistrement impossible.');setSaving(false);}}
+ async function save(e:React.FormEvent){e.preventDefault();if(saving||tab!=='avatar')return;if(unowned){openShop(avatar[unowned]);setError('Débloque cet article avant de le porter.');return;}if(!name.trim()||name.trim().length>20){setError('Choisis un pseudo de 1 à 20 caractères.');setTab('avatar');setEditingName(true);return;}setSaving(true);setError('');try{await onSave({version:1,name:name.trim(),avatar:cleanAvatar(avatar)},openingRevision.current);}catch(e){setError(e instanceof Error?e.message:'Enregistrement impossible.');setSaving(false);}}
  const owned=new Set(wallet?.owned);
  const collection=catalogue(wallet,wallet?.owned??[]);
  const costumes=collection.filter(item=>shopSlot(item.id)==='costume'&&owned.has(item.id));
+ // New players can immediately try their base clothes without opening an empty category.
+ const category=selectedCategory??(wallet&&!costumes.length&&ownershipFilter==='owned'?'outfit':'costume');
+ useEffect(()=>{if(results.current)results.current.scrollTop=0;},[category,query,ownershipFilter]);
  const costumeName=COSMETICS.find(item=>item.id===avatar.costume)?.name??'Sans costume';
  const family=families.find(entry=>(entry.categories as Category[]).includes(category))!;
  const pieces:Piece[]=[];
@@ -107,8 +139,8 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
   setAvatar(a=>next===undefined?removeItem(a,'costume'):equipItem(a,next));
   setFeedback('');
  }
- function changeCategory(value:Category){
-  setCategory(value);setQuery('');
+ function changeCategory(value:Category|null){
+  setCategory(value);setQuery('');setFeedback('');
  }
  function offerAll(){setOwnershipFilter('all');}
  function wear(choice:AvatarData,label:string){
@@ -140,25 +172,40 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
    else if(available)openShop(item.id);
   }}>
    <Avatar value={thumbnail(choice,piece.category)} animated={false} effectsMotion/><strong>{item.name}</strong>
-   {isOwned?<small>{selected?<><Check size={12}/> Équipé</>:'Disponible'}</small>:badge?<small title={badge.label}><LockKeyhole size={11}/>{badge.goal}</small>:<small title={item.mode==='coupon'?item.message:undefined} className={item.mode==='coupon'?'gift-unlock-hint':undefined}><LockKeyhole size={11}/>{available?<><CurrencyAmount amount={item.price} currency={item.currency}/> · Boutique</>:<>{item.mode==='coupon'?'Code cadeau · ':'Verrouillé · '}{unavailableLabel}</>}</small>}
+   {isOwned?(selected&&<small><Check size={12}/> Équipé</small>):badge?<small title={badge.label}><LockKeyhole size={11}/>{badge.goal}</small>:<small title={item.mode==='coupon'?item.message:undefined} className={item.mode==='coupon'?'gift-unlock-hint':undefined}><LockKeyhole size={11}/>{available?<><CurrencyAmount amount={item.price} currency={item.currency}/></>:<>{unavailableLabel||(item.mode==='coupon'?'Code cadeau':'Indisponible')}</>}</small>}
   </button>;
  }
- if(compact)return <div className="modal-backdrop profile-backdrop"><div ref={dialog} tabIndex={-1} className="quick-profile" role="dialog" aria-modal="true" aria-labelledby="quick-profile-title"><button className="close-modal" type="button" disabled={saving} onClick={onCancel} aria-label="Fermer"><X size={22}/></button><div className="eyebrow">PRÊT À JOUER ?</div><h2 id="quick-profile-title">Un pseudo et c’est parti.</h2><div className="quick-avatar"><Avatar value={avatar} label="Votre personnage"/></div><form onSubmit={save}><label htmlFor="quick-name">Votre pseudo</label><div className="quick-name-row"><input id="quick-name" maxLength={20} autoComplete="nickname" value={name} onChange={e=>setName(e.target.value)} disabled={saving}/><button type="button" className="random-button" disabled={saving} aria-label="Autre pseudo et personnage" onClick={()=>{setAvatar(a=>randomAvatar(a));setName(n=>randomName(n));}}><Shuffle size={20}/></button></div><p>{quiz?'10 questions, de 15 à 60 secondes selon le format.':'Retrouvez le mot complet : BNJR → Bonjour. 25 secondes pour trouver, avec un indice après 10 secondes.'}</p>{error&&<p className="notice error" role="alert">{error}</p>}<button type="submit" className="primary" disabled={saving||!name.trim()}>{saving?'Connexion…':'C’est parti'}<ArrowRight size={18}/></button><button type="button" className="text-button" disabled={saving} onClick={()=>setCompact(false)}>Personnaliser davantage</button><small>Vous pourrez changer de personnage à tout moment.</small></form></div></div>;
- return <div className="modal-backdrop profile-backdrop">
-  <div ref={dialog} tabIndex={-1} className="profile-modal atelier-modal cabine-modal fitting-room" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+ if(compact)return <div className="modal-backdrop profile-backdrop">
+  <div ref={dialog} tabIndex={-1} className="quick-profile" role="dialog" aria-modal="true" aria-labelledby="quick-profile-title">
+   <button className="close-modal" type="button" disabled={saving} onClick={onCancel} aria-label="Fermer"><X size={22}/></button>
+   <h2 id="quick-profile-title">Choisis ton pseudo</h2>
+   <div className="quick-avatar"><Avatar value={avatar} label="Ton personnage"/></div>
+   <form onSubmit={save}>
+    <label className="sr-only" htmlFor="quick-name">Pseudo</label>
+    <div className="quick-name-row">
+     <input id="quick-name" maxLength={20} autoComplete="nickname" value={name} onChange={e=>setName(e.target.value)} disabled={saving}/>
+     <button type="button" className="random-button" disabled={saving} aria-label="Autre pseudo et personnage" onClick={()=>{setAvatar(a=>randomAvatar(a));setName(n=>randomName(n));}}><Shuffle size={20}/></button>
+    </div>
+    {error&&<p className="notice error" role="alert">{error}</p>}
+    <button type="submit" className="primary" disabled={saving||!name.trim()}>{saving?'Connexion…':quiz?'Jouer à QUIZKALMO':'Jouer à Kikalmo'}</button>
+    <button type="button" className="text-button" disabled={saving} onClick={()=>setCompact(false)}>Personnaliser</button>
+   </form>
+  </div>
+ </div>;
+ return <div className={inline?'fitting-inline':'modal-backdrop profile-backdrop'}>
+  <div ref={dialog} tabIndex={inline?undefined:-1} className="profile-modal atelier-modal cabine-modal fitting-room" role={inline?'region':'dialog'} aria-modal={inline?undefined:true} aria-labelledby="profile-title">
    <header className="cabine-header fitting-header">
-    <h2 id="profile-title">La cabine d’essayage</h2>
-    <div className="atelier-tabs atelier-main-tabs" role="tablist" aria-label="Personnage et boutique" onKeyDown={event=>{
+    <h2 className="sr-only" id="profile-title">Vestiaire</h2>
+    <div className="atelier-tabs atelier-main-tabs" role="tablist" aria-label="Vestiaire et boutique" onKeyDown={event=>{
      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
      event.preventDefault();
      const shop=event.key==='End'||(event.key!=='Home'&&tab==='avatar');
-     if(shop)openShop();else setTab('avatar');
-     dialog.current?.querySelector<HTMLButtonElement>(shop?'#store-tab':'#character-tab')?.focus();
+     if(shop)openShop();else returnToWardrobe();
     }}>
-     <button type="button" id="character-tab" role="tab" tabIndex={tab==='avatar'?0:-1} aria-selected={tab==='avatar'} aria-controls="character-panel" onClick={()=>setTab('avatar')}>Mon personnage</button>
-     <button type="button" id="store-tab" role="tab" tabIndex={tab==='shop'?0:-1} aria-selected={tab==='shop'} aria-controls="store-panel" onClick={()=>openShop()}>Boutique</button>
+     <button type="button" id="character-tab" role="tab" tabIndex={tab==='avatar'?0:-1} aria-selected={tab==='avatar'} aria-controls="character-panel" onClick={()=>returnToWardrobe()}><Shirt size={17} aria-hidden="true"/>{inline?'Ma tenue':'Vestiaire'}</button>
+     <button type="button" id="store-tab" role="tab" tabIndex={tab==='shop'?0:-1} aria-selected={tab==='shop'} aria-controls="store-panel" onClick={()=>openShop()}><ShoppingBag size={17} aria-hidden="true"/>Boutique</button>
     </div>
-    {onCancel&&<button type="button" className="close-modal" onClick={onCancel} disabled={saving} aria-label="Annuler les modifications"><X size={22}/></button>}
+    {!inline&&onCancel&&<button type="button" className="close-modal" onClick={onCancel} disabled={saving} aria-label="Annuler les modifications"><X size={22}/></button>}
    </header>
    {walletError&&<p className="notice error" role="alert">{walletError} <button type="button" onClick={()=>void loadWallet()}>Réessayer</button></p>}
    <form onSubmit={save} className="cabine-form">
@@ -167,7 +214,7 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
       {tab==='avatar'&&<div className="profile-editor-grid cabine-grid">
        <aside className="profile-preview cabine-preview" aria-label="Aperçu de la tenue">
         <div className="cabine-stage">
-         <div className="avatar-stage"><Avatar value={avatar} label="Aperçu de votre personnage"/></div>
+         <div className="avatar-stage"><Avatar value={avatar} label="Aperçu de ton personnage"/></div>
          <div className="cabine-cycle" role="group" aria-label="Parcourir mes costumes">
           <button type="button" aria-label="Costume précédent" title="Costume précédent" disabled={!costumes.length} onClick={()=>moveCostume(-1)}><ChevronLeft size={20}/></button>
           <button type="button" aria-label="Costume suivant" title="Costume suivant" disabled={!costumes.length} onClick={()=>moveCostume(1)}><ChevronRight size={20}/></button>
@@ -176,7 +223,7 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
         <strong className="cabine-look" aria-live="polite">{costumeName}</strong>
         <div className="cabine-identity">
          {editingName?<div className="cabine-name-row">
-          <input ref={nameInput} id="profile-name" aria-label="Votre pseudo" autoComplete="nickname" maxLength={20} value={name} placeholder="Votre pseudo" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();if(name.trim())setEditingName(false);}}}/>
+          <input ref={nameInput} id="profile-name" aria-label="Pseudo" autoComplete="nickname" maxLength={20} value={name} placeholder="Pseudo" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();if(name.trim())setEditingName(false);}}}/>
           <button type="button" aria-label="Pseudo aléatoire" onClick={()=>setName(n=>randomName(n))}><Shuffle size={15}/></button>
           <button type="button" aria-label="Valider le pseudo" disabled={!name.trim()} onClick={()=>setEditingName(false)}><Check size={16}/></button>
          </div>:<button type="button" aria-label={'Modifier le pseudo de '+name} onClick={()=>{setEditingName(true);requestAnimationFrame(()=>nameInput.current?.focus());}}>{name}<Pencil size={14}/></button>}
@@ -187,11 +234,11 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
        <div className="profile-controls cabine-library">
         <div className="cabine-toolbar fitting-tools">
          <div className="cabine-search"><Search size={18} aria-hidden="true"/>
-          <input type="search" aria-label="Rechercher un objet" placeholder="Rechercher un objet…" value={query} onChange={e=>setQuery(e.currentTarget.value)} onKeyDown={e=>{if(e.key==='Enter')e.preventDefault();}}/>
+          <input type="search" aria-label="Rechercher un objet" placeholder="Rechercher…" value={query} onChange={e=>setQuery(e.currentTarget.value)} onKeyDown={e=>{if(e.key==='Enter')e.preventDefault();}}/>
           {query&&<button type="button" aria-label="Effacer la recherche" onClick={e=>{setQuery('');e.currentTarget.parentElement?.querySelector('input')?.focus();}}><X size={16}/></button>}
          </div>
          <nav className="cabine-families" aria-label="Familles du vestiaire">
-          {families.map(entry=><button type="button" key={entry.label} aria-pressed={entry===family&&!searching} onClick={()=>changeCategory(entry.categories[0])}><entry.icon size={17} aria-hidden="true"/><span>{entry.label}</span></button>)}
+          {families.map(entry=><button type="button" key={entry.label} aria-pressed={entry===family&&!searching} onClick={()=>changeCategory(entry.categories[0]==='costume'&&ownershipFilter==='owned'?null:entry.categories[0])}><entry.icon size={17} aria-hidden="true"/><span>{entry.label}</span></button>)}
          </nav>
          {(category!=='favorites'||searching)&&<div className="cabine-options">
           {!searching&&<label className="cabine-select"><span className="sr-only">Catégorie</span>
@@ -200,36 +247,42 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
            </select></label>}
           <label className="cabine-select"><span className="sr-only">Possession</span>
            <select aria-label="Possession" value={ownershipFilter} onChange={e=>setOwnershipFilter(e.currentTarget.value as typeof ownershipFilter)}>
-            <option value="owned">Possédés</option><option value="all">Tous les objets</option><option value="unowned">Non possédés</option>
+            <option value="owned">Mes articles</option><option value="all">Tous</option><option value="unowned">À débloquer</option>
            </select></label>
          </div>}
         </div>
         <div ref={results} className="cabine-results fitting-catalog" role="region" aria-label="Objets du vestiaire" tabIndex={0}>
-         {!searching&&category==='favorites'?<OutfitFavorites avatar={avatar} owned={wallet?.owned} onEquip={a=>wear(a,'Tenue favorite équipée')}/>:<>
+         {!searching&&category==='favorites'?<OutfitFavorites avatar={avatar} owned={wallet?.owned} onEquip={a=>wear(a,'')}/>:<>
+          <h3 className="sr-only" aria-live="polite">{searching?'Résultats':categories[category]} ({shown.length})</h3>
           <div className="cabine-results-head">
-           <h3>{searching?'Résultats':categories[category]} <small>({shown.length})</small></h3>
-           {!searching&&groupPart&&ownershipFilter!=='unowned'&&<button type="button" className="cabine-random" aria-label={groupPart.label+' aléatoire'} onClick={()=>{const next=shufflePart(avatar,groupPart.key);wear(next,groupPart.options[next[groupPart.key]]);}}><Shuffle size={16}/></button>}
+           {!searching&&groupPart&&ownershipFilter!=='unowned'&&<button type="button" className="cabine-random" aria-label={'Choisir au hasard · '+groupPart.label} onClick={()=>{const next=shufflePart(avatar,groupPart.key);wear(next,groupPart.options[next[groupPart.key]]);}}><Shuffle size={16}/></button>}
            {!searching&&category==='color'&&ownershipFilter!=='unowned'&&<button type="button" className="cabine-random" aria-label="Couleur aléatoire" onClick={()=>{const next=shuffleColor(avatar);wear(next,colorNames[next.color]);}}><Shuffle size={16}/></button>}
            {!searching&&remove&&(remove.slot!=='facewear'||avatar.facewear)&&<button type="button" className="wardrobe-none" aria-pressed={!avatar[remove.slot]} onClick={()=>wear(removeItem(avatar,remove.slot),remove.label)}>{remove.label}</button>}
           </div>
-          {!searching&&avatar.costume&&hiddenByCostume.has(category)&&<div className="cabine-fit-note"><span>Votre costume recouvre cet élément.</span> <button type="button" onClick={()=>wear(removeItem(avatar,'costume'),'Sans costume')}>Retirer le costume</button></div>}
-          {!searching&&avatar.facewear&&hiddenByMask.has(category)&&<div className="cabine-fit-note"><span>Votre masque recouvre le visage.</span> <button type="button" onClick={()=>wear(removeItem(avatar,'facewear'),'Masque retiré')}>Retirer le masque</button></div>}
+          {!searching&&avatar.costume&&hiddenByCostume.has(category)&&<div className="cabine-fit-note"><span>Caché par le costume.</span> <button type="button" onClick={()=>wear(removeItem(avatar,'costume'),'Sans costume')}>Retirer le costume</button></div>}
+          {!searching&&avatar.facewear&&hiddenByMask.has(category)&&<div className="cabine-fit-note"><span>Caché par le masque.</span> <button type="button" onClick={()=>wear(removeItem(avatar,'facewear'),'Masque retiré')}>Retirer le masque</button></div>}
           {shown.length>0&&<div className={!searching&&category==='color'?'color-swatches cabine-swatches':'wardrobe-options cabine-cards'}>{shown.map(renderPiece)}</div>}
           {!searching&&category==='color'&&ownershipFilter!=='unowned'&&<label className="wardrobe-custom-color"><input type="color" value={avatar.color} onChange={e=>{const color=e.currentTarget.value;wear({...avatar,color},colorNames[color]||color);}}/>Couleur libre <small>{colorNames[avatar.color]||avatar.color}</small></label>}
           {shown.length===0&&<div className="cabine-empty">
-           <p>{!wallet&&!walletError&&ownershipFilter!=='all'?'Chargement de votre collection…':searching?'Aucun objet ne correspond à cette recherche.':ownershipFilter==='owned'?'Aucun article possédé dans cette catégorie.':'Aucun objet à découvrir dans cette catégorie.'}</p>
-           {wallet&&!searching&&category==='costume'&&ownershipFilter==='owned'&&<button type="button" onClick={()=>changeCategory('outfit')}>Essayer les vêtements de base</button>}
-           {matches.length>0&&ownershipFilter!=='all'?<button type="button" onClick={offerAll}>Voir tous les résultats</button>:searching&&<button type="button" onClick={()=>setQuery('')}>Effacer la recherche</button>}
+           <p>{!wallet&&!walletError&&ownershipFilter!=='all'?'Chargement…':searching?'Aucun résultat.':ownershipFilter==='owned'?'Aucun article possédé.':'Aucun article à débloquer.'}</p>
+           {wallet&&!searching&&category==='costume'&&ownershipFilter==='owned'&&<button type="button" onClick={()=>changeCategory('outfit')}>Essayer les vêtements</button>}
+           {matches.length>0&&ownershipFilter!=='all'?<button type="button" onClick={offerAll}>Tout voir</button>:searching&&<button type="button" onClick={()=>setQuery('')}>Effacer la recherche</button>}
           </div>}
          </>}
         </div>
        </div>
       </div>}
      </section>
-     <section id="store-panel" role="tabpanel" aria-labelledby="store-tab" hidden={tab!=='shop'}><CosmeticShop visible={tab==='shop'} avatar={avatar} wallet={wallet} onWallet={setWallet} onCharacter={()=>setTab('avatar')} focusId={focusId}/></section>
+     <section id="store-panel" role="tabpanel" aria-labelledby="store-tab" hidden={tab!=='shop'}><CosmeticShop visible={tab==='shop'} avatar={avatar} wallet={wallet} onWallet={setWallet} onCharacter={returnToWardrobe} focusId={focusId} embedded/></section>
     </fieldset>
     {error&&<div className="notice error" role="alert">{error}</div>}
-    <div className="profile-bottom cabine-footer"><p className={inRoom?'cabine-room-note':undefined}>{inRoom?'La partie continue pendant les modifications.':'Enregistrez pour porter cette tenue dans les salons.'}</p><button type="submit" className="primary" disabled={saving||!!unowned}>{saving?'En cours…':'Enregistrer mon personnage'}<ArrowRight size={18}/></button></div>
+    <div className="profile-bottom cabine-footer">
+     {inRoom&&<p className="cabine-room-note">La partie continue.</p>}
+     {inline&&onCancel&&<button type="button" className="cabine-cancel" disabled={saving} onClick={onCancel}>Annuler</button>}
+     {tab==='avatar'
+      ? <button type="submit" className="primary" disabled={saving||!!unowned}><Check size={18} aria-hidden="true"/>{saving?'Enregistrement…':quickStart?'Enregistrer et jouer':'Enregistrer'}</button>
+      : <button type="button" className="primary" onClick={()=>returnToWardrobe()}><Shirt size={18} aria-hidden="true"/>Retour au vestiaire</button>}
+    </div>
    </form>
   </div>
  </div>;

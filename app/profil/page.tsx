@@ -1,18 +1,22 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
-import AnimatedLogo from '../components/AnimatedLogo';
-import MobileMenu from '../components/MobileMenu';
+import {activityMode,profileView} from '../../lib/profile-views';
+import SiteHeader from '../components/SiteHeader';
 import PlayerShowcase from '../components/PlayerShowcase';
 
-export const metadata:Metadata={title:'Profil joueur · Kikalmo',robots:{index:false,follow:true}};
-type ProfileParams={id?:string;ami?:string;salon?:string;joueur?:string};
+export const metadata:Metadata={title:'Profil · Kikalmo',robots:{index:false,follow:true}};
+type ProfileParams=Partial<Record<'id'|'ami'|'salon'|'joueur'|'vue'|'mode',string|string[]>>;
 
 export default async function ProfilePage({searchParams}:{searchParams:Promise<ProfileParams>}){
  const params=await searchParams;
  const query=new URLSearchParams();
- for(const key of ['id','ami','salon','joueur'] as const) if(typeof params[key]==='string') query.set(key,params[key]);
+ for(const key of ['id','ami','salon','joueur'] as const){
+  const value=params[key];
+  if(value!==undefined)query.set(key,typeof value==='string'?value:'');
+ }
+ const mode=activityMode(params.mode);
  return <div className="showcase-page">
-  <header className="showcase-header"><Link href="/" aria-label="Retour à Kikalmo"><AnimatedLogo/></Link><nav aria-label="Kikalmo"><Link href="/">Les salons</Link><MobileMenu>{null}</MobileMenu></nav></header>
-  <main><PlayerShowcase query={query.size?'?'+query.toString():''}/></main>
+  <SiteHeader ownProfile={!query.size} quiz={mode==='quiz'}/>
+  <main><PlayerShowcase key={query.toString()} query={query.size?'?'+query.toString():''}
+    initialView={profileView(params.vue,!query.size)} initialMode={mode}/></main>
  </div>;
 }

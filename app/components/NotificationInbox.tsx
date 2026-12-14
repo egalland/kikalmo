@@ -1,6 +1,6 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCheck, ChevronLeft, MailOpen, Medal, UserRoundPlus } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { CheckCheck, ChevronLeft, MailOpen, Medal, Settings, UserRoundPlus } from 'lucide-react';
 import type { NotificationFeed, NotificationItem } from '../../lib/notifications';
 import { useAccount } from './AccountProvider';
 import {BADGES,TIERS} from '../../lib/player-badges';
@@ -19,7 +19,7 @@ type FriendRequest = Extract<NotificationItem, { kind: 'friend_request' }>;
 
 function errorMessage(error: unknown) {
   return error instanceof Error && !(error instanceof TypeError) && error.name !== 'TimeoutError'
-    ? error.message : 'La connexion a été interrompue. Réessayez dans un instant.';
+    ? error.message : 'Connexion interrompue. Réessaie dans un instant.';
 }
 
 function NotificationCard({ item, busy, onRead, onReply }: {
@@ -35,15 +35,15 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   const costumes=item.kind==='badge_reward'?BADGE_COSTUMES.filter(costume=>item.costumeIds?.includes(costume.id)):[];
   const readLabel=isFriend?'Marquer comme lue la demande de '+item.name
     :item.kind==='daily_reward'?'Marquer comme lue la récompense du '+challengeDate.format(new Date(item.day+'T12:00:00Z'))
-      :'Marquer comme lu le badge '+badgeLabel;
+      :'Marquer comme lu l’écusson '+badgeLabel;
   return <li className={'notification-card ' + (item.read ? 'is-read' : 'is-unread')}>
     <div className={'notification-emblem ' + (isFriend ? 'is-social' : 'is-reward')} aria-hidden="true">
       {isFriend ? <UserRoundPlus size={24} /> : item.kind==='badge_reward' ? <Medal size={24}/> : <CurrencyIcon currency="daily" />}
     </div>
     <div className="notification-content">
       <div className="notification-meta">
-        <span>{isFriend ? 'Reçue le ' : item.kind==='badge_reward'?'Obtenu le ':'Crédité le '}<time dateTime={new Date(item.createdAt).toISOString()}>{when.format(item.createdAt)}</time></span>
-        {!item.read && <span className="notification-new">Non lue</span>}
+        {!item.read && <span className="notification-new" role="img" aria-label="Non lue" title="Non lue"/>}
+        <time dateTime={new Date(item.createdAt).toISOString()}>{when.format(item.createdAt)}</time>
       </div>
       {isFriend ? <>
         <h2>Demande d’ami de {item.name}</h2>
@@ -54,12 +54,12 @@ function NotificationCard({ item, busy, onRead, onReply }: {
             aria-label={'Refuser la demande de ' + item.name}>Refuser</button>
         </div>
       </> : item.kind==='badge_reward' ? <>
-        <h2>{badgeLabel}{tierLabel&&' · '+tierLabel}</h2>
+        <h2><a href="/profil#ecussons">{badgeLabel}{tierLabel&&' · '+tierLabel}</a></h2>
         <p>+{item.amount} {item.currency==='daily'?'étoiles':'pièces'} de laine</p>
-        {costumes.length>0?<><p>{costumes.length===1?'Costume débloqué':'Costumes débloqués'} · {costumes.map(costume=>costume.name).join(' et ')}</p><a href="/?character">Voir mon vestiaire</a></>:<a href="/profil#ecussons">Voir mes écussons</a>}
+        {costumes.length>0&&<p><a href="/profil?vue=vestiaire">{costumes.length===1?'Costume débloqué':'Costumes débloqués'} · {costumes.map(costume=>costume.name).join(' et ')}</a></p>}
       </> : <>
         <h2>+{item.stars} {item.stars === 1 ? 'étoile de laine' : 'étoiles de laine'}</h2>
-        <p>Mot du jour du <time dateTime={item.day}>{challengeDate.format(new Date(item.day + 'T12:00:00Z'))}</time></p>
+        <p>Mot du jour · <time dateTime={item.day}>{challengeDate.format(new Date(item.day + 'T12:00:00Z'))}</time></p>
       </>}
     </div>
     {!item.read && <button className="notification-read" disabled={busy} onClick={() => onRead([item.id])}
@@ -68,7 +68,9 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   </li>;
 }
 
-function NotificationList({ onBack }: { onBack?: () => void }) {
+type InboxProps = { onBack?: () => void; children?: ReactNode };
+
+function NotificationList({ onBack, children }: InboxProps) {
   const [feed, setFeed] = useState<NotificationFeed | null>(null);
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const [loadError, setLoadError] = useState('');
@@ -83,7 +85,7 @@ function NotificationList({ onBack }: { onBack?: () => void }) {
     const request = ++serial.current;
     try {
       const response = await fetch('/api/notifications', { cache: 'no-store', signal: AbortSignal.timeout(12000) });
-      if (!response.ok) throw Error('Impossible de charger vos notifications.');
+      if (!response.ok) throw Error('Notifications indisponibles.');
       const next: NotificationFeed = await response.json();
       if (mounted.current && serial.current === request) {
         setFeed(next);
@@ -145,8 +147,8 @@ function NotificationList({ onBack }: { onBack?: () => void }) {
           body: JSON.stringify({ action: 'read', ids: ids.slice(start, start + 512), view }),
           signal: AbortSignal.timeout(12000),
         });
-        if (response.status === 409) throw Error('Votre session a changé.');
-        if (!response.ok) throw Error('Impossible de marquer la lecture. Réessayez.');
+        if (response.status === 409) throw Error('Ta session a changé.');
+        if (!response.ok) throw Error('Lecture non enregistrée. Réessaie.');
         const next: NotificationFeed = await response.json();
         if (mounted.current) { setFeed(next); setLoadError(''); }
       }
@@ -183,11 +185,28 @@ function NotificationList({ onBack }: { onBack?: () => void }) {
         <ChevronLeft size={20} aria-hidden="true" />
       </button>}
       <Heading>Notifications</Heading>
+      {onBack && <a className="notification-device-settings" href="/notifications#reglages"
+        aria-label="Réglages des notifications" title="Réglages des notifications"
+        onClick={event=>{
+          if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+          // A same-page link can target the current hash without triggering hashchange.
+          const settings=document.getElementById('reglages');
+          if(settings instanceof HTMLDetailsElement){
+            settings.open=true;
+            const menu=event.currentTarget.closest('details');
+            if(menu)menu.open=false;
+            settings.querySelector('summary')?.focus();
+          }
+        }}>
+        <Settings size={18} aria-hidden="true"/>
+      </a>}
       {!!feed?.unreadCount && <button className="notification-read-all" type="button" disabled={busy}
+        aria-label="Tout marquer comme lu" title="Tout marquer comme lu"
         onClick={() => markRead(feed.items.filter(item => !item.read).map(item => item.id))}>
-        <CheckCheck size={18} aria-hidden="true" /> Tout marquer comme lu
+        <CheckCheck size={18} aria-hidden="true" /> <span>Tout marquer comme lu</span>
       </button>}
     </div>
+    {children}
     <div className="notification-scroll">
       {notice && <p role="status" className="notification-feedback">{notice}</p>}
       {actionError && <p role="alert" className="notification-feedback is-error">{actionError}</p>}
@@ -201,19 +220,18 @@ function NotificationList({ onBack }: { onBack?: () => void }) {
             item={item} busy={busy} onRead={markRead} onReply={reply} />)}
         </ul>
         {!onBack && visibleCount < feed.items.length && <button className="notification-more" type="button"
-          onClick={() => setVisibleCount(count => count + pageSize)}>Afficher les notifications suivantes</button>}
+          onClick={() => setVisibleCount(count => count + pageSize)}>Voir plus</button>}
       </> : <section className="notification-empty">
         <span className="notification-yarn" aria-hidden="true" />
         <h2>Aucune notification pour le moment</h2>
-        <p>Vous retrouverez ici vos demandes d’amis, vos nouveaux écussons et les étoiles gagnées au mot du jour.</p>
       </section>)}
     </div>
   </>;
 }
 
-export default function NotificationInbox({ onBack }: { onBack?: () => void }) {
+export default function NotificationInbox({ onBack, children }: InboxProps) {
   const account = useAccount();
-  if (account.ready) return <NotificationList key={account.scope ?? 'guest'} onBack={onBack} />;
+  if (account.ready) return <NotificationList key={account.scope ?? 'guest'} onBack={onBack}>{children}</NotificationList>;
   return <>
     <div className="notification-heading">
       {onBack ? <h2>Notifications</h2> : <h1>Notifications</h1>}

@@ -1,11 +1,9 @@
 .push-settings {
-  margin: .8rem 0;
-  padding: .85rem 1rem;
-  border: 1px solid #b4c3af;
-  border-radius: .8rem;
-  background: #edf3ea;
+  padding: .85rem 0;
+  border-top: 1px dashed #c9c4aa;
   color: #263d33;
 }
+.push-settings summary { cursor: pointer; min-height: 44px; padding-top: .65rem; font-size: .9rem; }
 .push-settings h2 { margin: 0 0 .35rem; font-size: 1rem; }
 .push-settings p { margin: .35rem 0; font-size: .875rem; line-height: 1.4; }
 .push-settings a { color: inherit; font-size: .9rem; font-weight: 700; }
@@ -40,6 +38,7 @@
   accent-color: #2e4f40;
 }
 .push-settings fieldset {
+  min-width: 0;
   border: 0;
   padding: 0;
   margin: .65rem 0 0;

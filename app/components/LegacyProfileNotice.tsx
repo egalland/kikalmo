@@ -18,7 +18,7 @@ export default function LegacyProfileNotice() {
     <img src="/app-icon-192.png" width="64" height="64" alt="" />
     <div>
       <strong id="legacy-profile-title">Le jeu continue sur Kikalmo.fr</strong>
-      <p>Confirmez votre personnage pour garder vos pièces, vos costumes et vos badges sans saisir de clé.</p>
+      <p>Garde tes pièces, tes costumes et tes écussons sans saisir de clé.</p>
     </div>
     <a href={CURRENT_ORIGIN + '/transfert'}>
       Récupérer mon profil <ArrowRight size={18} aria-hidden="true" />

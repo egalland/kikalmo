@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const SITE_ORIGIN = 'https://kikalmo.fr';
-export const SITE_TITLE = 'Kikalmo — Mots sans voyelles, QUIZKALMO et mot du jour';
-export const SITE_DESCRIPTION = 'Devinez les mots sans voyelles, testez votre culture générale et relevez le mot du jour. Jouez gratuitement sur mobile ou ordinateur, seul ou entre amis.';
+export const SITE_TITLE = 'Kikalmo — Mots sans voyelles, QUIZKALMO et Mot du jour';
+export const SITE_DESCRIPTION = 'Retrouve les mots sans voyelles, joue à QUIZKALMO ou relève le défi du Mot du jour. Gratuit sur mobile et ordinateur, en solo ou entre amis.';
 const shareCards = {
-  home: { file: 'accueil', alt: 'Kikalmo, jeu de mots sans voyelles, QUIZKALMO et salons multijoueurs' },
+  home: { file: 'accueil', alt: 'Kikalmo, QUIZKALMO et Mot du jour' },
   quiz: { file: 'quiz', alt: 'QUIZKALMO, le quiz de culture générale en solo ou entre amis' },
   gift: { file: 'cadeau', alt: 'Carte cadeau Kikalmo et paquet en laine' },
   advent: { file: 'avent', alt: 'Calendrier de l’Avent Kikalmo et sa fresque de Noël en laine' },
@@ -23,11 +23,8 @@ export function publicMetadata(title: string, description: string, path = '/', c
   };
 }
 export const GAME_FAQ = [
-  { question: 'Quel est le principe de Kikalmo ?', answer: 'Kikalmo est un jeu de mots et de culture générale en ligne. Les voyelles A, E, I, O, U et Y sont retirées d’un mot, d’un nom ou d’une expression. Retrouvez la réponse complète à partir des consonnes : BNJR devient Bonjour. Les petits mots de liaison restent visibles : MSS AU CHCLT devient Mousse au chocolat.' },
-  { question: 'Comment jouer avec des amis ?', answer: 'Choisissez un pseudo et un personnage, puis rejoignez un salon thématique. Le bouton Inviter copie le lien du salon : partagez-le avec vos amis pour jouer ensemble. Il est possible de rejoindre une partie en cours.' },
-  { question: 'Peut-on jouer seul et gratuitement ?', answer: 'Oui. Une partie peut commencer dans un salon même si vous êtes seul. Le jeu est gratuit et se joue directement dans le navigateur, sur ordinateur ou mobile, sans installation.' },
-  { question: 'Combien de temps dure une manche ?', answer: 'Dans les salons de mots, vous avez 25 secondes pour répondre et un indice apparaît après 10 secondes. Dans QUIZKALMO, le chrono va de 15 secondes pour un choix simple à 60 secondes pour relier cinq paires. La correction dure 5 secondes, ou 15 secondes quand une reprise est proposée, et commence dès que tout le monde a terminé, ou à la fin du chrono. Une partie comprend 10 manches.' },
-  { question: 'Comment sont calculés les points ?', answer: 'Une bonne réponse rapporte entre 100 et 1 000 points selon votre rapidité. Les essais ne coûtent pas de points. Le classement de la partie compare les scores cumulés sur les 10 manches.' },
-  { question: 'Faut-il créer un compte pour jouer ?', answer: 'Vous pouvez commencer en invité avec un pseudo et un personnage. Le mode invité conserve le profil dans le navigateur. Pour retrouver votre progression sur un autre appareil, utilisez la fonction Mon compte et conservez votre clé de récupération personnelle.' },
-  { question: 'Qu’est-ce que le mot du jour ?', answer: 'Le mot du jour est un défi quotidien distinct des salons : reconstituez une longue phrase sans ses voyelles : cinéma, citation, chanson ou poésie. Le chrono démarre à l’ouverture et continue après fermeture, sans limite de temps. Le classement combine le temps et les essais : temps en secondes + 60 par essai raté, le plus petit score gagne.' },
+  { question: 'Peut-on jouer seul ?', answer: 'Oui, entre dans un salon libre. Kikalmo est gratuit, sur mobile comme sur ordinateur, sans installation.' },
+  { question: 'Comment inviter des amis ?', answer: 'Dans le salon, appuie sur « Inviter » et partage le lien. Tes amis peuvent te rejoindre en cours de partie.' },
+  { question: 'Comment gagner des points en salon ?', answer: 'Une bonne réponse rapporte de 100 à 1 000 points selon ta rapidité. Les erreurs ne retirent aucun point. Le meilleur total après 10 manches gagne.' },
+  { question: 'Faut-il un compte ?', answer: 'Un pseudo suffit pour jouer. En invité, ton profil reste dans ce navigateur. Pour le retrouver ailleurs, crée un compte dans les réglages et garde ta clé de récupération en lieu sûr.' },
 ];

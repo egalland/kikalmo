@@ -1,4 +1,5 @@
 import type {PersonalRecap, State} from './game';
+import type {StatsMode} from './stats';
 
 type ArchivedRound = PersonalRecap['rounds'][number] & {questionIndex:number};
 export type HistoryMatch = {
@@ -34,15 +35,18 @@ export async function savedMatch(db:D1Database, player:string, room:string, game
  return row ? readMatch(row) : null;
 }
 
-export async function savedMatches(db:D1Database, player:string, requestedPage:number) {
+export async function savedMatches(db:D1Database, player:string, requestedPage:number, mode:StatsMode='all') {
  const cutoff = Date.now() - retentionMs;
- const count = await db.prepare('SELECT count(*) AS total FROM match_history WHERE player=? AND ended_at>=?')
+ // Apply the same mode filter before counting and paginating the player's archive.
+ const modeFilter = mode==='quiz' ? " AND room LIKE 'quiz-%'" : mode==='words' ? " AND room NOT LIKE 'quiz-%'" : '';
+ const source = 'FROM match_history WHERE player=? AND ended_at>=?' + modeFilter;
+ const count = await db.prepare('SELECT count(*) AS total ' + source)
   .bind(player, cutoff).first<{total:number}>();
  const total = count?.total ?? 0;
  const pages = Math.max(1, Math.ceil(total / pageSize));
  const page = Math.min(Math.max(1, requestedPage), pages);
- const entries = await db.prepare(`SELECT ${columns} FROM match_history WHERE player=? AND ended_at>=?
-  ORDER BY ended_at DESC, game DESC LIMIT ? OFFSET ?`)
+ const entries = await db.prepare(`SELECT ${columns} ${source}
+  ORDER BY ended_at DESC, game DESC, room DESC LIMIT ? OFFSET ?`)
   .bind(player, cutoff, pageSize, (page - 1) * pageSize).all<StoredMatch>();
  return {page, pages, total, matches:entries.results.map(row=>visibleMatch(readMatch(row)))};
 }

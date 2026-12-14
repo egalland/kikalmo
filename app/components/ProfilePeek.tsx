@@ -25,9 +25,9 @@ export default function ProfilePeek({query,name,children,className}:{query:strin
    if(e.target===e.currentTarget) dialog.current?.close();
   }}>
    <div className="profile-peek-inner">
-    <header><span id={title}>Profil joueur</span><button type="button" autoFocus aria-label="Fermer le profil" onClick={()=>dialog.current?.close()}><X size={21}/></button></header>
+    <header><span id={title}>Profil</span><button type="button" autoFocus aria-label="Fermer le profil" onClick={()=>dialog.current?.close()}><X size={21}/></button></header>
     <Suspense fallback={<p role="status">Chargement du profil…</p>}><PlayerShowcase query={query} compact/></Suspense>
-    <footer><a href={href}>Ouvrir la fiche complète</a></footer>
+    <footer><a href={href}>Voir le profil</a></footer>
    </div>
   </dialog>,document.body)}
  </>;
