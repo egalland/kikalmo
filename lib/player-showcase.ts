@@ -2,10 +2,10 @@ import {QUESTIONS,type State} from './game';
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,wardrobeBadgeCounts} from './economy';
-import {badgeAwardHistory,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
+import {badgeReceipts,badgeAwardHistory,type BadgeReceipt,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
-import {answerBadgeId,badgeProgress,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
+import {answerBadgeId,isMixedRoom,badgeProgress,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
 import {THEMES} from './themes';
 
 type Identity = {name:string;avatar:Avatar};
@@ -185,8 +185,29 @@ function legacyQuery(db:D1Database,hash:string) {
 }
 
 const roomBadgeIds=new Set<BadgeId>([...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES].map(b=>b.id));
-function roomBadgeScores(stats:ReadonlyMap<string,RoomResult>) {
- return Object.fromEntries([...roomBadgeIds].map(id=>[id,stats.get(id)?.correct??0]));
+// Only completed games before the change can keep an old mixed-room receipt active.
+// A live solve or a later archive must still be able to earn the new reward.
+const mixedChange=Date.parse('2026-12-14T20:31:00+01:00');
+const previousTargets=[10,30,75,150,300] as const;
+function roomBadgeState(stats:ReadonlyMap<string,RoomResult>,matches:MatchOutcome[],legacy:LegacyEvent[],receipts:BadgeReceipt[]){
+ const scores=Object.fromEntries([...roomBadgeIds].map(id=>[id,stats.get(id)?.correct??0]));
+ const beforeChange=new Map<string,number>();
+ for(const {award} of receipts){
+  const [room,step,revision]=award.split(':');
+  if(!isMixedRoom(room)||revision)continue;
+  // A past award proves at least the old target, even if a game was never archived.
+  const floor=previousTargets[Number(step)-1]??0;
+  scores[room]=Math.max(scores[room],floor);
+  beforeChange.set(room,Math.max(floor,beforeChange.get(room)??0));
+ }
+ if(beforeChange.size){
+  const past=roomStats(matches.filter(m=>beforeChange.has(m.room)&&m.endedAt<mixedChange));
+  for(const [room,floor] of beforeChange){
+   const correct=(past.get(room)?.correct??0)+(legacy.find(row=>row.room===room)?.solved??0);
+   beforeChange.set(room,Math.max(floor,correct));
+  }
+ }
+ return {scores,beforeChange,badgeHistory:badgeAwardHistory(receipts,beforeChange)};
 }
 function creditedTiers(history:BadgeAwardHistory) {
  return new Map([...history].map(([id,dates])=>[id,Math.max(...dates.keys())]));
@@ -205,13 +226,14 @@ async function currentMatch(db:D1Database,player:string,room:string,game:string)
 export async function roomBadgeProgress(db:D1Database,player?:string,room?:string,game?:string):Promise<BadgeProgress[]> {
  if(!player)return [...roomBadgeIds].map(id=>({id,value:0,tier:0}));
  const hash=await playerHash(player);
- const [matches,legacy,history,live]=await Promise.all([
-  matchQuery(db,player).all<MatchOutcome>(),legacyQuery(db,hash).all<LegacyEvent>(),badgeAwardHistory(db,player),
+ const [matches,legacy,receipts,live]=await Promise.all([
+  matchQuery(db,player).all<MatchOutcome>(),legacyQuery(db,hash).all<LegacyEvent>(),badgeReceipts(db,player),
   room&&game?currentMatch(db,player,room,game):undefined,
  ]);
  const allMatches=includeLive(matches.results,live);
  const stats=collectRooms(allMatches,legacy.results);
- return badgeProgress(roomBadgeScores(stats),creditedTiers(history),thematicSolves(allMatches,QUESTIONS))
+ const {scores,badgeHistory}=roomBadgeState(stats,matches.results,legacy.results,receipts);
+ return badgeProgress(scores,creditedTiers(badgeHistory),thematicSolves(allMatches,QUESTIONS))
   .filter(b=>roomBadgeIds.has(b.id));
 }
 
@@ -249,7 +271,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  let incomplete=false;
  const sources=await Promise.allSettled([
   ...queries.map(query=>query.all().then(result=>result.results)),adventClaims(db,player),
-  wardrobeBadgeCounts(db,player).then(counts=>[counts]),badgeAwardHistory(db,player).then(history=>[history]),
+  wardrobeBadgeCounts(db,player).then(counts=>[counts]),badgeReceipts(db,player),
  ]);
  const data=sources.map((source,index)=>{
   if(source.status==='fulfilled') return source.value;
@@ -298,9 +320,9 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  const roomsMastered=roomsSolved.filter(id=>(stats.get(id)?.correct??0)>=5);
  const first=Number.isFinite(firstPlayed)?firstPlayed:null;
  const [wardrobe]=data[9] as Awaited<ReturnType<typeof wardrobeBadgeCounts>>[];
- const [badgeHistory=new Map()]=data[10] as BadgeAwardHistory[];
+ const {scores,beforeChange,badgeHistory}=roomBadgeState(stats,matches,data[3] as LegacyEvent[],data[10] as BadgeReceipt[]);
  const {badges,missingCostumes}=progressWithCostumes({
-  ...roomBadgeScores(stats),habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
+  ...scores,habitue:words.games,chasseur:words.correct,salons:roomsSolved.length,
   'sans-pause':words.streak,quiz:quiz.correct,'sans-faute':quiz.streak,'rendez-vous':daily.solved,
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'vestiaire-noel':wardrobe?.christmasPurchases??0,'grand-vestiaire':wardrobe?.owned??0,
@@ -312,7 +334,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
   const rounds=outcomes?outcomes.split(','):[];
   return {room,endedAt,rank,score,solved:rounds.filter(r=>r.split(':')[1]==='1').length,rounds:rounds.length};
  });
- return {words,quiz,quizRooms,daily,badges,badgeHistory,missingCostumes,matches:recent,first,roomsSolved,roomsMastered,...(incomplete?{incomplete:true}:{})};
+ return {words,quiz,quizRooms,daily,badges,badgeHistory,beforeChange,missingCostumes,matches:recent,first,roomsSolved,roomsMastered,...(incomplete?{incomplete:true}:{})};
 }
 
 type RoomBadgeCheck={
@@ -335,7 +357,7 @@ export async function checkRoomBadges(db:D1Database,player:string,room:string,ga
  const data=await results(db,{player,profile:await lookup(db,player)},now,live);
  if(data.incomplete)return {awards:[]};
  const awards=checkAwards&&data.badges.some(b=>b.tier>(data.badgeHistory.get(b.id)?.size??0))
-  ?await creditBadgeRewards(db,player,data.badges,now):[];
+  ?await creditBadgeRewards(db,player,data.badges,now,data.badgeHistory):[];
  if(!show)return {awards};
  // Reuse this calculation on subsequent misses without exposing the deck or other players.
  const badges=data.badges.filter(b=>answerBadgeId(room,b.id)===b.id);
@@ -350,7 +372,7 @@ export async function refreshBadgeRewards(db:D1Database,player:string,now=Date.n
  if(checked&&now-checked.time<900000&&dailyDay(checked.time)===dailyDay(now)) return;
  const target={player,profile:await lookup(db,player)};
  const data=await results(db,target,now);
- if(!data.incomplete) await creditBadgeRewards(db,player,data.badges,now);
+ if(!data.incomplete) await creditBadgeRewards(db,player,data.badges,now,data.badgeHistory);
 }
 
 export async function readShowcase(db:D1Database,target:Target,viewer:string|undefined):Promise<Showcase>{
@@ -363,13 +385,13 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  if (!own&&!current) throw invalid();
  const identity=current??{name:'Mon profil',avatar:cleanAvatar({})};
  const now=Date.now();
- const {first,badgeHistory,missingCostumes,...data}=await results(db,target,now);
+ const {first,badgeHistory,beforeChange,missingCostumes,...data}=await results(db,target,now);
  let awardHistory=badgeHistory;
  const badges=data.badges;
  if(own&&!data.incomplete&&(missingCostumes||badges.some(({id,tier})=>tier>(badgeHistory.get(id)?.size??0)))){
   try{
-   await creditBadgeRewards(db,target.player,badges,now);
-   awardHistory=await badgeAwardHistory(db,target.player);
+   await creditBadgeRewards(db,target.player,badges,now,badgeHistory);
+   awardHistory=badgeAwardHistory(await badgeReceipts(db,target.player),beforeChange);
   }catch(error){showcaseError('récompenses',error);}
  }
  const badgeCount=profileBadgeCount(badges,awardHistory);

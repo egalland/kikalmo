@@ -7,23 +7,45 @@ import ts from 'typescript';
 const source=stripTypeScriptTypes(readFileSync('lib/player-badges.ts','utf8'));
 const badges=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const {liveMatch,includeLive,roomStats,badgeProgress,answerBadgeId}=badges;
-for(const room of ['general','quiz-general']){
- test(room+' awards the tenth solve before the podium, once',()=>{
-  const past={room,game:'old',rank:2,outcomes:Array.from({length:9},(_,i)=>(i+2)+':1').join(',')};
+const mixedRooms=['general','quiz-general','quiz-general-qcm','quiz-general-rebus'];
+for(const room of mixedRooms){
+ test(room+' débloque le Bronze à la vingtième bonne réponse en direct, une seule fois',()=>{
+  const solved=Array.from({length:10},(_,i)=>(i+1)+':1');
+  const past=[
+   {room,game:'first',rank:2,outcomes:solved.slice(1).join(',')},
+   {room,game:'second',rank:1,outcomes:solved.join(',')},
+  ];
   const state={game:'now',matchRounds:{me:{1:{points:500}},other:{1:{points:0}}}};
   assert.equal(liveMatch(room,state,'other',123),undefined);
   const live=liveMatch(room,state,'me',123);
-  const rows=includeLive([past],live);
+  const rows=includeLive(past,live);
   const stats=roomStats(rows).get(room);
-  assert.equal(stats.correct,10);
-  assert.equal(stats.streak,10);
-  assert.equal(stats.games,1);
+  assert.equal(stats.correct,20);
+  assert.equal(stats.streak,20);
+  assert.equal(stats.games,2);
   assert.equal(badgeProgress({[room]:stats.correct}).find(b=>b.id===room).tier,1);
-  const archived=[past,{...live,rank:1}];
-  assert.equal(includeLive(archived,live).length,2);
-  assert.equal(roomStats(archived).get(room).games,2);
+  const archived=[...past,{...live,rank:1}];
+  const final=roomStats(includeLive(archived,live)).get(room);
+  assert.equal(final.games,3);
+  assert.equal(final.correct,20);
  });
 }
+
+test('Les jauges des salons généraux, thématiques et de Noël appliquent leurs propres paliers',()=>{
+ for(const {id} of [...badges.ROOM_BADGES,...badges.QUIZ_BADGES,...badges.CHRISTMAS_BADGES]){
+  const levels=mixedRooms.includes(id)?[20,60,150,300,600]
+   :['noel','quiz-noel'].includes(id)?[5,15,35,65,100]:[10,30,75,150,300];
+  const at=value=>badgeProgress({[id]:value}).find(b=>b.id===id);
+  for(const [index,target] of levels.entries()){
+   const before=at(target-1),reached=at(target);
+   assert.equal(before.tier,index,id);
+   assert.equal(badges.roomBadgeMeter(before).target,target,id);
+   assert.equal(reached.tier,index+1,id);
+   assert.equal(badges.roomBadgeMeter(reached,true).reached,true,id);
+  }
+ }
+});
+
 test('missed and skipped rounds break a streak',()=>{
  const live=liveMatch('general',{game:'g',matchRounds:{me:{1:{points:1},2:{points:0},3:{points:1},5:{points:1}}}},'me',1);
  assert.equal(roomStats([live]).get('general').streak,1);
@@ -116,24 +138,24 @@ test('Les retours tardifs et le dernier palier ne provoquent pas de faux gains',
 
 test('Deux jauges stables dès la question, puis un seul +1 XP par écusson après confirmation',async()=>{
  const ui=gameClient();
- const initialProgress=[{id:'general',value:29,tier:1},{id:'cinema',value:9,tier:0},{id:'music',value:2,tier:0}];
+ const initialProgress=[{id:'general',value:59,tier:1},{id:'cinema',value:9,tier:0},{id:'music',value:2,tier:0}];
  const question={initialProgress,answered:false};
  const first=ui.draw(question);
- assert.match(first,/Généraliste.*29 \/ 30.*Vers Argent.*Cinéma.*9 \/ 10.*Vers Bronze/);
+ assert.match(first,/Généraliste.*59 \/ 60.*Vers Argent.*Cinéma.*9 \/ 10.*Vers Bronze/);
  assert.equal(first.match(/role="progressbar"/g)?.length,2);
  assert.doesNotMatch(first,/\+1 XP/);
  assert.equal(ui.requests.length,0);
  const solved={...question,solved:true,answered:true};
  assert.equal(ui.draw(solved),first);
  assert.equal(ui.requests.length,1);
- await ui.reply(0,[{id:'general',value:30,tier:2},{id:'cinema',value:10,tier:1},{id:'music',value:2,tier:0}]);
+ await ui.reply(0,[{id:'general',value:60,tier:2},{id:'cinema',value:10,tier:1},{id:'music',value:2,tier:0}]);
  const after=ui.draw(solved);
  assert.equal(after.match(/\+1 XP/g)?.length,2);
  assert.equal(after.match(/data-gain="true"/g)?.length,2);
- assert.match(after,/Généraliste.*30 \/ 30.*Argent atteint.*Cinéma.*10 \/ 10.*Bronze atteint/);
+ assert.match(after,/Généraliste.*60 \/ 60.*Argent atteint.*Cinéma.*10 \/ 10.*Bronze atteint/);
  assert.equal(ui.draw(solved),after);
  const next=ui.draw({...question,round:2,theme:'music'});
- assert.match(next,/Généraliste.*30 \/ 75.*Vers Or.*Musique.*2 \/ 10/);
+ assert.match(next,/Généraliste.*60 \/ 150.*Vers Or.*Musique.*2 \/ 10/);
  assert.doesNotMatch(next,/Cinéma|\+1 XP/);
  assert.equal(ui.draw({...question,round:2,theme:'music',answered:true}),next);
  assert.equal(ui.requests.length,1);
@@ -146,7 +168,7 @@ for(const room of ['quiz-general','quiz-general-qcm','quiz-general-rebus']){
   ui.draw(question);
   await ui.reply(0,[{id:room,value:4,tier:0},{id:'quiz-noel',value:5,tier:1},{id:'quiz-cinema',value:9,tier:0}]);
   const html=ui.draw(question);
-  assert.match(html,/Général.*4 \/ 10.*Noël.*5 \/ 5.*Bronze atteint/);
+  assert.match(html,/Général.*4 \/ 20.*Noël.*5 \/ 5.*Bronze atteint/);
   assert.equal(html.match(/\+1 XP/g)?.length,2);
   assert.doesNotMatch(html,/Cinéma/);
   const generic=ui.draw({...question,round:2,solved:false,theme:'quiz-general'});
@@ -156,7 +178,7 @@ for(const room of ['quiz-general','quiz-general-qcm','quiz-general-rebus']){
  });
 }
 
-test('Un salon dédié, un seul gain. Sur mobile les succès restent vérifiés sans jauge.',async()=>{
+test('Un salon dédié, un seul gain. Les succès restent vérifiés même hors affichage des jauges.',async()=>{
  const ui=gameClient();
  const question={room:'cinema',theme:'cinema',solved:true};
  ui.draw(question);

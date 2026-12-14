@@ -292,54 +292,63 @@ body.textile-ui .lobby-toolbar .daily-shortcut .lobby-shortcut:hover { backgroun
 .textile-ui .lobby-home .lobby-room.occupied[data-room-mode=quiz] .lobby-player-preview {
  max-width: min(100%, 180px);
 }
-.room-tile-meter { display: none; }
+/* Reserve space before the counters arrive so joining a room stays a stable tap target. */
+.textile-ui .lobby-home .lobby-room:is(.available, .occupied) {
+ padding-block: 11px 22px;
+ gap: 5px;
+}
+.textile-ui .lobby-home .quiz-tile-emblem { bottom: 17px; }
+.room-tile-meter {
+ position: absolute;
+ inset: auto 11px 7px;
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ height: 12px;
+ pointer-events: none;
+}
+.room-tile-xp {
+ color: var(--tile-ink);
+ font-size: .75rem;
+ font-weight: 750;
+ line-height: 1;
+}
+.room-tile-track {
+ flex: 1;
+ height: 4px;
+ border-radius: 6px;
+ background: #261d29c9;
+ box-shadow: 0 0 0 1px #fff3da88;
+ color: #ffda92;
+}
+.room-tile-track > span {
+ display: block;
+ height: 100%;
+ border-radius: inherit;
+ background: repeating-linear-gradient(120deg, transparent 0 4px, #0002 4px 5px) currentColor;
+}
+.room-tile-goal {
+ display: none;
+ padding-inline: 5px;
+ border-radius: 5px;
+ background: #261d29;
+ color: #fff3da;
+ font-size: .73rem;
+ font-weight: 700;
+ line-height: 15px;
+ white-space: nowrap;
+}
+.lobby-room[data-room-mode=quiz] .room-tile-track {
+ color: #295a47;
+ background: #fff7e9;
+ box-shadow: 0 0 0 1px #69574980;
+}
+.lobby-room[data-room-mode=quiz] .room-tile-goal { color: #214437; background: #fff7e9; }
 @media (min-width: 901px) {
- /* Reserve the same hem while the player's progress is loading. */
- .textile-ui .lobby-home .lobby-room:is(.available, .occupied) {
-  padding-block: 12px 24px;
-  gap: 5px;
- }
- .textile-ui .lobby-home .quiz-tile-emblem { bottom: 17px; }
- .room-tile-meter {
-  position: absolute;
-  inset: auto 14px 8px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 15px;
-  pointer-events: none;
- }
- .room-tile-track {
-  flex: 1;
-  height: 5px;
-  border-radius: 6px;
-  background: #261d29c9;
-  box-shadow: 0 0 0 1px #fff3da88;
-  color: #ffda92;
- }
- .room-tile-track > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: repeating-linear-gradient(120deg, transparent 0 4px, #0002 4px 5px) currentColor;
- }
- .room-tile-goal {
-  display: none;
-  padding-inline: 5px;
-  border-radius: 5px;
-  background: #261d29;
-  color: #fff3da;
-  font-size: .73rem;
-  font-weight: 700;
-  line-height: 15px;
-  white-space: nowrap;
- }
- .lobby-room[data-room-mode=quiz] .room-tile-track {
-  color: #295a47;
-  background: #fff7e9;
-  box-shadow: 0 0 0 1px #69574980;
- }
- .lobby-room[data-room-mode=quiz] .room-tile-goal { color: #214437; background: #fff7e9; }
+ .textile-ui .lobby-home .lobby-room:is(.available, .occupied) { padding-block: 12px 24px; }
+ .room-tile-meter { inset: auto 14px 8px; gap: 7px; height: 15px; }
+ .room-tile-xp { display: none; }
+ .room-tile-track { height: 5px; }
  .lobby-room:is(:hover, :focus-visible) .room-tile-goal { display: block; }
 }
 .room-loading-icon { animation: room-joining .85s linear infinite; }
@@ -561,10 +570,11 @@ body.textile-ui .daily-dialog-close {
 }
 @media (max-width: 680px) {
  .textile-ui .lobby-home .available-room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- .textile-ui .lobby-home .lobby-room.available { min-height: 112px; padding: 11px; }
+ .textile-ui .lobby-home .lobby-room.available { min-height: 112px; padding: 9px 11px 22px; gap: 4px; }
  .textile-ui .lobby-home .room-tile-name strong { font-size: clamp(.87rem, 4vw, 1.08rem); }
- .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] { --quiz-illustration-size: clamp(47px, 15vw, 68px); }
- .quiz-tile-emblem { right: 7px; bottom: 7px; }
+ .textile-ui .lobby-home .lobby-room.available .room-tile-name small { margin-top: 2px; line-height: 1.15; }
+ .textile-ui .lobby-home .lobby-room[data-room-mode=quiz] { --quiz-illustration-size: clamp(44px, 13.5vw, 56px); }
+ .quiz-tile-emblem { right: 7px; }
  .textile-ui .daily-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
  .textile-ui .daily-dialog .daily-layout { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 10px; }
  .textile-ui .daily-dialog .daily-puzzle { min-width: 0; padding: 13px; }

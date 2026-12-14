@@ -7,8 +7,9 @@ test('un écusson par salon de quiz, distinct des salons de mots',()=>{
  assert.deepEqual(QUIZ_BADGES.map(b=>b.id),QUIZ_THEMES.map(theme=>theme.id));
  assert.equal(new Set(BADGES.map(b=>b.id)).size,BADGES.length);
  for(const {id} of QUIZ_BADGES){
-  const earned=badgeProgress({[id]:300}).filter(b=>b.tier);
-  assert.deepEqual(earned,[{id,tier:5,value:300}]);
+  const value=id.startsWith('quiz-general')?600:300;
+  const earned=badgeProgress({[id]:value}).filter(b=>b.tier);
+  assert.deepEqual(earned,[{id,tier:5,value}]);
  }
 });
 

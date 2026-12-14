@@ -185,3 +185,14 @@ try{
  assert.deepEqual(await (await checkRoom({})).json(),{awards:[],view:null});
  assert.equal(checks.length,3);
 }finally{delete globalThis.roomBadgeCheck;}
+
+// A re-earned tier has a separate read receipt, even with an older identical badge.
+insertCredit.run('badge:v1:'+owner+':general:1',owner,'room',20,now);
+await mark(firstDevice,['badge:general:1']);
+insertCredit.run('badge:v1:'+owner+':general:1:v2',owner,'room',20,now+1);
+const generalNotes=(await feed(secondDevice)).items.filter(n=>n.badgeId==='general');
+assert.deepEqual(generalNotes.map(n=>[n.id,n.tier,n.amount,n.read]),[
+ ['badge:general:1:v2',1,20,false],['badge:general:1',1,20,true],
+]);
+await mark(firstDevice,['badge:general:1:v2']);
+assert.ok((await feed(secondDevice)).items.filter(n=>n.badgeId==='general').every(n=>n.read));

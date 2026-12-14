@@ -1,6 +1,6 @@
 import {grantBadgeCostumes} from './economy';
 import {BADGE_COSTUMES} from './cosmetics';
-import {BADGES,badgeProgress,badgeReward,type BadgeId,type BadgeProgress} from './player-badges';
+import {BADGES,badgeProgress,badgeReward,isMixedRoom,type BadgeId,type BadgeProgress} from './player-badges';
 
 const badgeById=new Map(BADGES.map(badge=>[badge.id,badge]));
 const prefixFor=(player:string)=>'badge:v1:'+player+':';
@@ -21,30 +21,39 @@ export function progressWithCostumes(values:Partial<Record<BadgeId,number>>,cred
  }
 }
 
-export async function badgeAwardHistory(db:D1Database,player:string):Promise<BadgeAwardHistory>{
+export type BadgeReceipt={award:string;awardedAt:number};
+export async function badgeReceipts(db:D1Database,player:string):Promise<BadgeReceipt[]>{
  const prefix=prefixFor(player);
  const {results}=await db.prepare(`SELECT substr(id,?) AS award,created_at AS awardedAt FROM economy_ledger
   WHERE player=? AND id>=? AND id<? AND delta>0 AND item IS NULL`)
-  .bind(prefix.length+1,player,prefix,prefix.slice(0,-1)+';').all<{award:string;awardedAt:number}>();
+  .bind(prefix.length+1,player,prefix,prefix.slice(0,-1)+';').all<BadgeReceipt>();
+ return results;
+}
+
+// A v1 receipt paid for the old target. Keep its original date only if the new
+// target was already met. A subsequent unlock has its own receipt and read status.
+export function badgeAwardHistory(receipts:BadgeReceipt[],beforeChange:ReadonlyMap<string,number>):BadgeAwardHistory{
  const history:BadgeAwardHistory=new Map();
- for(const {award,awardedAt} of results){
-  const [id,step]=award.split(':');
+ for(const {award,awardedAt} of receipts){
+  const [id,step,revision]=award.split(':');
   const badge=badgeById.get(id as BadgeId),tier=Number(step);
   if(!badge||!Number.isInteger(tier)||tier<1||tier>badge.levels.length||!Number.isFinite(awardedAt))continue;
+  if(isMixedRoom(id)&&revision!=='v2'&&(beforeChange.get(id)??0)<badge.levels[tier-1])continue;
   const dates=history.get(badge.id)??new Map<number,number>();
-  dates.set(tier,awardedAt);
+  if(revision==='v2'||!dates.has(tier))dates.set(tier,awardedAt);
   history.set(badge.id,dates);
  }
  return history;
 }
 
-export async function creditBadgeRewards(db:D1Database,player:string,progress:BadgeProgress[],now:number) {
+export async function creditBadgeRewards(db:D1Database,player:string,progress:BadgeProgress[],now:number,history:BadgeAwardHistory) {
  const prefix=prefixFor(player);
  const awards=progress.flatMap(({id,tier})=>{
   const badge=badgeById.get(id)!;
-  return badge.levels.slice(0,tier).map((_,step)=>({
-   id:prefix+id+':'+(step+1),...badgeReward(badge,step+1),
-  }));
+  const suffix=isMixedRoom(id)?':v2':'';
+  return badge.levels.slice(0,tier).flatMap((_,step)=>history.get(id)?.has(step+1)?[]:[{
+   id:prefix+id+':'+(step+1)+suffix,...badgeReward(badge,step+1),
+  }]);
  });
  // The ledger is both the wallet credit and the notification source. The primary key prevents
  // duplicate payouts when two devices discover the same palier or replay a request.
@@ -58,9 +67,10 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
  ]);
  // Only the request that won the ledger insert should announce the unlock.
  return (inserted?.results??[]).flatMap(row=>{
-  const [key,level]=String((row as {id:string}).id).slice(prefix.length).split(':');
+  const award=String((row as {id:string}).id).slice(prefix.length);
+  const [key,level]=award.split(':');
   const badge=badgeById.get(key as BadgeId),tier=Number(level);
   if(!badge)return [];
-  return [{id:'badge:'+key+':'+level,title:badge.title,tier,levels:badge.levels.length,...badgeReward(badge,tier)}];
+  return [{id:'badge:'+award,title:badge.title,tier,levels:badge.levels.length,...badgeReward(badge,tier)}];
  });
 }

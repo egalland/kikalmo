@@ -55,7 +55,7 @@ const [privatePeer,setPrivatePeer]=useState('');
 const rulesDialog=useRef<HTMLElement>(null);
 function openPrivate(code:string){setPrivatePeer(code);setPrivateOpen(true);setFriendsOpen(false);}
 const keyboard=useSiteKeyboard(!!room&&!privateOpen&&!editorOpen&&!rules&&!friendsOpen);const [verdict,setVerdict]=useState<Feedback|null>(null),[sending,setSending]=useState(false);const sendLock=useRef(false);
-const badgeScope=account.ready&&!account.error&&!keyboard.mobile?(account.scope??'guest'):undefined;
+const badgeScope=account.ready&&!account.error?(account.scope??'guest'):undefined;
 const badgeProgress=useRoomProgress(badgeScope,room,s?.game??'');
 useGameViewport(room);
 useEffect(()=>{if(!account.ready)return;const saved=account.profile;setProfile(saved);setName(saved?.name||'');setProfileReady(true);if(initialized.current)return;initialized.current=true;const requested=new URLSearchParams(location.search).get('room');if(THEMES.some(t=>t.id===requested)){pendingRoom.current=requested!;setQuizMode(requested!.startsWith('quiz-'));}if(new URLSearchParams(location.search).has('character'))setEditorOpen(true);if(new URLSearchParams(location.search).get('messages')==='1')setPrivateOpen(true);if(!saved&&pendingRoom.current)setEditorOpen(true);else if(saved&&pendingRoom.current){const r=pendingRoom.current;pendingRoom.current='';void join(r,saved);}},[account.ready,JSON.stringify(account.profile)]);
@@ -258,7 +258,7 @@ return <>
 <LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''} round={s?.round??0}
  theme={s?.question?.theme} solved={!!me?.solved} podium={podium}
  initialProgress={badgeProgress} answered={!!done||reveal}
- showProgress={!keyboard.mobile&&!!me&&(reveal||s?.phase==='guess')}/>
+ showProgress={!!me&&(reveal||s?.phase==='guess')}/>
 {s?.phase==='countdown'?<div className="countdown">
  <h2>Prêt à jouer ?</h2>
  <div className="countdown-num">{Math.ceil(remaining)}</div>

@@ -45,16 +45,22 @@ test('Occupied and resumable quiz rooms keep their live state and directory orde
 });
 
 test('Each room shows its own badge progress when available, including both Christmas rooms',()=>{
- const progress=badges.badgeProgress({general:4,'quiz-general':12,noel:3,'quiz-noel':7});
+ const progress=badges.badgeProgress({general:4,'quiz-general':24,cinema:4,'quiz-cinema':24,noel:3,'quiz-noel':7});
  const rooms=THEMES.map(t=>({...t,count:t.id==='general'||t.id==='quiz-noel'?1:0,resumable:t.id==='quiz-general'}));
  const html=renderRooms(THEMES,rooms,progress);
  assert.equal((html.match(/class="room-tile-meter"/g)??[]).length,THEMES.length);
  const cards=html.match(/<button .*?<\/button>/g);
  assert.equal(cards.length,THEMES.length);
+ for(const tile of cards){
+  assert.match(tile,/<span class="room-tile-xp" aria-hidden="true">XP<\/span>.*room-tile-track/);
+  assert.match(tile,/class="sr-only">Écusson [^<]+ sur \d+ XP<\/span>/);
+ }
  const card=(mode,theme)=>cards.find(c=>c.includes(`data-room-theme="${theme}" data-room-mode="${mode}"`));
- assert.match(card('kikalmo','general'),/Rejoindre.*width:40%.*Bronze · 4\/10/);
- assert.match(card('kikalmo','general'),/Écusson Le grand mélange, palier Bronze, 4 sur 10 XP/);
- assert.match(card('quiz','general'),/Reprendre.*width:40%.*Argent · 12\/30/);
+ assert.match(card('kikalmo','general'),/Rejoindre.*width:20%.*Bronze · 4\/20/);
+ assert.match(card('kikalmo','general'),/Écusson Le grand mélange, palier Bronze, 4 sur 20 XP/);
+ assert.match(card('quiz','general'),/Reprendre.*width:40%.*Argent · 24\/60/);
+ assert.match(card('kikalmo','cinema'),/width:40%.*Bronze · 4\/10/);
+ assert.match(card('quiz','cinema'),/width:80%.*Argent · 24\/30/);
  assert.match(card('kikalmo','noel'),/width:60%.*Bronze · 3\/5/);
  assert.match(card('quiz','noel'),/Rejoindre.*Argent · 7\/15/);
  assert.doesNotMatch(renderRooms(THEMES,rooms),/room-tile-meter/);

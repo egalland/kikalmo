@@ -12,7 +12,7 @@ const load=(file,replacements={})=>{
  return uri(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText);
 };
 const badgesURI=load('lib/player-badges.ts');
-const {BADGES,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,participatedInBeta,badgeProgress,longestDailyStreak}=await import(badgesURI);
+const {BADGES,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,isMixedRoom,participatedInBeta,badgeProgress,longestDailyStreak}=await import(badgesURI);
 const analyticsURI=load('lib/analytics.ts',{"import {QUESTIONS, type State, type Player} from './game';":"const QUESTIONS=[];"});
 const adventURI=load('lib/advent.ts');
 const themesURI=load('lib/themes.ts');
@@ -462,7 +462,7 @@ test('Les salons spécialisés ne créditent qu’une fois leurs bonnes réponse
  const view=await readShowcase(db,target,player);
  for(const room of ids){
   const progress=view.badges.find(b=>b.id===room);
-  assert.deepEqual([progress.value,progress.tier],room==='animals'?[30,2]:[10,1],room);
+  assert.deepEqual([progress.value,progress.tier],room==='animals'?[30,2]:[10,room==='general'?0:1],room);
  }
  assert.equal(view.quiz.correct,10);
  const stored=await saveShowcase(db,player,['animals'], {name:'Maille',avatar:{}});
@@ -546,7 +546,7 @@ test('Les catégories Quiz créditent une seule fois les paliers acquis dans les
  const view=await readShowcase(db,target,player);
  for(const room of ids){
   const badge=view.badges.find(b=>b.id===room);
-  assert.deepEqual([badge.value,badge.tier],room==='quiz-science'?[300,5]:[10,1],room);
+  assert.deepEqual([badge.value,badge.tier],room==='quiz-science'?[300,5]:[10,room.startsWith('quiz-general')?0:1],room);
  }
  assert.equal(view.quizRooms.length,ids.length);
  assert.equal(view.quiz.games,ids.length+29);
@@ -911,7 +911,7 @@ test('40 écussons donnent un total de 41, un seul Diamant et un seul Chevalier,
  const prefix='badge:v1:'+player+':';
  const pool=BADGES.filter(b=>!['Événements','Collection'].includes(b.category));
  for(const badge of [...pool.slice(0,38),{id:'grand-vestiaire'}])
-  insert.run(prefix+badge.id+':1',player,'room',20,null,now-30000);
+  insert.run(prefix+badge.id+':1'+(isMixedRoom(badge.id)?':v2':''),player,'room',20,null,now-30000);
  for(let step=1;step<=4;step++)insert.run(prefix+'collection-ecussons:'+step,player,'room',20,null,now-30000);
  const target=await resolveShowcase(db,new URLSearchParams(),player);
  const [first,second]=await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
@@ -937,7 +937,7 @@ test('Grand vestiaire Platine après Collectionneur Diamant passe le compteur de
  const insert=sql.prepare('INSERT INTO economy_ledger VALUES(?,?,?,?,?,?)');
  const prefix='badge:v1:'+player+':';
  const diamondAt=Date.parse('2026-12-14T06:46:35+01:00');
- const award=(id,tier,stamp)=>insert.run(prefix+id+':'+tier,player,'room',[20,50,100,200,400][tier-1],null,stamp);
+ const award=(id,tier,stamp)=>insert.run(prefix+id+':'+tier+(isMixedRoom(id)?':v2':''),player,'room',[20,50,100,200,400][tier-1],null,stamp);
  const pool=BADGES.filter(b=>!['Événements','Collection'].includes(b.category));
  for(const badge of pool.slice(0,38))award(badge.id,1,diamondAt-86400000);
  for(let i=1;i<=3;i++)award('grand-vestiaire',i,diamondAt-3*86400000);
@@ -968,4 +968,92 @@ test('Grand vestiaire Platine après Collectionneur Diamant passe le compteur de
  assert.equal((await own()).badgeCount,45);
  assert.equal(sql.prepare('SELECT sum(delta) AS amount FROM economy_ledger WHERE id IN (?,?)')
   .get(prefix+'collection-ecussons:5',prefix+'grand-vestiaire:4').amount,600);
+});
+
+for(const room of ['general','quiz-general','quiz-general-qcm','quiz-general-rebus']){
+ test(room+' · les pièces du premier Bronze restent, puis le nouveau Bronze paie une seule fois à 20',async()=>{
+  const {db,sql}=database(),player=crypto.randomUUID(),target={player,profile:null};
+  const old=Date.parse('2026-12-10T09:00:00Z'),prefix='badge:v1:'+player+':'+room+':';
+  sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',20,NULL,?)").run(prefix+'1',player,old);
+  const receipts=()=>sql.prepare('SELECT id,delta FROM economy_ledger WHERE player=? AND id GLOB ? ORDER BY id')
+   .all(player,prefix+'*').map(r=>[r.id,r.delta]);
+  const match=sql.prepare('INSERT INTO match_history VALUES(?,?,?,?,?,?,?)');
+  const recap=count=>JSON.stringify({rounds:Array.from({length:count},(_,i)=>({round:i+1,solved:true}))});
+  match.run(player,room,'a',old,2,900,recap(10));
+  match.run(player,room,'b',old+1,2,900,recap(9));
+  const select=badges=>badges.find(b=>b.id===room);
+  const before=await readShowcase(db,target,player);
+  assert.deepEqual(select(before.badges),{id:room,value:19,tier:0});
+  assert.equal(before.badgeDates[room],undefined);
+  assert.deepEqual(select(await roomBadgeProgress(db,player)),select(before.badges));
+  assert.deepEqual(receipts(),[[prefix+'1',20]]);
+  const state={game:'c',deck:[room==='general'?0:1],round:1,phase:'guess',matchRounds:{[player]:{1:{points:700}}}};
+  sql.prepare('INSERT INTO rooms(id,state,revision) VALUES(?,?,0)').run(room,JSON.stringify(state));
+  const check=()=>checkRoomBadges(db,player,room,'c',1);
+  const attempts=await Promise.all([check(),check()]);
+  const wins=attempts.flatMap(batch=>batch.awards).filter(a=>a.id==='badge:'+room+':1:v2');
+  assert.deepEqual(wins.map(a=>[a.tier,a.amount]),[[1,20]]);
+  for(const batch of attempts)assert.deepEqual(select(batch.progress.badges),{id:room,value:20,tier:1});
+  const theme=room==='general'?'cinema':'quiz-cinema';
+  assert.equal(attempts[0].progress.badges.find(b=>b.id===theme).value,1);
+  match.run(player,room,'c',Date.parse('2026-12-15T12:00:00Z'),1,700,recap(1));
+  assert.deepEqual((await check()).awards,[]);
+  await refreshBadgeRewards(db,player);
+  const after=await readShowcase(db,target,player);
+  assert.deepEqual(select(after.badges),{id:room,value:20,tier:1});
+  assert.equal(after.badgeDates[room].length,1);
+  assert.notEqual(after.badgeDates[room][0],'2026-12-10');
+  assert.deepEqual(receipts(),[[prefix+'1',20],[prefix+'1:v2',20]]);
+ });
+}
+
+test('À 59 réponses, le Bronze reste daté et payé une fois, seul l’Argent se regagne à 60',async()=>{
+ const {db,sql}=database(),player=crypto.randomUUID(),prefix='badge:v1:'+player+':general:';
+ const old=Date.parse('2026-12-09T08:00:00Z'),now=Date.parse('2026-12-15T08:00:00Z');
+ const insert=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',?,NULL,?)");
+ insert.run(prefix+'1',player,20,old);
+ insert.run(prefix+'2',player,50,old);
+ const save=sql.prepare("INSERT INTO match_history VALUES(?,'general',?,?,1,1000,?)");
+ const recap=n=>JSON.stringify({rounds:Array.from({length:n},(_,i)=>({round:i+1,solved:true}))});
+ for(let i=0;i<6;i++)save.run(player,'old'+i,old+i,recap(i===5?9:10));
+ sql.exec('DELETE FROM match_history');
+ const view=()=>readShowcase(db,{player,profile:null},player);
+ const general=profile=>profile.badges.find(b=>b.id==='general');
+ const total=()=>sql.prepare('SELECT sum(delta) AS n FROM economy_ledger WHERE player=? AND id GLOB ?').get(player,prefix+'*').n;
+ await refreshBadgeRewards(db,player,now);
+ const first=await view();
+ assert.deepEqual(general(first),{id:'general',value:59,tier:1});
+ assert.deepEqual(first.badgeDates.general,['2026-12-09']);
+ assert.equal(total(),70);
+ save.run(player,'new',now+1,recap(1));
+ await Promise.all([refreshBadgeRewards(db,player,now+2),view()]);
+ const final=await view();
+ assert.deepEqual(general(final),{id:'general',value:60,tier:2});
+ assert.equal(final.badgeDates.general[0],'2026-12-09');
+ assert.equal(total(),120);
+ assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger WHERE id=?').get(prefix+'1:v2').n,0);
+ assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger WHERE id=?').get(prefix+'2:v2').n,1);
+});
+
+test('Le Diamant général passe de 300 à 600 sans perdre les anciennes pièces ni repayer le Platine',async()=>{
+ const {db,sql}=database(),player=crypto.randomUUID(),room='quiz-general-rebus';
+ const prefix='badge:v1:'+player+':'+room+':',old=Date.parse('2026-12-08T10:00:00Z');
+ const amounts=[20,50,100,200,400];
+ const grant=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',?,NULL,?)");
+ amounts.forEach((amount,i)=>grant.run(prefix+(i+1),player,amount,old+i));
+ const archive=sql.prepare('INSERT INTO badge_matches VALUES(?,?,?,?,1,1000,?)');
+ const solved=n=>Array.from({length:n},(_,i)=>(i+1)+':1').join(',');
+ for(let i=0;i<30;i++)archive.run(player,room,'a'+i,old+i,solved(10));
+ const view=async()=>(await readShowcase(db,{player,profile:null},player)).badges.find(b=>b.id===room);
+ const total=()=>sql.prepare('SELECT sum(delta) n FROM economy_ledger WHERE player=? AND id GLOB ?').get(player,prefix+'*').n;
+ assert.deepEqual(await view(),{id:room,value:300,tier:4});
+ assert.equal(total(),770);
+ const later=Date.parse('2026-12-18T10:00:00Z');
+ for(let i=0;i<30;i++)archive.run(player,room,'b'+i,later+i,solved(i===29?9:10));
+ assert.deepEqual(await view(),{id:room,value:599,tier:4});
+ assert.equal(total(),770);
+ archive.run(player,room,'c',later+31,solved(1));
+ await Promise.all([view(),view()]);
+ assert.deepEqual(await view(),{id:room,value:600,tier:5});
+ assert.equal(total(),1170);
 });

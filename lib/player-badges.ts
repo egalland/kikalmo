@@ -1,6 +1,11 @@
 export const TIERS = ['Bronze', 'Argent', 'Or', 'Platine', 'Diamant'] as const;
 
+const mixedRooms=new Set(['general','quiz-general','quiz-general-qcm','quiz-general-rebus']);
+export const isMixedRoom=(room:string)=>mixedRooms.has(room);
+// A solve in a mixed room can advance both the room and the question's theme.
 const roomBadgeLevels=[10,30,75,150,300] as const;
+const mixedBadgeLevels=[20,60,150,300,600] as const;
+const levelsForRoom=(id:string)=>isMixedRoom(id)?mixedBadgeLevels:roomBadgeLevels;
 
 // Row order matches the four-column atlas of room illustrations.
 const roomBadgeSubjects=[
@@ -12,7 +17,7 @@ const roomBadgeSubjects=[
 export const ROOM_BADGES=[
  {id:'cinema',title:'Salle obscure',art:null},
  ...roomBadgeSubjects.map(([id,title],art)=>({id,title,art})),
-].map(badge=>({...badge,category:'Salons' as const,levels:roomBadgeLevels}));
+].map(badge=>({...badge,category:'Salons' as const,levels:levelsForRoom(badge.id)}));
 
 const quizSubjects=[
  ['general','Général'],['general-qcm','Général · QCM'],['general-rebus','Général · Rébus'],['cinema','Cinéma'],
@@ -23,7 +28,7 @@ const quizSubjects=[
 export const QUIZ_BADGES=quizSubjects.map(([key,subject])=>({
  id:`quiz-${key}` as const,title:'QUIZKALMO · '+subject,category:'QUIZKALMO' as const,
  goal:key.startsWith('general')?'Bonnes réponses dans le salon QUIZKALMO « '+subject+' »'
-  :'Bonnes réponses sur le thème « '+subject+' » dans QUIZKALMO, y compris dans les salons généraux',levels:roomBadgeLevels,
+  :'Bonnes réponses sur le thème « '+subject+' » dans QUIZKALMO, y compris dans les salons généraux',levels:levelsForRoom('quiz-'+key),
 }));
 
 export const CHRISTMAS_BADGES=[
@@ -144,9 +149,7 @@ export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amo
 }
 
 export type MatchOutcome = {room:string; game:string; endedAt:number; rank:number|null; score:number; outcomes:string; current:number};
-const mixedRooms=new Set(['general','quiz-general','quiz-general-qcm','quiz-general-rebus']);
 const roomBadges=[...ROOM_BADGES,...QUIZ_BADGES,...CHRISTMAS_BADGES];
-export const isMixedRoom=(room:string)=>mixedRooms.has(room);
 
 // Keep a newly completed tier full until the next question.
 export function roomBadgeMeter({id,value,tier}:BadgeProgress,solved=false){

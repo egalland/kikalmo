@@ -48,6 +48,7 @@ function RoomMeter({progress}:{progress?:BadgeProgress}){
  const {title,level,value,target,maxed}=meter;
  return <span className="room-tile-meter">
   <span className="sr-only">Écusson {title}, palier {level}{maxed?' atteint':''}, {value} sur {target} XP</span>
+  <span className="room-tile-xp" aria-hidden="true">XP</span>
   <span className="room-tile-track" aria-hidden="true"><span style={{width:100*value/target+'%'}}/></span>
   <span className="room-tile-goal" aria-hidden="true">{level}{maxed?' ✓':''} · {value}/{target}</span>
  </span>;

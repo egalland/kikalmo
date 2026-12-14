@@ -11,16 +11,27 @@ type Batch={awards:Award[];view:string|null;progress?:Progress};
 type Props={room:string;game:string;round:number;theme?:string;solved:boolean;podium:boolean;showProgress:boolean;
  answered:boolean;initialProgress?:readonly BadgeProgress[]};
 
+const shortLabels:Record<string,string>={
+ general:'Général','general-qcm':'Gén. QCM','general-rebus':'Gén. Rébus',
+ world:'Voyage',series:'Séries',food:'Cuisine',characters:'Persos',people:'Célébrités',
+ expressions:'Expressions',objects:'Objets',myths:'Mythes',science:'Sciences',
+};
+
 function AnswerBadge({id,progress,solved}:{id:string;progress?:BadgeProgress;solved:boolean}){
  const meter=progress&&roomBadgeMeter(progress,solved);
  const theme=THEMES.find(t=>t.id===id);
  if(!meter||!theme)return <div className="answer-badge" aria-hidden="true"/>;
  const {value,target,title,level,reached,maxed}=meter;
  const gain=solved&&value>0&&(!maxed||reached);
+ const short=shortLabels[id.replace(/^quiz-/,'')];
  return <div className="answer-badge" title={title+' · '+level} data-gain={gain||undefined}>
-  <span className="answer-badge-theme"><Medal size={16} aria-hidden="true"/><span title={theme.label}>{theme.label}</span></span>
+  <span className="answer-badge-theme" title={theme.label}>
+   <Medal size={16} aria-hidden="true"/>
+   <span className={short?'answer-badge-long':undefined}>{theme.label}</span>
+   {short&&<span className="answer-badge-short">{short}</span>}
+  </span>
   <span className="answer-badge-track" role="progressbar" aria-label={title+' · '+level}
-   aria-valuenow={value} aria-valuemin={0} aria-valuemax={target}>
+   aria-valuenow={value} aria-valuemin={0} aria-valuemax={target} aria-valuetext={value+' XP sur '+target}>
    <span className="answer-badge-fill" style={{width:100*value/target+'%','--previous':value?(value-1)/value:0} as CSSProperties}/>
   </span>
   <span className="answer-badge-xp">{gain&&<strong>+1 XP</strong>}</span>
