@@ -30,7 +30,7 @@ export default function PrivacyControls({children}:{children?:ReactNode}={}){
   }catch(e){setError(e instanceof Error?e.message:'Le téléchargement a échoué. Réessaie.');}
   finally{setBusy(false);}
  }
- async function remove(){setBusy(true);setError('');try{const r=await fetch('/api/privacy',{method:'DELETE'});if(!r.ok)throw Error('L’effacement n’a pas pu être terminé. Réessaie.');const data=await r.json() as {guestOutfitScope?:string};try{if(data.guestOutfitScope)localStorage.removeItem(GUEST_OUTFITS_PREFIX+data.guestOutfitScope);for(const k of ['sv-profile-v1','sv-name','kikalmo-keyboard'])localStorage.removeItem(k);}catch{}location.assign('/?donnees=effacees');}catch(e){setError((e as Error).message);setBusy(false);}}
+ async function remove(){setBusy(true);setError('');try{const r=await fetch('/api/privacy',{method:'DELETE'});if(!r.ok)throw Error('L’effacement n’a pas pu être terminé. Réessaie.');const data=await r.json() as {guestOutfitScope?:string};try{if(data.guestOutfitScope)localStorage.removeItem(GUEST_OUTFITS_PREFIX+data.guestOutfitScope);for(const k of ['sv-profile-v1','sv-name','kikalmo-keyboard','kikalmo-color-mode'])localStorage.removeItem(k);}catch{}location.assign('/?donnees=effacees');}catch(e){setError((e as Error).message);setBusy(false);}}
  function showSettings(){setErase(false);setOpen(true);}
  return <PrivacyContext.Provider value={{choice,busy,choose,showSettings}}>
   {children}

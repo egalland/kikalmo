@@ -1,0 +1,275 @@
+/* The printed statistics keep their light paper and ink. */
+@media screen {
+  html[data-theme="dark"] body.textile-ui :is(.account-shell, .showcase-page) {
+    --show-ink: var(--night-text);
+    background: transparent;
+    color: var(--night-text);
+  }
+  html[data-theme="dark"] body.textile-ui :is(.showcase-content, .profile-activity, .account-page, .yarn-boutique, .cosmetic-shop) {
+    color: var(--night-text);
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-card, .profile-tabs, .profile-peek-dialog, .profile-peek-inner > header,
+    .badge-detail-dialog, .activity-card, .ps-rooms .ps-scroll tbody th,
+    .account-page .account-card, .account-character, .quick-profile, .gift-code-modal, .fitting-room
+  ) {
+    color: var(--night-text);
+    background: var(--night-panel);
+    border-color: var(--night-line);
+    outline-color: var(--night-line);
+    box-shadow: 0 2px 6px #0002;
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-stats .profile-more, .showcase-recent li + li, .badge-detail-costume,
+    .history-match, .history-match .personal-recap-list, .history-match .personal-recap-list li,
+    .ps-fold, .ps-metrics div, .ps-scroll tr + tr, .account-card > details,
+    .account-links a + a, .account-recover, .transfer-page > header
+  ) { border-color: var(--night-line); }
+
+  /* Profiles and achievements */
+  html[data-theme="dark"] body.textile-ui :is(
+    .profile-tabs > a, .showcase-card a, .showcase-status a, .profile-peek-inner > footer a,
+    .history-link, .history-state > svg, .history-match > summary:is(:hover, :focus-visible) strong,
+    .ps-fold[open] > summary, .ps-fold > summary:hover, .ps-management a,
+    .account-page .account-card summary, .account-page a, .quick-profile .text-button, .gift-code-entry a
+  ) { color: var(--night-accent); }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-empty, .showcase-stats dt, .showcase-quiz-rooms li small, .showcase-recent summary small,
+    .badge-card-chevron, .badge-progress small, .badge-detail-header p, .badge-detail-header small,
+    .badge-detail-body section p, .badge-detail-milestones small, .activity-tools > small,
+    .activity-card summary > svg:last-child, .history-match-title small, .history-match-score small,
+    .history-match .personal-recap-round small, .ps-metrics dt, .ps-chart figcaption, .ps-management p,
+    .ps-management summary, .account-page p, .account-page label, .quick-profile :is(p, small, label),
+    .gift-code-modal > p
+  ) { color: var(--night-muted); }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-stats dl div, .showcase-match-icon, .showcase-quiz-rooms li a, .badge-rooms a,
+    .badge-detail-header, .badge-detail-milestones li, .history-match .personal-recap, .ps-scroll thead th,
+    .ps-confirm, .gift-code-entry, .fitting-room .outfit-list li
+  ) {
+    color: var(--night-text);
+    background: var(--night-card);
+    border-color: var(--night-line);
+    outline-color: var(--night-line);
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .profile-peek-inner > header button, .showcase-status button, .showcase-sync-note button,
+    .showcase-collection-controls button, .showcase-modes button, .badge-detail-close, .badge-picker-list button,
+    .badge-detail-pin-actions button, .activity-modes button, .activity-card .activity-action,
+    .history-pages button, .history-state button, .account-page button:not(.primary, .appearance-settings button),
+    .account-actions a:not(.primary), .account-page .account-key-file, .quick-profile .random-button,
+    .quick-profile .close-modal, .gift-code-modal .close-modal
+  ) {
+    color: var(--night-text);
+    background-color: var(--night-card);
+    border-color: var(--night-line);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .profile-tabs > a:not([aria-current]):hover, .showcase-collection-controls button:not([aria-pressed=true]):hover,
+    .showcase-modes button:not([aria-pressed=true]):hover,
+    .badge-picker-list button:hover, .badge-detail-pin-actions button:enabled:hover, .badge-rooms a:hover,
+    .showcase-quiz-rooms li a:hover, .account-page button:enabled:not(.primary, .appearance-settings button):hover,
+    .account-actions a:not(.primary):hover, .activity-card .activity-action:hover
+  ) { background-color: var(--night-raised); }
+  html[data-theme="dark"] body.textile-ui :is(
+    .profile-tabs > a[aria-current], .showcase-modes button[aria-pressed=true],
+    .showcase-content .showcase-collection-controls .showcase-badges-toggle[aria-pressed=true],
+    .activity-modes button[aria-pressed=true], .badge-detail-milestones li[data-earned=true] .badge-detail-step-icon
+  ) {
+    color: var(--night-ink);
+    background-color: var(--night-accent);
+    border-color: var(--night-accent);
+  }
+
+  /* Re-dye only the stitches and labels. Keep the woven images and their tier filters. */
+  html[data-theme="dark"] body.textile-ui .badge-card {
+    background: var(--night-bg);
+    border-color: var(--night-line);
+    --tier-thread: var(--night-muted);
+  }
+  html[data-theme="dark"] body.textile-ui .badge-card[data-earned=true] { background: var(--night-card); }
+  html[data-theme="dark"] body.textile-ui .badge-card[data-tier="5"] {
+    background: linear-gradient(125deg, #163f4a, #1d3132 90%);
+    border-color: #589ba8;
+  }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card, .badge-patch)[data-tier="1"] { --tier-thread: #edb18a; }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card, .badge-patch)[data-tier="2"] { --tier-thread: #c9dbee; }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card, .badge-patch)[data-tier="3"] { --tier-thread: var(--night-gold); }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card, .badge-patch)[data-tier="4"] { --tier-thread: var(--night-lilac); }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card, .badge-patch)[data-tier="5"] { --tier-thread: #91ecf6; }
+  html[data-theme="dark"] body.textile-ui .badge-patch { --badge-stitch: var(--tier-thread, var(--night-muted)); }
+  html[data-theme="dark"] body.textile-ui .badge-card .badge-card-copy small { color: var(--tier-thread); }
+  html[data-theme="dark"] body.textile-ui .badge-card .badge-card-trigger {
+    background: transparent !important;
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui :is(.badge-card-pin-mark, .badge-reward-label) { color: var(--night-gold); }
+  html[data-theme="dark"] body.textile-ui .badge-detail-step-icon {
+    color: var(--night-muted);
+    border-color: var(--night-panel);
+    background: var(--night-bg);
+  }
+  html[data-theme="dark"] body.textile-ui .badge-detail-milestones li[data-earned=true] { background: var(--night-raised); }
+  html[data-theme="dark"] body.textile-ui :is(.badge-detail-milestones li[aria-current], .badge-card:hover) {
+    border-color: var(--night-accent);
+  }
+  html[data-theme="dark"] body.textile-ui :is(.badge-progress progress, .ps-aggregate input, .shop-currency-choice input) {
+    accent-color: var(--night-accent);
+  }
+
+  /* History, personal bests and statistics */
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-record, .ps-record, .ps-daily-total, .history-match .personal-recap-best, .showcase-sync-note
+  ) {
+    color: var(--night-gold);
+    border-color: #886b40;
+    outline-color: #b7975a;
+    background: linear-gradient(110deg, #48371f, #302a21);
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-record svg, .ps-record > svg, .history-match .personal-recap-best :is(svg, small),
+    .history-match .report-control-history button.report-flag
+  ) { color: var(--night-gold); }
+  html[data-theme="dark"] body.textile-ui .ps-chart rect { fill: var(--night-accent); }
+  html[data-theme="dark"] body.textile-ui :is(.showcase-notice, .ps-summary .ps-notice, .shop-notice) {
+    color: var(--night-accent);
+    background: var(--night-raised);
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-notice[role=alert], .ps-summary .ps-error, .ps-summary .activity-action.ps-danger,
+    .account-page .notice.error, .gift-code-modal .notice.error, .quick-profile .notice.error
+  ) {
+    color: var(--night-danger);
+    background: #422827;
+    border-color: #88534c;
+  }
+
+  /* Fitting room and account controls */
+  html[data-theme="dark"] body.textile-ui .fitting-room {
+    --cabine-ink: var(--night-text);
+    --cabine-muted: var(--night-muted);
+    --cabine-thread: var(--night-line);
+    --cabine-paper: var(--night-card);
+    --site-line: var(--night-line);
+  }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-content .showcase-collection-controls select, .ps-summary .ps-period, .ps-dates input,
+    .account-page .account-card input:not([type=file]), .gift-code-controls input, .quick-name-row input,
+    .cabine-name-row input, .cabine-search, .cabine-select select, .outfit-save input, .cosmetic-shop .shop-search,
+    .cosmetic-shop .shop-tools select
+  ) {
+    background-color: var(--night-bg);
+    color: var(--night-text);
+    border-color: var(--night-line);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui :is(.cabine-search, .shop-search, .quick-profile, .account-page, .outfit-save, .gift-code-entry) input::placeholder {
+    color: var(--night-muted);
+  }
+  html[data-theme="dark"] body.textile-ui .account-card summary::marker { color: var(--night-accent); }
+  html[data-theme="dark"] body.textile-ui .fitting-room :is(.atelier-main-tabs, .cabine-preview, .profile-bottom) {
+    color: var(--night-text);
+    background: var(--night-panel);
+    border-color: var(--night-line);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui .fitting-room :is(
+    .atelier-main-tabs button, .close-modal, .cabine-cycle button, .cabine-identity button, .cabine-shuffle,
+    .cabine-families button, .cabine-results-head button, .cabine-fit-note button, .cabine-empty button,
+    .cabine-cancel, .outfit-favorites button, .cabine-cards > button, .cabine-swatches .cabine-swatch
+  ) {
+    color: var(--night-text);
+    border-color: var(--night-line);
+    background-color: var(--night-card);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui :is(.cabine-cards > button > strong, .cabine-results-head h3, .outfit-favorites, .quick-profile h2) {
+    color: var(--night-text);
+  }
+  html[data-theme="dark"] body.textile-ui :is(.cabine-feedback, .cabine-cards > button > small, .wardrobe-custom-color small) {
+    color: var(--night-muted);
+  }
+  html[data-theme="dark"] body.textile-ui .fitting-room .cabine-cards > button.locked { background-color: var(--night-bg); }
+  html[data-theme="dark"] body.textile-ui .fitting-room :is(
+    .cabine-families button[aria-pressed=true], .cabine-families button[aria-selected=true],
+    .cabine-cards > button.selected, .cabine-swatches .cabine-swatch.selected, .cabine-fit-note
+  ) {
+    color: var(--night-accent);
+    border-color: var(--night-accent);
+    background-color: var(--night-raised);
+    outline-color: var(--night-accent);
+  }
+  html[data-theme="dark"] body.textile-ui .fitting-room :is(.atelier-main-tabs button[aria-selected=true], .wardrobe-none[aria-pressed=true]) {
+    background-color: var(--night-accent) !important;
+    color: var(--night-ink) !important;
+    outline-color: var(--night-ink);
+  }
+
+  /* Boutique and gift codes, including the shop embedded in the fitting room */
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(.shop-balances > span, .shop-currency-choice, .shop-card, .store-feature, .seasonal-banner) {
+    color: var(--night-text);
+    background: var(--night-card);
+    border-color: var(--night-line);
+    outline-color: var(--night-line);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .shop-balances > span:last-child {
+    background: #392f46;
+    border-color: #6f607c;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .shop-balances > span:last-child b { color: var(--night-lilac); }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(.store-price, .shop-balances > span b) { color: var(--night-gold); }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop.store-panel :is(
+    .shop-item h4, .seasonal-banner h4, .shop-heading h1, .shop-preview, .shop-preview > strong
+  ) { color: var(--night-text); }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(
+    .store-feature p, .store-feature small, .shop-balances small, .seasonal-banner small, .store-feature-art > span,
+    .cosmetic-details, .shop-result-count, .empty-shelf, .shop-help p
+  ) { color: var(--night-muted); border-color: var(--night-line); }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop.store-panel :is(
+    .feature-arrows button, .gift-shop-button, .empty-shelf button, .seasonal-banner .season-link
+  ) {
+    color: var(--night-text);
+    background-color: var(--night-raised);
+    border-color: var(--night-line);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .anonymous-seasonal-banner { background-color: var(--night-card) !important; }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .christmas-seasonal-banner {
+    background: linear-gradient(110deg, #1a3e34, #243e32);
+    border-color: #637a58;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(.ultimate-feature, .ultimate-card) {
+    background: linear-gradient(130deg, #3e3548, #292935 80%);
+    border-color: #a78a56;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(.shop-card .seasonal-tag, .coupon-obtain-message) {
+    color: var(--night-gold);
+    background: #3a3020;
+    border-color: #9c8050;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop :is(.shop-card.selected, .shop-currency-choice:has(input:checked)) {
+    border-color: var(--night-accent);
+    outline-color: var(--night-accent);
+    background-color: var(--night-raised);
+    box-shadow: 0 0 0 2px #a9e3bf30;
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .shop-card .shop-action {
+    color: var(--night-accent) !important;
+    border-color: #688f7b !important;
+    background-color: #173c30 !important;
+    outline-color: var(--night-line);
+  }
+  html[data-theme="dark"] body.textile-ui .cosmetic-shop .shop-card .shop-action:enabled:hover {
+    color: var(--night-ink) !important;
+    background-color: var(--night-accent) !important;
+  }
+  html[data-theme="dark"] body.textile-ui :is(.gift-code-modal h2, .gift-code-entry h4) { color: var(--night-text); }
+  html[data-theme="dark"] body.textile-ui :is(
+    .showcase-content, .account-page, .quick-profile, .profile-peek-dialog, .gift-code-modal, .cosmetic-shop, .fitting-room
+  ) :is(button, a, summary, select, input):focus-visible,
+  html[data-theme="dark"] body.textile-ui :is(.cabine-search, .shop-search, .account-key-file):focus-within {
+    outline-color: var(--night-lilac);
+  }
+}

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type MouseEvent,type CSSProperties,type ReactNode} from 'react';
 import {ChartColumn,History as HistoryIcon,Pencil,Shirt,Check,ChevronDown,ChevronRight,Copy,Gamepad2,LockKeyhole,Medal,Pin,Plus,Sparkles,Timer,Trophy,WholeWord,X} from 'lucide-react';
-import {BADGES,TIERS,badgeReward,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
+import {BADGES,TIERS,badgeReward,badgeTierAt,christmasCollectionSources,type Badge,type BadgeCurrency,type BadgeId,type BadgeProgress} from '../../lib/player-badges';
 import {BADGE_COSTUMES} from '../../lib/cosmetics';
 import {dailyFinalDuration} from '../../lib/daily-ranking';
 import {PROFILE_KEY,parseProfile,previewItem,type Profile} from '../../lib/profile';
@@ -79,7 +79,7 @@ function MedalPatch({badge,tier,showMilestones=true}:{badge:Badge;tier:number;sh
    {quiz&&<span className="badge-quiz-label">QUIZKALMO</span>}
   </span>:
    <span className="badge-wool-art" style={{backgroundPosition:atlasPosition(index)}}/>}
-  {!special&&showMilestones&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={index<tier}/>)}</i>}
+  {!special&&showMilestones&&<i>{badge.levels.map((target,index)=><span key={target} data-earned={badgeTierAt(badge,index+1)<=tier}/>)}</i>}
  </span>;
 }
 
@@ -162,7 +162,7 @@ function BadgeDialog({labelId,children,onClose,busy=false}:{labelId:string;child
  </dialog>;
 }
 
-function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;avatar:Showcase['avatar'];dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
+function BadgeDetail({badge,progress,allProgress,avatar,dates,own,roomsSolved,actions,onClose,busy}:{badge:Badge;progress:BadgeProgress;allProgress:ReadonlyMap<BadgeId,BadgeProgress>;avatar:Showcase['avatar'];dates?:Array<string|null>;own:boolean;roomsSolved?:string[];actions?:ReactNode;onClose:()=>void;busy:boolean}){
  const title=useId();
  const {tier}=progress;
  const limited=badge.levels.length===1;
@@ -184,6 +184,15 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
      <p>{badge.category==='Salons'?(badge.id==='general'?'Bonnes réponses dans le salon général'
       :'Bonnes réponses sur le thème « '+themeName(badge.id)+' » dans Kikalmo, y compris dans le salon général'):badge.goal}</p>
      {badge.id==='salons'&&<p>Pour le Diamant, trouve 5 réponses dans chacun des 13 salons. Seules les 5 premières de chaque salon comptent pour ce palier.</p>}
+     {badge.id==='collection-noel'&&<ul className="christmas-checklist">
+      {christmasCollectionSources.map(id=>{
+       const earned=(allProgress.get(id)?.tier??0)>0;
+       return <li key={id} data-earned={earned}>
+        {earned?<Check size={16} aria-label="Obtenu"/>:<LockKeyhole size={15} aria-label="À débloquer"/>}
+        {BADGES.find(source=>source.id===id)?.title}
+       </li>;
+      })}
+     </ul>}
      {own&&<BadgeProgressLine badge={badge} progress={progress}/>}
      <BadgeRooms badge={badge} roomsSolved={roomsSolved} mastery={own&&tier>=4}/>
     </section>
@@ -191,18 +200,19 @@ function BadgeDetail({badge,progress,avatar,dates,own,roomsSolved,actions,onClos
      <h3>{limited?'Obtention et récompense':'Paliers et récompenses'}</h3>
      <ol className="badge-detail-milestones">
       {badge.levels.map((target,index)=>{
-       const earned=index<tier, day=dates?.[index];
-       return <li key={target} data-earned={earned} aria-current={index+1===tier?'step':undefined}>
+       const level=badgeTierAt(badge,index+1);
+       const earned=level<=tier, day=dates?.[level-1];
+       return <li key={target} data-earned={earned} aria-current={level===tier?'step':undefined}>
         <span className="badge-detail-step-art" aria-hidden="true">
-         <MedalPatch badge={badge} tier={index+1} showMilestones={false}/>
+         <MedalPatch badge={badge} tier={level} showMilestones={false}/>
          <span className="badge-detail-step-icon">{earned?<Check size={11}/>:<LockKeyhole size={10}/>}</span>
         </span>
-        <div><strong>{limited?'Écusson':TIERS[index]}</strong>
+        <div><strong>{limited?'Écusson':TIERS[level-1]}</strong>
          {!historical&&<small>{badge.id==='salons'&&index===4?'Objectif · 13 × 5':'Objectif · '+numberFormat.format(target)}</small>}
          <small>{earned?(day?<><BadgeDate day={day}/></>:'Obtenu'):'À débloquer'}</small>
         </div>
-        <BadgeReward {...badgeReward(badge,index+1)}/>
-        {costumes.filter(costume=>costume.tier===index+1).map(costume=><div key={costume.id} className="badge-detail-costume">
+        <BadgeReward {...badgeReward(badge,level)}/>
+        {costumes.filter(costume=>costume.tier===level).map(costume=><div key={costume.id} className="badge-detail-costume">
          <Avatar value={previewItem(avatar,costume.id)} animated={false}/>
          <span><small>Costume</small><strong>{costume.name}</strong></span>
         </div>)}
@@ -471,7 +481,7 @@ function ShowcaseContent({data,compact,onSave,initialView,query,initialMode}:Pan
     </a>
    </li>)}</ul>:<p className="showcase-empty">Aucune partie de QUIZKALMO pour le moment. <Link href="/quiz">Découvrir les catégories</Link></p>}
   </details>}
-  {activeBadge&&<BadgeDetail badge={activeBadge} progress={getProgress(activeBadge.id)} avatar={data.avatar} own={data.own}
+  {activeBadge&&<BadgeDetail allProgress={progressByBadge} badge={activeBadge} progress={getProgress(activeBadge.id)} avatar={data.avatar} own={data.own}
    dates={data.badgeDates?.[activeBadge.id]} busy={working} onClose={()=>{setFailure('');setSelectedBadge(null);}}
    actions={canManagePins&&activePinIndex>=0&&<div className="badge-detail-pin-actions">
     <button type="button" disabled={working||remainingBadges.length===0} onClick={()=>openPicker(activePinIndex)}>Remplacer</button>

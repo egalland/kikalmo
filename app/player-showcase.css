@@ -679,3 +679,15 @@ body:has(.badge-detail-dialog[open]) { overflow: hidden; }
  .showcase-content .showcase-modes button {font-size:.76rem}
  .showcase-content .showcase-collection-controls :is(select,button) {font-size:.8rem}
 }
+
+.christmas-checklist {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+ gap:7px 12px;
+ margin:12px 0;
+ padding:0;
+ list-style:none;
+}
+.christmas-checklist li {display:flex;align-items:center;gap:6px;font-size:.9rem}
+.christmas-checklist svg {flex:none}
+.christmas-checklist [data-earned=true] {color:var(--night-accent,#2b6444);font-weight:650}

@@ -1,0 +1,277 @@
+/* Shared game surfaces. The lobby and the daily puzzle have separate controls. */
+html[data-theme="dark"] body.textile-ui .game-wrap {
+  --play-accent: var(--night-accent);
+  --play-success: #1c4034;
+  --play-warning: #473921;
+  --play-error: #482b2c;
+  --play-purple: #382e47;
+  color: var(--night-text);
+
+  &.quiz-game { --play-accent: var(--night-lilac); }
+
+  /* The room title has a light-mode colour set inline. */
+  .game-nav > span { color: var(--play-accent) !important; opacity: 1; }
+  .game-nav .text-button { color: var(--night-text); }
+  .game-layout > :is(.leaderboard, .room-chat, .arena) {
+    background: var(--night-panel);
+    border-color: var(--night-line);
+    outline-color: var(--night-line);
+    box-shadow: 0 4px 0 #08141280;
+  }
+  .game-layout > .arena {
+    background: radial-gradient(ellipse at 50% 25%, var(--night-card), var(--night-panel) 80%);
+    border-color: var(--night-raised);
+  }
+  .arena::before { border-color: var(--night-line); }
+  .arena-top .eyebrow, .timer > span, .countdown p, .puzzle-prompt { color: var(--night-muted); }
+  .timer, .countdown-num { color: var(--play-accent); }
+  .timer.urgent { color: var(--night-danger); }
+  .progress-track { background: var(--night-raised); }
+  .progress-track i {
+    background: repeating-linear-gradient(105deg, #ffffff35 0 3px, transparent 3px 7px), var(--play-accent);
+  }
+  .arena-top:has(.timer.urgent) + .progress-track i { background-color: var(--night-danger); }
+  .category-chip {
+    background: var(--night-panel);
+    border-color: var(--night-line);
+    color: var(--play-accent);
+  }
+  .category-chip span { color: var(--night-muted); }
+  .masked, .countdown h2 { color: var(--night-text); }
+  .masked > span.masked-guide { color: var(--night-gold); }
+  .round-clue {
+    background: var(--play-warning);
+    border-color: #9c8050;
+    color: var(--night-gold);
+  }
+  .round-clue:has(.clue-wait) {
+    background: transparent;
+    border-color: var(--night-line);
+    color: var(--night-muted);
+  }
+
+  /* Two independent XP meters. The gain label uses its meter's ink as the fill. */
+  .answer-badges {
+    --badge-ink: var(--play-accent);
+    --badge-fill: var(--play-accent);
+    border-color: var(--night-line);
+  }
+  @media (min-width: 901px) {
+    .answer-badges { background: var(--night-bg); }
+  }
+  .answer-badge + .answer-badge {
+    --badge-ink: var(--night-gold);
+    --badge-fill: var(--night-gold);
+  }
+  .answer-badge-xp strong { color: var(--night-ink); }
+
+  /* Player ranking, actions and mobile roster. */
+  .leaderboard .board-title h2, .player-name strong, .leaderboard .player-score,
+  .mobile-room-score strong, .mobile-roster-dialog h2, .chat-heading h2 {
+    color: var(--night-text);
+  }
+  .board-title svg, .mobile-roster-avatar > svg:not(.felt-avatar) { color: var(--night-gold); }
+  .board-title > span, .leaderboard :is(.rank, .player-name small, .player-name > span, .player-score small),
+  .mobile-room-presence, .mobile-room-presence-label > span, .mobile-roster-rank,
+  .mobile-roster-player > span, .mobile-roster-content :is(header p, small, footer) {
+    color: var(--night-muted);
+  }
+  .leaderboard li, .mobile-roster-content :is(header, li, footer), .my-reactions {
+    border-color: var(--night-line);
+  }
+  .leaderboard li.self, .mobile-roster-list li.is-self {
+    background: var(--night-raised);
+    box-shadow: inset 0 0 0 1px var(--night-line);
+  }
+  .leaderboard li.solved-player {
+    background: var(--play-success);
+    border-color: #548969;
+    box-shadow: inset 0 0 0 1px #548969;
+  }
+  .leaderboard li.solved-first {
+    background: var(--play-warning);
+    border-color: #a68a51;
+    box-shadow: inset 0 0 0 1px #a68a51;
+  }
+  .leaderboard .solved-player :is(.player-name > span, .solved-check),
+  .mobile-roster-list [data-solved=true] .mobile-roster-player > span { color: var(--night-accent); }
+  .leaderboard .solved-first :is(.player-name > span, .solved-check) { color: var(--night-gold); }
+  .leaderboard li .solved-check { background: transparent; }
+  .mobile-roster-dialog, .avatar-emotes {
+    background: var(--night-panel);
+    border-color: var(--night-line);
+    color: var(--night-text);
+    box-shadow: 0 12px 40px #0006;
+  }
+  .mobile-room-avatar-stack > span { background: var(--night-card); }
+  .game-nav > .game-back-button, .mobile-room-player-trigger, .mobile-roster-content header button,
+  .reaction-toggle, .avatar-emotes button, .answer-image-close {
+    background-color: var(--night-card);
+    border-color: var(--night-line);
+    color: var(--night-text);
+    box-shadow: none;
+  }
+  :is(.game-nav > .game-back-button, .reaction-toggle, .avatar-emotes button, .answer-image-close):hover {
+    background-color: var(--night-raised);
+    color: var(--night-accent);
+  }
+
+  /* Chat and instant feedback use the same success, near miss and error colours. */
+  .room-chat .chat-log, .room-chat .chat-composer, .quiz-answer input {
+    background: var(--night-bg);
+    border-color: var(--night-line);
+    box-shadow: none;
+  }
+  .chat-heading > span, .chat-empty, .composer-status, .chat-line > small {
+    color: var(--night-muted);
+  }
+  .chat-line { color: var(--night-text); border-color: var(--night-raised); }
+  .chat-line > strong { color: var(--night-accent); }
+  .chat-line > span { color: inherit; }
+  .room-chat .chat-line:is(.guess, .correct, .reveal) > :is(strong, span) { color: inherit; }
+  .guess-feedback {
+    background: var(--night-card);
+    color: var(--night-text);
+    border-color: var(--night-line);
+  }
+  .chat-line.correct, .guess-feedback[data-kind=correct] {
+    background: var(--play-success);
+    color: var(--night-accent);
+    border-color: #6faf8b;
+  }
+  .chat-line.guess.close, .guess-feedback[data-kind=close] {
+    background: var(--play-warning);
+    color: var(--night-gold);
+    border-color: #c29b55;
+  }
+  .chat-line.guess.incorrect, .guess-feedback:is([data-kind=incorrect], [data-kind=error]), .notice.error {
+    background: var(--play-error);
+    color: var(--night-danger);
+    border-color: #c47c78;
+  }
+  .chat-line.reveal {
+    background: var(--play-purple);
+    color: var(--night-lilac);
+    border-color: #aa85cc;
+  }
+  .guess-feedback .guess-feedback-icon { color: inherit; background: #ffffff12; }
+  .room-chat .chat-composer input { background: transparent; }
+  .room-chat .chat-composer input, .quiz-answer input {
+    color: var(--night-text);
+    -webkit-text-fill-color: currentColor;
+    caret-color: var(--play-accent);
+  }
+  .chat-composer input::placeholder, .quiz-answer input::placeholder {
+    color: var(--night-muted);
+    -webkit-text-fill-color: currentColor;
+  }
+  /* The textile and Christmas themes both mark the primary button colours important. */
+  :is(.chat-composer > button, button.primary, .quiz-listen) {
+    background-color: var(--play-accent) !important;
+    border-color: var(--play-accent) !important;
+    color: var(--night-ink) !important;
+    box-shadow: inset 0 1px 3px #ffffff30, 0 2px 0 #0003;
+    outline-color: #11322680;
+    &:enabled:hover {
+      background-color: color-mix(in srgb, var(--play-accent), white 20%) !important;
+    }
+  }
+
+  /* Quiz answers, sorting and associations. Inline pair colours stay distinct. */
+  .quiz-question, .quiz-answer label { color: var(--night-text); }
+  .quiz-question :is(p, .quiz-drag-help, figcaption, .quiz-grip, .quiz-source-details),
+  .quiz-answer small, .quiz-manipulation-footer > span, .quiz-solutions li > span:nth-child(2) {
+    color: var(--night-muted);
+  }
+  .quiz-question :is(.quiz-options button, .quiz-step, .quiz-drag-card, .quiz-endpoint, .quiz-poster-description) {
+    color: var(--night-text);
+    background-color: var(--night-card);
+    border-color: #70877e;
+    box-shadow: inset 0 1px 2px #ffffff0f;
+  }
+  .quiz-options button b, .quiz-position, .quiz-endpoint b {
+    color: var(--night-lilac);
+    background: var(--play-purple);
+  }
+  .quiz-question .quiz-endpoint[data-linked=true],
+  :is(.quiz-options button, .quiz-step, .quiz-drag-card, .quiz-endpoint):enabled:hover {
+    background-color: var(--night-raised);
+    border-color: var(--night-lilac);
+  }
+  .quiz-question :is(.quiz-options button[aria-pressed=true], .quiz-endpoint[aria-pressed=true],
+    .quiz-endpoint[data-target=true], .quiz-drag-card.is-selected), .quiz-drag-ghost {
+    background-color: var(--play-purple);
+    border-color: var(--night-lilac);
+    outline-color: var(--night-lilac);
+    color: var(--night-text);
+  }
+  .quiz-drag-ghost span, .quiz-question a, .quiz-answer-art figcaption { color: var(--night-lilac); }
+  .quiz-sort-list .drop-active { outline-color: var(--night-lilac); }
+  .quiz-threads { filter: brightness(1.65); }
+  .quiz-rebus-image { background-color: #fffaf0; }
+  .quiz-solutions li { border-color: var(--night-line); }
+  .quiz-pair-right { color: var(--night-accent); }
+  .quiz-pair-missed { color: var(--night-danger); }
+
+  /* The image, its credit and its enlargement remain separate from the answer. */
+  .answer-reveal-copy h2, .quiz-correction h2 { color: var(--play-accent); }
+  .answer-reveal-copy p, .answer-no-image, .answer-media-loading, .clue-credit { color: var(--night-muted); }
+  .answer-image-dialog {
+    background: var(--night-panel);
+    color: var(--night-text);
+    border-color: var(--night-line);
+  }
+  .image-credit, .clue-credit a, .podium-history-link { color: var(--night-accent); }
+  .game-layout > .arena.revealing {
+    .answer-media-slot { background: var(--night-bg); border-color: var(--night-line); }
+    .answer-media-expand {
+      background: var(--night-card);
+      color: var(--night-text);
+      border-color: var(--night-line);
+    }
+    .timer-context, .answer-reveal-meta, .answer-round-result.is-missed { color: var(--night-muted); }
+    .answer-round-result, .reveal-footer { border-color: var(--night-line); color: var(--night-accent); }
+    .reveal-caption {
+      background-color: var(--play-success);
+      border-color: var(--night-line);
+      color: var(--night-accent);
+    }
+  }
+
+  /* Match podium and personal recap. */
+  .podium h2 { color: var(--night-text); }
+  .podium > svg, .arena.showing-podium .podium > .podium-coins, .personal-recap-best > svg {
+    color: var(--night-gold);
+  }
+  .game-layout > .arena.showing-podium .podium-bars > div {
+    --medal: var(--night-gold);
+    border-color: var(--medal);
+    background: linear-gradient(color-mix(in srgb, var(--medal) 17%, transparent), transparent);
+    &:nth-child(2) { --medal: #c4d2e1; }
+    &:nth-child(3) { --medal: #f3b998; }
+    & > b { color: var(--medal); }
+    & > strong { color: var(--night-text); }
+    & > span { color: var(--night-muted); }
+  }
+  .skip-wait, .personal-recap-list, .personal-recap-list li { border-color: var(--night-line); }
+  .skip-wait p, .personal-recap small { color: var(--night-muted); }
+  .arena .skip-wait .error { color: var(--night-danger); }
+  .personal-recap {
+    color: var(--night-text);
+    background: var(--night-card);
+    border-color: var(--night-line);
+    outline-color: var(--night-line);
+  }
+  .personal-recap-best { background: var(--play-warning); }
+  .chat-composer:focus-within, .game-layout :is(button, input, summary, a):focus-visible {
+    outline-color: var(--night-gold);
+  }
+}
+
+/* The fixed mobile shell replaces the page background while the OS keyboard is active. */
+@media (max-width: 900px) {
+  html[data-theme="dark"] body.textile-ui.game-session.native-keyboard > .game-wrap {
+    background: var(--night-bg);
+    .game-layout > .room-chat { background: var(--night-panel); }
+  }
+}

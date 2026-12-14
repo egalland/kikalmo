@@ -35,9 +35,9 @@ export const CHRISTMAS_BADGES=[
  {id:'noel',title:'Noël sans voyelles',category:'Événements',icon:'tree',goal:'Bonnes réponses de Noël dans Kikalmo, y compris dans le salon général',levels:[5,15,35,65,100]},
  {id:'quiz-noel',title:'Le grand quiz de Noël',category:'Événements',icon:'stocking',goal:'Bonnes réponses de Noël dans QUIZKALMO, y compris dans les salons généraux',levels:[5,15,35,65,100]},
 ] as const;
-const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] as const;
+export const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] as const;
 const christmasCollectionBadge={id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',
- icon:'gifts',goal:'Écussons de Noël distincts obtenus : Noël sans voyelles, Le grand quiz de Noël, Calendrier de l’Avent 2026 et Vestiaire de Noël. Chaque écusson compte une fois, quel que soit son palier.',levels:[1,2,3,4]} as const;
+ icon:'gifts',goal:'Réunis les quatre écussons de Noël pour décrocher le Diamant. Le Bronze suffit pour chacun.',levels:[1,2,3,4]} as const;
 const overallCollectionBadge={id:'collection-ecussons',title:'Collectionneur d’écussons',category:'Collection',
  icon:'trophy',goal:'Obtiens 5 écussons différents pour débloquer le Bronze. Collectionneur compte alors dans ton total. À 40 écussons différents, le Diamant porte ton total à 41. Ensuite, chaque nouvel écusson ou palier ajoute 1 au compteur.',levels:[5,10,20,30,40]} as const;
 
@@ -69,6 +69,12 @@ export const BADGES=[...individualBadges,christmasCollectionBadge,overallCollect
 
 export type BadgeId = typeof BADGES[number]['id'];
 export type Badge = typeof BADGES[number];
+// The fourth Christmas milestone used to pay Platinum. Its receipt stays valid
+// as proof of completion. The four active milestones now pay tiers 1, 2, 3 and 5.
+export function badgeTierAt(badge:Badge,step:number){
+ return badge.id==='collection-noel'&&step===christmasCollectionSources.length?5:step;
+}
+
 export type BadgeProgress = {id:BadgeId; value:number; tier:number};
 export const ALPHA_END = Date.parse('2026-12-01T00:00:00+01:00');
 export const BETA_END = Date.parse('2027-01-01T00:00:00+01:00');
@@ -81,10 +87,11 @@ export function participatedInBeta(stamp:number|null|undefined) {
 
 export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:ReadonlyMap<string,number>=new Map(),
  thematic:ReadonlyMap<string,number>=new Map()):BadgeProgress[] {
- function progressFor({id,levels}:Badge,value:number):BadgeProgress {
+ function progressFor(badge:Badge,value:number):BadgeProgress {
+  const {id,levels}=badge;
   const earned=Math.min(levels.length,credited.get(id)??0);
   const updated=Math.max(value,levels[earned-1]??0);
-  return {id,value:updated,tier:levels.filter(target=>updated>=target).length};
+  return {id,value:updated,tier:badgeTierAt(badge,levels.filter(target=>updated>=target).length)};
  }
  const progress=individualBadges.map(badge=>{
   // After visiting all 13 rooms, count at most five correct answers per room.
@@ -141,7 +148,7 @@ export type BadgeCurrency='room'|'daily';
 
 // Keep credited amounts stable for each existing palier.
 export function badgeReward(badge:Badge,tier:number):{currency:BadgeCurrency;amount:number}{
- if(!Number.isInteger(tier)||tier<1||tier>badge.levels.length) return {currency:badge.category==='Mot du jour'?'daily':'room',amount:0};
+ if(!Number.isInteger(tier)||tier<1||tier>badgeTierAt(badge,badge.levels.length)) return {currency:badge.category==='Mot du jour'?'daily':'room',amount:0};
  if(badge.id==='oeuf-365') return {currency:'daily',amount:80};
  if(badge.levels.length===1) return {currency:'room',amount:25};
  if(badge.category==='Mot du jour') return {currency:'daily',amount:[5,10,20,40,80][tier-1]??0};

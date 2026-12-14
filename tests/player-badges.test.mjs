@@ -70,10 +70,25 @@ test('La collection de Noël compte les écussons distincts et ne remplit pas le
  assert.equal(get(values,'salons').value,12);
 });
 
+test('Quatre écussons de Noël dès le Bronze donnent le Diamant, trois donnent l’Or',()=>{
+ const id='collection-noel',badge=BADGES.find(b=>b.id===id);
+ const sources={noel:5,'quiz-noel':5,avent:1,'vestiaire-noel':1};
+ const collection=(values,credited)=>badgeProgress(values,credited).find(b=>b.id===id);
+ for(const source of Object.keys(sources)){
+  assert.deepEqual(collection({...sources,[source]:0}),{id,value:3,tier:3});
+ }
+ const diamond={id,value:4,tier:5};
+ assert.deepEqual(collection(sources),diamond);
+ assert.deepEqual(badgeReward(badge,5),{currency:'room',amount:400});
+ // Les anciens reçus restent valables même si les parties sources ont expiré.
+ assert.deepEqual(collection({},new Map([[id,4]])),diamond);
+ assert.deepEqual(collection({},new Map([[id,5]])),diamond);
+});
+
 test('La collection globale inclut les écussons de Noël et se compte dès le Bronze',()=>{
  const values={noel:100,'quiz-noel':100,avent:24,'vestiaire-noel':9};
  const entries=badgeProgress(values);
- assert.deepEqual(entries.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:4,tier:4});
+ assert.deepEqual(entries.find(b=>b.id==='collection-noel'),{id:'collection-noel',value:4,tier:5});
  assert.deepEqual(entries.find(b=>b.id==='collection-ecussons'),{id:'collection-ecussons',value:6,tier:1});
  const credited=new Map([['vestiaire-noel',3],['collection-ecussons',1],['alpha',1]]);
  const restored=badgeProgress({noel:5,'quiz-noel':5},credited);

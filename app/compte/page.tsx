@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Bell,Check,ChevronRight,Copy,Download,FileUp,KeyRound,LogOut,Shield,Shirt,UserRound} from 'lucide-react';
 import {useAccount} from '../components/AccountProvider';
 import Avatar from '../components/Avatar';
+import {ColorModeSettings} from '../components/ColorMode';
 import SiteHeader from '../components/SiteHeader';
 import {giftCodeFromHash,giftPath} from '../../lib/gift-links';
 import {CURRENT_ORIGIN} from '../../lib/profile-transfer';
@@ -124,6 +125,7 @@ export default function AccountPage(){
   <SiteHeader ownProfile/>
   <main className="account-page">
    <h1>Réglages</h1>
+   <ColorModeSettings/>
    {!ready?<p role="status">Chargement…</p>:<>
     <section className="account-identity">
      {profile&&<Avatar value={profile.avatar} animated={false} label={profile.name}/>}

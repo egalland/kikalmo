@@ -1,0 +1,165 @@
+/* Friends, conversations, and the notification drawer use the same surfaces. */
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel, .private-messenger > section, .mobile-menu > .notifications-dropdown,
+  .messenger-options > div, .report-dialog
+) {
+  color: var(--night-text);
+  background: var(--night-panel);
+  border-color: var(--night-line);
+  outline-color: var(--night-line);
+  box-shadow: 0 12px 42px #050c0b80;
+}
+html[data-theme="dark"] body.textile-ui :is(.friends-panel, .report-dialog)::backdrop {
+  background: #060e0ec2;
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel, .private-messenger, .notifications-page,
+  .notifications-dropdown, .report-dialog, .moderation-notice
+) :is(button, .messenger-options > summary, .notification-device-settings) {
+  background-color: var(--night-card);
+  background-image: none !important;
+  border-color: var(--night-line);
+  color: var(--night-text);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel, .private-messenger, .notifications-page,
+  .mobile-menu .notifications-dropdown, .report-dialog, .moderation-notice
+) :is(button:enabled, .messenger-options > summary, .notification-device-settings):hover {
+  background-color: var(--night-raised) !important;
+  border-color: var(--night-accent);
+  color: var(--night-text);
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel button.primary, .messenger-tabs button[aria-pressed="true"], .private-messenger form button,
+  .mobile-menu .notifications-dropdown button.notification-accept, .notifications-page button.notification-accept,
+  .report-dialog footer button.report-send
+) {
+  background-color: var(--night-accent) !important;
+  border-color: var(--night-accent) !important;
+  color: var(--night-ink) !important;
+  outline-color: #11322680;
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel button.primary, .messenger-tabs button[aria-pressed="true"], .private-messenger form button,
+  .mobile-menu .notifications-dropdown button.notification-accept, .notifications-page button.notification-accept,
+  .report-dialog footer button.report-send
+):enabled:hover {
+  background-color: #c4f6d5 !important;
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friend-add input, .private-messenger input, .report-dialog select, .report-dialog textarea
+) {
+  color: var(--night-text);
+  background: var(--night-bg);
+  border-color: var(--night-line);
+  box-shadow: none;
+}
+html[data-theme="dark"] body.textile-ui :is(.friend-add input, .private-messenger input, .report-dialog textarea)::placeholder {
+  color: var(--night-muted);
+}
+html[data-theme="dark"] body.textile-ui :is(.friend-visibility, .device-setting) input {
+  accent-color: var(--night-accent);
+  box-shadow: none;
+}
+html[data-theme="dark"] body.textile-ui :is(
+  .friends-panel, .private-messenger, .notifications-page,
+  .mobile-menu .notifications-dropdown, .report-dialog, .moderation-notice
+) :is(input, select, textarea, button, summary, a):focus-visible {
+  outline: 2px solid var(--night-gold);
+  outline-offset: 2px;
+}
+
+/* Contacts and private threads */
+html[data-theme="dark"] body.textile-ui :is(
+  .friend-person, .friend-blocks, .friends-help, .messenger-contact,
+  .private-messenger header, .private-messenger form, .push-settings
+) { border-color: var(--night-line); }
+html[data-theme="dark"] body.textile-ui :is(
+  .friend-person > div > span, .friends-panel summary, .friends-panel h3 small, .friends-help, .friends-empty,
+  .private-messenger small, .messenger-log > p, .messenger-contacts > p, .messenger-empty p, .messenger-footnote,
+  .notification-meta, .notification-content p, .report-dialog .report-info
+) { color: var(--night-muted); }
+html[data-theme="dark"] body.textile-ui :is(.friend-own-code, .room-friend-avatars > span, .messenger-log article) {
+  color: var(--night-text);
+  background: var(--night-card);
+  border-color: var(--night-line);
+}
+html[data-theme="dark"] body.textile-ui :is(.friend-own-code strong, .room-request-sent) { color: var(--night-gold); }
+html[data-theme="dark"] body.textile-ui :is(.friend-person i.friend-online, .notification-new) { background: var(--night-accent); }
+html[data-theme="dark"] body.textile-ui .friend-person i:not(.friend-online) { background: #81958e; }
+html[data-theme="dark"] body.textile-ui .private-messenger .messenger-trigger {
+  background-color: var(--night-raised);
+  color: var(--night-accent);
+  box-shadow: 0 3px 14px #0004;
+}
+html[data-theme="dark"] body.textile-ui :is(.messenger-trigger, .messenger-contact-chat) > b {
+  background: var(--night-lilac);
+  color: var(--night-ink);
+}
+html[data-theme="dark"] body.textile-ui .messenger-log article.messenger-own { background: #254c40; }
+html[data-theme="dark"] body.textile-ui .private-messenger button.messenger-sound[aria-pressed=true] {
+  color: var(--night-accent);
+}
+
+/* Inbox and per-device notification preferences */
+html[data-theme="dark"] body.textile-ui :is(
+  .notifications-page, .notification-content h2, .push-settings, .messenger-contact, .room-friends
+) { color: var(--night-text); }
+html[data-theme="dark"] body.textile-ui :is(.notification-preferences, .notification-empty, .notification-card) {
+  background: var(--night-card);
+  border-color: var(--night-line);
+  box-shadow: none;
+}
+html[data-theme="dark"] body.textile-ui .notification-card.is-unread { border-color: var(--night-accent); }
+html[data-theme="dark"] body.textile-ui .notification-empty::before { border-color: var(--night-line); }
+html[data-theme="dark"] body.textile-ui .notification-emblem.is-social {
+  background-color: var(--night-raised);
+  color: var(--night-accent);
+  outline-color: #a9e3bf80;
+}
+html[data-theme="dark"] body.textile-ui .notification-emblem.is-reward {
+  background-color: #483453;
+  color: var(--night-lilac);
+  outline-color: #d9c0ff80;
+}
+html[data-theme="dark"] body.textile-ui :is(.notification-content, .push-settings) a {
+  color: var(--night-accent);
+  text-decoration-color: currentColor;
+}
+
+/* Reports, moderation and delivery states */
+html[data-theme="dark"] body.textile-ui .report-control button.report-flag {
+  background: transparent;
+  background-image: none !important;
+  box-shadow: none;
+}
+html[data-theme="dark"] body.textile-ui .report-control button.report-flag:is(:hover, :focus-visible) {
+  background-color: var(--night-raised);
+  color: var(--night-gold);
+  outline-color: var(--night-gold);
+}
+html[data-theme="dark"] body.textile-ui .report-control-history button.report-flag.is-sent { color: var(--night-accent); }
+html[data-theme="dark"] body.textile-ui .report-dialog h2 { color: var(--night-text); }
+html[data-theme="dark"] body.textile-ui :is(.moderation-notice, .report-dialog blockquote) {
+  background: #3c3327;
+  border-color: #ae884b;
+  color: var(--night-text);
+}
+html[data-theme="dark"] body.textile-ui :is(.moderation-notice h2, .moderation-notice strong) {
+  color: var(--night-gold);
+}
+html[data-theme="dark"] body.textile-ui .moderation-notice > div + div { border-color: #ae884b; }
+html[data-theme="dark"] body.textile-ui :is(.friends-panel .notice, .notification-feedback) {
+  background: #203d34;
+  color: var(--night-accent);
+  border-color: var(--night-accent);
+}
+html[data-theme="dark"] body.textile-ui :is(.friends-panel .notice.error, .report-dialog .report-error, .notification-feedback.is-error) {
+  background: #452a29;
+  border-color: var(--night-danger);
+  color: var(--night-danger);
+}
+html[data-theme="dark"] body.textile-ui :is(.messenger-error, .moderation-notice [role="alert"], .push-settings [role="alert"]) {
+  color: var(--night-danger);
+}

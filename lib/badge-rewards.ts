@@ -1,6 +1,6 @@
 import {grantBadgeCostumes} from './economy';
 import {BADGE_COSTUMES} from './cosmetics';
-import {BADGES,badgeProgress,badgeReward,isMixedRoom,type BadgeId,type BadgeProgress} from './player-badges';
+import {BADGES,badgeProgress,badgeReward,badgeTierAt,isMixedRoom,type BadgeId,type BadgeProgress} from './player-badges';
 
 const badgeById=new Map(BADGES.map(badge=>[badge.id,badge]));
 const prefixFor=(player:string)=>'badge:v1:'+player+':';
@@ -37,7 +37,7 @@ export function badgeAwardHistory(receipts:BadgeReceipt[],beforeChange:ReadonlyM
  for(const {award,awardedAt} of receipts){
   const [id,step,revision]=award.split(':');
   const badge=badgeById.get(id as BadgeId),tier=Number(step);
-  if(!badge||!Number.isInteger(tier)||tier<1||tier>badge.levels.length||!Number.isFinite(awardedAt))continue;
+  if(!badge||!Number.isInteger(tier)||tier<1||tier>badgeTierAt(badge,badge.levels.length)||!Number.isFinite(awardedAt))continue;
   if(isMixedRoom(id)&&revision!=='v2'&&(beforeChange.get(id)??0)<badge.levels[tier-1])continue;
   const dates=history.get(badge.id)??new Map<number,number>();
   if(revision==='v2'||!dates.has(tier))dates.set(tier,awardedAt);
@@ -46,14 +46,28 @@ export function badgeAwardHistory(receipts:BadgeReceipt[],beforeChange:ReadonlyM
  return history;
 }
 
+function missingTiers({id,tier}:BadgeProgress,history:BadgeAwardHistory){
+ if(!tier)return [];
+ const badge=badgeById.get(id)!;
+ return badge.levels.flatMap((_,index)=>{
+  const level=badgeTierAt(badge,index+1);
+  return level<=tier&&!history.get(id)?.has(level)?[level]:[];
+ });
+}
+
+export function hasUnpaidBadge(progress:BadgeProgress[],history:BadgeAwardHistory){
+ return progress.some(entry=>missingTiers(entry,history).length>0);
+}
+
 export async function creditBadgeRewards(db:D1Database,player:string,progress:BadgeProgress[],now:number,history:BadgeAwardHistory) {
  const prefix=prefixFor(player);
- const awards=progress.flatMap(({id,tier})=>{
+ const awards=progress.flatMap(entry=>{
+  const {id}=entry;
   const badge=badgeById.get(id)!;
   const suffix=isMixedRoom(id)?':v2':'';
-  return badge.levels.slice(0,tier).flatMap((_,step)=>history.get(id)?.has(step+1)?[]:[{
-   id:prefix+id+':'+(step+1)+suffix,...badgeReward(badge,step+1),
-  }]);
+  return missingTiers(entry,history).map(level=>({
+   id:prefix+id+':'+level+suffix,...badgeReward(badge,level),
+  }));
  });
  // The ledger is both the wallet credit and the notification source. The primary key prevents
  // duplicate payouts when two devices discover the same palier or replay a request.
@@ -71,6 +85,6 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
   const [key,level]=award.split(':');
   const badge=badgeById.get(key as BadgeId),tier=Number(level);
   if(!badge)return [];
-  return [{id:'badge:'+award,title:badge.title,tier,levels:badge.levels.length,...badgeReward(badge,tier)}];
+  return [{id:'badge:'+award,title:badge.title,tier,levels:badgeTierAt(badge,badge.levels.length),...badgeReward(badge,tier)}];
  });
 }

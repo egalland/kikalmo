@@ -2,7 +2,7 @@ import {QUESTIONS,type State} from './game';
 import {adventClaims} from './advent';
 import {playerHash} from './analytics';
 import {ownedAppearance,wardrobeBadgeCounts} from './economy';
-import {badgeReceipts,badgeAwardHistory,type BadgeReceipt,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
+import {badgeReceipts,badgeAwardHistory,type BadgeReceipt,hasUnpaidBadge,creditBadgeRewards,progressWithCostumes,type BadgeAwardHistory} from './badge-rewards';
 import {dailyDay, DAILY_RANK_ORDER} from './daily-ranking';
 import {cleanAvatar,parseProfile,type Avatar} from './profile';
 import {answerBadgeId,isMixedRoom,badgeProgress,profileBadgeCount,includeLive,liveMatch,thematicSolves,ALPHA_END,BETA_END,BADGES_LAUNCHED_AT,ROOM_BADGES,QUIZ_BADGES,CHRISTMAS_BADGES,participatedInBeta,longestDailyStreak,roomStats,type BadgeId,type BadgeProgress,type MatchOutcome,type RoomStats} from './player-badges';
@@ -356,7 +356,7 @@ export async function checkRoomBadges(db:D1Database,player:string,room:string,ga
  if(!checkAwards&&!show)return {awards:[]};
  const data=await results(db,{player,profile:await lookup(db,player)},now,live);
  if(data.incomplete)return {awards:[]};
- const awards=checkAwards&&data.badges.some(b=>b.tier>(data.badgeHistory.get(b.id)?.size??0))
+ const awards=checkAwards&&hasUnpaidBadge(data.badges,data.badgeHistory)
   ?await creditBadgeRewards(db,player,data.badges,now,data.badgeHistory):[];
  if(!show)return {awards};
  // Reuse this calculation on subsequent misses without exposing the deck or other players.
@@ -388,7 +388,7 @@ export async function readShowcase(db:D1Database,target:Target,viewer:string|und
  const {first,badgeHistory,beforeChange,missingCostumes,...data}=await results(db,target,now);
  let awardHistory=badgeHistory;
  const badges=data.badges;
- if(own&&!data.incomplete&&(missingCostumes||badges.some(({id,tier})=>tier>(badgeHistory.get(id)?.size??0)))){
+ if(own&&!data.incomplete&&(missingCostumes||hasUnpaidBadge(badges,badgeHistory))){
   try{
    await creditBadgeRewards(db,target.player,badges,now,badgeHistory);
    awardHistory=badgeAwardHistory(await badgeReceipts(db,target.player),beforeChange);

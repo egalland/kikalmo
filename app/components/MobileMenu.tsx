@@ -2,6 +2,7 @@
 import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
 import {Bell,Menu,X,Gift,Settings,ShoppingBag,UserRound} from 'lucide-react';
 import useNotificationCount from '../hooks/useNotificationCount';
+import {ColorModeSwitch} from './ColorMode';
 import GiftCodeModal from './GiftCodeModal';
 import NotificationInbox from './NotificationInbox';
 
@@ -65,6 +66,7 @@ export default function MobileMenu({children}:{children?:ReactNode}){
         <Bell size={18} aria-hidden="true"/>Notifications{unread>0&&<b aria-hidden="true">{badge}</b>}
        </button>
        <button type="button" className="gift-menu-button" onClick={()=>setGiftOpen(true)}><Gift size={18} aria-hidden="true"/>Code cadeau</button>
+       <ColorModeSwitch/>
        <a href="/compte"><Settings size={18} aria-hidden="true"/>Réglages</a>
        {children}
       </nav>}

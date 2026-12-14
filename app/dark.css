@@ -1,0 +1,217 @@
+/* One touch target in the shared menu, plus the system option under Réglages. */
+.site-bar .theme-switch i {
+  margin-left:auto; width:38px; padding:3px; border-radius:20px; background:#69776f;
+}
+.site-bar .theme-switch i::after {
+  content:""; display:block; width:16px; height:16px; border-radius:50%;
+  background:#fffdf6; box-shadow:0 1px 3px #0004; transition:transform .16s ease;
+}
+.site-bar .theme-switch[aria-checked=true] i {background:var(--night-accent,#9bdbb3)}
+.site-bar .theme-switch[aria-checked=true] i::after {transform:translateX(16px);background:#143426}
+.appearance-settings {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:10px; padding:14px 16px; border:1px solid var(--site-line);
+  background:var(--site-paper); border-radius:17px;
+}
+.appearance-settings > div {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px;
+  padding:3px; background:var(--night-bg,#ecf1ea); border-radius:13px;
+}
+body.textile-ui .appearance-settings button {
+  display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+  background:transparent!important; color:var(--site-ink); border:none;
+  font:650 .9rem/1.2 var(--site-heading); padding:7px 10px; border-radius:10px; min-height:44px;
+}
+body.textile-ui .appearance-settings button[aria-pressed=true] {
+  color:var(--night-ink,white); background:var(--night-accent,#28523f)!important;
+  box-shadow:0 1px 4px #0002;
+}
+@media (max-width:570px) {
+  .appearance-settings > div {width:100%}
+  body.textile-ui .appearance-settings button {flex-direction:column; gap:4px; padding-inline:2px}
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme:dark;
+    --night-bg:#101a19;
+    --night-panel:#192826;
+    --night-card:#223632;
+    --night-raised:#2c443e;
+    --night-line:#49655b;
+    --night-text:#f6f1e4;
+    --night-muted:#bdcfc5;
+    --night-accent:#a9e3bf;
+    --night-ink:#113226;
+    --night-gold:#ffda92;
+    --night-lilac:#d9c0ff;
+    --night-danger:#ffb6ad;
+    --bg:var(--night-bg); --panel:var(--night-panel); --line:var(--night-line);
+    --text:var(--night-text); --muted:var(--night-muted); --lime:var(--night-accent);
+    background-color:var(--night-bg);
+  }
+  html[data-theme="dark"] body.textile-ui {
+    --site-ink:var(--night-text); --site-paper:var(--night-panel); --site-line:var(--night-line);
+    --wool-cream:var(--night-bg); --wool-paper:var(--night-panel); --wool-thread:var(--night-line);
+    --wool-ink:var(--night-text); --wool-sage:var(--night-accent); --wool-plum:var(--night-lilac);
+    --paper:var(--night-panel); --ink:var(--night-text); --purple:var(--night-lilac);
+    --mint:var(--night-card); --accent:var(--night-accent);
+    color:var(--night-text);
+    background:radial-gradient(ellipse at 98% 0%, #30273e88,transparent 58%),
+      radial-gradient(ellipse at 3% 6%, #1c3e3480,transparent 55%),var(--night-bg)!important;
+    background-attachment:fixed!important;
+    accent-color:var(--night-accent);
+
+    & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select) {
+      color:var(--night-text); background-color:var(--night-bg); border-color:var(--night-line);
+      box-shadow:inset 0 1px 4px #0004;
+    }
+    & ::placeholder {color:#a6b8af;opacity:1}
+    & ::selection {background:#9cdab7;color:#10271f}
+    & :focus-visible {outline-color:var(--night-gold)!important}
+    & .text-button {color:var(--night-accent)}
+    & .modal-backdrop, & dialog::backdrop {background:#030908bf}
+    & .primary:not(:disabled) {
+      color:var(--night-ink);background-color:var(--night-accent);
+      border-color:#70a68b;box-shadow:0 2px 0 #111c;
+    }
+    & :is(.notice,.profile-notice,.app-install-banner,.legal-notice) {
+      background:var(--night-card);border-color:var(--night-line);color:var(--night-text);
+    }
+    & :is(.notice.error,.advent-error,.stats-error) {
+      background:#432727; border-color:#946255; color:var(--night-danger);
+    }
+    & .app-install-action {background:var(--night-raised);border-color:var(--night-line)}
+    & .site-bar.site-bar {
+      background:#142320f5; color:var(--night-text); border-color:#364f48;
+    }
+    & .site-bar .site-wordmark .brand-logo {filter:drop-shadow(0 1px 1px #fff3)}
+    & .site-bar .site-actions > :is(.site-action,button),
+    & .site-bar .site-actions .mobile-menu > summary {
+      background-color:var(--night-card)!important;
+      color:var(--night-text)!important;border-color:var(--night-line);
+    }
+    & .site-bar .site-actions :is(.site-action,button,summary):hover,
+    & .site-bar .site-actions .mobile-menu[open] > summary {
+      background-color:var(--night-raised)!important; border-color:#769888;
+    }
+    & .site-bar .mobile-menu[open] > nav {
+      color:var(--night-text); background:var(--night-panel);
+      border-color:var(--night-line);box-shadow:0 14px 45px #020906a3;
+    }
+    & .site-bar .mobile-menu[open] > nav > :is(a,button),
+    & .site-bar .switch-rooms > summary, & .menu-rooms h3 {
+      color:var(--night-text);border-color:var(--night-line);
+    }
+    & .site-bar .mobile-menu[open] > nav > :is(a,button):hover {background:var(--night-raised)!important}
+    & .site-bar .mobile-menu[open] > nav > :is(a,button) > svg {color:var(--night-accent)}
+    & .menu-rooms :is(a,button).menu-room {color:var(--night-text);background:var(--night-card);border-color:var(--night-line)}
+    & .menu-rooms .menu-room small {color:var(--night-muted)}
+    & .site-footer, & .site-footer .privacy-card, & .site-footer nav :is(a,button) {
+      color:var(--night-muted); border-color:var(--night-line);
+    }
+    & .site-footer .privacy-card {outline:none}
+    & .site-footer .privacy-card h2, & .site-footer nav :is(a,button):hover {color:var(--night-text)}
+    & .site-footer .privacy-error {color:var(--night-danger)}
+
+    /* The room illustrations and the Advent village keep their original colours. */
+    & .lobby-home .room-group-heading h2, & .lobby-home .lobby-presence {color:var(--night-muted)}
+    & .lobby-mode {background:#101b1a; border-color:var(--night-line)}
+    & .lobby-toolbar .lobby-mode button[aria-pressed=true] {background-color:var(--night-accent);color:var(--night-ink)}
+    & .lobby-toolbar .lobby-mode[data-mode=quiz] button[aria-pressed=true] {background-color:var(--night-lilac);color:#32233e}
+    & .lobby-toolbar .lobby-mode button[aria-pressed=false]:hover, & .lobby-toolbar .lobby-help:hover {background-color:var(--night-raised)}
+    & .lobby-home .lobby-room[data-room-mode=quiz] {
+      --tile-ink:var(--night-text);
+      --tile-detail:#e0e0e0;
+      --tile-rule:color-mix(in srgb,var(--accent) 56%,#434957);
+      --tile-base:color-mix(in srgb,var(--accent) 23%,#191d2b);
+      background:linear-gradient(115deg,#100b1f44,#10152005),var(--wool-fibre) 0 0/185px var(--tile-base);
+      background-blend-mode:normal,soft-light;
+    }
+    & .lobby-room[data-room-mode=quiz] :is(.room-tile-name,.room-tile-name small,.lobby-room-count) {color:var(--tile-ink)}
+    & .lobby-home .lobby-room[data-room-mode=quiz] .room-tile-action {background:#120f20a8;color:#f8edff;border-color:#c3b9dd}
+    & .lobby-home .quiz-tile-emblem {z-index:0}
+    & .lobby-room[data-room-mode=quiz] .room-tile-goal {color:var(--night-lilac);background:#191629}
+    & .lobby-room[data-room-mode=quiz] .room-tile-track {color:var(--night-lilac);background:#191629;box-shadow:0 0 0 1px #d8c6f966}
+    & .lobby-home .lobby-room:is(.available,.occupied) {box-shadow:0 2px 5px #0003}
+    & .lobby-home .lobby-room:not(:disabled):hover {border-color:var(--night-gold)}
+
+    /* The purple puzzle stays visually distinct from both games. */
+    & .lobby-home .lobby-toolbar .daily-shortcut {
+      border-color:#5b506b; color:var(--night-text);
+    }
+    & .lobby-toolbar .daily-shortcut .lobby-shortcut {
+      background-color:#362c43; color:#f4eaff; border-color:#665479;
+    }
+    & .lobby-toolbar .daily-shortcut .lobby-shortcut:hover {background-color:#463853}
+    & .daily-launch-action {background:var(--night-lilac);color:#281635}
+    & .daily-launch:hover .daily-launch-action {background:#e8d7ff}
+    & .daily-podium-inline li[data-rank="2"] {--medal:#354351;--medal-ink:#e0ecff;--medal-line:#718398}
+    & .daily-podium-inline li[data-rank="1"] {--medal:#513a20;--medal-ink:#ffe3a2;--medal-line:#ab8445}
+    & .daily-podium-inline li[data-rank="3"] {--medal:#49312a;--medal-ink:#ffceb0;--medal-line:#a2715d}
+    & .daily-podium-inline .daily-podium-name {
+      background:linear-gradient(#160f1b3d,#160f1b59),var(--wool-fibre) 0 0/210px var(--medal);
+      background-blend-mode:normal,soft-light;
+    }
+    & .daily-podium-inline [data-empty] .daily-podium-name {background:#252829}
+    & .daily-podium-inline .daily-podium-name small {color:var(--medal-ink)}
+    & :is(.daily-dialog,.daily-puzzle,.daily-dialog .daily-top-three,.daily-dialog .daily-ranking,
+      .privacy-dialog,.rules-modal,.advent-gift-dialog,.advent-card) {
+      background:var(--night-panel);color:var(--night-text);border-color:var(--night-line);
+      outline-color:var(--night-line);box-shadow:0 8px 26px #03090933;
+    }
+    & .daily-dialog .daily-dialog-heading {background:#2c2739;border-color:#5b506b}
+    & .daily-dialog .daily-dialog-category {color:var(--night-lilac)}
+    & .daily-dialog :is(h2,h3,summary,.daily-masked,.daily-podium-name strong,.daily-hints strong,.daily-top-heading,.daily-ranking li,.daily-stopwatch strong) {
+      color:var(--night-text);text-shadow:none;
+    }
+    & .daily-dialog :is(.daily-top-three p,.daily-podium-name small,.daily-hints,.daily-history,.daily-attribution,.daily-help,p,li small) {color:var(--night-muted)}
+    & .daily-dialog :is(.daily-stopwatch,.daily-hints > div,.daily-history li,.daily-ranking li.daily-first,.daily-top-three ol > li[data-empty]) {
+      background:var(--night-card);color:var(--night-text);border-color:var(--night-line);
+    }
+    & .daily-dialog :is(.daily-success,.daily-success strong,.daily-stopwatch.stopped) {
+      background:#203f32;color:var(--night-accent);border-color:var(--night-line);
+    }
+    & .daily-dialog .daily-ranking li {border-color:var(--night-line)}
+    & .daily-dialog .image-credit {color:var(--night-accent)}
+    & :is(.daily-dialog-close,.daily-mobile-close,.daily-pages button,.rules-modal .close-modal,
+      .privacy-dialog button,.privacy-card-choices button,.advent-dialog-close) {
+      background-color:var(--night-card);border-color:var(--night-line);color:var(--night-text);
+    }
+    & :is(.privacy-dialog,.privacy-card-choices) button:enabled:hover {background-color:var(--night-raised)}
+    & .privacy-dialog :is(.privacy-delete,[role=alert]) {color:var(--night-danger)}
+    & .rules-modal :is(h2,li,summary), & .legal-page, & .advent-page {color:var(--night-text)}
+    & .rules-modal :is(strong,.rules-actions a), & .rules-modal li::marker,
+    & .guide-page :is(h2 svg,summary::after), & .legal-page a, & .privacy-dialog a {color:var(--night-accent)}
+    & .rules-modal :is(details,p), & .legal-page :is(th,td) {color:var(--night-muted);border-color:var(--night-line)}
+    & .guide-themes a {background:var(--night-card)}
+    & .guide-themes a:hover {background:var(--night-raised)}
+    & .advent-public .calendar-scene {box-shadow:0 3px 12px #0004}
+    & .advent-public .advent-card :is(h2,p,small,strong) {color:var(--night-text)}
+    & .advent-public :is(.fresco-result-note,.advent-reward,.advent-skin) {background:var(--night-card);color:var(--night-text);border-color:var(--night-line)}
+  }
+}
+@media screen and (min-width:901px){
+  html[data-theme="dark"] body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut {
+    background:linear-gradient(110deg,#352a40,#1c2929 60%);box-shadow:0 2px 6px #0003;
+  }
+}
+
+@media screen {
+  html[data-theme="dark"] body.textile-ui .stats-app {
+    color:var(--night-text);
+    & :is(.stats-panel,.kk-account-dialog,.economy-notice,.stats-card,thead,.kk-directory th,
+       .stats-ranking[start="1"] li:first-child,.coupon-list code,.kk-icon) {
+      background:var(--night-panel);color:var(--night-text);border-color:var(--night-line);
+      outline-color:var(--night-line);box-shadow:none;
+    }
+    & :is(th,td,h1,h2,.kk-player) {color:var(--night-text);border-color:var(--night-line)}
+    & :is(.stats-eyebrow,.stats-heading > svg) {color:var(--night-gold)!important}
+    & :is(.stats-heading p,.stats-login p,.stats-notes p,.stats-bottom,.stats-period p,.stats-card small,
+      .stats-ranking small,.stats-note,.chart-legend,.chart-hover,.stats-empty,.kk-directory code,.stats-daily-answers small) {color:var(--night-muted)}
+    & :is(.stats-presets button,.stats-btn.quiet,.admin-economy-tabs [aria-pressed=false],.kk-directory tbody tr:hover) {
+      color:var(--night-text); background:var(--night-card);border-color:var(--night-line);box-shadow:none;
+    }
+    & .stats-presets button[aria-pressed=true] {color:var(--night-ink);background:var(--night-accent)}
+  }
+}

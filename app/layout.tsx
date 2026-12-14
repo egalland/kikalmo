@@ -1,3 +1,5 @@
+import {ColorModeProvider} from './components/ColorMode';
+import {colorModeBoot} from '../lib/color-mode';
 import SeasonTheme from './components/SeasonTheme';
 import AccountProvider from './components/AccountProvider';
 import './account.css';
@@ -37,6 +39,10 @@ import './lobby-home.css';
 import './player-showcase.css';
 import './fitting-room.css';
 import './navigation.css';
+import './dark.css';
+import './dark-play.css';
+import './dark-collection.css';
+import './dark-social.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),
@@ -45,4 +51,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
   icons: { icon: [{ url: '/favicon.svg?v=5', type: 'image/svg+xml' }, { url: '/favicon-32.png?v=5', type: 'image/png', sizes: '32x32' }], shortcut: '/favicon.ico?v=5', apple: { url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' } }
 };
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="fr"><body className="textile-ui"><SeasonTheme><AccountProvider><PrivacyControls>{children}</PrivacyControls></AccountProvider></SeasonTheme></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){
+ return <html lang="fr" suppressHydrationWarning>
+  <head><script dangerouslySetInnerHTML={{__html:colorModeBoot}}/></head>
+  <body className="textile-ui">
+   <ColorModeProvider><SeasonTheme><AccountProvider>
+    <PrivacyControls>{children}</PrivacyControls>
+   </AccountProvider></SeasonTheme></ColorModeProvider>
+  </body>
+ </html>;
+}

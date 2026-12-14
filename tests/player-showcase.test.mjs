@@ -678,6 +678,53 @@ test('Les deux salons de Noël conservent leurs écussons sans compter dans le t
  assert.deepEqual(result.roomsSolved,[]);
 });
 
+test('Le quatrième écusson de Noël en partie crédite le Diamant une fois, sans créer de Platine',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),target={player,profile:null};
+ const prefix='badge:v1:'+player+':',id='collection-noel';
+ const insert=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',?,NULL,?)");
+ for(const source of ['avent','quiz-noel','vestiaire-noel']){
+  insert.run(prefix+source+':1',player,source==='avent'?15:20,Date.now()-60000);
+ }
+ const gold=await readShowcase(db,target,player);
+ assert.deepEqual(gold.badges.find(b=>b.id===id),{id,tier:3,value:3});
+ const rounds=Object.fromEntries([1,2,3,4,5].map(round=>[round,{points:500}]));
+ const state={game:'fete',phase:'guess',round:5,matchRounds:{[player]:rounds}};
+ sql.prepare('INSERT INTO rooms(id,state,revision) VALUES(?,?,0)').run('noel',JSON.stringify(state));
+ const check=()=>checkRoomBadges(db,player,'noel',state.game,state.round);
+ const results=await Promise.all([check(),check()]);
+ const awards=results.flatMap(r=>r.awards).filter(a=>a.id.startsWith('badge:collection-noel:'));
+ assert.deepEqual(awards.map(a=>[a.id,a.tier,a.levels,a.currency,a.amount]),[['badge:collection-noel:5',5,5,'room',400]]);
+ const changes=()=>sql.prepare('SELECT total_changes() AS n').get().n;
+ const afterPayment=changes();
+ assert.deepEqual((await check()).awards,[]);
+ const view=await readShowcase(db,target,player);
+ assert.equal(changes(),afterPayment,'L’absence de reçu Platine ne redéclenche pas de paiement');
+ assert.deepEqual(view.badges.find(b=>b.id===id),{id,tier:5,value:4});
+ assert.deepEqual(view.badgeDates[id].slice(0,3),gold.badgeDates[id]);
+ assert.equal(view.badgeDates[id][3],null);
+ assert.ok(view.badgeDates[id][4]);
+ const rows=sql.prepare('SELECT id,delta FROM economy_ledger WHERE player=? AND id GLOB ? ORDER BY id').all(player,prefix+id+':*');
+ assert.deepEqual(rows.map(row=>[row.id.slice(-1),row.delta]),[['1',20],['2',50],['3',100],['5',400]]);
+});
+
+test('Le Platine de Noël historique garde ses crédits et ses dates lors du passage rétroactif au Diamant',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),target={player,profile:null};
+ const id='collection-noel',prefix='badge:v1:'+player+':'+id+':';
+ const old=Date.parse('2026-12-10T23:15:00Z'),now=Date.parse('2026-12-14T12:00:00Z');
+ const insert=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',?,NULL,?)");
+ [20,50,100,200].forEach((amount,i)=>insert.run(prefix+(i+1),player,amount,old));
+ const receipts=()=>sql.prepare('SELECT id,delta,created_at FROM economy_ledger WHERE player=? AND id GLOB ? ORDER BY id').all(player,prefix+'*');
+ const previous=receipts();
+ await Promise.all([refreshBadgeRewards(db,player,now),refreshBadgeRewards(db,player,now)]);
+ await refreshBadgeRewards(db,player,now+86400000);
+ const view=await readShowcase(db,target,player);
+ assert.deepEqual(view.badges.find(b=>b.id===id),{id,tier:5,value:4});
+ assert.deepEqual(view.badgeDates[id],[...Array(4).fill('2026-12-11'),'2026-12-14']);
+ const paid=receipts();
+ assert.deepEqual(paid.slice(0,4),previous);
+ assert.deepEqual(paid.slice(4).map(row=>[row.id,row.delta,row.created_at]),[[prefix+'5',400,now]]);
+});
+
 test('Les achats rétroactifs distinguent les costumes, les cadeaux et les doublons',async()=>{
  const {sql,db}=database();
  const player=crypto.randomUUID(), now=Date.now();
