@@ -2,30 +2,76 @@ import {resolvePlayer} from '../../../lib/account-identity';
 import {env} from 'cloudflare:workers';
 import {QUESTIONS,mask,roundHint,view,type State} from '../../../lib/game';
 import {sameOrigin,privateHeaders} from '../../../lib/admin-auth';
-import {reportMessage,type ReportSnapshot} from '../../../lib/reporting';
-import {reportTargets} from '../../../lib/moderation';
+import {reportMessage,PLAYER_REPORT_REASONS,type ReportSnapshot,type PlayerReportSnapshot} from '../../../lib/reporting';
+import {reportTargets,uuid} from '../../../lib/moderation';
+import {parseProfile} from '../../../lib/profile';
 import {savedMatch} from '../../../lib/match-history';
 export const dynamic='force-dynamic';
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:privateHeaders});
+// Use the public slug, never a cookie, a friend code or a name supplied by the reporter.
+async function profileReport(db:D1Database,viewer:string,slug:string,now:number) {
+ const row=await db.prepare(`SELECT p.player,p.name,a.profile,own.name AS reporterName,me.profile AS reporterProfile
+  FROM player_showcases p
+  LEFT JOIN player_accounts a ON a.player=p.player
+  LEFT JOIN player_showcases own ON own.player=?
+  LEFT JOIN player_accounts me ON me.player=?
+  WHERE p.slug=? AND p.visibility='public' AND p.player<>?
+   AND NOT EXISTS (SELECT 1 FROM friend_blocks
+    WHERE (owner=? AND target=p.player) OR (owner=p.player AND target=?))`)
+  .bind(viewer,viewer,slug,viewer,viewer,viewer)
+  .first<{player:string;name:string;profile:string|null;reporterName:string|null;reporterProfile:string|null}>();
+ if(!row||!uuid(row.player))return null;
+ const name=parseProfile(row.reporterProfile)?.name||row.reporterName;
+ const context:PlayerReportSnapshot={
+  version:2,capturedAt:now,messages:[],
+  reporter:{name:name||'Joueur',key:viewer.slice(0,8),source:name?'snapshot':'unknown'},
+  target:{name:parseProfile(row.profile)?.name||row.name},
+ };
+ return {target:row.player,context};
+}
+
 export async function POST(req:Request){try{
  if(!sameOrigin(req))return reply({error:'Origine refusée.'},403);
  const player=await resolvePlayer(env.DB!,req);
- if(!player)return reply({error:'Rejoignez un salon pour signaler un problème.'},401);
+ if(!uuid(player))return reply({error:'Recharge la page pour signaler un problème.'},401);
  const raw=await req.text();if(raw.length>3000)return reply({error:'Signalement trop long.'},413);
  let b;try{b=JSON.parse(raw);}catch{return reply({error:'Signalement invalide.'},400);}
  if(!b||typeof b!=='object'||Array.isArray(b))return reply({error:'Signalement invalide.'},400);
  const kind=b.kind;
- const reasons=kind==='question'?['error','category','variant','difficulty','hint']:kind==='message'?['harassment','abuse','spam']:[];
+ const reasons=kind==='question'?['error','category','variant','difficulty','hint']:kind==='message'?['harassment','abuse','spam']:kind==='player'?PLAYER_REPORT_REASONS:[];
  if(!reasons.includes(b.reason)||typeof b.room!=='string'||typeof b.detail!=='string'||b.detail.length>500)return reply({error:'Signalement invalide.'},400);
  const db=env.DB!,now=Date.now();
- let itemKey:string,context:ReportSnapshot,participants:string[]=[];
+ let itemKey:string,context:ReportSnapshot|PlayerReportSnapshot,participants:string[]=[],targetPlayer:string|null=null;
  if(b.history===true&&kind!=='question')return reply({error:'Manche invalide.'},400);
  if(kind==='question'&&(typeof b.game!=='string'||!b.game||b.game.length>100||!Number.isInteger(b.round)||b.round<1||b.round>10))return reply({error:'Manche invalide.'},400);
- const row=b.history===true?null:await db.prepare('SELECT state FROM rooms WHERE id=?').bind(b.room).first<{state:string}>();
+ if(kind==='player'&&(typeof b.player!=='string'||!(b.room?/^[a-f0-9]{8}$/:/^[a-f0-9]{32}$/).test(b.player)))return reply({error:'Joueur invalide.'},400);
+ const row=b.history===true||!b.room?null:await db.prepare('SELECT state FROM rooms WHERE id=?').bind(b.room).first<{state:string}>();
  const s:State|undefined=row?JSON.parse(row.state):undefined;
  const reporter=s?.players.find(p=>p.id===player&&now-p.seen<12000);
- // A draft may outlive the podium and the next match's deck.
- if(kind==='question'&&(b.history===true||s?.game!==b.game||!reporter)){
+ if(kind==='player'){
+  if(b.room){
+   if(!s||!reporter)return reply({error:'Tu ne participes plus à ce salon.'},403);
+   // Blocking hides chat, not a participant's public presence in the room.
+   const peers=s.players.filter(p=>p.id.slice(0,8)===b.player&&now-p.seen<12000);
+   if(peers.length!==1||peers[0].id===player||!uuid(peers[0].id))return reply({error:'Joueur indisponible dans ce salon.'},409);
+   const peer=peers[0];
+   targetPlayer=peer.id;
+   context={
+    version:2,capturedAt:now,messages:[],
+    reporter:{name:reporter.name,key:player.slice(0,8),source:'snapshot'},
+    target:{name:peer.name},
+    game:{id:s.game,round:s.round,phase:s.phase},
+   };
+  }else{
+   const profile=await profileReport(db,player,b.player,now);
+   if(!profile)return reply({error:'Ce profil est indisponible.'},404);
+   targetPlayer=profile.target;
+   context=profile.context;
+  }
+  // An identical retry is safe, but a new incident can be reported in a later game or day.
+  itemKey=targetPlayer.slice(0,8)+'/'+(s?.game||Math.floor(now/86400000));
+ }else if(kind==='question'&&(b.history===true||s?.game!==b.game||!reporter)){
+  // A draft may outlive the podium and the next match's deck.
   const match=await savedMatch(db,player,b.room,b.game);
   const round=match?.recap.rounds.find(round=>round.round===b.round);
   if(!match||!round)return reply({error:'Cette manche est introuvable dans votre historique.'},404);
@@ -40,7 +86,9 @@ export async function POST(req:Request){try{
   };
  }else{
   if(!s||!reporter)return reply({error:'Ce salon n’est plus actif pour vous.'},403);
-  const visible=view(s,player,now);
+  // Mirror the room's blocked-chat filter when capturing a discussion.
+  const blocks=await db.prepare('SELECT target FROM friend_blocks WHERE owner=?').bind(player).all<{target:string}>();
+  const visible=view(s,player,now,new Set(blocks.results.map(row=>row.target.slice(0,8))));
   context={version:2,capturedAt:now,reporter:{name:reporter.name,key:player.slice(0,8),source:'snapshot'},game:{id:s.game,round:s.round,phase:s.phase},messages:[]};
   if(kind==='question'){
    if(b.round>s.round||!['guess','reveal','podium'].includes(s.phase))return reply({error:'Cette manche n’a pas encore commencé.'},409);
@@ -62,10 +110,11 @@ export async function POST(req:Request){try{
    participants=s.players.map(p=>p.id);
   }
  }
- const id=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(player+'|'+kind+'|'+b.room+'|'+itemKey));
+ const incident=kind==='player'?JSON.stringify([targetPlayer,b.reason,b.detail.trim()]):'';
+ const id=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(player+'|'+kind+'|'+b.room+'|'+itemKey+incident));
  const key=Array.from(new Uint8Array(id),v=>v.toString(16).padStart(2,'0')).join('');
  await db.prepare('DELETE FROM player_reports WHERE created_at<?').bind(now-90*86400000).run();
- const targetPlayer=kind==='message'?(await reportTargets(db,[{id:key,kind,context:JSON.stringify(context)}],participants)).get(key)||null:null;
+ if(kind==='message')targetPlayer=(await reportTargets(db,[{id:key,kind,context:JSON.stringify(context)}],participants)).get(key)||null;
  const result=await db.prepare(`INSERT OR IGNORE INTO player_reports(id,reporter,kind,room,item_key,reason,detail,context,created_at,status,target_player) SELECT ?,?,?,?,?,?,?,?,?,'open',? WHERE (SELECT count(*) FROM player_reports WHERE reporter=? AND created_at>?)<10`).bind(key,player,kind,b.room,itemKey,b.reason,b.detail.trim(),JSON.stringify(context),now,targetPlayer,player,now-3600000).run();
  if(result.meta.changes||await db.prepare('SELECT id FROM player_reports WHERE id=?').bind(key).first())return reply({sent:true});
  return reply({error:'Limite de dix signalements par heure atteinte.'},429);

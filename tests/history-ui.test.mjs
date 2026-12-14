@@ -272,3 +272,58 @@ test('Les statistiques par période suivent le mode du profil et restent replié
   assert.equal(requests.length,count);
   assert.match(markup(display('daily')), /Choisis une période valide/);
 });
+
+test('Le signalement cible le joueur choisi depuis son profil ou le salon, sans envoyer de message',async()=>{
+  const ui=harness(),sent=[];
+  const api=async(url,options)=>{
+    assert.equal(url,'/api/reports');
+    sent.push(JSON.parse(options.body));
+    return Response.json({sent:true});
+  };
+  const Control=load('app/components/ReportControl.tsx',{
+    react:ui.hooks,'react-dom':{createPortal:child=>child},
+    '../../lib/reporting':load('lib/reporting.ts',{},api),
+  },api).default;
+  const props=[
+    {room:'',player:{name:'Myrtille',id:'a'.repeat(32)}},
+    {room:'quiz-noel',player:{name:'Nina',id:'b'.repeat(8)}},
+  ];
+  for(const initial of props){
+    const render=(subject=initial)=>ui.render(Control,subject);
+    const button=elements(render()).find(node=>node.props['aria-haspopup']==='dialog');
+    assert.equal(button.props['aria-label'],'Signaler '+initial.player.name);
+    assert.equal(button.props['aria-disabled'],false);
+    button.props.onClick();
+    const modal=elements(render()).find(node=>node.type==='dialog');
+    assert.match(markup(modal),/Pseudo inapproprié/);
+    const select=elements(modal).find(node=>node.type==='select');
+    assert.equal(select.props.value,'name');
+    select.props.onChange({target:{value:'harassment'}});
+    elements(modal).find(node=>node.type==='textarea').props.onChange({target:{value:'Mes précisions'}});
+    const changed={...initial,player:{name:'Autre',id:'c'.repeat(8)}};
+    await elements(render(changed)).find(node=>node.type==='form').props.onSubmit({preventDefault(){}});
+    assert.deepEqual(sent.at(-1),{kind:'player',room:initial.room,player:initial.player.id,reason:'harassment',detail:'Mes précisions'});
+    assert.equal(elements(render()).find(node=>node.type==='button').props['aria-disabled'],true);
+    assert.equal(elements(render(changed)).find(node=>node.type==='button').props['aria-disabled'],false);
+  }
+});
+
+test('Le bouton ami partage les demandes entre le profil et les salons',async()=>{
+  const ui=harness(),actions=[];
+  const {FriendAction}=load('app/components/RoomFriendButton.tsx',{react:ui.hooks,'./ReportControl':{}});
+  const contact={name:'Nina',code:'B'.repeat(16),playerKey:'a'.repeat(8),slug:'c'.repeat(32)};
+  const data={me:null,friends:[],outgoing:[],incoming:[],blocked:[]};
+  const controller={ready:true,busy:false,data,action:async(...a)=>{actions.push(a);return {};}};
+  for(const room of ['', 'cinema','quiz-music']){
+    const player={id:room?contact.playerKey:contact.slug,name:contact.name};
+    const render=patch=>ui.render(FriendAction,{player,room,controller:{...controller,data:{...data,...patch}}});
+    actions.length=0;
+    await render().props.onClick();
+    assert.deepEqual(actions,[['register'],room?['request-room',{target:player.id,room}]:['request-profile',{target:contact.slug}]]);
+    assert.match(markup(render({outgoing:[contact]})),/Demande envoyée/);
+    assert.doesNotMatch(markup(render({friends:[contact]})),/Ajouter/);
+    await render({incoming:[contact]}).props.onClick();
+    assert.deepEqual(actions.at(-1),['accept',{code:contact.code}]);
+    if(room)assert.equal(render({blocked:[contact]}),null);
+  }
+});

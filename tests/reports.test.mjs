@@ -8,7 +8,7 @@ const game=await import(gameURI),adminURI=uri(readFileSync('lib/admin-auth.ts','
 const reportingURI=uri(readFileSync('lib/reporting.ts','utf8'));
 const historyURI=uri(readFileSync('lib/match-history.ts','utf8'));
 const db={prepare(q){let args=[];return{bind(...v){args=v;return this},async first(){return sql.prepare(q).get(...args)||null},async all(){return{results:sql.prepare(q).all(...args)}},async run(){const r=sql.prepare(q).run(...args);return{meta:{changes:Number(r.changes)}}}}}};globalThis.reportEnv={DB:db,KIKALMO_ADMIN_SESSION_SECRET:'report-test-session-secret'};
-const source=path=>readFileSync(path,'utf8').replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env=globalThis.reportEnv;').replace("'../../../lib/game'",JSON.stringify(gameURI)).replace("'../../../lib/admin-auth'",JSON.stringify(adminURI)).replace("'../../../../lib/admin-auth'",JSON.stringify(adminURI)).replace("'../../../lib/reporting'",JSON.stringify(reportingURI)).replace("'../../../../lib/reporting'",JSON.stringify(reportingURI));
+const source=path=>readFileSync(path,'utf8').replace("'../../../lib/profile'",JSON.stringify(uri(readFileSync('lib/profile.ts','utf8')))).replace("'../../../lib/match-history'",JSON.stringify(historyURI)).replaceAll("'../../../lib/account-identity'",JSON.stringify(identityURI)).replaceAll("'../../../lib/moderation'",JSON.stringify(moderationURI)).replaceAll("'../../../../lib/moderation'",JSON.stringify(moderationURI)).replace("import {env} from 'cloudflare:workers';",'const env=globalThis.reportEnv;').replace("'../../../lib/game'",JSON.stringify(gameURI)).replace("'../../../lib/admin-auth'",JSON.stringify(adminURI)).replace("'../../../../lib/admin-auth'",JSON.stringify(adminURI)).replace("'../../../lib/reporting'",JSON.stringify(reportingURI)).replace("'../../../../lib/reporting'",JSON.stringify(reportingURI));
 const api=await import(uri(source('app/api/reports/route.ts'))),review=await import(uri(source('app/api/admin/reports/route.ts'))),id=crypto.randomUUID(),peer=crypto.randomUUID(),now=Date.now();
 const s=game.fresh();s.players=[id,peer].map((id,i)=>({id,name:'Player'+i,score:0,seen:now,solved:false,gain:0,tries:0}));game.begin(s,'cinema',now);s.round=1;s.phase='guess';s.deadline=now+20000;s.started=now;game.submit(s,peer,game.QUESTIONS[s.deck[0]].answer,now+1);game.communicate(s,peer,'Private winners message',now+2);const message=s.messages.at(-1).id;
 const before={id:crypto.randomUUID(),player:peer.slice(0,8),name:'Player1',text:'Before the reported message',kind:'chat',game:s.game,round:1,private:false,at:now-3},after={...before,id:crypto.randomUUID(),text:'After the reported message',at:now+3};s.messages.unshift(before);s.messages.push(after);
@@ -89,8 +89,65 @@ try{
  s.game=crypto.randomUUID();s.round=0;s.phase='countdown';save();
  assert.deepEqual((await post(question)).data,{sent:true});
  assert.equal((await post(question,peerCookie)).status,404,'Only the reporter’s personal archive can satisfy an old game');
+ // A player report never uses a name, target UUID, message or context supplied by the browser.
+ const roomReport={kind:'player',room:'cinema',player:peer.slice(0,8),reason:'cheating',detail:'Une précision'};
+ const guest=crypto.randomUUID(),visitor='sv_player='+guest;
+ assert.equal((await post(roomReport,visitor)).status,403,'The reporter must be a live participant in this room');
+ assert.equal((await post({...roomReport,player:peer})).status,400);
+ assert.equal((await post({...roomReport,player:id.slice(0,8)})).status,409);
+ assert.equal((await post({...roomReport,history:true})).status,400);
+ assert.equal((await post({...roomReport,reason:'hint'})).status,400);
+ s.players[1].seen=Date.now()-13000;save();
+ assert.equal((await post(roomReport)).status,409,'Stale room player');
+ s.players[1].seen=Date.now();
+ s.players.push({...s.players[1],id:peer.slice(0,8)+crypto.randomUUID().slice(8)});save();
+ assert.equal((await post(roomReport)).status,409,'Never pick one of two matching room keys');
+ s.players.pop();save();
+ sql.prepare('INSERT INTO friend_blocks(owner,target) VALUES(?,?)').run(id,peer);
+ assert.equal((await post({kind:'message',room:'cinema',message:before.id,reason:'abuse',detail:''})).status,404,'Blocked chat stays hidden when reporting');
+ const spoof={reporter:{name:'Forged'},target:{name:'Forged'},messages:[{text:'Forged'}],target_player:id};
+ assert.deepEqual((await post({...roomReport,...spoof})).data,{sent:true});
+ assert.equal((await post(roomReport)).status,200,'A live participant can be reported independently of the chat block');
+ sql.prepare('DELETE FROM friend_blocks WHERE owner=? AND target=?').run(id,peer);
+ const roomRows=sql.prepare("SELECT * FROM player_reports WHERE kind='player' AND room='cinema'").all();
+ assert.equal(roomRows.length,1);assert.equal(roomRows[0].target_player,peer);
+ const roomContext=JSON.parse(roomRows[0].context);
+ assert.equal(roomContext.target.name,s.players[1].name);assert.equal(roomContext.reporter.name,s.players[0].name);
+ assert.deepEqual(roomContext.messages,[]);assert.equal(roomContext.game.id,s.game);
+ for(const hidden of ['Forged',peer,id,'Message'])assert.ok(!roomRows[0].context.includes(hidden));
+
+ const account=crypto.randomUUID();
+ sql.prepare('INSERT INTO player_accounts(player,key_hash,vault,profile,created_at) VALUES(?,?,?,?,?)')
+  .run(account,'report-test-hash','vault',JSON.stringify({name:'Pseudo actuel',version:1,avatar:{}}),now);
+ sql.prepare('UPDATE player_showcases SET name=? WHERE player=?').run('Ancien nom',account);
+ const slug=player=>sql.prepare('SELECT slug FROM player_showcases WHERE player=?').get(player).slug;
+ const profileReport={kind:'player',room:'',player:slug(account),reason:'name',detail:''};
+ assert.equal((await post(profileReport,'')).status,401);
+ assert.equal((await post({...profileReport,player:slug(id)})).status,404,'Cannot report own profile');
+ assert.equal((await post({...profileReport,player:account})).status,400,'No private target UUID');
+ assert.equal((await post({...profileReport,player:account.slice(0,8)})).status,400,'No short room key outside a room');
+ assert.equal((await post({...profileReport,player:'f'.repeat(32)})).status,404);
+ for(const pair of [[account,id],[id,account]]){
+  sql.prepare('INSERT INTO friend_blocks(owner,target) VALUES(?,?)').run(...pair);
+  assert.equal((await post(profileReport)).status,404,'Do not expose blocked profiles in either direction');
+  sql.prepare('DELETE FROM friend_blocks WHERE owner=? AND target=?').run(...pair);
+ }
+ assert.deepEqual((await post({...profileReport,...spoof},visitor)).data,{sent:true});
+ assert.equal((await post(profileReport,visitor)).status,200);
+ assert.equal(sql.prepare('SELECT count(*) n FROM friend_profiles WHERE player=?').get(guest).n,0,'No social registration to report');
+ const profileRows=sql.prepare("SELECT * FROM player_reports WHERE kind='player' AND room=''").all();
+ assert.equal(profileRows.length,1);assert.equal(profileRows[0].target_player,account);
+ assert.deepEqual(JSON.parse(profileRows[0].context).target,{name:'Pseudo actuel'},'A reporter export must not map a public slug to an internal player key');
+ assert.equal(sql.prepare('SELECT count(*) n FROM moderation_actions').get().n,0,'No automated sanctions');
+ const playerCards=(await (await review.GET(new Request('https://test.local/api/admin/reports',{headers:{Cookie:cookie}}))).json()).reports.filter(r=>r.kind==='player');
+ assert.equal(playerCards.length,2);
+ const profileCard=playerCards.find(card=>!card.room);
+ assert.equal(profileCard.target.name,'Pseudo actuel');assert.equal(profileCard.target.key,account.slice(0,8));assert.equal(profileCard.reporter.name,'Joueur');
+ assert.equal(profileCard.subject,null);assert.equal(profileCard.question,null);assert.equal(profileCard.game,null);
+ assert.equal(profileCard.moderation.available,true);assert.deepEqual(profileCard.messages,[]);
+ for(const hidden of ['Forged',peer,id,account,guest,profileReport.player])assert.ok(!JSON.stringify(playerCards).includes(hidden));
  const quota=10-Number(sql.prepare('SELECT count(*) n FROM player_reports WHERE reporter=?').get(id).n);
  for(let i=0;i<12;i++){s.messages.push({id:crypto.randomUUID(),player:peer.slice(0,8),name:'Peer',text:'Message '+i,kind:'chat',game:s.game,round:1,private:false,at:now});save();const result=await post({kind:'message',room:'cinema',message:s.messages.at(-1).id,reason:'spam',detail:''});assert.equal(result.status,i<quota?200:429);}
  const malformed=await api.POST(new Request('https://test.local/api/reports',{method:'POST',headers:{Cookie:'sv_player='+id,Origin:'https://test.local'},body:'{'}));assert.equal(malformed.status,400);
- console.log('Passed reports: server-bound reporter, frozen before/after context, hidden-chat protection, authorized archive-only reporting, cross-entry idempotence, legacy profile/partial-context recovery, no cookie leaks, review/not-found, idempotence, reasons and 10/hour limit.');
+ console.log('Passed reports: server-bound reporter, frozen before/after context, hidden-chat protection, authorized archive-only reporting, cross-entry idempotence, legacy profile/partial-context recovery, no cookie leaks, review/not-found, idempotence, reasons, room and profile player reports, collisions, blocks, anonymous guests and 10/hour limit.');
 }finally{delete globalThis.reportEnv;}

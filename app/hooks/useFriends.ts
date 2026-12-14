@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {createContext,useEffect,useRef,useState} from 'react';
 import type {FriendsData} from '../../lib/friends';
 import type {Profile} from '../../lib/profile';
 const empty:FriendsData={me:null,friends:[],incoming:[],outgoing:[],blocked:[]};
@@ -15,3 +15,4 @@ export default function useFriends(profile:Profile|null){
  return {data,error,busy,ready,action,refresh:()=>request()};
 }
 export type FriendsController=ReturnType<typeof useFriends>;
+export const FriendsContext=createContext<FriendsController|null>(null);

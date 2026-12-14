@@ -1,5 +1,5 @@
 'use client';
-import {useRef,useState} from 'react';
+import {useRef,useState,type ReactNode} from 'react';
 import {ChevronDown,Trophy,X} from 'lucide-react';
 import type {Avatar as AvatarData} from '../../lib/profile';
 import Avatar from './Avatar';
@@ -12,7 +12,10 @@ export function playerStatus(player:Player,phase:string,champion?:string){
  return phase==='guess'?'Cherche la réponse':phase==='reveal'?'N’a pas trouvé':phase==='countdown'?'Prêt à jouer':'Dans le salon';
 }
 
-export default function MobileRoomPlayers({players,phase,champion,room}:{players:Player[];phase:string;champion?:string;room?:string}){
+export default function MobileRoomPlayers({players,phase,champion,room,renderActions,actionError}:{
+ players:Player[];phase:string;champion?:string;room?:string;actionError?:string;
+ renderActions?:(player:Player,close:()=>void)=>ReactNode;
+}){
  const dialog=useRef<HTMLDialogElement>(null),resumeInput=useRef<HTMLInputElement|null>(null);
  const [open,setOpen]=useState(false);
  const me=players.find(p=>p.id==='me'),myRank=players.findIndex(p=>p.id==='me')+1;
@@ -34,10 +37,12 @@ export default function MobileRoomPlayers({players,phase,champion,room}:{players
   <dialog ref={dialog} id="mobile-room-roster" className="mobile-roster-dialog" aria-labelledby="mobile-roster-title" onClose={closed} onClick={e=>{if(e.target===e.currentTarget)close();}}>
    {open&&<div className="mobile-roster-content">
     <header><div><h2 id="mobile-roster-title">Joueurs du salon</h2><p>{players.length} joueur{players.length!==1?'s':''} · classement en direct</p></div><button type="button" autoFocus onClick={close} aria-label="Fermer la liste des joueurs"><X size={21}/></button></header>
+    {actionError&&<p role="alert" className="notice error">{actionError}</p>}
     <ol className="mobile-roster-list" aria-label="Classement des joueurs présents">
      {players.map((p,i)=><li key={p.id} className={p.id==='me'?'is-self':undefined} data-solved={p.solved?'true':undefined}>
       <span className="mobile-roster-rank">{i+1}</span><span className="mobile-roster-avatar"><Avatar value={p.avatar} animated={false}/>{champion===p.id&&<Trophy size={14} aria-label="Vainqueur"/>}</span>
       <div className="mobile-roster-player"><strong>{room?<ProfilePeek query={p.id==='me'?'':'?salon='+encodeURIComponent(room)+'&joueur='+p.id} name={p.name}>{p.name}</ProfilePeek>:p.name}{p.id==='me'&&<small> toi</small>}</strong><span>{playerStatus(p,phase,champion)}</span></div><b>{p.score}<small>pts</small></b>
+      {p.id!=='me'&&renderActions?.(p,close)}
      </li>)}
      {!players.length&&<li className="mobile-roster-empty">Aucun joueur présent dans le salon.</li>}
     </ol>

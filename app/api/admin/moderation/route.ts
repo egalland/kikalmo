@@ -22,7 +22,7 @@ export async function POST(req:Request){
   const kind=b.kind as ModerationKind,minutes=kind==='warning'?0:b.minutes;
   if(kind!=='warning'&&!MODERATION_DURATIONS.some(d=>d.minutes===minutes))return reply({error:'Choisissez une durée de 15 minutes à 7 jours.'},400);
   const report=await db.prepare('SELECT * FROM player_reports WHERE id=? AND created_at>=?').bind(b.reportId,now-MODERATION_RETENTION).first<StoredReport>();if(!report)return reply({error:'Signalement introuvable.'},404);
-  if(report.kind!=='message')return reply({error:'Une question signalée ne justifie aucune mesure contre un joueur.'},400);
+  if(report.kind!=='message'&&report.kind!=='player')return reply({error:'Une question signalée ne justifie aucune mesure contre un joueur.'},400);
   const player=(await reportTargets(db,[report])).get(report.id);if(!player)return reply({error:'Identité du joueur introuvable ou ambiguë. Aucune mesure appliquée.'},409);
   const previous=await db.prepare('SELECT * FROM moderation_actions WHERE id=?').bind(b.requestId).first<ModerationRow>();
   const matches=(a:ModerationRow)=>a.report_id===report.id&&a.player===player&&a.kind===kind&&a.reason===reason&&(a.expires_at===null?0:(a.expires_at-a.created_at)/60000)===minutes;

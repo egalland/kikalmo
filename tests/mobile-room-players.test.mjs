@@ -17,7 +17,7 @@ const flatten=n=>Array.isArray(n)?n.flatMap(flatten):n&&typeof n==='object'?[n,.
 const text=n=>Array.isArray(n)?n.map(text).join(''):n&&typeof n==='object'?text(n.props?.children):String(n??'');
 const nodes=()=>flatten(tree),dialog=()=>nodes().find(n=>n.type==='dialog'),trigger=()=>nodes().find(n=>n.props?.className==='mobile-room-player-trigger');
 const player=(id,name,score,solved=false,solveRank)=>({id,name,score,solved,solveRank});
-let props={phase:'guess',players:[player('alice','Alice',900,true,1),player('me','Emmanuel',550),player('bob','Bob',200)]};
+let props={renderActions:p=>({type:'friend-and-report',props:{name:p.name}}),phase:'guess',players:[player('alice','Alice',900,true,1),player('me','Emmanuel',550),player('bob','Bob',200)]};
 try{
  globalThis.rosterHooks={ref(value){const i=cursor++;return values[i]??=({current:value});},state(value){const i=cursor++;if(!(i in values))values[i]=value;return[values[i],next=>values[i]=next];}};
  globalThis.HTMLInputElement=class {id='answer';isConnected=true;value='mousse au choc';focus(){globalThis.document.activeElement=this;}};
@@ -31,6 +31,7 @@ try{
  trigger().props.onPointerDown();trigger().props.onClick();render();
  assert.equal(modalOpen,true);assert.equal(nativeOpens,1);assert.equal(trigger().props['aria-expanded'],true);
  assert.match(text(dialog()),/Joueurs du salon/);assert.match(text(dialog()),/Alice/);assert.match(text(dialog()),/Bob/);assert.match(text(dialog()),/Premier à trouver !/);assert.match(text(dialog()),/Cherche la réponse/);
+ assert.deepEqual(nodes().filter(n=>n.type==='friend-and-report').map(n=>n.props.name),['Alice','Bob'],'Only other players get social actions');
  assert.equal(nodes().filter(n=>n.type==='ol')[0].props.children[0].length,3);
  // Polling while the sheet is open reflects arrivals, departures and updated scores.
  props={phase:'reveal',players:[player('alice','Alice',900,true,1),player('charlie','Un pseudo très long sans troncature',600,true,2),player('me','Emmanuel',550)]};render();

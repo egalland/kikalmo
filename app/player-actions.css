@@ -1,0 +1,85 @@
+/* Each player keeps a single row of actions. Extra actions open in the list,
+   so even the last player's controls can scroll into view. */
+.showcase-identity .profile-actions {
+ grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+}
+body.textile-ui .profile-actions .friend-invite,
+body.textile-ui .profile-actions .room-request-sent,
+body.textile-ui .report-control-player button.report-flag,
+body.textile-ui .room-player-tools > button {
+ display:inline-flex; justify-content:center; align-items:center; gap:6px; flex:none;
+ min-height:42px; height:auto; width:auto; max-width:100%; min-width:0;
+ margin:0; padding:8px 11px; border:1px solid #cabc9d; border-radius:12px;
+ color:#365341; background-color:#fffaed; font:650 .9rem/1.2 var(--site-heading);
+ opacity:1;
+}
+body.textile-ui .profile-actions .friend-invite {
+ background-color:#ffe8b1; color:#363225; border-color:#efcf86;
+}
+body.textile-ui .profile-actions .room-request-sent,
+html body.textile-ui .profile-actions .report-control-player button.report-flag {
+ background: #19392f !important; color:#fff5da; border:1px dashed #e2d4a78c; box-shadow:none;
+}
+body.textile-ui .profile-actions .room-request-sent {color:#bde8cf;border-color:#98ceaf80}
+body.textile-ui .profile-actions button:enabled:hover {filter:brightness(1.13)}
+.profile-actions [role=alert] {flex-basis:100%;color:#ffe0cc;font-size:.9rem}
+.textile-ui .room-player-tools:not([hidden]) {
+ grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+ gap:5px; padding:6px 0 2px; border-top:1px dashed #b6a78480;
+}
+.textile-ui .room-player-tools[hidden] {display:none}
+body.textile-ui .room-player-tools > button,body.textile-ui .room-player-tools .report-control-player button.report-flag {
+ min-height:38px; padding:7px 9px; font-size:.875rem; gap:4px;
+}
+body.textile-ui .room-player-tools .report-control-player button.report-flag {color:#873c36}
+body.textile-ui .report-control-player button.report-flag.is-sent {color:#2c6548}
+body.textile-ui .room-friend-action button[aria-expanded=true] {background-color:#2b5746;color:#fffbef}
+body.textile-ui .room-friend-action .room-request-sent {color:#457358}
+.textile-ui .room-friend-action button {cursor:pointer}
+.textile-ui .room-friend-action button:hover {border-color:#6f875a}
+.textile-ui .report-dialog h2 {min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.textile-ui .report-dialog h2 svg {flex:none}
+.textile-ui .report-dialog .report-info {font-size:.875rem;line-height:1.4}
+.textile-ui .report-dialog :is(textarea,select) {font-size:1rem}
+html[data-theme=dark] body.textile-ui :is(.room-player-tools,.room-friend-action) button,
+html[data-theme=dark] body.textile-ui .room-player-tools .report-control-player button.report-flag {
+ color:var(--night-text);background:var(--night-card) !important;border-color:var(--night-line);
+}
+html[data-theme=dark] body.textile-ui .room-friend-action :is(.room-request-sent,button[aria-expanded=true]),
+html[data-theme=dark] body.textile-ui .room-player-tools .report-control-player button.is-sent {color:var(--night-accent)}
+html[data-theme=dark] body.textile-ui .profile-actions .friend-invite {color:#172e26;background:#bee5cd !important;border-color:#95b9a2}
+html[data-theme=dark] body.textile-ui .profile-actions .report-control-player button.report-flag {color:var(--night-text);border-color:#bfceb5}
+@media(min-width:901px){
+ .game-layout .leaderboard li:has(.player-score) {grid-template-columns:16px min(28%,78px) minmax(0,1fr) auto;column-gap:6px}
+ .game-layout .leaderboard li:has(.player-score)>.avatar {width:100%;height:auto;aspect-ratio:11/12}
+ .game-layout .leaderboard li:has(.player-score)>.player-score {gap:2px;font-size:.875rem}
+}
+@media(max-width:900px){
+ .mobile-roster-list>li:not(.mobile-roster-empty) {
+  display:grid; grid-template-columns:18px 44px minmax(0,1fr) auto auto;
+  gap:6px; padding:9px 0;
+ }
+ .mobile-roster-list>li.is-self>b {grid-column:4/-1;padding-right:6px}
+ .mobile-roster-list .mobile-roster-player>span {font-size:.81rem}
+ .mobile-roster-list .room-friend-action {gap:3px}
+ body.textile-ui .mobile-roster-list .room-friend-action button {width:42px;min-height:44px;border-radius:12px}
+ body.textile-ui .mobile-roster-list .room-player-tools button {min-height:44px;padding:8px 10px}
+ .mobile-roster-list > li > b {font-size:.9rem}
+}
+@media(max-width:380px){
+ .mobile-roster-list>li:not(.mobile-roster-empty) {grid-template-columns:16px 40px minmax(0,1fr) auto;gap:3px 6px}
+ .mobile-roster-list .mobile-roster-player {grid-column:3/5;grid-row:1}
+ .mobile-roster-list :is(.mobile-roster-rank,.mobile-roster-avatar) {grid-row:1/3}
+ .mobile-roster-list>li:not(.mobile-roster-empty)>b {grid-column:3;grid-row:2;text-align:left}
+ .mobile-roster-list>li>b>small {display:inline;margin-left:4px}
+ .mobile-roster-list .room-friend-action {grid-row:2;grid-column:4}
+}
+@container showcase (max-width:330px) {
+ .showcase-content .profile-actions {gap:5px}
+ body.textile-ui .showcase-hero .profile-actions :is(.friend-invite,.room-request-sent,.report-flag) {
+  font-size:.875rem;padding-inline:8px;gap:4px;
+ }
+ .profile-actions .report-flag span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body.textile-ui .showcase-hero .profile-actions .report-flag {width:42px}
+}
+body.textile-ui .report-dialog footer button {min-height:44px;font:650 .9rem/1.3 var(--site-heading)}

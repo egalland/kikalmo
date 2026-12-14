@@ -7,7 +7,11 @@ export function publicAction(r:ModerationRow):ModerationAction{return{id:r.id,ki
 /** Prefixes are display identifiers, never authority supplied by the browser. Reject collisions. */
 export async function reportTargets(db:D1Database,rows:Pick<StoredReport,'id'|'kind'|'context'|'target_player'>[],known:string[]=[]){
  const targets=new Map<string,string>(),keys=new Map<string,string>();
- for(const row of rows){if(row.kind!=='message')continue;if(uuid(row.target_player)){targets.set(row.id,row.target_player);continue;}
+ for(const row of rows){
+  if(row.kind!=='message'&&row.kind!=='player')continue;
+  if(uuid(row.target_player)){targets.set(row.id,row.target_player);continue;}
+  // Player reports always freeze a server-resolved target. Only old chat reports predate this.
+  if(row.kind!=='message')continue;
   try{const c=JSON.parse(row.context),k=c.version===2?c.subject?.player:c.player;if(typeof k==='string'&&/^[a-f0-9]{8}$/.test(k))keys.set(row.id,k);}catch{}
  }
  if(!keys.size)return targets;

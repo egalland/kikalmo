@@ -10,6 +10,7 @@ import {PROFILE_KEY,parseProfile,previewItem,type Profile} from '../../lib/profi
 import type {BadgeSlots,Showcase} from '../../lib/player-showcase';
 import {THEMES,isChristmasRoom} from '../../lib/themes';
 import Avatar from './Avatar';
+import ProfileActions from './ProfileActions';
 import {CurrencyIcon} from './Currency';
 import QuizWoolArt from './QuizWoolArt';
 import {useAccount} from './AccountProvider';
@@ -396,6 +397,7 @@ function ShowcaseContent({data,compact,onSave,initialView,query,initialMode}:Pan
      <h1>{data.name}</h1>
      {view==='ecussons'&&badgeCount>0&&<p>{badgeCount} écusson{badgeCount!==1?'s':''} obtenu{badgeCount!==1?'s':''}</p>}
     </div>
+    {!data.own&&data.slug&&<ProfileActions key={data.slug} slug={data.slug} name={data.name}/>}
     {canManagePins&&data.slug&&<button type="button" className="showcase-share" onClick={copyProfileLink} title="Copier le lien du profil" aria-label="Copier le lien du profil"><Copy size={17} aria-hidden="true"/></button>}
    </div>
    {view==='ecussons'&&((canManagePins&&unlocked.length>0)||featuredSlots.some(slot=>slot&&slot.progress.tier>0))&&<div className="showcase-featured" role="group" aria-label={pinCount||canManagePins?'Écussons épinglés':'Écussons en vedette'}>

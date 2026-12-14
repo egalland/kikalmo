@@ -1,7 +1,7 @@
 'use client';
 import {dailyDuration,dailyFinalDuration,dailyRollover,dailyScore} from '../../lib/daily-ranking';
-import {Check,Trophy,X} from 'lucide-react';
-import {CurrencyAmount,CurrencyIcon} from './Currency';
+import {Check,X} from 'lucide-react';
+import {CurrencyAmount} from './Currency';
 import {useState,useEffect,useRef} from 'react';
 import {THEMES} from '../../lib/themes';
 import type {Profile,Avatar as AvatarData} from '../../lib/profile';
@@ -19,7 +19,7 @@ const podiumPrizes = [5,3,2];
 
 function DailyPodium({data,compact=false,inline=false}:{data:Daily|null;compact?:boolean;inline?:boolean}){
  return <aside className={inline?'daily-top-three daily-podium-inline':'daily-top-three'} aria-label="Top 3 du mot du jour" aria-busy={!data}>
-  {!compact&&<h3 className="daily-top-heading">Podium du jour</h3>}
+  {!compact&&<h3 className="daily-top-heading"><span className="daily-cup" aria-hidden="true"/>Podium du jour</h3>}
   {!data?<p role="status">Chargement…</p>:!inline&&!data.podium?.length?<p>Le podium est encore libre.</p>:
   <ol>{podiumPrizes.map((prize,index)=>{
    const rank=index+1, leader=data.podium?.find(player=>player.rank===rank);
@@ -69,13 +69,13 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
  return <div id="mot-du-jour" className={'daily-section daily-shortcut'+(keyboard.custom?' daily-custom':'')}>
   <button type="button" className="lobby-shortcut daily-launch" onClick={()=>setOpen(true)} aria-haspopup="dialog"
    aria-label={data?.solved?'Mot du jour · voir mon résultat':data?.startedAt?'Mot du jour · reprendre le défi':'Mot du jour · démarrer le chrono'}>
-   <span className="daily-launch-title"><CurrencyIcon currency="daily"/>Mot du jour</span>
+   <span className="daily-launch-title"><span className="daily-book" aria-hidden="true"/>Mot du jour</span>
    {data?.solved&&<Check className="daily-shortcut-check" size={16} aria-hidden="true"/>}
    <span className="daily-launch-action" aria-hidden="true">{data?.solved?'Mon résultat':data?.startedAt?'Reprendre':'Jouer'}</span>
   </button>
   {keyboard.mobile?<button type="button" className="lobby-shortcut daily-podium-button" onClick={()=>podiumDialog.current?.showModal()}
    aria-haspopup="dialog" aria-label="Podium du Mot du jour" title="Podium du Mot du jour">
-   <Trophy size={18} aria-hidden="true"/>
+   <span className="daily-cup" aria-hidden="true"/>
   </button>:error&&!data?<div className="daily-podium-unavailable" role="status">Podium indisponible
    <button type="button" className="text-button" onClick={()=>void load()}>Réessayer</button>
   </div>:<DailyPodium data={data} compact inline/>}
@@ -84,7 +84,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
    onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
    {open&&<div className="daily-dialog-panel">
     <header className="daily-dialog-heading">
-     <div><h2 id="daily-dialog-title">Mot du jour</h2>
+     <span className="daily-book" aria-hidden="true"/><div><h2 id="daily-dialog-title">Mot du jour</h2>
       {category&&<p className="daily-dialog-category">{category}</p>}</div>
      <button type="button" className="daily-dialog-close" aria-label="Fermer le défi" onClick={()=>setOpen(false)}><X size={22} aria-hidden="true"/></button>
     </header>
@@ -92,7 +92,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
      <section className="daily-puzzle" aria-label="Défi du jour">
       {retry}
       {data.startedAt&&<div className={'daily-stopwatch'+(data.solved?' stopped':'')} role="timer" aria-label={data.solved?'Temps final':'Temps écoulé'} aria-live="off">
-       <span>{data.solved?'Temps final':'Chrono en cours'}</span>
+       <span><span className="daily-hourglass" aria-hidden="true"/>{data.solved?'Temps final':'Chrono en cours'}</span>
        <strong>{data.solved?dailyFinalDuration(elapsed):dailyDuration(elapsed)}</strong>
        <button className="daily-mobile-close" type="button" aria-label="Fermer le Mot du jour" onClick={()=>setOpen(false)}><X size={20} aria-hidden="true"/></button>
       </div>}
@@ -160,7 +160,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
   {keyboard.mobile&&<dialog ref={podiumDialog} className="daily-dialog daily-podium-dialog" aria-labelledby="daily-podium-title"
    onClick={e=>{if(e.target===e.currentTarget)podiumDialog.current?.close();}}>
    <header className="daily-dialog-heading">
-    <h2 id="daily-podium-title">Podium du Mot du jour</h2>
+    <span className="daily-cup" aria-hidden="true"/><h2 id="daily-podium-title">Podium du Mot du jour</h2>
     <button type="button" className="daily-dialog-close" aria-label="Fermer le podium" onClick={()=>podiumDialog.current?.close()}><X size={22} aria-hidden="true"/></button>
    </header>
    {error&&!data?retry:<DailyPodium data={data} compact/>}

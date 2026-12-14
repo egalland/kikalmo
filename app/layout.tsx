@@ -43,6 +43,8 @@ import './dark.css';
 import './dark-play.css';
 import './dark-collection.css';
 import './dark-social.css';
+import './player-actions.css';
+import './textile-finish.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION),

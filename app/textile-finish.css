@@ -1,0 +1,241 @@
+/* Felt for reading surfaces, visible jersey and contrasting thread at the edges. */
+body.textile-ui {
+ --jersey:url('/seasonal/advent-knit-lining.webp');
+ --felt-wash:linear-gradient(#fffdf1e8,#fff9ece8),var(--wool-fibre) 0 0/190px;
+ --seam:#ae997373;
+ --daily-band:linear-gradient(112deg,#40244dc7,#74457ab5),var(--jersey) center/190px #673c6d;
+ --daily-paper:#fffcf5;
+ --daily-ink:#412f4e;
+ --daily-line:#cdb6ce;
+ --daily-lining:#f3e8f4;
+}
+html[data-theme=dark] body.textile-ui {
+ --felt-wash:linear-gradient(#142421f5,#1c2927f5),var(--wool-fibre) 0 0/190px;
+ --seam:#ccd7bd4d;
+ --daily-band:linear-gradient(112deg,#271836db,#56305acf),var(--jersey) center/190px #462c51;
+ --daily-paper:#1a2926;
+ --daily-ink:#f3e8ff;
+ --daily-line:#73607a;
+ --daily-lining:#342c41;
+}
+/* Use the site's own crochet artwork, including the purple book and hourglass. */
+.daily-book,.daily-hourglass,.daily-cup {
+ display:inline-block; flex:none; width:var(--art,36px); aspect-ratio:1;
+ background:url('/branding/textile/badges-mot-du-jour-long.webp') 100% 0/400% 400% no-repeat;
+ filter:drop-shadow(0 2px 2px #140b2540); pointer-events:none;
+}
+.daily-hourglass {--art:29px;background-position:100% 33.333%}
+.daily-cup {background:url('/branding/textile/badge-collectionneur.webp') center/contain no-repeat}
+body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut {
+ border-color:var(--daily-line); color:var(--daily-ink);
+}
+body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-launch,
+body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-podium-button {
+ position:relative; isolation:isolate; color:#fff9e9; border-color:#674271;
+ text-shadow:0 1px 3px #24102ccc; background:var(--daily-band) !important;
+ background-blend-mode:normal; box-shadow:inset 0 1px 1px #fff3,inset 0 -2px 4px #27173447;
+}
+body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-launch {
+ border-right:1px solid #fff4dc57; gap:7px;
+}
+.daily-launch::after,.daily-podium-button::after,.daily-dialog-heading::after {
+ content:""; position:absolute; inset:5px; pointer-events:none;
+ border:1px dashed #ffedc999; border-radius:calc(1em - 4px);
+}
+.daily-launch::after {border-radius:11px 1px 1px 11px}
+.daily-launch .daily-launch-title {font-weight:750;line-height:1.15;gap:7px}
+.daily-launch .daily-book {--art:34px}
+body.textile-ui .lobby-toolbar .daily-launch .daily-launch-action {
+ min-width:90px; padding:6px 12px; color:#48304e; text-shadow:none;
+ border-radius:11px; background:var(--felt-wash); border:1px solid #f1dfca;
+ box-shadow:0 2px 3px #1f0e2c36; transition:transform .16s ease;
+}
+html[data-theme=dark] body.textile-ui .lobby-toolbar .daily-launch .daily-launch-action {
+ color:#342041;background:#f4e0ff;border-color:#fff1ff;
+}
+.daily-launch:hover .daily-launch-action {transform:translateY(-1px)}
+body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .lobby-shortcut:hover {filter:brightness(1.09)}
+@media(min-width:901px){
+ html body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut {
+  background:var(--felt-wash);box-shadow:0 2px 3px #45301f15;
+ }
+ body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-launch {
+  flex-basis:clamp(170px,17vw,228px); padding:12px 9px;
+ }
+ .daily-launch::after {inset:6px;border-radius:11px 3px 3px 11px}
+ .textile-ui .daily-podium-inline .daily-podium-name {
+  min-height:50px; padding:7px 6px;
+  background-image:linear-gradient(#ffffff25,#ffffff01),var(--jersey);
+  background-size:auto,165px; background-blend-mode:normal,soft-light;
+  outline:1px dashed color-mix(in srgb,var(--medal-ink) 35%,transparent);
+  outline-offset:-4px;box-shadow:inset 0 2px 2px #fff3;
+ }
+ .textile-ui .daily-podium-inline [data-rank="3"] .daily-podium-name {min-height:45px;padding:5px 6px}
+ .textile-ui .daily-podium-inline [data-rank="1"] .daily-podium-name {min-height:60px;padding-top:10px}
+ .daily-podium-inline .daily-podium-name strong {padding-inline:3px}
+ .daily-podium-inline .daily-podium-name small {font-size:.82rem}
+ .daily-podium-inline li[data-empty] .daily-podium-name {outline:none}
+ .daily-podium-inline .daily-podium-rank {font-size:.875rem}
+}
+@media(max-width:900px){
+ .daily-podium-button::after {border-radius:1px 9px 9px 1px;border-left:0;left:0}
+ .daily-launch::after {border-right:0;right:0;border-radius:9px 1px 1px 9px}
+ .daily-launch .daily-book {--art:27px}
+ .daily-podium-button .daily-cup {--art:26px}
+ .daily-launch .daily-launch-title {gap:4px}
+ body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-launch {padding-inline:8px;gap:3px}
+ body.textile-ui .lobby-home .lobby-toolbar .daily-shortcut .daily-podium-button {
+  flex:0 0 44px;padding:4px; background-position:right center!important;
+ }
+ .daily-shortcut .daily-launch .daily-shortcut-check {flex:none}
+}
+@media(max-width:680px){
+ .lobby-shortcuts > .daily-shortcut {flex-grow:1.23}
+ .daily-launch .daily-book {--art:22px}
+}
+@media(max-width:377px){
+ .daily-launch .daily-book {display:none}
+}
+@media(max-width:355px){
+ .daily-launch .daily-launch-title {font-size:.83rem}
+ .lobby-shortcuts .advent-shortcut-icon {display:none}
+}
+/* The challenge, its result and the small leaderboard share the same stitched header. */
+html body.textile-ui .daily-dialog {
+ border-radius:21px; border-color:var(--daily-line); background:var(--felt-wash);
+}
+html body.textile-ui .daily-dialog .daily-dialog-heading,
+html[data-theme=dark] body.textile-ui .daily-dialog .daily-dialog-heading {
+ background:var(--daily-band); border-bottom:1px solid #593856;
+ padding:13px clamp(15px,2.4vw,25px); gap:12px;
+}
+.daily-dialog-heading::after {inset:6px;border-radius:14px 14px 4px 4px}
+.daily-dialog-heading :is(.daily-book,.daily-cup) {--art:clamp(38px,6vw,54px)}
+html body.textile-ui .daily-dialog .daily-dialog-heading h2 {
+ color:#fff8e9; font-weight:750; letter-spacing:-.03em; line-height:1.1; text-shadow:0 1px 3px #170e2466;
+}
+html body.textile-ui .daily-dialog .daily-dialog-heading .daily-dialog-category {
+ color:#fff0d6; margin-top:3px; font-size:.94rem;
+}
+html body.textile-ui .daily-dialog .daily-dialog-close {
+ margin-inline-start:auto; border:1px solid #ffe6c68c; border-radius:50%;
+ color:#fff9eb; background:#321c40a6!important; box-shadow:none;
+}
+html body.textile-ui .daily-dialog .daily-dialog-close:hover {background:#281534!important}
+.textile-ui .daily-dialog .daily-layout {gap:16px;padding:18px}
+.textile-ui .daily-dialog :is(.daily-puzzle,.daily-ranking,.daily-top-three) {
+ background-color:var(--daily-paper); border-color:var(--seam);
+ box-shadow:0 2px 2px #392d1910; border-radius:16px;
+}
+.textile-ui .daily-dialog .daily-puzzle {padding:18px}
+.textile-ui .daily-dialog .daily-stopwatch {
+ display:flex; align-items:center; gap:6px; border-radius:10px; margin:0 0 12px; padding:5px 8px;
+ background:none; color:var(--daily-ink); border:0;
+}
+.daily-stopwatch>span {display:inline-flex;gap:7px;align-items:center;font-weight:650}
+.daily-stopwatch strong {font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:inherit}
+html body.textile-ui .daily-dialog .daily-masked {
+ background:linear-gradient(110deg,#ffffff0d,transparent),var(--jersey) center/180px var(--daily-lining);
+ background-blend-mode:normal,soft-light;
+ color:var(--daily-ink); padding:clamp(16px,2.5vw,25px) 15px; border:1px solid var(--daily-line);
+ outline:1px dashed color-mix(in srgb,var(--daily-ink) 32%,transparent); outline-offset:-6px;
+ border-radius:14px; text-align:center; font-size:clamp(1.45rem,2.55vw,2.2rem);
+ line-height:1.3;letter-spacing:.065em; text-wrap:balance; overflow-wrap:anywhere; cursor:text;
+}
+.textile-ui .daily-dialog .daily-form {background:none;box-shadow:none}
+.textile-ui .daily-dialog .daily-form>div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.textile-ui .daily-dialog .daily-form input {background-color:#fffefa;padding:10px 12px;min-height:46px;border-radius:12px}
+.textile-ui .daily-dialog .daily-form .primary {min-height:46px;padding:9px 16px;font-weight:700}
+.textile-ui .daily-dialog .daily-hints p {
+ display:flex; gap:10px; margin:12px 0; align-items:baseline; background-color:#f5efdf;
+ color:#534931; border:1px dashed var(--seam); padding:10px; font-size:.925rem; line-height:1.4;
+}
+.textile-ui .daily-dialog .daily-hints strong {flex:none;margin:0;color:#74592c}
+.textile-ui .daily-dialog .daily-top-heading {display:flex;justify-content:flex-start;align-items:center;gap:8px;line-height:1.2}
+.daily-top-heading .daily-cup {--art:30px}
+.daily-dialog .daily-top-three .daily-podium-rank {font-size:.82rem;color:#452f21;box-shadow:inset 0 1px 2px #fff5}
+.textile-ui .daily-dialog .daily-top-three .daily-podium-name small {font-size:.83rem}
+.textile-ui .daily-dialog .daily-top-three .daily-podium-name strong {font-size:.94rem}
+.daily-dialog .daily-top-three .profile-peek-link {display:block;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.textile-ui .daily-dialog .daily-top-three li+li {border-top:1px dashed var(--seam)}
+.textile-ui .daily-dialog .daily-ranking li {gap:8px}
+.textile-ui .daily-dialog .daily-ranking li>div {flex:1}
+.textile-ui .daily-dialog .daily-ranking li small {font-size:.8rem}
+.textile-ui .daily-dialog .daily-success {border-color:#97b694;outline:1px dashed #60855e88;outline-offset:-6px;overflow-wrap:anywhere}
+.daily-dialog .daily-success>strong {display:flex;align-items:center;gap:8px}
+.daily-dialog .daily-success>strong::before {
+ content:"";width:32px;height:32px;flex:none;background:url('/branding/textile/etoile.webp') center/contain no-repeat;
+}
+@media(max-width:900px){
+ .textile-ui .daily-dialog .daily-layout {grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+ .textile-ui .daily-dialog .daily-puzzle {padding:12px}
+ .textile-ui .daily-dialog .daily-top-three ol > li {min-width:0;border-style:solid;outline:1px dashed var(--seam);outline-offset:-4px}
+ .textile-ui .daily-dialog .daily-top-three .daily-podium-name {min-width:0;max-width:100%}
+ .textile-ui .daily-dialog .daily-top-three .daily-podium-name strong {
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.875rem;
+ }
+ .textile-ui .daily-dialog .daily-top-three ol>li {grid-template-columns:minmax(0,1fr);grid-template-rows:45px 54px 24px;padding-top:13px}
+ .textile-ui .daily-dialog .daily-top-three ol>li[data-rank="1"] {padding-top:23px}
+ .textile-ui .daily-dialog .daily-top-three ol>li[data-rank="3"] {padding-top:7px}
+ .textile-ui .daily-dialog .daily-top-three .daily-podium-name {align-self:start;padding:1px 3px}
+ .textile-ui .daily-dialog .daily-top-three .daily-podium-name small {margin-top:4px}
+ .textile-ui .daily-dialog .daily-top-three .daily-podium-name small {white-space:normal;font-size:.81rem}
+ html[data-theme=dark] body.textile-ui .daily-dialog .daily-top-three ol>li {background:var(--night-card);border-color:var(--night-line)}
+ html[data-theme=dark] body.textile-ui .daily-dialog .daily-top-three ol>li[data-rank="1"] {background:#443726;border-color:#876c3c}
+ body.daily-typing .daily-dialog .daily-puzzle {border-radius:0;padding:8px 10px}
+ html body.daily-typing.textile-ui .daily-dialog .daily-masked {padding:10px 9px;font-size:clamp(1.25rem,5vw,1.6rem)}
+ body.daily-typing .daily-dialog .daily-stopwatch {padding-bottom:0}
+}
+@media(max-width:480px){
+ .textile-ui .daily-dialog .daily-form .primary {padding-inline:11px}
+ .textile-ui .daily-dialog .daily-form input {width:100%;padding-inline:9px}
+ .textile-ui .daily-dialog .daily-hints p {display:block}
+ .textile-ui .daily-dialog .daily-hints strong {display:inline;margin-right:6px}
+ .daily-dialog .daily-dialog-heading {gap:8px}
+}
+
+/* The same edging follows active controls across the lobby, profiles and shop.
+   Keep the reading and typing areas plain. */
+@media screen {
+ body.textile-ui .site-bar.site-bar,
+ body.textile-ui .profile-peek-inner > header,
+ body.textile-ui .friends-panel > header,
+ body.textile-ui .private-messenger > section > header {
+  border-bottom:1px dashed var(--seam);
+ }
+ body.textile-ui .site-bar.site-bar {
+  background-image:linear-gradient(#fffdf6de,#fffdf6e6),var(--wool-fibre);
+  background-size:auto,210px;
+ }
+ html[data-theme=dark] body.textile-ui .site-bar.site-bar {
+  background-image:linear-gradient(#132320f2,#132320f2),var(--wool-fibre);
+ }
+ body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode button[aria-pressed=true],
+  .showcase-modes button[aria-pressed=true],.shop-currency-choice:has(:checked),
+  .messenger-tabs button[aria-pressed=true],.profile-actions .friend-invite,
+  .daily-form .primary,.report-send,.messenger-trigger):not(:focus-visible) {
+  outline:1px dashed #f6e1aa94; outline-offset:-4px;
+ }
+ html[data-theme=dark] body.textile-ui :is(.profile-tabs > a[aria-current=page],.lobby-mode button[aria-pressed=true],
+  .showcase-modes button[aria-pressed=true],.shop-currency-choice:has(:checked),
+  .messenger-tabs button[aria-pressed=true],.profile-actions .friend-invite,
+  .daily-form .primary,.report-send,.messenger-trigger):not(:focus-visible) {outline-color:#33574175}
+ body.textile-ui :is(.shop-currency-choice:has(:checked),.profile-actions .friend-invite,.messenger-trigger):not(:focus-visible) {outline-color:#70533370}
+ body.textile-ui .game-layout > :is(.leaderboard,.room-chat) > :is(.board-title,.chat-heading),
+ body.textile-ui .store-panel > .shop-heading {border-bottom:1px dashed var(--seam)}
+ body.textile-ui :is(.report-dialog,.friends-panel,.rules-modal,.badge-detail-dialog) {
+  outline:1px dashed var(--seam);outline-offset:-6px;
+ }
+ body.textile-ui .profile-tabs,
+ body.textile-ui .lobby-mode,
+ body.textile-ui .store-panel .shop-tools,
+ body.textile-ui .showcase-content .showcase-card {
+  background-image:linear-gradient(#fffef8e6,#fffdf6e6),var(--wool-fibre);
+  background-size:auto,190px;
+ }
+ html[data-theme=dark] body.textile-ui :is(.profile-tabs,.lobby-mode,.store-panel .shop-tools,.showcase-content .showcase-card) {
+  background-image:linear-gradient(#192826f5,#192826f5),var(--wool-fibre);
+ }
+ body.textile-ui .daily-shortcut :is(button,a,summary):focus-visible,
+ body.textile-ui .profile-actions button:focus-visible {outline:3px solid #e8a82c;outline-offset:1px}
+}

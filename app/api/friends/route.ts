@@ -2,7 +2,7 @@ import {resolvePlayer,accountSession} from '../../../lib/account-identity';
 import {env} from 'cloudflare:workers';
 import {cleanAvatar} from '../../../lib/profile';
 import {ownedAppearance} from '../../../lib/economy';
-import {friendCode,friendsSnapshot} from '../../../lib/friends';
+import {friendCode,friendsSnapshot,isFriendRoom} from '../../../lib/friends';
 export const dynamic='force-dynamic';
 const identity=(req:Request)=>resolvePlayer(env.DB!,req);
 function response(data:unknown,status=200,player?:string){return Response.json(data,{status,headers:{'Cache-Control':'no-store',...(player?{'Set-Cookie':`sv_player=${player}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`}:{})}});}
@@ -22,22 +22,37 @@ export async function POST(req:Request){try{
  }
  if(!player||!await db.prepare('SELECT code FROM friend_profiles WHERE player=?').bind(player).first())return response({error:'Ouvrez d’abord le panneau d’amis.'},401);
  if(b.action==='visibility'){if(typeof b.visible!=='boolean')return response({error:'Choix invalide.'},400);await db.prepare('UPDATE friend_profiles SET visible=? WHERE player=?').bind(b.visible?1:0,player).run();return response(await friendsSnapshot(db,player));}
- if(!['request','request-room','block-room','accept','decline','cancel','remove','block','unblock','locate'].includes(b.action))return response({error:'Action inconnue.'},400);
- let roomTarget:string|undefined;
- if(b.action==='request-room'||b.action==='block-room'){
-  const blocking=b.action==='block-room';
-  if(typeof b.room!=='string'||typeof b.target!=='string'||!/^[a-f0-9]{8}$/.test(b.target))return response({error:'Joueur du salon invalide.'},400);
+ if(!['request','request-profile','request-room','block-room','accept','decline','cancel','remove','block','unblock','locate'].includes(b.action))return response({error:'Action inconnue.'},400);
+ type Peer={id:string;name:string;avatar:unknown;seen:number};
+ let peer:Peer|undefined,roomTarget:string|undefined;
+ if(b.action==='request-profile'){
+  if(typeof b.target!=='string'||!/^[a-f0-9]{32}$/.test(b.target))return response({error:'Identifiant de profil invalide.'},400);
+  const profile=await db.prepare("SELECT player,name,avatar FROM player_showcases WHERE slug=? AND visibility='public'")
+   .bind(b.target).first<{player:string;name:string;avatar:string}>();
+  if(!profile)return response({error:'Ce profil est indisponible.'},404);
+  if(profile.player===player)return response({error:'Tu ne peux pas t’ajouter en ami.'},400);
+  let avatar:unknown;
+  try{avatar=JSON.parse(profile.avatar);}catch{avatar=null;}
+  // Looking at someone's profile is not evidence that they are online.
+  peer={id:profile.player,name:profile.name,avatar,seen:0};
+ }else if(b.action==='request-room'||b.action==='block-room'){
+  if(!isFriendRoom(b.room)||typeof b.target!=='string'||!/^[a-f0-9]{8}$/.test(b.target))return response({error:'Joueur du salon invalide.'},400);
   const row=await db.prepare('SELECT state FROM rooms WHERE id=?').bind(b.room).first<{state:string}>();
-  const participants=(row?JSON.parse(row.state).players||[]:[]).filter((p:{seen:number})=>Date.now()-p.seen<12000);
-  if(!participants.some((p:{id:string})=>p.id===player))return response({error:'Rejoignez ce salon pour ajouter un joueur.'},403);
-  const peers=participants.filter((p:{id:string})=>p.id.slice(0,8)===b.target&&p.id!==player);
-  if(peers.length!==1)return response({error:'Ce joueur n’est plus disponible dans ce salon.'},409);
-  const peer=peers[0];
+  const now=Date.now(),participants:Peer[]=(row?JSON.parse(row.state).players||[]:[]).filter((p:Peer)=>now-p.seen<12000);
+  if(!participants.some(p=>p.id===player))return response({error:'Rejoignez ce salon pour ajouter un joueur.'},403);
+  const peers=participants.filter(p=>p.id.slice(0,8)===b.target);
+  if(peers.length!==1||peers[0].id===player)return response({error:'Ce joueur n’est plus disponible dans ce salon.'},409);
+  peer=peers[0];
+  roomTarget=b.target;
+ }
+ if(peer){
+  const blocking=b.action==='block-room';
   if(!blocking&&await db.prepare('SELECT owner FROM friend_blocks WHERE (owner=? AND target=?) OR (owner=? AND target=?)').bind(player,peer.id,peer.id,player).first())return response({error:'Cette relation n’est pas disponible.'},403);
-  // A live room already provides this public name/avatar; preserve any existing social preferences.
+  // Only use server-side public data. Preserve existing codes, presence and privacy choices.
   await db.prepare('INSERT OR IGNORE INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').bind(peer.id,crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase(),peer.name,JSON.stringify(cleanAvatar(peer.avatar)),peer.seen).run();
   const contact=await db.prepare('SELECT code FROM friend_profiles WHERE player=?').bind(peer.id).first<{code:string}>();
-  b.code=contact!.code;roomTarget=b.target;b.action=blocking?'block':'request';
+  if(!contact)return response({error:'Ce joueur est indisponible.'},409);
+  b.code=contact.code;b.action=blocking?'block':'request';
  }
  const code=friendCode(b.code);if(!/^[A-F0-9]{16}$/.test(code))return response({error:'Entrez un code ami valide.'},400);
  const target=await db.prepare('SELECT player FROM friend_profiles WHERE code=?').bind(code).first<{player:string}>();if(!target)return response({error:'Code ami introuvable.'},404);if(target.player===player)return response({error:'C’est votre propre code ami.'},400);

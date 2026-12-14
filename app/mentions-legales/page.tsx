@@ -50,7 +50,7 @@ export default function Legal() {
           des salons peuvent être vus par les autres participants.
         </p>
         <p>
-          Utilise le bouton « Signaler » dans le jeu pour transmettre un message ou une question à la modération.
+          Utilise « Signaler » sur un profil ou dans un salon pour prévenir la modération. Tu peux aussi signaler un message ou une question.
           En cas d’abus, la modération peut retirer un contenu, couper le chat ou suspendre l’accès aux salons.
         </p>
         <p><a href="/regles-du-jeu">Consulter les règles du jeu</a></p>

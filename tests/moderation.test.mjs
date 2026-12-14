@@ -30,6 +30,9 @@ try{
  const target=sent.data.messages.find(m=>m.text==='Reported test message');assert.ok(target);
  assert.equal((await call(report,{kind:'message',room:'cinema',message:target.id,reason:'abuse',detail:'Test context'},a.cookie)).status,200);
  const reportId=sql.prepare('SELECT id FROM player_reports WHERE item_key=?').get(target.id).id;assert.equal(sql.prepare('SELECT target_player FROM player_reports WHERE id=?').get(reportId).target_player,player,'Freeze the full server-side target without exposing it');
+ const publicId=sql.prepare('SELECT slug FROM player_showcases WHERE player=?').get(player).slug;
+ assert.equal((await call(report,{kind:'player',room:'',player:publicId,reason:'name',detail:'Test'},a.cookie)).status,200);
+ const playerReportId=sql.prepare("SELECT id FROM player_reports WHERE kind='player'").get().id;
  const warning={action:'apply',reportId,kind:'warning',reason:'Respectez les autres joueurs.',requestId:crypto.randomUUID()};
  assert.equal((await decide(warning,'')).status,403);assert.equal((await decide(warning,cookie,'https://evil.local')).status,403);assert.equal((await decide({...warning,kind:'ban'})).status,400);assert.equal((await decide({...warning,reason:''})).status,400);
  assert.equal((await decide({...warning,target:reporter})).status,200);assert.equal(sql.prepare('SELECT player FROM moderation_actions WHERE id=?').get(warning.requestId).player,player,'A forged target cannot sanction the reporter');
@@ -55,5 +58,11 @@ try{
  const legacy='e'.repeat(64);sql.prepare("INSERT INTO player_reports(id,reporter,kind,room,item_key,reason,detail,context,created_at,status) VALUES(?,?,'message','cinema','legacy','spam','',?,?,'open')").run(legacy,reporter,JSON.stringify({player:player.slice(0,8),name:'Target',text:'Old target',at:now}),now);
  const old={...warning,reportId:legacy,requestId:crypto.randomUUID()};assert.equal((await decide(old)).status,200);const collision=player.slice(0,8)+'-'+crypto.randomUUID().slice(9);sql.prepare('INSERT INTO friend_profiles(player,code,name,avatar,seen) VALUES(?,?,?,?,?)').run(collision,'C'.repeat(16),'Same prefix','{}',now);assert.equal((await decide({...old,requestId:crypto.randomUUID()})).status,409,'Ambiguous old identity must never be sanctioned');assert.equal((await decide({...warning,requestId:crypto.randomUUID()})).status,200,'Frozen new identity remains authoritative');
  const question='d'.repeat(64);sql.prepare("INSERT INTO player_reports(id,reporter,kind,room,item_key,reason,detail,context,created_at,status) VALUES(?,?,'question','cinema','1','error','','{}',?,'open')").run(question,reporter,now);assert.equal((await decide({...warning,reportId:question,requestId:crypto.randomUUID()})).status,400);
+ // Only a server-frozen UUID authorizes a decision on a player report, even after a rename and prefix collision.
+ const profileWarning={...warning,reportId:playerReportId,requestId:crypto.randomUUID(),target:reporter};
+ assert.equal((await decide(profileWarning)).status,200);
+ assert.equal(sql.prepare('SELECT player FROM moderation_actions WHERE id=?').get(profileWarning.requestId).player,player);
+ sql.prepare('UPDATE player_reports SET target_player=NULL WHERE id=?').run(playerReportId);
+ assert.equal((await decide({...profileWarning,requestId:crypto.randomUUID()})).status,409);
  console.log('Passed moderation: authenticated decisions, fixed target, warning delivery/reading, no identity leaks, retry idempotence, chat/emote/private-message enforcement, hidden-guess bypass protection, scoring preserved, rename and account-device continuity, expiry, suspension across rooms, revocation, history and safe legacy resolution.');
 }finally{Date.now=oldNow;delete globalThis.moderationEnv;sql.close();}

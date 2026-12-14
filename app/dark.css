@@ -160,13 +160,12 @@ body.textile-ui .appearance-settings button[aria-pressed=true] {
       background:var(--night-panel);color:var(--night-text);border-color:var(--night-line);
       outline-color:var(--night-line);box-shadow:0 8px 26px #03090933;
     }
-    & .daily-dialog .daily-dialog-heading {background:#2c2739;border-color:#5b506b}
     & .daily-dialog .daily-dialog-category {color:var(--night-lilac)}
     & .daily-dialog :is(h2,h3,summary,.daily-masked,.daily-podium-name strong,.daily-hints strong,.daily-top-heading,.daily-ranking li,.daily-stopwatch strong) {
       color:var(--night-text);text-shadow:none;
     }
     & .daily-dialog :is(.daily-top-three p,.daily-podium-name small,.daily-hints,.daily-history,.daily-attribution,.daily-help,p,li small) {color:var(--night-muted)}
-    & .daily-dialog :is(.daily-stopwatch,.daily-hints > div,.daily-history li,.daily-ranking li.daily-first,.daily-top-three ol > li[data-empty]) {
+    & .daily-dialog :is(.daily-stopwatch,.daily-hints > p,.daily-history li,.daily-ranking li.daily-first,.daily-top-three ol > li[data-empty]) {
       background:var(--night-card);color:var(--night-text);border-color:var(--night-line);
     }
     & .daily-dialog :is(.daily-success,.daily-success strong,.daily-stopwatch.stopped) {

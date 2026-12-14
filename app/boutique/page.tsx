@@ -7,7 +7,7 @@ import ProfileEditor from '../components/ProfileEditor';
 import SiteHeader from '../components/SiteHeader';
 import FriendsPanel from '../components/FriendsPanel';
 import PrivateMessenger from '../components/PrivateMessenger';
-import useFriends from '../hooks/useFriends';
+import useFriends,{FriendsContext} from '../hooks/useFriends';
 import {DEFAULT_AVATAR,PROFILE_KEY,type Profile} from '../../lib/profile';
 import type {Wallet} from '../../lib/cosmetics';
 
@@ -36,7 +36,7 @@ export default function Boutique(){
   if(!account.connected)try{localStorage.setItem(PROFILE_KEY,JSON.stringify(p));}catch{throw Error('Sauvegarde bloquée par le navigateur.');}
   setEditing(false);
  }
- return <>
+ return <FriendsContext.Provider value={friends}>
   <SiteHeader actions={<button type="button" className="site-action" aria-label="Vestiaire" title="Vestiaire" disabled={!account.ready} onClick={()=>openWardrobe()}><Shirt size={18} aria-hidden="true"/><span>Vestiaire</span></button>}
    menu={<button type="button" onClick={()=>setFriendsOpen(true)}><UsersRound size={18} aria-hidden="true"/>Amis</button>}/>
   <main className="yarn-boutique">
@@ -46,5 +46,5 @@ export default function Boutique(){
   <PrivateMessenger controller={friends} profile={profile} open={privateOpen} onOpen={setPrivateOpen} selectedCode={privatePeer} onSelect={setPrivatePeer} onFriends={()=>setFriendsOpen(true)} onProfile={()=>openWardrobe()}/>
   {friendsOpen&&<FriendsPanel onChat={openPrivate} controller={friends} profile={profile} currentRoom="" onClose={()=>setFriendsOpen(false)} onProfile={()=>openWardrobe()} onJoin={id=>{window.location.assign('/?room='+id);}}/>}
   {editing&&<ProfileEditor accountRevision={account.connected?account.revision:undefined} initial={profile} initialItem={fittingItem} onSave={save} onCancel={()=>setEditing(false)} inRoom={false}/>}
- </>;
+ </FriendsContext.Provider>;
 }
