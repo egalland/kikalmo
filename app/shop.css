@@ -265,3 +265,21 @@ body.textile-ui .cosmetic-shop .shop-card button:focus-visible {outline:3px soli
  .cosmetic-shop .shop-tools .shop-currency-choice {padding-inline:4px;gap:3px}
  .cosmetic-shop .shop-item small {font-size:.8rem}
 }
+
+.cosmetic-shop .shop-ownership {
+ grid-column:1/-1;display:grid;grid-template-columns:auto auto auto;
+ justify-self:start;max-width:100%;padding:3px;gap:2px;
+ border:1px solid var(--site-line);border-radius:14px;background:var(--site-paper);
+}
+body.textile-ui .cosmetic-shop .shop-ownership button {
+ min-width:0;min-height:40px;padding:5px clamp(4px,2cqw,16px);
+ font:700 .9rem/1.15 var(--site-heading);color:var(--site-ink);
+ border:0;border-radius:10px;background:transparent;box-shadow:none;cursor:pointer;
+}
+body.textile-ui .cosmetic-shop .shop-ownership button[aria-pressed=true] {
+ background:var(--night-accent,#284d3d);color:var(--night-ink,#fffdf4);
+}
+body.textile-ui .cosmetic-shop .shop-ownership button:focus-visible {outline:3px solid #9876bd;outline-offset:1px}
+@container shop (max-width:640px) {
+ .cosmetic-shop .shop-ownership {justify-self:stretch}
+}

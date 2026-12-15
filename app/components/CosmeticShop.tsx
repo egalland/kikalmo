@@ -30,6 +30,7 @@ function inCategory(id:number,category:Rayon){
 
 export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId,visible=true,embedded=false}:ShopProps){
  const [category,setCategory]=useState<Rayon>('all'),[currencies,setCurrencies]=useState<Currency[]>(['room','daily']);
+ const [ownership,setOwnership]=useState<'all'|'owned'|'missing'>('all');
  const [preview,setPreview]=useState(availableItem(ANONYMOUS_MASK_ID)?ANONYMOUS_MASK_ID:availableItem(39)?39:25);
  const [busy,setBusy]=useState<number|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[now,setNow]=useState(Date.now());
  const [query,setQuery]=useState(''),[replay,setReplay]=useState(0),[giftOpen,setGiftOpen]=useState(false);
@@ -52,7 +53,7 @@ export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId
   const item=COSMETICS.find(c=>c.id===focusId);
   if(!visible||!item||!availableItem(item.id))return;
   setCategory(ULTIMATE_IDS.includes(item.id)?'ultimate':CHRISTMAS_IDS.includes(item.id)?'christmas':halloweenItem(item.id)?'seasonal':shopCategory(item.id)??'all');
-  setQuery('');setCurrencies(['room','daily']);setPreview(item.id);
+  setQuery('');setOwnership('all');setCurrencies(['room','daily']);setPreview(item.id);
  },[focusId,visible]);
  if(!visible)return null;
 
@@ -60,7 +61,9 @@ export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId
  const shelves=categories.filter(c=>(c.key!=='seasonal'||halloween)&&(c.key!=='christmas'||christmas));
  const shelf=shelves.some(c=>c.key===category)?category:'all';
  const words=normalize(query).split(' ').filter(Boolean);
+ const acquiredIds=new Set(wallet?.owned);
  const items=catalogue(wallet).filter(item=>{
+  if(ownership!=='all'&&(!wallet||acquiredIds.has(item.id)!==(ownership==='owned')))return false;
   if(!currencies.includes(item.currency)||!inCategory(item.id,shelf))return false;
   if(item.mode!=='coupon'&&!availableItem(item.id,now))return false;
   if(!words.length)return true;
@@ -73,6 +76,7 @@ export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId
  const missing=featured&&wallet?Math.max(0,featured.price-wallet[featured.currency]):0;
  function browse(key:Rayon,id?:number){
   setCategory(key);setQuery('');setPreview(id??-1);setNotice('');setError('');
+  if(id!==undefined)setOwnership('all');
   if(!currencies.length||id!==undefined)setCurrencies(['room','daily']);
  }
  function toggleCurrency(c:Currency){
@@ -144,6 +148,12 @@ export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId
      <CurrencyIcon currency={c}/><span className="sr-only">{CURRENCY_LABELS[c]}</span>
     </label>)}
    </fieldset>
+   <div role="group" aria-label="Possession des articles" className="shop-ownership">
+    {([['all','Tous'],['owned','Obtenus'],['missing','Non obtenus']] as const).map(([key,label])=>
+     <button type="button" key={key} aria-pressed={ownership===key} disabled={!wallet&&key!=='all'}
+      onClick={()=>{setOwnership(key);setError('');setNotice('');}}>{label}</button>
+    )}
+   </div>
   </div>
 
   {featured&&<div ref={featureRef} tabIndex={-1} role="region" aria-label="Fiche de l’article"
@@ -177,7 +187,7 @@ export default function CosmeticShop({avatar,wallet,onWallet,onCharacter,focusId
   {notice&&<p className="shop-notice" role="status">{notice}</p>}
   {!items.length&&<div className="empty-shelf">
    <p role="status">{!currencies.length?'Choisis une monnaie.':'Aucun article trouvé.'}</p>
-   <button type="button" onClick={()=>{browse('all');setCurrencies(['room','daily']);}}>Tout voir</button>
+   <button type="button" onClick={()=>{browse('all');setOwnership('all');setCurrencies(['room','daily']);}}>Tout voir</button>
   </div>}
   <div className="shop-catalog">{items.map(item=>{
    const acquired=wallet?.owned.includes(item.id);
