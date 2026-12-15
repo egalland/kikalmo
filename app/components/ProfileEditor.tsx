@@ -56,7 +56,14 @@ const badgeUnlocks=new Map<number,{label:string;goal:string}>(BADGE_COSTUMES.map
  const goal=badge.levels[costume.tier-1].toLocaleString('fr-FR')+' '+rewardUnits[costume.badge];
  return [costume.id,{label,goal}];
 }));
-function chooseBase(a:AvatarData,key:PartKey,index:number){const next={...a,[key]:index};if(key==='hair')delete next.premiumHair;if(key==='eyes')delete next.premiumEyes;if(key==='shape')delete next.premiumFace;if(key==='accessory')delete next.facewear;return next;}
+const premiumSlots:Partial<Record<PartKey,ShopSlot>>={
+ hair:'premiumHair',eyes:'premiumEyes',shape:'premiumFace',accessory:'facewear',
+};
+function chooseBase(a:AvatarData,key:PartKey,index:number){
+ const next={...a,[key]:index},slot=premiumSlots[key];
+ if(slot)delete next[slot];
+ return next;
+}
 function itemCategory(id?:number){
  const slot=id&&shopSlot(id);
  return slot?slotCategory[slot]:null;
@@ -131,12 +138,32 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
  const shown=matches.filter(piece=>ownershipFilter==='all'||piece.owned===(ownershipFilter==='owned'));
  const groupPart=PARTS.find(part=>part.key===category);
  const remove=removeLabels[category];
- function moveCostume(direction:number){
-  if(!costumes.length)return;
-  const ids:(number|undefined)[]=[undefined,...costumes.map(item=>item.id)];
-  const current=Math.max(0,ids.indexOf(avatar.costume));
-  const next=ids[(current+direction+ids.length)%ids.length];
-  setAvatar(a=>next===undefined?removeItem(a,'costume'):equipItem(a,next));
+ function isSelected(piece:Piece){
+  if(piece.kind==='color')return avatar.color===piece.color;
+  if(piece.kind==='item')return avatar[shopSlot(piece.item.id)!]===piece.item.id;
+  const slot=premiumSlots[piece.part];
+  return avatar[piece.part]===piece.index&&(!slot||!avatar[slot]);
+ }
+ function tryPiece(piece:Piece){
+  if(piece.kind==='color')return {...avatar,color:piece.color};
+  if(piece.kind==='part')return chooseBase(avatar,piece.part,piece.index);
+  return equipItem(avatar,piece.item.id);
+ }
+ // Accessoires already include a base “Sans accessoire” option.
+ const removable=remove&&remove.slot!=='facewear'?remove:null;
+ const cycle=searching?[]:shown.filter(piece=>piece.owned);
+ const current=cycle.findIndex(isSelected);
+ const canCycle=cycle.length>0&&(!!removable||cycle.length>1||current<0);
+ const caption=searching||category==='favorites'?costumeName:
+  cycle[current]?.name??pieces.find(piece=>piece.category===category&&isSelected(piece))?.name??
+  (category==='color'?avatar.color:removable?.label??categories[category]);
+ const previousLabel=category==='costume'?'Costume précédent':'Précédent · '+categories[category];
+ const nextLabel=category==='costume'?'Costume suivant':'Suivant · '+categories[category];
+ function movePiece(direction:-1|1){
+  if(!canCycle)return;
+  const next=current<0?(direction===1?0:cycle.length-1):current+direction;
+  if(removable&&(next<0||next===cycle.length))setAvatar(removeItem(avatar,removable.slot));
+  else setAvatar(tryPiece(cycle[(next+cycle.length)%cycle.length]));
   setFeedback('');
  }
  function changeCategory(value:Category|null){
@@ -147,26 +174,24 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
   setAvatar(choice);setFeedback(label);
  }
  function renderPiece(piece:Piece){
+  const selected=isSelected(piece),choice=tryPiece(piece);
   if(piece.kind==='color'){
-   const selected=avatar.color===piece.color;
-   return <button type="button" className={'cabine-swatch'+(selected?' selected':'')} key={piece.color} aria-label={piece.name} aria-pressed={selected} onClick={()=>wear({...avatar,color:piece.color},piece.name)}>
+   return <button type="button" className={'cabine-swatch'+(selected?' selected':'')} key={piece.color} aria-label={piece.name} aria-pressed={selected} onClick={()=>wear(choice,piece.name)}>
     <i aria-hidden="true" style={{backgroundColor:piece.color}}>{selected&&<Check size={15}/>}</i><strong>{piece.name}</strong>
    </button>;
   }
   if(piece.kind==='part'){
-   const {part,index,name}=piece,choice=chooseBase(avatar,part,index);
-   const selected=avatar[part]===index&&choice.premiumFace===avatar.premiumFace&&choice.premiumHair===avatar.premiumHair&&choice.premiumEyes===avatar.premiumEyes&&choice.facewear===avatar.facewear;
+   const {part,index,name}=piece;
    return <button type="button" key={part+'-'+index} className={selected?'selected':''} aria-label={name} aria-pressed={selected} title={name} onClick={()=>wear(choice,name)}>
     <Avatar value={thumbnail(choice,part)} animated={false} effectsMotion/><strong>{name}</strong>{selected&&<small><Check size={12}/> Équipé</small>}
    </button>;
   }
-  const {item,owned:isOwned}=piece,slot=shopSlot(item.id)!;
-  const selected=avatar[slot]===item.id,available=item.mode!=='coupon'&&availableItem(item.id),season=itemSeason(item.id);
+  const {item,owned:isOwned}=piece;
+  const available=item.mode!=='coupon'&&availableItem(item.id),season=itemSeason(item.id);
   const startsAt=season&&'startsAt' in season?season.startsAt:undefined;
   const future=startsAt!==undefined&&Date.now()<startsAt;
   const badge=badgeUnlocks.get(item.id);
   const unavailableLabel=badge?badge.label+' · '+badge.goal:item.mode==='coupon'?item.message:future?'À venir · '+new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',timeZone:'Europe/Paris'}).format(startsAt!):item.id===94?'Chaque 5 novembre · heure de Paris':'Hors saison';
-  const choice=equipItem(avatar,item.id);
   return <button type="button" key={item.id} disabled={!isOwned&&!available} className={(selected?'selected ':'')+(!isOwned?'locked':'')} aria-pressed={selected} aria-label={item.name+(isOwned?' : équiper':available?' : ouvrir la boutique pour déverrouiller':' : verrouillé · '+unavailableLabel)} onClick={()=>{
    if(isOwned)wear(choice,item.name);
    else if(available)openShop(item.id);
@@ -215,12 +240,12 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
        <aside className="profile-preview cabine-preview" aria-label="Aperçu de la tenue">
         <div className="cabine-stage">
          <div className="avatar-stage"><Avatar value={avatar} label="Aperçu de ton personnage"/></div>
-         <div className="cabine-cycle" role="group" aria-label="Parcourir mes costumes">
-          <button type="button" aria-label="Costume précédent" title="Costume précédent" disabled={!costumes.length} onClick={()=>moveCostume(-1)}><ChevronLeft size={20}/></button>
-          <button type="button" aria-label="Costume suivant" title="Costume suivant" disabled={!costumes.length} onClick={()=>moveCostume(1)}><ChevronRight size={20}/></button>
+         <div className="cabine-cycle" role="group" aria-label={'Parcourir · '+categories[category]}>
+          <button type="button" aria-label={previousLabel} title={previousLabel} disabled={!canCycle} onClick={()=>movePiece(-1)}><ChevronLeft size={20}/></button>
+          <button type="button" aria-label={nextLabel} title={nextLabel} disabled={!canCycle} onClick={()=>movePiece(1)}><ChevronRight size={20}/></button>
          </div>
         </div>
-        <strong className="cabine-look" aria-live="polite">{costumeName}</strong>
+        <strong className="cabine-look" aria-live="polite">{caption}</strong>
         <div className="cabine-identity">
          {editingName?<div className="cabine-name-row">
           <input ref={nameInput} id="profile-name" aria-label="Pseudo" autoComplete="nickname" maxLength={20} value={name} placeholder="Pseudo" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();if(name.trim())setEditingName(false);}}}/>
@@ -229,7 +254,7 @@ export default function ProfileEditor({initial,legacyName='',onSave,onCancel,inR
          </div>:<button type="button" aria-label={'Modifier le pseudo de '+name} onClick={()=>{setEditingName(true);requestAnimationFrame(()=>nameInput.current?.focus());}}>{name}<Pencil size={14}/></button>}
         </div>
         <button type="button" className="shuffle-all cabine-shuffle" onClick={()=>{setAvatar(a=>randomAvatar(a));setFeedback('Traits mélangés');}}><Shuffle size={16}/><span>Mélanger les traits</span></button>
-        <div className="cabine-feedback" role="status">{feedback&&feedback!==costumeName?feedback:''}</div>
+        <div className="cabine-feedback" role="status">{feedback&&feedback!==caption?feedback:''}</div>
        </aside>
        <div className="profile-controls cabine-library">
         <div className="cabine-toolbar fitting-tools">

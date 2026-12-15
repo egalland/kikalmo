@@ -305,3 +305,52 @@ test('l’essayage depuis la boutique affiche directement la bonne catégorie', 
   assert.equal(ui.find(n=>n.props['aria-label']==='Catégorie').props.value,'hair');
   assert.equal((await ui.save()).profile.avatar.premiumHair,34);
 });
+
+test('les flèches du miroir suivent les yeux, y compris les modèles débloqués, sans changer de costume', async () => {
+ for (const inline of [false,true]) {
+  const avatar={...DEFAULT_AVATAR,costume:39};
+  const ui=wardrobe({inline,avatar,owned:[39,36]});
+  ui.click('Visage');
+  ui.select('Catégorie','eyes');
+  ui.click('Suivant · Yeux');
+  assert.deepEqual(ui.preview(),{...avatar,eyes:1});
+  assert.equal(text(ui.find(n=>n.props.className==='cabine-look')),'Malicieux');
+  ui.click('Précédent · Yeux');
+  ui.select('Possession','all');
+  ui.click('Précédent · Yeux');
+  assert.deepEqual(ui.preview(),{...avatar,premiumEyes:36});
+  ui.click('Suivant · Yeux');
+  assert.deepEqual(ui.preview(),avatar);
+  ui.select('Catégorie','nose');
+  ui.click('Suivant · Nez');
+  assert.deepEqual((await ui.save()).profile.avatar,{...avatar,nose:2});
+ }
+});
+
+test('la cabine conserve les filtres et ne parcourt que les pièces équipables',()=>{
+ const ui=wardrobe({owned:[39,1]});
+ ui.select('Catégorie','headwear');
+ ui.click('Suivant · Chapeaux et casques');
+ assert.equal(ui.preview().headwear,1);
+ ui.click('Suivant · Chapeaux et casques');
+ assert.equal(ui.preview().headwear,undefined);
+ ui.click('Matières');
+ ui.click('Suivant · Couleurs');
+ assert.equal(ui.preview().color,'#ff8eb2');
+ ui.select('Possession','unowned');
+ assert.ok(ui.button('Suivant · Couleurs').props.disabled);
+ ui.select('Possession','owned');
+ ui.search('yeux');
+ assert.ok(ui.button('Suivant · Couleurs').props.disabled);
+ ui.search('');
+ ui.click('Favoris');
+ assert.ok(ui.button('Suivant · Favoris').props.disabled);
+});
+
+test('sans costume, les flèches font défiler les vêtements de base',()=>{
+ const ui=wardrobe();
+ ui.click('Suivant · Vêtements');
+ assert.deepEqual(ui.preview(),{...DEFAULT_AVATAR,outfit:1});
+ ui.click('Précédent · Vêtements');
+ assert.deepEqual(ui.preview(),DEFAULT_AVATAR);
+});
