@@ -690,9 +690,26 @@ test('Noël recalcule les rangs, conserve les pièces et repaie chaque nouveau s
  await Promise.all([readShowcase(db,target,player),readShowcase(db,target,player)]);
  const view=await readShowcase(db,target,player);
  assert.deepEqual(view.badges.find(b=>b.id===id),{id,tier:5,value:23});
+ assert.ok((await wallet(db,player)).owned.includes(248));
  assert.equal(view.badgeDates[id].filter(Boolean).length,5);
  const rows=sql.prepare('SELECT id,delta FROM economy_ledger WHERE player=? AND id GLOB ? ORDER BY id').all(player,prefix+id+':*');
  assert.deepEqual(rows.map(row=>row.delta),[20,50,50,100,100,200,200,400,400]);
+});
+
+test('Le Père Noël impérial exige le nouveau Diamant et ne réattribue pas les pièces',async()=>{
+ const {sql,db}=database(),player=crypto.randomUUID(),now=Date.now();
+ const add=sql.prepare("INSERT INTO economy_ledger VALUES(?,?,'room',?,NULL,?)");
+ const prefix='badge:v1:'+player+':collection-noel:';
+ add.run(prefix+'5',player,400,now-2000);
+ add.run(prefix+'4:v2',player,200,now-1000);
+ assert.equal(await allowedCosmetic(db,player,248),undefined);
+ add.run(prefix+'5:v2',player,400,now);
+ for(const w of await Promise.all([wallet(db,player),wallet(db,player)])){
+  assert.deepEqual(w.owned,[248]);
+  assert.equal(w.room,1000);
+ }
+ assert.equal((await ownedAppearance(db,player,{costume:248})).costume,248);
+ assert.equal(sql.prepare('SELECT count(*) n FROM economy_ledger WHERE item=248').get().n,1);
 });
 
 test('Les missions sont atomiques, cumulables en solo, uniques et renouvelées le lundi à Paris',async()=>{

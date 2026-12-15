@@ -101,7 +101,7 @@ function instanceSeed(id:string){
 }
 export default function Avatar({value,className='',label,animated=true,effectsMotion=animated,previewAnimation=false,emotion,sizing='uniform'}:{value?:AvatarData;className?:string;label?:string;animated?:boolean;effectsMotion?:boolean;previewAnimation?:boolean;emotion?:string;sizing?:'uniform'|'standard'}){
  const a=cleanAvatar(value),id=useId(),root=useRef<SVGSVGElement>(null),[visible,setVisible]=useState(false),ultimate=!!a.costume&&ULTIMATE_SPRITE_IDS.includes(a.costume);
- const animatedCostume=ultimate||!!badgeCostumeSheet(a.costume);
+ const animatedCostume=a.costume===248||ultimate||!!badgeCostumeSheet(a.costume);
  useEffect(()=>{
   if(!animatedCostume||!root.current||typeof IntersectionObserver==='undefined')return;
   const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
@@ -217,6 +217,17 @@ export function PuppetArt({value,frame:pose,id,className='',label,expression='id
    </g>
    </>}
    <UltimateSprite costume={costume}/>
+   {costume.id===248&&effectsMotion&&<g className="imperial-jewels" aria-hidden="true" pointerEvents="none"
+    transform={'translate('+costume.x+' '+costume.y+') scale('+costume.scale+')'}>
+    {[[612,163,1],[816,881,.8],[458,201,.72],[606,925,1.14],[792,197,.8],[425,880,.7],[626,62,.7],[923,936,.65],[316,933,.7]].map(([x,y,size],i)=>
+     <g key={i} transform={'translate('+x+' '+y+') scale('+size+')'}>
+      <g className="imperial-glint" style={{animationDelay:-i*.71+'s'}}>
+       <circle r="35" fill="#fff3ac" opacity=".3"/>
+       <path fill="#fffdef" d="M0 -63 Q4 -7 45 0 Q4 7 0 63 Q-4 7 -45 0 Q-4 -7 0 -63Z"/>
+       <path fill="#fff7c0" d="M-23 -23 L0 -5 23 -23 5 0 23 23 0 5 -23 23 -5 0Z"/>
+      </g>
+     </g>)}
+   </g>}
    <BeardInfill costume={costume} id={id}/>
    {sprite&&<UltimateEffects id={id} costume={costume} pose={sprite}/>}
    {badgeSheet&&effectsMotion&&<BadgeCostumeEffects costume={costume} id={id}

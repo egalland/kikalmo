@@ -48,11 +48,11 @@ assert.equal((await api.POST(req('POST',{item:25}))).status,200);
 assert.equal(await allowedCosmetic(db,p,25),25,'New costumes use the same server-side ownership checks');
 assert.equal((await wallet(db,p)).room,beforeCostume.room,'Current catalogue prices must not trigger the historical progression rebate');
 now=priorDate;
-assert.equal(COSMETICS.length,203);
-assert.equal(new Set(COSMETICS.map(c=>c.id)).size,203);
+assert.equal(COSMETICS.length,204);
+assert.equal(new Set(COSMETICS.map(c=>c.id)).size,204);
 assert.equal(catalogue().length,188,'Calendar and badge costumes never enter the ordinary catalogue');
 const daily365Player=crypto.randomUUID();
-const badgeOutfits=[240,241,242,243,244,245,246,247];
+const badgeOutfits=[240,241,242,243,244,245,246,247,248];
 assert.deepEqual(catalogue(null,[]).filter(item=>badgeOutfits.includes(item.id)).map(item=>item.id),badgeOutfits);
 assert.ok(catalogue().every(item=>!badgeOutfits.includes(item.id)));
 for(const id of badgeOutfits){

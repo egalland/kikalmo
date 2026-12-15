@@ -217,8 +217,8 @@ function BadgeDetail({badge,progress,allProgress,avatar,dates,own,roomsSolved,ac
         </div>
         <BadgeReward {...badgeReward(badge,level)}/>
         {costumes.filter(costume=>costume.tier===level).map(costume=><div key={costume.id} className="badge-detail-costume">
-         <Avatar value={previewItem(avatar,costume.id)} animated={false}/>
-         <span><small>Costume</small><strong>{costume.name}</strong></span>
+         <Avatar value={previewItem(avatar,costume.id)} animated={false} effectsMotion={costume.id===248}/>
+         <span><small>{costume.id===248?'Costume ultime':'Costume'}</small><strong>{costume.name}</strong></span>
         </div>)}
        </li>;
       })}

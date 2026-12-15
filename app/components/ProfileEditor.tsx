@@ -47,6 +47,7 @@ function searchable(value:string) {
 }
 const colorNames:Record<string,string>={'#d8fc70':'Anis','#c8b9ff':'Lavande','#ffae92':'Pêche','#8fe1dd':'Menthe','#f8d779':'Miel','#ff8eb2':'Framboise','#80baff':'Ciel','#f2ede0':'Écru','#bfa1ff':'Violette','#b5dd9b':'Pistache'};
 const rewardUnits={
+ 'collection-noel':'paliers de Noël',
  'collection-ecussons':'écussons distincts',habitue:'parties de Kikalmo terminées',
  chasseur:'bonnes réponses dans Kikalmo','premiere-marche':'premières places au Mot du jour','oeuf-365':'mots du jour résolus',
 };

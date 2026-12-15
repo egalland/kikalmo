@@ -9,7 +9,7 @@ const compile=s=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ES2
 const giftsURI=uri(compile(readFileSync('lib/gifts.ts','utf8')).replace("'./cosmetics'",JSON.stringify(cosmeticsURI)));
 const authURI=uri(compile(readFileSync('lib/admin-auth.ts','utf8')));
 const {redeemGift,newCoupon,itemSettings,normalizedCode,catalogueSettings,ensureReservedGift,PRIVATE_FOX_GIFT}=await import(giftsURI);
-for(const id of [240,241,242,243,244,245,246,247]){
+for(const id of [240,241,242,243,244,245,246,247,248]){
  assert.throws(()=>newCoupon({label:'Cadeau',room:0,daily:0,skins:[id],maxUses:1}),/écusson/);
  assert.throws(()=>itemSettings({item:id,price:0,currency:'room',mode:'shop',message:''}),/écusson/);
 }

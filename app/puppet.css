@@ -63,3 +63,13 @@
  .part-options>button>.felt-avatar{max-width:52px;max-height:52px}
  .part-options>button>span:last-of-type{white-space:normal;overflow-wrap:anywhere;font-size:9px;line-height:13px;min-height:26px;display:grid;place-items:center}
 }
+
+.imperial-glint { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+ .imperial-glint {animation:imperial-shine 6.4s ease-in-out infinite;transform-origin:0 0}
+ @keyframes imperial-shine {
+  0%,12%,100% {opacity:0;transform:scale(.25) rotate(-12deg)}
+  5% {opacity:1;transform:scale(1) rotate(0deg)}
+  11% {opacity:0;transform:scale(.5) rotate(12deg)}
+ }
+}

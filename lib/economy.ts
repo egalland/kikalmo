@@ -37,7 +37,7 @@ export function progressionPriceAdjustment(db:D1Database,player:string){
  FROM economy_ledger WHERE player=? AND created_at<? AND item IN (${Object.keys(prices).join(',')})
  AND id='purchase:'||player||':'||item AND -delta>(CASE item ${cases} END)`).bind(Date.now(),player,PROGRESSION_REBATE_BEFORE);
 }
-const costumeGrants=JSON.stringify(BADGE_COSTUMES.map(({id,badge,tier})=>({id,award:badge+':'+tier})));
+const costumeGrants=JSON.stringify(BADGE_COSTUMES.map(({id,badge,tier})=>({id,award:badge+':'+tier+(badge==='collection-noel'?':v2':'')})));
 export function grantBadgeCostumes(db:D1Database,player:string) {
  return db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
   SELECT 'badge-costume:'||award.id||':'||json_extract(reward.value,'$.id'),

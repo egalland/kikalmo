@@ -138,7 +138,7 @@ test('la cabine conserve les droits de la collection, les dates saisonnières et
   assert.ok(ui.cards().every(n => n.props.className.includes('locked')));
 
   const rewards = BADGE_COSTUMES.filter(costume => costume.badge !== 'oeuf-365');
-  assert.equal(rewards.length, 8);
+  assert.equal(rewards.length, 9);
   for (const reward of rewards) {
     const node = ui.card(reward.name);
     assert.equal(node.props.disabled, true);
@@ -148,6 +148,7 @@ test('la cabine conserve les droits de la collection, les dates saisonnières et
     ['Le Peinard des salons', '500 parties de Kikalmo terminées'],
     ['Le Pisteur de voyelles', '2\u202f000 bonnes réponses dans Kikalmo'],
     ['Le Triomphateur', '50 premières places au Mot du jour'],
+    ['Père Noël impérial', '23 paliers de Noël'],
   ]) {
     const node = ui.card(name);
     assert.ok(node.props['aria-label'].includes('Diamant · ' + goal));

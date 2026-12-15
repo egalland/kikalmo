@@ -19,6 +19,7 @@ export const BADGE_COSTUMES=[
  {id:245,name:'Le Peinard des salons',kind:'costume',asset:'lounge-slacker',color:'#8c7155',currency:'room',price:0,badge:'habitue',tier:5},
  {id:246,name:'Le Pisteur de voyelles',kind:'costume',asset:'vowel-tracker',color:'#945b2b',currency:'room',price:0,badge:'chasseur',tier:5},
  {id:247,name:'Le Triomphateur',kind:'costume',asset:'laureate',color:'#894f66',currency:'daily',price:0,badge:'premiere-marche',tier:5},
+ {id:248,name:'Père Noël impérial',kind:'costume',asset:'imperial',color:'#a31935',currency:'room',price:0,badge:'collection-noel',tier:5},
 ] as const;
 export const isBadgeCostume=(id:number)=>BADGE_COSTUMES.some(costume=>costume.id===id);
 export const isDaily365Costume=(id:number)=>DAILY_365_COSTUMES.some(costume=>costume.id===id);
@@ -237,7 +238,7 @@ export const COSMETICS=[
 ] as const;
 export type Wallet={room:number;daily:number;owned:number[];serverNow?:number;catalogue?:CatalogueSettings;accountConnected?:boolean};
 
-export const ULTIMATE_IDS:number[]=[90,91,92,93,162,163,164,165,233,234];
+export const ULTIMATE_IDS:number[]=[90,91,92,93,162,163,164,165,233,234,248];
 export const COSMETIC_DETAILS:Record<number,{title:string;description:string;effect?:string;hideEffort?:boolean}>={
  120:{"title":"Les voyageurs du firmament","description":"Cape ivoire matelassée, fermoir de bronze et petite lame turquoise au côté."},
  121:{"title":"Les voyageurs du firmament","description":"Grande cape noire plissée, armure de graphite et coutures rubis."},
