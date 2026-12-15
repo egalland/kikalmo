@@ -15,6 +15,23 @@ type Leader={profileId?:string;rank:number;name:string;avatar:AvatarData;tries:n
 type Daily={day:string;page:number;total:number;champion:Leader|null;podium:Leader[];theme:string;category:string;masked?:string;serverNow:number;startedAt:number|null;solvedAt:number|null;elapsedMs:number;score:number|null;attribution?:string;hints:string[];tries:number;errors:number;solved:boolean;answer?:string;source?:string;rank?:number;guesses:{text:string;result:string}[];leaders:Leader[]};
 const plural=(n:number)=>`${n} essai${n>1?'s':''}`;
 
+export function dailyShareText(data:Pick<Daily,'day'|'elapsedMs'|'rank'|'tries'>){
+ const date=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}).format(new Date(data.day+'T12:00:00Z'));
+ return ['🧶 Kikalmo · Mot du jour · '+date,
+  '🟧'.repeat(Math.min(8,Math.max(0,data.tries-1)))+(data.tries>9?'…':'')+'🟩',
+  dailyFinalDuration(data.elapsedMs)+' · '+plural(data.tries)+(data.rank?' · N° '+data.rank+' actuellement':''),
+  'Tu peux faire mieux ? https://kikalmo.fr/mot-du-jour'].join('\n');
+}
+function DailyShare({data}:{data:Daily}){
+ const [status,setStatus]=useState(''),text=dailyShareText(data);
+ async function share(){
+  if(navigator.share)try{await navigator.share({text});return;}catch(e){if((e as Error).name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text);setStatus('Copié !');}
+  catch{setStatus('manual');}
+ }
+ return <div className="daily-share"><button type="button" onClick={share}>{status==='Copié !'?status:'Partager mon résultat'}</button>
+ {status==='manual'&&<textarea readOnly aria-label="Résultat à copier" onFocus={e=>e.currentTarget.select()} value={text}/>}</div>;
+}
 const podiumPrizes = [5,3,2];
 
 function DailyPodium({data,compact=false,inline=false}:{data:Daily|null;compact?:boolean;inline?:boolean}){
@@ -108,6 +125,7 @@ export default function DailyWord({profile,onProfile}:{profile:Profile|null;onPr
         {data.attribution&&<p className="daily-attribution">{data.attribution}</p>}
         {data.source&&<a href={data.source} target="_blank" rel="noreferrer" className="image-credit">Source</a>}
         <span>{data.rank&&<>N° {data.rank} · </>}{plural(data.tries)} · score {data.score}</span>
+        <DailyShare key={data.day} data={data}/>
        </div>:<>
         <div className="daily-masked" aria-label="Phrase à trouver" onPointerDown={()=>field.current?.focus({preventScroll:true})}>{data.masked}</div>
         {!profile?chooseName:<form onSubmit={e=>{e.preventDefault();void post('answer')}} className="daily-form">

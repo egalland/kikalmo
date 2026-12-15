@@ -37,7 +37,7 @@ export const CHRISTMAS_BADGES=[
 ] as const;
 export const christmasCollectionSources=['noel','quiz-noel','avent','vestiaire-noel'] as const;
 const christmasCollectionBadge={id:'collection-noel',title:'Collection de Noël 2026',category:'Événements',
- icon:'gifts',goal:'Réunis les quatre écussons de Noël pour décrocher le Diamant. Le Bronze suffit pour chacun.',levels:[1,2,3,4]} as const;
+ icon:'gifts',goal:'Chaque palier de Noël compte, y compris les quatre premiers de cette collection. Pour le Diamant, complète les quatre écussons.',levels:[1,4,9,15,23]} as const;
 const overallCollectionBadge={id:'collection-ecussons',title:'Collectionneur d’écussons',category:'Collection',
  icon:'trophy',goal:'Obtiens 5 écussons différents pour débloquer le Bronze. Collectionneur compte alors dans ton total. À 40 écussons différents, le Diamant porte ton total à 41. Ensuite, chaque nouvel écusson ou palier ajoute 1 au compteur.',levels:[5,10,20,30,40]} as const;
 
@@ -56,6 +56,7 @@ const individualBadges = [
  {id:'premiere-marche', title:'Première marche', category:'Mot du jour', icon:'crown', goal:'Premières places au classement final', levels:[1,3,10,25,50]},
  {id:'oeuf-365', title:'Il est où mon œuf ?', category:'Mot du jour', icon:'egg', goal:'Résous 365 mots du jour différents, à ton rythme.', levels:[365]},
  ...CHRISTMAS_BADGES,
+ {id:'missions', title:'Au fil des quêtes', category:'Collection', icon:'compass', goal:'Missions hebdomadaires terminées', levels:[1,5,15,30,60]},
  {id:'vestiaire-noel',title:'Vestiaire de Noël',category:'Événements',icon:'costume',goal:'Costumes de Noël distincts achetés en boutique avec des pièces ou des étoiles de laine.',levels:[1,2,4,6,9]},
  {id:'grand-vestiaire',title:'Grand vestiaire',category:'Collection',icon:'wardrobe',
   goal:'Débloque des cosmétiques différents pour ton personnage. Achats, cadeaux et récompenses comptent chacun une seule fois par article.',levels:[5,15,35,70,120]},
@@ -72,7 +73,7 @@ export type Badge = typeof BADGES[number];
 // The fourth Christmas milestone used to pay Platinum. Its receipt stays valid
 // as proof of completion. The four active milestones now pay tiers 1, 2, 3 and 5.
 export function badgeTierAt(badge:Badge,step:number){
- return badge.id==='collection-noel'&&step===christmasCollectionSources.length?5:step;
+ return step;
 }
 
 export type BadgeProgress = {id:BadgeId; value:number; tier:number};
@@ -100,8 +101,14 @@ export function badgeProgress(values:Partial<Record<BadgeId,number>>, credited:R
    : (values[badge.id]??0)+(thematic.get(badge.id)??0);
   return progressFor(badge,value);
  });
- const seasonalCount=progress.filter(({id,tier})=>tier>0&&christmasCollectionSources.some(source=>source===id)).length;
- progress.push(progressFor(christmasCollectionBadge,seasonalCount));
+ let points=progress.filter(({id})=>christmasCollectionSources.some(source=>source===id)).reduce((sum,b)=>sum+b.tier,0);
+ // Count each lower tier only after independently reaching its threshold.
+ let christmasTier=0;
+ for(const threshold of christmasCollectionBadge.levels){
+  if(points<threshold)break;
+  if(++christmasTier<christmasCollectionBadge.levels.length)points++;
+ }
+ progress.push({id:'collection-noel',tier:christmasTier,value:points});
  // Bronze requires five other badges. Once unlocked, Collectionneur itself counts once.
  const others=progress.filter(({tier})=>tier>0).length;
  const unlocked=others>=overallCollectionBadge.levels[0]||(credited.get(overallCollectionBadge.id)??0)>0;

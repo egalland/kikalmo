@@ -1,7 +1,7 @@
 import {ipWindowLimit,rateLimitResponse,readJsonObject} from '../../../lib/request-guards';
 import {playerModeration,moderationError} from '../../../lib/moderation';
 import {resolvePlayer,accountSession} from '../../../lib/account-identity';
-import {ownedAppearance,coinPrizeStatement} from '../../../lib/economy';
+import {ownedAppearance,coinPrizeStatement,weeklyMissions,missionStatements} from '../../../lib/economy';
 import {cleanAvatar} from '../../../lib/profile';
 import {env} from 'cloudflare:workers';
 import {fresh,begin,advance,depart,submit,voteSkip,hasSkipMajority,communicate,view,roomCoinAwards,personalRecap,restoreMatchPlayer,type CoinAward,type State} from '../../../lib/game';
@@ -41,6 +41,8 @@ const step=(fn:()=>void)=>{
  }
 };
 step(()=>{s=advance(s,now);});let p=s.players.find(x=>x.id===token);let result='';if(b.action==='join'){if(!p){if(s.players.length>=30)return json({error:'Salon complet (30 joueurs).'},409);const saved=s.vacancy?.players.find(x=>x.id===token);p=saved?{...saved,tracking:undefined,name:b.name.trim(),avatar:cleanAvatar(b.avatar??saved.avatar),seen:now}:{id:token!,name:b.name.trim(),avatar:cleanAvatar(b.avatar),score:0,seen:now,solved:false,gain:0,tries:0};restoreMatchPlayer(s,p);s.players.push(p);await c.attach(p,s,b.invited===true,allowed);if(saved?.tracking&&p.tracking)p.tracking.streak=saved.tracking.streak;if(!saved&&s.game&&s.phase!=='podium'&&s.phase!=='empty'){c.emit('match_participation',s,p);if(s.phase==='guess')c.emit('round_participation',s,p);}}else{p.seen=now;p.name=b.name.trim();p.avatar=cleanAvatar(b.avatar??p.avatar);}step(()=>{if(s.phase==='empty')begin(s,b.room,now,christmas);else s=advance(s,now);});}else if(b.action==='leave'){step(()=>{s=advance(depart(s,token!,now),now);});}else if(!p){return json({error:'Tu as quitté le salon après une période d’inactivité. Rejoins-le à nouveau.',expired:true},409);}else{p.seen=now;if(b.action==='profile'){p.name=b.name.trim();p.avatar=cleanAvatar(b.avatar);}if(s.phase==='podium'&&now>=s.deadline)step(()=>{begin(s,b.room,now,christmas);});if(['chat','emote'].includes(b.action)){if(b.game!==s.game||b.round!==s.round)return json({error:'La manche a changé. Réessaie.'},409);result=communicate(s,token!,String(b.message||'').slice(0,200),now,b.action==='emote');}if(b.action==='skip'){if(b.game!==s.game||b.round!==s.round||s.phase!=='podium')return json({error:'Cette attente est déjà terminée.'},409);step(()=>{result=voteSkip(s,token!,now);});}if(b.action==='answer'){if(b.game!==s.game||b.round!==s.round)return json({error:'Cette manche est déjà terminée.'},409);step(()=>{const previous=s.messages?.at(-1)?.id;result=submit(s,token!,String(b.answer||'').slice(0,b.room.startsWith('quiz-')?2000:200),now);const message=s.messages?.at(-1);if(moderation.mutedUntil&&message?.id!==previous&&message?.kind==='guess')message.moderationHidden=true;});}c.action(b.action,result,s,p,b.message);step(()=>{s=advance(s,now);});}step(()=>{if(hasSkipMajority(s,now))begin(s,b.room,now,christmas);});const present=s.players.find(x=>x.id===token);if(present)c.pulse(present,s);s.telemetryCommit=nonce;const writes=[env.DB!.prepare('UPDATE rooms SET state=?,revision=revision+1 WHERE id=? AND revision=?').bind(JSON.stringify(s),b.room,row.revision),...telemetryStatements(env.DB!,c,s,row.revision+1,nonce,token!,oldSeen),...history,...prizes.map(prize=>coinPrizeStatement(env.DB!,prize,b.room,row.revision+1,nonce))];
+const earn=b.action==='answer'&&result==='correct',missionIndex=writes.length;
+if(earn)writes.push(...missionStatements(env.DB!,token!,b.room,now,row.revision+1,nonce));
 if(present&&(b.action==='join'||b.action==='profile')){
  writes.push(env.DB!.prepare(`INSERT INTO player_showcases(player,slug,visibility,history,name,avatar)
   SELECT ?,lower(hex(randomblob(16))),'public',1,?,?
@@ -49,6 +51,9 @@ if(present&&(b.action==='join'||b.action==='profile')){
   WHERE name<>excluded.name OR avatar<>excluded.avatar`)
   .bind(present.id,present.name,JSON.stringify(present.avatar),b.room,row.revision+1,nonce));
 }
-const [updated]=await env.DB!.batch(writes);if(updated.meta.changes){if(c.events.length)await operational(env.DB!,'response_ms',Date.now()-requestStarted,b.action);return json({...view(s,token!,now,blocked),moderation,result,roomCoinsEarned:prizes.filter(prize=>prize.player===token).reduce((total,prize)=>total+prize.amount,0),revision:row.revision+1},200,newToken?token:undefined);}}
+const batch=await env.DB!.batch(writes);if(batch[0].meta.changes){
+ const missions=earn?weeklyMissions(now,batch[missionIndex].results?.[0] as Parameters<typeof weeklyMissions>[1]):undefined;
+ const credits=earn?batch[missionIndex+1].results?.map(row=>String((row as {id:string}).id).split(':').at(-1)):undefined;
+ if(c.events.length)await operational(env.DB!,'response_ms',Date.now()-requestStarted,b.action);return json({...view(s,token!,now,blocked),moderation,result,missions,credits,roomCoinsEarned:prizes.filter(prize=>prize.player===token).reduce((total,prize)=>total+prize.amount,0),revision:row.revision+1},200,newToken?token:undefined);}}
 await operational(env.DB!,'cas_exhausted');return json({error:'Le salon est occupé, réessaie.'},503);
 }catch{await operational(env.DB!,'api_error');return json({error:'Connexion interrompue. Réessaie dans un instant.'},503);}}

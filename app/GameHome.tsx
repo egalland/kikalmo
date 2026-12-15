@@ -1,5 +1,6 @@
 'use client';
 import LobbyMetadata from './components/LobbyMetadata';
+import WeeklyMissions from './components/WeeklyMissions';
 import LiveBadges from './components/LiveBadges';
 import useRoomProgress from './hooks/useRoomProgress';
 import QuizQuestion,{type QuizPrompt} from './components/QuizQuestion';
@@ -75,7 +76,11 @@ function reactionSound(emoji:string){
 function tone(own=true){if(!soundEnabled.current)return;try{const ac=audio.current||(audio.current=new AudioContext());ac.resume();(own?[523,659,784]:[659,880]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;g.gain.setValueAtTime(.035,ac.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.09+.22);o.start(ac.currentTime+i*.09);o.stop(ac.currentTime+i*.09+.23);});}catch{}}
 function answerCue(kind:AnswerCue){const ac=audio.current;if(ac)try{playAnswerCue(ac,kind,soundEnabled.current);}catch{}}
 function receive(d:Snapshot){if(d.revision<latest.current)return;latest.current=d.revision;const previous=snapshot.current;snapshot.current=d;const correct=(d.messages||[]).filter(m=>m.kind==='correct'),fresh=heardSolves.current?correct.filter(m=>!heardSolves.current!.has(m.id)):[];if(fresh.length)tone(fresh.some(m=>m.player==='me'));heardSolves.current=new Set(correct.map(m=>m.id));if(d.phase==='reveal'&&previous?.phase==='guess'&&previous.game===d.game&&previous.round===d.round&&!fresh.length)answerCue('reveal');const now=performance.now();countdown.current=synchronizeCountdown(countdown.current,d,now);setTick(now);receivedAt.current=now;for(const p of d.players){const reaction=p.reaction;if(reaction&&d.serverNow-reaction.at<4500&&heardEmotes.current.get(p.id)!==reaction.id){heardEmotes.current.set(p.id,reaction.id);if(p.id!=='me'||pendingEmotes.current===0)reactionSound(reaction.text);}}setS(d);setError('');const key=d.game+':'+d.round+':'+d.phase;if(key!==lastPhase.current){lastPhase.current=key;if(d.phase==='podium'){setVerdict(null);setFeedback('');if(window.matchMedia('(max-width: 900px)').matches&&document.activeElement===input.current)input.current?.blur();}if(d.phase==='guess'){setQuizVerdict(null);setAnswer('');setFeedback('');setVerdict(null);setArt(null);}}}
-async function call(action:string,r=active.current,extra:any={}){const res=await fetch('/api/game',{method:'POST',signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json'},body:JSON.stringify({room:r,action,...extra})});const d:any=await res.json();if(d.roomCoinsEarned>0)window.dispatchEvent(new Event('wallet-change'));if(d.moderation&&(r===active.current||action==='join'))moderation.receive(d.moderation);if(!res.ok){if(d.seasonClosed)history.replaceState(null,'',location.pathname);if((d.suspended||d.seasonClosed)&&r===active.current){active.current='';lastMessage.current='';countdown.current=null;setRoom('');setS(null);setError(d.error);void call('leave',r).catch(()=>{});}if(d.expired&&action!=='sync'&&r===active.current){active.current='';lastMessage.current='';countdown.current=null;setRoom('');setS(null);}throw Object.assign(Error(d.error||'Une erreur est survenue.'),{expired:!!d.expired});}return d;}
+async function call(action:string,r=active.current,extra:any={}){const res=await fetch('/api/game',{method:'POST',signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json'},body:JSON.stringify({room:r,action,...extra})});const d:any=await res.json();if(d.missions){
+ if(r===active.current)window.dispatchEvent(new CustomEvent('kikalmo-missions',{detail:{...d.missions,credits:d.credits}}));
+ if(d.credits?.length)window.dispatchEvent(new Event('kikalmo-notifications-changed'));
+}
+if(d.roomCoinsEarned>0||d.credits?.length)window.dispatchEvent(new Event('wallet-change'));if(d.moderation&&(r===active.current||action==='join'))moderation.receive(d.moderation);if(!res.ok){if(d.seasonClosed)history.replaceState(null,'',location.pathname);if((d.suspended||d.seasonClosed)&&r===active.current){active.current='';lastMessage.current='';countdown.current=null;setRoom('');setS(null);setError(d.error);void call('leave',r).catch(()=>{});}if(d.expired&&action!=='sync'&&r===active.current){active.current='';lastMessage.current='';countdown.current=null;setRoom('');setS(null);}throw Object.assign(Error(d.error||'Une erreur est survenue.'),{expired:!!d.expired});}return d;}
 async function join(id:string,chosenProfile=profile){
  if(busy||joining.current||active.current===id)return;
  if(!chosenProfile){pendingRoom.current=id;setEditorOpen(true);return;}
@@ -252,6 +257,7 @@ return <FriendsContext.Provider value={friends}>
    <button type="button" className="lobby-help" onClick={()=>setRules(true)} aria-haspopup="dialog"><CircleHelp size={18} aria-hidden="true"/>Règles</button>
   </div>
   <div className="lobby-games">
+   <WeeklyMissions key={account.scope??"guest"}/>
    {(directoryError||!roomsLoaded)&&<p className="lobby-presence" role="status">{directoryError
     ? (roomsLoaded?'Liste des salons en attente de mise à jour.':'Connexion interrompue. Nouvelle tentative…')
     : 'Chargement des salons…'}</p>}
@@ -268,6 +274,7 @@ return <FriendsContext.Provider value={friends}>
   showTrigger={!!s?.question&&(s.phase==='guess'||reveal)}
   target={s?.question?{name:'Question',text:s.question.quiz?.prompt||s.question.answer||s.question.masked}:undefined}/>
  {s?.phase!=='countdown'&&<div className={'timer '+(remaining<4&&!reveal?'urgent':'')}>{reveal&&<span className="timer-context">{s?.round===10?'Podium dans':'Suite dans'}</span>}<Timer size={19}/><b>{Math.ceil(remaining)}</b><span>s</span></div>}</div><CountdownBar clock={countdown.current} remaining={remaining}/>
+<WeeklyMissions key={(account.scope??'guest')+room} room={room} solved={!!me?.solved&&(reveal||s?.phase==='guess')}/>
 <LiveBadges key={account.scope??'guest'} room={room} game={s?.game??''} round={s?.round??0}
  theme={s?.question?.theme} solved={!!me?.solved} podium={podium}
  initialProgress={badgeProgress} answered={!!done||reveal}

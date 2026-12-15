@@ -185,3 +185,11 @@ export const badgeRewardChecks = sqliteTable('badge_reward_checks', {
  player: text('player').primaryKey(),
  checkedAt: integer('checked_at').notNull(),
 });
+
+export const weeklyProgress = sqliteTable('weekly_progress', {
+ player: text('player').primaryKey(),
+ week: text('week').notNull(),
+ words: integer('words').notNull(),
+ quiz: integer('quiz').notNull(),
+ focus: integer('focus').notNull(),
+});

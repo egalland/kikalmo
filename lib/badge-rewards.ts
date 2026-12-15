@@ -38,6 +38,7 @@ export function badgeAwardHistory(receipts:BadgeReceipt[],beforeChange:ReadonlyM
   const [id,step,revision]=award.split(':');
   const badge=badgeById.get(id as BadgeId),tier=Number(step);
   if(!badge||!Number.isInteger(tier)||tier<1||tier>badgeTierAt(badge,badge.levels.length)||!Number.isFinite(awardedAt))continue;
+  if(id==='collection-noel'&&tier>1&&revision!=='v2')continue;
   if(isMixedRoom(id)&&revision!=='v2'&&(beforeChange.get(id)??0)<badge.levels[tier-1])continue;
   const dates=history.get(badge.id)??new Map<number,number>();
   if(revision==='v2'||!dates.has(tier))dates.set(tier,awardedAt);
@@ -66,7 +67,7 @@ export async function creditBadgeRewards(db:D1Database,player:string,progress:Ba
   const badge=badgeById.get(id)!;
   const suffix=isMixedRoom(id)?':v2':'';
   return missingTiers(entry,history).map(level=>({
-   id:prefix+id+':'+level+suffix,...badgeReward(badge,level),
+   id:prefix+id+':'+level+(id==='collection-noel'&&level>1?':v2':suffix),...badgeReward(badge,level),
   }));
  });
  // The ledger is both the wallet credit and the notification source. The primary key prevents

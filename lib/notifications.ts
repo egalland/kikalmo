@@ -7,6 +7,7 @@ type NotificationBase = { id: string; createdAt: number; read: boolean };
 export type NotificationItem = NotificationBase & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
+  | { kind: 'mission_reward'; title:string; currency:BadgeCurrency; amount:number }
   | { kind: 'badge_reward'; badgeId: string; tier: number; currency: BadgeCurrency; amount: number; costumeIds: number[] }
 );
 export type NotificationFeed = { view: string | null; items: NotificationItem[]; unreadCount: number };
@@ -17,6 +18,7 @@ export const notificationView = (player: string) => playerHash('notification-vie
 type EventRow = Omit<NotificationBase, 'read'> & { isRead: number } & (
   | { kind: 'friend_request'; code: string; name: string }
   | { kind: 'daily_reward'; day: string; stars: number }
+  | { kind: 'mission_reward'; day:null; stars:number; currency:BadgeCurrency }
   | { kind: 'badge_reward'; day: null; stars: number; currency: BadgeCurrency; costumes: string }
 );
 
@@ -39,11 +41,18 @@ const visibleEvents = `WITH viewer(player, first_day, today) AS (VALUES (?, ?, ?
     AND e.id >= 'daily:' || v.first_day || ':' AND e.id < 'daily:' || v.today || ':'
   WHERE e.delta > 0 AND e.item IS NULL AND e.id = 'daily:' || substr(e.id, 7, 10) || ':' || v.player
   UNION ALL
+  SELECT 'mission:' || substr(e.id,length(v.player)+10), 'mission_reward', e.created_at,
+    NULL, NULL, NULL, e.delta, e.currency
+  FROM viewer v JOIN economy_ledger e ON e.player=v.player
+    AND e.id >= 'mission:' || v.player || ':' AND e.id < 'mission:' || v.player || ';'
+  WHERE e.delta>0 AND e.created_at>=unixepoch(v.first_day)*1000
+  UNION ALL
   SELECT 'badge:' || substr(e.id, length(v.player) + 11), 'badge_reward', e.created_at,
     NULL, NULL, NULL, e.delta, e.currency
   FROM viewer v JOIN economy_ledger e ON e.player = v.player
     AND e.id >= 'badge:v1:' || v.player || ':' AND e.id < 'badge:v1:' || v.player || ';'
   WHERE e.delta > 0 AND e.item IS NULL AND e.created_at >= unixepoch(v.first_day) * 1000
+    AND e.id NOT GLOB '*:collection-noel:[2-5]'
     -- Retired badges keep their wallet credits but no longer produce inbox events.
     AND e.id NOT GLOB '*:saisons-des-mots:*'
     AND e.id NOT GLOB '*:sans-manquer:*'
@@ -111,6 +120,10 @@ export async function notificationFeed(db: D1Database, player?: string, now = Da
     ORDER BY e.createdAt DESC, e.id DESC`).bind(...params,grantPrefix,grantPrefix).all<EventRow>();
   const items: NotificationItem[] = rows.results.map(row => {
     const base = { id: row.id, createdAt: row.createdAt, read: !!row.isRead };
+    if(row.kind==='mission_reward'){
+      const key=row.id.split(':')[2];
+      return {...base,kind:row.kind,title:key==='words'?'Kikalmo':key==='quiz'?'QUIZKALMO':'Salons de la semaine',currency:row.currency,amount:row.stars};
+    }
     if (row.kind === 'badge_reward') {
       const [,badgeId,tier]=row.id.split(':');
       return { ...base, kind: row.kind, badgeId, tier:Number(tier), currency:row.currency, amount:row.stars, costumeIds:JSON.parse(row.costumes) as number[] };

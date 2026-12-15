@@ -791,3 +791,24 @@ body.textile-ui .daily-dialog-close {
  .daily-podium-inline [data-empty] .daily-podium-name { border-style:dashed; background:#fffaf6; align-content:center; }
  .daily-podium-inline [data-empty] strong { font-weight:550; }
 }
+
+.missions,.daily-share button{
+ border:1px solid #aa925b80;border-radius:16px;background:#cda76314;
+ color:inherit;outline:1px dashed #aa925b66;outline-offset:-5px;
+}
+.missions{padding:0 16px;margin:0 0 12px}
+.missions[open]{padding-bottom:12px}
+.missions summary,.daily-share button{cursor:pointer;font:inherit;font-weight:750;padding:12px 0}
+.missions summary b{float:right}
+.mission-row{display:flex;align-items:center;gap:8px;font-size:.88rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.mission-thread{flex:1;min-width:24px;border-radius:8px;background:#95887838;height:6px;overflow:hidden}
+.mission-thread i{display:block;height:100%;border-radius:inherit;background:repeating-linear-gradient(120deg,#449778 0 4px,#64af88 4px 6px)}
+.mission-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.75rem;margin:4px auto;max-width:620px}
+.mission-live .mission-row{flex:1;margin:0;font-size:inherit;gap:4px;white-space:nowrap}
+.mission-win{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:500;pointer-events:none;background:#194636;color:#fff4d6;outline:1px dashed #edd495;outline-offset:-5px;border-radius:16px;padding:12px 20px;text-align:center;font-weight:750;width:max-content;max-width:94vw}
+.daily-share button{margin-top:12px;padding:10px 18px}
+.daily-share textarea{width:100%;min-height:8em}
+@media(prefers-reduced-motion:no-preference){
+ .mission-live i{animation:mission-fill .45s ease-out}
+ @keyframes mission-fill{from{transform:scaleX(var(--start))}}
+}

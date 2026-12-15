@@ -141,6 +141,10 @@ assert.ok(!(await feed(peer)).items.some(item=>item.kind==='badge_reward'));
 assert.equal((await device(secondDevice)).unreadCount,2);
 assert.equal((await (await mark(secondDevice,badgeItems.map(item=>item.id))).json()).unreadCount,0);
 
+insertCredit.run('mission:'+owner+':2026-12-14:focus',owner,'daily',3,now);
+const mission=(await feed(firstDevice)).items.find(item=>item.kind==='mission_reward');
+assert.deepEqual(mission,{id:'mission:2026-12-14:focus',kind:'mission_reward',title:'Salons de la semaine',currency:'daily',amount:3,createdAt:now,read:false});
+assert.equal((await (await mark(secondDevice,[mission.id])).json()).unreadCount,0);
 const insertCostume=sql.prepare('INSERT INTO economy_ledger (id,player,currency,delta,item,created_at) VALUES(?,?,?,0,?,?)');
 for (const [player,unlockTier] of [[owner,4],[peer,5]]){
  for (const [badge,costume,currency] of [['habitue',245,'room'],['chasseur',246,'room'],['premiere-marche',247,'daily']]){

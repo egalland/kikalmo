@@ -176,6 +176,13 @@
       "when": 1797198433069,
       "tag": "0024_theme_badge_outcomes",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1797313461796,
+      "tag": "0025_fresh_wrecker",
+      "breakpoints": true
     }
   ]
 }

@@ -18,7 +18,10 @@ let source=compile(readFileSync('app/components/DailyWord.tsx','utf8'))
  .replace(/import MobileKeyboard[^;]+;/,"const MobileKeyboard='keyboard',physicalSiteKey=()=>{},applyKeyboardKey=()=>{};")
  .replace(/import GuessFeedback[^;]+;/,"const GuessFeedback='feedback';")
  .replace(/import \{\s*answerFeedback\s*\}[^;]+;/,"const answerFeedback=()=>({kind:'correct'});");
-const {default:Daily}=await import(uri(source));
+const {default:Daily,dailyShareText}=await import(uri(source));
+const share=dailyShareText({day:'2026-12-15',elapsedMs:10700,rank:4,tries:3,answer:'secret',name:'private',guesses:['spoiler']});
+assert.match(share,/🟧🟧🟩/);assert.match(share,/00:11 · 3 essais · N° 4/);
+assert.match(share,/https:\/\/kikalmo.fr\/mot-du-jour/);assert.doesNotMatch(share,/secret|private|spoiler/);
 const saved={fetch:globalThis.fetch,now:Date.now,setInterval:globalThis.setInterval,clearInterval:globalThis.clearInterval,setTimeout:globalThis.setTimeout,clearTimeout:globalThis.clearTimeout,document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame};
 const values=[],deps=[],cleanups=[],effects=[],timers=new Map(),timeouts=new Map(),requests=[];let cursor=0,timerId=0,tree,now=Date.parse('2026-11-03T10:00:00Z'),started=null,solved=null,tries=0,day='2026-11-03';
 let publicPodium=[];

@@ -30,7 +30,7 @@ const loading=<p role="status" className="showcase-status">Chargement…</p>;
 
 // Row-major positions in the four-column knitted illustration atlas.
 const badgeSprite:Partial<Record<BadgeId,number>>={
- habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,'rendez-vous':7,
+ missions:6,habitue:0,chasseur:1,salons:2,cinema:3,'sans-pause':4,'rendez-vous':7,
  'chaque-jour':8,podium:9,'premiere-marche':10,avent:11,alpha:12,beta:13,
 };
 const modes=[{id:'words',name:'Kikalmo',Icon:WholeWord},{id:'quiz',name:'QUIZKALMO',Icon:Gamepad2},{id:'daily',name:'Mot du jour',Icon:Sparkles}] as const;
@@ -188,12 +188,14 @@ function BadgeDetail({badge,progress,allProgress,avatar,dates,own,roomsSolved,ac
      {badge.id==='salons'&&<p>Pour le Diamant, trouve 5 réponses dans chacun des 13 salons. Seules les 5 premières de chaque salon comptent pour ce palier.</p>}
      {badge.id==='collection-noel'&&<ul className="christmas-checklist">
       {christmasCollectionSources.map(id=>{
-       const earned=(allProgress.get(id)?.tier??0)>0;
+       const source=BADGES.find(source=>source.id===id)!;
+       const count=allProgress.get(id)?.tier??0,earned=count===source.levels.length;
        return <li key={id} data-earned={earned}>
         {earned?<Check size={16} aria-label="Obtenu"/>:<LockKeyhole size={15} aria-label="À débloquer"/>}
-        {BADGES.find(source=>source.id===id)?.title}
+        {source.title} · {count} / {source.levels.length}
        </li>;
       })}
+      <li data-earned={tier>=4}>Collection · {Math.min(4,tier)} / 4</li>
      </ul>}
      {own&&<BadgeProgressLine badge={badge} progress={progress}/>}
      <BadgeRooms badge={badge} roomsSolved={roomsSolved} mastery={own&&tier>=4}/>

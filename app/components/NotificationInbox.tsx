@@ -34,11 +34,12 @@ function NotificationCard({ item, busy, onRead, onReply }: {
   const tierLabel=item.kind==='badge_reward'&&badge?.levels.length!==1?TIERS[item.tier-1]:undefined;
   const costumes=item.kind==='badge_reward'?BADGE_COSTUMES.filter(costume=>item.costumeIds?.includes(costume.id)):[];
   const readLabel=isFriend?'Marquer comme lue la demande de '+item.name
+    :item.kind==='mission_reward'?'Marquer comme lue la mission '+item.title
     :item.kind==='daily_reward'?'Marquer comme lue la récompense du '+challengeDate.format(new Date(item.day+'T12:00:00Z'))
       :'Marquer comme lu l’écusson '+badgeLabel;
   return <li className={'notification-card ' + (item.read ? 'is-read' : 'is-unread')}>
     <div className={'notification-emblem ' + (isFriend ? 'is-social' : 'is-reward')} aria-hidden="true">
-      {isFriend ? <UserRoundPlus size={24} /> : item.kind==='badge_reward' ? <Medal size={24}/> : <CurrencyIcon currency="daily" />}
+      {isFriend ? <UserRoundPlus size={24} /> : item.kind==='mission_reward'?<CurrencyIcon currency={item.currency}/>:item.kind==='badge_reward' ? <Medal size={24}/> : <CurrencyIcon currency="daily" />}
     </div>
     <div className="notification-content">
       <div className="notification-meta">
@@ -53,6 +54,9 @@ function NotificationCard({ item, busy, onRead, onReply }: {
           <button disabled={busy} onClick={() => onReply(item, 'decline')}
             aria-label={'Refuser la demande de ' + item.name}>Refuser</button>
         </div>
+      </> : item.kind==='mission_reward'?<>
+        <h2><a href="/#missions">Mission terminée · {item.title}</a></h2>
+        <p>+{item.amount} {item.currency==='daily'?'étoiles':'pièces'} de laine</p>
       </> : item.kind==='badge_reward' ? <>
         <h2><a href="/profil#ecussons">{badgeLabel}{tierLabel&&' · '+tierLabel}</a></h2>
         <p>+{item.amount} {item.currency==='daily'?'étoiles':'pièces'} de laine</p>

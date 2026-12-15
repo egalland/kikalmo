@@ -196,7 +196,7 @@ for(let round=1;round<=10;round++){
  now+=5000;rewardSnapshot=(await pulseRacers())[0].body;
 }
 assert.equal(rewardSnapshot.phase,'podium');assert.equal(rewardSnapshot.coinProgress,undefined,'Private reward identities never leave the server');
-const idOf=p=>p.cookie.split('=')[1],earned=p=>sql.prepare("SELECT coalesce(sum(delta),0) AS n FROM economy_ledger WHERE player=? AND currency='room'").get(idOf(p)).n;
+const idOf=p=>p.cookie.split('=')[1],earned=p=>sql.prepare("SELECT coalesce(sum(delta),0) AS n FROM economy_ledger WHERE player=? AND currency='room' AND id NOT GLOB 'mission:*'").get(idOf(p)).n;
 assert.deepEqual(racers.map(earned),[13,3,0,0,0],'First places plus completion, real attempts required, late and departed players excluded');
 assert.equal((await rewardPost('sync',racers[1].cookie)).body.roomCoinProgress.attemptedRounds,5,'Exactly five attempted rounds qualify');
 assert.equal(rewardSnapshot.roomCoinProgress.completionEarned,3);assert.equal(rewardSnapshot.roomCoinProgress.earned,13);
@@ -211,6 +211,8 @@ for(let round=1;round<=10;round++){
  if(round===3){await rewardPost('leave',soloReward.cookie,{room:'food'});await rewardPost('join',soloReward.cookie,{room:'food',name:'Solo'});assert.equal(earned(soloReward),1);}
  now+=5000;soloSnapshot=(await rewardPost('sync',soloReward.cookie,{room:'food'})).body;
 }
+assert.equal(sql.prepare("SELECT words FROM weekly_progress WHERE player=?").get(idOf(soloReward)).words,10);
+assert.equal(sql.prepare("SELECT sum(delta) n FROM economy_ledger WHERE player=? AND id GLOB 'mission:*'").get(idOf(soloReward)).n,8);
 assert.equal(soloSnapshot.phase,'podium');assert.equal(earned(soloReward),6);assert.equal(soloSnapshot.roomCoinProgress.earned,6);
 assert.equal(sql.prepare("SELECT count(*) n FROM economy_ledger WHERE player=? AND id LIKE 'solo:%'").get(idOf(soloReward)).n,3);
 console.log('Passed coin API: +3 completion after 5 distinct attempted rounds, +1 multiplayer first, solo 3/6/9 thresholds, 13/6 maximums, no AFK/late/left bonus, no duplicate reconnect/concurrent credit, no analytics dependency and private match progress.');

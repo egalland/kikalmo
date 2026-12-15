@@ -1,4 +1,4 @@
-import {DAILY_RANK_ORDER} from './daily-ranking';
+import {DAILY_RANK_ORDER,dailyDay} from './daily-ranking';
 import type {Avatar} from './profile';
 import type {CoinAward} from './game';
 import {COSMETICS,BADGE_COSTUMES,CHRISTMAS_IDS,SEASONAL_IDS,availableItem,isBadgeCostume,type Wallet,type Currency} from './cosmetics';
@@ -117,4 +117,48 @@ export async function ownedAppearance(db:D1Database,player:string,avatar:Avatar)
  // A player can restore a saved outfit before opening their wallet after a release.
  if(next.costume&&isBadgeCostume(next.costume)&&!owned.has(next.costume)&&await allowedCosmetic(db,player,next.costume))owned.add(next.costume);
  for(const slot of slots)if(next[slot]&&!owned.has(next[slot]!))delete next[slot];return next;
+}
+
+const rotations=[
+ ['cinema','music','Cinéma ou Musique'],
+ ['animals','food','Animaux ou Cuisine'],
+ ['world','videogames','Voyage ou Jeux vidéo'],
+ ['series','objects','Séries ou Objets'],
+] as const;
+type WeeklyRow={week:string;words:number;quiz:number;focus:number};
+export function weeklyMissions(now:number,row?:WeeklyRow|null){
+ const monday=new Date(dailyDay(now)+'T00:00:00Z');
+ monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+ const week=monday.toISOString().slice(0,10);
+ const [a,b,label]=rotations[Math.floor(+monday/604800000)%rotations.length];
+ const quests=[
+  {id:'words',title:'Kikalmo',goal:10,amount:8,currency:'room',rooms:[]},
+  {id:'quiz',title:'QUIZKALMO',goal:10,amount:8,currency:'room',rooms:[]},
+  {id:'focus',title:label,goal:12,amount:3,currency:'daily',rooms:[a,b,'quiz-'+a,'quiz-'+b]},
+ ] as const;
+ return {week,quests:quests.map(q=>({...q,value:row?.week===week?Math.min(q.goal,row[q.id]):0}))};
+}
+export async function readMissions(db:D1Database,player:string|undefined,now:number){
+ const row=player?await db.prepare('SELECT * FROM weekly_progress WHERE player=?').bind(player).first<WeeklyRow>():null;
+ return weeklyMissions(now,row);
+}
+export function missionStatements(db:D1Database,player:string,room:string,now:number,revision:number,nonce:string){
+ const {week,quests}=weeklyMissions(now),quiz=room.startsWith('quiz-');
+ const focus=quests.some(q=>q.rooms.some(r=>r===room));
+ const guard="EXISTS(SELECT 1 FROM rooms WHERE id=? AND revision=? AND json_extract(state,'$.telemetryCommit')=?)";
+ // The same compare-and-swap as the answer. A delayed request cannot reset a newer week.
+ const update=db.prepare(`INSERT INTO weekly_progress(player,week,words,quiz,focus)
+ SELECT ?,?,?,?,? WHERE ${guard}
+ ON CONFLICT(player) DO UPDATE SET
+ words=excluded.words+CASE WHEN week=excluded.week THEN words ELSE 0 END,
+ quiz=excluded.quiz+CASE WHEN week=excluded.week THEN quiz ELSE 0 END,
+ focus=excluded.focus+CASE WHEN week=excluded.week THEN focus ELSE 0 END,
+ week=excluded.week WHERE week<=excluded.week RETURNING week,words,quiz,focus`)
+ .bind(player,week,+!quiz,+quiz,+focus,room,revision,nonce);
+ const credit=db.prepare(`INSERT OR IGNORE INTO economy_ledger(id,player,currency,delta,item,created_at)
+ SELECT 'mission:'||p.player||':'||p.week||':'||(q.value->>'id'),p.player,q.value->>'currency',q.value->>'amount',NULL,?
+ FROM weekly_progress p,json_each(?) q WHERE p.player=? AND p.week=? AND ${guard}
+ AND CASE q.value->>'id' WHEN 'words' THEN words WHEN 'quiz' THEN quiz ELSE focus END >= (q.value->>'goal')
+ RETURNING id`).bind(now,JSON.stringify(quests),player,week,room,revision,nonce);
+ return [update,credit];
 }

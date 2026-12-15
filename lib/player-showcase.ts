@@ -260,9 +260,10 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
     WHERE solved_at IS NOT NULL AND tries>0)
    SELECT day, CASE place WHEN 1 THEN 5 WHEN 2 THEN 3 ELSE 2 END AS reward
    FROM ranked WHERE player=? AND place<=3`).bind(player,today,player),
-  db.prepare(`SELECT min(created_at) AS first,max(created_at>=? AND created_at<?) AS duringBeta
+  db.prepare(`SELECT min(created_at) AS first,max(created_at>=? AND created_at<?) AS duringBeta,
+    (SELECT count(*) FROM economy_ledger WHERE player=? AND id GLOB 'mission:*' AND delta>0) AS missions
    FROM economy_ledger WHERE player=? AND currency='room'
-   AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(ALPHA_END,BETA_END,player),
+   AND (id GLOB 'round:*' OR id GLOB 'solo:*' OR id GLOB 'match:*')`).bind(ALPHA_END,BETA_END,player,player),
   // An import cannot change the date of an existing server-created daily record.
   db.prepare(`SELECT min(day) AS first,max(day>=? AND day<?) AS duringBeta FROM personal_daily
    WHERE player=? AND source='live' AND id=day||':'||?`).bind(dailyDay(ALPHA_END),dailyDay(BETA_END),hash,hash),
@@ -296,7 +297,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
  const quizRooms=quizResults.map(({room,games,wins,correct,rounds,streak,highScore})=>({room,games,wins,correct,rounds,streak,highScore}));
  const solvedDays=new Set(prizes.keys());
  const rounds=data[4][0] as ParticipationSummary<number>|undefined;
- const roomRewards=data[6][0] as ParticipationSummary<number>|undefined;
+ const roomRewards=data[6][0] as (ParticipationSummary<number>&{missions:number})|undefined;
  const dailyArchive=data[7][0] as ParticipationSummary<string>|undefined;
  let firstPlayed=Math.min(target.profile?.firstPlayed??Infinity,matches[0]?.endedAt??Infinity,
   rounds?.first??Infinity,roomRewards?.first??Infinity,
@@ -327,7 +328,7 @@ async function results(db:D1Database,target:Target,now:number,live?:MatchOutcome
   'chaque-jour':daily.streak,podium:daily.podiums,'premiere-marche':daily.wins,avent:data[8].length,
   'vestiaire-noel':wardrobe?.christmasPurchases??0,'grand-vestiaire':wardrobe?.owned??0,
   'oeuf-365':daily.solved,
-  alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
+  missions:roomRewards?.missions??0,alpha:Number(first!==null&&first<ALPHA_END),beta:Number(playedInBeta),
   'j-etais-la-avant':Number(first!==null&&first<BADGES_LAUNCHED_AT),
  },creditedTiers(badgeHistory),wardrobe?.badgeCostumes??[],thematicSolves(allMatches,QUESTIONS));
  const recent=matches.filter(m=>m.current&&m.endedAt>=now-historyWindow).slice(-5).reverse().map(({room,endedAt,rank,score,outcomes})=>{
